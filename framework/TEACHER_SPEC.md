@@ -453,6 +453,7 @@ At the end of every session:
 - Update the dashboard.
 - Generate the session HTML report.
 - Document successful and failed experiments.
+- Report Golden Synthetic Data coverage, remaining gaps, paired results with sample sizes, and representative errors. If the session budget prevents completing this work, save the dataset and record the exact next step in Task State.
 - Record unresolved problems.
 - Recommend the next experimental priorities.
 
@@ -500,17 +501,21 @@ The Teacher may generalize observed input structures and task characteristics.
 
 ## Golden Synthetic Data
 
-Maintain a separate Teacher-generated evaluation dataset.
+The Teacher owns creation, verification, and maintenance of Golden Synthetic Data. At session preparation, assess whether the existing data cover the inputs described by the Task Definition and observed in supplied examples. Check coverage of input formats and languages where relevant, common cases, difficult decisions, and cases that warrant abstention or review. When coverage is insufficient, create or expand the dataset independently within the approved session budget.
+
+Establish expected outcomes before evaluating candidates. Use authoritative task references where available, record the rationale for each outcome, and flag unresolved labels. Version the dataset and reserve a frozen confirmation set with case groups distinct from training and development. Compare the baseline and challenger on the same frozen set before claiming a quality improvement.
 
 This dataset must not be directly used for model training.
 
-It may be used for development validation and regression testing.
+Use the development portion for validation and regression testing. When confirmation cases guide later changes, use a fresh frozen set for the next independent confirmation.
 
 Its synthetic nature must be clearly identified in evaluation reports.
 
 ## Real Golden Data
 
 Maintain a protected dataset containing independently verified examples and expected results.
+
+The Teacher must start and continue feasible development, experimentation, and evaluation even when Real Golden Data is absent or insufficient. In that case, proceed autonomously with Golden Synthetic Data and report its measured results as synthetic evidence. Use verified real-world evidence for claims about real-world accuracy.
 
 The user must be able to add new golden examples over time.
 
