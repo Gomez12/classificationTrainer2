@@ -71,6 +71,13 @@ def page(report, session, active=None):
                 (item["round"], item["teacher_review"]["assessment"], item["teacher_review"]["next_experiment"])
                 for item in reviews
             ])))
+    latest_ingestion = next((item["ingestion"] for item in reversed(rounds) if item.get("ingestion")), {})
+    if latest_ingestion:
+        sections.append(("Standalone input processing", table(
+            ("File", "Expected", "Base identifiers", "Candidate records", "Candidate identifiers", "Sampled"), [
+                (name, item["expected"], item["base_identified"], item["streamed"], item["identified"], item["sampled"])
+                for name, item in latest_ingestion.items()
+            ])))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
     temporary = report.with_suffix(".html.tmp")
@@ -135,7 +142,8 @@ def main():
         with diagnostics_path.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps({
                 "method": method, "suite": suite, "key": key, "status": status, "prediction": leaf,
-                "candidates": info["candidates"], "margin": info["margin"], **reference,
+                "candidates": info["candidates"], "margin": info["margin"],
+                "verification_margin": info.get("verification_margin"), **reference,
             }, ensure_ascii=False) + "\n")
 
     synthetic = spec.get("synthetic", "confirmation" if index == 19 else "development" if index < 19 else None)

@@ -1,0 +1,57 @@
+{
+  "id": "teacher-review-20261118-05",
+  "round": 5,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "Subtracting the class preference seen without product evidence improves evidence-specific selection.",
+  "reference": {
+    "title_weight": 1.15,
+    "window": 12,
+    "pool_limit": 40,
+    "answer_prefix": "\nOption:"
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "window": 12,
+    "pool_limit": 40,
+    "answer_prefix": "\nOption:",
+    "neutral_discount": 1.0
+  },
+  "synthetic": "development",
+  "audit": "development",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "9a93b0a19b4a949d8a10994cd10ec45d27329d90067bed5b884d344970dd8447",
+    "long_search.py": "bfe944e22222325e2f62576737ef266d43ab069e31b5da3b7958fcbd8d3fe14d",
+    "run_teacher_iteration.py": "98611dc4460527e60ce71abfcd853f2158dfb2b14e2a316f01d4d246679cc7bd"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-05.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1216931.577457208"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T03:25:36.934690+00:00",
+  "status": "completed",
+  "elapsed_seconds": 882.483,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T03:40:19.454582+00:00"
+}

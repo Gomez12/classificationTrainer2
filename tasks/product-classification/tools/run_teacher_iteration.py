@@ -39,7 +39,10 @@ def main():
     reference = read_json(BUNDLE / "model/reference.json")
     spec_path = folder / f"spec-{index:02}.json"
     write_json(spec_path, config)
-    command = ["{python}", "-B", "tools/long_trial.py", "--spec", str(spec_path),
+    worker = config.get("worker", "long_trial.py")
+    if worker not in {"long_trial.py", "streaming_trial.py"}:
+        raise ValueError(f"Unknown Teacher experiment worker: {worker}")
+    command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + 895)]
     report_path = TASK / "deliverables/CurrentState" / f"session-{session_id}.html"
     progress.update(status="running", phase=f"Run {index} · {config['hypothesis']}", updated_at=now())

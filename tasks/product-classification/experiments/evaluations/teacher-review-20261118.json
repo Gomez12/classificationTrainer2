@@ -2,9 +2,9 @@
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 3 and selected run 4",
+  "phase": "Teacher reviewed run 7 and selected a semantic verification test",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T03:09:43.325413+00:00",
+  "updated_at": "2026-11-18T04:15:09.758890+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -290,6 +290,378 @@
           "SYN-DEVELOPMENT-0012",
           "SYN-DEVELOPMENT-0016",
           "SYN-DEVELOPMENT-0025"
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "hypothesis": "Prefilling Option: reduces dependence on ordinary first-response words and improves constrained semantic choice.",
+      "status": "measured",
+      "started_at": "2026-11-18T03:09:43.703458+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 6,
+            "eligible": 24,
+            "eligible_classified": 20,
+            "correct": 3,
+            "shortlist_hits": 17,
+            "classified": 26,
+            "ambiguous": 8,
+            "appropriate_abstentions": 2
+          },
+          "audit": {
+            "cases": 28,
+            "classified": 19,
+            "compatible": 6,
+            "different_type": 13,
+            "needs_review": 9
+          },
+          "extra": {
+            "cases": 115,
+            "classified": 46,
+            "needs_review": 69
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.719384770374745
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 25,
+            "eligible": 24,
+            "eligible_classified": 20,
+            "correct": 10,
+            "shortlist_hits": 17,
+            "ambiguous": 8,
+            "appropriate_abstentions": 3,
+            "needs_review": 7
+          },
+          "audit": {
+            "cases": 28,
+            "classified": 25,
+            "compatible": 19,
+            "different_type": 6,
+            "needs_review": 3
+          },
+          "extra": {
+            "cases": 115,
+            "needs_review": 32,
+            "classified": 83
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.689229083014652
+        }
+      },
+      "updated_at": "2026-11-18T03:24:24.320894+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1913241600,
+      "device": "mps",
+      "finished_at": "2026-11-18T03:24:24.320866+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40,
+        "answer_prefix": "\nOption:"
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 881.957,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-04.jsonl",
+        "sha256": "d7d116b993616bb2f5e5b951043ec79f800746ab44fe728bbda6f61104e96807"
+      },
+      "decision": "Keep the answer prefix as a research candidate and test evidence-relative scoring",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T03:25:36.785295+00:00",
+        "assessment": "With the same twelve paths the prefix raised exact synthetic matches from 3/24 to 10/24 and supplier type matches from 6/28 to 19/28. The eight-option comparison scored 9/24 and 7/28. Five of eight ambiguous synthetic cases still received assignments. Some wrong assignments had margins greater than two, including the unspecified plug and tool listings. This makes a simple margin increase a poor first remedy.",
+        "next_experiment": "Keep the prefix and subtract the centered class-option logits from an otherwise identical prompt with empty evidence. Preserve the original abstention score. Check whether this lowers letter-driven wrong choices without losing the prefix's observed gains.",
+        "examples": [
+          "SYN-DEVELOPMENT-0007",
+          "SYN-DEVELOPMENT-0026",
+          "SYN-DEVELOPMENT-0030"
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "hypothesis": "Subtracting the class preference seen without product evidence improves evidence-specific selection.",
+      "status": "measured",
+      "started_at": "2026-11-18T03:25:37.054189+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 25,
+            "eligible": 24,
+            "eligible_classified": 20,
+            "correct": 10,
+            "shortlist_hits": 17,
+            "ambiguous": 8,
+            "appropriate_abstentions": 3,
+            "needs_review": 7
+          },
+          "audit": {
+            "cases": 28,
+            "classified": 25,
+            "compatible": 19,
+            "different_type": 6,
+            "needs_review": 3
+          },
+          "extra": {
+            "cases": 54,
+            "classified": 19,
+            "needs_review": 35
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.907210395555012
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 12,
+            "eligible": 24,
+            "eligible_classified": 15,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "classified": 20,
+            "ambiguous": 8,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 10,
+            "classified": 18,
+            "compatible": 16,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 54,
+            "classified": 39,
+            "needs_review": 15
+          },
+          "robustness": {},
+          "median_latency_seconds": 6.256394520984031
+        }
+      },
+      "updated_at": "2026-11-18T03:40:18.135468+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1817509888,
+      "device": "mps",
+      "finished_at": "2026-11-18T03:40:18.135451+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40,
+        "answer_prefix": "\nOption:"
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40,
+        "answer_prefix": "\nOption:",
+        "neutral_discount": 1.0
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 882.483,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-05.jsonl",
+        "sha256": "eda3f8d6be493efa923bcd646a65a27bd9edb76455967dc5fb9f96f2ab63788c"
+      },
+      "decision": "Keep the simpler prefix scoring and freeze a conservative threshold for held-out comparison",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T03:41:15.264087+00:00",
+        "assessment": "Neutral correction cut different types from 6 to 2 and matching types from 19 to 16. Exact matches fell from 10/24 to 9/24, proper synthetic abstentions remained 3/8, and median paired time rose from 2.91 to 6.26 seconds. The FFP2 case was among the useful decisions lost. A replay of the prior prefix decisions at margin 3.0 retained 9/24 exact and 11/28 matching types while suppressing all six issued different types and covering all eight ambiguous cases with abstention. These are development observations.",
+        "next_experiment": "Freeze the twelve-option Option: policy at margin 3.0 and compare it with the current eight-option title-and-description policy on the confirmation suite and the reserved 22 supplier groups. Examine misses without modifying the held-out datasets.",
+        "examples": [
+          "SYN-DEVELOPMENT-0001",
+          "SYN-DEVELOPMENT-0007",
+          "SYN-DEVELOPMENT-0026"
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "hypothesis": "The prefilled answer format at a frozen margin of 3.0 retains useful coverage and reduces unsupported assignments on held-out examples.",
+      "status": "measured",
+      "started_at": "2026-11-18T03:41:15.537909+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "needs_review": 11,
+            "eligible": 14,
+            "eligible_classified": 6,
+            "correct": 5,
+            "shortlist_hits": 12,
+            "classified": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 191,
+            "needs_review": 118,
+            "classified": 73
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.288779249996878
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 6,
+            "correct": 5,
+            "shortlist_hits": 13,
+            "needs_review": 11,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 22,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4,
+            "needs_review": 11
+          },
+          "extra": {
+            "cases": 191,
+            "classified": 90,
+            "needs_review": 101
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.379477374954149
+        }
+      },
+      "updated_at": "2026-11-18T03:55:56.143822+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1883078656,
+      "device": "mps",
+      "finished_at": "2026-11-18T03:55:56.143796+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40,
+        "answer_prefix": "\nOption:",
+        "margin": 3.0
+      },
+      "synthetic": "confirmation",
+      "audit": "holdout",
+      "runtime_seconds": 881.947,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-06.jsonl",
+        "sha256": "6a679f9e4fb9615811cf1d44bf803f5da611922c195ff5513528be2f21254749"
+      },
+      "decision": "Retain the eight-option reference and investigate the standalone ingestion gap",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T03:58:44.522294+00:00",
+        "assessment": "On the confirmation suite both policies scored 5/14 exact and 3/6 appropriate abstentions. On 22 separately reserved supplier groups the reference gave 8 matching types and no different types, while the prefixed policy gave 7 matching types and 4 different types. It improved a sanitary cover-cap case but abstained on the digital caliper that the reference classified correctly. The policy does not meet the held-out improvement gate.",
+        "next_experiment": "Test the portable input contract. Add the previously validated streaming readers to an isolated candidate that preserves the base release's model and scoring. Verify record counts and IDs for the complete supplier exports and schema validity for a sampled end-to-end inference batch.",
+        "examples": [
+          "SYN-CONFIRMATION-0001",
+          "SYN-CONFIRMATION-0005",
+          "SYN-CONFIRMATION-0009"
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "hypothesis": "Integrating the supplier streaming readers into an isolated standalone bundle recovers identifiers for the full input exports while preserving the existing schema and model policy.",
+      "status": "measured",
+      "started_at": "2026-11-18T03:58:44.825379+00:00",
+      "metrics": {
+        "challenger": {
+          "extra": {
+            "cases": 340,
+            "classified": 137,
+            "needs_review": 203
+          },
+          "median_latency_seconds": 2.4767101044999436
+        }
+      },
+      "ingestion": {
+        "247jeans.xlsx": {
+          "base_outputs": 1739,
+          "base_identified": 1739,
+          "expected": 1739,
+          "streamed": 1739,
+          "identified": 1739,
+          "sampled": 152,
+          "seconds": 0.5203628749586642,
+          "complete": true
+        },
+        "mascot.xml": {
+          "base_outputs": 1,
+          "base_identified": 0,
+          "expected": 47511,
+          "streamed": 47511,
+          "identified": 47511,
+          "sampled": 152,
+          "seconds": 27.58592079184018,
+          "complete": true
+        },
+        "wd40.xml": {
+          "base_outputs": 1,
+          "base_identified": 0,
+          "expected": 36,
+          "streamed": 36,
+          "identified": 36,
+          "sampled": 36,
+          "seconds": 0.016429291805252433,
+          "complete": true
+        }
+      },
+      "experimental_bundle": {
+        "path": ".artifacts/releases/product-classification/v0.2.0-streaming-rc.1",
+        "release_id": "v0.2.0-streaming-rc.1",
+        "manifest_sha256": "7242f2ecd0bfb1baae227958c15999b0737eb523130c73a57fa2323354e5267b"
+      },
+      "phase": "Saved streaming and schema measurements",
+      "updated_at": "2026-11-18T04:13:23.809235+00:00",
+      "peak_process_rss_bytes": 1380515840,
+      "standalone_regression_tests": "passed",
+      "device": "mps",
+      "finished_at": "2026-11-18T04:13:23.809196+00:00",
+      "reference": {
+        "release": "v0.1.0-rc.1"
+      },
+      "challenger": {
+        "release": "v0.2.0-streaming-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 880.379,
+      "journal_status": "completed",
+      "decision": "Retain the streaming bundle as a separate experimental candidate",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T04:15:09.758381+00:00",
+        "assessment": "The isolated streaming candidate processed all 49,286 articles with identifiers across the three full files, compared with 1,739 identifiers via the base input method. All 340 sampled predictions preserved identity and passed catalog and schema checks; 137 were issued and 203 abstained. The standalone command passed a supplier XML smoke test. This validates ingestion and schema behavior independently of product-level accuracy.",
+        "next_experiment": "Return to semantic reliability. Keep the eight-option title-and-description reference and add a separate yes/contradiction/insufficient-evidence verification of each proposed leaf. Check whether this fixes unsupported labels without rejecting valid ones.",
+        "examples": [
+          "247jeans.xlsx: 1739",
+          "mascot.xml: 47511",
+          "wd40.xml: 36"
         ]
       }
     }
