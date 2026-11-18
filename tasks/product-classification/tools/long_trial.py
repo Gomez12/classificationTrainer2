@@ -143,13 +143,19 @@ def main():
             stream.write(json.dumps({
                 "method": method, "suite": suite, "key": key, "status": status, "prediction": leaf,
                 "candidates": info["candidates"], "margin": info["margin"],
-                "verification_margin": info.get("verification_margin"), **reference,
+                "verification_margin": info.get("verification_margin"),
+                "name_supported_candidates": info.get("name_supported_candidates"),
+                "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
+                "recheck_margin": info.get("recheck_margin"), **reference,
             }, ensure_ascii=False) + "\n")
 
     synthetic = spec.get("synthetic", "confirmation" if index == 19 else "development" if index < 19 else None)
     audit_split = spec.get("audit", "holdout" if index == 20 else "development" if index != 19 else None)
     if synthetic:
-        file = SYNTHETIC / ("confirmation-v1.jsonl" if synthetic == "confirmation" else "v1.jsonl")
+        name = {"confirmation": "confirmation-v1.jsonl", "development": "v1.jsonl", "named": "named-v1.jsonl"}[synthetic]
+        file = SYNTHETIC / name
+        if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
+            raise ValueError("Synthetic evaluation fingerprint changed")
         for row in read_jsonl(file):
             if not can_start():
                 break

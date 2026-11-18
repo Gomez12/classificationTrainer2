@@ -2,9 +2,11 @@
 
 from collections import Counter, defaultdict
 from dataclasses import replace
+from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 import json
 from time import perf_counter
+from unicodedata import normalize
 
 from title_trial import PROTOTYPE, predicted
 from runtime.retrieval import evidence_terms
@@ -157,6 +159,75 @@ def verify_classification(model, catalog, product, leaf):
     return scores["A"] - max(scores["B"], scores[ABSTAIN]), duration
 
 
+def explicit_product_names(product):
+    for chunk in product.evidence.split(" | "):
+        field, separator, value = chunk.partition(": ")
+        if separator and field.casefold() in {"name", "naam", "productname", "productnaam"}:
+            yield value
+
+
+def name_languages(catalog, product):
+    target = product.language.casefold().split("-", 1)[0]
+    preferred = [language for language in catalog.languages if language.casefold().split("-", 1)[0] == target]
+    return tuple(preferred or catalog.languages)
+
+
+def name_supported_candidates(catalog, product, candidates):
+    """Use named product evidence to spot contradictory choices on the same shortlist."""
+    name_words = {
+        word for value in explicit_product_names(product) for word in evidence_terms(leaf_head(value))
+        if len(word) >= 4
+    }
+    if not name_words:
+        return []
+    languages = name_languages(catalog, product)
+    supported = []
+    for path in candidates:
+        labels = catalog.nodes[path]
+        if any(name_words.intersection(evidence_terms(leaf_head(labels.get(language, "")))) for language in languages):
+            supported.append(path)
+    return supported
+
+
+def normalize_name(value):
+    return " ".join(normalize("NFKC", value).casefold().split())
+
+
+@lru_cache(maxsize=8)
+def catalog_name_index(catalog, languages):
+    index = defaultdict(set)
+    for leaf in catalog.leaves:
+        for language in languages:
+            label = normalize_name(catalog.nodes[leaf].get(language, ""))
+            if label:
+                index[label].add(leaf)
+    return index
+
+
+def exact_name_recovery(catalog, product, supported):
+    names = {normalize_name(value) for value in explicit_product_names(product)}
+    if len(names) != 1:
+        return None
+    name = names.pop()
+    if len(name) < 4:
+        return None
+    paths = catalog_name_index(catalog, name_languages(catalog, product)).get(name, ())
+    if len(paths) != 1:
+        return None
+    leaf = next(iter(paths))
+    return leaf if leaf in supported else None
+
+
+class ShortlistFilter:
+    def __init__(self, search, candidates):
+        self.search = search
+        self.candidates = frozenset(candidates)
+
+    def retrieve(self, evidence, limit, language):
+        return [(path, score) for path, score in self.search.retrieve(evidence, limit, language)
+                if path in self.candidates]
+
+
 def classify(engine, base_search, default_config, default_instructions, product, policy):
     engine.config = dict(default_config)
     for source, field in (
@@ -174,11 +245,29 @@ def classify(engine, base_search, default_config, default_instructions, product,
     if policy.get("option_replacements") or policy.get("answer_prefix") or policy.get("neutral_discount"):
         engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""),
                                      policy.get("neutral_discount", 0.0))
+    scorer = engine.model
     try:
         result, details = engine.classify(bounded)
     finally:
         engine.model = model
     status, leaf = predicted(result)
+    if policy.get("recheck_named_abstention") and status == "needs_review":
+        supported = name_supported_candidates(engine.catalog, product, details["candidates"])
+        if 2 <= len(supported) < len(details["candidates"]):
+            search = engine.search
+            engine.search = ShortlistFilter(search, supported)
+            engine.model = scorer
+            try:
+                retry, retry_details = engine.classify(bounded)
+            finally:
+                engine.search = search
+                engine.model = model
+            details["seconds"] += retry_details["seconds"]
+            details["recheck_candidates"] = retry_details["candidates"]
+            details["recheck_margin"] = retry_details["margin"]
+            if predicted(retry)[0] == "classified":
+                result = retry
+                status, leaf = predicted(result)
     if policy.get("consensus") and leaf is not None and len(details["candidates"]) > 1:
         reverse = list(reversed(details["candidates"]))
         prompt = messages(engine.instructions, bounded.evidence, engine.catalog, reverse)
@@ -194,5 +283,18 @@ def classify(engine, base_search, default_config, default_instructions, product,
         details.update(verification_margin=margin, seconds=details["seconds"] + seconds)
         if margin < policy["verify_leaf"]:
             result = engine.finish(product, "needs_review", "proposed_leaf_unconfirmed")
+            status, leaf = predicted(result)
+    if policy.get("guard_product_name") and leaf is not None:
+        supported = name_supported_candidates(engine.catalog, product, details["candidates"])
+        details["name_supported_candidates"] = supported
+        if supported and leaf not in supported:
+            recovered = exact_name_recovery(engine.catalog, product, supported) if policy.get("recover_exact_name") else None
+            if recovered:
+                language = engine.catalog.language("nl-NL", recovered)
+                detail = engine.catalog.result(recovered, language)
+                result = engine.finish(product, "classified", detail=detail)
+                details["name_recovery"] = recovered
+            else:
+                result = engine.finish(product, "needs_review", "product_name_disagreement")
             status, leaf = predicted(result)
     return status, leaf, details

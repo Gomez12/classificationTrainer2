@@ -1,0 +1,51 @@
+{
+  "id": "teacher-review-20261118-08",
+  "round": 8,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "A separate support check for each proposed leaf reduces unsupported classifications while retaining exact matches.",
+  "reference": {
+    "title_weight": 1.15
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "verify_leaf": 0.4
+  },
+  "synthetic": "development",
+  "audit": "development",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "14d76bfd5ed22be57127fbb08c4b2e8adcbb69fd3e201af7ac25c432fc0bd4c9",
+    "long_search.py": "53c00818ba98521de735c80d5fbce1ab7e6e777b65546b415c83aca6be24e91a",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-08.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1219904.529863916"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T04:15:09.966375+00:00",
+  "status": "completed",
+  "elapsed_seconds": 881.856,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T04:29:51.840822+00:00"
+}

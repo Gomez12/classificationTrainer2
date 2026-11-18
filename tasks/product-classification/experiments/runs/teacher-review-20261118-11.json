@@ -1,0 +1,53 @@
+{
+  "id": "teacher-review-20261118-11",
+  "round": 11,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "Name-dependent checks reduce unsupported choices without overriding contradictory explicit product evidence.",
+  "reference": {
+    "title_weight": 1.15
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "guard_product_name": true,
+    "recover_exact_name": true
+  },
+  "synthetic": "named",
+  "audit": "holdout",
+  "synthetic_sha256": "456797a03af2ecbc5ab2fa52e357448ee4b6c1b29013bdb954b31a27a7db36c6",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "91607c1f0f2dda4a0235a2f971935757d019899c28ce7294479bfb0f197204e3",
+    "long_search.py": "99def6117987f7aabc94bcd172acca0e0518a6eea6607b488143568863fe4b12",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-11.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1222803.124575666"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T05:03:28.657581+00:00",
+  "status": "completed",
+  "elapsed_seconds": 880.913,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T05:18:09.627332+00:00"
+}

@@ -2,9 +2,9 @@
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 7 and selected a semantic verification test",
+  "phase": "Teacher reviewed run 11 and selected restricted reranking",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T04:15:09.758890+00:00",
+  "updated_at": "2026-11-18T05:19:31.046736+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -662,6 +662,381 @@
           "247jeans.xlsx: 1739",
           "mascot.xml: 47511",
           "wd40.xml: 36"
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "hypothesis": "A separate support check for each proposed leaf reduces unsupported classifications while retaining exact matches.",
+      "status": "measured",
+      "started_at": "2026-11-18T04:15:10.089166+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4
+          },
+          "extra": {
+            "cases": 179,
+            "needs_review": 119,
+            "classified": 60
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.598147728596814
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 13,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 19,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4
+          },
+          "extra": {
+            "cases": 179,
+            "needs_review": 88,
+            "classified": 91
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.888693582965061
+        }
+      },
+      "updated_at": "2026-11-18T04:29:50.510959+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1804025856,
+      "device": "mps",
+      "finished_at": "2026-11-18T04:29:50.510931+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "verify_leaf": 0.4
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 881.856,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-08.jsonl",
+        "sha256": "5fadab66ae343a51880e81789211ad30da181f7c1a6f14d86921da9484f03c9c"
+      },
+      "decision": "Reject the extra model pass as a remedy for conflicting supplier types",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T04:31:06.040866+00:00",
+        "assessment": "The verifier retained 9/24 exact matches and improved appropriate synthetic abstentions from 7/8 to 8/8. Supplier results stayed at 7 matching and 4 different types on 28 cases. The test retained a screw cover for a garment hood. A verification margin of 2.5 would reject all four checked differences while reducing exact synthetic matches from nine to four. Median comparison time rose from 1.60 to 2.89 seconds.",
+        "next_experiment": "Check conflict with the explicit supplier Name field. Only intervene when another catalog leaf on the same shortlist has direct lexical support from that name and the proposed leaf lacks it. Preserve the reference ranking and inference.",
+        "examples": [
+          "mascot.xml:108",
+          "wd40.xml:17",
+          "wd40.xml:11",
+          "SYN-DEVELOPMENT-0030"
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "hypothesis": "A direct contradiction with an explicitly named alternative on the shortlist identifies unsupported supplier assignments without a second model pass.",
+      "status": "measured",
+      "started_at": "2026-11-18T04:31:06.316506+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4
+          },
+          "extra": {
+            "cases": 218,
+            "classified": 74,
+            "needs_review": 144
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.7832103335531428
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 19,
+            "classified": 9,
+            "compatible": 7,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 218,
+            "classified": 116,
+            "needs_review": 102
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.779538374976255
+        }
+      },
+      "updated_at": "2026-11-18T04:45:46.064157+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2017771520,
+      "device": "mps",
+      "finished_at": "2026-11-18T04:45:46.064126+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 881.164,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-09.jsonl",
+        "sha256": "dbea28971c3091c2e26e90ade03739907820715715ecd75fe48a6297c2b65d2f"
+      },
+      "decision": "Keep the name conflict check and test a restricted exact-name recovery",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T04:47:09.985907+00:00",
+        "assessment": "The name check preserved the nine exact synthetic matches and seven matching supplier types. It reduced issued different types from four to two on 28 supplier examples. It rejected the screw cover assigned to a garment hood and the product plate assigned to a multispray. The catalog contains exactly one leaf named Multispray and two named Capuchon in Dutch, with different applicability.",
+        "next_experiment": "Preserve the name conflict check and recover a label only if the explicit full supplier name has a unique match among all catalog leaves in the applicable languages and the matching leaf was already on the shortlist. Retain abstention for duplicate names or an off-list match.",
+        "examples": [
+          "mascot.xml:108",
+          "wd40.xml:17"
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "hypothesis": "A unique exact official leaf name can recover some guarded results while leaving ambiguous vocabulary in review.",
+      "status": "measured",
+      "started_at": "2026-11-18T04:47:10.286885+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 19,
+            "classified": 9,
+            "compatible": 7,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 180,
+            "classified": 60,
+            "needs_review": 120
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.8960858745267615
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 180,
+            "needs_review": 94,
+            "classified": 86
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.1559056045953184
+        }
+      },
+      "updated_at": "2026-11-18T05:01:50.271710+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1866776576,
+      "device": "mps",
+      "finished_at": "2026-11-18T05:01:50.271679+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 881.438,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-10.jsonl",
+        "sha256": "b12d926d4f58e828d38718117f7846d8fd93ae5ebb0547dd4dcb954506a4917b"
+      },
+      "decision": "Retain the name recovery as a development candidate and challenge it with new named cases",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T05:03:28.500747+00:00",
+        "assessment": "Full-name recovery added one matching supplier type, giving 8/28 instead of 7/28, and both policies had two different types. Nine exact synthetic matches were preserved. Multispray was the sole recovered labeled case. Capuchon remained in review because the complete Dutch name appears at two different leaves.",
+        "next_experiment": "Compare the reference with the combined name-conflict check and exact unique recovery. Use a separate 20-case synthetic suite with non-overlapping taxonomy families, duplicate names, contradictory metadata, and explicit descriptions. Inspect the prior separately reserved supplier group as a secondary broad type check.",
+        "examples": [
+          "mascot.xml:108",
+          "wd40.xml:17"
+        ]
+      }
+    },
+    {
+      "round": 11,
+      "hypothesis": "Name-dependent checks reduce unsupported choices without overriding contradictory explicit product evidence.",
+      "status": "measured",
+      "started_at": "2026-11-18T05:03:28.786032+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 8,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 12,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 224,
+            "classified": 75,
+            "needs_review": 149
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.9045647289603949
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 8,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 12,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 224,
+            "needs_review": 111,
+            "classified": 113
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.0847486458951607
+        }
+      },
+      "updated_at": "2026-11-18T05:18:08.154954+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1932263424,
+      "device": "mps",
+      "finished_at": "2026-11-18T05:18:08.154936+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "synthetic": "named",
+      "audit": "holdout",
+      "runtime_seconds": 880.913,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-11.jsonl",
+        "sha256": "57292c61c60bc0d2590934a47019e4b5b7f7e12762233e186e6196ff8f39dacf"
+      },
+      "decision": "Keep the guarded variant experimental. Target recoverable abstentions in the named examples.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T05:19:31.046462+00:00",
+        "assessment": "Both policies had 4/14 exact and 5/6 appropriate abstentions across the named synthetic set. Both gave 8 matching types and no different types on the 22 previously reserved supplier groups. Six of seven abstentions on eligible named examples already included the expected leaf on their shortlist. The explicit name narrows four of those to a subset of at least two alternatives while retaining the expected leaf.",
+        "next_experiment": "For an original abstention only, rerank the strict name-supported subset if it has at least two options and removes at least one distractor. Use the same input evidence and normal abstention condition. Reuse the named set for development and keep the supplier comparison on the development audit.",
+        "examples": [
+          "SYN-NAMED-02",
+          "SYN-NAMED-04",
+          "SYN-NAMED-05",
+          "SYN-NAMED-11"
         ]
       }
     }

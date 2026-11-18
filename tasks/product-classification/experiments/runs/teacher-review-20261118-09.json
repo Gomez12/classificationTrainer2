@@ -1,0 +1,51 @@
+{
+  "id": "teacher-review-20261118-09",
+  "round": 9,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "A direct contradiction with an explicitly named alternative on the shortlist identifies unsupported supplier assignments without a second model pass.",
+  "reference": {
+    "title_weight": 1.15
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "guard_product_name": true
+  },
+  "synthetic": "development",
+  "audit": "development",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "71db134b5af68d77871214b742a7ec087432d3aca0845cdb80bd4ac5910802c2",
+    "long_search.py": "950dfd3e857f5b0206ee7f38d13f313547486354aeee97b53945dc8385919473",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-09.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1220860.74102575"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T04:31:06.193454+00:00",
+  "status": "completed",
+  "elapsed_seconds": 881.164,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T04:45:47.411440+00:00"
+}
