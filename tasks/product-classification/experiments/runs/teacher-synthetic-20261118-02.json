@@ -1,0 +1,51 @@
+{
+  "id": "teacher-synthetic-20261118-02",
+  "round": 2,
+  "session": "teacher-synthetic-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "A short model-generated Dutch search phrase, fused with original-product retrieval, raises recall when supplier descriptions are semantically correct but lexically distant from catalog labels.",
+  "reference": {},
+  "challenger": {
+    "query_expansion": 1
+  },
+  "synthetic": "supplier-dev",
+  "audit": "development",
+  "synthetic_sha256": "60e8423291bed9b97fe2c347fb59250e5dce2f8e31245a98919d87c271ee987b",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "4348168e12d87c79a7e24d61f71df225439aa892e36701ddc722e50890967e32",
+    "long_search.py": "de9b8b8806d86c1a41a1d6c7866850669de3b6c3a3654807edb4e501dc82909a",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0",
+    "golden_inputs.py": "9a09948ed173f1dff9edbfd1598e5f3922aa73a2b401b7af5277f4ecb0a82df5",
+    "dirty_adapters.py": "4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-synthetic-20261118/spec-02.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1235411.057163833"
+  ],
+  "session_id": "teacher-synthetic-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": 10800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T08:51:22.006203+00:00",
+  "status": "completed",
+  "elapsed_seconds": 884.215,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T09:06:06.219919+00:00"
+}

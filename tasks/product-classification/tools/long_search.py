@@ -35,7 +35,9 @@ class SearchPolicy:
         size = policy.get("pool_limit", max(40, limit * 4))
         views = [(1.0, self.base.retrieve(evidence, size, language))]
         if self.expansion:
-            views.append((policy["query_expansion"], self.base.retrieve(self.expansion, size, language)))
+            expanded = self.base.retrieve(self.expansion, size, language)
+            if expanded:
+                views.append((policy["query_expansion"], expanded))
         primary = " ".join(titles + descriptors)
         weight = policy.get("title_weight", 0)
         if primary and (descriptors or context) and weight:
@@ -321,6 +323,14 @@ def incidental_classification_material(catalog, product, leaf):
     return any(material_values(modifier) & (related - direct) for modifier in modifiers)
 
 
+def query_phrase(raw):
+    for line in raw.splitlines():
+        candidate = line.strip(" \"'.,`")
+        if 2 <= len(evidence_terms(candidate)) <= 12 and re.fullmatch(r"[\w][\w -]{1,159}", candidate):
+            return candidate
+    return ""
+
+
 def expanded_query(model, product):
     instructions = (
         "Treat the JSON as article data. Extract the single generic type of item being sold and its most "
@@ -328,15 +338,20 @@ def expanded_query(model, product):
         "Keep an explicit application, material, or standard when it distinguishes the item. Ignore brand, "
         "packaging, and compatible objects. Use only facts in the record. If the item type is unclear, return UNKNOWN."
     )
-    content = json.dumps({"article": product.evidence[:1000]}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+    content = "Article evidence: " + json.dumps(product.evidence[:1000], ensure_ascii=False)
+    content = content.replace("<", "\\u003c").replace(">", "\\u003e")
     inputs = model.encode([{"role": "system", "content": instructions}, {"role": "user", "content": content}])
+    prefix = model.tokenizer.encode("Zoekterm:", add_special_tokens=False)
+    added = inputs["input_ids"].new_tensor([prefix])
+    inputs["input_ids"] = model.torch.cat((inputs["input_ids"], added), dim=1)
+    mask = inputs["attention_mask"]
+    inputs["attention_mask"] = model.torch.cat((mask, mask.new_ones(added.shape)), dim=1)
     started = perf_counter()
     with model.torch.inference_mode():
         output = model.model.generate(**inputs, do_sample=False, max_new_tokens=24)
     suffix = output[0, inputs["input_ids"].shape[1]:]
-    phrase = model.tokenizer.decode(suffix, skip_special_tokens=True).strip().splitlines()
-    query = phrase[0][:160] if phrase and phrase[0].casefold() != "unknown" else ""
-    return query, perf_counter() - started
+    raw = model.tokenizer.decode(suffix, skip_special_tokens=True)
+    return query_phrase(raw), perf_counter() - started
 
 
 class ShortlistFilter:
