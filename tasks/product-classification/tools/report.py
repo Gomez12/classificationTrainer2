@@ -57,6 +57,7 @@ def report(session_id=None):
         ("Release", table(("Field", "Current value"), [
             ("Task definition", state["task_version"]), ("Teacher Framework", state["framework_version"]),
             ("Candidate", manifest["release_id"]), ("Stable", stable_label),
+            ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),
             ("Execution", "Experiments running" if active else "No active experiments"),

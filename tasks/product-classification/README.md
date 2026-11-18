@@ -26,6 +26,14 @@ Compare the catalog refresh with the snapshot pinned by the candidate. The refre
 
 The bootstrap run definitions and journals live under `experiments/configs` and `experiments/runs`. The independent synthetic development and confirmation suites are built from the reviewed TSV sources. The saved training run used a rank-8 LoRA on two projections in layer 22, with seed 14027 and 24 optimizer steps. Calibration was investigated with decision-margin ablations. Scores remain uncalibrated.
 
+For a Teacher-reviewed session, use the live report linked from
+[the CurrentState dashboard](deliverables/CurrentState/index.html).
+`TASK_STATE.json` points to the active progress and the last archived review.
+`tools/run_teacher_iteration.py` executes the single configuration selected for
+the current interval. At the checkpoint, use the run configuration and journal,
+the paired measurements, and the local diagnostic records to review the result
+before deciding whether to run another experiment.
+
 Use a new run ID and unique output path for a new experiment. Keep the same session ID across runs within a session. The original semantic fusion development run used a margin of 0.5. Its recorded ablation at 1.0 informed the frozen confirmation candidate. Change the policy in a separate experimental bundle to rerun earlier thresholds. The CLI and configuration entry points are documented in the [framework workflow](../../framework/methodology/WORKFLOW.md).
 
 ```sh

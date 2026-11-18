@@ -1,10 +1,10 @@
 {
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 17 and selected the next hypothesis",
+  "status": "completed",
+  "phase": "Teacher review and release assessment complete",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T06:44:30.020406+00:00",
+  "updated_at": "2026-11-18T07:20:42.995139+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -1617,8 +1617,237 @@
           "SYN-MAT-02 and SYN-MAT-04 kept their correct recovery."
         ]
       }
+    },
+    {
+      "round": 18,
+      "hypothesis": "Complete the incidental-material comparison after correcting the reporting error and test whether the synthetic abstention gain persists through the full supplier audit.",
+      "status": "measured",
+      "started_at": "2026-11-18T06:44:30.306202+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 12,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 9,
+            "shortlist_hits": 13,
+            "needs_review": 8,
+            "ambiguous": 6,
+            "appropriate_abstentions": 4
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 235,
+            "needs_review": 155,
+            "classified": 80
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.6671172501519322
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 9,
+            "shortlist_hits": 13,
+            "needs_review": 10,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 235,
+            "needs_review": 109,
+            "classified": 126
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.8447284169960767
+        }
+      },
+      "updated_at": "2026-11-18T06:59:10.909294+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2265972736,
+      "device": "mps",
+      "finished_at": "2026-11-18T06:59:10.909269+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true,
+        "guard_incidental_material": true
+      },
+      "synthetic": "material",
+      "audit": "development",
+      "runtime_seconds": 882.07,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-18.jsonl",
+        "sha256": "862d74c2ba752759cb395685defd810f5d8f7e7405e797d3dcfdace0baf4ebf1"
+      },
+      "decision": "Retain incidental-material guard for direct baseline comparison",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T06:59:48.662161+00:00",
+        "assessment": "The completed retry audit retained 9/14 exact synthetic leaves and improved abstention from 4 to 6 of 6. All 28 supplier outcomes stayed the same: 8 matching types and 2 different types. Both arms labeled one additional synthetic item relative to run 17 despite the same classification policy, indicating a between-run score variation that is separate from the paired effect.",
+        "next_experiment": "Use the original confirmation suite and reserved supplier audit to compare the combined experimental policies with the unmodified current candidate.",
+        "examples": [
+          "SYN-MAT-15 and SYN-MAT-16 both moved to review.",
+          "SYN-MAT-11 changed in both arms across runs 17 and 18: the correct aluminium pipe set was accepted in run 18."
+        ]
+      }
+    },
+    {
+      "round": 19,
+      "hypothesis": "The combined title, name and material policy can retain or improve exact and broad-type quality against the current candidate on the original confirmation suite and reserved supplier sample.",
+      "status": "measured",
+      "started_at": "2026-11-18T06:59:48.951360+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "needs_review": 11,
+            "eligible": 14,
+            "eligible_classified": 6,
+            "correct": 5,
+            "shortlist_hits": 12,
+            "classified": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 3,
+            "different_type": 5
+          },
+          "extra": {
+            "cases": 236,
+            "needs_review": 151,
+            "classified": 85
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.356980729033239
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "needs_review": 11,
+            "eligible": 14,
+            "eligible_classified": 6,
+            "correct": 5,
+            "shortlist_hits": 12,
+            "classified": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 236,
+            "needs_review": 119,
+            "classified": 117
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.8255955000640824
+        }
+      },
+      "updated_at": "2026-11-18T07:14:29.823903+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1681735680,
+      "device": "mps",
+      "finished_at": "2026-11-18T07:14:29.823888+00:00",
+      "reference": {},
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true,
+        "guard_incidental_material": true
+      },
+      "synthetic": "confirmation",
+      "audit": "holdout",
+      "runtime_seconds": 882.341,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-19.jsonl",
+        "sha256": "afc87493656dfed51d786e988b7c135663cb258aef1073054de271a5557b17d9"
+      },
+      "decision": "Retain the combined classification policy as an experimental configuration",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T07:15:40.256409+00:00",
+        "assessment": "In a direct comparison with the existing candidate, both arms had 5 exact leaves among 14 eligible synthetic examples and abstained on 3 of 6 ambiguous examples. On 22 separately sampled supplier groups, both arms issued 8 labels. Matching broad types rose from 3 to 8 and different types fell from 5 to 0. These supplier annotations establish broad type only.",
+        "next_experiment": "Close at the authorized session boundary. Before a release comparison, obtain representative independently verified leaf labels and investigate repeatability of threshold-sensitive decisions.",
+        "examples": [
+          "A hammer holder moved from an unrelated cutting-insert classification to a fitting broad product type.",
+          "The industrial flooring and pressure washer assignments changed to review.",
+          "The two safety shoe and rain overall refinements preserve broad type; their exact leaf assignments remain unverified."
+        ]
+      }
     }
   ],
   "budget_seconds": 18000,
-  "iteration_seconds": 900
+  "iteration_seconds": 900,
+  "finished_at": "2026-11-18T07:20:42.995139+00:00",
+  "elapsed_seconds": 18005.746,
+  "experimental_seconds": 15958.341,
+  "complete_comparisons": 18,
+  "summary": {
+    "Starting state": [
+      "The task definition was 1.0.0 under Teacher Framework 2.0.1. The latest release candidate was v0.1.0-rc.1 with the pinned LFM3-1.7B model and the four-language EZ-base snapshot."
+    ],
+    "Changes detected": [
+      "The three supplied file fingerprints and all four source-workbook hashes matched their prior snapshots. The working session added two frozen, teacher-authored development suites covering named products and material distinctions."
+    ],
+    "What improved": [
+      "The separate streaming candidate identified all 49,286 records in the three exports. A sample of 340 produced schema-valid, catalog-consistent output, with 137 labels and 203 explicit review outcomes.",
+      "The guarded material retry increased exact matches from 4 to 6 on 14 eligible products in the named synthetic suite. Filtering material used only for another object restored appropriate abstention from 4 to 6 on six material stress cases in the completed repeat.",
+      "In the final direct comparison, broad-type matches rose from 3 to 8 and differing types fell from 5 to 0 among 22 supplier groups. Both arms classified 8 and sent 14 for review. The synthetic confirmation comparison stayed at 5 exact leaves of 14 eligible products and 3 appropriate abstentions of 6."
+    ],
+    "Regressions and failed approaches": [
+      "Widening the shortlist produced a position-dependent model bias. Neutral correction increased latency and lost useful decisions. The high-margin variant regressed on the supplier holdout.",
+      "The first name-only retry added three wrong synthetic labels. Unrestricted material retries produced errors from packaging and accessory mentions.",
+      "A dashboard formatter treated omitted zero counts as missing data and stopped run 17 after 86.6 seconds. The zero-count handling was fixed, and run 18 repeated the comparison and completed the supplier audit.",
+      "One synthetic product changed in both arms between runs 17 and 18 despite the same classification configuration. Recovered intermediate worker sources are listed in the replay archive. The exact search implementation for run 9 and implementation hashes for runs 1 through 3 are unavailable."
+    ],
+    "Remaining work": [
+      "Use independently verified EZ-base leaf labels to measure accuracy and coverage on representative products. The supplier annotations used here check broad product type.",
+      "Investigate the source of the observed between-run score variation near the abstention threshold. The combined classification policy remains an experimental configuration, and the streaming bundle remains an independent experimental release."
+    ]
+  },
+  "release_decision": {
+    "Decision": "Retain the existing candidate and keep the combined policy experimental",
+    "Existing candidate": "v0.1.0-rc.1",
+    "Streaming bundle": "v0.2.0-streaming-rc.1 · manifest and standalone behavior verified",
+    "Classification policy": "Run 19 paired configuration · experimental only",
+    "Production evidence": "Independent representative EZ-base leaf labels are unavailable"
+  }
 }

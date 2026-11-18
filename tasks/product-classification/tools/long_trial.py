@@ -42,6 +42,8 @@ def page(report, session, active=None):
     interactive = session.get("mode") == "teacher_review"
     budget = "Five hours · review between 15-minute runs" if interactive else "Five hours · twenty 15-minute experimental intervals"
     finished = str(len(session["rounds"])) if interactive else f"{len(session['rounds'])}/20"
+    if "complete_comparisons" in session:
+        finished = f"{session['complete_comparisons']} fully measured out of {len(session['rounds'])} attempts"
     rows = []
     for item in rounds:
         metrics = item.get("metrics", {})
@@ -62,7 +64,7 @@ def page(report, session, active=None):
     sections = [
         ("Session", table(("Measure", "Value"), [
             ("Status", session["status"]), ("Budget", budget),
-            ("Finished intervals", finished),
+            ("Recorded intervals", finished),
             ("Started / scheduled end (UTC)", f"{session['started_at']} / {session['scheduled_end']}"),
             ("Current action", active.get("phase") if active else session.get("phase", "Preparing")),
             ("Recorded at (UTC)", active["updated_at"] if active else session["updated_at"]),

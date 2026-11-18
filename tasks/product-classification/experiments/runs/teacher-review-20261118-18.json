@@ -1,0 +1,60 @@
+{
+  "id": "teacher-review-20261118-18",
+  "round": 18,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "Complete the incidental-material comparison after correcting the reporting error and test whether the synthetic abstention gain persists through the full supplier audit.",
+  "reference": {
+    "title_weight": 1.15,
+    "guard_product_name": true,
+    "recover_exact_name": true,
+    "recheck_material": true,
+    "require_material_assertion": true
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "guard_product_name": true,
+    "recover_exact_name": true,
+    "recheck_material": true,
+    "require_material_assertion": true,
+    "guard_incidental_material": true
+  },
+  "synthetic": "material",
+  "audit": "development",
+  "synthetic_sha256": "0ec997289430f1f1cba2be361ed3914c8b24a3419bee93c2456f6a8ae8fb587a",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "733a4f2ce90752123ad920a553a2d8ee51f5706a6c001e5eb2dd34928ceb55d9",
+    "long_search.py": "ad3b0b521630a88eee1233cf58fd6f01ee3190f90ecd22e5405183c1b5651754",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-18.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1228864.440898916"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T06:44:30.176783+00:00",
+  "status": "completed",
+  "elapsed_seconds": 882.07,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T06:59:12.268793+00:00"
+}
