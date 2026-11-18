@@ -32,6 +32,9 @@ SYNTHETIC = TASK / "datasets/checkdata/goldensynthetic"
 
 def page(report, session, active=None):
     rounds = session["rounds"] + ([active] if active else [])
+    interactive = session.get("mode") == "teacher_review"
+    budget = "Five hours · review between 15-minute runs" if interactive else "Five hours · twenty 15-minute experimental intervals"
+    finished = str(len(session["rounds"])) if interactive else f"{len(session['rounds'])}/20"
     rows = []
     for item in rounds:
         metrics = item.get("metrics", {})
@@ -49,8 +52,8 @@ def page(report, session, active=None):
         ))
     sections = [
         ("Session", table(("Measure", "Value"), [
-            ("Status", session["status"]), ("Budget", "Five hours · twenty 15-minute experimental intervals"),
-            ("Finished intervals", f"{len(session['rounds'])}/20"),
+            ("Status", session["status"]), ("Budget", budget),
+            ("Finished intervals", finished),
             ("Started / scheduled end (UTC)", f"{session['started_at']} / {session['scheduled_end']}"),
             ("Current action", active.get("phase") if active else session.get("phase", "Preparing")),
             ("Recorded at (UTC)", active["updated_at"] if active else session["updated_at"]),
@@ -59,13 +62,20 @@ def page(report, session, active=None):
                                      "Matching product types", "Different product types", "Extra records", "Decision"), rows)),
         ("Evidence", "<p>Only synthetic data have exact leaf labels. The supplier audit checks broad product type "
                      "against teacher-reviewed descriptions. Extra records measure output coverage only. "
-                     "The final two runs use frozen synthetic confirmation and separate supplier groups.</p>"),
+                     "Frozen confirmation data and separate supplier groups are reserved for final checks.</p>"),
     ]
+    if interactive:
+        reviews = [item for item in session["rounds"] if item.get("teacher_review")]
+        if reviews:
+            sections.append(("Teacher review", table(("Run", "Assessment", "Next experiment"), [
+                (item["round"], item["teacher_review"]["assessment"], item["teacher_review"]["next_experiment"])
+                for item in reviews
+            ])))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
     temporary = report.with_suffix(".html.tmp")
     render(temporary, "Teacher session · product classification", "Experimental results and progress.", sections)
-    if session["status"] == "running":
+    if session["status"] == "running" or (interactive and session["status"] == "awaiting_teacher_review"):
         temporary.write_text(temporary.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
     temporary.replace(report)
 
@@ -84,6 +94,7 @@ def main():
     current = {"round": index, "hypothesis": spec["hypothesis"], "status": "running",
                "started_at": now(), "metrics": {}, "updated_at": now()}
     cases = {method: defaultdict(list) for method in ("reference", "challenger")}
+    diagnostics_path = folder / f"diagnostics-{index:02}.jsonl"
     last = 0.0
 
     def publish(phase, force=False):
@@ -120,8 +131,17 @@ def main():
     def can_start():
         return monotonic() < args.deadline - 16
 
-    if index <= 19:
-        file = SYNTHETIC / ("confirmation-v1.jsonl" if index == 19 else "v1.jsonl")
+    def record_case(method, suite, key, status, leaf, info, **reference):
+        with diagnostics_path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps({
+                "method": method, "suite": suite, "key": key, "status": status, "prediction": leaf,
+                "candidates": info["candidates"], "margin": info["margin"], **reference,
+            }, ensure_ascii=False) + "\n")
+
+    synthetic = spec.get("synthetic", "confirmation" if index == 19 else "development" if index < 19 else None)
+    audit_split = spec.get("audit", "holdout" if index == 20 else "development" if index != 19 else None)
+    if synthetic:
+        file = SYNTHETIC / ("confirmation-v1.jsonl" if synthetic == "confirmation" else "v1.jsonl")
         for row in read_jsonl(file):
             if not can_start():
                 break
@@ -129,9 +149,10 @@ def main():
             for method in cases:
                 status, leaf, info = run(method, product)
                 cases[method]["synthetic"].append((row["expected"], leaf == row["expected"], status, leaf, info["candidates"]))
+                record_case(method, "synthetic", row["id"], status, leaf, info, expected=row["expected"])
             publish("Paired synthetic evaluation")
 
-    if index == 19:
+    if synthetic == "confirmation" and not audit_split:
         distractions = (
             "Delivery: Steel storage cabinet for workshop pickup",
             "Packaging: Synthetic fabric bag with fastening cord",
@@ -152,17 +173,17 @@ def main():
                     cases[method]["robustness"].append((row["expected"], leaf == row["expected"], status, leaf, info["candidates"]))
                 publish("Measuring sensitivity to incidental listing text on development inputs")
 
-    if index != 19:
+    if audit_split:
         baseline = read_json(TASK / "experiments/evaluations/dirty-inputs-20261118.json")
         if digest(REPLAY) != baseline["runtime_artifact"]["sha256"]:
             raise ValueError("Supplier replay fingerprint changed")
         replay = {(row["result"]["Source"]["File"], str(row["sample_order"])): row for row in read_jsonl(REPLAY)}
-        with (HOLDOUT if index == 20 else DEV_AUDIT).open(encoding="utf-8") as stream:
+        with (HOLDOUT if audit_split == "holdout" else DEV_AUDIT).open(encoding="utf-8") as stream:
             audit = list(csv.DictReader(stream, delimiter="\t"))
         with HOLDOUT.open(encoding="utf-8") as stream:
             hidden = {(row["file"], row["group_position"]) for row in csv.DictReader(stream, delimiter="\t")}
         keys = {(row["file"], row["group_position"]) for row in audit}
-        if index < 20 and keys & hidden:
+        if audit_split == "development" and keys & hidden:
             raise ValueError("Development and final supplier groups overlap")
 
         def product_of(row):
@@ -171,17 +192,20 @@ def main():
                            result["SupplierId"], row["evidence"], result["InputLanguage"])
 
         for row in audit:
-            if index < 20 and row["iteration"] != "1":
+            if audit_split == "development" and row["iteration"] != "1":
                 continue
             if not can_start():
                 break
             source = replay[row["file"], row["group_position"]]
             for method in cases:
                 status, leaf, info = run(method, product_of(source))
-                matches = leaf is not None and any(
+                compatible = [candidate for candidate in info["candidates"] if any(
                     re.search(row["accepted_leaf_pattern"], label, re.I)
-                    for language, label in engine.catalog.nodes[leaf].items() if language in {"nl-NL", "en"})
+                    for language, label in engine.catalog.nodes[candidate].items() if language in {"nl-NL", "en"})]
+                matches = leaf in compatible
                 cases[method]["audit"].append((status, leaf, matches, info["model_seconds"]))
+                record_case(method, "supplier_type_audit", [row["file"], row["group_position"]],
+                            status, leaf, info, type_compatible=matches, compatible_candidates=compatible)
             publish("Paired review of broad product types")
 
         extras = [

@@ -3,6 +3,8 @@
 from collections import Counter, defaultdict
 from dataclasses import replace
 from importlib.util import module_from_spec, spec_from_file_location
+import json
+from time import perf_counter
 
 from title_trial import PROTOTYPE, predicted
 from runtime.retrieval import evidence_terms
@@ -26,7 +28,7 @@ class SearchPolicy:
             evidence = self.original_evidence
         policy = self.policy
         titles, descriptors, context = title_evidence(evidence)
-        size = max(40, limit * 4)
+        size = policy.get("pool_limit", max(40, limit * 4))
         views = [(1.0, self.base.retrieve(evidence, size, language))]
         primary = " ".join(titles + descriptors)
         weight = policy.get("title_weight", 0)
@@ -74,6 +76,54 @@ def compact(product, cap):
     return replace(product, evidence=(primary + (" | " + remainder if remainder else ""))[:cap])
 
 
+class OptionScoring:
+    """Evaluate alternative answer tokens or contexts on the same candidate positions."""
+
+    def __init__(self, model, replacements, answer_prefix):
+        self.model = model
+        self.replacements = replacements
+        self.answer_prefix = answer_prefix
+
+    def choose(self, conversation, count):
+        canonical = CHOICES[:count]
+        presented = [self.replacements.get(label, label) for label in canonical]
+        relabeled = presented != list(canonical)
+        if not relabeled and not self.answer_prefix:
+            return self.model.choose(conversation, count)
+        if len(set(presented + [ABSTAIN])) != count + 1:
+            raise ValueError("Relabeled options must have distinct answer tokens")
+        if relabeled:
+            payload = json.loads(conversation[-1]["content"])
+            for option, label in zip(payload["options"], presented):
+                option["option"] = label
+            body = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+            conversation = [*conversation[:-1], {**conversation[-1], "content": body}]
+        inputs = self.model.encode(conversation)
+        if self.answer_prefix:
+            suffix = self.model.tokenizer.encode(self.answer_prefix, add_special_tokens=False)
+            added = inputs["input_ids"].new_tensor([suffix])
+            inputs["input_ids"] = self.model.torch.cat((inputs["input_ids"], added), dim=1)
+            mask = inputs["attention_mask"]
+            inputs["attention_mask"] = self.model.torch.cat((mask, mask.new_ones(added.shape)), dim=1)
+        tokens = []
+        for label in presented + [ABSTAIN]:
+            ids = self.model.tokens.get(label)
+            if not ids:
+                ids = []
+                for prefix in ("", " ", "\n"):
+                    token_ids = self.model.tokenizer.encode(prefix + label, add_special_tokens=False)
+                    if len(token_ids) == 1:
+                        ids.append(token_ids[0])
+            if not ids:
+                raise ValueError(f"No single-token encoding for option {label}")
+            tokens.append(ids)
+        started = perf_counter()
+        with self.model.torch.inference_mode():
+            logits = self.model.model(**inputs, use_cache=False, logits_to_keep=1).logits[0, -1]
+            values = self.model.torch.stack([logits[ids].max() for ids in tokens]).tolist()
+        return dict(zip(canonical + ABSTAIN, values)), perf_counter() - started
+
+
 def classify(engine, base_search, default_config, default_instructions, product, policy):
     engine.config = dict(default_config)
     for source, field in (
@@ -87,7 +137,13 @@ def classify(engine, base_search, default_config, default_instructions, product,
     bounded = compact(product, policy.get("prompt_cap"))
     original = product.evidence if bounded is not product else None
     engine.search = SearchPolicy(engine.catalog, base_search, policy, original) if policy else base_search
-    result, details = engine.classify(bounded)
+    model = engine.model
+    if policy.get("option_replacements") or policy.get("answer_prefix"):
+        engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""))
+    try:
+        result, details = engine.classify(bounded)
+    finally:
+        engine.model = model
     status, leaf = predicted(result)
     if policy.get("consensus") and leaf is not None and len(details["candidates"]) > 1:
         reverse = list(reversed(details["candidates"]))

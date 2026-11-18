@@ -1,0 +1,52 @@
+{
+  "id": "teacher-review-20261118-03",
+  "round": 3,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "A response-token effect causes the ninth-option collapse. Replacing I with M should reduce the effect without changing shortlisted leaves.",
+  "reference": {
+    "title_weight": 1.15,
+    "window": 12,
+    "pool_limit": 40
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "window": 12,
+    "pool_limit": 40,
+    "option_replacements": {
+      "I": "M"
+    }
+  },
+  "synthetic": "development",
+  "audit": "development",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-03.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1214988.1016195"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T02:53:13.359944+00:00",
+  "status": "completed",
+  "elapsed_seconds": 882.677,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T03:07:56.067111+00:00"
+}

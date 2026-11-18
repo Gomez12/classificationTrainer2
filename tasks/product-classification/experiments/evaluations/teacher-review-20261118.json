@@ -1,0 +1,299 @@
+{
+  "session": "teacher-review-20261118",
+  "mode": "teacher_review",
+  "status": "awaiting_teacher_review",
+  "phase": "Teacher reviewed run 3 and selected run 4",
+  "started_at": "2026-11-18T02:20:37.248740+00:00",
+  "updated_at": "2026-11-18T03:09:43.325413+00:00",
+  "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "Expose more product families by preferring at most two candidates per family in the eight-place shortlist.",
+      "status": "measured",
+      "started_at": "2026-11-18T02:20:37.531478+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4
+          },
+          "extra": {
+            "cases": 316,
+            "classified": 118,
+            "needs_review": 198
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.3396979793906212
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 23,
+            "eligible": 24,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 14,
+            "classified": 9,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 15,
+            "classified": 13,
+            "compatible": 8,
+            "different_type": 5
+          },
+          "extra": {
+            "cases": 316,
+            "needs_review": 147,
+            "classified": 169
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.1193823750363663
+        }
+      },
+      "updated_at": "2026-11-18T02:35:17.286017+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1549500416,
+      "device": "mps",
+      "finished_at": "2026-11-18T02:35:17.285992+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "siblings": 2
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 881.362,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-01.jsonl",
+        "sha256": "0f366f89079706500be6737ee26a2c73f001fa36e328d20de533b48e2f14a5c6"
+      },
+      "decision": "Reject the per-family limit and keep the prior retrieval policy",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T02:36:42.948322+00:00",
+        "assessment": "The exact synthetic score fell from 9/24 to 7/24 and exact-leaf shortlist recall fell from 17/24 to 14/24. Supplier type matches rose from 7/28 to 8/28 alongside an increase in different product types from 4 to 5. FFP2 mask and ABS safety helmet both retained the correct first-ranked leaf but shifted to abstention. The work-trouser type rule also treated an ordinary trousers leaf as a different type, so the audit remains a broad and imperfect check.",
+        "next_experiment": "Keep the same ranking pool and first eight options. Increase the shortlist capacity to twelve and measure whether four extra options recover exact leaves without weakening correct choices.",
+        "examples": [
+          "SYN-DEVELOPMENT-0001",
+          "SYN-DEVELOPMENT-0020",
+          "SYN-DEVELOPMENT-0016"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "Four additional shortlist places recover exact-level leaves while preserving the first eight ranked options.",
+      "status": "measured",
+      "started_at": "2026-11-18T02:36:43.224450+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "classified": 14,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 9,
+            "shortlist_hits": 17,
+            "needs_review": 18,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 7,
+            "different_type": 4
+          },
+          "extra": {
+            "cases": 170,
+            "needs_review": 109,
+            "classified": 61
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.4650410414906219
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 6,
+            "eligible": 24,
+            "eligible_classified": 20,
+            "correct": 3,
+            "shortlist_hits": 17,
+            "classified": 26,
+            "ambiguous": 8,
+            "appropriate_abstentions": 2
+          },
+          "audit": {
+            "cases": 28,
+            "classified": 19,
+            "compatible": 6,
+            "different_type": 13,
+            "needs_review": 9
+          },
+          "extra": {
+            "cases": 170,
+            "classified": 116,
+            "needs_review": 54
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.4673786665080115
+        }
+      },
+      "updated_at": "2026-11-18T02:51:24.127541+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2115207168,
+      "device": "mps",
+      "finished_at": "2026-11-18T02:51:24.127531+00:00",
+      "reference": {
+        "title_weight": 1.15
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 882.956,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-02.jsonl",
+        "sha256": "56d26a45310bccb1b2005ca7cc25808954bb050d310b656f04aa4b1c3ab19e04"
+      },
+      "decision": "Reject direct twelve-option scoring and isolate the ninth answer token",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T02:53:13.207614+00:00",
+        "assessment": "Twelve options retained shortlist recall at 17/24 but reduced exact matches from 9/24 to 3/24. The supplier type audit recorded 13 different product types instead of 4. The ninth choice was issued 22 of 26 times on the synthetic examples and 14 of 19 times in the supplier audit. A blind riveting tool was assigned a battery accessory and a lifting sling was assigned crane connection hardware.",
+        "next_experiment": "Compare two identical twelve-option shortlists and change only the displayed ninth answer token from I to M. The reference recreates the failing twelve-option configuration, with the eight-option solution retained as the practical baseline.",
+        "examples": [
+          "SYN-DEVELOPMENT-0008",
+          "SYN-DEVELOPMENT-0015",
+          "SYN-DEVELOPMENT-0020"
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "A response-token effect causes the ninth-option collapse. Replacing I with M should reduce the effect without changing shortlisted leaves.",
+      "status": "measured",
+      "started_at": "2026-11-18T02:53:13.497590+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 6,
+            "eligible": 24,
+            "eligible_classified": 20,
+            "correct": 3,
+            "shortlist_hits": 17,
+            "classified": 26,
+            "ambiguous": 8,
+            "appropriate_abstentions": 2
+          },
+          "audit": {
+            "cases": 28,
+            "classified": 19,
+            "compatible": 6,
+            "different_type": 13,
+            "needs_review": 9
+          },
+          "extra": {
+            "cases": 87,
+            "classified": 36,
+            "needs_review": 51
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.2747158540878445
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 32,
+            "needs_review": 20,
+            "eligible": 24,
+            "eligible_classified": 8,
+            "correct": 3,
+            "shortlist_hits": 17,
+            "classified": 12,
+            "ambiguous": 8,
+            "appropriate_abstentions": 4
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 16,
+            "classified": 12,
+            "compatible": 7,
+            "different_type": 5
+          },
+          "extra": {
+            "cases": 87,
+            "classified": 29,
+            "needs_review": 58
+          },
+          "robustness": {},
+          "median_latency_seconds": 4.827189250150695
+        }
+      },
+      "updated_at": "2026-11-18T03:07:54.826511+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1865449472,
+      "device": "mps",
+      "finished_at": "2026-11-18T03:07:54.826498+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "window": 12,
+        "pool_limit": 40,
+        "option_replacements": {
+          "I": "M"
+        }
+      },
+      "synthetic": "development",
+      "audit": "development",
+      "runtime_seconds": 882.677,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-03.jsonl",
+        "sha256": "0e92452c771a8afe2349b890b74a709852d231e560510da9d5348cfd2eba6b97"
+      },
+      "decision": "Keep the token effect as a diagnostic finding and test an explicit answer context",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T03:09:43.323481+00:00",
+        "assessment": "Replacing I with M left exact synthetic accuracy at 3/24. Incompatible supplier outputs fell from 13 to 5 while compatible outputs rose from 6 to 7. Preference shifted to the tenth token J, issued 8 times on the synthetic set, so replacing I alone does not resolve the dependence on answer tokens. The cable reel moved from reel components to a four-jaw chuck.",
+        "next_experiment": "Test the same twelve candidates and their original letters with a prefilled Option: answer context. The reference excludes that prefix, isolating the effect of the assistant answer context.",
+        "examples": [
+          "SYN-DEVELOPMENT-0012",
+          "SYN-DEVELOPMENT-0016",
+          "SYN-DEVELOPMENT-0025"
+        ]
+      }
+    }
+  ],
+  "budget_seconds": 18000,
+  "iteration_seconds": 900
+}
