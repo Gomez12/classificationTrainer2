@@ -5,6 +5,7 @@ from dataclasses import replace
 from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+import re
 from time import perf_counter
 from unicodedata import normalize
 
@@ -166,6 +167,11 @@ def explicit_product_names(product):
             yield value
 
 
+def product_name_words(product):
+    return {word for value in explicit_product_names(product) for word in evidence_terms(leaf_head(value))
+            if len(word) >= 4}
+
+
 def name_languages(catalog, product):
     target = product.language.casefold().split("-", 1)[0]
     preferred = [language for language in catalog.languages if language.casefold().split("-", 1)[0] == target]
@@ -174,10 +180,7 @@ def name_languages(catalog, product):
 
 def name_supported_candidates(catalog, product, candidates):
     """Use named product evidence to spot contradictory choices on the same shortlist."""
-    name_words = {
-        word for value in explicit_product_names(product) for word in evidence_terms(leaf_head(value))
-        if len(word) >= 4
-    }
+    name_words = product_name_words(product)
     if not name_words:
         return []
     languages = name_languages(catalog, product)
@@ -218,6 +221,55 @@ def exact_name_recovery(catalog, product, supported):
     return leaf if leaf in supported else None
 
 
+MATERIAL_PATTERNS = {
+    material: re.compile(r"\b(?:" + terms + r")\b", re.IGNORECASE)
+    for material, terms in {
+        "wood": "hout|houten|wood|wooden|holz|bois",
+        "aluminium": "aluminium|aluminum",
+        "plastic": "kunststof|plastic|kunststoff|plastique",
+        "brass": "messing|brass|laiton",
+        "rubber": "rubber|gummi|caoutchouc",
+        "stainless_steel": "rvs|roestvast staal|roestvrij staal|stainless steel|edelstahl|acier inoxydable",
+    }.items()
+}
+MATERIAL_UNCERTAINTY = re.compile(
+    r"\b(?:geen|niet|onbekend|onduidelijk|zonder|not|no|without|unknown|unclear|kein|ohne|unbekannt|sans|inconnu)\b",
+    re.IGNORECASE,
+)
+
+
+def material_values(text):
+    return {material for material, pattern in MATERIAL_PATTERNS.items() if pattern.search(text)}
+
+
+def material_supported_candidates(catalog, product, candidates):
+    """Restrict a retry to one type and material pair supported by explicit evidence."""
+    attributes, descriptions = [], []
+    for chunk in product.evidence.split(" | "):
+        field, separator, value = chunk.partition(": ")
+        if not separator:
+            continue
+        field = field.casefold()
+        if field in {"material", "materiaal", "werkstoff", "matière"}:
+            attributes.append(value)
+        elif field in {"description", "omschrijving", "beschreibung"}:
+            descriptions.append(value)
+    explicit = " ".join(attributes or descriptions)
+    materials = material_values(explicit)
+    names = product_name_words(product)
+    if len(materials) != 1 or not names or MATERIAL_UNCERTAINTY.search(explicit):
+        return []
+    matches = []
+    languages = name_languages(catalog, product)
+    for path in candidates:
+        for language in languages:
+            head, separator, modifier = catalog.nodes[path].get(language, "").partition(",")
+            if separator and names.issubset(evidence_terms(leaf_head(head))) and material_values(modifier) == materials:
+                matches.append(path)
+                break
+    return matches if len(matches) == 1 else []
+
+
 class ShortlistFilter:
     def __init__(self, search, candidates):
         self.search = search
@@ -251,9 +303,15 @@ def classify(engine, base_search, default_config, default_instructions, product,
     finally:
         engine.model = model
     status, leaf = predicted(result)
-    if policy.get("recheck_named_abstention") and status == "needs_review":
-        supported = name_supported_candidates(engine.catalog, product, details["candidates"])
-        if 2 <= len(supported) < len(details["candidates"]):
+    if status == "needs_review" and (policy.get("recheck_named_abstention") or policy.get("recheck_material")):
+        supported = []
+        if policy.get("recheck_material"):
+            supported = material_supported_candidates(engine.catalog, product, details["candidates"])
+        elif policy.get("recheck_named_abstention"):
+            supported = name_supported_candidates(engine.catalog, product, details["candidates"])
+            if len(supported) < 2:
+                supported = []
+        if supported and len(supported) < len(details["candidates"]):
             search = engine.search
             engine.search = ShortlistFilter(search, supported)
             engine.model = scorer

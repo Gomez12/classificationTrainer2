@@ -2,9 +2,9 @@
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 11 and selected restricted reranking",
+  "phase": "Teacher reviewed run 14 and selected the next hypothesis",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T05:19:31.046736+00:00",
+  "updated_at": "2026-11-18T06:09:33.008847+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -1037,6 +1037,298 @@
           "SYN-NAMED-04",
           "SYN-NAMED-05",
           "SYN-NAMED-11"
+        ]
+      }
+    },
+    {
+      "round": 12,
+      "hypothesis": "Rechecking abstentions using a smaller subset supported by the explicit name improves exact coverage without forcing ambiguous assignments.",
+      "status": "measured",
+      "started_at": "2026-11-18T05:19:31.391026+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 8,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 12,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 193,
+            "needs_review": 124,
+            "classified": 69
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.412522958009504
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 11,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 17,
+            "classified": 11,
+            "compatible": 9,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 193,
+            "classified": 101,
+            "needs_review": 92
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.083825791021809
+        }
+      },
+      "updated_at": "2026-11-18T05:34:12.849063+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1855897600,
+      "device": "mps",
+      "finished_at": "2026-11-18T05:34:12.849037+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_named_abstention": true
+      },
+      "synthetic": "named",
+      "audit": "development",
+      "runtime_seconds": 882.932,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-12.jsonl",
+        "sha256": "ca8f2210c2076f9d9bf16a3793373b2cd54b3d8001dce6185e8a89c6b0ab2f84"
+      },
+      "decision": "Reject broad name-only retries",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T05:37:08.432098+00:00",
+        "assessment": "Three extra issued synthetic labels were all wrong. Overall exact remained 4/14 and appropriate abstention 5/6. The development supplier audit gained one matching broad type (8 to 9), with two different types in each arm.",
+        "next_experiment": "Retry only with a unique product-type and explicit material match in the shortlist.",
+        "examples": [
+          "SYN-NAMED-02: the wood folding ruler was assigned aluminium.",
+          "SYN-NAMED-03: French folding ruler was assigned a folding bicycle.",
+          "SYN-NAMED-05: brass doorstop was assigned a rubber bumper."
+        ]
+      }
+    },
+    {
+      "round": 13,
+      "hypothesis": "A retry constrained to a unique product type and unambiguous explicit material can recover an exact result without the name-only retry regression.",
+      "status": "measured",
+      "started_at": "2026-11-18T05:37:08.704666+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 8,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 12,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 242,
+            "classified": 80,
+            "needs_review": 162
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.5204758543986827
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 11,
+            "needs_review": 10,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 242,
+            "classified": 122,
+            "needs_review": 120
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.841967645450495
+        }
+      },
+      "updated_at": "2026-11-18T05:51:47.861128+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1909964800,
+      "device": "mps",
+      "finished_at": "2026-11-18T05:51:47.861082+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true
+      },
+      "synthetic": "named",
+      "audit": "development",
+      "runtime_seconds": 880.691,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-13.jsonl",
+        "sha256": "b2b987d08e7fc3e5ebae5293544fa1ab14badf7237bc018fd34d7be564a0c586"
+      },
+      "decision": "Keep the unique material retry as an experimental candidate",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T05:53:19.593430+00:00",
+        "assessment": "The material constraint added two exact valid leaves, moving from 4 to 6 of 14 eligible synthetic items, and left all 28 audited supplier decisions unchanged (8 compatible, 2 different types when classified). Both arms abstained on 5 of 6 deliberately ambiguous synthetics.",
+        "next_experiment": "Freeze a fresh material test set with unrelated catalog families, structured and free-text materials, and challenges where material describes accessories, packaging or compatible surfaces.",
+        "examples": [
+          "SYN-NAMED-02: wood folding ruler changed from review to the exact wood leaf.",
+          "SYN-NAMED-04: doorstop changed from review to the exact stainless-steel leaf.",
+          "SYN-NAMED-03: French folding rule still required review."
+        ]
+      }
+    },
+    {
+      "round": 14,
+      "hypothesis": "The unique material retry generalizes to other product families without labeling descriptions where the named material belongs to a different object.",
+      "status": "measured",
+      "started_at": "2026-11-18T05:53:19.919109+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 6,
+            "shortlist_hits": 13,
+            "needs_review": 11,
+            "ambiguous": 6,
+            "appropriate_abstentions": 4
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 216,
+            "needs_review": 146,
+            "classified": 70
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.2304263750556856
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 13,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "needs_review": 7,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 216,
+            "needs_review": 108,
+            "classified": 108
+          },
+          "robustness": {},
+          "median_latency_seconds": 3.087652145884931
+        }
+      },
+      "updated_at": "2026-11-18T06:07:59.228117+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1776451584,
+      "device": "mps",
+      "finished_at": "2026-11-18T06:07:59.228103+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true
+      },
+      "synthetic": "material",
+      "audit": "holdout",
+      "runtime_seconds": 880.81,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-14.jsonl",
+        "sha256": "3e05a147f1672b03561b5540a1dda57a874457e7cc7056ad9fa98b8a16da7ccb"
+      },
+      "decision": "Reject unrestricted free-text material as release behavior",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T06:09:33.008464+00:00",
+        "assessment": "The material retry increased exact matches from 6 to 8 of 14 and kept the supplier audit at 8 matching and zero different types on 22, but introduced a wrong issued leaf on an eligible example and reduced appropriate synthetic abstention from 4 to 3 of 6.",
+        "next_experiment": "Compare the current retry against a variant requiring a dedicated material field or a direct composition cue, with packaging and related-object clauses excluded.",
+        "examples": [
+          "SYN-MAT-02: plastic constituent of the dowel was correctly recovered.",
+          "SYN-MAT-04: the dedicated stainless-steel material field recovered the exact pipe connector.",
+          "SYN-MAT-14: the steel dowel was classified as plastic because of its pouch.",
+          "SYN-MAT-17: brass described an accessory, but was assigned to the clamp body."
         ]
       }
     }

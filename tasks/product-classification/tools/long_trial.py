@@ -152,7 +152,12 @@ def main():
     synthetic = spec.get("synthetic", "confirmation" if index == 19 else "development" if index < 19 else None)
     audit_split = spec.get("audit", "holdout" if index == 20 else "development" if index != 19 else None)
     if synthetic:
-        name = {"confirmation": "confirmation-v1.jsonl", "development": "v1.jsonl", "named": "named-v1.jsonl"}[synthetic]
+        name = {
+            "confirmation": "confirmation-v1.jsonl",
+            "development": "v1.jsonl",
+            "named": "named-v1.jsonl",
+            "material": "material-v1.jsonl",
+        }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
