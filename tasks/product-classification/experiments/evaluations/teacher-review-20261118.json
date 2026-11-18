@@ -2,9 +2,9 @@
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 16 and selected the next hypothesis",
+  "phase": "Teacher reviewed run 17 and selected the next hypothesis",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T06:40:38.146354+00:00",
+  "updated_at": "2026-11-18T06:44:30.020406+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -1525,6 +1525,96 @@
           "SYN-NAMED-02 recovered the wooden folding ruler.",
           "SYN-NAMED-04 recovered the stainless-steel doorstop.",
           "The prior material run had two remaining unsupported initial classifications on SYN-MAT-15 and SYN-MAT-16."
+        ]
+      }
+    },
+    {
+      "round": 17,
+      "hypothesis": "Applying the unrelated-object material check to the issued leaf improves abstention on material stress cases without losing correct issued labels.",
+      "status": "partial",
+      "started_at": "2026-11-18T06:40:38.426530+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 11,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "needs_review": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 4
+          },
+          "audit": {
+            "cases": 3,
+            "needs_review": 3
+          },
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.497038875008002
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "needs_review": 11,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6
+          },
+          "audit": {
+            "cases": 3,
+            "needs_review": 3
+          },
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "median_latency_seconds": 1.4662070830818266
+        }
+      },
+      "updated_at": "2026-11-18T06:42:03.675603+00:00",
+      "phase": "Paired review of broad product types",
+      "peak_process_rss_bytes": 1614594048,
+      "device": "mps",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true,
+        "guard_incidental_material": true
+      },
+      "synthetic": "material",
+      "audit": "development",
+      "runtime_seconds": 86.576,
+      "journal_status": "failed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-17.jsonl",
+        "sha256": "57f28a585ddec61dbd9067c2f8d28a8acd401f60bc7697e95cb544a2768e6ed7"
+      },
+      "decision": "Keep the complete synthetic measurements and rerun the incomplete comparison",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T06:44:30.020031+00:00",
+        "assessment": "The completed synthetic sample retained 8 of 14 exact leaves and improved appropriate abstentions from 4 to 6 of 6. A new dashboard formatter mishandled omitted zero counters, raising KeyError during the supplier audit. Only a partial supplier sample was recorded.",
+        "next_experiment": "Rerun the same paired experiment after fixing and checking zero-count display. Require the full 28-item supplier audit before interpreting supplier impact.",
+        "examples": [
+          "SYN-MAT-15 changed from an incorrect wood assignment to review.",
+          "SYN-MAT-16 changed from an incorrect plastic assignment to review.",
+          "SYN-MAT-02 and SYN-MAT-04 kept their correct recovery."
         ]
       }
     }

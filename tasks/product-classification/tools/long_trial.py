@@ -33,8 +33,8 @@ SYNTHETIC = TASK / "datasets/checkdata/goldensynthetic"
 def paired_counts(before, after, count, total):
     if total not in after or not after[total]:
         return "—"
-    old = f"{before[count]}/{before[total]}" if before.get(total) else "—"
-    return f"{old} → {after[count]}/{after[total]}"
+    old = f"{before.get(count, 0)}/{before[total]}" if before.get(total) else "—"
+    return f"{old} → {after.get(count, 0)}/{after[total]}"
 
 
 def page(report, session, active=None):
