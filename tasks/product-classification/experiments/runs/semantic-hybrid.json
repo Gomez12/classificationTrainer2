@@ -1,0 +1,49 @@
+{
+  "id": "semantic-hybrid",
+  "hypothesis": "A concise choice prompt and a lexical prior improve reranking without accepting arbitrary model IDs.",
+  "method": "semantic-hybrid",
+  "configuration_version": "1.1.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": null,
+  "command": [
+    "{python}",
+    "tools/evaluate.py",
+    "semantic-hybrid",
+    "--output",
+    "experiments/evaluations/semantic-hybrid.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+  ],
+  "session_id": "bootstrap",
+  "framework_version": "2.0.0",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "started_at": "2026-11-17T23:59:56.841268+00:00",
+  "status": "completed",
+  "elapsed_seconds": 36.901,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T00:00:33.743398+00:00",
+  "conclusion": "The compact prompt abstained on all 32 cases at the tested setting. It was rejected for zero coverage.",
+  "compared_to": "semantic-fuzzy",
+  "reproduction_configuration": "experiments/configs/semantic-hybrid.json",
+  "outcome": "regressed",
+  "result": "experiments/evaluations/semantic-hybrid.json"
+}

@@ -1,0 +1,40 @@
+# Multilingual Product Classification
+
+[Task definition](TASK_SPEC.md) · [Persistent state](TASK_STATE.json) · [Candidate runtime](deliverables/agenttrained/README.md) · [Pi-agent integration](deliverables/Cliscript/README.md) · [Current State](deliverables/CurrentState/index.html)
+
+The current candidate targets the EZ-base catalog in Dutch, German, English and French. Inputs and protected labels are local and ignored by Git. Bootstrap ran with no files supplied in either input directory.
+
+## Start or resume
+
+From the repository root, create a Python 3.11 environment and install the runtime lockfile. Choose the source bundle or extract its tagged version. Provision the model through its own fetcher for reproducibility.
+
+```sh
+uv venv --python 3.11 .venv
+uv pip sync --python .venv/bin/python tasks/product-classification/deliverables/agenttrained/requirements.lock.txt
+task=tasks/product-classification
+bundle="$task/deliverables/agenttrained"
+model="$PWD/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+.venv/bin/python "$bundle/model/fetch.py" "$model"
+.venv/bin/python -m framework prepare product-classification
+.venv/bin/python "$task/tools/catalog.py"
+.venv/bin/python "$bundle/classify.py" --model-dir "$model" --input "$bundle/examples/synthetic-products.json"
+```
+
+Compare the catalog refresh with the snapshot pinned by the candidate. The refresh stores a versioned catalog under `references/catalogs`. It checks all four publisher workbooks and never rewrites the deployed bundle. Keep the reported workbook hashes and review catalog compatibility before creating a new candidate. The normalized snapshot is retained in Git for local reproducibility. No redistribution license was found in the workbook metadata.
+
+## Experiments and evaluation
+
+The bootstrap run definitions and journals live under `experiments/configs` and `experiments/runs`. The independent synthetic development and confirmation suites are built from the reviewed TSV sources. The saved training run used a rank-8 LoRA on two projections in layer 22, with seed 14027 and 24 optimizer steps. Calibration was investigated with decision-margin ablations. Scores remain uncalibrated.
+
+Use a new run ID and unique output path for a new experiment. Keep the same session ID across runs within a session. The original semantic fusion development run used a margin of 0.5. Its recorded ablation at 1.0 informed the frozen confirmation candidate. Change the policy in a separate experimental bundle to rerun earlier thresholds. The CLI and configuration entry points are documented in the [framework workflow](../../framework/methodology/WORKFLOW.md).
+
+```sh
+.venv/bin/python "$task/tools/evaluate.py" semantic-fusion --model-dir "$model" \
+  --dataset "$task/datasets/checkdata/goldensynthetic/confirmation-v1.jsonl" \
+  --output "$PWD/.artifacts/reproduced-confirmation.json"
+.venv/bin/python "$task/tools/report.py"
+```
+
+For protected evaluation, put independently reviewed examples in `datasets/checkdata/golden/verified.jsonl` and invoke the evaluator with `--split protected --dataset PATH`. Each row needs `id`, `group`, `evidence_key`, `label_status` set to `verified`, reviewer and source information in `provenance`, `expected` as the full catalog path or null if the reviewer confirms abstention, `language`, `completeness` and raw product `input`. Save protected report output under `.artifacts` for private evaluation. All borderline labels need separate review. Audit translations and equivalence groups before training. The current synthetic corpora were authored independently of any actual products.
+
+Candidate status and the release decision are recorded with the bundle manifest. The generic release manager was tested with a two-release install, promotion and rollback fixture. A task-specific stable pointer will be created only after that task's release gates pass.

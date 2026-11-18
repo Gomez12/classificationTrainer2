@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+bundle=${AGENTTRAINED_BUNDLE:-"$script_dir/../agenttrained"}
+python=${AGENTTRAINED_PYTHON:-python3}
+exec "$python" "$bundle/classify.py" "$@"

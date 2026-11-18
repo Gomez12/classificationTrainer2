@@ -1,0 +1,51 @@
+{
+  "id": "lora",
+  "hypothesis": "A two-projection rank-8 adapter can transfer supervised choice behavior from disjoint synthetic categories.",
+  "method": "lora",
+  "configuration_version": "1.0.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": 14027,
+  "command": [
+    "{python}",
+    "tools/train.py",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--output",
+    "experiments/checkpoints/lora-r8",
+    "--steps",
+    "24"
+  ],
+  "session_id": "bootstrap",
+  "framework_version": "2.0.0",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "started_at": "2026-11-17T23:57:25.357977+00:00",
+  "status": "completed",
+  "elapsed_seconds": 41.693,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-17T23:58:07.052777+00:00",
+  "conclusion": "Completed 24 supervised AdamW updates and saved four rank-8 checkpoints. The final checkpoint is archived.",
+  "compared_to": "semantic-fuzzy",
+  "reproduction_configuration": "experiments/configs/lora.json",
+  "outcome": "measured",
+  "result": "experiments/artifacts/lora-r8/progress.json",
+  "checkpoints": "experiments/artifacts/lora-r8/manifest.json"
+}

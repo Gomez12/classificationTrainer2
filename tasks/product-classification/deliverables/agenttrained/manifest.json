@@ -1,0 +1,341 @@
+{
+  "release_id": "v0.1.0-rc.1",
+  "task_id": "product-classification",
+  "task_version": "1.0.0",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "path": "resources/ezbase-2c326a7942e50dfe69df.json.gz",
+    "sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "command": [
+    "python",
+    "classify.py"
+  ],
+  "status": "candidate",
+  "framework_contract": "1.0",
+  "sealed_at": "2026-11-18T00:12:03.990041+00:00",
+  "dependencies": {
+    "python": "3.11",
+    "lock": "requirements.lock.txt"
+  },
+  "contracts": {
+    "input": "README.md#data-contracts",
+    "result_schema": "schemas/product-result.schema.json"
+  },
+  "runtime": {
+    "entrypoint": "classify.py",
+    "policy": "resources/policy.json",
+    "instructions": "instructions/classify.md"
+  },
+  "evaluation": {
+    "phase": "synthetic-confirmation",
+    "reference": "../../experiments/evaluations/semantic-fusion-confirmation.json",
+    "sha256": "604da4ccb64a7fa6f9dee3b6b7ace74c9d7a822a90c3efc98fff6e7a1711a5f9",
+    "metrics": {
+      "cases": 20,
+      "level4_exact_match": {
+        "count": 5,
+        "n": 6,
+        "rate": 0.8333333333333334,
+        "wilson95": [
+          0.43649717781352987,
+          0.9699466302516935
+        ]
+      },
+      "coverage": {
+        "count": 6,
+        "n": 14,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.21380798904474121,
+          0.6740935542034926
+        ]
+      },
+      "overall_correct": {
+        "count": 5,
+        "n": 14,
+        "rate": 0.35714285714285715,
+        "wilson95": [
+          0.1634473175355414,
+          0.612355768960926
+        ]
+      },
+      "appropriate_abstention": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.18761630648265054,
+          0.8123836935173494
+        ]
+      },
+      "invalid_classification": {
+        "count": 0,
+        "n": 9,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2991450484195441
+        ]
+      },
+      "schema_valid": {
+        "count": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson95": [
+          0.8388748419471806,
+          1.0
+        ]
+      },
+      "top_k_recall": {
+        "count": 12,
+        "n": 14,
+        "rate": 0.8571428571428571,
+        "wilson95": [
+          0.6005862050302965,
+          0.9599060787285351
+        ]
+      },
+      "hierarchical_accuracy": {
+        "1": {
+          "count": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        },
+        "2": {
+          "count": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        },
+        "3": {
+          "count": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        },
+        "4": {
+          "count": 5,
+          "n": 6,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        }
+      },
+      "statuses": {
+        "needs_review": 11,
+        "classified": 9
+      }
+    }
+  },
+  "artifact_origins": {
+    "resources/ezbase-2c326a7942e50dfe69df.json.gz": "Normalized from the four recorded EZ-base workbooks"
+  },
+  "framework_version": "2.0.0",
+  "artifacts": {
+    "README.md": {
+      "sha256": "2ac8932a733eca22bf4346c20112188e41f34679fb41f18a47f0c5a8ac135619",
+      "id": "sha256:2ac8932a733eca22bf4346c20112188e41f34679fb41f18a47f0c5a8ac135619",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "README.md"
+    },
+    "classify.py": {
+      "sha256": "c6d40296ffaf0bd90a4f8bafcb56b0fde398cf4e3c32e6848ffd3de2130f25b6",
+      "id": "sha256:c6d40296ffaf0bd90a4f8bafcb56b0fde398cf4e3c32e6848ffd3de2130f25b6",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "classify.py"
+    },
+    "examples/synthetic-products.json": {
+      "sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "id": "sha256:b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "examples/synthetic-products.json"
+    },
+    "instructions/classify.md": {
+      "sha256": "b0ecc2a6b89a5089674961f61ef0124be12ac9628cc3ae5532bc532c5d876599",
+      "id": "sha256:b0ecc2a6b89a5089674961f61ef0124be12ac9628cc3ae5532bc532c5d876599",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "instructions/classify.md"
+    },
+    "instructions/compare.md": {
+      "sha256": "018e91a60a56361dd806bbaf88654d27cdd671d952e8a26bf1feee51b2e707aa",
+      "id": "sha256:018e91a60a56361dd806bbaf88654d27cdd671d952e8a26bf1feee51b2e707aa",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "instructions/compare.md"
+    },
+    "model/fetch.py": {
+      "sha256": "9a4be6fb6cf157a0b103c06dc4973a653ee066eedfc6e46a0fff5bd62e4e057b",
+      "id": "sha256:9a4be6fb6cf157a0b103c06dc4973a653ee066eedfc6e46a0fff5bd62e4e057b",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "model/fetch.py"
+    },
+    "model/reference.json": {
+      "sha256": "a5920a184d96e712b8928668ee27c81ef89a4cfdb96f69710c1d48023558957c",
+      "id": "sha256:a5920a184d96e712b8928668ee27c81ef89a4cfdb96f69710c1d48023558957c",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "model/reference.json"
+    },
+    "requirements.lock.txt": {
+      "sha256": "6f33faebc1576546dae0041e4ce43b55147452763238cc6c5db4a6de743015b4",
+      "id": "sha256:6f33faebc1576546dae0041e4ce43b55147452763238cc6c5db4a6de743015b4",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "requirements.lock.txt"
+    },
+    "resources/ezbase-2c326a7942e50dfe69df.json.gz": {
+      "sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "id": "sha256:6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "version": "v0.1.0-rc.1",
+      "origin": "Normalized from the four recorded EZ-base workbooks",
+      "release": "v0.1.0-rc.1",
+      "location": "resources/ezbase-2c326a7942e50dfe69df.json.gz"
+    },
+    "resources/ezbase-2c326a7942e50dfe69df.source.json": {
+      "sha256": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "id": "sha256:68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "resources/ezbase-2c326a7942e50dfe69df.source.json"
+    },
+    "resources/policy.json": {
+      "sha256": "a564202e4e086f56eaf705f81ff2e92aebd4bc2ecba3e369ceedbb334a8c8c4a",
+      "id": "sha256:a564202e4e086f56eaf705f81ff2e92aebd4bc2ecba3e369ceedbb334a8c8c4a",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "resources/policy.json"
+    },
+    "runtime/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/__init__.py"
+    },
+    "runtime/archives.py": {
+      "sha256": "7e9d81eb1a616eaa10a48bcec5d755df4ecdfdfa9286af38214931d78d8f2366",
+      "id": "sha256:7e9d81eb1a616eaa10a48bcec5d755df4ecdfdfa9286af38214931d78d8f2366",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/archives.py"
+    },
+    "runtime/catalog.py": {
+      "sha256": "9d58572587f646f80c7dc6ad2c579945f060d662291e0dea1136a45248cc07b6",
+      "id": "sha256:9d58572587f646f80c7dc6ad2c579945f060d662291e0dea1136a45248cc07b6",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/catalog.py"
+    },
+    "runtime/classifier.py": {
+      "sha256": "8c7b3af63b0e9d94f3dc851ff2649c822034f9847ff9c1e2e07b9e7e71e5b539",
+      "id": "sha256:8c7b3af63b0e9d94f3dc851ff2649c822034f9847ff9c1e2e07b9e7e71e5b539",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/classifier.py"
+    },
+    "runtime/cli.py": {
+      "sha256": "6a55e627164e39e06e989f719291f37b3cd828eaff33cf3ebfa0b8a395d115b7",
+      "id": "sha256:6a55e627164e39e06e989f719291f37b3cd828eaff33cf3ebfa0b8a395d115b7",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/cli.py"
+    },
+    "runtime/ingest.py": {
+      "sha256": "75a3284022a149344207039127b14d1dd99fcb8d4cc40bc71eac56c7cdf970d7",
+      "id": "sha256:75a3284022a149344207039127b14d1dd99fcb8d4cc40bc71eac56c7cdf970d7",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/ingest.py"
+    },
+    "runtime/retrieval.py": {
+      "sha256": "92ad33858d7191913fa3a067a4f945d680666cbc3bdf6164cd540dea3818a0f9",
+      "id": "sha256:92ad33858d7191913fa3a067a4f945d680666cbc3bdf6164cd540dea3818a0f9",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/retrieval.py"
+    },
+    "runtime/semantic.py": {
+      "sha256": "29b31827bff9530f55d2e5550b1689968f849b808226ac9b6cae60af67f7f078",
+      "id": "sha256:29b31827bff9530f55d2e5550b1689968f849b808226ac9b6cae60af67f7f078",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "runtime/semantic.py"
+    },
+    "schemas/product-result.schema.json": {
+      "sha256": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+      "id": "sha256:5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "schemas/product-result.schema.json"
+    },
+    "tests/test_bundle.py": {
+      "sha256": "953e262b0eb37bf137fccfe2cd43077dee49d8bf4ecc073e98b365dcd692131b",
+      "id": "sha256:953e262b0eb37bf137fccfe2cd43077dee49d8bf4ecc073e98b365dcd692131b",
+      "version": "v0.1.0-rc.1",
+      "origin": "release bundle",
+      "release": "v0.1.0-rc.1",
+      "location": "tests/test_bundle.py"
+    }
+  }
+}

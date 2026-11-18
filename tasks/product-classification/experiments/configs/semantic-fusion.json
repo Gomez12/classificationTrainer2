@@ -1,0 +1,37 @@
+{
+  "id": "semantic-fusion",
+  "hypothesis": "A lexical prior anchored on catalogue evidence and an evidence-scaled abstention offset can recover useful coverage while preserving semantic choice.",
+  "method": "semantic-fusion",
+  "configuration_version": "1.2.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": null,
+  "command": [
+    "{python}",
+    "tools/evaluate.py",
+    "semantic-fusion",
+    "--output",
+    "experiments/evaluations/semantic-fusion.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--policy",
+    "experiments/configs/fusion-development.policy.json"
+  ],
+  "policy_sha256": "f6c73e7a48d0df87a9aaf9f8b7638e6313a55eacf68557cbe636384098676902"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "semantic-fuzzy",
+  "hypothesis": "Constrained LFM3 reranking improves exact match and abstention versus fuzzy lexical ranking.",
+  "method": "semantic-fuzzy",
+  "configuration_version": "1.0.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": null,
+  "command": [
+    "{python}",
+    "tools/evaluate.py",
+    "semantic-fuzzy",
+    "--output",
+    "experiments/evaluations/semantic-fuzzy.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+  ],
+  "session_id": "bootstrap",
+  "framework_version": "2.0.0",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "started_at": "2026-11-17T23:56:34.433518+00:00",
+  "status": "completed",
+  "elapsed_seconds": 50.87,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-17T23:57:25.304504+00:00",
+  "conclusion": "LFM3 raised issued precision to 5 of 9 but tied overall exact-token correctness at 5 of 24.",
+  "compared_to": "fuzzy",
+  "reproduction_configuration": "experiments/configs/semantic-fuzzy.json",
+  "outcome": "measured",
+  "result": "experiments/evaluations/semantic-fuzzy.json"
+}

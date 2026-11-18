@@ -1,0 +1,49 @@
+{
+  "id": "semantic-fusion",
+  "hypothesis": "A lexical prior anchored on catalogue evidence and an evidence-scaled abstention offset can recover useful coverage while preserving semantic choice.",
+  "method": "semantic-fusion",
+  "configuration_version": "1.2.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": null,
+  "command": [
+    "{python}",
+    "tools/evaluate.py",
+    "semantic-fusion",
+    "--output",
+    "experiments/evaluations/semantic-fusion.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+  ],
+  "session_id": "bootstrap",
+  "framework_version": "2.0.0",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "started_at": "2026-11-18T00:01:17.010816+00:00",
+  "status": "completed",
+  "elapsed_seconds": 46.474,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T00:02:03.485877+00:00",
+  "conclusion": "The fused model got 9 of 24 eligible cases correct. A margin of 1.0 retained the 9 correct cases and cut unsupported classifications on development.",
+  "compared_to": "lexical-v2",
+  "reproduction_configuration": "experiments/configs/semantic-fusion.json",
+  "outcome": "measured",
+  "result": "experiments/evaluations/semantic-fusion.json"
+}

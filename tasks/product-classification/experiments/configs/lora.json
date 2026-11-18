@@ -1,0 +1,38 @@
+{
+  "id": "lora",
+  "hypothesis": "A two-projection rank-8 adapter can transfer supervised choice behavior from disjoint synthetic categories.",
+  "method": "lora",
+  "configuration_version": "1.0.0",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "development",
+      "version": "1.0.0",
+      "sha256": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd"
+    },
+    {
+      "split": "train",
+      "version": "1.0.0",
+      "sha256": "d914d4358f37f76cc0b563827099bf4a32be16923eb353d0380a183b444b9d76"
+    }
+  ],
+  "seed": 14027,
+  "command": [
+    "{python}",
+    "tools/train.py",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--output",
+    "experiments/checkpoints/lora-r8",
+    "--steps",
+    "24",
+    "--policy",
+    "experiments/configs/baseline.policy.json"
+  ],
+  "policy_sha256": "cd57cb2d3c5ee81ad2bf9841d38c3de7a97181e4e3dee56f872eaad8516b84a8"
+}

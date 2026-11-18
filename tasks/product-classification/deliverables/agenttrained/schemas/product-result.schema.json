@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agenttrained:product-classification:1.0.0",
+  "title": "AgentTrained product classification result",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "ReleaseVersion",
+    "SupplierId",
+    "ProductId",
+    "InputLanguage",
+    "Source",
+    "Classification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "SchemaVersion": {
+      "const": "1.0.0"
+    },
+    "ReleaseVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "SupplierId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ProductId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "InputLanguage": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "Source": {
+      "type": "object",
+      "required": [
+        "File",
+        "Locator"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "File": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Locator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Classification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ezbaseEntry"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "Classification": {
+        "contains": {
+          "properties": {
+            "Status": {
+              "enum": [
+                "classified",
+                "needs_review"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "ProductId": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "ezbaseEntry": {
+      "type": "object",
+      "required": [
+        "ClassificationSystem",
+        "ClassificationVersion",
+        "ModelVersion",
+        "Status",
+        "Confidence",
+        "EzBaseClassification",
+        "RequestedDescriptionLanguage",
+        "Reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ClassificationSystem": {
+          "const": "EZ-base"
+        },
+        "ClassificationVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ModelVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Status": {
+          "enum": [
+            "classified",
+            "needs_review",
+            "invalid_input",
+            "error"
+          ]
+        },
+        "Confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "EzBaseClassification": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "DescriptionLanguage",
+                "Classification1Description",
+                "Classification1Id",
+                "Classification2Description",
+                "Classification2Id",
+                "Classification3Description",
+                "Classification3Id",
+                "Classification4Description",
+                "Classification4Id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "DescriptionLanguage": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+                },
+                "Classification1Description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Classification1Id": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "Classification2Description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Classification2Id": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "Classification3Description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Classification3Id": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "Classification4Description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "Classification4Id": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "RequestedDescriptionLanguage": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+        },
+        "Reason": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "Code"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "Code": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "Status": {
+            "const": "classified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "EzBaseClassification": {
+            "type": "object"
+          },
+          "Reason": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "EzBaseClassification": {
+            "type": "null"
+          },
+          "Reason": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
