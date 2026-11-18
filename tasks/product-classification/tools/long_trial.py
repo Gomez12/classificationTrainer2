@@ -17,7 +17,7 @@ from title_trial import BUNDLE, PROTOTYPE, ROOT, TASK, compat, predicted, qualit
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
-from framework.reporting.html import render, table
+from framework.reporting.html import bullets, render, table
 from long_search import classify
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
@@ -30,6 +30,13 @@ HOLDOUT = PLANS / "holdout.tsv"
 SYNTHETIC = TASK / "datasets/checkdata/goldensynthetic"
 
 
+def paired_counts(before, after, count, total):
+    if total not in after or not after[total]:
+        return "—"
+    old = f"{before[count]}/{before[total]}" if before.get(total) else "—"
+    return f"{old} → {after[count]}/{after[total]}"
+
+
 def page(report, session, active=None):
     rounds = session["rounds"] + ([active] if active else [])
     interactive = session.get("mode") == "teacher_review"
@@ -39,15 +46,17 @@ def page(report, session, active=None):
     for item in rounds:
         metrics = item.get("metrics", {})
         before, after = metrics.get("reference", {}), metrics.get("challenger", {})
+        base_synthetic = before.get("synthetic", {})
         synthetic = after.get("synthetic", {})
         audit = after.get("audit", {})
         base_audit = before.get("audit", {})
         extra = after.get("extra", {})
         rows.append((
             item["round"], item["hypothesis"], item.get("status", "running"),
-            f"{synthetic.get('correct', 0)}/{synthetic.get('eligible', 0)}",
-            f"{base_audit.get('compatible', 0)} → {audit.get('compatible', 0)} / {audit.get('cases', 0)}",
-            f"{base_audit.get('different_type', 0)} → {audit.get('different_type', 0)}",
+            paired_counts(base_synthetic, synthetic, "correct", "eligible"),
+            paired_counts(base_synthetic, synthetic, "appropriate_abstentions", "ambiguous"),
+            paired_counts(base_audit, audit, "compatible", "cases"),
+            paired_counts(base_audit, audit, "different_type", "cases"),
             extra.get("cases", 0), item.get("decision", "Pending"),
         ))
     sections = [
@@ -58,7 +67,7 @@ def page(report, session, active=None):
             ("Current action", active.get("phase") if active else session.get("phase", "Preparing")),
             ("Recorded at (UTC)", active["updated_at"] if active else session["updated_at"]),
         ])),
-        ("Iteration results", table(("Run", "Hypothesis", "State", "Synthetic exact / eligible",
+        ("Iteration results", table(("Run", "Hypothesis", "State", "Synthetic exact / eligible", "Appropriate synthetic abstention",
                                      "Matching product types", "Different product types", "Extra records", "Decision"), rows)),
         ("Evidence", "<p>Only synthetic data have exact leaf labels. The supplier audit checks broad product type "
                      "against teacher-reviewed descriptions. Extra records measure output coverage only. "
@@ -80,6 +89,17 @@ def page(report, session, active=None):
             ])))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
+    summary = session.get("summary", {})
+    if summary:
+        sections.extend((name, bullets(summary[name])) for name in (
+            "Starting state", "Changes detected", "What improved", "Regressions and failed approaches", "Remaining work"
+        ) if summary.get(name))
+        sections.append(("Resources", table(("Measure", "Value"), [
+            ("Elapsed session time", f"{session['elapsed_seconds'] / 60:.1f} minutes"),
+            ("Measured run time", f"{session['experimental_seconds'] / 60:.1f} minutes"),
+            ("Devices", ", ".join(sorted({item["device"] for item in rounds if item.get("device")}))),
+            ("Peak worker RSS", f"{max((item.get('peak_process_rss_bytes', 0) for item in rounds), default=0) / 1024 ** 3:.2f} GiB"),
+        ])))
     temporary = report.with_suffix(".html.tmp")
     render(temporary, "Teacher session · product classification", "Experimental results and progress.", sections)
     if session["status"] == "running" or (interactive and session["status"] == "awaiting_teacher_review"):
@@ -146,7 +166,8 @@ def main():
                 "verification_margin": info.get("verification_margin"),
                 "name_supported_candidates": info.get("name_supported_candidates"),
                 "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
-                "recheck_margin": info.get("recheck_margin"), **reference,
+                "recheck_margin": info.get("recheck_margin"), "incidental_material": info.get("incidental_material"),
+                **reference,
             }, ensure_ascii=False) + "\n")
 
     synthetic = spec.get("synthetic", "confirmation" if index == 19 else "development" if index < 19 else None)

@@ -1,0 +1,58 @@
+{
+  "id": "teacher-review-20261118-15",
+  "round": 15,
+  "session": "teacher-review-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "Requiring an attributed material phrase or a dedicated field removes packaging and accessory errors while retaining correct material recoveries.",
+  "reference": {
+    "title_weight": 1.15,
+    "guard_product_name": true,
+    "recover_exact_name": true,
+    "recheck_material": true
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "guard_product_name": true,
+    "recover_exact_name": true,
+    "recheck_material": true,
+    "require_material_assertion": true
+  },
+  "synthetic": "material",
+  "audit": "development",
+  "synthetic_sha256": "0ec997289430f1f1cba2be361ed3914c8b24a3419bee93c2456f6a8ae8fb587a",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "55019521b9fba7dd57c1edf40bf1d94f4f80704de4d2cfd5da5941fc2640c73b",
+    "long_search.py": "5e0b752d9cd2cd92e16fd439127725bd814c28664d8331b68e4fe2303fbc0a00",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-review-20261118/spec-15.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1226767.53523175"
+  ],
+  "session_id": "teacher-review-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T06:09:33.169186+00:00",
+  "status": "completed",
+  "elapsed_seconds": 883.344,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T06:24:16.611668+00:00"
+}

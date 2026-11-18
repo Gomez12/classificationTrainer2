@@ -74,6 +74,14 @@ def report(session_id=None):
         layout.insert(0, ("Latest supplier-input session",
                           f"<p><a href='{link}'>Open the 30-minute trial report</a></p>" +
                           table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)))
+    if session_id is None:
+        teacher_session = state.get("active_session") or next((
+            item for item in reversed(state.get("sessions", [])) if item.get("mode") == "teacher_review"
+        ), None)
+        if teacher_session:
+            link = escape(Path(teacher_session["report"]).name, quote=True)
+            label = "Open live session progress" if state.get("active_session") else "Open the latest session report"
+            layout.insert(0, ("Teacher session", f"<p><a href='{link}'>{label}</a></p>"))
     if confirmation:
         deployed = next((value for value in confirmation if value["method"] == "semantic-fusion"), None)
         if deployed:

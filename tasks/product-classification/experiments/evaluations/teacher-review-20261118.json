@@ -2,9 +2,9 @@
   "session": "teacher-review-20261118",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 14 and selected the next hypothesis",
+  "phase": "Teacher reviewed run 16 and selected the next hypothesis",
   "started_at": "2026-11-18T02:20:37.248740+00:00",
-  "updated_at": "2026-11-18T06:09:33.008847+00:00",
+  "updated_at": "2026-11-18T06:40:38.146354+00:00",
   "scheduled_end": "2026-11-18T07:20:37.248740+00:00",
   "rounds": [
     {
@@ -1329,6 +1329,202 @@
           "SYN-MAT-04: the dedicated stainless-steel material field recovered the exact pipe connector.",
           "SYN-MAT-14: the steel dowel was classified as plastic because of its pouch.",
           "SYN-MAT-17: brass described an accessory, but was assigned to the clamp body."
+        ]
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "Requiring an attributed material phrase or a dedicated field removes packaging and accessory errors while retaining correct material recoveries.",
+      "status": "measured",
+      "started_at": "2026-11-18T06:09:33.303427+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 13,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "needs_review": 7,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 220,
+            "classified": 85,
+            "needs_review": 135
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.2331318539800122
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 11,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "needs_review": 9,
+            "ambiguous": 6,
+            "appropriate_abstentions": 4
+          },
+          "audit": {
+            "cases": 28,
+            "needs_review": 18,
+            "classified": 10,
+            "compatible": 8,
+            "different_type": 2
+          },
+          "extra": {
+            "cases": 220,
+            "needs_review": 103,
+            "classified": 117
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.9294190000509843
+        }
+      },
+      "updated_at": "2026-11-18T06:24:15.206412+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1785380864,
+      "device": "mps",
+      "finished_at": "2026-11-18T06:24:15.206390+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true
+      },
+      "synthetic": "material",
+      "audit": "development",
+      "runtime_seconds": 883.344,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-15.jsonl",
+        "sha256": "3601070db579bc2d709f405ab982352dced77e178a1a1f5c6758b7522dcf4dee"
+      },
+      "decision": "Retain attributed material retry for cross-suite regression testing",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T06:24:52.992086+00:00",
+        "assessment": "The context guard preserved all 8 correct leaves out of 14, removed the plastic-pouch error and restored one appropriate abstention (3 to 4 of 6). All 28 supplier audit outcomes stayed the same (8 matching types, 2 different types).",
+        "next_experiment": "Compare the guarded policy directly against the no-retry reference on the named-product suite and the separately reserved supplier product groups.",
+        "examples": [
+          "SYN-MAT-02 and SYN-MAT-04 retained the exact dowel and pipe connector leaves.",
+          "SYN-MAT-14 and SYN-MAT-17 now abstain. No exact steel dowel recovery was measured."
+        ]
+      }
+    },
+    {
+      "round": 16,
+      "hypothesis": "The attributed material retry preserves the two named-suite recoveries and does not worsen broad supplier types in the reserved groups.",
+      "status": "measured",
+      "started_at": "2026-11-18T06:24:53.268752+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 8,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 11,
+            "needs_review": 12,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 259,
+            "needs_review": 189,
+            "classified": 70
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.1278882084880024
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 20,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 11,
+            "needs_review": 10,
+            "ambiguous": 6,
+            "appropriate_abstentions": 5
+          },
+          "audit": {
+            "cases": 22,
+            "needs_review": 14,
+            "classified": 8,
+            "compatible": 8,
+            "different_type": 0
+          },
+          "extra": {
+            "cases": 259,
+            "needs_review": 148,
+            "classified": 111
+          },
+          "robustness": {},
+          "median_latency_seconds": 2.668584458064288
+        }
+      },
+      "updated_at": "2026-11-18T06:39:32.315024+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1746944000,
+      "device": "mps",
+      "finished_at": "2026-11-18T06:39:32.314998+00:00",
+      "reference": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true
+      },
+      "challenger": {
+        "title_weight": 1.15,
+        "guard_product_name": true,
+        "recover_exact_name": true,
+        "recheck_material": true,
+        "require_material_assertion": true
+      },
+      "synthetic": "named",
+      "audit": "holdout",
+      "runtime_seconds": 880.445,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-review-20261118/diagnostics-16.jsonl",
+        "sha256": "3732b3f38d5dc81f546f94223af5dc4fd5214c1ffc9efe3c9a1171a39379df68"
+      },
+      "decision": "Keep the attributed retry as an experimental policy",
+      "teacher_review": {
+        "reviewed_at": "2026-11-18T06:40:38.145935+00:00",
+        "assessment": "The two exact improvements replicated on the named suite (4 to 6 of 14). Appropriate abstention stayed 5 of 6 and the 22 reserved supplier records had the same outcomes: 8 broad matches, 0 different types. The extra replay comparison does not establish supplier accuracy.",
+        "next_experiment": "Check whether filtering illustrative material mentions can also prevent original classifications. Compare the current guarded retry against that additional decision guard on the material stress suite.",
+        "examples": [
+          "SYN-NAMED-02 recovered the wooden folding ruler.",
+          "SYN-NAMED-04 recovered the stainless-steel doorstop.",
+          "The prior material run had two remaining unsupported initial classifications on SYN-MAT-15 and SYN-MAT-16."
         ]
       }
     }

@@ -255,19 +255,21 @@ def material_values(text):
     return {material for material, pattern in MATERIAL_PATTERNS.items() if pattern.search(text)}
 
 
+def material_clauses(descriptions):
+    return [clause for text in descriptions for clause in re.split(r"(?<=[.!?;])\s+|,\s+", text)]
+
+
 def asserted_material_values(descriptions):
     materials = set()
-    for description in descriptions:
-        for clause in re.split(r"(?<=[.!?;])\s+|,\s+", description):
-            if RELATED_OBJECT.search(clause):
-                continue
-            for assertion in (*MATERIAL_ASSERTION.finditer(clause), *DIRECT_MATERIAL.finditer(clause)):
-                materials.update(material_values(assertion["material"]))
+    for clause in material_clauses(descriptions):
+        if RELATED_OBJECT.search(clause):
+            continue
+        for assertion in (*MATERIAL_ASSERTION.finditer(clause), *DIRECT_MATERIAL.finditer(clause)):
+            materials.update(material_values(assertion["material"]))
     return materials
 
 
-def material_supported_candidates(catalog, product, candidates, *, require_assertion=False):
-    """Restrict a retry to one type and material pair supported by explicit evidence."""
+def material_fields(product):
     attributes, descriptions = [], []
     for chunk in product.evidence.split(" | "):
         field, separator, value = chunk.partition(": ")
@@ -278,6 +280,12 @@ def material_supported_candidates(catalog, product, candidates, *, require_asser
             attributes.append(value)
         elif field in {"description", "omschrijving", "beschreibung"}:
             descriptions.append(value)
+    return attributes, descriptions
+
+
+def material_supported_candidates(catalog, product, candidates, *, require_assertion=False):
+    """Restrict a retry to one type and material pair supported by explicit evidence."""
+    attributes, descriptions = material_fields(product)
     explicit = " ".join(attributes or descriptions)
     materials = material_values(explicit)
     names = product_name_words(product)
@@ -294,6 +302,20 @@ def material_supported_candidates(catalog, product, candidates, *, require_asser
                 matches.append(path)
                 break
     return matches if len(matches) == 1 else []
+
+
+def incidental_classification_material(catalog, product, leaf):
+    """Detect a distinguishing material mentioned only for related objects."""
+    attributes, descriptions = material_fields(product)
+    if attributes or not descriptions:
+        return False
+    parts = material_clauses(descriptions)
+    related = set().union(*(material_values(part) for part in parts if RELATED_OBJECT.search(part)))
+    direct = set().union(*(material_values(part) for part in parts if not RELATED_OBJECT.search(part)))
+    if not related - direct:
+        return False
+    modifiers = [catalog.nodes[leaf].get(lang, "").partition(",")[2] for lang in name_languages(catalog, product)]
+    return any(material_values(modifier) & (related - direct) for modifier in modifiers)
 
 
 class ShortlistFilter:
@@ -384,4 +406,10 @@ def classify(engine, base_search, default_config, default_instructions, product,
             else:
                 result = engine.finish(product, "needs_review", "product_name_disagreement")
             status, leaf = predicted(result)
+    if policy.get("guard_incidental_material") and leaf is not None and incidental_classification_material(
+        engine.catalog, product, leaf,
+    ):
+        result = engine.finish(product, "needs_review", "incidental_material")
+        status, leaf = predicted(result)
+        details["incidental_material"] = True
     return status, leaf, details
