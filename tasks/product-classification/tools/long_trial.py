@@ -1,0 +1,203 @@
+"""Evaluate a paired retrieval policy within one 15-minute Teacher interval."""
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+from dataclasses import replace
+import hashlib
+import json
+from pathlib import Path
+import re
+from resource import RUSAGE_SELF, getrusage
+from statistics import median
+import sys
+from time import monotonic
+
+from title_trial import BUNDLE, PROTOTYPE, ROOT, TASK, compat, predicted, quality
+from framework.datasets.registry import read_jsonl
+from framework.experiments.runner import now
+from framework.methodology.state import digest, read_json, write_json
+from framework.reporting.html import render, table
+from long_search import classify
+from runtime.classifier import Classifier
+from runtime.ingest import Product, safe_parse
+
+
+PLANS = TASK / "experiments/candidates/long-session"
+REPLAY = ROOT / ".artifacts/dirty-inputs-20261118/classified-records.jsonl"
+DEV_AUDIT = PROTOTYPE / "audit.tsv"
+HOLDOUT = PLANS / "holdout.tsv"
+SYNTHETIC = TASK / "datasets/checkdata/goldensynthetic"
+
+
+def page(report, session, active=None):
+    rounds = session["rounds"] + ([active] if active else [])
+    rows = []
+    for item in rounds:
+        metrics = item.get("metrics", {})
+        before, after = metrics.get("reference", {}), metrics.get("challenger", {})
+        synthetic = after.get("synthetic", {})
+        audit = after.get("audit", {})
+        base_audit = before.get("audit", {})
+        extra = after.get("extra", {})
+        rows.append((
+            item["round"], item["hypothesis"], item.get("status", "running"),
+            f"{synthetic.get('correct', 0)}/{synthetic.get('eligible', 0)}",
+            f"{base_audit.get('compatible', 0)} → {audit.get('compatible', 0)} / {audit.get('cases', 0)}",
+            f"{base_audit.get('different_type', 0)} → {audit.get('different_type', 0)}",
+            extra.get("cases", 0), item.get("decision", "Pending"),
+        ))
+    sections = [
+        ("Session", table(("Measure", "Value"), [
+            ("Status", session["status"]), ("Budget", "Five hours · twenty 15-minute experimental intervals"),
+            ("Finished intervals", f"{len(session['rounds'])}/20"),
+            ("Started / scheduled end (UTC)", f"{session['started_at']} / {session['scheduled_end']}"),
+            ("Current action", active.get("phase") if active else session.get("phase", "Preparing")),
+            ("Recorded at (UTC)", active["updated_at"] if active else session["updated_at"]),
+        ])),
+        ("Iteration results", table(("Run", "Hypothesis", "State", "Synthetic exact / eligible",
+                                     "Matching product types", "Different product types", "Extra records", "Decision"), rows)),
+        ("Evidence", "<p>Only synthetic data have exact leaf labels. The supplier audit checks broad product type "
+                     "against teacher-reviewed descriptions. Extra records measure output coverage only. "
+                     "The final two runs use frozen synthetic confirmation and separate supplier groups.</p>"),
+    ]
+    if "release_decision" in session:
+        sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
+    temporary = report.with_suffix(".html.tmp")
+    render(temporary, "Teacher session · product classification", "Experimental results and progress.", sections)
+    if session["status"] == "running":
+        temporary.write_text(temporary.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
+    temporary.replace(report)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    index = spec["round"]
+    folder = args.spec.parent
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    session = read_json(folder / "progress.json")
+    current = {"round": index, "hypothesis": spec["hypothesis"], "status": "running",
+               "started_at": now(), "metrics": {}, "updated_at": now()}
+    cases = {method: defaultdict(list) for method in ("reference", "challenger")}
+    last = 0.0
+
+    def publish(phase, force=False):
+        nonlocal last
+        if not force and monotonic() - last < 10:
+            return
+        last = monotonic()
+        current.update(phase=phase, updated_at=now(), metrics={
+            method: {
+                "synthetic": quality(values["synthetic"]),
+                "audit": compat(values["audit"]),
+                "extra": {"cases": len(values["extra"]), **Counter(values["extra"])},
+                "robustness": quality(values["robustness"]),
+                "median_latency_seconds": median(values["latency"]) if values["latency"] else None,
+            } for method, values in cases.items()
+        })
+        current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+        write_json(folder / f"result-{index:02}.json", current)
+        page(report, session, current)
+
+    publish("Loading the verified local model", True)
+    engine = Classifier(BUNDLE, args.model_dir)
+    engine.warm()
+    current["device"] = engine.model.device
+    base, config, instructions = engine.search, engine.config.copy(), engine.instructions
+
+    def run(method, product):
+        status, leaf, details = classify(engine, base, config, instructions, product, spec[method])
+        if leaf is not None and (leaf.count("/") != 3 or leaf not in engine.catalog.nodes):
+            raise ValueError("Prediction falls outside the release catalog")
+        cases[method]["latency"].append(details["seconds"])
+        return status, leaf, details
+
+    def can_start():
+        return monotonic() < args.deadline - 16
+
+    if index <= 19:
+        file = SYNTHETIC / ("confirmation-v1.jsonl" if index == 19 else "v1.jsonl")
+        for row in read_jsonl(file):
+            if not can_start():
+                break
+            product = next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
+            for method in cases:
+                status, leaf, info = run(method, product)
+                cases[method]["synthetic"].append((row["expected"], leaf == row["expected"], status, leaf, info["candidates"]))
+            publish("Paired synthetic evaluation")
+
+    if index == 19:
+        distractions = (
+            "Delivery: Steel storage cabinet for workshop pickup",
+            "Packaging: Synthetic fabric bag with fastening cord",
+            "Listing note: Replacement battery sold separately",
+            "Shipping: Wood crate with removable side panels",
+            "Documentation: Compatible box and wall support are listed elsewhere",
+            "Beschikbaarheid: Meegeleverd transportrek van verzinkt staal",
+        )
+        development = read_jsonl(SYNTHETIC / "v1.jsonl")
+        for distractor in distractions:
+            for row in development:
+                if not can_start():
+                    break
+                original = next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
+                product = replace(original, evidence=f"{original.evidence} | {distractor}")
+                for method in cases:
+                    status, leaf, info = run(method, product)
+                    cases[method]["robustness"].append((row["expected"], leaf == row["expected"], status, leaf, info["candidates"]))
+                publish("Measuring sensitivity to incidental listing text on development inputs")
+
+    if index != 19:
+        baseline = read_json(TASK / "experiments/evaluations/dirty-inputs-20261118.json")
+        if digest(REPLAY) != baseline["runtime_artifact"]["sha256"]:
+            raise ValueError("Supplier replay fingerprint changed")
+        replay = {(row["result"]["Source"]["File"], str(row["sample_order"])): row for row in read_jsonl(REPLAY)}
+        with (HOLDOUT if index == 20 else DEV_AUDIT).open(encoding="utf-8") as stream:
+            audit = list(csv.DictReader(stream, delimiter="\t"))
+        with HOLDOUT.open(encoding="utf-8") as stream:
+            hidden = {(row["file"], row["group_position"]) for row in csv.DictReader(stream, delimiter="\t")}
+        keys = {(row["file"], row["group_position"]) for row in audit}
+        if index < 20 and keys & hidden:
+            raise ValueError("Development and final supplier groups overlap")
+
+        def product_of(row):
+            result = row["result"]
+            return Product(result["Source"]["File"], result["Source"]["Locator"], result["ProductId"],
+                           result["SupplierId"], row["evidence"], result["InputLanguage"])
+
+        for row in audit:
+            if index < 20 and row["iteration"] != "1":
+                continue
+            if not can_start():
+                break
+            source = replay[row["file"], row["group_position"]]
+            for method in cases:
+                status, leaf, info = run(method, product_of(source))
+                matches = leaf is not None and any(
+                    re.search(row["accepted_leaf_pattern"], label, re.I)
+                    for language, label in engine.catalog.nodes[leaf].items() if language in {"nl-NL", "en"})
+                cases[method]["audit"].append((status, leaf, matches, info["model_seconds"]))
+            publish("Paired review of broad product types")
+
+        extras = [
+            (hashlib.sha256(f"{index}/{key}".encode()).hexdigest(), row) for key, row in replay.items()
+            if key not in keys and key not in hidden and int(key[1]) not in {2, 6, 10, 14, 16}
+        ]
+        for _, row in sorted(extras, key=lambda item: item[0]):
+            if not can_start():
+                break
+            status, _, _ = run("challenger", product_of(row))
+            cases["challenger"]["extra"].append(status)
+            cases["reference"]["extra"].append(predicted(row["result"])[0])
+            publish("Additional supplier coverage against archived release outputs")
+    current.update(status="measured", finished_at=now())
+    publish("Measurements saved before the interval boundary", True)
+
+
+if __name__ == "__main__":
+    main()

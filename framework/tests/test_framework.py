@@ -64,6 +64,15 @@ class FrameworkTests(unittest.TestCase):
             result = run(directory, config, "test", budget_seconds=10)
             self.assertEqual((result["status"], result["exit_code"]), ("failed", 17))
 
+            extended = {**config, "id": "extended-test"}
+            with self.assertRaisesRegex(ValueError, "user-authorized"):
+                run(directory, extended, "extended", budget_seconds=18_000)
+            with self.assertRaisesRegex(ValueError, "user-authorized"):
+                run(directory, extended, "extended", budget_seconds=18_000, authorized_budget_seconds=17_999)
+            result = run(directory, extended, "extended", budget_seconds=18_000,
+                         authorized_budget_seconds=18_000, run_limit_seconds=1)
+            self.assertEqual(result["authorized_budget_seconds"], 18_000)
+
 
 if __name__ == "__main__":
     unittest.main()

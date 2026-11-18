@@ -15,11 +15,14 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def run(task, config, session_id, budget_seconds=10800, review_seconds=900):
+def run(task, config, session_id, budget_seconds=10800, review_seconds=900, *,
+        authorized_budget_seconds=None, run_limit_seconds=None):
     experiment = identifier(config["id"])
     session_id = identifier(session_id)
-    if not 0 < budget_seconds <= 10800 or review_seconds <= 0:
-        raise ValueError("Experimental limits must be positive and at most three hours")
+    if budget_seconds <= 0 or review_seconds <= 0 or (run_limit_seconds is not None and run_limit_seconds <= 0):
+        raise ValueError("Experimental limits must be positive")
+    if budget_seconds > 10800 and authorized_budget_seconds != budget_seconds:
+        raise ValueError("An experimental budget beyond three hours requires a matching user-authorized limit")
     verify_models(config.get("models", []))
     state = read_json(task / "TASK_STATE.json")
     if digest(task / "TASK_SPEC.md") != state["spec_sha256"]:
@@ -31,6 +34,8 @@ def run(task, config, session_id, budget_seconds=10800, review_seconds=900):
     record = {
         **config, "session_id": session_id, "framework_version": VERSION,
         "task_version": state["task_version"], "spec_sha256": state["spec_sha256"],
+        "session_budget_seconds": budget_seconds, "authorized_budget_seconds": authorized_budget_seconds,
+        "run_limit_seconds": run_limit_seconds,
         "started_at": now(), "status": "running", "elapsed_seconds": 0, "reviews": [],
     }
     session_lock = journal / ".active.lock"
@@ -47,6 +52,8 @@ def run(task, config, session_id, budget_seconds=10800, review_seconds=900):
         remaining = budget_seconds - spent
         if remaining <= 0:
             raise TimeoutError("Session experimental budget exhausted")
+        if run_limit_seconds is not None:
+            remaining = min(remaining, run_limit_seconds)
         if path.exists():
             raise FileExistsError(path)
         write_json(path, record)
