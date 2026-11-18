@@ -236,13 +236,37 @@ MATERIAL_UNCERTAINTY = re.compile(
     r"\b(?:geen|niet|onbekend|onduidelijk|zonder|not|no|without|unknown|unclear|kein|ohne|unbekannt|sans|inconnu)\b",
     re.IGNORECASE,
 )
+MATERIAL_ASSERTION = re.compile(
+    r"\b(?:gemaakt|vervaardigd|gegoten|bestaat|behuizing\s+volledig|"
+    r"made|mou?lded|cast|manufactured|formed|constructed|"
+    r"gefertigt|hergestellt|gegossen|fabriquée?s?|moulée?s?)"
+    r"\s+(?:van|uit|of|from|in|aus|en|de)\s+(?P<material>[^.,;]+)",
+    re.IGNORECASE,
+)
+DIRECT_MATERIAL = re.compile(r"(?:^\s*uit\s+|\bvan\s+)(?P<material>[^.,;]+)", re.IGNORECASE)
+RELATED_OBJECT = re.compile(
+    r"\b(?:voor|for|für|pour|compatible|verpakking|packaging|sachet|pouch|box|"
+    r"geleverd|supplied|included|meegeleverd|lieferumfang|geliefert|livr[ée]e?s?)\b",
+    re.IGNORECASE,
+)
 
 
 def material_values(text):
     return {material for material, pattern in MATERIAL_PATTERNS.items() if pattern.search(text)}
 
 
-def material_supported_candidates(catalog, product, candidates):
+def asserted_material_values(descriptions):
+    materials = set()
+    for description in descriptions:
+        for clause in re.split(r"(?<=[.!?;])\s+|,\s+", description):
+            if RELATED_OBJECT.search(clause):
+                continue
+            for assertion in (*MATERIAL_ASSERTION.finditer(clause), *DIRECT_MATERIAL.finditer(clause)):
+                materials.update(material_values(assertion["material"]))
+    return materials
+
+
+def material_supported_candidates(catalog, product, candidates, *, require_assertion=False):
     """Restrict a retry to one type and material pair supported by explicit evidence."""
     attributes, descriptions = [], []
     for chunk in product.evidence.split(" | "):
@@ -258,6 +282,8 @@ def material_supported_candidates(catalog, product, candidates):
     materials = material_values(explicit)
     names = product_name_words(product)
     if len(materials) != 1 or not names or MATERIAL_UNCERTAINTY.search(explicit):
+        return []
+    if require_assertion and not attributes and asserted_material_values(descriptions) != materials:
         return []
     matches = []
     languages = name_languages(catalog, product)
@@ -306,7 +332,10 @@ def classify(engine, base_search, default_config, default_instructions, product,
     if status == "needs_review" and (policy.get("recheck_named_abstention") or policy.get("recheck_material")):
         supported = []
         if policy.get("recheck_material"):
-            supported = material_supported_candidates(engine.catalog, product, details["candidates"])
+            supported = material_supported_candidates(
+                engine.catalog, product, details["candidates"],
+                require_assertion=policy.get("require_material_assertion", False),
+            )
         elif policy.get("recheck_named_abstention"):
             supported = name_supported_candidates(engine.catalog, product, details["candidates"])
             if len(supported) < 2:

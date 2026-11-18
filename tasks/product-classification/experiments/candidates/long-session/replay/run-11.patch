@@ -1,0 +1,39 @@
+--- a/tasks/product-classification/tools/long_search.py
++++ b/tasks/product-classification/tools/long_search.py
+@@ -221,10 +220,0 @@
+-class ShortlistFilter:
+-    def __init__(self, search, candidates):
+-        self.search = search
+-        self.candidates = frozenset(candidates)
+-
+-    def retrieve(self, evidence, limit, language):
+-        return [(path, score) for path, score in self.search.retrieve(evidence, limit, language)
+-                if path in self.candidates]
+-
+-
+@@ -248 +237,0 @@
+-    scorer = engine.model
+@@ -254,17 +242,0 @@
+-    if policy.get("recheck_named_abstention") and status == "needs_review":
+-        supported = name_supported_candidates(engine.catalog, product, details["candidates"])
+-        if 2 <= len(supported) < len(details["candidates"]):
+-            search = engine.search
+-            engine.search = ShortlistFilter(search, supported)
+-            engine.model = scorer
+-            try:
+-                retry, retry_details = engine.classify(bounded)
+-            finally:
+-                engine.search = search
+-                engine.model = model
+-            details["seconds"] += retry_details["seconds"]
+-            details["recheck_candidates"] = retry_details["candidates"]
+-            details["recheck_margin"] = retry_details["margin"]
+-            if predicted(retry)[0] == "classified":
+-                result = retry
+-                status, leaf = predicted(result)
+--- a/tasks/product-classification/tools/long_trial.py
++++ b/tasks/product-classification/tools/long_trial.py
+@@ -148,2 +148 @@
+-                "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
+-                "recheck_margin": info.get("recheck_margin"), **reference,
++                "name_recovery": info.get("name_recovery"), **reference,

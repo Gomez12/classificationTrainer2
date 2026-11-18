@@ -1,0 +1,28 @@
+--- a/tasks/product-classification/tools/long_search.py
++++ b/tasks/product-classification/tools/long_search.py
+@@ -82 +82 @@
+-    def __init__(self, model, replacements, answer_prefix):
++    def __init__(self, model, replacements, answer_prefix, neutral_discount=0.0):
+@@ -85,0 +86 @@
++        self.neutral_discount = neutral_discount
+@@ -87,0 +89,14 @@
++        scores, duration = self.score(conversation, count)
++        if not self.neutral_discount:
++            return scores, duration
++        payload = json.loads(conversation[-1]["content"])
++        payload["product"] = ""
++        neutral_body = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
++        neutral, neutral_time = self.score([*conversation[:-1], {**conversation[-1], "content": neutral_body}], count)
++        labels = CHOICES[:count]
++        center = sum(neutral[label] for label in labels) / count
++        for label in labels:
++            scores[label] -= self.neutral_discount * (neutral[label] - center)
++        return scores, duration + neutral_time
++
++    def score(self, conversation, count):
+@@ -141,2 +156,3 @@
+-    if policy.get("option_replacements") or policy.get("answer_prefix"):
+-        engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""))
++    if policy.get("option_replacements") or policy.get("answer_prefix") or policy.get("neutral_discount"):
++        engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""),
++                                     policy.get("neutral_discount", 0.0))
