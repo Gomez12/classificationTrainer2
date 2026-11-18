@@ -41,6 +41,22 @@ worker replays the cases through XLSX, WebshopXML and JSON readers and reports
 exact outcomes by format, language and product segment. The frozen confirmation
 groups remain separate from development and training cases.
 
+The supplier sample v3 contains 4,929 synthetic records, equivalent to about
+10% of the 49,286 articles in the three local DirtyInputData exports. Source
+and catalog-family quotas follow observed article counts. Within each family,
+some cases exercise additional catalog siblings. The development and frozen
+confirmation splits keep equivalent leaf labels in one group. Unresolved
+catalog duplicates are flagged and excluded from exact and abstention scoring.
+
+The sample generator uses supplier annotations only to approximate the mix.
+It constructs product evidence from the pinned catalog and synthetic fields.
+The local profile used for the published files is at
+`.artifacts/teacher-sample-20261118/source-profile.json`. Reproduce the corpus
+with `tools/supplier_sample.py --profile <archived-profile> --generate`. The
+manifest files record per-source, per-group and evidence-style coverage. The
+four maintenance cases reflect the smaller real export, so that source cannot
+support a separate quality estimate from this corpus.
+
 Use a new run ID and unique output path for a new experiment. Keep the same session ID across runs within a session. The original semantic fusion development run used a margin of 0.5. Its recorded ablation at 1.0 informed the frozen confirmation candidate. Change the policy in a separate experimental bundle to rerun earlier thresholds. The CLI and configuration entry points are documented in the [framework workflow](../../framework/methodology/WORKFLOW.md).
 
 ```sh

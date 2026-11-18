@@ -10,6 +10,7 @@ from time import perf_counter
 from unicodedata import normalize
 
 from title_trial import PROTOTYPE, predicted
+from footwear_aliases import aliased_footwear_candidate
 from footwear_search import AnchoredFootwearSearch, footwear_candidate
 from maintenance_search import maintenance_candidate
 from textile_search import textile_candidate
@@ -378,6 +379,8 @@ def classify(engine, base_search, default_config, default_instructions, product,
             if not policy.get(f"exact_{key}"):
                 continue
             explicit_leaf = resolve(engine.catalog, product)
+            if key == "footwear" and policy.get("footwear_aliases") and not explicit_leaf:
+                explicit_leaf = aliased_footwear_candidate(engine.catalog, product)
             if not explicit_leaf:
                 continue
             description_language = engine.catalog.language("nl-NL", explicit_leaf)
