@@ -5,11 +5,14 @@ from collections import Counter, defaultdict
 import csv
 from dataclasses import replace
 import hashlib
+from importlib import import_module
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import re
 from resource import RUSAGE_SELF, getrusage
 from statistics import median
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
@@ -18,6 +21,7 @@ from title_trial import BUNDLE, PROTOTYPE, ROOT, TASK, compat, predicted, qualit
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
+from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
 from golden_inputs import supplier_products
 from long_search import classify
@@ -105,6 +109,9 @@ def page(report, session, active=None):
                 (name, item["expected"], item["base_identified"], item["streamed"], item["identified"], item["sampled"])
                 for name, item in latest_ingestion.items()
             ])))
+    bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
+    if bundle:
+        sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
     summary = session.get("summary", {})
@@ -123,6 +130,40 @@ def page(report, session, active=None):
     if session["status"] == "running" or (interactive and session["status"] == "awaiting_teacher_review"):
         temporary.write_text(temporary.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
     temporary.replace(report)
+
+
+def select_standalone(model_dir, release):
+    from build_evidence_candidate import RELEASE, build
+
+    if release != RELEASE:
+        raise ValueError(f"Unsupported standalone comparison bundle: {release}")
+    directory = build()
+    manifest = verify(directory)
+    runtime = directory / "runtime"
+    package = spec_from_file_location("session_candidate_runtime", runtime / "__init__.py",
+                                      submodule_search_locations=[str(runtime)])
+    module = module_from_spec(package)
+    sys.modules[package.name] = module
+    package.loader.exec_module(module)
+    classifier = import_module(f"{package.name}.classifier").Classifier(directory, model_dir)
+    reader = import_module(f"{package.name}.supplier_input").iter_file_products
+    subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"], cwd=directory, check=True)
+    payload = '[{"sku":"SYN-STANDALONE","Name":"Hoge veiligheidsschoen","Veiligheidsklasse":"S2"}]'
+    smoke = subprocess.run(
+        [sys.executable, "-B", "classify.py", "--format", "json", "--description-language", "en"],
+        cwd=directory, input=payload, text=True, capture_output=True, check=True,
+    )
+    result = json.loads(smoke.stdout)[0]
+    entry = result["Classification"][0]
+    if (result["ProductId"] != "SYN-STANDALONE" or result["ReleaseVersion"] != release
+            or entry["Status"] != "classified"
+            or entry["EzBaseClassification"] != classifier.catalog.result("7819/8370/8410/8417", "en")):
+        raise ValueError("Standalone CLI smoke changed the identifier, language or catalog path")
+    return classifier, reader, {
+        "release_id": manifest["release_id"], "path": directory.relative_to(ROOT).as_posix(),
+        "manifest_sha256": digest(directory / "manifest.json"), "independent_cli_smoke": "passed",
+        "portable_tests": "passed",
+    }
 
 
 def main():
@@ -164,13 +205,32 @@ def main():
         page(report, session, current)
 
     publish("Loading the verified local model", True)
+    standalone = None
+    if spec.get("standalone_release"):
+        standalone, file_reader, bundle_info = select_standalone(args.model_dir, spec["standalone_release"])
+        current["standalone_bundle"] = bundle_info
+        publish("Independent CLI and portable tests passed", True)
     engine = Classifier(BUNDLE, args.model_dir)
     engine.warm()
     current["device"] = engine.model.device
     base, config, instructions = engine.search, engine.config.copy(), engine.instructions
+    if standalone:
+        if standalone.reference != engine.reference or standalone.catalog.version != engine.catalog.version:
+            raise ValueError("Standalone comparison requires the same pinned model and catalog")
+        standalone.search, standalone.model = base, engine.model
 
     def run(method, product):
-        status, leaf, details = classify(engine, base, config, instructions, product, spec[method])
+        if standalone and method == "challenger":
+            result, details = standalone.classify(product)
+            status, leaf = predicted(result)
+            entry = result["Classification"][0]
+            if (result["ProductId"] != product.product_id or
+                    result["ReleaseVersion"] != spec["standalone_release"]):
+                raise ValueError("Standalone output changed the product or release identifier")
+            if leaf and entry["EzBaseClassification"] != engine.catalog.result(leaf, entry["EzBaseClassification"]["DescriptionLanguage"]):
+                raise ValueError("Standalone output disagrees with the pinned catalog")
+        else:
+            status, leaf, details = classify(engine, base, config, instructions, product, spec[method])
         if leaf is not None and (leaf.count("/") != 3 or leaf not in engine.catalog.nodes):
             raise ValueError("Prediction falls outside the release catalog")
         cases[method]["latency"].append(details["seconds"])
@@ -216,11 +276,18 @@ def main():
                 row["id"]: next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
                 for row in rows
             }
+            candidate_products = supplier_products(rows, Path(temporary), file_reader) if standalone else products
+            if standalone and any(
+                (product.evidence, product.language) !=
+                (candidate_products[key].evidence, candidate_products[key].language)
+                for key, product in products.items()
+            ):
+                raise ValueError("Standalone input normalization differs from evaluation normalization")
         for row in rows:
             if not can_start():
                 break
-            product = products[row["id"]]
             for method in cases:
+                product = (candidate_products if method == "challenger" else products)[row["id"]]
                 status, leaf, info = run(method, product)
                 measurement = row["expected"], leaf == row["expected"], status, leaf, info["candidates"]
                 cases[method]["synthetic"].append(measurement)

@@ -48,7 +48,7 @@ def workbook_export(path, rows):
     workbook.save(path)
 
 
-def supplier_products(rows, folder):
+def supplier_products(rows, folder, file_reader=None):
     by_format = defaultdict(list)
     for row in rows:
         by_format[row["format"], row["language"] if row["format"] == "xml" else None].append(row)
@@ -58,7 +58,7 @@ def supplier_products(rows, folder):
         if file_format == "json":
             payload = [{"sku": row["id"], "Name": row["input"]["name"], "Description": row["input"]["description"],
                         "Language": row["language"], **row["input"]["attributes"]} for row in synthetic]
-            parsed = safe_parse(json.dumps(payload, ensure_ascii=False).encode(), path.name, ".json")
+            path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         else:
             if file_format == "xml":
                 xml_export(path, synthetic, language)
@@ -66,6 +66,11 @@ def supplier_products(rows, folder):
                 workbook_export(path, synthetic)
             else:
                 raise ValueError(f"Unsupported synthetic input format: {file_format}")
+        if file_reader:
+            parsed = file_reader(path, "." + file_format)
+        elif file_format == "json":
+            parsed = safe_parse(path.read_bytes(), path.name, ".json")
+        else:
             parsed = (record.product for record in records(path, lambda _: None))
         for product in parsed:
             if product.reason or product.product_id in products:
