@@ -176,6 +176,7 @@ def main():
                 "recheck_margin": info.get("recheck_margin"), "incidental_material": info.get("incidental_material"),
                 "seconds": info["seconds"],
                 "expansion": info.get("expansion"),
+                "footwear_anchor": info.get("footwear_anchor"),
                 **reference,
             }, ensure_ascii=False) + "\n")
 

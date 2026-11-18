@@ -10,6 +10,7 @@ from time import perf_counter
 from unicodedata import normalize
 
 from title_trial import PROTOTYPE, predicted
+from footwear_search import AnchoredFootwearSearch, footwear_candidate
 from runtime.retrieval import evidence_terms
 from runtime.semantic import ABSTAIN, CHOICES, messages
 
@@ -381,6 +382,9 @@ def classify(engine, base_search, default_config, default_instructions, product,
     if policy.get("query_expansion") and product.evidence and not product.reason:
         expansion, expansion_seconds = expanded_query(model, product)
     engine.search = SearchPolicy(engine.catalog, base_search, policy, original, expansion) if policy else base_search
+    footwear = footwear_candidate(engine.catalog, product) if policy.get("anchor_footwear") else None
+    if footwear:
+        engine.search = AnchoredFootwearSearch(footwear)
     if policy.get("option_replacements") or policy.get("answer_prefix") or policy.get("neutral_discount"):
         engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""),
                                      policy.get("neutral_discount", 0.0))
@@ -392,6 +396,8 @@ def classify(engine, base_search, default_config, default_instructions, product,
     if policy.get("query_expansion"):
         details["expansion"] = expansion
         details["seconds"] += expansion_seconds
+    if footwear:
+        details["footwear_anchor"] = footwear
     status, leaf = predicted(result)
     if status == "needs_review" and (policy.get("recheck_named_abstention") or policy.get("recheck_material")):
         supported = []
