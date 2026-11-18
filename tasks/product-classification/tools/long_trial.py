@@ -10,6 +10,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import re
+from random import Random
 from resource import RUSAGE_SELF, getrusage
 from statistics import median
 import subprocess
@@ -41,6 +42,35 @@ def paired_counts(before, after, count, total):
         return "—"
     old = f"{before.get(count, 0)}/{before[total]}" if before.get(total) else "—"
     return f"{old} → {after.get(count, 0)}/{after[total]}"
+
+
+def select_synthetic_rows(rows, requested, seed):
+    """Select a fixed paired panel while spreading cases across equivalent label groups."""
+    eligible = [row for row in rows if row.get("label_status") != "unresolved"]
+    if requested is None or requested >= len(eligible):
+        return eligible
+    if requested <= 0:
+        raise ValueError("Synthetic panel size must be positive")
+    rng = Random(seed)
+    rng.shuffle(eligible)
+    sources = defaultdict(list)
+    for row in eligible:
+        sources[row.get("source_profile", "")].append(row)
+    featured = [row for source in sorted(sources) if len(sources[source]) <= 10 for row in sources[source]]
+    featured_ids = {row["id"] for row in featured}
+    selected = featured[:requested]
+    selected_ids = {row["id"] for row in selected}
+    group_count = Counter(row["group"] for row in selected)
+    for row in eligible:
+        if len(selected) >= requested:
+            break
+        if row["id"] not in featured_ids and not group_count[row["group"]]:
+            selected.append(row)
+            selected_ids.add(row["id"])
+            group_count[row["group"]] += 1
+    if len(selected) < requested:
+        selected.extend(row for row in eligible if row["id"] not in selected_ids)
+    return selected[:requested]
 
 
 def page(report, session, active=None):
@@ -272,13 +302,21 @@ def main():
             "material": "material-v1.jsonl",
             "supplier-dev": "supplier-development-v2.jsonl",
             "supplier-confirmation": "supplier-confirmation-v2.jsonl",
+            "sample-dev": "supplier-sample-v3-development.jsonl",
+            "sample-confirmation": "supplier-sample-v3-confirmation.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
         rows = read_jsonl(file)
+        rows = select_synthetic_rows(rows, spec.get("sample_size"), spec.get("sample_seed", 0))
+        current["synthetic_panel"] = {
+            "records": len(rows), "groups": len({row.get("group", row["id"]) for row in rows}),
+            "sources": dict(Counter(row.get("source_profile", row.get("format", "json")) for row in rows)),
+            "ids_sha256": hashlib.sha256("\n".join(row["id"] for row in rows).encode()).hexdigest(),
+        }
         with TemporaryDirectory(dir=folder) as temporary:
-            products = supplier_products(rows, Path(temporary)) if synthetic.startswith("supplier-") else {
+            products = supplier_products(rows, Path(temporary)) if synthetic.startswith(("supplier-", "sample-")) else {
                 row["id"]: next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
                 for row in rows
             }
@@ -298,7 +336,7 @@ def main():
                 measurement = row["expected"], leaf == row["expected"], status, leaf, info["candidates"]
                 cases[method]["synthetic"].append(measurement)
                 cases[method]["synthetic_latency"].append(info["seconds"])
-                tags = {key: row[key] for key in ("format", "language", "segment", "evidence_case") if key in row}
+                tags = {key: row[key] for key in ("format", "language", "segment", "evidence_case", "source_profile") if key in row}
                 for axis, value in tags.items():
                     breakdowns[method][f"{axis}/{value}"].append(measurement)
                 record_case(method, "synthetic", row["id"], status, leaf, info, expected=row["expected"], **tags)
