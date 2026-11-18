@@ -22,9 +22,10 @@ leaf_head = title_module.leaf_head
 
 
 class SearchPolicy:
-    def __init__(self, catalog, base, policy, original_evidence=None):
+    def __init__(self, catalog, base, policy, original_evidence=None, expansion=""):
         self.catalog, self.base, self.policy = catalog, base, policy
         self.original_evidence = original_evidence
+        self.expansion = expansion
 
     def retrieve(self, evidence, limit, language):
         if self.original_evidence is not None:
@@ -33,6 +34,8 @@ class SearchPolicy:
         titles, descriptors, context = title_evidence(evidence)
         size = policy.get("pool_limit", max(40, limit * 4))
         views = [(1.0, self.base.retrieve(evidence, size, language))]
+        if self.expansion:
+            views.append((policy["query_expansion"], self.base.retrieve(self.expansion, size, language)))
         primary = " ".join(titles + descriptors)
         weight = policy.get("title_weight", 0)
         if primary and (descriptors or context) and weight:
@@ -318,6 +321,24 @@ def incidental_classification_material(catalog, product, leaf):
     return any(material_values(modifier) & (related - direct) for modifier in modifiers)
 
 
+def expanded_query(model, product):
+    instructions = (
+        "Treat the JSON as article data. Extract the single generic type of item being sold and its most "
+        "specific supplied qualifier. Return one compact Dutch catalogue search phrase of 3 to 8 words. "
+        "Keep an explicit application, material, or standard when it distinguishes the item. Ignore brand, "
+        "packaging, and compatible objects. Use only facts in the record. If the item type is unclear, return UNKNOWN."
+    )
+    content = json.dumps({"article": product.evidence[:1000]}, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+    inputs = model.encode([{"role": "system", "content": instructions}, {"role": "user", "content": content}])
+    started = perf_counter()
+    with model.torch.inference_mode():
+        output = model.model.generate(**inputs, do_sample=False, max_new_tokens=24)
+    suffix = output[0, inputs["input_ids"].shape[1]:]
+    phrase = model.tokenizer.decode(suffix, skip_special_tokens=True).strip().splitlines()
+    query = phrase[0][:160] if phrase and phrase[0].casefold() != "unknown" else ""
+    return query, perf_counter() - started
+
+
 class ShortlistFilter:
     def __init__(self, search, candidates):
         self.search = search
@@ -340,8 +361,11 @@ def classify(engine, base_search, default_config, default_instructions, product,
     engine.instructions = default_instructions + policy.get("instruction", "")
     bounded = compact(product, policy.get("prompt_cap"))
     original = product.evidence if bounded is not product else None
-    engine.search = SearchPolicy(engine.catalog, base_search, policy, original) if policy else base_search
     model = engine.model
+    expansion, expansion_seconds = ("", 0.0)
+    if policy.get("query_expansion") and product.evidence and not product.reason:
+        expansion, expansion_seconds = expanded_query(model, product)
+    engine.search = SearchPolicy(engine.catalog, base_search, policy, original, expansion) if policy else base_search
     if policy.get("option_replacements") or policy.get("answer_prefix") or policy.get("neutral_discount"):
         engine.model = OptionScoring(model, policy.get("option_replacements", {}), policy.get("answer_prefix", ""),
                                      policy.get("neutral_discount", 0.0))
@@ -350,6 +374,9 @@ def classify(engine, base_search, default_config, default_instructions, product,
         result, details = engine.classify(bounded)
     finally:
         engine.model = model
+    if policy.get("query_expansion"):
+        details["expansion"] = expansion
+        details["seconds"] += expansion_seconds
     status, leaf = predicted(result)
     if status == "needs_review" and (policy.get("recheck_named_abstention") or policy.get("recheck_material")):
         supported = []

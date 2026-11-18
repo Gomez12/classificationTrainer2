@@ -175,6 +175,7 @@ def main():
                 "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
                 "recheck_margin": info.get("recheck_margin"), "incidental_material": info.get("incidental_material"),
                 "seconds": info["seconds"],
+                "expansion": info.get("expansion"),
                 **reference,
             }, ensure_ascii=False) + "\n")
 
