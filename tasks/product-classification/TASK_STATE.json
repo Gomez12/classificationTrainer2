@@ -24,7 +24,8 @@
     "semantic-hybrid",
     "semantic-fusion",
     "lexical-v2-confirmation",
-    "semantic-fusion-confirmation"
+    "semantic-fusion-confirmation",
+    "dirty-inputs-20261118"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -46,23 +47,23 @@
     "experiments/evaluations/semantic-fuzzy.json",
     "experiments/evaluations/semantic-hybrid.json",
     "experiments/evaluations/pi-tui.json",
-    "experiments/evaluations/standalone-smoke.json"
+    "experiments/evaluations/standalone-smoke.json",
+    "experiments/evaluations/dirty-inputs-20261118.json"
   ],
   "known_problems": [
-    "No supplied DirtyInputData or GoldenInputData was available. Real input coverage and real-product accuracy are unverified.",
+    "The dirty-input trial measured experimental ingestion and coverage. Representative real-product accuracy remains unverified because there are no protected verified labels.",
     "Synthetic confirmation is small. LFM3 fusion covered 6 of 14 eligible products and classified 3 of 6 deliberately ambiguous products.",
     "The Dutch language is outside the publisher’s listed core languages for the selected text model. Language detection is heuristic.",
     "The original workbook terms do not state a redistribution license. The repository retains a local snapshot and source checksums."
   ],
   "unfinished_work": [
-    "Validate ingestion against user-supplied format examples.",
+    "Integrate the experimental supplier readers into a separate candidate and verify its standalone entry point.",
     "Measure accuracy, coverage and abstention on independently verified representative products.",
     "Promote an initial stable release after the task gates are satisfied."
   ],
   "next_steps": [
-    "Fingerprint and inspect the supplied inputs when available.",
-    "Create a protected reviewed evaluation split and agree release criteria for the representative sample.",
-    "Review shortlist misses and ambiguous cases before the next training run."
+    "Review disputed classification paths using independently established product labels.",
+    "Compare the next standalone candidate with the paired trial and preserve the current release."
   ],
   "sessions": [
     {
@@ -72,9 +73,22 @@
       "budget_seconds": 10800,
       "prepared_at": "2026-11-17T23:56:31.550457+00:00",
       "finished_at": "2026-11-18T00:10:53.247494+00:00"
+    },
+    {
+      "id": "dirty-inputs-20261118",
+      "report": "deliverables/CurrentState/session-dirty-inputs-20261118.html",
+      "evaluation": "experiments/evaluations/dirty-inputs-20261118.json",
+      "experimental_seconds": 1788.039,
+      "budget_seconds": 1800,
+      "prepared_at": "2026-11-18T00:19:27.028317+00:00",
+      "finished_at": "2026-11-18T00:51:52.867279+00:00"
     }
   ],
-  "input_fingerprints": {},
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
   "reference_fingerprints": {
     "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
     "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",

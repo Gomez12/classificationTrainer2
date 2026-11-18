@@ -62,6 +62,18 @@ def report(session_id=None):
             ("Execution", "Experiments running" if active else "No active experiments"),
         ])),
     ]
+    recent_trial = next((item for item in reversed(state.get("sessions", [])) if item.get("evaluation")), None)
+    if recent_trial is not None and session_id is None:
+        trial = read_json(TASK / recent_trial["evaluation"])
+        link = escape(Path(recent_trial["report"]).name, quote=True)
+        rows = [
+            (name, item["articles"], item["identified"], sum(item["semantic"].values()),
+             item["semantic"].get("classified", 0), item["semantic"].get("needs_review", 0))
+            for name, item in trial["files"].items()
+        ]
+        layout.insert(0, ("Latest supplier-input session",
+                          f"<p><a href='{link}'>Open the 30-minute trial report</a></p>" +
+                          table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)))
     if confirmation:
         deployed = next((value for value in confirmation if value["method"] == "semantic-fusion"), None)
         if deployed:

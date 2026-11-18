@@ -1,0 +1,61 @@
+{
+  "id": "dirty-inputs-20261118",
+  "hypothesis": "Streaming supplier-specific ingestion can retain every article in the three supplied exports. On a paired group-stratified sample, the pinned LFM3 runtime can quantify classification coverage and abstentions.",
+  "method": "released-ingestion-vs-streaming-and-paired-inference",
+  "configuration_version": "1.0.0",
+  "seed": 18031,
+  "sample_per_file": 1100,
+  "budget_seconds": 1800,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "dirty_input",
+      "purpose": "ingestion and unlabeled indication only",
+      "files": {
+        "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+        "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+        "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+      }
+    }
+  ],
+  "command": [
+    "{python}",
+    "tools/dirty_trial.py",
+    "--session",
+    "dirty-inputs-20261118",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--budget-seconds",
+    "1800",
+    "--sample-per-file",
+    "1100"
+  ],
+  "session_id": "dirty-inputs-20261118",
+  "framework_version": "2.0.0",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "started_at": "2026-11-18T00:21:59.970512+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1788.039,
+  "reviews": [
+    {
+      "at": "2026-11-18T00:36:59.988177+00:00",
+      "elapsed_seconds": 900.005
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T00:51:48.081441+00:00",
+  "outcome": "measured",
+  "conclusion": "Extracted 49,286 article identifiers from 49,286 source articles. The model classified 256 of 735 sampled articles.",
+  "result": "experiments/evaluations/dirty-inputs-20261118.json",
+  "implementations": {
+    "tools/dirty_trial.py": "73abffbfd9b7da9d1d4396ff1e9acd28be4c6f53b302dfff293f22f796a98799",
+    "tools/dirty_adapters.py": "6eb2ff65524e26654e24032f8f3e8896fbc33ca6b3a9f1e4bfecde20a8242420",
+    "candidate_manifest": "b01f5307eeb722f9fc8ec8c6f01c33b7cffad00d94bab9a82c5ec5be3fe0a98c"
+  }
+}

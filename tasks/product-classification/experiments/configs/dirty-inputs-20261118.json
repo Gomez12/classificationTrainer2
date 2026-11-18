@@ -1,0 +1,38 @@
+{
+  "id": "dirty-inputs-20261118",
+  "hypothesis": "Streaming supplier-specific ingestion can retain every article in the three supplied exports. On a paired group-stratified sample, the pinned LFM3 runtime can quantify classification coverage and abstentions.",
+  "method": "released-ingestion-vs-streaming-and-paired-inference",
+  "configuration_version": "1.0.0",
+  "seed": 18031,
+  "sample_per_file": 1100,
+  "budget_seconds": 1800,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "datasets": [
+    {
+      "split": "dirty_input",
+      "purpose": "ingestion and unlabeled indication only",
+      "files": {
+        "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+        "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+        "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+      }
+    }
+  ],
+  "command": [
+    "{python}",
+    "tools/dirty_trial.py",
+    "--session",
+    "dirty-inputs-20261118",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--budget-seconds",
+    "1800",
+    "--sample-per-file",
+    "1100"
+  ]
+}
