@@ -366,6 +366,16 @@ class ShortlistFilter:
 
 
 def classify(engine, base_search, default_config, default_instructions, product, policy):
+    if policy.get("exact_footwear") and not product.reason:
+        started = perf_counter()
+        explicit_leaf = footwear_candidate(engine.catalog, product, generic_only=True)
+        if explicit_leaf:
+            description_language = engine.catalog.language("nl-NL", explicit_leaf)
+            detail = engine.catalog.result(explicit_leaf, description_language)
+            result = engine.finish(product, "classified", detail=detail)
+            status, leaf = predicted(result)
+            return status, leaf, {"candidates": [leaf], "margin": None, "model_seconds": None,
+                                  "seconds": perf_counter() - started, "footwear_anchor": leaf}
     engine.config = dict(default_config)
     for source, field in (
         ("window", "hybrid_limit"), ("margin", "minimum_model_margin"),

@@ -84,6 +84,20 @@ def page(report, session, active=None):
                 (item["round"], item["teacher_review"]["assessment"], item["teacher_review"]["next_experiment"])
                 for item in reviews
             ])))
+    compared = next((item for item in reversed(rounds) if
+                     item.get("metrics", {}).get("challenger", {}).get("synthetic_breakdowns")), None)
+    if compared:
+        reference = compared["metrics"]["reference"]["synthetic_breakdowns"]
+        challenger = compared["metrics"]["challenger"]["synthetic_breakdowns"]
+        sections.append((f"Run {compared['round']} synthetic breakdown", table(
+            ("Stratum", "Exact / eligible", "Classified / eligible", "Appropriate abstention"), [
+                (group.replace("/", " · ", 1),
+                 paired_counts(reference.get(group, {}), values, "correct", "eligible"),
+                 paired_counts(reference.get(group, {}), values, "eligible_classified", "eligible"),
+                 paired_counts(reference.get(group, {}), values, "appropriate_abstentions", "ambiguous"))
+                for group, values in sorted(challenger.items())
+            ],
+        )))
     latest_ingestion = next((item["ingestion"] for item in reversed(rounds) if item.get("ingestion")), {})
     if latest_ingestion:
         sections.append(("Standalone input processing", table(
