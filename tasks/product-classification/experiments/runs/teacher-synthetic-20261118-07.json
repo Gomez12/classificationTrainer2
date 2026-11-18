@@ -1,0 +1,59 @@
+{
+  "id": "teacher-synthetic-20261118-07",
+  "round": 7,
+  "session": "teacher-synthetic-20261118",
+  "configuration_version": "1.0",
+  "hypothesis": "Matching explicit maintenance function and application against unique catalog labels increases exact decisions for cleaners, lubricants and related consumables without mistaking accessories for products.",
+  "reference": {
+    "exact_footwear": true,
+    "exact_textile": true
+  },
+  "challenger": {
+    "exact_footwear": true,
+    "exact_textile": true,
+    "exact_maintenance": true
+  },
+  "synthetic": "supplier-dev",
+  "audit": "development",
+  "synthetic_sha256": "60e8423291bed9b97fe2c347fb59250e5dce2f8e31245a98919d87c271ee987b",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "cdd729ab5c4ad4344c83f8d941716fb333366467f1164301474128a9eacf5052",
+    "long_search.py": "afd215921f91f7a5481dc2af8b85e96d1e7a28e5fb042b13eec11f2248fdc13f",
+    "run_teacher_iteration.py": "929e54fa73c373c09aa80ddc74f056e6e325d9b205934e4b8fcded9b51593ec0",
+    "golden_inputs.py": "9a09948ed173f1dff9edbfd1598e5f3922aa73a2b401b7af5277f4ecb0a82df5",
+    "dirty_adapters.py": "4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a",
+    "footwear_search.py": "b853ee1c7634b8771ee86734198b156198909dc5015e0ce8ef4e5fd1ddc92b75",
+    "textile_search.py": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+    "maintenance_search.py": "dd8751cb9bccf6f3c4457c6d1c79a5dbdaa1d7520c77bdbc529e58ccb13b46a2"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-synthetic-20261118/spec-07.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1240431.207022291"
+  ],
+  "session_id": "teacher-synthetic-20261118",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": 10800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-18T10:15:02.503319+00:00",
+  "status": "completed",
+  "elapsed_seconds": 880.462,
+  "reviews": [],
+  "exit_code": 0,
+  "finished_at": "2026-11-18T10:29:42.994432+00:00"
+}
