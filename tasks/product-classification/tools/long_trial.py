@@ -192,6 +192,7 @@ def main():
                 "expansion": info.get("expansion"),
                 "footwear_anchor": info.get("footwear_anchor"),
                 "textile_anchor": info.get("textile_anchor"),
+                "maintenance_anchor": info.get("maintenance_anchor"),
                 **reference,
             }, ensure_ascii=False) + "\n")
 

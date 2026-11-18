@@ -11,6 +11,7 @@ from unicodedata import normalize
 
 from title_trial import PROTOTYPE, predicted
 from footwear_search import AnchoredFootwearSearch, footwear_candidate
+from maintenance_search import maintenance_candidate
 from textile_search import textile_candidate
 from runtime.retrieval import evidence_terms
 from runtime.semantic import ABSTAIN, CHOICES, messages
@@ -367,19 +368,24 @@ class ShortlistFilter:
 
 
 def classify(engine, base_search, default_config, default_instructions, product, policy):
-    if not product.reason and (policy.get("exact_footwear") or policy.get("exact_textile")):
+    if not product.reason:
         started = perf_counter()
-        footwear_leaf = footwear_candidate(engine.catalog, product, generic_only=True) if policy.get("exact_footwear") else None
-        textile_leaf = textile_candidate(engine.catalog, product) if policy.get("exact_textile") and not footwear_leaf else None
-        explicit_leaf = footwear_leaf or textile_leaf
-        if explicit_leaf:
+        for key, resolve in (
+            ("footwear", lambda catalog, item: footwear_candidate(catalog, item, generic_only=True)),
+            ("textile", textile_candidate),
+            ("maintenance", maintenance_candidate),
+        ):
+            if not policy.get(f"exact_{key}"):
+                continue
+            explicit_leaf = resolve(engine.catalog, product)
+            if not explicit_leaf:
+                continue
             description_language = engine.catalog.language("nl-NL", explicit_leaf)
             detail = engine.catalog.result(explicit_leaf, description_language)
             result = engine.finish(product, "classified", detail=detail)
             status, leaf = predicted(result)
             return status, leaf, {"candidates": [leaf], "margin": None, "model_seconds": None,
-                                  "seconds": perf_counter() - started, "footwear_anchor": footwear_leaf,
-                                  "textile_anchor": textile_leaf}
+                                  "seconds": perf_counter() - started, f"{key}_anchor": leaf}
     engine.config = dict(default_config)
     for source, field in (
         ("window", "hybrid_limit"), ("margin", "minimum_model_margin"),
