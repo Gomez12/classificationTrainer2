@@ -191,6 +191,7 @@ def main():
                 "seconds": info["seconds"],
                 "expansion": info.get("expansion"),
                 "footwear_anchor": info.get("footwear_anchor"),
+                "textile_anchor": info.get("textile_anchor"),
                 **reference,
             }, ensure_ascii=False) + "\n")
 

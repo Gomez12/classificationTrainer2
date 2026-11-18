@@ -11,6 +11,7 @@ from unicodedata import normalize
 
 from title_trial import PROTOTYPE, predicted
 from footwear_search import AnchoredFootwearSearch, footwear_candidate
+from textile_search import textile_candidate
 from runtime.retrieval import evidence_terms
 from runtime.semantic import ABSTAIN, CHOICES, messages
 
@@ -366,16 +367,19 @@ class ShortlistFilter:
 
 
 def classify(engine, base_search, default_config, default_instructions, product, policy):
-    if policy.get("exact_footwear") and not product.reason:
+    if not product.reason and (policy.get("exact_footwear") or policy.get("exact_textile")):
         started = perf_counter()
-        explicit_leaf = footwear_candidate(engine.catalog, product, generic_only=True)
+        footwear_leaf = footwear_candidate(engine.catalog, product, generic_only=True) if policy.get("exact_footwear") else None
+        textile_leaf = textile_candidate(engine.catalog, product) if policy.get("exact_textile") and not footwear_leaf else None
+        explicit_leaf = footwear_leaf or textile_leaf
         if explicit_leaf:
             description_language = engine.catalog.language("nl-NL", explicit_leaf)
             detail = engine.catalog.result(explicit_leaf, description_language)
             result = engine.finish(product, "classified", detail=detail)
             status, leaf = predicted(result)
             return status, leaf, {"candidates": [leaf], "margin": None, "model_seconds": None,
-                                  "seconds": perf_counter() - started, "footwear_anchor": leaf}
+                                  "seconds": perf_counter() - started, "footwear_anchor": footwear_leaf,
+                                  "textile_anchor": textile_leaf}
     engine.config = dict(default_config)
     for source, field in (
         ("window", "hybrid_limit"), ("margin", "minimum_model_margin"),
