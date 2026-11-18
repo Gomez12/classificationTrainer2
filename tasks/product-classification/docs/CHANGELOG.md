@@ -9,3 +9,5 @@
 - Added an independently sealed supplier-streaming candidate and verified article counts and identifiers on the three supplied exports.
 - Ran a Teacher-reviewed session comparing retrieval, ranking, abstention and material attribution with the pinned LFM3 model.
 - Added distinct synthetic evaluation sets for explicit product names and material attribution, along with paired comparisons in the session report.
+- Froze supplier-shaped development and confirmation sets and replayed XLSX, WebshopXML and JSON through the corresponding readers.
+- Evaluated explicit footwear grades, garment compositions and maintenance functions against the pinned catalog, then sealed the measured policy in the independent experimental candidate v0.3.0-evidence-rc.1.

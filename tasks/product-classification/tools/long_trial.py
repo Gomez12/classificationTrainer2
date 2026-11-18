@@ -112,6 +112,12 @@ def page(report, session, active=None):
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
+    readers = session.get("operational_verification", {}).get("full_supplier_ingestion", {})
+    if readers:
+        sections.append(("Packaged supplier readers", table(("File", "Articles", "Identifiers", "Parse seconds"), [
+            (name, result["records"], result["identified"], result["seconds"])
+            for name, result in readers.items()
+        ])))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
     summary = session.get("summary", {})

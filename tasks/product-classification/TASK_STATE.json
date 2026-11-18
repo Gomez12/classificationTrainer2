@@ -48,7 +48,16 @@
     "teacher-review-20261118-16",
     "teacher-review-20261118-17",
     "teacher-review-20261118-18",
-    "teacher-review-20261118-19"
+    "teacher-review-20261118-19",
+    "teacher-synthetic-20261118-01",
+    "teacher-synthetic-20261118-02",
+    "teacher-synthetic-20261118-03",
+    "teacher-synthetic-20261118-04",
+    "teacher-synthetic-20261118-05",
+    "teacher-synthetic-20261118-06",
+    "teacher-synthetic-20261118-07",
+    "teacher-synthetic-20261118-08",
+    "teacher-synthetic-20261118-09"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -78,7 +87,8 @@
     "experiments/evaluations/dirty-inputs-20261118.json",
     "experiments/evaluations/teacher-title-20261118.json",
     "experiments/evaluations/teacher-5h-20261118.json",
-    "experiments/evaluations/teacher-review-20261118.json"
+    "experiments/evaluations/teacher-review-20261118.json",
+    "experiments/evaluations/teacher-synthetic-20261118.json"
   ],
   "known_problems": [
     "The dirty-input trial measured experimental ingestion and coverage. Representative real-product accuracy remains unverified because there are no protected verified labels.",
@@ -86,15 +96,18 @@
     "The Dutch language is outside the publisher’s listed core languages for the selected text model. Language detection is heuristic.",
     "The original workbook terms do not state a redistribution license. The repository retains a local snapshot and source checksums.",
     "The final supplier audit verifies broad type only. Exact level-4 accuracy on supplied products remains unverified.",
-    "One synthetic result changed between two repetitions with the same scoring configuration. Exact replay coverage for early worker sources is incomplete and documented in the replay archive."
+    "One synthetic result changed between two repetitions with the same scoring configuration. Exact replay coverage for early worker sources is incomplete and documented in the replay archive.",
+    "Two eligible hammer outcomes and three ambiguous outcomes were incorrect on the frozen synthetic confirmation set. The fixed synthetic report does not estimate population accuracy for supplier data.",
+    "One worker interval showed a substantial gap between wall-clock and monotonic runtime. Confirm elapsed time on future session resumption."
   ],
   "unfinished_work": [
     "Measure accuracy, coverage and abstention on independently verified representative products.",
     "Promote an initial stable release after the task gates are satisfied."
   ],
   "next_steps": [
-    "Measure exact EZ-base accuracy, coverage and abstention using independently verified representative supplier examples.",
-    "Recheck scoring repeatability near decision thresholds before packaging the combined policy with the independently verified streaming reader."
+    "Expand Golden Synthetic Data independently around tool disambiguation, missing footwear grades, unclear maintenance functions and accessory descriptions. Freeze new case groups for confirmation.",
+    "Investigate the semantic fallback's near-neighbor errors and ambiguity decisions. Compare against the pinned evidence candidate on the same newly frozen cases.",
+    "Keep real-product verification independent of synthetic development and record exact-label evidence when available."
   ],
   "sessions": [
     {
@@ -146,6 +159,20 @@
       "finished_at": "2026-11-18T07:20:42.995139+00:00",
       "finished_rounds": 19,
       "complete_comparisons": 18,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-synthetic-20261118",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-synthetic-20261118.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-synthetic-20261118.json",
+      "experimental_seconds": 7935.543,
+      "elapsed_seconds": 10812.171,
+      "budget_seconds": 10800,
+      "prepared_at": "2026-11-18T08:16:44.405788+00:00",
+      "finished_at": "2026-11-18T11:16:56.576788+00:00",
+      "finished_rounds": 9,
+      "complete_comparisons": 9,
       "status": "completed"
     }
   ],
@@ -200,7 +227,7 @@
     "network": "Default sandbox DNS blocked. Scoped network access downloaded public workbooks, model and dependencies. Inference ran offline.",
     "model_choice": "LFM3-1.7B is the authorized post-trained text checkpoint. The task used text inputs. The Base checkpoint would need instruction adaptation, and the remaining allowed models add modalities not required here.",
     "table_schema_note": "Structural verification used portable synthetic fixtures only.",
-    "latest_teacher_review": "teacher-review-20261118"
+    "latest_teacher_review": "teacher-synthetic-20261118"
   },
   "pareto_confirmation": [
     {
@@ -227,21 +254,25 @@
       "builder": "tools/build_streaming_candidate.py",
       "status": "streaming_and_schema_verified",
       "production_approved": false
+    },
+    "v0.3.0-evidence-rc.1": {
+      "release_id": "v0.3.0-evidence-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.3.0-evidence-rc.1",
+      "manifest_sha256": "8091a9a2bb65869f2c0d6a15b6400f3a1f0d1def190ca6602778677cd41cb829",
+      "independent_cli_smoke": "passed",
+      "portable_tests": "passed",
+      "run": "teacher-synthetic-20261118-09",
+      "builder": "tools/build_evidence_candidate.py",
+      "status": "confirmed_synthetic_quality_and_standalone_compatibility",
+      "production_approved": false,
+      "builder_commit": "bba44d3"
     }
   },
   "retained_experiment": {
-    "id": "teacher-review-20261118-19",
-    "configuration": "experiments/configs/teacher-review-20261118-19.json",
-    "evaluation": "experiments/evaluations/teacher-review-20261118.json",
-    "status": "experimental_only"
-  },
-  "active_session": {
-    "id": "teacher-synthetic-20261118",
-    "progress": ".artifacts/teacher-synthetic-20261118/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-synthetic-20261118.html",
+    "id": "teacher-synthetic-20261118-09",
+    "configuration": "experiments/configs/teacher-synthetic-20261118-09.json",
     "evaluation": "experiments/evaluations/teacher-synthetic-20261118.json",
-    "budget_seconds": 10800,
-    "scheduled_end": "2026-11-18T11:16:44.405788+00:00",
-    "reviewed_runs": 8
+    "status": "experimental_only",
+    "bundle": "v0.3.0-evidence-rc.1"
   }
 }

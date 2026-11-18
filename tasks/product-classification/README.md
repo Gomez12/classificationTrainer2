@@ -34,6 +34,13 @@ the current interval. At the checkpoint, use the run configuration and journal,
 the paired measurements, and the local diagnostic records to review the result
 before deciding whether to run another experiment.
 
+The supplier-shaped Golden Synthetic Data v2 sets cover Dutch, German, English
+and French articles in workwear, PPE, maintenance and tools. The manifests beside
+the JSONL files record coverage, catalog paths and split checks. The comparison
+worker replays the cases through XLSX, WebshopXML and JSON readers and reports
+exact outcomes by format, language and product segment. The frozen confirmation
+groups remain separate from development and training cases.
+
 Use a new run ID and unique output path for a new experiment. Keep the same session ID across runs within a session. The original semantic fusion development run used a margin of 0.5. Its recorded ablation at 1.0 informed the frozen confirmation candidate. Change the policy in a separate experimental bundle to rerun earlier thresholds. The CLI and configuration entry points are documented in the [framework workflow](../../framework/methodology/WORKFLOW.md).
 
 ```sh
@@ -46,3 +53,20 @@ Use a new run ID and unique output path for a new experiment. Keep the same sess
 For protected evaluation, put independently reviewed examples in `datasets/checkdata/golden/verified.jsonl` and invoke the evaluator with `--split protected --dataset PATH`. Each row needs `id`, `group`, `evidence_key`, `label_status` set to `verified`, reviewer and source information in `provenance`, `expected` as the full catalog path or null if the reviewer confirms abstention, `language`, `completeness` and raw product `input`. Save protected report output under `.artifacts` for private evaluation. All borderline labels need separate review. Audit translations and equivalence groups before training. The current synthetic corpora were authored independently of any actual products.
 
 Candidate status and the release decision are recorded with the bundle manifest. The generic release manager was tested with a two-release install, promotion and rollback fixture. A task-specific stable pointer will be created only after that task's release gates pass.
+
+## Run the experimental evidence candidate
+
+Rebuild the independently tested bundle and invoke its own CLI from the
+repository root.
+
+```sh
+task=tasks/product-classification
+candidate=$(.venv/bin/python "$task/tools/build_evidence_candidate.py")
+model="$PWD/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+AGENTTRAINED_MODEL_DIR="$model" .venv/bin/python "$candidate/classify.py" \
+  --input "$task/input/DirtyInputData/wd40.xml"
+```
+
+The standalone package combines streaming ingestion and explicit catalog
+evidence with the pinned LFM3 ranker. Its measured scope and limitations are in
+[the three-hour Teacher session report](deliverables/CurrentState/session-teacher-synthetic-20261118.html).
