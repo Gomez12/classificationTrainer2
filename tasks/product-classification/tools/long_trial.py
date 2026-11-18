@@ -11,6 +11,7 @@ import re
 from resource import RUSAGE_SELF, getrusage
 from statistics import median
 import sys
+from tempfile import TemporaryDirectory
 from time import monotonic
 
 from title_trial import BUNDLE, PROTOTYPE, ROOT, TASK, compat, predicted, quality
@@ -18,6 +19,7 @@ from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.reporting.html import bullets, render, table
+from golden_inputs import supplier_products
 from long_search import classify
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
@@ -40,7 +42,7 @@ def paired_counts(before, after, count, total):
 def page(report, session, active=None):
     rounds = session["rounds"] + ([active] if active else [])
     interactive = session.get("mode") == "teacher_review"
-    budget = "Five hours · review between 15-minute runs" if interactive else "Five hours · twenty 15-minute experimental intervals"
+    budget = f"{session['budget_seconds'] / 3600:g} hours · review between 15-minute runs" if interactive else "Five hours · twenty 15-minute experimental intervals"
     finished = str(len(session["rounds"])) if interactive else f"{len(session['rounds'])}/20"
     if "complete_comparisons" in session:
         finished = f"{session['complete_comparisons']} fully measured out of {len(session['rounds'])} attempts"
@@ -123,6 +125,7 @@ def main():
     current = {"round": index, "hypothesis": spec["hypothesis"], "status": "running",
                "started_at": now(), "metrics": {}, "updated_at": now()}
     cases = {method: defaultdict(list) for method in ("reference", "challenger")}
+    breakdowns = {method: defaultdict(list) for method in cases}
     diagnostics_path = folder / f"diagnostics-{index:02}.jsonl"
     last = 0.0
 
@@ -137,6 +140,8 @@ def main():
                 "audit": compat(values["audit"]),
                 "extra": {"cases": len(values["extra"]), **Counter(values["extra"])},
                 "robustness": quality(values["robustness"]),
+                "synthetic_breakdowns": {group: quality(rows) for group, rows in breakdowns[method].items()},
+                "paired_synthetic_median_seconds": median(values["synthetic_latency"]) if values["synthetic_latency"] else None,
                 "median_latency_seconds": median(values["latency"]) if values["latency"] else None,
             } for method, values in cases.items()
         })
@@ -169,6 +174,7 @@ def main():
                 "name_supported_candidates": info.get("name_supported_candidates"),
                 "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
                 "recheck_margin": info.get("recheck_margin"), "incidental_material": info.get("incidental_material"),
+                "seconds": info["seconds"],
                 **reference,
             }, ensure_ascii=False) + "\n")
 
@@ -180,19 +186,32 @@ def main():
             "development": "v1.jsonl",
             "named": "named-v1.jsonl",
             "material": "material-v1.jsonl",
+            "supplier-dev": "supplier-development-v2.jsonl",
+            "supplier-confirmation": "supplier-confirmation-v2.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
-        for row in read_jsonl(file):
+        rows = read_jsonl(file)
+        with TemporaryDirectory(dir=folder) as temporary:
+            products = supplier_products(rows, Path(temporary)) if synthetic.startswith("supplier-") else {
+                row["id"]: next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
+                for row in rows
+            }
+        for row in rows:
             if not can_start():
                 break
-            product = next(safe_parse(json.dumps(row["input"]).encode(), "synthetic.json", ".json"))
+            product = products[row["id"]]
             for method in cases:
                 status, leaf, info = run(method, product)
-                cases[method]["synthetic"].append((row["expected"], leaf == row["expected"], status, leaf, info["candidates"]))
-                record_case(method, "synthetic", row["id"], status, leaf, info, expected=row["expected"])
-            publish("Paired synthetic evaluation")
+                measurement = row["expected"], leaf == row["expected"], status, leaf, info["candidates"]
+                cases[method]["synthetic"].append(measurement)
+                cases[method]["synthetic_latency"].append(info["seconds"])
+                tags = {key: row[key] for key in ("format", "language", "segment", "evidence_case") if key in row}
+                for axis, value in tags.items():
+                    breakdowns[method][f"{axis}/{value}"].append(measurement)
+                record_case(method, "synthetic", row["id"], status, leaf, info, expected=row["expected"], **tags)
+            publish(f"Paired synthetic evaluation · {len(cases['reference']['synthetic'])}/{len(rows)}")
 
     if synthetic == "confirmation" and not audit_split:
         distractions = (
