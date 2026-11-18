@@ -1,0 +1,43 @@
+{
+  "id": "teacher-5h-20261118-02",
+  "round": 2,
+  "session": "teacher-5h-20261118",
+  "configuration_version": "1.0",
+  "planned_seconds": 900,
+  "axis": "safety",
+  "hypothesis": "Require a larger margin before issuing an unsupported leaf",
+  "reference": {
+    "title_weight": 1.15
+  },
+  "challenger": {
+    "title_weight": 1.15,
+    "margin": 1.35
+  },
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "frozen_evidence": {
+    ".artifacts/dirty-inputs-20261118/classified-records.jsonl": "396de1c30943551521dcbb97f4174bf246787607da462728e4985eba2710ff24",
+    "tasks/product-classification/experiments/candidates/title-aware/audit.tsv": "934a7ba305948ac7ff056dc1181bcd9fca94618067f6b3af8b019655ae5e9fe4",
+    "tasks/product-classification/experiments/candidates/long-session/holdout.tsv": "eaf4738a2c856fa27c9ae190a31c9e4eb049e58d42b0fa82474eabcca6a3e98a",
+    "tasks/product-classification/datasets/checkdata/goldensynthetic/v1.jsonl": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd",
+    "tasks/product-classification/datasets/checkdata/goldensynthetic/confirmation-v1.jsonl": "6233d8af78403319d8d49f3a7752be0acb7134ed7594f2ecf4aaf9dc4aa5fa55",
+    "tasks/product-classification/tools/run_long_session.py": "0883b6bf9e78db0860f77317ea6907b647caabc4a156a1515e1bd4d38788bee0",
+    "tasks/product-classification/tools/long_trial.py": "167be645b6b84dc879b176b0bd6844b659ac4c57139ecc20c809fd38236394d2",
+    "tasks/product-classification/tools/long_search.py": "7d36f55993d9e4a0de8b2683ca076ed78de3f42ceb4a871484eb1b66c948cedd",
+    "tasks/product-classification/deliverables/agenttrained/manifest.json": "b01f5307eeb722f9fc8ec8c6f01c33b7cffad00d94bab9a82c5ec5be3fe0a98c"
+  },
+  "command": [
+    "{python}",
+    "tools/long_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-5h-20261118/spec-02.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "{interval_deadline}"
+  ]
+}

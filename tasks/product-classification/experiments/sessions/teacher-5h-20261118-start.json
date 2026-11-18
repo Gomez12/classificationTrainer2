@@ -1,0 +1,214 @@
+{
+  "state": {
+    "task_id": "product-classification",
+    "title": "Multilingual Product Classification",
+    "task_version": "1.0.0",
+    "framework_version": "2.0.0",
+    "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+    "stable_release": null,
+    "candidate": {
+      "release_id": "v0.1.0-rc.1",
+      "manifest": "deliverables/agenttrained/manifest.json",
+      "tag": "candidate/product-classification/v0.1.0-rc.1",
+      "decision": "experiments/release-decisions/v0.1.0-rc.1.json",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "method": "semantic-fusion",
+      "manifest_sha256": "b01f5307eeb722f9fc8ec8c6f01c33b7cffad00d94bab9a82c5ec5be3fe0a98c"
+    },
+    "experiments": [
+      "lexical",
+      "fuzzy",
+      "semantic-fuzzy",
+      "lora",
+      "semantic-adapted",
+      "lexical-v2",
+      "semantic-hybrid",
+      "semantic-fusion",
+      "lexical-v2-confirmation",
+      "semantic-fusion-confirmation",
+      "dirty-inputs-20261118",
+      "teacher-title-20261118-iteration-1",
+      "teacher-title-20261118-iteration-2"
+    ],
+    "datasets": {
+      "training": "datasets/syntheticdata/v1.manifest.json",
+      "golden_synthetic_development": "datasets/checkdata/goldensynthetic/v1.manifest.json",
+      "golden_synthetic_confirmation": "datasets/checkdata/goldensynthetic/confirmation-v1.manifest.json",
+      "protected_golden": null
+    },
+    "checkpoints": [
+      "experiments/artifacts/lora-r8/manifest.json"
+    ],
+    "evaluations": [
+      "experiments/evaluations/fuzzy.json",
+      "experiments/evaluations/lexical-v2-confirmation.json",
+      "experiments/evaluations/lexical-v2.json",
+      "experiments/evaluations/lexical.json",
+      "experiments/evaluations/semantic-adapted.json",
+      "experiments/evaluations/semantic-fusion-confirmation.json",
+      "experiments/evaluations/semantic-fusion.json",
+      "experiments/evaluations/semantic-fuzzy.json",
+      "experiments/evaluations/semantic-hybrid.json",
+      "experiments/evaluations/pi-tui.json",
+      "experiments/evaluations/standalone-smoke.json",
+      "experiments/evaluations/dirty-inputs-20261118.json",
+      "experiments/evaluations/teacher-title-20261118.json"
+    ],
+    "known_problems": [
+      "The dirty-input trial measured experimental ingestion and coverage. Representative real-product accuracy remains unverified because there are no protected verified labels.",
+      "Synthetic confirmation is small. LFM3 fusion covered 6 of 14 eligible products and classified 3 of 6 deliberately ambiguous products.",
+      "The Dutch language is outside the publisher’s listed core languages for the selected text model. Language detection is heuristic.",
+      "The original workbook terms do not state a redistribution license. The repository retains a local snapshot and source checksums."
+    ],
+    "unfinished_work": [
+      "Integrate the experimental supplier readers into a separate candidate and verify its standalone entry point.",
+      "Measure accuracy, coverage and abstention on independently verified representative products.",
+      "Promote an initial stable release after the task gates are satisfied."
+    ],
+    "next_steps": [
+      "Review disputed classification paths using independently established product labels.",
+      "Compare the next standalone candidate with the paired trial and preserve the current release."
+    ],
+    "sessions": [
+      {
+        "id": "bootstrap",
+        "report": "deliverables/CurrentState/session-bootstrap.html",
+        "experimental_seconds": 274.043,
+        "budget_seconds": 10800,
+        "prepared_at": "2026-11-17T23:56:31.550457+00:00",
+        "finished_at": "2026-11-18T00:10:53.247494+00:00"
+      },
+      {
+        "id": "dirty-inputs-20261118",
+        "report": "deliverables/CurrentState/session-dirty-inputs-20261118.html",
+        "evaluation": "experiments/evaluations/dirty-inputs-20261118.json",
+        "experimental_seconds": 1788.039,
+        "budget_seconds": 1800,
+        "prepared_at": "2026-11-18T00:19:27.028317+00:00",
+        "finished_at": "2026-11-18T00:51:52.867279+00:00"
+      },
+      {
+        "id": "teacher-title-20261118",
+        "report": "deliverables/CurrentState/session-teacher-title-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-title-20261118.json",
+        "experimental_seconds": 1800.09,
+        "budget_seconds": 1800,
+        "prepared_at": "2026-11-18T01:00:14.036566+00:00",
+        "finished_at": "2026-11-18T01:30:14.246849+00:00"
+      }
+    ],
+    "input_fingerprints": {
+      "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "reference_fingerprints": {
+      "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
+      "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
+      "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
+      "raw/NL.xlsx": "a33c4c1fa4710931afd7b7337b968c2566e8208427718bdc99372bf387da5d2c"
+    },
+    "dataset_manifest_fingerprints": {
+      "checkdata/goldensynthetic/confirmation-v1.manifest.json": "1f0affab4a7def3c891cfb62c12a445e47181569ed176ecc98c24973e2d51004",
+      "checkdata/goldensynthetic/v1.manifest.json": "bd04d21720980928d9232b9d40099e57c049021c90b68cfeda59125cb60b39ec",
+      "syntheticdata/v1.manifest.json": "0f0401ee3acf2373e5626c5a9648f8262b9311c63d9ea1b84b1d20b795df89e2"
+    },
+    "task_history": [],
+    "session_summary": {
+      "starting_state": [
+        "The target directory began empty, with no Git repository, task, datasets or releases."
+      ],
+      "changes": [
+        "Created the initial framework and task specification. Both input directories remained empty.",
+        "Acquired four authoritative workbooks. Their hierarchies matched, with no missing translations or conflicting descriptions."
+      ],
+      "work": [
+        "Built the independent runtime and normalized catalog. Implemented multi-record parsing, schema enforcement and a local Pi command.",
+        "Authored 84 training records from 28 seeds, 32 development records, and 20 confirmation records. Training and synthetic evaluation groups were separated.",
+        "Completed lexical, unadapted semantic and LoRA comparisons. Retained the final trained weights and local intermediate checkpoints.",
+        "Pi-agent 1.5.2 passed offline TUI checks for reading a product file and abstaining on inline input.",
+        "The sealed bundle ran from outside the repository and produced the expected classified, needs-review and invalid-input outcomes."
+      ],
+      "tradeoffs": [
+        "Lexical v2 led overall synthetic correctness on confirmation at 7/14. Fusion issued fewer predictions and improved exact match among issued eligible products to 5/6.",
+        "Fusion abstained on 3/6 under-specified confirmation inputs. Lexical v2 abstained on 2/6.",
+        "The unadapted model was selected for the combined candidate. The trained adapter and compact prompt regressed."
+      ],
+      "failures": [
+        "The compact prompt abstained on all development examples and was rejected.",
+        "The first Pi verification saw the result editor at its final record. The functional test was updated to inspect the result from the beginning."
+      ],
+      "environment": "Apple M1 with 8 CPU and 8 GPU cores, 16 GB unified memory and 23 GiB available at preparation. macOS arm64, Python 3.11, PyTorch 2.15, Transformers 5.23. Metal outside the coding sandbox. CPU inference also verified.",
+      "network": "Default sandbox DNS blocked. Scoped network access downloaded public workbooks, model and dependencies. Inference ran offline.",
+      "model_choice": "LFM3-1.7B is the authorized post-trained text checkpoint. The task used text inputs. The Base checkpoint would need instruction adaptation, and the remaining allowed models add modalities not required here.",
+      "table_schema_note": "Structural verification used portable synthetic fixtures only."
+    },
+    "pareto_confirmation": [
+      {
+        "id": "lexical-v2-confirmation",
+        "overall": 0.5,
+        "issued_exact": 0.7,
+        "ambiguous_abstention": 0.3333333333333333,
+        "median_seconds": 0.0023749585961923003
+      },
+      {
+        "id": "semantic-fusion-confirmation",
+        "overall": 0.35714285714285715,
+        "issued_exact": 0.8333333333333334,
+        "ambiguous_abstention": 0.5,
+        "median_seconds": 1.140016645542346
+      }
+    ]
+  },
+  "changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "spec_changed": false,
+  "comparable_by_fingerprint": true,
+  "current_spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "reference_fingerprints": {
+    "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+    "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
+    "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
+    "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
+    "raw/NL.xlsx": "a33c4c1fa4710931afd7b7337b968c2566e8208427718bdc99372bf387da5d2c"
+  },
+  "git_status": "",
+  "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/confirmation-v1.manifest.json": "1f0affab4a7def3c891cfb62c12a445e47181569ed176ecc98c24973e2d51004",
+    "checkdata/goldensynthetic/v1.manifest.json": "bd04d21720980928d9232b9d40099e57c049021c90b68cfeda59125cb60b39ec",
+    "syntheticdata/v1.manifest.json": "0f0401ee3acf2373e5626c5a9648f8262b9311c63d9ea1b84b1d20b795df89e2"
+  },
+  "recent_commits": "e32b8ae Prepare authorized extended Teacher sessions and paired classification trials\ne77fdc0 Document Teacher session task confirmation\n42bfa65 Evaluate title-aware retrieval in two timed Teacher iterations\nbd28a0c Record 30-minute supplier-input trial\nd215929 Package offline EZ-base candidate and record evaluated optimization",
+  "incomplete_runs": [
+    "teacher-title-20261118-iteration-2.json"
+  ],
+  "session_id": "teacher-5h-20261118",
+  "budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "iteration_seconds": 900,
+  "planned_rounds": 20,
+  "provenance": {
+    ".artifacts/dirty-inputs-20261118/classified-records.jsonl": "396de1c30943551521dcbb97f4174bf246787607da462728e4985eba2710ff24",
+    "tasks/product-classification/experiments/candidates/title-aware/audit.tsv": "934a7ba305948ac7ff056dc1181bcd9fca94618067f6b3af8b019655ae5e9fe4",
+    "tasks/product-classification/experiments/candidates/long-session/holdout.tsv": "eaf4738a2c856fa27c9ae190a31c9e4eb049e58d42b0fa82474eabcca6a3e98a",
+    "tasks/product-classification/datasets/checkdata/goldensynthetic/v1.jsonl": "5f215bba24f7e04affc4929fedc87a948d91b6a846f53cb4b237af8925c4b9bd",
+    "tasks/product-classification/datasets/checkdata/goldensynthetic/confirmation-v1.jsonl": "6233d8af78403319d8d49f3a7752be0acb7134ed7594f2ecf4aaf9dc4aa5fa55",
+    "tasks/product-classification/tools/run_long_session.py": "0883b6bf9e78db0860f77317ea6907b647caabc4a156a1515e1bd4d38788bee0",
+    "tasks/product-classification/tools/long_trial.py": "167be645b6b84dc879b176b0bd6844b659ac4c57139ecc20c809fd38236394d2",
+    "tasks/product-classification/tools/long_search.py": "7d36f55993d9e4a0de8b2683ca076ed78de3f42ceb4a871484eb1b66c948cedd",
+    "tasks/product-classification/deliverables/agenttrained/manifest.json": "b01f5307eeb722f9fc8ec8c6f01c33b7cffad00d94bab9a82c5ec5be3fe0a98c"
+  },
+  "prepared_at": "2026-11-18T01:43:17.387997+00:00",
+  "strategy": "Improve the shortlist and abstention across paired development data. Freeze the chosen policy before the two final evaluations."
+}
