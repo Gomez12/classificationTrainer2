@@ -30,6 +30,7 @@ from footwear_search import GEOMETRY
 from garment_primary import primary_garment_candidate
 from golden_inputs import supplier_products
 from long_search import classify
+from maintenance_compounds import compound_maintenance_candidate
 from maintenance_title import title_maintenance_candidate
 from native_review import read_native_review
 from runtime.classifier import Classifier
@@ -335,6 +336,9 @@ def main():
                     engine.catalog, product, specification_suffix=policy.get("maintenance_specification_suffix", False),
                 )
                 anchor = "maintenance"
+            if not explicit and policy.get("maintenance_compounds"):
+                explicit = compound_maintenance_candidate(engine.catalog, product)
+                anchor = "maintenance"
             if not explicit and policy.get("garment_primary"):
                 explicit = primary_garment_candidate(engine.catalog, product)
                 anchor = "textile"
@@ -403,6 +407,7 @@ def main():
             "supplier-footwear-compatibility-confirmation": "supplier-footwear-compatibility-confirmation-v1.jsonl",
             "supplier-context-package-replay": "supplier-context-package-replay-v1.jsonl",
             "supplier-garment-boundary-dev": "supplier-garment-boundary-development-v1.jsonl",
+            "supplier-maintenance-compound-dev": "supplier-maintenance-compound-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
@@ -455,8 +460,11 @@ def main():
         review, native_products, standalone_products = read_native_review(
             TASK, spec["native_review"], engine.catalog, engine.manifest["catalog"]["sha256"], file_reader,
         )
-        current["native_review"] = {"id": review["id"], "source": review["source_name"],
-                                    "records": len(native_products), "eligible": review["eligible"]}
+        current["native_review"] = {
+            "id": review["id"], "source": review["source_name"],
+            "records": len(native_products), "eligible": review["eligible"],
+            "purpose": spec["native_review"].get("purpose", "predeclared_provisional_review"),
+        }
         for key, entry in review["records"].items():
             if not can_start():
                 break
