@@ -36,6 +36,7 @@ from maintenance_title import title_maintenance_candidate
 from native_review import read_native_review
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
+from workwear_names import workwear_name_candidate
 
 
 PLANS = TASK / "experiments/candidates/long-session"
@@ -347,6 +348,9 @@ def main():
             if not explicit and policy.get("denim_identity"):
                 explicit = denim_trouser_candidate(engine.catalog, product)
                 anchor = "textile"
+            if not explicit and policy.get("workwear_names"):
+                explicit = workwear_name_candidate(engine.catalog, product)
+                anchor = "textile"
         if use_standalone:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -414,6 +418,7 @@ def main():
             "supplier-garment-boundary-dev": "supplier-garment-boundary-development-v1.jsonl",
             "supplier-maintenance-compound-dev": "supplier-maintenance-compound-development-v1.jsonl",
             "supplier-denim-dev": "supplier-denim-development-v1.jsonl",
+            "supplier-workwear-names-dev": "supplier-workwear-names-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
