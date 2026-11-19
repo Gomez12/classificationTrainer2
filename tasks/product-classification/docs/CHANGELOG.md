@@ -22,3 +22,5 @@
 - Retained an experimental structured-fabric qualifier rule after paired development checks. Fresh confirmation is pending.
 - Added an experimental bounded streaming route for the English and French WebshopXML ZIP exports. Preserved the archive member, article locator and declared export language through the standalone runtime.
 - Registered the eight-file DirtyInput inventory and a Golden Synthetic development panel with 48 independent groups across nine catalog branches. Measured both shortlist recall and final classification for an experimental fuzzy reserve.
+- Added streaming legacy WebShopXML and supplier TSV readers to the experimental native candidate. Verified identifiers and source locators across all eight supplied exports.
+- Registered family-disjoint catalog training, development and confirmation data, plus a separate natural-language confirmation panel. Preserved the measured 288-update adapter and documented its quality regression.

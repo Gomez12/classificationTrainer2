@@ -1,0 +1,171 @@
+{
+  "id": "v0.4.4-native-rc.2",
+  "status": "input_support_verified_experimental",
+  "production_approved": false,
+  "decision": "Publish the sealed candidate for standalone ingestion and classification trials.",
+  "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0",
+  "artifact_path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+  "builder": "tools/build_tabular_candidate.py",
+  "task_version": "1.0.0",
+  "framework_version": "2.0.1",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "base_release": "v0.4.4-native-rc.1",
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "evaluation": "experiments/evaluations/teacher-multisource-20261119.json",
+  "runs": [
+    "teacher-multisource-20261119-01",
+    "teacher-multisource-20261119-02",
+    "teacher-multisource-20261119-03",
+    "teacher-multisource-20261119-11"
+  ],
+  "portable_tests": "17 passed",
+  "independent_cli_smoke": {
+    "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0",
+    "cases": {
+      ".xml": {
+        "status": "passed",
+        "classification_id": "8205",
+        "locator": "product:1"
+      },
+      ".txt": {
+        "status": "passed",
+        "classification_id": "8205",
+        "locator": "row:2"
+      }
+    }
+  },
+  "sources": {
+    "247jeans.xlsx": {
+      "expected": 1739,
+      "base_identified": 1739,
+      "streamed": 1739,
+      "identified": 1739,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "recorded_reference": true,
+      "seconds": 0.5334346250165254,
+      "identifier_stream_sha256": "31b3e3e11aa15fe68d7dc694fe5388248cdba6800e1005223091865c6f13b944"
+    },
+    "wd40.xml": {
+      "expected": 36,
+      "base_identified": 36,
+      "streamed": 36,
+      "identified": 36,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "recorded_reference": true,
+      "seconds": 0.01678766612894833,
+      "identifier_stream_sha256": "28a2b1ab8c3e837626675ec10a29422d377ba2c19209dc0589dab691456c535c"
+    },
+    "asf-fischer.xml": {
+      "expected": 37414,
+      "base_identified": 37414,
+      "streamed": 37414,
+      "identified": 37414,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "recorded_reference": true,
+      "seconds": 12.552130083087832,
+      "identifier_stream_sha256": "453070eec60f3d10890ec0a3852ca16ac54d589d3718aab4d0d99fdf4f2cea30"
+    },
+    "mascot.xml": {
+      "expected": 47511,
+      "base_identified": 47511,
+      "streamed": 47511,
+      "identified": 47511,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "recorded_reference": true,
+      "seconds": 28.388379458803684,
+      "identifier_stream_sha256": "e655c060db2938a5c6bd07a9df08cf25f20bab670bcdf7273fa3be6171317dc7"
+    },
+    "Makita.xml": {
+      "expected": 57822,
+      "base_identified": 0,
+      "streamed": 57822,
+      "identified": 57822,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "recorded_reference": true,
+      "seconds": 13.132668332895264,
+      "identifier_stream_sha256": "7f34e8cada31d4a2096582ec0dc59869a62744e9816967ae00cd9802cbb68575"
+    },
+    "Bär.txt": {
+      "expected": 34705,
+      "base_identified": 0,
+      "streamed": 34705,
+      "identified": 34705,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "recorded_reference": true,
+      "seconds": 5.089541000081226,
+      "identifier_stream_sha256": "7be66b9e7d121ca77cff653b169262ca31d208e42684e66692a1dede62a065be"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "expected": 88294,
+      "base_identified": 88294,
+      "streamed": 88294,
+      "identified": 88294,
+      "sampled": 0,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "recorded_reference": true,
+      "seconds": 42.31659741722979,
+      "identifier_stream_sha256": "c54cd0429a4e063ac696ca45bfb229d9efeca03d80891aecfd9d9147ad2080f7"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "expected": 1420264,
+      "base_identified": 1420264,
+      "streamed": 1420264,
+      "identified": 1420264,
+      "sampled": 4,
+      "errors": 0,
+      "complete": true,
+      "source_sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "recorded_reference": true,
+      "seconds": 586.4129824580159,
+      "identifier_stream_sha256": "d09db559baeada764831eaaff53754e71da323863168bd82abbd179188c860c1"
+    }
+  },
+  "identified_article_records": 1687785,
+  "notes": [
+    "The French identifier-and-locator checksum matches the previous full archive run.",
+    "Raw-source counts are per export. Records can appear in several exports or languages.",
+    "Four French standalone outcomes verified the output contract. Native accuracy awaits wider evidence.",
+    "The new reader is an experimental candidate. Quality comparisons and stable promotion use the task release gates."
+  ]
+}

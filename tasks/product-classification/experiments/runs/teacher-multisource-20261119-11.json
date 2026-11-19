@@ -1,0 +1,65 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-11",
+  "round": 11,
+  "python_hash_seed": 0,
+  "worker": "integrated_trial.py",
+  "hypothesis": "The integrated native candidate retains all product identities and source locators throughout the complete French archive, and can return validated structured outcomes on a sampled subset.",
+  "reference": {
+    "release": "v0.4.3-archive-rc.2",
+    "identifiers": "Recorded complete trace"
+  },
+  "challenger": {
+    "release": "v0.4.4-native-rc.2"
+  },
+  "order": [
+    "dump-french-webshopxml.xml.zip"
+  ],
+  "recorded_base_identifiers": {
+    "dump-french-webshopxml.xml.zip": 1420264
+  },
+  "sample_seed": 2026111953,
+  "sample_per_source": 4,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d0d88f69b2f5034acf0489e8572ee494361a944dbd9ca8f3df636550cbf0766a",
+    "tools/integrated_trial.py": "260712be9be5b41c6cd67ea3fee3acce045edbb33310f3da0c62d69aaeee7b73",
+    "tools/build_tabular_candidate.py": "765954eac4823e5ab0cfb75e5dbaccf8e964ddaa2b74ecd179c3e8a25172428e",
+    "tools/build_native_candidate.py": "cc9797404a2228d2e5ab5a5b5c5aca01dd2f33e15faf17242ec924aa5e1cfecb",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/integrated_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-multisource-20261119/spec-11.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1290139.976135625"
+  ],
+  "session_id": "teacher-multisource-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T09:12:41.455075+00:00",
+  "status": "completed",
+  "elapsed_seconds": 608.551,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T09:27:36.449788+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T09:22:50.018432+00:00"
+}

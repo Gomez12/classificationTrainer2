@@ -125,11 +125,16 @@
     "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json",
     "synthetic_supplier_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json",
     "golden_synthetic_fabric_qualifier_development": "datasets/checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json",
-    "golden_synthetic_supplier_wide_development": "datasets/checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json"
+    "golden_synthetic_supplier_wide_development": "datasets/checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json",
+    "catalog_breadth_training": "datasets/syntheticdata/catalog-breadth-v1-train.manifest.json",
+    "catalog_breadth_development": "datasets/checkdata/goldensynthetic/catalog-breadth-v1-development.manifest.json",
+    "catalog_breadth_confirmation": "datasets/checkdata/goldensynthetic/catalog-breadth-v1-confirmation.manifest.json",
+    "golden_synthetic_natural_breadth_confirmation": "datasets/checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
-    "experiments/artifacts/lora-roles-v2/manifest.json"
+    "experiments/artifacts/lora-roles-v2/manifest.json",
+    "experiments/artifacts/lora-catalog-breadth-v1/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -324,7 +329,11 @@
     "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
     "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436",
     "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737",
-    "checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json": "0085e428d6f23807dab43b2f2f3d78bc8045a9b6d2dbb13dc23ffb258cbb01c4"
+    "checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json": "0085e428d6f23807dab43b2f2f3d78bc8045a9b6d2dbb13dc23ffb258cbb01c4",
+    "syntheticdata/catalog-breadth-v1-train.manifest.json": "46d9397874a565eebf8ed01263055684eb2852565d2889984210dfbed7ca6992",
+    "checkdata/goldensynthetic/catalog-breadth-v1-development.manifest.json": "e369974ea097c045307e477af9c85c93d278a255bbb274d65dedf37e2e033cfb",
+    "checkdata/goldensynthetic/catalog-breadth-v1-confirmation.manifest.json": "a83bf033049f887d3a78b5232decbbc74ce8b2fb2116eb4646461fc7e20dc0a2",
+    "checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json": "842093190f29249f29dc00bb4b9820607eed7825b13b5fd38dd1ef2eadb7dd7e"
   },
   "task_history": [],
   "session_summary": {
@@ -448,6 +457,18 @@
       "status": "archive_ingestion_and_compatibility_verified",
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "method": "semantic-fusion"
+    },
+    "v0.4.4-native-rc.2": {
+      "release_id": "v0.4.4-native-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+      "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0",
+      "release_decision": "experiments/release-decisions/v0.4.4-native-rc.2.json",
+      "status": "input_support_verified_experimental",
+      "production_approved": false,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_tabular_candidate.py",
+      "portable_tests": "passed",
+      "independent_cli_smoke": "passed"
     }
   },
   "retained_experiment": {
@@ -502,6 +523,24 @@
       "reference": "experiments/candidates/native/workwear-family-holdout-v1.json",
       "predeclared_run": "teacher-confirmation-20261119-30",
       "development_replay": "teacher-confirmation-20261119-34"
+    },
+    "bar_wide_provisional": {
+      "reference": "experiments/candidates/native/bar-wide-review-v1.json",
+      "predeclared_run": "teacher-multisource-20261119-07",
+      "development_replay": "teacher-multisource-20261119-09",
+      "purpose": "exploratory"
+    },
+    "asf_wide_provisional": {
+      "reference": "experiments/candidates/native/asf-wide-review-v1.json",
+      "predeclared_run": "teacher-multisource-20261119-08",
+      "development_replay": "teacher-multisource-20261119-09",
+      "purpose": "exploratory"
+    },
+    "makita_wide_provisional": {
+      "reference": "experiments/candidates/native/makita-wide-review-v1.json",
+      "predeclared_run": "teacher-multisource-20261119-08",
+      "development_replay": "teacher-multisource-20261119-09",
+      "purpose": "exploratory"
     }
   },
   "common_cohort_benchmarks": {
@@ -527,13 +566,12 @@
     }
   },
   "latest_training": {
-    "run": "teacher-confirmation-20261119-27",
-    "manifest": "experiments/artifacts/lora-roles-v2/manifest.json",
-    "records": 128,
-    "steps": 64,
-    "progress": "experiments/artifacts/lora-roles-v2/progress.json",
-    "evaluation": "teacher-confirmation-20261119-28",
-    "outcome": "Base 73/106 exact, adapter 72/106. Both retained 58/63 appropriate abstentions. The checkpoint was retained for experimentation."
+    "run": "teacher-multisource-20261119-06",
+    "manifest": "experiments/artifacts/lora-catalog-breadth-v1/manifest.json",
+    "records": 1028,
+    "steps": 288,
+    "progress": "experiments/artifacts/lora-catalog-breadth-v1/progress.json",
+    "outcome": "Run 7 measured a regression. Checkpoint retained for reproducibility and excluded from candidate selection."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -542,5 +580,16 @@
     "status": "development_confirmation_pending"
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
-  "source_profile_session": "experiments/sessions/teacher-breadth-20261119-start.json"
+  "source_profile_session": "experiments/sessions/teacher-multisource-20261119-start.json",
+  "active_session": {
+    "id": "teacher-multisource-20261119",
+    "mode": "teacher_review",
+    "progress": ".artifacts/teacher-multisource-20261119/progress.json",
+    "report": "deliverables/CurrentState/session-teacher-multisource-20261119.html",
+    "evaluation": "experiments/evaluations/teacher-multisource-20261119.json",
+    "budget_seconds": 14400,
+    "scheduled_end": "2026-11-19T11:49:25.387073+00:00",
+    "reviewed_runs": 11
+  },
+  "latest_native_candidate": "v0.4.4-native-rc.2"
 }

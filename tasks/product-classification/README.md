@@ -150,3 +150,25 @@ uses synthetic development data across nine catalog branches. The previous
 frozen benchmark remains available for comparable release evaluation.
 The recovery option keeps malformed compressed data within the normal input
 error contract. It builds a separate sealed revision.
+
+## Run the eight-source experimental candidate
+
+The sealed v0.4.4-native-rc.2 candidate also reads legacy supplier WebShopXML
+and streamed supplier TSV exports. Its reader identified all 1,687,785 article
+records across the eight supplied exports. Each record carries a source
+locator. The same article can appear in several exports or languages.
+
+```sh
+task=tasks/product-classification
+bundle=$(.venv/bin/python -B "$task/tools/build_tabular_candidate.py")
+export AGENTTRAINED_BUNDLE="$bundle"
+export AGENTTRAINED_PYTHON="$PWD/.venv/bin/python"
+export AGENTTRAINED_MODEL_DIR="$PWD/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+"$task/deliverables/Cliscript/classify" --input path/to/products.xml
+```
+
+The [release decision](experiments/release-decisions/v0.4.4-native-rc.2.json)
+records reader and CLI verification. The
+[Teacher session report](deliverables/CurrentState/session-teacher-multisource-20261119.html)
+provides classification measurements and the scope of the provisional supplier
+references.
