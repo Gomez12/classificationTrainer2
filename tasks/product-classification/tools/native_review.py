@@ -24,14 +24,22 @@ def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
     if digest(source) != review["source_sha256"]:
         raise ValueError("Teacher review input changed")
     references = review["records"]
+    source_records_expected = review.get("source_records", len(references))
+    if source_records_expected < len(references):
+        raise ValueError("Native review has more annotations than source records")
     for row in references.values():
         if (leaf := row["expected"]) and (leaf.count("/") != 3 or leaf not in catalog.nodes):
             raise ValueError("Provisional Teacher label falls outside the pinned catalog")
 
     def by_locator(products):
-        limited = list(islice(products, len(references) + 1))
-        index = {entry.location: entry for entry in limited}
-        if len(limited) != len(references) or set(index) != set(references):
+        count = 0
+        index = {}
+        for count, entry in enumerate(islice(products, source_records_expected + 1), 1):
+            if entry.location in references:
+                if entry.location in index:
+                    raise ValueError("Native ingestion returned a repeated source locator")
+                index[entry.location] = entry
+        if count != source_records_expected or set(index) != set(references):
             raise ValueError("Native ingestion changed the number of articles or source locators")
         return index
 

@@ -169,8 +169,9 @@ def page(report, session, active=None):
         data = native["native_review"]
         before = native.get("metrics", {}).get("reference", {}).get("native_teacher", {})
         after = native.get("metrics", {}).get("challenger", {}).get("native_teacher", {})
-        sections.append(("Native maintenance review", table(("Measure", "Result"), [
+        sections.append(("Native supplier review", table(("Measure", "Result"), [
             ("Source and measured articles", f"{data['source']} · {after.get('cases', 0)}/{data['records']}"),
+            ("Full source article count", data.get("source_records", data["records"])),
             ("Teacher-assigned provisional level-4 labels", data["eligible"]),
             ("Unresolved references", data["records"] - data["eligible"]),
             ("Exact / labeled", paired_counts(before.get("labeled", {}), after.get("labeled", {}), "correct", "eligible")),
@@ -463,7 +464,10 @@ def main():
         current["native_review"] = {
             "id": review["id"], "source": review["source_name"],
             "records": len(native_products), "eligible": review["eligible"],
+            "source_records": review.get("source_records", len(native_products)),
             "purpose": spec["native_review"].get("purpose", "predeclared_provisional_review"),
+            "reference_label": spec["native_review"].get("reference_label"),
+            "candidate_label": spec["native_review"].get("candidate_label"),
         }
         for key, entry in review["records"].items():
             if not can_start():
