@@ -479,9 +479,14 @@ def breadth_evidence(run):
                    run.get("metrics", {}).get(arm, {}).get(key, {}) for arm in ARMS]
         for label, count, total in comparisons:
             rows.append((name, label, *(ratio(item, count, total) for item in results)))
-    scope = " · ".join(f"{panel['paired']:,}/{panel['target']:,} paired in {suite}" for suite, panel in panels.items())
+    scope = " · ".join(
+        f"{panel['paired']:,}/{panel['target']:,} paired in {escape(suite)} "
+        f"({escape(panel.get('evidence_kind', 'synthetic'))}"
+        + (f", {panel['unresolved']:,} unscored" if panel.get("unresolved") else "") + ")"
+        for suite, panel in panels.items()
+    )
     return (
-        f"<p>{scope}. These paired probes use synthetic examples.</p>"
+        f"<p>{scope}.</p>"
         + scroll_table(("Panel", "Measure", "Reference", "Challenger"), rows)
     )
 

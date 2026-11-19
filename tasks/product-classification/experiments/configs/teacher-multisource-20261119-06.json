@@ -1,0 +1,38 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-06",
+  "round": 6,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "hypothesis": "Supervised choice training on independent catalog families and compatibility negatives produces a usable narrow adapter for the fixed LFM3-1.7B ranker.",
+  "reference": {
+    "model": "unmodified LFM3-1.7B"
+  },
+  "challenger": {
+    "adaptation": "rank-8 LoRA on layer 22 query and value projections"
+  },
+  "training": {
+    "dataset": "catalog-breadth-v1-train.jsonl",
+    "sha256": "2f328e0e924516fc1a4e590bace0c29e23ca9d42742627aef9ce6d7692883f80",
+    "steps": 288,
+    "seed": 2026111943,
+    "learning_rate": 0.0003,
+    "retrieval": "semantic-fusion"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d0d88f69b2f5034acf0489e8572ee494361a944dbd9ca8f3df636550cbf0766a",
+    "tools/train_adapter_trial.py": "91dbe3e0f429f841df4fdafdb88cc089eeab0d519d545974bb76e170990c2a5c",
+    "tools/train.py": "0e7ebc7c4bd34923c657d9bc87b380734a04e591948a252e615d71179519914c",
+    "tools/catalog_breadth_data.py": "384a7c8f8e5ffa1c86281f3a0e1515222e98746ea1b5a44c4e74cbd5f9fb688f"
+  }
+}

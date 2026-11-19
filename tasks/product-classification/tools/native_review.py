@@ -1,5 +1,6 @@
 """Load locally supplied products paired with predeclared Teacher references."""
 
+from hashlib import sha256
 from itertools import islice
 from pathlib import Path
 
@@ -43,8 +44,17 @@ def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
             raise ValueError("Native ingestion changed the number of articles or source locators")
         return index
 
-    source_records = by_locator(record.product for record in records(source, lambda _: None))
-    independent = source_records if file_reader is None else by_locator(file_reader(source, source.suffix.lower()))
+    if review.get("normalized_with_release"):
+        if file_reader is None:
+            raise ValueError("This review requires the standalone reader")
+        source_records = by_locator(file_reader(source, source.suffix.lower()))
+        for key, article in source_records.items():
+            if sha256(article.evidence.encode()).hexdigest() != references[key]["evidence_sha256"]:
+                raise ValueError(f"Normalized reference evidence changed at {key}")
+        independent = source_records
+    else:
+        source_records = by_locator(record.product for record in records(source, lambda _: None))
+        independent = source_records if file_reader is None else by_locator(file_reader(source, source.suffix.lower()))
     for key, article in source_records.items():
         other = independent[key]
         if (article.product_id, article.supplier_id, article.evidence, article.language) != (
