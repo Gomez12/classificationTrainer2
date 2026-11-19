@@ -253,6 +253,9 @@ def main():
         return
     publish("Loading the verified local model", True)
     standalone = None
+    standalone_arm = spec.get("standalone_arm", "challenger")
+    if standalone_arm not in cases:
+        raise ValueError(f"Unknown standalone comparison arm: {standalone_arm}")
     if spec.get("standalone_release"):
         standalone, file_reader, bundle_info = select_standalone(args.model_dir, spec["standalone_release"])
         current["standalone_bundle"] = bundle_info
@@ -267,7 +270,7 @@ def main():
         standalone.search, standalone.model = base, engine.model
 
     def run(method, product):
-        if standalone and method == "challenger":
+        if standalone and method == standalone_arm:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
             entry = result["Classification"][0]
@@ -344,7 +347,7 @@ def main():
             if not can_start():
                 break
             for method in cases:
-                product = (candidate_products if method == "challenger" else products)[row["id"]]
+                product = (candidate_products if standalone and method == standalone_arm else products)[row["id"]]
                 status, leaf, info = run(method, product)
                 measurement = row["expected"], leaf == row["expected"], status, leaf, info["candidates"]
                 cases[method]["synthetic"].append(measurement)
@@ -352,7 +355,8 @@ def main():
                 tags = {key: row[key] for key in ("format", "language", "segment", "evidence_case", "source_profile") if key in row}
                 for axis, value in tags.items():
                     breakdowns[method][f"{axis}/{value}"].append(measurement)
-                record_case(method, "synthetic", row["id"], status, leaf, info, expected=row["expected"], **tags)
+                record_case(method, "synthetic", row["id"], status, leaf, info,
+                            expected=row["expected"], case_group=row.get("group", row["id"]), **tags)
             publish(f"Paired synthetic evaluation · {len(cases['reference']['synthetic'])}/{len(rows)}")
 
     if synthetic == "confirmation" and not audit_split:
