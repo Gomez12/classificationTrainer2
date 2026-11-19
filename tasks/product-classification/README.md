@@ -115,3 +115,15 @@ links its tested scope and the compatibility results. The strongest tested
 runtime uses the unadapted LFM3 checkpoint. The separately measured
 [LoRA checkpoint](experiments/artifacts/lora-roles-v2/manifest.json) remains
 available for experiments.
+
+Open [CurrentState](deliverables/CurrentState/index.html) to compare sealed
+candidate releases on the same frozen Golden Synthetic cohort. Its DirtyInput
+section shows provisional exact matches within each reviewed real cohort and
+issued-label coverage for the measured native export scopes. The
+[Teacher session report](deliverables/CurrentState/session-teacher-confirmation-20261119.html)
+records the run-by-run decisions, model-training results, and evaluation limits.
+Regenerate both views from the repository root.
+
+```sh
+.venv/bin/python -B tasks/product-classification/tools/report.py --session teacher-confirmation-20261119
+```

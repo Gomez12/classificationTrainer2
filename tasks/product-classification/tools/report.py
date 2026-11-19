@@ -11,7 +11,7 @@ ROOT = TASK.parents[1]
 sys.path.insert(0, str(ROOT))
 from framework.methodology.state import read_json
 from framework.reporting.html import bullets, chart, render, table
-from dashboard import benchmark, render_index, scroll_table, supplier_evidence
+from dashboard import benchmark, render_index, scroll_table, standalone_coverage_table, supplier_evidence
 
 
 OUTPUT = TASK / "deliverables/CurrentState"
@@ -73,12 +73,22 @@ def training_inventory(state):
 
 def report(session_id=None):
     state = read_json(TASK / "TASK_STATE.json")
+    eval_dir = EXPERIMENTS / "evaluations"
+    session_evaluation = eval_dir / f"{session_id}.json" if session_id else None
+    archive = read_json(session_evaluation) if session_evaluation and session_evaluation.is_file() else {}
+    if archive.get("mode") == "teacher_review":
+        from long_trial import page
+
+        destination = OUTPUT / f"session-{session_id}.html"
+        active_session = state.get("active_session") or {}
+        if active_session.get("id") != session_id or not destination.is_file():
+            page(destination, archive)
+        return
     bundle = TASK / "deliverables/agenttrained"
     manifest = read_json(bundle / "manifest.json")
     catalog = read_json(bundle / "resources" / f"{manifest['catalog']['version']}.source.json")
     runs = sorted([read_json(path) for path in (EXPERIMENTS / "runs").glob("*.json")],
                   key=lambda run: run["started_at"])
-    eval_dir = EXPERIMENTS / "evaluations"
     development = [read_json(eval_dir / f"{name}.json") for name in NAMES if (eval_dir / f"{name}.json").exists()]
     confirmation = [read_json(path) for path in sorted(eval_dir.glob("*-confirmation.json"))]
     active = [run for run in runs if run["status"] == "running"]
@@ -188,6 +198,8 @@ def report(session_id=None):
         previous = initial.get("state", {}).get("stable_release")
         session_runs = [run for run in runs if run["session_id"] == session_id]
         runtime = sum(run["elapsed_seconds"] for run in session_runs)
+        budget = archive.get("budget_seconds", 10800)
+        coverage = standalone_coverage_table(reversed(archive.get("rounds", [])), initial.get("input_fingerprints", {}))
         sections = [
             ("Starting state", bullets(metadata.get("starting_state", []))),
             ("Inputs and source changes", bullets(metadata.get("changes", []))),
@@ -195,13 +207,15 @@ def report(session_id=None):
             ("Improvements and regressions", bullets(metadata.get("tradeoffs", []))),
             ("Failed experiments and validation retries", bullets(metadata.get("failures", []))),
             ("Session resources and release", table(("Measure", "Value"), [
-                ("Recorded experiment time", f"{runtime:.1f} s of 10,800 s"),
+                ("Recorded experiment time", f"{runtime:.1f} s of {budget:,} s"),
                 ("Environment", metadata.get("environment", "See machine-readable session metadata")),
                 ("Prior stable release", previous["release_id"] if previous else "None"),
                 ("Released", manifest["release_id"] + " · candidate"),
             ])),
             *layout,
         ]
+        if coverage:
+            sections.insert(0, ("Standalone DirtyInput outcome coverage", coverage))
         render(OUTPUT / f"session-{session_id}.html", f"Teacher session · {session_id}",
                "Recorded work, evaluation outcomes and release decision.", sections)
     else:

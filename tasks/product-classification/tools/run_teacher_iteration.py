@@ -42,7 +42,7 @@ def main():
     wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=895))
     write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
     worker = config.get("worker", "long_trial.py")
-    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py"}:
+    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py", "native_coverage_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + 895)]

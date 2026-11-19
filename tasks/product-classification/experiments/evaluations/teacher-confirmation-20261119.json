@@ -1,10 +1,10 @@
 {
   "session": "teacher-confirmation-20261119",
   "mode": "teacher_review",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed panel 32",
+  "status": "completed",
+  "phase": "Teacher review complete after all eligible full intervals",
   "started_at": "2026-11-19T02:21:27.232966+00:00",
-  "updated_at": "2026-11-19T05:50:04.602549+00:00",
+  "updated_at": "2026-11-19T06:13:24.847036+00:00",
   "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
   "rounds": [
     {
@@ -10175,6 +10175,460 @@
           "Knee-length work trousers account for 10 gains. Pocket accessories account for the other 2."
         ]
       }
+    },
+    {
+      "round": 33,
+      "hypothesis": "The sealed v0.4.2 will process the two smaller native DirtyInput exports end to end and expose their measured usable label coverage, review burden, and errors separately from level-4 evaluation.",
+      "status": "partial",
+      "started_at": "2026-11-19T05:50:05.019924+00:00",
+      "metrics": {},
+      "native_coverage": {
+        "wd40.xml": {
+          "expected": 36,
+          "processed": 36,
+          "identified": 36,
+          "statuses": {
+            "classified": 31,
+            "needs_review": 5
+          },
+          "complete": true,
+          "source_sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+          "reasons": {
+            "ambiguous_product": 5
+          },
+          "seconds": 36.02307150000706
+        },
+        "247jeans.xlsx": {
+          "expected": 1739,
+          "processed": 628,
+          "identified": 628,
+          "statuses": {
+            "classified": 459,
+            "needs_review": 169
+          },
+          "complete": false,
+          "source_sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+          "reasons": {
+            "ambiguous_product": 169
+          },
+          "seconds": 833.5564430840313
+        }
+      },
+      "phase": "Saved standalone classification coverage",
+      "updated_at": "2026-11-19T06:04:47.487888+00:00",
+      "model_invocations": 248,
+      "median_latency_seconds": 0.0002447704318910837,
+      "peak_process_rss_bytes": 2041331712,
+      "standalone_bundle": {
+        "release_id": "v0.4.2-supplier-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.2-supplier-rc.1",
+        "manifest_sha256": "812d9e78b3a79f6efb6ff15cd285fd6cb3f057a223d42f46e3ff3272dadbd342",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "finished_at": "2026-11-19T06:04:47.486677+00:00",
+      "output_artifact": {
+        "path": ".artifacts/teacher-confirmation-20261119/native-coverage-33.jsonl",
+        "sha256": "b916d7a69d01aa9348422d09c7c9721c97c9115bb0db0e808f616ab27372aad6"
+      },
+      "reference": {},
+      "challenger": {},
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 884.129,
+      "journal_status": "completed",
+      "decision": "Retain the verified complete and prefix coverage with separate scope",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T06:05:08.550747+00:00",
+        "assessment": "The sealed release processed all 36 WD40 records, issuing 31 labels and requesting 5 reviews. The first 628 of 1,739 XLSX rows yielded 459 labels and 169 reviews. All 664 rows retained their identifiers, no invalid results or errors were recorded, and the JSONL checksum and counted outcomes matched. The XLSX prefix overrepresents variants of early article groups and shows no population accuracy.",
+        "next_experiment": "Test exact recognized fabric names next to sourcing qualifiers from round 30 misses. Limit normalization to structured composition fields and require a primary garment name. Compare against the sealed v0.4.2 before packaging.",
+        "examples": [
+          "Repeated stretch-short XLSX variants drove a long cluster of reviews; the run remains useful for coverage and resource measurements.",
+          "Six earlier Mascot misses involved organic or recycled modifiers in material fields, an independently actionable quality issue."
+        ]
+      }
+    },
+    {
+      "round": 34,
+      "hypothesis": "Stripping sourcing qualifiers from explicit structured material fields lets exact garment lookups recover Mascot misses while abstaining on accessory, packaging, and conflicting-fabric decoys.",
+      "status": "measured",
+      "started_at": "2026-11-19T06:05:08.955476+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 23,
+            "needs_review": 19,
+            "ambiguous": 9,
+            "appropriate_abstentions": 7,
+            "classified": 4,
+            "eligible": 14,
+            "eligible_classified": 2,
+            "correct": 1,
+            "shortlist_hits": 9
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 6,
+              "needs_review": 6,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 4
+            },
+            "language/nl-NL": {
+              "cases": 17,
+              "needs_review": 13,
+              "ambiguous": 7,
+              "appropriate_abstentions": 5,
+              "classified": 4,
+              "eligible": 10,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 7
+            },
+            "segment/Werkkleding": {
+              "cases": 23,
+              "needs_review": 19,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 4,
+              "eligible": 14,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 9
+            },
+            "evidence_case/insufficient": {
+              "cases": 9,
+              "needs_review": 7,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 2
+            },
+            "source_profile/supplier-workwear-style": {
+              "cases": 23,
+              "needs_review": 19,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 4,
+              "eligible": 14,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 9
+            },
+            "format/xml": {
+              "cases": 13,
+              "classified": 4,
+              "ambiguous": 5,
+              "appropriate_abstentions": 3,
+              "needs_review": 9,
+              "eligible": 8,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4
+            },
+            "evidence_case/explicit_main_fiber": {
+              "cases": 14,
+              "needs_review": 12,
+              "eligible": 14,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 9,
+              "classified": 2
+            },
+            "format/json": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 2,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/en": {
+              "cases": 3,
+              "needs_review": 3,
+              "eligible": 2,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "language/de": {
+              "cases": 2,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 0
+            },
+            "language/fr": {
+              "cases": 1,
+              "needs_review": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            }
+          },
+          "paired_synthetic_median_seconds": 2.739503459073603,
+          "median_latency_seconds": 2.861437999876216,
+          "semantic_inferences": 45,
+          "native_teacher": {
+            "cases": 40,
+            "classified": 27,
+            "needs_review": 13,
+            "labeled": {
+              "cases": 29,
+              "classified": 22,
+              "eligible": 29,
+              "eligible_classified": 22,
+              "correct": 17,
+              "shortlist_hits": 20,
+              "needs_review": 7
+            }
+          }
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 23,
+            "needs_review": 7,
+            "ambiguous": 9,
+            "appropriate_abstentions": 7,
+            "classified": 16,
+            "eligible": 14,
+            "eligible_classified": 14,
+            "correct": 14,
+            "shortlist_hits": 14
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 6,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "language/nl-NL": {
+              "cases": 17,
+              "needs_review": 5,
+              "ambiguous": 7,
+              "appropriate_abstentions": 5,
+              "classified": 12,
+              "eligible": 10,
+              "eligible_classified": 10,
+              "correct": 10,
+              "shortlist_hits": 10
+            },
+            "segment/Werkkleding": {
+              "cases": 23,
+              "needs_review": 7,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 16,
+              "eligible": 14,
+              "eligible_classified": 14,
+              "correct": 14,
+              "shortlist_hits": 14
+            },
+            "evidence_case/insufficient": {
+              "cases": 9,
+              "needs_review": 7,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 2
+            },
+            "source_profile/supplier-workwear-style": {
+              "cases": 23,
+              "needs_review": 7,
+              "ambiguous": 9,
+              "appropriate_abstentions": 7,
+              "classified": 16,
+              "eligible": 14,
+              "eligible_classified": 14,
+              "correct": 14,
+              "shortlist_hits": 14
+            },
+            "format/xml": {
+              "cases": 13,
+              "classified": 10,
+              "ambiguous": 5,
+              "appropriate_abstentions": 3,
+              "eligible": 8,
+              "eligible_classified": 8,
+              "correct": 8,
+              "shortlist_hits": 8,
+              "needs_review": 3
+            },
+            "evidence_case/explicit_main_fiber": {
+              "cases": 14,
+              "classified": 14,
+              "eligible": 14,
+              "eligible_classified": 14,
+              "correct": 14,
+              "shortlist_hits": 14
+            },
+            "format/json": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/en": {
+              "cases": 3,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "language/de": {
+              "cases": 2,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "language/fr": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            }
+          },
+          "paired_synthetic_median_seconds": 0.0004857920575886965,
+          "median_latency_seconds": 0.0006588748656213284,
+          "semantic_inferences": 26,
+          "native_teacher": {
+            "cases": 40,
+            "classified": 31,
+            "needs_review": 9,
+            "labeled": {
+              "cases": 29,
+              "classified": 26,
+              "eligible": 29,
+              "eligible_classified": 26,
+              "correct": 23,
+              "shortlist_hits": 25,
+              "needs_review": 3
+            }
+          }
+        }
+      },
+      "updated_at": "2026-11-19T06:10:44.869393+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1475936256,
+      "standalone_bundle": {
+        "release_id": "v0.4.2-supplier-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.2-supplier-rc.1",
+        "manifest_sha256": "812d9e78b3a79f6efb6ff15cd285fd6cb3f057a223d42f46e3ff3272dadbd342",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "synthetic_panel": {
+        "records": 23,
+        "offset": 0,
+        "groups": 19,
+        "sources": {
+          "supplier-workwear-style": 23
+        },
+        "ids_sha256": "4f4054b97b8a2653b3cedc165706103832ee834afcddb7271287dc52bfa8eb3a"
+      },
+      "native_review": {
+        "id": "workwear-native-family-holdout-v1",
+        "source": "mascot.xml",
+        "records": 40,
+        "eligible": 29,
+        "source_records": 47511,
+        "purpose": "development_replay",
+        "reference_label": "v0.4.2-supplier-rc.1",
+        "candidate_label": "Experimental fabric normalization"
+      },
+      "finished_at": "2026-11-19T06:10:44.869383+00:00",
+      "reference": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true,
+        "maintenance_compounds": true,
+        "garment_primary": true,
+        "denim_identity": true,
+        "workwear_names": true
+      },
+      "challenger": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true,
+        "maintenance_compounds": true,
+        "garment_primary": true,
+        "denim_identity": true,
+        "workwear_names": true,
+        "fabric_qualifiers": true
+      },
+      "synthetic": "supplier-fabric-qualifier-dev",
+      "audit": null,
+      "runtime_seconds": 337.639,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-confirmation-20261119/diagnostics-34.jsonl",
+        "sha256": "78ae9803a5162fad6a26e4c4096b5549e47569430959443693ced0882374a208"
+      },
+      "decision": "Retain the development policy and the sealed v0.4.2 release",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T06:11:06.560207+00:00",
+        "assessment": "The experimental qualifier policy scored 14/14 versus 1/14 exact on 23 targeted synthetic development records and preserved 7/9 appropriate abstentions. The Mascot development replay increased from 17/29 to 23/29 exact and from 27/40 to 31/40 issued, with six gains and no paired regressions. The independent v0.4.2 candidate remains the recommendation pending fresh confirmation.",
+        "next_experiment": "Freeze new unseen garment families and material-decoy cases, then check qualifier-specific gains and false positives before packaging. Expand outcome coverage on the remaining native sources in a separate bounded interval.",
+        "examples": [
+          "Repaired cotton and cotton/polyester polo variants and a polyester/elastane softshell jacket.",
+          "Packaging material and unresolved generic polo cases expose unchanged false positives in fallback semantics."
+        ]
+      }
     }
   ],
   "budget_seconds": 14400,
@@ -11070,5 +11524,46 @@
         }
       }
     }
+  },
+  "finished_at": "2026-11-19T06:13:24.847036+00:00",
+  "elapsed_seconds": 13917.614,
+  "experimental_seconds": 10745.448,
+  "complete_comparisons": 30,
+  "summary": {
+    "Starting state": [
+      "The product-classification task used the pinned four-language EZ-base catalog and the LFM3-1.7B allowlisted checkpoint. The prior experimental runtime was v0.3.0 and its long confirmation was pending.",
+      "The existing reproducible v3 supplier-shaped corpus contains 4,929 synthetic examples, about 10% of 49,286 actual ingested articles. The corpus includes 3,204 development and 1,725 frozen records. Ninety of the frozen records have unresolved labels and were excluded from exact or abstention scoring."
+    ],
+    "Changes detected": [
+      "All three DirtyInput export fingerprints matched the prior inventory. The four official source workbooks matched the published catalog snapshot. The task specification and centralized model governance were unchanged.",
+      "The reporting views now compare releases on the full common synthetic cohort, pair native quality bars only within the same review cohorts, and display the measured full or prefix classification counts by export."
+    ],
+    "What improved": [
+      "Completed 34 bounded runs with a recorded Teacher review after each run. Thirty produced full measurements for their configured scope. Four partial runs saved verified coverage or paired offsets.",
+      "Across the same 1,414 eligible frozen v3 cases, exact level-4 agreement progressed from 910 to 1,314 to 1,322 to 1,355. The sealed v0.4.2 candidate retained 215/221 appropriate abstentions and issued 1,361/1,414 eligible labels.",
+      "The provisional actual product checks covered 137 unique records in the three exports with 96 Teacher labels. In the new 40-item Mascot cohort, the paired exact score progressed from 4/29 to 17/29 and the standalone issued-label count from 16/40 to 27/40.",
+      "The sealed classifier issued 31/36 labels for the full WD40 export and 459/628 within the measured 628-row XLSX prefix. These runs preserved all 664 identifiers and produced zero technical errors or invalid inputs.",
+      "The separate learned-role adapter completed 64 optimizer updates on 128 synthetic training examples and was archived with reproducible parameters and weights."
+    ],
+    "Regressions and failed approaches": [
+      "Enabling the trained adapter reduced exact outcomes from 73/106 to 72/106 on the paired development set, with 58/63 appropriate abstentions in both arms. The release uses the stronger unadapted checkpoint.",
+      "Standalone classification did not finish the larger XLSX export in one interval. Its first 628 rows are a source-ordered prefix and overrepresent groups present near the beginning.",
+      "Fabric-qualifier normalization increased the targeted synthetic exact count from 1/14 to 14/14 and the Mascot development replay from 17/29 to 23/29, with two persistent false classifications on synthetic ambiguity cases."
+    ],
+    "Remaining work": [
+      "Run new independent checks for fabric qualifiers and conflicting or incidental materials before packaging that rule.",
+      "Expand coverage and label checks beyond the workwear-heavy v3 corpus. Report current provisional supplier evidence separately from an independently verified real level-4 estimate.",
+      "Complete runtime coverage checks for the rest of the workbook and the larger XML through bounded, resumable source panels. Study the long semantic fallbacks on XLSX variants.",
+      "No additional full interval fit in the approved four-hour wall window after the final review. The independent command-line wrapper passed. Pi TUI was unavailable in this session environment."
+    ]
+  },
+  "release_decision": {
+    "Recommended experiment": "v0.4.2-supplier-rc.1",
+    "Prior comparison": "v0.4.1-context-rc.1",
+    "Common cohort": "1,635 paired records, 1,355/1,414 exact, 215/221 appropriate abstentions",
+    "Promotion": "Experimental only",
+    "Rollback": "Previously sealed candidates remain independently reproducible",
+    "Adapter": "Weights retained as a separate checkpoint",
+    "Coverage receipts": "Run 33, complete WD40 and partial XLSX"
   }
 }

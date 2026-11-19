@@ -25,7 +25,9 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
+from dashboard import standalone_coverage_table
 from denim_identity import denim_trouser_candidate
+from fabric_qualifiers import qualified_fabric_candidate
 from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_candidate
 from footwear_search import GEOMETRY
 from garment_primary import primary_garment_candidate
@@ -117,9 +119,9 @@ def page(report, session, active=None):
         ])),
         ("Iteration results", table(("Run", "Hypothesis", "State", "Synthetic exact / eligible", "Appropriate synthetic abstention",
                                      "Matching product types", "Different product types", "Extra records", "Decision"), rows)),
-        ("Evidence", "<p>Only synthetic data have exact leaf labels. The supplier audit checks broad product type "
-                     "against teacher-reviewed descriptions. Extra records measure output coverage only. "
-                     "Frozen confirmation data and separate supplier groups are reserved for final checks.</p>"),
+        ("Evidence", "<p>The frozen synthetic benchmark uses Teacher-authored level-4 labels. "
+                     "Reviews of actual supplier articles use provisional level-4 labels or broad product types. "
+                     "Standalone outcome coverage counts issued labels and reviews without an accuracy estimate.</p>"),
     ]
     if interactive:
         reviews = [item for item in session["rounds"] if item.get("teacher_review")]
@@ -157,6 +159,16 @@ def page(report, session, active=None):
              f"{reference['equal_group_weight_exact']:.1%} → {challenger['equal_group_weight_exact']:.1%}"
              if reference["equal_group_weight_exact"] is not None else "—"),
         ])))
+    benchmarks = session.get("common_cohort_benchmarks", {})
+    if benchmarks:
+        sections.append(("Standalone releases on the frozen common cohort", table(
+            ("Release", "Compared with", "Paired cases", "Exact / eligible", "Appropriate abstentions", "Scope"), [
+                (release, value["reference_release_id"], f"{result['records']:,} / {result['target']:,}",
+                 paired_counts(result["metrics"]["reference"], result["metrics"]["challenger"], "correct", "eligible"),
+                 paired_counts(result["metrics"]["reference"], result["metrics"]["challenger"],
+                               "appropriate_abstentions", "ambiguous"), value["status"])
+                for release, value in benchmarks.items() if (result := value.get("result"))
+            ])))
     latest_ingestion = next((item["ingestion"] for item in reversed(rounds) if item.get("ingestion")), {})
     if latest_ingestion:
         sections.append(("Standalone input processing", table(
@@ -175,6 +187,7 @@ def page(report, session, active=None):
         sections.append(("Native supplier review", table(("Measure", "Result"), [
             ("Source and measured articles", f"{data['source']} · {after.get('cases', 0)}/{data['records']}"),
             ("Full source article count", data.get("source_records", data["records"])),
+            ("Cohort purpose", data.get("purpose", "provisional review").replace("_", " ").capitalize()),
             ("Teacher-assigned provisional level-4 labels", data["eligible"]),
             ("Unresolved references", data["records"] - data["eligible"]),
             ("Exact / labeled", paired_counts(before.get("labeled", {}), after.get("labeled", {}), "correct", "eligible")),
@@ -186,6 +199,11 @@ def page(report, session, active=None):
             (name, result["records"], result["identified"], result["seconds"])
             for name, result in readers.items()
         ])))
+    if any(item.get("native_coverage") and item.get("teacher_review") for item in rounds):
+        start = read_json(TASK / "experiments/sessions" / f"{session['session']}-start.json")
+        coverage = standalone_coverage_table(reversed(rounds), start["input_fingerprints"])
+        if coverage:
+            sections.append(("Standalone DirtyInput outcome coverage", coverage))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
     training = next((item for item in reversed(rounds) if item.get("training_progress")), None)
@@ -380,6 +398,9 @@ def main():
             if not explicit and policy.get("workwear_names"):
                 explicit = workwear_name_candidate(engine.catalog, product)
                 anchor = "textile"
+            if not explicit and policy.get("fabric_qualifiers"):
+                explicit = qualified_fabric_candidate(engine.catalog, product)
+                anchor = "textile"
         if use_standalone:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -461,6 +482,7 @@ def main():
             "supplier-release-boundary-confirmation": "supplier-release-boundary-confirmation-v1.jsonl",
             "supplier-evidence-package-replay": "supplier-evidence-package-replay-v1.jsonl",
             "supplier-adapter-fallback-dev": "supplier-adapter-fallback-development-v1.jsonl",
+            "supplier-fabric-qualifier-dev": "supplier-fabric-qualifier-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:

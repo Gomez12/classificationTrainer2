@@ -17,3 +17,6 @@
 - Recorded provisional level-4 reviews of native XLSX and XML articles from all three supplied exports. Kept predeclared cohorts, development replays, and broad product-type evidence separate.
 - Added an offline CurrentState view of comparable release results, coverage, abstention, real article review coverage, and live Teacher run progress.
 - Trained and archived a 64-update LFM3 adapter on a separate 128-example role-training corpus. Kept its weights and measurements distinct from the unadapted release candidates.
+- Measured the sealed v0.4.2 supplier candidate on the entire frozen 1,635-record cohort. Recorded matched level-4 comparisons for each complete release and kept real supplier review denominators separate.
+- Recorded standalone classification and review counts for the full WD40 export and the measured XLSX prefix. Added these scopes to CurrentState and to the reproducible session report.
+- Retained an experimental structured-fabric qualifier rule after paired development checks. Fresh confirmation is pending.

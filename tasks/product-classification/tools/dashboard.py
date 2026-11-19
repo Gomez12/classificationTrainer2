@@ -63,6 +63,14 @@ figcaption,.scope{font-size:.87rem;color:var(--muted);margin:8px 0 0}
 .key-metrics dt{font-size:.84rem;color:var(--muted)}
 .key-metrics dd{margin:0}
 .key-metrics strong,.supplier-evidence strong{font-size:1.32rem}
+.native-exact{margin:0 0 12px}
+.native-exact figcaption{margin:0 0 5px}
+.native-exact dl{margin:0}
+.native-exact dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin-top:6px;font-size:.86rem}
+.native-exact dt{overflow-wrap:anywhere}
+.native-exact dd{margin:0;font-weight:660;white-space:nowrap}
+.native-exact .milestone-track{grid-column:1 / -1;height:6px;margin:0}
+.native-exact .candidate .milestone-track span{background:var(--accent)}
 .evidence-limit{margin:12px 0;color:var(--muted)}
 details{margin-top:13px}
 details summary{cursor:pointer;color:var(--accent);font-weight:630}
@@ -71,6 +79,7 @@ summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-of
 .table-scroll{overflow-x:auto;margin:10px 0}
 .table-scroll table{min-width:27rem}
 .supplier .table-scroll table{min-width:0}
+.supplier .standalone-coverage table{min-width:36rem;table-layout:auto}
 .run-meta{font-size:.85rem;color:var(--muted)}
 @media(max-width:540px){
 main{padding:20px 13px 42px}section{padding:15px}.plot-shell{grid-template-columns:2.5rem minmax(0,1fr);padding-right:10px}
@@ -359,6 +368,71 @@ def native_review_coverage(runs, fingerprints):
     return coverage
 
 
+def standalone_coverage_table(runs, fingerprints):
+    """Present the latest reviewed outcome counts from newest-first runs."""
+    rows = {}
+    valid_statuses = {"classified", "needs_review", "error", "invalid_input"}
+    for run in runs:
+        release = run.get("standalone_bundle", {}).get("release_id")
+        if not release or not run.get("teacher_review") or run.get("status") not in {"measured", "partial"}:
+            continue
+        for source, record in run.get("native_coverage", {}).items():
+            key = source, release
+            checksum = record.get("source_sha256")
+            if key in rows or not checksum or checksum != fingerprints.get(f"DirtyInputData/{source}"):
+                continue
+            processed, expected, identified = (record.get(field) for field in ("processed", "expected", "identified"))
+            if (any(type(value) is not int for value in (processed, expected, identified))
+                    or not 0 < processed <= expected or not 0 <= identified <= processed):
+                continue
+            statuses = record.get("statuses", {})
+            if (not isinstance(statuses, dict) or statuses.keys() - valid_statuses
+                    or any(type(count) is not int or count < 0 for count in statuses.values())
+                    or sum(statuses.values()) != processed):
+                continue
+            complete = record.get("complete")
+            if type(complete) is not bool or (complete and processed != expected):
+                continue
+            errors, invalid = statuses.get("error", 0), statuses.get("invalid_input", 0)
+            other = f"{errors:,} / {invalid:,}" if errors or invalid else "—"
+            rows[key] = (
+                source, release, f"{processed:,} / {expected:,}", f"{identified:,}", f"{statuses.get('classified', 0):,}",
+                f"{statuses.get('needs_review', 0):,}", other, "Complete" if complete else "Measured prefix",
+            )
+    if not rows:
+        return ""
+    columns = ("Source", "Standalone release", "Processed / expected", "Identified", "Classified", "Needs review",
+               "Errors / invalid input", "Scope")
+    return (
+        "<div class='standalone-coverage' style='overflow-x:auto' tabindex='0'>"
+        + table(columns, rows.values()) + "</div>"
+        + "<p class='scope'>Classified counts report issued labels. Verified level-4 correctness requires separate reference data.</p>"
+    )
+
+
+def native_exact_comparison(run, before, after, labels):
+    """Plot paired exact level-4 results only for a complete provisional cohort."""
+    review = run["native_review"]
+    eligible = review["eligible"]
+    outcomes = (before, after)
+    paired = run.get("status") == "measured" and eligible > 0 and all(
+        outcome["cases"] == review["records"] and outcome["labeled"].get("eligible") == eligible
+        and 0 <= outcome["labeled"].get("correct", 0) <= eligible for outcome in outcomes
+    )
+    caption = "Exact level-4 matches on the shared provisional cohort" if paired else "Observed exact level-4 matches"
+    rows = []
+    for outcome, label, arm in zip(outcomes, labels, ("reference", "candidate")):
+        metric = outcome["labeled"]
+        correct, total = metric.get("correct", 0), metric.get("eligible", 0)
+        value = f"{correct:,} / {total:,}" if total else "—"
+        row = f"<div class='{arm}'><dt>{escape(label)}</dt><dd>{value}</dd>"
+        if paired:
+            row += (f"<dd class='milestone-track' aria-hidden='true'>"
+                    f"<span style='width:{correct / eligible:.3%}'></span></dd>")
+        rows.append(row + "</div>")
+    return f"<figure class='native-exact'><figcaption>{caption}</figcaption><dl>{''.join(rows)}</dl></figure>"
+
+
 def supplier_evidence(trial, archives, recommended, fingerprints=None):
     runs = reviewed_runs(archives)
     files = trial.get("files", {})
@@ -382,30 +456,31 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
             before, after = (first["metrics"][arm]["native_teacher"] for arm in ARMS)
             release = review.get("candidate_label") or first.get("standalone_bundle", {}).get("release_id")
             eligible = review["eligible"]
-            labeled = after["labeled"]
+            chart = native_exact_comparison(first, before, after, (
+                review.get("reference_label") or "Earlier policy", release or "Candidate policy",
+            ))
             source_records = review.get("source_records") or files.get(source, {}).get("articles")
             source_scope = f" from a {source_records:,}-article export" if source_records else ""
             cards.append(
                 f"<article><h3>{escape(source)} · provisional level-4 review</h3>"
-                f"<p><strong>{labeled.get('correct', 0):,} / {labeled.get('eligible', 0):,} exact</strong>"
-                + (f" · {escape(release)}" if release else "") + "</p>"
-                f"<p class='run-meta'>{after['cases']:,} / {review['records']:,} review records processed{source_scope} · "
+                + chart
+                + f"<p class='run-meta'>{after['cases']:,} / {review['records']:,} review records processed{source_scope} · "
                 f"{after.get('classified', 0):,} / {after['cases']:,} issued · "
                 f"{review['records'] - eligible:,} unresolved references.</p>"
-                f"<p>{escape(review.get('reference_label') or 'Earlier policy')} "
-                f"{ratio(before['labeled'], 'correct', 'eligible')}. "
                 f"The Teacher fixed the provisional labels before evaluation (run {first['round']}).</p></article>"
             )
         if replay:
             before, after = (replay["metrics"][arm]["native_teacher"] for arm in ARMS)
             cases = after["cases"]
-            policy = replay["native_review"].get("candidate_label") or "Experimental policy"
+            review = replay["native_review"]
+            chart = native_exact_comparison(replay, before, after, (
+                review.get("reference_label") or "Reference policy", review.get("candidate_label") or "Experimental policy",
+            ))
             cards.append(
                 f"<article><h3>{escape(source)} · development replay</h3>"
-                f"<p><strong>{ratio(after['labeled'], 'correct', 'eligible')} exact</strong></p>"
-                f"<p>{escape(policy)} · {cases:,} records replayed · {after.get('classified', 0):,} labels issued.</p>"
-                f"<p class='run-meta'>Reference policy {ratio(before['labeled'], 'correct', 'eligible')}. "
-                f"Previously reviewed cases reused for tuning (run {replay['round']}).</p></article>"
+                + chart
+                + f"<p>{cases:,} records replayed · {after.get('classified', 0):,} labels issued.</p>"
+                f"<p class='run-meta'>Previously reviewed cases reused for tuning (run {replay['round']}).</p></article>"
             )
     audits = [run for run in runs if run.get("audit") == "holdout"
               and run.get("metrics", {}).get("challenger", {}).get("audit", {}).get("cases")]
@@ -431,6 +506,7 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
             f"<p><strong>{reviewed:,} unique articles reviewed · {provisionally_labeled:,} provisionally labeled</strong> "
             f"across {len(coverage)} DirtyInput exports in completed predeclared cohorts.</p>"
         )
+    standalone = standalone_coverage_table(runs, fingerprints or {})
     rows = []
     for source, item in files.items():
         if source in coverage:
@@ -440,7 +516,8 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
             review = "Level-4 evaluation pending"
         rows.append((source, f"{item['identified']:,} / {item['articles']:,}", review))
     return (
-        headline + review_summary + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
+        headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
+        + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
         + (scroll_table(("DirtyInput export", "Ingested", "Native level-4 evidence"), rows) if rows else "")
         + "<p class='evidence-limit'><strong>Independent real level-4 accuracy remains unverified.</strong> "
           "The provisional and broad-type reviews cover a small share of the exports. "
