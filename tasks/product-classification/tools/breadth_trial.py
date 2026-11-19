@@ -16,6 +16,7 @@ from time import monotonic
 from archive_trial import reader
 from adapter_trials import load_adapter
 from binary_options import BinaryOptions
+from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
 from direct_title import DirectTitle
 from framework.datasets.registry import read_jsonl
@@ -86,6 +87,8 @@ def configured_arms(classifier, controls):
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
         candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
+        if item.get("family_search"):
+            candidate_search = FamilySearch(classifier.catalog, candidate_search, classifier.model)
         selected = [(key, resolver) for key, resolver in resolvers.items() if item.get(key)]
         if len(selected) > 1:
             raise ValueError("An experimental arm may use one direct resolver")
@@ -170,14 +173,19 @@ def recorded_predictions(spec, bundle_sha256, device):
         return {}
     run = descriptor["round"]
     arm = descriptor.get("arm", "reference")
-    if arm not in {"reference", "challenger"} or not 0 < run < spec["round"]:
+    session = identifier(descriptor.get("session", spec["session"]))
+    if (arm not in {"reference", "challenger"} or type(run) is not int or run < 1
+            or (session == spec["session"] and run >= spec["round"])):
         raise ValueError("Invalid recorded comparison arm")
-    session = identifier(spec["session"])
     archive = read_json(TASK / "experiments/evaluations" / f"{session}.json")
+    if session != spec["session"] and archive.get("status") != "completed":
+        raise ValueError("Cross-session references require a completed Teacher session")
     prior = next(item for item in archive["rounds"] if item["round"] == run)
     config = read_json(TASK / "experiments/configs" / f"{session}-{run:02}.json")
+    measured_bundle = (prior.get("challenger_bundle") if arm == "challenger" else None) or prior["standalone_bundle"]
     if (prior["status"] not in {"measured", "partial"} or not prior.get("teacher_review") or prior["device"] != device
-            or prior["standalone_bundle"]["manifest_sha256"] != bundle_sha256
+            or measured_bundle["manifest_sha256"] != bundle_sha256
+            or config["catalog_version"] != spec["catalog_version"]
             or config["models"] != spec["models"] or config["sample_seed"] != spec["sample_seed"]
             or config.get("python_hash_seed") != spec.get("python_hash_seed")
             or config.get("adapter") != spec.get("adapter")
@@ -206,6 +214,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/binary_options.py", "tools/breadth_trial.py"))
     if policy.get("source_language_options"):
         required.update(("tools/scoring_trace.py", "tools/breadth_trial.py"))
+    if policy.get("family_search"):
+        required.update(("tools/family_search.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
@@ -213,8 +223,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         if config["implementations"][name] != spec["implementations"][name]:
             raise ValueError("The reference retrieval or normalization code changed")
     source = prior["diagnostics"]
-    path = ROOT / source["path"]
-    if digest(path) != source["sha256"]:
+    path = (ROOT / source["path"]).resolve()
+    if not path.is_relative_to(ROOT / ".artifacts") or digest(path) != source["sha256"]:
         raise ValueError("The recorded predictions differ from their checksum")
     matched = {name for name, panel in spec["panels"].items() if panel == config["panels"].get(name)
                and prior["panels"].get(name, {}).get("paired") == panel["count"]}
@@ -396,6 +406,8 @@ def main():
                         engine = engines[method]
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
+                        if isinstance(engine.search, FamilySearch):
+                            engine.search.last = None
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
                             if method in recovery_arms:
@@ -409,6 +421,8 @@ def main():
                             info["binary_scores"] = engine.model.last
                         if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
                             info["score_trace"] = engine.model.last
+                        if isinstance(engine.search, FamilySearch):
+                            info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
                             product.product_id, product.location, engine.manifest["release_id"]
                         ):
@@ -434,6 +448,7 @@ def main():
                         "option_order": info.get("option_order"),
                         "binary_scores": info.get("binary_scores"),
                         "score_trace": info.get("score_trace"),
+                        "family_search": info.get("family_search"),
                         "review_recovered": info.get("review_recovered", False),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,

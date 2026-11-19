@@ -1,0 +1,307 @@
+{
+  "session": "teacher-broad-20261119",
+  "mode": "teacher_review",
+  "status": "awaiting_teacher_review",
+  "phase": "Teacher reviewed run 2",
+  "started_at": "2026-11-19T22:26:03.636843+00:00",
+  "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
+  "updated_at": "2026-11-19T22:45:45.473458+00:00",
+  "budget_seconds": 32400,
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "Completing the previously interrupted independent French group sample under idle and system sleep assertions broadens representative real-source review coverage.",
+      "status": "measured",
+      "started_at": "2026-11-19T22:26:04.026929+00:00",
+      "metrics": {},
+      "source_sampling": {
+        "articles": 1420264,
+        "groups": 308315,
+        "eligible_groups": 293212,
+        "usable_sample": 96,
+        "overlapping_groups": 15007,
+        "excluded_translation_groups": 13055,
+        "excluded_translation_articles": 88220,
+        "earlier_review_groups": 96,
+        "strata_sizes": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "phase": "Saved the provisional review sample with original article locators",
+      "updated_at": "2026-11-19T22:36:18.188605+00:00",
+      "finished_at": "2026-11-19T22:36:18.185186+00:00",
+      "source_sampling_seconds": 614.1706148330122,
+      "private_supplier_snapshot": {
+        "path": ".artifacts/teacher-broad-20261119/supplier-snapshot-01.json",
+        "sha256": "81f18580f0ab371de806f2488a730dac8f353843e027a814ac2ff3de2b88a932"
+      },
+      "reference": {
+        "previous_sample": "96 provisional French groups"
+      },
+      "challenger": {
+        "strata": 8,
+        "groups_per_stratum": 12,
+        "sleep_assertions": "idle and system on AC"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 614.422,
+      "journal_status": "completed",
+      "decision": "Accept the completed independent French sample for blind Teacher labeling. Test family-first selection on prior evidence.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T22:37:06.091872+00:00",
+        "assessment": "The worker completed in 614.422 s and traversed 1,420,264 articles in 308,315 groups. It selected 96 independent groups, 12 per stratum, excluded all 96 previously reviewed groups, and ruled out 15,007 potentially overlapping English groups. No classification pairs were measured. Comparison of earlier outcomes found the correct French family on 33/49 candidate lists but only nine issued results in the correct family and six exact. The natural cohort had the correct family on 38/62 lists but only 14 correct-family outcomes.",
+        "examples": [
+          "The new source sample contains a hammer-head fastener, a sweatshirt variant and a door or window alarm.",
+          "Other selected groups cover torque-wrench accessories, a turning tool and a mitre saw. Original sources and locators were retained in the private snapshot."
+        ],
+        "next_experiment": "Keep the second French sample out of development. Test model selection of the sold product family before leaf scoring on the previous French and natural cohorts, using the same fixed-width output decision and verified baseline outcomes."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "Separating product-family selection from exact variant selection helps the permitted model rank the correct official leaf on natural and supplier descriptions.",
+      "status": "measured",
+      "started_at": "2026-11-19T22:37:06.537863+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": null,
+          "semantic_inferences": 0
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.5579608749831095,
+          "semantic_inferences": 168
+        }
+      },
+      "panels": {
+        "french": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928",
+          "label": "French DirtyInput provisional Teacher review",
+          "evidence_kind": "native provisional",
+          "unresolved": 36,
+          "groups": 96,
+          "families": 45,
+          "branches": 10
+        },
+        "natural_regression": {
+          "target": 74,
+          "paired": 74,
+          "dataset_sha256": "e32637c559e1df1539c23823427dd7f0d42979b988bf4560b304bd17bdc98b3f",
+          "label": "Natural multilingual family confirmation v3",
+          "evidence_kind": "synthetic regression",
+          "unresolved": 0,
+          "groups": 74,
+          "families": 62,
+          "branches": 23
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T22:44:53.688336+00:00",
+      "panel_scores": {
+        "french": {
+          "reference": {
+            "cases": 60,
+            "needs_review": 39,
+            "eligible": 49,
+            "eligible_classified": 20,
+            "correct": 7,
+            "shortlist_hits": 24,
+            "level1_correct": 14,
+            "level2_correct": 11,
+            "level3_correct": 10,
+            "classified": 21,
+            "ambiguous": 11,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.14285714285714285
+          },
+          "challenger": {
+            "cases": 60,
+            "needs_review": 39,
+            "eligible": 49,
+            "eligible_classified": 20,
+            "correct": 7,
+            "shortlist_hits": 24,
+            "level1_correct": 14,
+            "level2_correct": 11,
+            "level3_correct": 10,
+            "classified": 21,
+            "ambiguous": 11,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.14285714285714285
+          }
+        },
+        "natural_regression": {
+          "reference": {
+            "cases": 74,
+            "needs_review": 43,
+            "eligible": 62,
+            "eligible_classified": 29,
+            "correct": 11,
+            "shortlist_hits": 36,
+            "level1_correct": 21,
+            "level2_correct": 20,
+            "level3_correct": 14,
+            "classified": 31,
+            "ambiguous": 12,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.1774193548387097
+          },
+          "challenger": {
+            "cases": 74,
+            "needs_review": 43,
+            "eligible": 62,
+            "eligible_classified": 29,
+            "correct": 11,
+            "shortlist_hits": 36,
+            "level1_correct": 21,
+            "level2_correct": 20,
+            "level3_correct": 14,
+            "classified": 31,
+            "ambiguous": 12,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.1774193548387097
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1401077760,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "recorded_reference": {
+        "session": "teacher-retrieval-20261119",
+        "round": 20,
+        "arm": "challenger",
+        "panels": [
+          "french",
+          "natural_regression"
+        ]
+      },
+      "standard_evidence_resolutions": {
+        "french": {
+          "reference": 1,
+          "challenger": 1
+        }
+      },
+      "finished_at": "2026-11-19T22:44:53.688291+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "original lexical search and LFM3 leaf scoring"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "model-selected family adds a bounded prior to retrieved leaves"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 468.93,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-02.jsonl",
+        "sha256": "5a0faa75f272cf5a74993ffbe578277b4e53a8e3eb8710156b98ed6454fcbdf6"
+      },
+      "decision": "reject_family_probe",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T22:45:45.473031+00:00",
+        "assessment": "All 168 family model calls returned the abstention option. The expected family was nevertheless offered in 32 French and 40 multilingual eligible cases. No result or ordered shortlist changed. Exact counts remained 7/49 and 11/62. The 170 pairs ran at 21.8 pairs/minute. Median challenger latency was 2.558s versus 1.382s in the previous standalone evaluation.",
+        "examples": [
+          "An aluminium cylinder padlock and a fixed castor each had the correct family offered but no boost was issued.",
+          "The correctly offered tow-hook bicycle-carrier family was also rejected; the expected leaf was absent from the final shortlist."
+        ],
+        "next_experiment": "Measure whether the same permitted model's pooled hidden states can improve candidate recall without an answer-letter or abstention prompt. Use a fixed lexical pool and isolate ranking effects before issuing classifications."
+      }
+    }
+  ],
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "unsupported",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "unsupported",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    }
+  },
+  "source_profile_origin": "experiments/sessions/teacher-breadth-20261119-start.json",
+  "preparation": {
+    "Input hash comparison": "Eight DirtyInput exports unchanged",
+    "Official workbooks": "Four source hashes and normalized catalog match",
+    "Candidate": "v0.4.7-standard-rc.1; no current stable release",
+    "Initial hypothesis": "A completed second stratified French sample provides independent coverage."
+  }
+}
