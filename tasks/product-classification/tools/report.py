@@ -56,16 +56,18 @@ def dataset_manifest(state, name):
 
 def training_inventory(state):
     training = dataset_manifest(state, "training").get("records")
+    roles_training = dataset_manifest(state, "training_roles_v2").get("records")
     development = dataset_manifest(state, "golden_synthetic_supplier_sample_development").get("records")
     confirmation = dataset_manifest(state, "golden_synthetic_supplier_sample_confirmation").get("records")
     sample_total = development + confirmation if development is not None and confirmation is not None else None
     split_detail = (f"{development:,} development · {confirmation:,} confirmation"
                     if sample_total is not None else "Supplier-shaped development and confirmation")
+    rows = [("Bootstrap training data", training, "Registered weight-training dataset")]
+    if roles_training is not None:
+        rows.append(("Product-role training data", roles_training, "Separate LoRA trial"))
+    rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     return scroll_table(("Dataset", "Examples", "Purpose"), [
-        (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in (
-            ("Training data", training, "Registered weight-training dataset"),
-            ("Golden Synthetic sample v3", sample_total, split_detail),
-        )
+        (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in rows
     ])
 
 
@@ -151,19 +153,24 @@ def report(session_id=None):
             (run["id"], run["status"], f"{run['elapsed_seconds']:.1f} s", run.get("conclusion", run["hypothesis"]))
             for run in runs if session_id is None or run["session_id"] == session_id
         ])))
-    progress_files = sorted((EXPERIMENTS / "checkpoints").glob("*/progress.json"))
-    if not progress_files:
-        progress_files = sorted((EXPERIMENTS / "artifacts").glob("*/progress.json"))
-    if progress_files:
-        progress = read_json(progress_files[-1])
+    recent_training = state.get("latest_training", {})
+    latest_progress = TASK / recent_training["progress"] if recent_training.get("progress") else None
+    if latest_progress is None:
+        historical = sorted((EXPERIMENTS / "checkpoints").glob("*/progress.json"))
+        historical = historical or sorted((EXPERIMENTS / "artifacts").glob("*/progress.json"))
+        latest_progress = historical[-1] if historical else None
+    if latest_progress and latest_progress.is_file():
+        progress = read_json(latest_progress)
         steps = progress["history"]
+        selection = recent_training.get("outcome", "Quality comparison pending" if recent_training else
+                                       "The bootstrap adapter regressed in its comparison")
         layout.append(("Latest recorded weight training", table(("Measure", "Value"), [
             ("Completed updates", f"{len(steps)} / {progress['steps']}"),
             ("Trainable parameters", f"{progress['trainable_parameters']:,}"),
             ("Device", progress["device"]), ("Seed", progress["seed"]),
             ("First / final sampled loss", f"{steps[0]['loss']:.3f} / {steps[-1]['loss']:.3f}"),
             ("Training loop", f"{steps[-1]['elapsed_seconds']:.1f} s"),
-            ("Candidate model", "The measured LoRA candidate regressed. Its checkpoint is available for experiments."),
+            ("Evaluation", selection),
         ])))
     if development or confirmation:
         layout.append(("Resource usage", table(("Benchmark", "Device", "Median", "P95", "Records/s", "Peak process RSS"), [

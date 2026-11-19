@@ -1,0 +1,87 @@
+{
+  "id": "teacher-confirmation-20261119-27",
+  "session": "teacher-confirmation-20261119",
+  "round": 27,
+  "configuration_version": "1.0",
+  "hypothesis": "An LFM3-1.7B LoRA trained on independently authored sold-article versus compatible-product distinctions may improve evidence-grounded ranking and abstention on unrelated held-out catalog families.",
+  "reference": {
+    "adaptation": "none"
+  },
+  "challenger": {
+    "adaptation": "rank8_lora_roles"
+  },
+  "standalone_release": null,
+  "standalone_arm": "reference",
+  "synthetic": null,
+  "audit": null,
+  "sample_size": 128,
+  "sample_offset": 0,
+  "sample_seed": 2026111810,
+  "synthetic_sha256": null,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "9da4bbff1ab6a9dd1a749fe2219d4885c4816c88e21646e004acbd7bf619afa7",
+    "run_teacher_iteration.py": "85454de4b6624cddc5f9fc005d22af2821c6092b84317f7349e22f0344de1428",
+    "golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "dirty_adapters.py": "4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a",
+    "build_evidence_candidate.py": "3e84fcb71d070f0e09410548524adfb1e1d2174be24e4fbc870ef21c200da1c6",
+    "build_streaming_candidate.py": "f290a839ed7d7b4672375945eb8fb69c566139273665740e1e9ea66b38b7dbd8",
+    "long_search.py": "14b044672081659ea5f67c39d3aebc3bff6b55e3dcaf8c0e79d497987bc7d571",
+    "footwear_search.py": "b853ee1c7634b8771ee86734198b156198909dc5015e0ce8ef4e5fd1ddc92b75",
+    "textile_search.py": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+    "maintenance_search.py": "dd8751cb9bccf6f3c4457c6d1c79a5dbdaa1d7520c77bdbc529e58ccb13b46a2",
+    "footwear_aliases.py": "f6aaa35b10abbefe2dd68c1e56e6f3ad39eeae55a28d490c39d27bef3cd7fe5d",
+    "catalog_textile.py": "34178ee18865a8042c15e9c730d6bc659e8c1d77a28f305bcc1601c3f6d9b117",
+    "confirmation_summary.py": "a759a6d1f03dd3c830273929683081948524506d753025c6702ed04398640014",
+    "build_catalog_candidate.py": "983e6fe735b1e71a8f5c81250c046132e0900e87325b81c1e7301186bdacd3d5",
+    "train.py": "0e7ebc7c4bd34923c657d9bc87b380734a04e591948a252e615d71179519914c",
+    "train_adapter_trial.py": "91dbe3e0f429f841df4fdafdb88cc089eeab0d519d545974bb76e170990c2a5c",
+    "recorded_reference.py": "ed5cdf8a794cd9b6bf7af94f1ea584fecfc41a46b3b3f2fbf6dc73cee977ca27",
+    "native_review.py": "8c12813ea8aaaa1d50411996d1e0c5d5a2072fe2cc12fe46c174c410d544eca7",
+    "workwear_names.py": "413c720e9030bfb2bb707dcb477a26f03e2d5df60cf943b96f8a914ef8db32c9",
+    "maintenance_compounds.py": "5d3d66057c42484b33416812c0b2e4891c5a8a49448f1a2e5503123b35093db9",
+    "denim_identity.py": "778e8e834f2ff471b45c1e7c6da5f250eaef0ee4f8603d0cacb991d1bf587691",
+    "garment_primary.py": "6428d9dda7f4cf49a160dc35bf1cf62de36eed1a433efaa962bea9faffaf2682",
+    "footwear_grade_spacing.py": "f54407f395e06d32021045b78a47ce10c750424911c2ce42a6d32f1bae13ae56",
+    "maintenance_title.py": "eff5a8fb177d8686a5e1c1c484e2db359f746f369acda721dd20665324c78e1f"
+  },
+  "worker": "train_adapter_trial.py",
+  "training": {
+    "dataset": "roles-v2.jsonl",
+    "sha256": "148c12abe2a7a8a493e4a4dc69ffb6d15de43f7c8406a049fe589ebae44116f8",
+    "steps": 64,
+    "seed": 2026111917,
+    "learning_rate": 6e-05,
+    "retrieval": "semantic-fusion"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-confirmation-20261119/spec-27.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1276137.324732833"
+  ],
+  "session_id": "teacher-confirmation-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T05:01:13.774064+00:00",
+  "status": "completed",
+  "elapsed_seconds": 153.046,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T05:16:08.764616+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T05:03:46.846371+00:00"
+}

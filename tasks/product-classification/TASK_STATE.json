@@ -81,10 +81,15 @@
     "golden_synthetic_garment_boundary_development": "datasets/checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json",
     "synthetic_context_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json",
     "golden_synthetic_maintenance_compound_development": "datasets/checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json",
-    "golden_synthetic_denim_development": "datasets/checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json"
+    "golden_synthetic_denim_development": "datasets/checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json",
+    "training_roles_v2": "datasets/syntheticdata/roles-v2.manifest.json",
+    "adapter_fallback_development": "datasets/checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json",
+    "golden_synthetic_release_boundary": "datasets/checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json",
+    "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json"
   },
   "checkpoints": [
-    "experiments/artifacts/lora-r8/manifest.json"
+    "experiments/artifacts/lora-r8/manifest.json",
+    "experiments/artifacts/lora-roles-v2/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -239,7 +244,11 @@
     "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
     "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5",
     "checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json": "a24428a9041ae6e5d413a644be7a2b4a11ca3851e5403e0ca8d646f78a06b62f",
-    "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6"
+    "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6",
+    "syntheticdata/roles-v2.manifest.json": "f567019838e61351b8cbb2ac7cf5dbf481408f5ddc3296b61a19437044f6ca67",
+    "checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json": "cd6aa5cdcf4a4e4fc27526548458cbca8bd9eea1590bce6ed085a6851e83d6d1",
+    "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
+    "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf"
   },
   "task_history": [],
   "session_summary": {
@@ -364,7 +373,7 @@
     "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "budget_seconds": 14400,
     "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
-    "reviewed_runs": 25
+    "reviewed_runs": 27
   },
   "recommended_experimental_candidate": "v0.4.1-context-rc.1",
   "native_teacher_review": {
@@ -406,5 +415,12 @@
       "records": 1635,
       "status": "complete"
     }
+  },
+  "latest_training": {
+    "run": "teacher-confirmation-20261119-27",
+    "manifest": "experiments/artifacts/lora-roles-v2/manifest.json",
+    "records": 128,
+    "steps": 64,
+    "progress": "experiments/artifacts/lora-roles-v2/progress.json"
   }
 }

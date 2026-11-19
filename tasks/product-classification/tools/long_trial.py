@@ -220,8 +220,14 @@ def select_standalone(model_dir, release):
     from build_catalog_candidate import RELEASE as CATALOG_RELEASE, build as build_catalog
     from build_context_candidate import RELEASE as CONTEXT_RELEASE, build as build_context
     from build_evidence_candidate import RELEASE as EVIDENCE_RELEASE, build as build_evidence
+    from build_supplier_candidate import RELEASE as SUPPLIER_RELEASE, build as build_supplier
 
-    if release == CONTEXT_RELEASE:
+    if release == SUPPLIER_RELEASE:
+        directory = build_supplier()
+        fixture = {"sku": "SYN-STANDALONE", "Name": "Spijkerbroek, jeansstof",
+                   "Materiaal": "98% katoen, 2% elastaan"}
+        expected = "7819/7830/8190/8205"
+    elif release == CONTEXT_RELEASE:
         directory = build_context()
         fixture = {"sku": "SYN-STANDALONE", "Name": "Remvloeistof DOT 5.1",
                    "Description": "Reinig de omgeving eerst met remmenreiniger."}
@@ -302,6 +308,7 @@ def main():
                 "synthetic_breakdowns": {group: quality(rows) for group, rows in breakdowns[method].items()},
                 "paired_synthetic_median_seconds": median(values["synthetic_latency"]) if values["synthetic_latency"] else None,
                 "median_latency_seconds": median(values["latency"]) if values["latency"] else None,
+                "semantic_inferences": sum(values["model_invocations"]),
                 "native_teacher": {
                     "cases": len(values["native_statuses"]), **Counter(values["native_statuses"]),
                     "labeled": quality(values["native_labeled"]),
@@ -328,13 +335,24 @@ def main():
     engine = Classifier(BUNDLE, args.model_dir)
     engine.warm()
     current["device"] = engine.model.device
+    adapter = None
+    adapted_arm = spec.get("adapted_arm", "challenger")
+    if descriptor := spec.get("adapter"):
+        if standalone or adapted_arm not in cases:
+            raise ValueError("Adapter evaluation requires a valid arm and the in-task comparison runtime")
+        from adapter_trials import load_adapter
+
+        adapter = load_adapter(ROOT, engine.model.model, descriptor)
+        engine.model.model = adapter
+        current["learned_adapter"] = {"arm": adapted_arm, **descriptor}
+        publish("Loaded the checksum-verified experimental adapter", True)
     base, config, instructions = engine.search, engine.config.copy(), engine.instructions
     if standalone:
         if standalone.reference != engine.reference or standalone.catalog.version != engine.catalog.version:
             raise ValueError("Standalone comparison requires the same pinned model and catalog")
         standalone.search, standalone.model = base, engine.model
 
-    def run(method, product):
+    def run_policy(method, product):
         started = monotonic()
         policy = spec[method]
         use_standalone = standalone is not None and method == standalone_arm
@@ -385,7 +403,14 @@ def main():
             status, leaf = predicted(engine.finish(product, "needs_review", "compatible_product_only"))
             details["compatible_footwear"] = True
         cases[method]["latency"].append(details["seconds"])
+        cases[method]["model_invocations"].append(details.get("model_seconds") is not None)
         return status, leaf, details
+
+    def run(method, product):
+        if adapter is not None and method != adapted_arm:
+            with adapter.disable_adapter():
+                return run_policy(method, product)
+        return run_policy(method, product)
 
     def record_case(method, suite, key, status, leaf, info, **reference):
         with diagnostics_path.open("a", encoding="utf-8") as stream:
@@ -397,6 +422,7 @@ def main():
                 "name_recovery": info.get("name_recovery"), "recheck_candidates": info.get("recheck_candidates"),
                 "recheck_margin": info.get("recheck_margin"), "incidental_material": info.get("incidental_material"),
                 "seconds": info["seconds"],
+                "model_invoked": info.get("model_seconds") is not None,
                 "expansion": info.get("expansion"),
                 "footwear_anchor": info.get("footwear_anchor"),
                 "compatible_footwear": info.get("compatible_footwear"),
