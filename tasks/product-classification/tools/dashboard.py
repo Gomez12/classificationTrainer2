@@ -493,18 +493,21 @@ def breadth_evidence(run):
 
 def retrieval_evidence(run):
     rows = []
+    panels = run.get("retrieval_panels", {})
     for panel, methods in run.get("retrieval_metrics", {}).items():
+        evidence = panels.get(panel, {}).get("evidence_kind", "synthetic development")
         for name, scores in methods.items():
             milliseconds = scores.get("median_seconds")
-            rows.append((panel, name, ratio(scores, "leaf_at_8", "eligible"),
+            rows.append((panel, evidence, name, ratio(scores, "leaf_at_8", "eligible"),
                          ratio(scores, "leaf_at_12", "eligible"), ratio(scores, "leaf_at_24", "eligible"),
                          ratio(scores, "family_at_8", "eligible"),
                          f"{milliseconds * 1_000:.1f} ms" if milliseconds is not None else "—"))
     if not rows:
         return ""
     return (
-        "<p>Shortlist containment on eligible synthetic examples. Final class decisions are evaluated separately.</p>"
-        + scroll_table(("Panel", "Method", "Leaf at 8", "Leaf at 12", "Leaf at 24", "Family at 8", "Median"), rows)
+        "<p>Shortlist containment on eligible examples. Native labels are provisional. "
+        "Final class decisions have their own measures.</p>"
+        + scroll_table(("Panel", "Evidence", "Method", "Leaf at 8", "Leaf at 12", "Leaf at 24", "Family at 8", "Median"), rows)
     )
 
 

@@ -1,0 +1,91 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-09",
+  "round": 9,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "hypothesis": "Title-reserve retrieval translates the new native shortlist hits into exact LFM3 assignments while preserving prior quality and avoiding unsupported classifications.",
+  "bundle": "v0.4.4-native-rc.2",
+  "reference": {
+    "retrieval_mode": "baseline",
+    "recorded": "Matching panels from run 5"
+  },
+  "challenger": {
+    "retrieval_mode": "title_reserve"
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "title_reserve"
+    }
+  },
+  "recorded_reference": {
+    "round": 5,
+    "arm": "reference"
+  },
+  "sample_seed": 2026111923,
+  "panels": {
+    "bar": {
+      "count": 19,
+      "label": "Bär native provisional",
+      "native_review": {
+        "file": "bar-wide-review-v1.json",
+        "sha256": "6cb48147eedf063a17edb651a3a7915696575b2e14eede95145805305065848d"
+      }
+    },
+    "asf": {
+      "count": 20,
+      "label": "ASF native provisional",
+      "native_review": {
+        "file": "asf-wide-review-v1.json",
+        "sha256": "2f66507141f32090ed8453fc05dd9fff25697b2193ed2ffbaf1c2124aa1704d0"
+      }
+    },
+    "makita": {
+      "count": 15,
+      "label": "Makita native provisional",
+      "native_review": {
+        "file": "makita-wide-review-v1.json",
+        "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+      }
+    },
+    "breadth": {
+      "file": "catalog-breadth-v1-development.jsonl",
+      "count": 104,
+      "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+      "label": "Catalog-derived development panel"
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "count": 72,
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "label": "Prior supplier development guard"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d0d88f69b2f5034acf0489e8572ee494361a944dbd9ca8f3df636550cbf0766a",
+    "tools/breadth_trial.py": "c5c71a5e66b18811968673cc4122f44d110e9e1de1abe2f8a8d633e9bf9bda86",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/title_retrieval.py": "dcba47a7a7f5b28ee427730c08a8916255128244a450b2f22e5130195b4fea90",
+    "tools/native_review.py": "b42168496ccaa598cc0ce192fb3e789e45ab6ed7dfb0767437996a4b60054887",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e"
+  }
+}

@@ -1,0 +1,2478 @@
+{
+  "session": "teacher-multisource-20261119",
+  "mode": "teacher_review",
+  "status": "awaiting_teacher_review",
+  "phase": "Teacher reviewed run 8",
+  "started_at": "2026-11-19T07:49:25.387073+00:00",
+  "scheduled_end": "2026-11-19T11:49:25.387073+00:00",
+  "updated_at": "2026-11-19T08:56:26.229600+00:00",
+  "budget_seconds": 14400,
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "The legacy WebShopXML route unlocks the complete Makita export while preserving article identifiers, original locators and declared language.",
+      "status": "measured",
+      "started_at": "2026-11-19T07:49:25.751720+00:00",
+      "metrics": {},
+      "ingestion": {
+        "Makita.xml": {
+          "expected": 57822,
+          "target": 57822,
+          "base_identified": 0,
+          "streamed": 57822,
+          "identified": 57822,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+          "base_reasons": {
+            "malformed_or_unsafe_input": 1
+          },
+          "seconds": 13.295867540873587,
+          "unique_product_ids": 57822,
+          "languages": {
+            "nl": 57822
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "7f34e8cada31d4a2096582ec0dc59869a62744e9816967ae00cd9802cbb68575"
+        }
+      },
+      "phase": "Saved the paired native reader comparison",
+      "updated_at": "2026-11-19T07:49:41.371133+00:00",
+      "peak_process_rss_bytes": 106266624,
+      "standalone_bundle": {
+        "release_id": "v0.4.4-native-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.1",
+        "manifest_sha256": "d5362e7bc09ff0dbfd2feb188c7ad29d0626a14dab0ff62b58bbebe2ae85c805",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-19T07:49:41.371130+00:00",
+      "reference": {
+        "release": "v0.4.3-archive-rc.2"
+      },
+      "challenger": {
+        "release": "v0.4.4-native-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 15.848,
+      "journal_status": "completed",
+      "decision": "Retain the legacy XML route and test the remaining supplier table",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T07:52:02.758827+00:00",
+        "assessment": "The legacy candidate identified all 57,822 Makita variants in 13.30 seconds versus zero with the prior reader. All variant IDs were unique, all records had evidence, and declared Dutch locale and product locators were retained. The profile contains 54,608 top-level groups. This is ingestion evidence.",
+        "examples": [
+          "The baseline returned malformed_or_unsafe_input for the unsupported large XML shape.",
+          "The candidate uses ProductDetail identity and inherits recognized group fields without reading supplier classification labels as evidence."
+        ],
+        "next_experiment": "Verify the literal-quote UTF-8 supplier TSV route on all 34,705 Bär articles, preserving physical row locators and identity."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "The bounded supplier TSV reader unlocks all Bär records and preserves source row locators across literal quotes and dynamic attribute columns.",
+      "status": "measured",
+      "started_at": "2026-11-19T07:52:03.141341+00:00",
+      "metrics": {},
+      "ingestion": {
+        "Bär.txt": {
+          "expected": 34705,
+          "target": 34705,
+          "base_identified": 0,
+          "streamed": 34705,
+          "identified": 34705,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+          "base_reasons": {
+            "malformed_or_unsafe_input": 1
+          },
+          "seconds": 5.129890209063888,
+          "unique_product_ids": 34705,
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "7be66b9e7d121ca77cff653b169262ca31d208e42684e66692a1dede62a065be"
+        }
+      },
+      "phase": "Saved the paired native reader comparison",
+      "updated_at": "2026-11-19T07:52:10.471511+00:00",
+      "peak_process_rss_bytes": 109510656,
+      "standalone_bundle": {
+        "release_id": "v0.4.4-native-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+        "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-19T07:52:10.471507+00:00",
+      "reference": {
+        "release": "v0.4.4-native-rc.1"
+      },
+      "challenger": {
+        "release": "v0.4.4-native-rc.2"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 7.55,
+      "journal_status": "completed",
+      "decision": "Retain the TSV reader and verify the integrated independent candidate",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T07:54:19.086615+00:00",
+        "assessment": "The candidate preserved all 34,705 unique Bär article identities and physical row locators in 5.13 seconds versus zero with the earlier reader. UTF-8 and literal quotes passed portable tests. The source profile records 12,127 groups. The language heuristic reported nl for 25,296 and und for 9,409, so no source language was inferred from the filename.",
+        "examples": [
+          "The old route rejected the oversized supplier table.",
+          "A literal quote in the article name is preserved and a malformed width does not silently consume later rows."
+        ],
+        "next_experiment": "Verify one sealed bundle on the complete eight-file inventory, including small standalone classification samples and checker validation."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "The integrated release can traverse the complete eight-export inventory and preserve source, identity and catalog-schema validity when independently processing a fixed native sample.",
+      "status": "partial",
+      "started_at": "2026-11-19T07:54:19.452523+00:00",
+      "metrics": {
+        "challenger": {
+          "extra": {
+            "cases": 0
+          },
+          "median_latency_seconds": null
+        }
+      },
+      "ingestion": {
+        "247jeans.xlsx": {
+          "expected": 1739,
+          "base_identified": 1739,
+          "streamed": 1739,
+          "identified": 1739,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+          "recorded_reference": true,
+          "seconds": 0.5334346250165254,
+          "identifier_stream_sha256": "31b3e3e11aa15fe68d7dc694fe5388248cdba6800e1005223091865c6f13b944"
+        },
+        "wd40.xml": {
+          "expected": 36,
+          "base_identified": 36,
+          "streamed": 36,
+          "identified": 36,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+          "recorded_reference": true,
+          "seconds": 0.01678766612894833,
+          "identifier_stream_sha256": "28a2b1ab8c3e837626675ec10a29422d377ba2c19209dc0589dab691456c535c"
+        },
+        "asf-fischer.xml": {
+          "expected": 37414,
+          "base_identified": 37414,
+          "streamed": 37414,
+          "identified": 37414,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+          "recorded_reference": true,
+          "seconds": 12.552130083087832,
+          "identifier_stream_sha256": "453070eec60f3d10890ec0a3852ca16ac54d589d3718aab4d0d99fdf4f2cea30"
+        },
+        "mascot.xml": {
+          "expected": 47511,
+          "base_identified": 47511,
+          "streamed": 47511,
+          "identified": 47511,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+          "recorded_reference": true,
+          "seconds": 28.388379458803684,
+          "identifier_stream_sha256": "e655c060db2938a5c6bd07a9df08cf25f20bab670bcdf7273fa3be6171317dc7"
+        },
+        "Makita.xml": {
+          "expected": 57822,
+          "base_identified": 0,
+          "streamed": 57822,
+          "identified": 57822,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+          "recorded_reference": true,
+          "seconds": 13.132668332895264,
+          "identifier_stream_sha256": "7f34e8cada31d4a2096582ec0dc59869a62744e9816967ae00cd9802cbb68575"
+        },
+        "Bär.txt": {
+          "expected": 34705,
+          "base_identified": 0,
+          "streamed": 34705,
+          "identified": 34705,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+          "recorded_reference": true,
+          "seconds": 5.089541000081226,
+          "identifier_stream_sha256": "7be66b9e7d121ca77cff653b169262ca31d208e42684e66692a1dede62a065be"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "expected": 88294,
+          "base_identified": 88294,
+          "streamed": 88294,
+          "identified": 88294,
+          "sampled": 0,
+          "errors": 0,
+          "complete": true,
+          "source_sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+          "recorded_reference": true,
+          "seconds": 42.31659741722979,
+          "identifier_stream_sha256": "c54cd0429a4e063ac696ca45bfb229d9efeca03d80891aecfd9d9147ad2080f7"
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "expected": 1420264,
+          "base_identified": 1420264,
+          "streamed": 962863,
+          "identified": 962863,
+          "sampled": 0,
+          "errors": 0,
+          "complete": false,
+          "source_sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+          "recorded_reference": true,
+          "seconds": 450.5162036670372,
+          "identifier_stream_sha256": "89c991cbabbf5d0608d1a23b3ec8dda555fb3917d78e242878cbf47b9a55640a"
+        }
+      },
+      "phase": "Saved integrated reader counts and standalone output checks",
+      "updated_at": "2026-11-19T08:21:39.231433+00:00",
+      "peak_process_rss_bytes": 56229888,
+      "standalone_bundle": {
+        "release_id": "v0.4.4-native-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+        "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-19T08:21:39.231423+00:00",
+      "reference": {
+        "release": "v0.4.3-archive-rc.2",
+        "basis": "recorded inventoried outcomes with unchanged source checksums"
+      },
+      "challenger": {
+        "release": "v0.4.4-native-rc.2"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 556.224,
+      "journal_status": "completed",
+      "decision": "Retain the partial integrated receipt and address shortlist recall",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:24:45.526431+00:00",
+        "assessment": "The single sealed bundle completely read seven exports and 962,863 of the 1,420,264 French rows, all with identifiers and no parser errors. The wall clock advanced by 27 minutes during 556 seconds of active worker time, so the wall deadline prevented additional reads and the planned semantic sample. Full French ingestion was already measured with the archive predecessor.",
+        "examples": [
+          "Both new routes reproduced the complete measured row counts inside the integrated release.",
+          "The French ZIP retained source locators and row fingerprints through the observed prefix. The integrated full count and output sample remain pending."
+        ],
+        "next_experiment": "Measure shortlist containment without changing model weights on the catalog-derived development corpus, the authored natural-language panel and the prior supplier guard."
+      }
+    },
+    {
+      "round": 4,
+      "hypothesis": "Combining word, character and product-field retrieval views raises short-list recall across underrepresented product families while retaining the prior development coverage.",
+      "status": "measured",
+      "started_at": "2026-11-19T08:24:46.060227+00:00",
+      "metrics": {},
+      "retrieval_metrics": {
+        "breadth": {
+          "baseline": {
+            "eligible": 298,
+            "leaf_at_8": 298,
+            "leaf_at_12": 298,
+            "leaf_at_24": 298,
+            "family_at_8": 298,
+            "median_seconds": 0.0007107295095920563
+          },
+          "fuzzy": {
+            "eligible": 298,
+            "leaf_at_8": 288,
+            "leaf_at_12": 290,
+            "leaf_at_24": 294,
+            "family_at_8": 288,
+            "median_seconds": 0.004423646605573595
+          },
+          "fused": {
+            "eligible": 298,
+            "leaf_at_8": 298,
+            "leaf_at_12": 298,
+            "leaf_at_24": 298,
+            "family_at_8": 298,
+            "median_seconds": 0.004080978920683265
+          },
+          "role_fused": {
+            "eligible": 298,
+            "leaf_at_8": 298,
+            "leaf_at_12": 298,
+            "leaf_at_24": 298,
+            "family_at_8": 298,
+            "median_seconds": 0.004336228943429887
+          }
+        },
+        "authored": {
+          "baseline": {
+            "eligible": 36,
+            "leaf_at_8": 15,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "family_at_8": 19,
+            "median_seconds": 0.0028445631032809615
+          },
+          "fuzzy": {
+            "eligible": 36,
+            "leaf_at_8": 21,
+            "leaf_at_12": 21,
+            "leaf_at_24": 25,
+            "family_at_8": 23,
+            "median_seconds": 0.009850979433394969
+          },
+          "fused": {
+            "eligible": 36,
+            "leaf_at_8": 19,
+            "leaf_at_12": 21,
+            "leaf_at_24": 25,
+            "family_at_8": 24,
+            "median_seconds": 0.011741603957489133
+          },
+          "role_fused": {
+            "eligible": 36,
+            "leaf_at_8": 19,
+            "leaf_at_12": 20,
+            "leaf_at_24": 24,
+            "family_at_8": 24,
+            "median_seconds": 0.012454167124815285
+          }
+        },
+        "guard": {
+          "baseline": {
+            "eligible": 107,
+            "leaf_at_8": 101,
+            "leaf_at_12": 104,
+            "leaf_at_24": 105,
+            "family_at_8": 103,
+            "median_seconds": 0.0014611661899834871
+          },
+          "fuzzy": {
+            "eligible": 107,
+            "leaf_at_8": 92,
+            "leaf_at_12": 97,
+            "leaf_at_24": 104,
+            "family_at_8": 98,
+            "median_seconds": 0.013606708962470293
+          },
+          "fused": {
+            "eligible": 107,
+            "leaf_at_8": 99,
+            "leaf_at_12": 103,
+            "leaf_at_24": 105,
+            "family_at_8": 100,
+            "median_seconds": 0.01519724982790649
+          },
+          "role_fused": {
+            "eligible": 107,
+            "leaf_at_8": 100,
+            "leaf_at_12": 103,
+            "leaf_at_24": 105,
+            "family_at_8": 100,
+            "median_seconds": 0.0164705419447273
+          }
+        }
+      },
+      "retrieval_panels": {
+        "breadth": {
+          "target": 298,
+          "paired": 298,
+          "groups": 180,
+          "branches": 32,
+          "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675"
+        },
+        "authored": {
+          "target": 36,
+          "paired": 36,
+          "groups": 36,
+          "branches": 9,
+          "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c"
+        },
+        "guard": {
+          "target": 107,
+          "paired": 107,
+          "groups": 107,
+          "branches": 2,
+          "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-19T08:25:05.816440+00:00",
+      "peak_process_rss_bytes": 707559424,
+      "finished_at": "2026-11-19T08:25:05.816434+00:00",
+      "reference": {
+        "retrieval_mode": "baseline"
+      },
+      "challenger": {
+        "retrieval_modes": [
+          "fuzzy",
+          "fused",
+          "role_fused"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 20.701,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-multisource-20261119/diagnostics-04.jsonl",
+        "sha256": "ed431d5d0e903d876788f009ef2eac89622371a63f49295f39bec6a740797802"
+      },
+      "decision": "Evaluate the fused shortlist end to end",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:25:56.447515+00:00",
+        "assessment": "441 eligible cases were measured across 323 panel-group entries in 20.7 worker seconds. On the authored panel the fused shortlist moved from 15/36 to 19/36, with four gains. On the older guard it retained 99/107 versus 101/107; unblended fuzzy fell to 92/107. All 298 catalog-derived positives were retrieved by both baseline and fusion. Those generated cases have cleaner name evidence.",
+        "examples": [
+          "Fusion recovered the ISO 4014 bolt, cargo strap, cordless rotary hammer and RJ crimp-tool classes on the authored panel.",
+          "A character-only shift exposed an unacceptable guard recall loss. The selected fused view kept lightweight retrieval under 16 ms median in all three development panels."
+        ],
+        "next_experiment": "Compare the same LFM3 model and scoring contract with the original and fused shortlist on the authored panel plus catalog breadth and historical development controls."
+      }
+    },
+    {
+      "round": 5,
+      "hypothesis": "The fused shortlist improves exact level-4 outcomes on naturally phrased inputs while retaining the prior development guard and appropriate abstention.",
+      "status": "measured",
+      "started_at": "2026-11-19T08:25:56.809570+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 104,
+            "classified": 86,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "needs_review": 18,
+            "eligible": 88,
+            "eligible_classified": 76,
+            "correct": 76,
+            "shortlist_hits": 88
+          },
+          "guard": {
+            "cases": 72,
+            "classified": 54,
+            "eligible": 63,
+            "eligible_classified": 54,
+            "correct": 54,
+            "shortlist_hits": 63,
+            "needs_review": 18,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          },
+          "synthetic_breakdowns": {
+            "Verspanende gereedschappen": {
+              "cases": 5,
+              "classified": 4,
+              "ambiguous": 2,
+              "appropriate_abstentions": 0,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 1
+            },
+            "Infrastructuur": {
+              "cases": 4,
+              "needs_review": 1,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "classified": 3
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 5,
+              "classified": 4,
+              "eligible": 5,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 5,
+              "needs_review": 1
+            },
+            "Elektra": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Lastechniek": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Ankerwerk": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Kantoorinrichting": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1
+            },
+            "Buitenrecreatie": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Beveiliging": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Huishoudelijk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Meubelbeslag": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "IJzerwaren": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Aandrijftechniek": {
+              "cases": 3,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Profielen": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Machines": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Logistiek": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Chemie": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Sanitair": {
+              "cases": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Kantoorartikelen": {
+              "cases": 2,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Draadmaterialen": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1
+            },
+            "Bouwbeslag": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Automotive": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Woondecoratie": {
+              "cases": 5,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "needs_review": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Service artikelen": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Keuken artikelen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Bouwproducten": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Tuingereedschappen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            }
+          },
+          "group_weighted_exact": 0.8636363636363636,
+          "median_latency_seconds": 1.1253654790343717,
+          "semantic_inferences": 180
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 104,
+            "needs_review": 28,
+            "ambiguous": 16,
+            "appropriate_abstentions": 9,
+            "eligible": 88,
+            "eligible_classified": 69,
+            "correct": 68,
+            "shortlist_hits": 88,
+            "classified": 76
+          },
+          "guard": {
+            "cases": 72,
+            "classified": 53,
+            "eligible": 63,
+            "eligible_classified": 53,
+            "correct": 53,
+            "shortlist_hits": 63,
+            "needs_review": 19,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          },
+          "synthetic_breakdowns": {
+            "Verspanende gereedschappen": {
+              "cases": 5,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 1,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3
+            },
+            "Infrastructuur": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "classified": 2
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Elektra": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Lastechniek": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Ankerwerk": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Kantoorinrichting": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Buitenrecreatie": {
+              "cases": 2,
+              "classified": 1,
+              "eligible": 2,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "needs_review": 1
+            },
+            "Beveiliging": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 4,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 1
+            },
+            "Huishoudelijk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Meubelbeslag": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 1
+            },
+            "IJzerwaren": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Aandrijftechniek": {
+              "cases": 3,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Profielen": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Machines": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Logistiek": {
+              "cases": 5,
+              "needs_review": 1,
+              "eligible": 5,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 5,
+              "classified": 4
+            },
+            "Chemie": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Sanitair": {
+              "cases": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Kantoorartikelen": {
+              "cases": 2,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Draadmaterialen": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Bouwbeslag": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1
+            },
+            "Automotive": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Woondecoratie": {
+              "cases": 5,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Service artikelen": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Keuken artikelen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Bouwproducten": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Tuingereedschappen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            }
+          },
+          "group_weighted_exact": 0.7727272727272727,
+          "median_latency_seconds": 1.1454214794794098,
+          "semantic_inferences": 180
+        }
+      },
+      "panels": {
+        "breadth": {
+          "target": 104,
+          "paired": 104,
+          "dataset_sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+          "label": "Catalog-derived development panel",
+          "groups": 104,
+          "families": 88,
+          "branches": 28
+        },
+        "authored": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "label": "Teacher-authored natural product descriptions",
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "guard": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+          "label": "Prior supplier development guard",
+          "groups": 72,
+          "families": 19,
+          "branches": 2
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T08:33:25.693321+00:00",
+      "panel_scores": {
+        "breadth": {
+          "reference": {
+            "cases": 104,
+            "classified": 86,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "needs_review": 18,
+            "eligible": 88,
+            "eligible_classified": 76,
+            "correct": 76,
+            "shortlist_hits": 88
+          },
+          "challenger": {
+            "cases": 104,
+            "needs_review": 28,
+            "ambiguous": 16,
+            "appropriate_abstentions": 9,
+            "eligible": 88,
+            "eligible_classified": 69,
+            "correct": 68,
+            "shortlist_hits": 88,
+            "classified": 76
+          }
+        },
+        "authored": {
+          "reference": {
+            "cases": 48,
+            "needs_review": 32,
+            "eligible": 36,
+            "eligible_classified": 13,
+            "correct": 7,
+            "shortlist_hits": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "classified": 16
+          },
+          "challenger": {
+            "cases": 48,
+            "classified": 27,
+            "eligible": 36,
+            "eligible_classified": 21,
+            "correct": 8,
+            "shortlist_hits": 19,
+            "needs_review": 21,
+            "ambiguous": 12,
+            "appropriate_abstentions": 6
+          }
+        },
+        "guard": {
+          "reference": {
+            "cases": 72,
+            "classified": 54,
+            "eligible": 63,
+            "eligible_classified": 54,
+            "correct": 54,
+            "shortlist_hits": 63,
+            "needs_review": 18,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          },
+          "challenger": {
+            "cases": 72,
+            "classified": 53,
+            "eligible": 63,
+            "eligible_classified": 53,
+            "correct": 53,
+            "shortlist_hits": 63,
+            "needs_review": 19,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1174962176,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.4-native-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+        "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0"
+      },
+      "finished_at": "2026-11-19T08:33:25.693287+00:00",
+      "reference": {
+        "retrieval_mode": "baseline"
+      },
+      "challenger": {
+        "retrieval_mode": "fused"
+      },
+      "synthetic": "catalog-breadth-development",
+      "audit": null,
+      "runtime_seconds": 451.433,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-multisource-20261119/diagnostics-05.jsonl",
+        "sha256": "09afdbfb2b159522c4ff48a4390cfe03ed11dbb40ca7acfd7743efbcd555475e"
+      },
+      "decision": "Retain the original ranking and fit a broader task adapter",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:35:06.899520+00:00",
+        "assessment": "224 paired cases took 451.4 worker seconds, about 29.8 pairs/minute. Fusion changed authored exact from 7/36 to 8/36 but reduced appropriate reviews from 9/12 to 6/12, catalog-derived exact from 76/88 to 68/88, and the prior guard from 54/63 to 53/63. Reject it as a default. The breadth panel covered 88 eligible product families across 28 branches.",
+        "examples": [
+          "Fusion recovered the bimetal hole saw, closed-end rivnut and fixed-cylinder electronic lock, but lost the drain valve and replaceable-jaw vice.",
+          "A compatibility-only reference to a saw became an unsupported final classification. The model and lecture evidence need better ranking and rejection across families."
+        ],
+        "next_experiment": "Fit a small rank-8 LoRA on a separate approved broad synthetic training split with 1,028 records across 32 top-level branches. Review training loss and checkpoint integrity before choosing a paired evaluation."
+      }
+    },
+    {
+      "round": 6,
+      "hypothesis": "Supervised choice training on independent catalog families and compatibility negatives produces a usable narrow adapter for the fixed LFM3-1.7B ranker.",
+      "status": "measured",
+      "started_at": "2026-11-19T08:35:07.257122+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-19T08:41:34.609738+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 288,
+        "completed": 288,
+        "first_loss": 1.238113522529602,
+        "last_loss": 3.604796886444092,
+        "records": 1028,
+        "parameters": 53248
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-multisource-20261119/adapter-06/step-288",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "901f3edf9036bad1b0070a3f26aa07be4e40ffd200e229d457ae1d2c07f412ba"
+        },
+        "dataset_sha256": "2f328e0e924516fc1a4e590bace0c29e23ca9d42742627aef9ce6d7692883f80",
+        "steps": 288
+      },
+      "finished_at": "2026-11-19T08:41:34.609721+00:00",
+      "peak_process_rss_bytes": 1815904256,
+      "reference": {
+        "model": "unmodified LFM3-1.7B"
+      },
+      "challenger": {
+        "adaptation": "rank-8 LoRA on layer 22 query and value projections"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 387.549,
+      "journal_status": "completed",
+      "decision": "Retain the completed checkpoint for a paired evaluation. Do not select it on training loss.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:44:29.244639+00:00",
+        "assessment": "The MPS run completed all 288 planned optimizer updates in 387.5 seconds over the 1,028-record corpus, training 53,248 parameters. The first and last 48-step mean losses were 2.1223 and 1.5339. Intermediate means varied from 1.5638 to 2.4532. The checkpoint and history are preserved with SHA-256 hashes.",
+        "examples": [
+          "The final update loss was 3.6048 even though the last block mean was 1.5339. Single updates give a misleading picture of generalization.",
+          "The new Bär diagnostic independently records nine provisional exact labels, two insufficient descriptions and eight unresolved examples. Unresolved products are reported separately."
+        ],
+        "next_experiment": "Reuse the same fixed retrieval and reference model in both arms. Disable the LoRA adapter for the control, enable it for the challenger and include the checked native Bär examples."
+      }
+    },
+    {
+      "round": 7,
+      "hypothesis": "The rank-8 adapter improves level-4 decisions on natural and native descriptions while retaining performance on independent catalog families and compatibility-only abstentions.",
+      "status": "measured",
+      "started_at": "2026-11-19T08:44:29.603837+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 104,
+            "classified": 86,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "needs_review": 18,
+            "eligible": 88,
+            "eligible_classified": 76,
+            "correct": 76,
+            "shortlist_hits": 88
+          },
+          "guard": {
+            "cases": 72,
+            "classified": 54,
+            "eligible": 63,
+            "eligible_classified": 54,
+            "correct": 54,
+            "shortlist_hits": 63,
+            "needs_review": 18,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          },
+          "synthetic_breakdowns": {
+            "Verspanende gereedschappen": {
+              "cases": 5,
+              "classified": 4,
+              "ambiguous": 2,
+              "appropriate_abstentions": 0,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 1
+            },
+            "Infrastructuur": {
+              "cases": 4,
+              "needs_review": 1,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "classified": 3
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 5,
+              "classified": 4,
+              "eligible": 5,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 5,
+              "needs_review": 1
+            },
+            "Elektra": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Lastechniek": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Ankerwerk": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Kantoorinrichting": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1
+            },
+            "Buitenrecreatie": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Beveiliging": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Huishoudelijk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Meubelbeslag": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "IJzerwaren": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Aandrijftechniek": {
+              "cases": 3,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Profielen": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Machines": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Logistiek": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5
+            },
+            "Chemie": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Sanitair": {
+              "cases": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2
+            },
+            "Kantoorartikelen": {
+              "cases": 2,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Draadmaterialen": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0,
+              "needs_review": 1
+            },
+            "Bouwbeslag": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Automotive": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Woondecoratie": {
+              "cases": 5,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "needs_review": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Service artikelen": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "Keuken artikelen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "classified": 4,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4
+            },
+            "Bouwproducten": {
+              "cases": 1,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "Tuingereedschappen": {
+              "cases": 3,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3
+            }
+          },
+          "group_weighted_exact": 0.8636363636363636,
+          "median_latency_seconds": 1.1178097920492291,
+          "semantic_inferences": 199
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 104,
+            "classified": 47,
+            "ambiguous": 16,
+            "appropriate_abstentions": 12,
+            "needs_review": 57,
+            "eligible": 88,
+            "eligible_classified": 43,
+            "correct": 25,
+            "shortlist_hits": 88
+          },
+          "guard": {
+            "cases": 72,
+            "classified": 58,
+            "eligible": 63,
+            "eligible_classified": 52,
+            "correct": 47,
+            "shortlist_hits": 63,
+            "needs_review": 14,
+            "ambiguous": 9,
+            "appropriate_abstentions": 3
+          },
+          "synthetic_breakdowns": {
+            "Verspanende gereedschappen": {
+              "cases": 5,
+              "classified": 4,
+              "ambiguous": 2,
+              "appropriate_abstentions": 0,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "needs_review": 1
+            },
+            "Infrastructuur": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 2
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 5,
+              "needs_review": 3,
+              "eligible": 5,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 5,
+              "classified": 2
+            },
+            "Elektra": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "needs_review": 2
+            },
+            "Lastechniek": {
+              "cases": 5,
+              "needs_review": 4,
+              "eligible": 5,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 5,
+              "classified": 1
+            },
+            "Ankerwerk": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Kantoorinrichting": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 0,
+              "shortlist_hits": 3,
+              "classified": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 1,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "needs_review": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Buitenrecreatie": {
+              "cases": 2,
+              "classified": 1,
+              "eligible": 2,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "needs_review": 1
+            },
+            "Beveiliging": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 2
+            },
+            "Huishoudelijk": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 4,
+              "classified": 2
+            },
+            "Meubelbeslag": {
+              "cases": 5,
+              "needs_review": 3,
+              "eligible": 5,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 5,
+              "classified": 2
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "IJzerwaren": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 4,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 1
+            },
+            "Aandrijftechniek": {
+              "cases": 3,
+              "classified": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 0,
+              "needs_review": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Profielen": {
+              "cases": 2,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 2
+            },
+            "Machines": {
+              "cases": 1,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Logistiek": {
+              "cases": 5,
+              "needs_review": 2,
+              "eligible": 5,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 5,
+              "classified": 3
+            },
+            "Chemie": {
+              "cases": 3,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Sanitair": {
+              "cases": 3,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 2,
+              "eligible": 2,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 2
+            },
+            "Kantoorartikelen": {
+              "cases": 2,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Draadmaterialen": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 3,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Bouwbeslag": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 0,
+              "shortlist_hits": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1,
+              "classified": 1
+            },
+            "Automotive": {
+              "cases": 2,
+              "needs_review": 2,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Woondecoratie": {
+              "cases": 5,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "needs_review": 2,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Service artikelen": {
+              "cases": 1,
+              "needs_review": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "Keuken artikelen": {
+              "cases": 3,
+              "classified": 1,
+              "eligible": 3,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "needs_review": 2
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "classified": 3,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "needs_review": 1
+            },
+            "Bouwproducten": {
+              "cases": 1,
+              "needs_review": 1,
+              "ambiguous": 1,
+              "appropriate_abstentions": 1
+            },
+            "Tuingereedschappen": {
+              "cases": 3,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "needs_review": 1
+            }
+          },
+          "group_weighted_exact": 0.2840909090909091,
+          "median_latency_seconds": 1.1219662500079721,
+          "semantic_inferences": 199
+        }
+      },
+      "panels": {
+        "breadth": {
+          "target": 104,
+          "paired": 104,
+          "dataset_sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+          "label": "Catalog-derived development panel",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 104,
+          "families": 88,
+          "branches": 28
+        },
+        "authored": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "label": "Teacher-authored natural product descriptions",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "guard": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+          "label": "Prior supplier development guard",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 72,
+          "families": 19,
+          "branches": 2
+        },
+        "bar": {
+          "target": 19,
+          "paired": 19,
+          "dataset_sha256": "6cb48147eedf063a17edb651a3a7915696575b2e14eede95145805305065848d",
+          "label": "Bär native provisional",
+          "evidence_kind": "native provisional",
+          "unresolved": 8,
+          "groups": 19,
+          "families": 9,
+          "branches": 7
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T08:52:54.217573+00:00",
+      "panel_scores": {
+        "breadth": {
+          "reference": {
+            "cases": 104,
+            "classified": 86,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "needs_review": 18,
+            "eligible": 88,
+            "eligible_classified": 76,
+            "correct": 76,
+            "shortlist_hits": 88
+          },
+          "challenger": {
+            "cases": 104,
+            "classified": 47,
+            "ambiguous": 16,
+            "appropriate_abstentions": 12,
+            "needs_review": 57,
+            "eligible": 88,
+            "eligible_classified": 43,
+            "correct": 25,
+            "shortlist_hits": 88
+          }
+        },
+        "authored": {
+          "reference": {
+            "cases": 48,
+            "needs_review": 32,
+            "eligible": 36,
+            "eligible_classified": 13,
+            "correct": 7,
+            "shortlist_hits": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "classified": 16
+          },
+          "challenger": {
+            "cases": 48,
+            "needs_review": 24,
+            "eligible": 36,
+            "eligible_classified": 17,
+            "correct": 4,
+            "shortlist_hits": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 5,
+            "classified": 24
+          }
+        },
+        "guard": {
+          "reference": {
+            "cases": 72,
+            "classified": 54,
+            "eligible": 63,
+            "eligible_classified": 54,
+            "correct": 54,
+            "shortlist_hits": 63,
+            "needs_review": 18,
+            "ambiguous": 9,
+            "appropriate_abstentions": 9
+          },
+          "challenger": {
+            "cases": 72,
+            "classified": 58,
+            "eligible": 63,
+            "eligible_classified": 52,
+            "correct": 47,
+            "shortlist_hits": 63,
+            "needs_review": 14,
+            "ambiguous": 9,
+            "appropriate_abstentions": 3
+          }
+        },
+        "bar": {
+          "reference": {
+            "cases": 11,
+            "classified": 4,
+            "eligible": 9,
+            "eligible_classified": 3,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "needs_review": 7
+          },
+          "challenger": {
+            "cases": 11,
+            "needs_review": 6,
+            "eligible": 9,
+            "eligible_classified": 4,
+            "correct": 1,
+            "shortlist_hits": 1,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "classified": 5
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1822081024,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-multisource-20261119/adapter-06/step-288",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "901f3edf9036bad1b0070a3f26aa07be4e40ffd200e229d457ae1d2c07f412ba"
+        },
+        "dataset_sha256": "2f328e0e924516fc1a4e590bace0c29e23ca9d42742627aef9ce6d7692883f80",
+        "steps": 288
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.4-native-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.4-native-rc.2",
+        "manifest_sha256": "4a3cc6a7f5f2ae8c6886dc85618b59453d1dfd285ba24402174b6a89f691f1b0"
+      },
+      "finished_at": "2026-11-19T08:52:54.217543+00:00",
+      "reference": {
+        "retrieval_mode": "baseline",
+        "adapted": false
+      },
+      "challenger": {
+        "retrieval_mode": "baseline",
+        "adapted": true
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 506.672,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-multisource-20261119/diagnostics-07.jsonl",
+        "sha256": "218d38b5d147621ee3d471e7e1b186ac991ddc4137e77832dc47ceb4f0fe07a6"
+      },
+      "decision": "Keep the unmodified checkpoint as the semantic reference and investigate article-name recall.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:54:42.963717+00:00",
+        "assessment": "The adapter reduced eligible exact matches from 76/88 to 25/88 on the catalog-derived panel, 7/36 to 4/36 on authored descriptions, and 54/63 to 47/63 on the prior guard. On nine Bär positives it corrected the one available leaf, compared with zero baseline matches. Native Bär recall at eight was only 1/9, and authored recall 15/36. Both arms evaluated 243 paired records in 506.7 s (28.8 pairs/min), including 19 Bär groups across seven catalog branches.",
+        "examples": [
+          "The adapter abstained on an explicit adjustable zinc-alloy handle and a clear bicycle cover whose leaves were already retrieved.",
+          "The complete Bär locker was mistaken for a cabinet door and the workshop bench was classified as plywood. Both expected leaves were absent from the shortlist.",
+          "The adapter found the Bär doorstop, the only one of nine correct leaves retrieved. This isolated gain does not offset the wide regressions."
+        ],
+        "next_experiment": "Measure the production shortlist against title-only search, weighted title evidence, and title alternatives with the leading baseline candidates retained. Include provisional ASF and Makita samples annotated before comparing outputs."
+      }
+    },
+    {
+      "round": 8,
+      "hypothesis": "Primary article names recover correct leaves buried by descriptive attributes, without a material reduction on independent catalog branches or on the prior development guard.",
+      "status": "measured",
+      "started_at": "2026-11-19T08:54:43.347564+00:00",
+      "metrics": {},
+      "retrieval_metrics": {
+        "breadth": {
+          "baseline": {
+            "eligible": 298,
+            "leaf_at_8": 298,
+            "leaf_at_12": 298,
+            "leaf_at_24": 298,
+            "family_at_8": 298,
+            "median_seconds": 0.0012092500692233443
+          },
+          "fuzzy": {
+            "eligible": 298,
+            "leaf_at_8": 288,
+            "leaf_at_12": 290,
+            "leaf_at_24": 294,
+            "family_at_8": 288,
+            "median_seconds": 0.009779041516594589
+          },
+          "title_only": {
+            "eligible": 298,
+            "leaf_at_8": 291,
+            "leaf_at_12": 293,
+            "leaf_at_24": 294,
+            "family_at_8": 295,
+            "median_seconds": 0.0005669166566804051
+          },
+          "title_weighted": {
+            "eligible": 298,
+            "leaf_at_8": 295,
+            "leaf_at_12": 295,
+            "leaf_at_24": 297,
+            "family_at_8": 297,
+            "median_seconds": 0.00163372908718884
+          },
+          "title_reserve": {
+            "eligible": 298,
+            "leaf_at_8": 298,
+            "leaf_at_12": 298,
+            "leaf_at_24": 298,
+            "family_at_8": 298,
+            "median_seconds": 0.0015756875509396195
+          }
+        },
+        "authored": {
+          "baseline": {
+            "eligible": 36,
+            "leaf_at_8": 15,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "family_at_8": 19,
+            "median_seconds": 0.004803062533028424
+          },
+          "fuzzy": {
+            "eligible": 36,
+            "leaf_at_8": 21,
+            "leaf_at_12": 21,
+            "leaf_at_24": 25,
+            "family_at_8": 23,
+            "median_seconds": 0.02210016641765833
+          },
+          "title_only": {
+            "eligible": 36,
+            "leaf_at_8": 7,
+            "leaf_at_12": 8,
+            "leaf_at_24": 13,
+            "family_at_8": 10,
+            "median_seconds": 0.0002738750772550702
+          },
+          "title_weighted": {
+            "eligible": 36,
+            "leaf_at_8": 9,
+            "leaf_at_12": 10,
+            "leaf_at_24": 15,
+            "family_at_8": 13,
+            "median_seconds": 0.0037562919314950705
+          },
+          "title_reserve": {
+            "eligible": 36,
+            "leaf_at_8": 15,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "family_at_8": 21,
+            "median_seconds": 0.003502562642097473
+          }
+        },
+        "guard": {
+          "baseline": {
+            "eligible": 107,
+            "leaf_at_8": 101,
+            "leaf_at_12": 104,
+            "leaf_at_24": 105,
+            "family_at_8": 103,
+            "median_seconds": 0.0037487910594791174
+          },
+          "fuzzy": {
+            "eligible": 107,
+            "leaf_at_8": 92,
+            "leaf_at_12": 97,
+            "leaf_at_24": 104,
+            "family_at_8": 98,
+            "median_seconds": 0.035431083058938384
+          },
+          "title_only": {
+            "eligible": 107,
+            "leaf_at_8": 56,
+            "leaf_at_12": 64,
+            "leaf_at_24": 70,
+            "family_at_8": 75,
+            "median_seconds": 0.00019049993716180325
+          },
+          "title_weighted": {
+            "eligible": 107,
+            "leaf_at_8": 92,
+            "leaf_at_12": 95,
+            "leaf_at_24": 102,
+            "family_at_8": 94,
+            "median_seconds": 0.0042297919280827045
+          },
+          "title_reserve": {
+            "eligible": 107,
+            "leaf_at_8": 98,
+            "leaf_at_12": 100,
+            "leaf_at_24": 104,
+            "family_at_8": 100,
+            "median_seconds": 0.003852583933621645
+          }
+        },
+        "bar": {
+          "baseline": {
+            "eligible": 9,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 2,
+            "family_at_8": 2,
+            "median_seconds": 0.018016916932538152
+          },
+          "fuzzy": {
+            "eligible": 9,
+            "leaf_at_8": 1,
+            "leaf_at_12": 2,
+            "leaf_at_24": 4,
+            "family_at_8": 2,
+            "median_seconds": 0.07597404113039374
+          },
+          "title_only": {
+            "eligible": 9,
+            "leaf_at_8": 6,
+            "leaf_at_12": 6,
+            "leaf_at_24": 6,
+            "family_at_8": 6,
+            "median_seconds": 0.00010366691276431084
+          },
+          "title_weighted": {
+            "eligible": 9,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 5,
+            "family_at_8": 5,
+            "median_seconds": 0.01590487500652671
+          },
+          "title_reserve": {
+            "eligible": 9,
+            "leaf_at_8": 6,
+            "leaf_at_12": 6,
+            "leaf_at_24": 6,
+            "family_at_8": 6,
+            "median_seconds": 0.014696250203996897
+          }
+        },
+        "asf": {
+          "baseline": {
+            "eligible": 13,
+            "leaf_at_8": 8,
+            "leaf_at_12": 9,
+            "leaf_at_24": 11,
+            "family_at_8": 9,
+            "median_seconds": 0.010986957931891084
+          },
+          "fuzzy": {
+            "eligible": 13,
+            "leaf_at_8": 8,
+            "leaf_at_12": 8,
+            "leaf_at_24": 9,
+            "family_at_8": 8,
+            "median_seconds": 0.03869920806027949
+          },
+          "title_only": {
+            "eligible": 13,
+            "leaf_at_8": 6,
+            "leaf_at_12": 7,
+            "leaf_at_24": 7,
+            "family_at_8": 8,
+            "median_seconds": 7.391697727143764e-05
+          },
+          "title_weighted": {
+            "eligible": 13,
+            "leaf_at_8": 8,
+            "leaf_at_12": 8,
+            "leaf_at_24": 11,
+            "family_at_8": 10,
+            "median_seconds": 0.010775665985420346
+          },
+          "title_reserve": {
+            "eligible": 13,
+            "leaf_at_8": 8,
+            "leaf_at_12": 9,
+            "leaf_at_24": 11,
+            "family_at_8": 10,
+            "median_seconds": 0.009949125116690993
+          }
+        },
+        "makita": {
+          "baseline": {
+            "eligible": 11,
+            "leaf_at_8": 0,
+            "leaf_at_12": 1,
+            "leaf_at_24": 2,
+            "family_at_8": 1,
+            "median_seconds": 0.011511666933074594
+          },
+          "fuzzy": {
+            "eligible": 11,
+            "leaf_at_8": 2,
+            "leaf_at_12": 3,
+            "leaf_at_24": 5,
+            "family_at_8": 3,
+            "median_seconds": 0.0590856249909848
+          },
+          "title_only": {
+            "eligible": 11,
+            "leaf_at_8": 5,
+            "leaf_at_12": 6,
+            "leaf_at_24": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.00015125004574656487
+          },
+          "title_weighted": {
+            "eligible": 11,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "family_at_8": 6,
+            "median_seconds": 0.009075457928702235
+          },
+          "title_reserve": {
+            "eligible": 11,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "family_at_8": 6,
+            "median_seconds": 0.008412000024691224
+          }
+        }
+      },
+      "retrieval_panels": {
+        "breadth": {
+          "target": 298,
+          "paired": 298,
+          "groups": 180,
+          "branches": 32,
+          "evidence_kind": "synthetic development",
+          "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675"
+        },
+        "authored": {
+          "target": 36,
+          "paired": 36,
+          "groups": 36,
+          "branches": 9,
+          "evidence_kind": "synthetic development",
+          "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c"
+        },
+        "guard": {
+          "target": 107,
+          "paired": 107,
+          "groups": 107,
+          "branches": 2,
+          "evidence_kind": "synthetic development",
+          "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86"
+        },
+        "bar": {
+          "target": 9,
+          "paired": 9,
+          "groups": 9,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "6cb48147eedf063a17edb651a3a7915696575b2e14eede95145805305065848d"
+        },
+        "asf": {
+          "target": 13,
+          "paired": 13,
+          "groups": 13,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "2f66507141f32090ed8453fc05dd9fff25697b2193ed2ffbaf1c2124aa1704d0"
+        },
+        "makita": {
+          "target": 11,
+          "paired": 11,
+          "groups": 11,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-19T08:55:34.580863+00:00",
+      "peak_process_rss_bytes": 539869184,
+      "finished_at": "2026-11-19T08:55:34.580859+00:00",
+      "reference": {
+        "retrieval_modes": [
+          "baseline",
+          "fuzzy"
+        ]
+      },
+      "challenger": {
+        "retrieval_modes": [
+          "title_only",
+          "title_weighted",
+          "title_reserve"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 52.076,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-multisource-20261119/diagnostics-08.jsonl",
+        "sha256": "9a76b7912cee43db3803510970a10490e06b38446f57d3cc08a0798bc00cfec5"
+      },
+      "decision": "Evaluate the title-reserve shortlist with the same unadapted LFM3 model. Keep title-only as a diagnostic.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T08:56:26.229423+00:00",
+        "assessment": "Across 474 eligible cases in 52.1 s (546.1 cases/min), the title-reserve policy brought the expected leaf into the first eight on 6/9 Bär and 5/11 Makita cases, up from 1/9 and 0/11. It matched baseline totals on catalog-derived (298/298), authored (15/36) and ASF (8/13) panels, and lost three of 107 eligible guard candidates. The additional reviewed native sources contributed 24 eligible product groups across ASF and Makita.",
+        "examples": [
+          "Several complete Bär products (locker cabinet, umbrella stand and workshop bench) entered the shortlist after their names were given separate weight.",
+          "The Makita impact screwdriver, charger and mains hedge trimmer became retrievable. In ASF, the crack-repair set was recovered while the rubber-tyre caster was lost.",
+          "Title-only had only 56/107 recall on the prior guard, where the decisive evidence often occurs in technical fields."
+        ],
+        "next_experiment": "Run the full model, schema and abstention pipeline with the title-reserve challenger. Replay the three verified matching reference panels from round 5 and measure both arms afresh on Bär, ASF and Makita."
+      }
+    }
+  ],
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "unsupported",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "unsupported",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    }
+  }
+}

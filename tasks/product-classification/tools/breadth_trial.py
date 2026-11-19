@@ -16,7 +16,6 @@ from time import monotonic
 from archive_trial import reader
 from adapter_trials import load_adapter
 from build_archive_candidate import ROOT, TASK, build
-from catalog_retrieval import CatalogRetrieval
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -24,6 +23,7 @@ from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
 from native_review import read_native_review
+from title_retrieval import search_view
 from title_trial import predicted, quality
 
 
@@ -68,7 +68,7 @@ def configured_arms(classifier, controls):
             if not source.is_relative_to(TASK) or digest(source) != prompt["sha256"]:
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
-        candidate_search = CatalogRetrieval(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
+        candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
         arms[name] = candidate_search, config, text, item.get("adapted", False)
     return arms
 
