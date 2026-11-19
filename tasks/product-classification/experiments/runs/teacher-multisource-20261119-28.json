@@ -1,0 +1,68 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-28",
+  "round": 28,
+  "python_hash_seed": 0,
+  "worker": "resolver_profile_trial.py",
+  "hypothesis": "The two measured direct resolvers have observable applicability on full supplier inventories without changing article identity or accepting invalid catalog codes.",
+  "bundle": "v0.4.6-title-rc.1",
+  "max_run_seconds": 300,
+  "reference": {
+    "policy": "All source articles",
+    "quality": "Unlabeled"
+  },
+  "challenger": {
+    "policy": "Guarded title and machine evidence"
+  },
+  "sources": [
+    "Bär.txt",
+    "Makita.xml",
+    "asf-fischer.xml",
+    "mascot.xml",
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "9d38407614ca591f25ba149bf40474f0ee634c33569ce193cfb772dfcf0848a5",
+    "tools/resolver_profile_trial.py": "8b668582423b7f32037c6ef04c8eaed6d374f19f5beed9cb33c623c66881b89a",
+    "tools/build_title_candidate.py": "1b4c150435208311313cb3fe081788ceec64242ec9be98b0aa83fa8ef0437cda",
+    "tools/build_machine_candidate.py": "8174993d5ba4939ecbaec5fc0544787f8d67d752c220fe08734a53a0d9ceec8c",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "1ced4fd92d16bdebe1573eef20a0ee8669125d8c2820668e72cf8d14811f0a36"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/resolver_profile_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-multisource-20261119/spec-28.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1297534.26343575"
+  ],
+  "session_id": "teacher-multisource-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 300,
+  "started_at": "2026-11-19T11:25:51.283234+00:00",
+  "status": "completed",
+  "elapsed_seconds": 69.722,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T11:30:51.271275+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T11:27:01.011086+00:00"
+}

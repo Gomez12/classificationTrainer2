@@ -18,6 +18,13 @@ GENERIC = {
 FORM_QUALIFIER = re.compile(
     r"^(?P<title>.+?) (?:met|with|avec|mit|zonder|without|sans|ohne) (?P<qualifier>.+)$"
 )
+PLASTIC_TERMS = {"kunststof", "plastic", "kunststoff", "matière plastique", "plastique"}
+POLYMER_TERMS = {
+    "pe", "hdpe", "ldpe", "pp", "pvc", "abs", "pet", "nylon",
+    "polyethylene", "polyethyleen", "polyethylen", "polyéthylène",
+    "polypropylene", "polypropyleen", "polypropylen", "polypropylène",
+    "polyamide",
+}
 
 
 def begins_with_name(description, name):
@@ -51,6 +58,8 @@ class DirectTitle:
                         main, separator, qualifier = match["title"], " ", match["qualifier"]
                     if separator and (attribute := words(qualifier)):
                         self.qualifiers[main.strip()].add(f" {attribute} ")
+                        if attribute in PLASTIC_TERMS:
+                            self.qualifiers[main.strip()].update(f" {value} " for value in POLYMER_TERMS)
 
     def choose(self, product):
         if product.reason:

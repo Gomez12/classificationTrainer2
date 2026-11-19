@@ -188,3 +188,20 @@ the active classification hierarchy. The pinned LFM3 model remains available
 for other inputs. The standalone replay matched all 181 reviewed decisions.
 The package is experimental. Its [release decision](experiments/release-decisions/v0.4.5-machine-rc.1.json)
 documents the measured machine improvement and remaining evaluation scope.
+
+## Try the guarded title and machine package
+
+Build v0.4.6-title-rc.1 from the same task directory and model setup. It
+extends the machine candidate with a conservative lookup for corroborated
+catalog titles.
+
+```sh
+AGENTTRAINED_BUNDLE=$(.venv/bin/python -B "$task/tools/build_title_candidate.py")
+export AGENTTRAINED_BUNDLE
+printf '%s\n' '{"sku":"sample-01","Name":"Whiteboard","Description":"Whiteboard, magnetisch oppervlak","Language":"nl"}' |
+  "$task/deliverables/Cliscript/classify" --format json
+```
+
+The [release decision](experiments/release-decisions/v0.4.6-title-rc.1.json)
+includes the 96-case standalone replay, native provisional evidence and
+remaining material-specific errors.

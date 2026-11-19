@@ -26,3 +26,4 @@
 - Registered family-disjoint catalog training, development and confirmation data, plus a separate natural-language confirmation panel. Preserved the measured 288-update adapter and documented its quality regression.
 - Compared corroborated catalog titles on two provisional Bär cohorts and retained the specialization error for further development.
 - Verified a guarded machine and power-source resolver on native and family-disjoint synthetic inputs. Sealed experimental v0.4.5-machine-rc.1 after a 181-record runtime replay and independent CLI checks.
+- Sealed experimental v0.4.6-title-rc.1 with guarded non-machine titles atop the machine candidate. Added cross-family form and polymer guards and replayed the 96-case evidence through the standalone package.

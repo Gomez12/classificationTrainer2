@@ -28,9 +28,12 @@ def main():
         raise ValueError("Complete the previous Teacher review before starting this run")
     budget = progress["budget_seconds"]
     session_end = datetime.fromisoformat(progress["scheduled_end"])
+    run_limit = config.get("max_run_seconds", 895)
+    if type(run_limit) is not int or not 60 <= run_limit <= 895:
+        raise ValueError("A bounded experiment must allow between 60 and 895 seconds")
     available = (session_end - datetime.now(timezone.utc)).total_seconds()
-    if available < 900:
-        raise TimeoutError("The session has less than one 15-minute interval remaining")
+    if available < run_limit + 5:
+        raise TimeoutError("The requested interval exceeds the remaining session time")
     archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
     prepared = read_json(archive)
     for name, checksum in prepared["frozen_inputs"].items():
@@ -39,7 +42,7 @@ def main():
 
     reference = read_json(BUNDLE / "model/reference.json")
     spec_path = folder / f"spec-{index:02}.json"
-    wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=895))
+    wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=run_limit))
     write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
     worker = config.get("worker", "long_trial.py")
     if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py",
@@ -48,7 +51,7 @@ def main():
                       "machine_bundle_trial.py", "resolver_profile_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
-               "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + 895)]
+               "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]
     report_path = TASK / "deliverables/CurrentState" / f"session-{session_id}.html"
     progress.update(status="running", phase=f"Run {index} · {config['hypothesis']}", updated_at=now())
     write_json(progress_path, progress)
@@ -56,7 +59,7 @@ def main():
     result = None
     try:
         result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget,
-                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=895,
+                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=run_limit,
                      wall_deadline=wall_deadline)
     finally:
         snapshot = folder / f"result-{index:02}.json"

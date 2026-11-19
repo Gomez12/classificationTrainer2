@@ -99,6 +99,33 @@ def predict(classifier, product, direct):
     return classifier.classify(product)
 
 
+def sealed_challenger(spec, bundle, reference, model_dir):
+    name = spec.get("challenger_bundle")
+    if not name:
+        return None, None
+    if spec.get("adapter") or spec.get("recorded_reference"):
+        raise ValueError("A sealed package comparison needs fresh, unadapted inference")
+    candidate = bundle.parent / identifier(name)
+    manifest = verify(candidate)
+    shared = (
+        "resources/policy.json", "model/reference.json", "runtime/retrieval.py", "runtime/semantic.py",
+        "runtime/catalog.py", "runtime/archives.py", "schemas/product-result.schema.json", "instructions/classify.md",
+        "runtime/ingest.py", "runtime/supplier_input.py", "runtime/supplier_adapters.py",
+        "runtime/supplier_archive.py", "runtime/legacy_supplier.py", "runtime/tabular_supplier.py",
+    )
+    if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
+            or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
+        raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
+    reader(candidate, "breadth_challenger_runtime")
+    factory = import_module("breadth_challenger_runtime.classifier").Classifier
+    engine = factory(candidate, model_dir)
+    engine.model, engine.search = reference.model, reference.search
+    return engine, {
+        "release_id": manifest["release_id"], "path": candidate.relative_to(ROOT).as_posix(),
+        "manifest_sha256": digest(candidate / "manifest.json"),
+    }
+
+
 def recorded_predictions(spec, bundle_sha256, device):
     descriptor = spec.get("recorded_reference")
     if not descriptor:
@@ -240,6 +267,12 @@ def main():
         "manifest_sha256": digest(bundle / "manifest.json"),
     }
     methods = configured_arms(classifier, spec.get("arm_policies"))
+    engines = {"reference": classifier, "challenger": classifier}
+    alternate, alternate_bundle = sealed_challenger(spec, bundle, classifier, args.model_dir)
+    if alternate:
+        engines["challenger"] = alternate
+        methods["challenger"] = configured_arms(alternate, spec.get("arm_policies"))["challenger"]
+        current["challenger_bundle"] = alternate_bundle
     if not adapter and any(arm[3] for arm in methods.values()):
         raise ValueError("An adapted arm requires a verified adapter")
     cached = recorded_predictions(spec, current["standalone_bundle"]["manifest_sha256"], classifier.model.device)
@@ -280,14 +313,17 @@ def main():
                                 "margin": saved.get("margin"),
                                 "resolver": next((key for key in RESOLVER_TYPES if saved.get(key)), None)}
                     else:
-                        classifier.search, classifier.config, classifier.instructions = search, config, instructions
-                        classifier.model = model_views.get(method, base_model)
+                        engine = engines[method]
+                        engine.search, engine.config, engine.instructions = search, config, instructions
+                        engine.model = model_views.get(method, base_model)
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
-                            result, info = predict(classifier, product, direct)
+                            result, info = predict(engine, product, direct)
                         status, leaf = predicted(result)
-                        if result["ProductId"] != product.product_id or result["Source"]["Locator"] != product.location:
-                            raise ValueError("The classifier changed the product identity or locator")
+                        if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
+                            product.product_id, product.location, engine.manifest["release_id"]
+                        ):
+                            raise ValueError("The classifier changed the product identity, locator or release")
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
                     if resolver := info.get("resolver"):

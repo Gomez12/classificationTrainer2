@@ -123,6 +123,8 @@ def page(report, session, active=None):
                      "Reviews of actual supplier articles use provisional level-4 labels or broad product types. "
                      "Standalone outcome coverage counts issued labels and reviews without an accuracy estimate.</p>"),
     ]
+    if preparation := session.get("preparation"):
+        sections.insert(1, ("Starting state and changes", table(("Field", "Observation"), list(preparation.items()))))
     if interactive:
         reviews = [item for item in session["rounds"] if item.get("teacher_review")]
         if reviews:
@@ -198,12 +200,23 @@ def page(report, session, active=None):
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
+    challenger_bundle = next((item["challenger_bundle"] for item in reversed(rounds) if item.get("challenger_bundle")), None)
+    if challenger_bundle:
+        sections.append(("Compared sealed candidate", table(("Field", "Value"), list(challenger_bundle.items()))))
     replay = next((item["bundle_replay"] for item in reversed(rounds) if item.get("bundle_replay")), None)
     if replay:
-        sections.append(("Sealed machine replay", table(("Panel", "Measured", "Matching", "Machine resolver"), [
+        sections.append(("Sealed candidate replay", table(("Panel", "Measured", "Matching", "Direct resolver"), [
             (name, f"{row['measured']}/{row['target']}", row["matching"], row["direct"])
             for name, row in replay.items()
         ])))
+    profile = next((item["resolver_profile"] for item in reversed(rounds) if item.get("resolver_profile")), None)
+    if profile:
+        sections.append(("Full-source deterministic route eligibility", table(
+            ("Source", "Articles read", "Guarded title", "Machine evidence", "Other routes", "Incomplete input"), [
+                (name, f"{row['read']:,}/{row['target']:,}", f"{row['direct_title']:,}",
+                 f"{row['machine_evidence']:,}", f"{row['remaining']:,}", f"{row['errors']:,}")
+                for name, row in profile.items()
+            ]) + "<p>These counts show route eligibility. No model fallback was run and no full-file accuracy is inferred.</p>"))
     native = next((item for item in reversed(rounds) if item.get("native_review")), None)
     if native:
         data = native["native_review"]
