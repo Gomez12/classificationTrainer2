@@ -188,6 +188,16 @@ def page(report, session, active=None):
         ])))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
+    training = next((item for item in reversed(rounds) if item.get("training_progress")), None)
+    if training:
+        values = training["training_progress"]
+        sections.append(("Weight training", table(("Measure", "Result"), [
+            ("Run", training["round"]),
+            ("Optimizer updates", f"{values['completed']} / {values['steps']}"),
+            ("Registered training examples", values["records"]),
+            ("Trainable parameters", f"{values['parameters']:,}"),
+            ("First and latest observed losses", f"{values['first_loss']:.3f} → {values['last_loss']:.3f}"),
+        ]) + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
     summary = session.get("summary", {})
     if summary:
         sections.extend((name, bullets(summary[name])) for name in (
@@ -421,6 +431,8 @@ def main():
             "supplier-maintenance-compound-dev": "supplier-maintenance-compound-development-v1.jsonl",
             "supplier-denim-dev": "supplier-denim-development-v1.jsonl",
             "supplier-workwear-names-dev": "supplier-workwear-names-development-v1.jsonl",
+            "supplier-release-boundary-confirmation": "supplier-release-boundary-confirmation-v1.jsonl",
+            "supplier-adapter-fallback-dev": "supplier-adapter-fallback-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
