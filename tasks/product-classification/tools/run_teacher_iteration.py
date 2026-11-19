@@ -44,7 +44,7 @@ def main():
     worker = config.get("worker", "long_trial.py")
     if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py",
                       "native_coverage_trial.py", "archive_trial.py", "breadth_trial.py",
-                      "native_ingestion_trial.py", "integrated_trial.py", "retrieval_trial.py"}:
+                      "native_ingestion_trial.py", "integrated_trial.py", "retrieval_trial.py", "batch_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + 895)]

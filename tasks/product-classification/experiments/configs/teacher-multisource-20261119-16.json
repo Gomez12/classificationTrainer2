@@ -1,0 +1,81 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-16",
+  "round": 16,
+  "python_hash_seed": 0,
+  "worker": "batch_trial.py",
+  "hypothesis": "Padding-independent LFM3 batches increase throughput while preserving the single-record status, exact classification and all schema output fields.",
+  "bundle": "v0.4.4-native-rc.2",
+  "reference": {
+    "batch_size": 1
+  },
+  "challenger": {
+    "batch_sizes": [
+      2,
+      4,
+      8
+    ]
+  },
+  "batch_sizes": [
+    2,
+    4,
+    8
+  ],
+  "sample_seed": 2026111971,
+  "panels": {
+    "bar": {
+      "count": 19,
+      "label": "Bär native provisional",
+      "native_review": {
+        "file": "bar-wide-review-v1.json",
+        "sha256": "6cb48147eedf063a17edb651a3a7915696575b2e14eede95145805305065848d"
+      }
+    },
+    "asf": {
+      "count": 20,
+      "label": "ASF native provisional",
+      "native_review": {
+        "file": "asf-wide-review-v1.json",
+        "sha256": "2f66507141f32090ed8453fc05dd9fff25697b2193ed2ffbaf1c2124aa1704d0"
+      }
+    },
+    "makita": {
+      "count": 15,
+      "label": "Makita native provisional",
+      "native_review": {
+        "file": "makita-wide-review-v1.json",
+        "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+      }
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "breadth": {
+      "file": "catalog-breadth-v1-development.jsonl",
+      "count": 48,
+      "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+      "label": "Catalog-derived development panel"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "33e1680171a470fda38f0af1f07cdb22a42831eb9bdb9b28f6dc6033dbb887ed",
+    "tools/batch_trial.py": "75d35cc109b5fc316ddb28cca2ad08fa446e697666490804c8848ee1a946ca56",
+    "tools/breadth_trial.py": "10ceb91fbc0efb5eea5c7e4bdc65021dccc6d693df8960ecea84c77df7299ca2",
+    "tools/native_review.py": "b42168496ccaa598cc0ce192fb3e789e45ab6ed7dfb0767437996a4b60054887",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/long_trial.py": "643849e071065b86d3c94a776d1ce5e003d170520d2fc668ccfe8bc7ac2dff02"
+  }
+}

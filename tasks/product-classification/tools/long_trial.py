@@ -186,6 +186,15 @@ def page(report, session, active=None):
     retrieval = next((item for item in reversed(rounds) if item.get("retrieval_metrics")), None)
     if retrieval:
         sections.append(("Catalog shortlist recall", retrieval_evidence(retrieval)))
+    batch = next((item for item in reversed(rounds) if item.get("batch_performance")), None)
+    if batch:
+        sections.append(("LFM3 batch throughput", table(
+            ("Batch size", "Measured", "Model calls", "Model records per second", "Identical outputs"), [
+                (size, f"{values['measured']:,}/{values['target']:,}", values["model_calls"],
+                 f"{speed:.2f}" if (speed := values.get("model_records_per_second")) else "—",
+                 f"{values['same_outcome']:,}/{values['measured']:,}" if "same_outcome" in values else "Reference")
+                for size, values in batch["batch_performance"].items()
+            ])))
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
