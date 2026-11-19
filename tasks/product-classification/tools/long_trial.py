@@ -348,6 +348,9 @@ def main():
             "sample-dev": "supplier-sample-v3-development.jsonl",
             "sample-confirmation": "supplier-sample-v3-confirmation.jsonl",
             "sample-package-check": "supplier-sample-v3-confirmation.jsonl",
+            "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
+            "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
+            "supplier-footwear-grade-confirmation": "supplier-footwear-grade-confirmation-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
