@@ -46,6 +46,7 @@ def main():
                 "steps": stats["steps"], "completed": len(stats["history"]),
                 "first_loss": stats["history"][0]["loss"], "last_loss": stats["history"][-1]["loss"],
                 "records": stats["training_records"], "parameters": stats["trainable_parameters"],
+                "targets": stats.get("targets", {}),
             }
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
@@ -56,6 +57,9 @@ def main():
         "--learning-rate", str(controls["learning_rate"]), "--retrieval", controls["retrieval"],
         "--deadline", str(args.deadline), "--wall-deadline", spec["wall_deadline"],
     ]
+    if controls.get("deployment_search"):
+        command.extend(("--deployment-search", controls["deployment_search"],
+                        "--natural-every", str(controls.get("natural_every", 0))))
     checkpoint("Loading the verified LFM3 checkpoint for training")
     with subprocess.Popen(command, cwd=TASK) as trainer:
         while trainer.poll() is None:

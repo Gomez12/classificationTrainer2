@@ -51,6 +51,10 @@ def quality(cases):
             counts["eligible_classified"] += int(leaf is not None)
             counts["correct"] += int(leaf == expected)
             counts["shortlist_hits"] += int(expected in candidates)
+            actual = leaf.split("/") if leaf else []
+            hierarchy = expected.split("/")
+            for level in (1, 2, 3):
+                counts[f"level{level}_correct"] += actual[:level] == hierarchy[:level]
         else:
             counts["ambiguous"] += 1
             counts["appropriate_abstentions"] += int(status == "needs_review")

@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import random
+from collections import Counter
 import sys
 from time import monotonic, perf_counter
 
@@ -17,6 +18,7 @@ from framework.methodology.state import digest, read_json, write_json
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
 from runtime.semantic import ABSTAIN, CHOICES, messages
+from title_retrieval import search_view
 
 
 def main():
@@ -31,6 +33,8 @@ def main():
     parser.add_argument("--seed", type=int, default=14027)
     parser.add_argument("--learning-rate", type=float, default=0.00035)
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4"))
+    parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -38,6 +42,10 @@ def main():
         parser.error("--steps must be positive")
     if args.learning_rate <= 0:
         parser.error("--learning-rate must be positive")
+    if args.deployment_search and args.retrieval != "semantic-fusion":
+        parser.error("--deployment-search requires the semantic-fusion training recipe")
+    if args.natural_every and (args.natural_every < 2 or not args.deployment_search):
+        parser.error("--natural-every requires deployment search and an interval of at least two")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     metadata = read_json(args.dataset.with_suffix(".manifest.json"))
@@ -70,6 +78,8 @@ def main():
     classifier = Classifier(BUNDLE, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
     classifier.warm()
     model = classifier.model
+    deployment_search = (search_view(classifier.catalog, classifier.search, args.deployment_search)
+                         if args.deployment_search else None)
     args.output.mkdir(parents=True, exist_ok=False)
     if args.adapter_path:
         base = PeftModel.from_pretrained(model.model, args.adapter_path, local_files_only=True, is_trainable=True)
@@ -86,6 +96,11 @@ def main():
     # Start with one variant per product, then shuffle additional formatting variants.
     unique = list({row["evidence_key"]: row for row in reversed(rows)}.values())
     rng.shuffle(unique)
+    natural = [row for row in unique if row.get("source_profile") == "teacher-authored-natural-training"]
+    ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
+    if args.natural_every and (not natural or not ordinary):
+        parser.error("The training inventory needs both authored and catalog-derived examples")
+    targets = Counter()
     for step in range(1, args.steps + 1):
         elapsed_limit = args.deadline is not None and monotonic() >= args.deadline - 12
         wall_limit = (args.wall_deadline is not None
@@ -94,23 +109,45 @@ def main():
             if history and (step - 1) % 6:
                 base.save_pretrained(args.output / f"step-{step-1:03}", safe_serialization=True)
             break
-        row = unique[(step - 1) % len(unique)] if step <= len(unique) else rng.choice(rows)
+        if args.natural_every:
+            authored_steps = step // args.natural_every
+            row = (natural[(authored_steps - 1) % len(natural)] if step % args.natural_every == 0
+                   else ordinary[(step - authored_steps - 1) % len(ordinary)])
+        else:
+            row = unique[(step - 1) % len(unique)] if step <= len(unique) else rng.choice(rows)
         product = normalized(row["input"], "synthetic-training", row["id"])
-        candidates = (classifier.search.retrieve(product.evidence, 8, product.language) if classifier.search
+        search = deployment_search or classifier.search
+        candidates = (search.retrieve(product.evidence, 8, product.language) if search
                       else classifier.catalog.retrieve(product.evidence, 6, True))
         ranked = model_paths = [path for path, _ in candidates]
         expected = row["expected"]
-        if expected and expected not in ranked:
-            model_paths = ranked[:max(5, len(ranked) - 1)] + [expected]
-        if len(model_paths) < 2:
-            model_paths = list(dict.fromkeys(model_paths + rng.sample(list(classifier.catalog.leaves), 4)))
-        rng.shuffle(model_paths)
+        adjustments = None
+        if deployment_search:
+            if not candidates:
+                candidates = [(leaf, classifier.config["minimum_retrieval_score"])
+                              for leaf in rng.sample([path for path in classifier.catalog.leaves if path != expected], 4)]
+            top_score = max(value for _, value in candidates)
+            rng.shuffle(candidates)
+            model_paths = [path for path, _ in candidates]
+            adjustments = [classifier.config["fusion_lexical_weight"] * (value - top_score) for _, value in candidates]
+            adjustments.append(-min(classifier.config["fusion_abstain_bias_cap"],
+                                    classifier.config["fusion_abstain_bias_scale"] * top_score))
+        else:
+            if expected and expected not in ranked:
+                model_paths = ranked[:max(5, len(ranked) - 1)] + [expected]
+            if len(model_paths) < 2:
+                model_paths = list(dict.fromkeys(model_paths + rng.sample(list(classifier.catalog.leaves), 4)))
+            rng.shuffle(model_paths)
         options = CHOICES[:len(model_paths)] + ABSTAIN
-        correct = options[model_paths.index(expected)] if expected else ABSTAIN
+        correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
+        targets["supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"] += 1
+        targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
         encoded = model.encode(messages(classifier.instructions, product.evidence, classifier.catalog, model_paths))
         optimizer.zero_grad(set_to_none=True)
         scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
         weights = torch.stack([scores[model.tokens[letter]].max() for letter in options]).unsqueeze(0)
+        if adjustments is not None:
+            weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
         target = torch.tensor([options.index(correct)], device=model.device)
         loss = torch.nn.functional.cross_entropy(weights, target)
         loss.backward()
@@ -125,6 +162,7 @@ def main():
             "trainable_parameters": sum(parameter.numel() for parameter in trainable),
             "training_sha256": metadata["sha256"],
             "training_records": len(rows), "retrieval": args.retrieval, "learning_rate": args.learning_rate,
+            "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
         })
         print(event, flush=True)
 

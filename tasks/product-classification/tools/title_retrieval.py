@@ -3,6 +3,7 @@
 from itertools import zip_longest
 
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
+from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from technical_retrieval import TechnicalRetrieval
 
 
@@ -67,7 +68,14 @@ class TitleRetrieval:
         return retained + tail
 
 
-def search_view(catalog, lexical, mode):
+def search_view(catalog, lexical, mode, role_search=None):
+    if mode in PROTECTED_COUNTS:
+        indexed = role_search if role_search is not None else RoleRetrieval(catalog, lexical, "role_chars")
+        return ProtectedRoleSearch(indexed, PROTECTED_COUNTS[mode])
+    if mode in ROLE_MODES:
+        if mode == "role_chars" and role_search is not None:
+            return role_search
+        return RoleRetrieval(catalog, lexical, mode)
     if mode in TITLE_MODES:
         return TitleRetrieval(lexical, mode)
     if mode == "technical":

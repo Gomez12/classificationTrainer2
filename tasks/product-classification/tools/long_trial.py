@@ -182,6 +182,14 @@ def page(report, session, active=None):
         sections.append(("Profiled DirtyInput inventory", profiled_supplier_inputs(
             session["source_profile"], list(reversed(rounds)),
         )))
+    sampling = next((item["source_sampling"] for item in reversed(rounds) if item.get("source_sampling")), None)
+    if sampling:
+        sections.append(("French DirtyInput group sample", table(("Measure", "Count"), [
+            ("Articles read", f"{sampling['articles']:,}"),
+            ("Groups traversed", f"{sampling['groups']:,}"),
+            ("Groups overlapping the English export", f"{sampling['overlapping_groups']:,}"),
+            ("Groups selected for Teacher review", f"{sampling['usable_sample']:,}"),
+        ]) + "<p>Sample selection precedes manual labeling and classification.</p>"))
     breadth = next((item for item in reversed(rounds) if item.get("panels")), None)
     if breadth:
         sections.append(("Exploratory classification breadth", breadth_evidence(breadth)))

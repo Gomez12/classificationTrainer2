@@ -467,6 +467,7 @@ def breadth_evidence(run):
     comparisons = (
         ("Level-4 shortlist hits", "shortlist_hits", "eligible"),
         ("Overall exact level-4", "correct", "eligible"),
+        ("Exact level-4 among issued labels", "correct", "eligible_classified"),
         ("Labels issued on eligible cases", "eligible_classified", "eligible"),
         ("Appropriate review", "appropriate_abstentions", "ambiguous"),
     )

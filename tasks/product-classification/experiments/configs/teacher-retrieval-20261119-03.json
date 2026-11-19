@@ -1,0 +1,73 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-03",
+  "round": 3,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "hypothesis": "Averaging aligned LFM3 scores for opposite orders of an unchanged eight-option shortlist reduces letter-position effects and improves natural semantic selection or abstention.",
+  "reference": {
+    "release": "v0.4.6-title-rc.1",
+    "order": "original shortlist order"
+  },
+  "challenger": {
+    "release": "v0.4.6-title-rc.1",
+    "order": "average original and reverse remapped scores"
+  },
+  "bundle": "v0.4.6-title-rc.1",
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "permutation_options": true
+    }
+  },
+  "sample_seed": 2026111923,
+  "panels": {
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "count": 64,
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "label": "Prior supplier development guard"
+    },
+    "breadth": {
+      "file": "catalog-breadth-v1-development.jsonl",
+      "count": 96,
+      "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+      "label": "Catalog-derived development panel"
+    }
+  },
+  "recorded_reference": {
+    "round": 2
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "9d38407614ca591f25ba149bf40474f0ee634c33569ce193cfb772dfcf0848a5",
+    "tools/breadth_trial.py": "c69e894655ede4258226f7d7c6db653d9f2da44b9f9157569acea553ecab515e",
+    "tools/title_retrieval.py": "e2f6d05cac279bf94f4998ac4d61f551069fedb286dfa00630c792ffa79dabc7",
+    "tools/role_retrieval.py": "b4159c98c56629ce0220087b03b3441aa6de75d81bcca6aef69a2f6683d648f5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "b42168496ccaa598cc0ce192fb3e789e45ab6ed7dfb0767437996a4b60054887",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "e2ada67bc269f7262c4b198d5086142d8c4afe2a7e9284034300ec316c3fe47a",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50"
+  }
+}

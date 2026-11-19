@@ -66,10 +66,17 @@ def training_inventory(state):
     rows = [("Bootstrap training data", training, "Registered weight-training dataset")]
     if roles_training is not None:
         rows.append(("Product-role training data", roles_training, "Separate LoRA trial"))
+    if authored := dataset_manifest(state, "training_catalog_natural_roles_v2"):
+        rows.append(("Catalog and natural product-role training v2", authored["records"],
+                     f"Training split · {authored['authored_records']} additional authored examples"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],
                      f"Development · {breadth['level1_branches']} catalog branches"))
+    if natural := dataset_manifest(state, "golden_synthetic_natural_confirmation_v3"):
+        rows.append(("Natural-language confirmation v3", natural["records"],
+                     f"Frozen confirmation · {natural['eligible_groups']} catalog families · "
+                     f"{natural['records'] - natural['eligible']} review cases"))
     for key, label, purpose in (
         ("catalog_breadth_training", "Catalog-derived training", "Training split"),
         ("catalog_breadth_development", "Catalog-derived development", "Development split"),

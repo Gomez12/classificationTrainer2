@@ -16,9 +16,11 @@ from breadth_trial import load_panel
 from build_native_candidate import ROOT, TASK
 from build_tabular_candidate import build
 from framework.experiments.runner import now
-from framework.methodology.state import read_json, write_json
+from framework.methodology.state import identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import page
+from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSearch
+from role_retrieval import PROTECTED_COUNTS, RoleRetrieval
 from title_retrieval import search_view
 
 
@@ -52,14 +54,23 @@ def main():
         write_json(folder / f"result-{number:02}.json", current)
         page(report, session, current)
 
-    checkpoint("Building the verified lexical and fuzzy indexes", True)
-    bundle = build()
+    checkpoint("Building indexes from the verified catalog", True)
+    bundle = (ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+              if spec.get("bundle") else build())
     manifest = verify(bundle)
     parse = reader(bundle, "retrieval_trial_runtime")
-    engine = import_module("retrieval_trial_runtime.classifier").Classifier(bundle, method="lexical-v2")
-    engine.warm()
     modes = spec["retrieval_modes"]
-    methods = {mode: search_view(engine.catalog, engine.search, mode) for mode in modes}
+    use_query = bool(QUERY_MODES.intersection(modes))
+    factory = import_module("retrieval_trial_runtime.classifier").Classifier
+    engine = factory(bundle, args.model_dir, method="semantic-fusion") if use_query else factory(bundle, method="lexical-v2")
+    engine.warm()
+    reformulation = QueryReformulation(engine.model, engine.search) if use_query else None
+    if reformulation:
+        current["device"] = engine.model.device
+    role_search = (RoleRetrieval(engine.catalog, engine.search, "role_chars")
+                   if PROTECTED_COUNTS.keys() & set(modes) else None)
+    methods = {mode: (ReformulatedSearch(reformulation, mode) if mode in QUERY_MODES
+                      else search_view(engine.catalog, engine.search, mode, role_search)) for mode in modes}
     complete = True
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
         for name, cfg in spec["panels"].items():
@@ -76,6 +87,7 @@ def main():
             current["retrieval_panels"][name] = panel
             counters = {mode: Counter() for mode in modes}
             times = {mode: [] for mode in modes}
+            generation_times = []
             for row in eligible:
                 if not available():
                     complete = False
@@ -93,15 +105,23 @@ def main():
                     for limit, ranked in lists.items():
                         counts[f"leaf_at_{limit}"] += any(leaf == expected for leaf, _ in ranked)
                     counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])
+                    query = reformulation.query(product.evidence)[0] if mode in QUERY_MODES else None
                     output.write(json.dumps({"suite": name, "method": mode, "id": row["id"],
                                              "expected": expected, "candidates": candidates,
+                                             "query": query,
                                              "candidate_counts": {limit: len(ranked) for limit, ranked in lists.items()}}) + "\n")
+                if reformulation:
+                    query, seconds = reformulation.query(product.evidence)
+                    generation_times.append(seconds)
+                    panel["nonempty_reformulations"] = panel.get("nonempty_reformulations", 0) + bool(query)
                 panel["paired"] += 1
                 checkpoint(f"Measuring shortlist recall · {name} {panel['paired']}/{panel['target']}")
             current["retrieval_metrics"][name] = {
                 mode: {**counts, "median_seconds": median(times[mode]) if times[mode] else None}
                 for mode, counts in counters.items()
             }
+            if generation_times:
+                panel["median_generation_seconds"] = median(generation_times)
             output.flush()
             checkpoint(f"Saved shortlist results for {name}", True)
             if not complete:

@@ -1,0 +1,103 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-07",
+  "round": 7,
+  "python_hash_seed": 0,
+  "worker": "retrieval_trial.py",
+  "hypothesis": "An LFM3-generated short product-role phrase recovers missing official leaves for multilingual supplier inputs while a reserve protects strong baseline matches.",
+  "reference": {
+    "release": "v0.4.6-title-rc.1",
+    "modes": [
+      "baseline",
+      "role_chars"
+    ]
+  },
+  "challenger": {
+    "modes": [
+      "generated_query",
+      "query_reserve"
+    ],
+    "model": "pinned LFM3-1.7B"
+  },
+  "bundle": "v0.4.6-title-rc.1",
+  "sample_seed": 2026111923,
+  "retrieval_modes": [
+    "baseline",
+    "role_chars",
+    "generated_query",
+    "query_reserve"
+  ],
+  "panels": {
+    "french": {
+      "count": 96,
+      "label": "French DirtyInput provisional Teacher review",
+      "native_review": {
+        "file": "french-archive-review-v1.json",
+        "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+      }
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "breadth": {
+      "file": "catalog-breadth-v1-development.jsonl",
+      "count": 48,
+      "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+      "label": "Catalog-derived development panel"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "306ef51b5a7fca3b7c0b4a9db9ec67f7784d1a80602bbc310ae863a9df210c1b",
+    "tools/retrieval_trial.py": "dc319f4d79097b0e151d9b9df15fdd3d6d49ffa67466da04601df0ebdb8da533",
+    "tools/breadth_trial.py": "c97f49cd722ab09d34d6e76a69ceb2d44c7d3d1d88c1f3ebe5701810f481aabd",
+    "tools/title_retrieval.py": "e2f6d05cac279bf94f4998ac4d61f551069fedb286dfa00630c792ffa79dabc7",
+    "tools/role_retrieval.py": "b4159c98c56629ce0220087b03b3441aa6de75d81bcca6aef69a2f6683d648f5",
+    "tools/query_reformulation.py": "d748c4eda6f404f448fb31103af71e6258fe57edd5ccde7c9f36c50849e55f4b",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "2ce4862063a0ab0f10083985de22b1299865e6da5c1f2b366444734914805e21",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "53be054f929280303914de7bbe687246243ad1b1ca28cb481c1c131c28668d2f"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/retrieval_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retrieval-20261119/spec-07.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1303659.051327708"
+  ],
+  "session_id": "teacher-retrieval-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T12:58:01.250441+00:00",
+  "status": "completed",
+  "elapsed_seconds": 219.915,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T13:12:56.246741+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T13:01:41.225058+00:00"
+}

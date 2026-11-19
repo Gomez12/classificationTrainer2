@@ -1,0 +1,115 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-12",
+  "round": 12,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "hypothesis": "The 192-update LoRA adapter improves selection or review after keeping the same measured eight-option role-aware candidate search.",
+  "reference": {
+    "release": "v0.4.6-title-rc.1",
+    "checkpoint": "base with adapter disabled"
+  },
+  "challenger": {
+    "release": "v0.4.6-title-rc.1",
+    "checkpoint": "catalog-natural-roles-v2-step-192"
+  },
+  "bundle": "v0.4.6-title-rc.1",
+  "adapter": {
+    "path": ".artifacts/teacher-retrieval-20261119/adapter-11/step-192",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "6813c4b3cab7a655b5c39fb8b6ff94941eeaf2514f63eef0efde8068e29e9172"
+    },
+    "dataset_sha256": "53642af03b129745e073ec5a0d4153561f26da102546929ae2b3a97711759237",
+    "steps": 192
+  },
+  "sample_seed": 2026111923,
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "role_keep4",
+      "trace_scores": true
+    },
+    "challenger": {
+      "retrieval_mode": "role_keep4",
+      "trace_scores": true,
+      "adapted": true
+    }
+  },
+  "panels": {
+    "french": {
+      "count": 96,
+      "label": "French DirtyInput provisional Teacher review",
+      "native_review": {
+        "file": "french-archive-review-v1.json",
+        "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+      }
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "count": 64,
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "label": "Prior supplier development guard"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "306ef51b5a7fca3b7c0b4a9db9ec67f7784d1a80602bbc310ae863a9df210c1b",
+    "tools/retrieval_trial.py": "e07d23244f65a4ab9345473cad8e9c19d4637e89b7fe705be069c68417837beb",
+    "tools/breadth_trial.py": "83251fc233aa43a7e61568b9d9ee16a74dc6a0835264e128830644a7049a568d",
+    "tools/title_retrieval.py": "9be45759a2de13157d4140d2fd1005bd285887a75b88ec15ca6af57438487628",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/query_reformulation.py": "d748c4eda6f404f448fb31103af71e6258fe57edd5ccde7c9f36c50849e55f4b",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "2ce4862063a0ab0f10083985de22b1299865e6da5c1f2b366444734914805e21",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "53be054f929280303914de7bbe687246243ad1b1ca28cb481c1c131c28668d2f",
+    "tools/scoring_trace.py": "84ed4a40378f2e6e7d61d121d3b6bb5ff5285a96b571e328c08b1b41c99b24c6",
+    "tools/adapter_trials.py": "db85ba7b26a5516c65adcb2d3af04ecad1dc30b3a9e0ececfe5f0465363f1fc5",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retrieval-20261119/spec-12.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1305391.934101"
+  ],
+  "session_id": "teacher-retrieval-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T13:26:54.229216+00:00",
+  "status": "completed",
+  "elapsed_seconds": 506.002,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T13:41:49.224723+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T13:35:20.249335+00:00"
+}

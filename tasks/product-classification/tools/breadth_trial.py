@@ -15,6 +15,7 @@ from time import monotonic
 
 from archive_trial import reader
 from adapter_trials import load_adapter
+from binary_options import BinaryOptions
 from build_archive_candidate import ROOT, TASK, build
 from direct_title import DirectTitle
 from framework.datasets.registry import read_jsonl
@@ -25,6 +26,9 @@ from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
+from permutation_options import PermutationOptions
+from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
+from scoring_trace import ScoringTrace
 from semantic_options import CompactOptions
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
@@ -99,6 +103,29 @@ def predict(classifier, product, direct):
     return classifier.classify(product)
 
 
+def predict_with_review_recovery(classifier, product, direct, binary, base):
+    classifier.model = base
+    result, original = predict(classifier, product, direct)
+    if predicted(result)[0] != "needs_review":
+        return result, original
+    config = classifier.config
+    classifier.model = binary
+    classifier.config = {**config, "fusion_abstain_bias_cap": 0, "fusion_abstain_bias_scale": 0}
+    try:
+        candidate, retrieved = predict(classifier, product, direct)
+    finally:
+        classifier.model, classifier.config = base, config
+    selected = predicted(candidate)[0] == "classified"
+    model_times = [entry["model_seconds"] for entry in (original, retrieved) if entry["model_seconds"] is not None]
+    return (candidate if selected else result), {
+        **(retrieved if selected else original),
+        "seconds": original["seconds"] + retrieved["seconds"],
+        "model_seconds": sum(model_times) if model_times else None,
+        "binary_scores": binary.last if retrieved["model_seconds"] is not None else None,
+        "review_recovered": selected,
+    }
+
+
 def sealed_challenger(spec, bundle, reference, model_dir):
     name = spec.get("challenger_bundle")
     if not name:
@@ -138,7 +165,7 @@ def recorded_predictions(spec, bundle_sha256, device):
     archive = read_json(TASK / "experiments/evaluations" / f"{session}.json")
     prior = next(item for item in archive["rounds"] if item["round"] == run)
     config = read_json(TASK / "experiments/configs" / f"{session}-{run:02}.json")
-    if (prior["status"] != "measured" or not prior.get("teacher_review") or prior["device"] != device
+    if (prior["status"] not in {"measured", "partial"} or not prior.get("teacher_review") or prior["device"] != device
             or prior["standalone_bundle"]["manifest_sha256"] != bundle_sha256
             or config["models"] != spec["models"] or config["sample_seed"] != spec["sample_seed"]
             or config.get("python_hash_seed") != spec.get("python_hash_seed")
@@ -149,12 +176,18 @@ def recorded_predictions(spec, bundle_sha256, device):
     policy = spec["arm_policies"]["reference"]
     if policy.get("retrieval_mode") in TITLE_MODES:
         required.add("tools/title_retrieval.py")
+    if policy.get("retrieval_mode") in ROLE_MODES | PROTECTED_COUNTS.keys():
+        required.update(("tools/title_retrieval.py", "tools/role_retrieval.py", "tools/product_names.py"))
     if policy.get("direct_title"):
         required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
     if policy.get("machine_evidence"):
         required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
+    if policy.get("permutation_options"):
+        required.update(("tools/permutation_options.py", "tools/breadth_trial.py"))
+    if "binary_review_score" in policy:
+        required.update(("tools/binary_options.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
@@ -165,7 +198,8 @@ def recorded_predictions(spec, bundle_sha256, device):
     path = ROOT / source["path"]
     if digest(path) != source["sha256"]:
         raise ValueError("The recorded predictions differ from their checksum")
-    matched = {name for name, panel in spec["panels"].items() if panel == config["panels"].get(name)}
+    matched = {name for name, panel in spec["panels"].items() if panel == config["panels"].get(name)
+               and prior["panels"].get(name, {}).get("paired") == panel["count"]}
     predictions = defaultdict(dict)
     for row in read_jsonl(path):
         if row["method"] == arm and row["suite"] in matched:
@@ -183,7 +217,8 @@ def load_panel(panel, seed, parse_file, classifier, manifest, folder):
         review, products, _ = read_native_review(TASK, descriptor, classifier.catalog,
                                                 manifest["catalog"]["sha256"], parse_file)
         rows = [{"id": name, "expected": row["expected"], "group": row["group_sha256"],
-                 "segment": review["source_name"], "validation_status": row["validation_status"]}
+                 "segment": review["source_name"], "validation_status": row["validation_status"],
+                 "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
                 for name, row in review["records"].items()]
         return rows, products
     dataset = TASK / "datasets/checkdata/goldensynthetic" / panel["file"]
@@ -213,7 +248,7 @@ def main():
     latencies = defaultdict(list)
     calls = Counter()
     resolutions = defaultdict(lambda: defaultdict(Counter))
-    groups = defaultdict(lambda: defaultdict(list))
+    groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     breakdowns = defaultdict(lambda: defaultdict(list))
     last = 0.0
 
@@ -221,20 +256,25 @@ def main():
         return (monotonic() < args.deadline - 18
                 and datetime.now(timezone.utc) < wall_deadline - timedelta(seconds=18))
 
+    def group_rate(method, panel):
+        measured = groups[method][panel].values()
+        return fmean(fmean(values) for values in measured) if measured else None
+
     def publish(phase, force=False):
         nonlocal last
         if not force and monotonic() - last < 10:
             return
         last = monotonic()
         current.update(phase=phase, updated_at=now(), panel_scores={
-            name: {method: quality(values[name]) for method, values in measurements.items()}
+            name: {method: {**quality(values[name]), "group_weighted_exact": group_rate(method, name)}
+                   for method, values in measurements.items()}
             for name in spec["panels"]
         }, metrics={
             method: {
                 "synthetic": quality(measurements[method]["breadth"]),
                 "guard": quality(measurements[method]["guard"]),
                 "synthetic_breakdowns": {name: quality(rows) for name, rows in breakdowns[method].items()},
-                "group_weighted_exact": fmean(fmean(values) for values in groups[method].values()) if groups[method] else None,
+                "group_weighted_exact": group_rate(method, "breadth"),
                 "median_latency_seconds": median(latencies[method]) if latencies[method] else None,
                 "semantic_inferences": calls[method],
             } for method in ("reference", "challenger")
@@ -261,12 +301,33 @@ def main():
         name: CompactOptions(base_model, arm.get("explicit_abstention", False))
         for name, arm in spec.get("arm_policies", {}).items() if arm.get("compact_options")
     }
+    for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("permutation_options"):
+            if name in model_views:
+                raise ValueError("Option permutation and compaction are separate probes")
+            model_views[name] = PermutationOptions(base_model)
+        if "binary_review_score" in arm:
+            if name in model_views:
+                raise ValueError("Binary scoring requires the original option data")
+            model_views[name] = BinaryOptions(base_model, arm["binary_review_score"])
     current["device"] = base_model.device
     current["standalone_bundle"] = {
         "release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
         "manifest_sha256": digest(bundle / "manifest.json"),
     }
     methods = configured_arms(classifier, spec.get("arm_policies"))
+    recovery_arms = {name for name, config in spec.get("arm_policies", {}).items() if config.get("binary_review_recovery")}
+    if any(not isinstance(model_views.get(name), BinaryOptions) or spec["arm_policies"][name].get("overrides")
+           for name in recovery_arms):
+        raise ValueError("Review recovery requires a binary model view and the original decision policy")
+    for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("trace_scores"):
+            if name in model_views or spec.get("challenger_bundle"):
+                raise ValueError("Traced inference requires the original LFM3 option scores and one verified bundle")
+            search, *policy = methods[name]
+            trace = ScoringTrace(search, base_model)
+            methods[name] = (trace, *policy)
+            model_views[name] = trace
     engines = {"reference": classifier, "challenger": classifier}
     alternate, alternate_bundle = sealed_challenger(spec, bundle, classifier, args.model_dir)
     if alternate:
@@ -318,8 +379,17 @@ def main():
                         engine.model = model_views.get(method, base_model)
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
-                            result, info = predict(engine, product, direct)
+                            if method in recovery_arms:
+                                result, info = predict_with_review_recovery(engine, product, direct, model_views[method], base_model)
+                            else:
+                                result, info = predict(engine, product, direct)
                         status, leaf = predicted(result)
+                        if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
+                            info["option_order"] = engine.model.last
+                        if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
+                            info["binary_scores"] = engine.model.last
+                        if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
+                            info["score_trace"] = engine.model.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
                             product.product_id, product.location, engine.manifest["release_id"]
                         ):
@@ -333,15 +403,20 @@ def main():
                     measure = (expected, leaf == expected, status, leaf, info["candidates"])
                     if row.get("validation_status") != "unresolved":
                         measurements[method][suite].append(measure)
+                        if expected:
+                            groups[method][suite][row["group"]].append(leaf == expected)
                     if suite == "breadth":
                         breakdowns[method][row["segment"]].append(measure)
-                        if expected:
-                            groups[method][row["group"]].append(leaf == expected)
                     output.write(json.dumps({
                         "suite": suite, "method": method, "id": row["id"], "expected": expected, "prediction": leaf,
                         "group": row["group"], "language": row.get("language"), "segment": row.get("segment"),
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
+                        "option_order": info.get("option_order"),
+                        "binary_scores": info.get("binary_scores"),
+                        "score_trace": info.get("score_trace"),
+                        "review_recovered": info.get("review_recovered", False),
+                        "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
                         "validation_status": row.get("validation_status"),

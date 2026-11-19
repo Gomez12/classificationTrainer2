@@ -1,0 +1,46 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-11",
+  "round": 11,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "hypothesis": "Learning the runtime candidate-selection objective with realistic product-role examples improves exact and review decisions on the measured eight-option search.",
+  "reference": {
+    "model": "unadapted pinned LFM3-1.7B"
+  },
+  "challenger": {
+    "adapter": "rank-8 LoRA on layer 22 attention query and value projections",
+    "steps": 192
+  },
+  "training": {
+    "dataset": "catalog-and-natural-roles-v2-train.jsonl",
+    "sha256": "53642af03b129745e073ec5a0d4153561f26da102546929ae2b3a97711759237",
+    "steps": 192,
+    "seed": 2026111985,
+    "learning_rate": 0.00014,
+    "retrieval": "semantic-fusion",
+    "deployment_search": "role_keep4",
+    "natural_every": 2
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "306ef51b5a7fca3b7c0b4a9db9ec67f7784d1a80602bbc310ae863a9df210c1b",
+    "tools/train.py": "126168cf95e32d00b81f287fe4fdffe8888537477b7cb5a851235e1770471ef6",
+    "tools/train_adapter_trial.py": "b03af5df2c066419b3fed85117de48ca0388b317196229662767ee93dc61ed64",
+    "tools/title_retrieval.py": "9be45759a2de13157d4140d2fd1005bd285887a75b88ec15ca6af57438487628",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/long_trial.py": "53be054f929280303914de7bbe687246243ad1b1ca28cb481c1c131c28668d2f"
+  }
+}
