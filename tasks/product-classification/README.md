@@ -172,3 +172,19 @@ records reader and CLI verification. The
 [Teacher session report](deliverables/CurrentState/session-teacher-multisource-20261119.html)
 provides classification measurements and the scope of the provisional supplier
 references.
+
+## Try the guarded machine candidate
+
+Build v0.4.5-machine-rc.1 with the same dependency and model setup.
+
+```sh
+AGENTTRAINED_BUNDLE=$(.venv/bin/python -B "$task/tools/build_machine_candidate.py")
+export AGENTTRAINED_BUNDLE
+"$task/deliverables/Cliscript/classify" --input "$task/input/DirtyInputData/Makita.xml"
+```
+
+The candidate resolves supported machine names and power sources against
+the active classification hierarchy. The pinned LFM3 model remains available
+for other inputs. The standalone replay matched all 181 reviewed decisions.
+The package is experimental. Its [release decision](experiments/release-decisions/v0.4.5-machine-rc.1.json)
+documents the measured machine improvement and remaining evaluation scope.

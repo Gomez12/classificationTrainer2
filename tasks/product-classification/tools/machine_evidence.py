@@ -3,7 +3,7 @@
 from collections import defaultdict
 import re
 
-from direct_title import named_fields
+from product_names import named_fields
 
 
 MACHINE_NAMES = {
@@ -28,7 +28,18 @@ COMBUSTION = re.compile(r"\b(?:[24][ -]?takt|benzine|benzin|petrol|gasoline|esse
 AIR = re.compile(r"\b(?:pneumatisch\w*|pneumatic|pneumatique|perslucht|druckluft)\b")
 PORTABLE = re.compile(r"\b(?:handcirkelzaag|handgedragen|draagbaar|draagbare|handheld|portable|portatif|handgeführt)\b")
 ANGLE = re.compile(r"\b(?:haaks|haakse|right-angle|right angle|winkel|d['’]angle)\b")
-SPECIAL_SAW = re.compile(r"\b(?:metaal|metal|métal|metall|tafel|table|stationair|stationary)\b")
+SPECIAL_SAW = re.compile(
+    r"\b(?:metaal|metal|métal|metall|table|bench|benchtop|"
+    r"tafel\w*|tisch\w*|stationa[ir]\w*|stationär\w*|stationnaire|sur table)\b"
+)
+PART_DESCRIPTION = re.compile(
+    r"\b(?:replacement part|spare part|fits only|only compatible|uitsluitend compatibel|"
+    r"vervangingsonderdeel|ersatzteil|nur passend|pièce de rechange|seulement compatible)\b"
+)
+CHARGER_KIT = re.compile(
+    r"\b(?:incl\.?|inclusief|including|inkl\.?|inbegrepen|bundle|kit|mitgeliefert|"
+    r"inclus|compris|with (?:an? )?(?:included )?batter(?:y|ies))\b"
+)
 MAINS_VOLTAGES = {100, 110, 115, 120, 127, 208, 220, 230, 240, 380, 400, 415, 480}
 POWER_GROUPS = {
     "battery": "accu gereedschap",
@@ -77,10 +88,12 @@ class MachineEvidence:
         title = next(iter(titles))
         item = machine_type(title)
         if not item or ACCESSORY.search(title) or any(
-            machine_type(description) != item for description in descriptions
+            machine_type(description) != item or PART_DESCRIPTION.search(description[:200]) for description in descriptions
         ):
             return None
         if item.endswith("zaagmachine") and any(SPECIAL_SAW.search(text) for text in descriptions | titles):
+            return None
+        if item == "acculader" and any(CHARGER_KIT.search(text) for text in descriptions | titles):
             return None
         powers = {"battery"} if item == "acculader" else power_sources(title, product.evidence.casefold())
         if len(powers) != 1:

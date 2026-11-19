@@ -2,10 +2,8 @@
 
 from collections import defaultdict
 import re
-from unicodedata import normalize
 
-from catalog_retrieval import TITLE_FIELDS
-from title_retrieval import ADDITIONAL_TITLES, DESCRIPTIONS
+from product_names import named_fields, normalized_name
 
 
 UNCERTAIN = re.compile(
@@ -17,24 +15,6 @@ GENERIC = {
     "article", "artikel", "component", "onderdeel", "zubehör", "toebehoren", "accessoire",
     "accessory", "divers", "overig", "overige", "standard", "standaard",
 }
-
-
-def normalized_name(value):
-    return " ".join(normalize("NFKC", value).casefold().strip(" .;").split())
-
-
-def named_fields(evidence):
-    titles, descriptions = set(), set()
-    for item in evidence.split(" | "):
-        field, separator, value = item.partition(": ")
-        if not separator:
-            continue
-        name = field.casefold()
-        if name in TITLE_FIELDS | ADDITIONAL_TITLES:
-            titles.add(normalized_name(value))
-        elif name in DESCRIPTIONS:
-            descriptions.add(normalized_name(value))
-    return titles, descriptions
 
 
 def begins_with_name(description, name):

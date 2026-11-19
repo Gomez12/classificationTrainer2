@@ -198,6 +198,12 @@ def page(report, session, active=None):
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
+    replay = next((item["bundle_replay"] for item in reversed(rounds) if item.get("bundle_replay")), None)
+    if replay:
+        sections.append(("Sealed machine replay", table(("Panel", "Measured", "Matching", "Machine resolver"), [
+            (name, f"{row['measured']}/{row['target']}", row["matching"], row["direct"])
+            for name, row in replay.items()
+        ])))
     native = next((item for item in reversed(rounds) if item.get("native_review")), None)
     if native:
         data = native["native_review"]

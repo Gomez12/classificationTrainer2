@@ -1,0 +1,71 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-19",
+  "round": 19,
+  "python_hash_seed": 0,
+  "worker": "machine_bundle_trial.py",
+  "hypothesis": "The sealed standalone machine release preserves the exact reviewed classifications and review decisions, generates schema-valid data, and invokes independently through the local CLI.",
+  "reference": {
+    "experiment": "teacher-multisource-20261119-18",
+    "arm": "challenger"
+  },
+  "challenger": {
+    "release": "v0.4.5-machine-rc.1"
+  },
+  "panels": {
+    "machine_confirmation": {
+      "file": "machine-power-confirmation-v1.jsonl",
+      "count": 22,
+      "sha256": "15faee88314f3664f65d125c891f958b60f4ff31c881dd1185328a879d5c816c",
+      "label": "Machine power and product role frozen confirmation",
+      "split": "synthetic frozen confirmation"
+    },
+    "makita": {
+      "count": 15,
+      "label": "Makita native provisional",
+      "native_review": {
+        "file": "makita-wide-review-v1.json",
+        "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+      }
+    },
+    "machine_power": {
+      "file": "machine-power-development-v1.jsonl",
+      "count": 24,
+      "sha256": "8a49fddfc18ec2c736cc62aea5f23e2f8b5679da07e58ead0f5452f6e9a99e61",
+      "label": "Machine identity and power contrasts"
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "count": 72,
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "label": "Prior supplier development guard"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "7985578712b545753dbac5565382b2d5d31ee011a58563220e7466693d92a780",
+    "tools/machine_bundle_trial.py": "a10e76a1d7e3dc87d66bbe32a6fae6301615d73a3e401e9da7c47e7f7e0d5983",
+    "tools/build_machine_candidate.py": "8174993d5ba4939ecbaec5fc0544787f8d67d752c220fe08734a53a0d9ceec8c",
+    "tools/breadth_trial.py": "00879d4087490c5d25f2d295abc5ea84d48cb8d9f873d0d32eca1596c9098cb1",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "b42168496ccaa598cc0ce192fb3e789e45ab6ed7dfb0767437996a4b60054887",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "experiments/candidates/machine-evidence/test_machine_evidence.py": "d07458f08a98eec8a3a8b59683cc8c832d92b2ef0c3acd36b0ac370aca4d7c72"
+  }
+}

@@ -129,7 +129,9 @@
     "catalog_breadth_training": "datasets/syntheticdata/catalog-breadth-v1-train.manifest.json",
     "catalog_breadth_development": "datasets/checkdata/goldensynthetic/catalog-breadth-v1-development.manifest.json",
     "catalog_breadth_confirmation": "datasets/checkdata/goldensynthetic/catalog-breadth-v1-confirmation.manifest.json",
-    "golden_synthetic_natural_breadth_confirmation": "datasets/checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json"
+    "golden_synthetic_natural_breadth_confirmation": "datasets/checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json",
+    "golden_synthetic_machine_power_development": "datasets/checkdata/goldensynthetic/machine-power-development-v1.manifest.json",
+    "golden_synthetic_machine_power_confirmation": "datasets/checkdata/goldensynthetic/machine-power-confirmation-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -333,7 +335,9 @@
     "syntheticdata/catalog-breadth-v1-train.manifest.json": "46d9397874a565eebf8ed01263055684eb2852565d2889984210dfbed7ca6992",
     "checkdata/goldensynthetic/catalog-breadth-v1-development.manifest.json": "e369974ea097c045307e477af9c85c93d278a255bbb274d65dedf37e2e033cfb",
     "checkdata/goldensynthetic/catalog-breadth-v1-confirmation.manifest.json": "a83bf033049f887d3a78b5232decbbc74ce8b2fb2116eb4646461fc7e20dc0a2",
-    "checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json": "842093190f29249f29dc00bb4b9820607eed7825b13b5fd38dd1ef2eadb7dd7e"
+    "checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json": "842093190f29249f29dc00bb4b9820607eed7825b13b5fd38dd1ef2eadb7dd7e",
+    "checkdata/goldensynthetic/machine-power-development-v1.manifest.json": "dc9ad37f3d575011eff91a061ba6c864a60f07d6a16eba0204b40b52a597f0ff",
+    "checkdata/goldensynthetic/machine-power-confirmation-v1.manifest.json": "3fb56d326e864094c1a5acf13b1f82cbe1c94c900afd8514dd9783ea82f770a6"
   },
   "task_history": [],
   "session_summary": {
@@ -469,6 +473,19 @@
       "builder": "tools/build_tabular_candidate.py",
       "portable_tests": "passed",
       "independent_cli_smoke": "passed"
+    },
+    "v0.4.5-machine-rc.1": {
+      "release_id": "v0.4.5-machine-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.5-machine-rc.1",
+      "manifest_sha256": "a88a7d035c41d96b6741e84644c094f19c3bcb871d2b80b8012c00f59f4a454b",
+      "release_decision": "experiments/release-decisions/v0.4.5-machine-rc.1.json",
+      "status": "experimental_machine_scope_verified",
+      "production_approved": false,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_machine_candidate.py",
+      "portable_tests": "passed",
+      "independent_cli_smoke": "passed",
+      "sealed_replay_records": 181
     }
   },
   "retained_experiment": {
@@ -541,6 +558,16 @@
       "predeclared_run": "teacher-multisource-20261119-08",
       "development_replay": "teacher-multisource-20261119-09",
       "purpose": "exploratory"
+    },
+    "english_archive_provisional": {
+      "reference": "experiments/candidates/native/english-archive-review-v1.json",
+      "predeclared_run": "teacher-multisource-20261119-12",
+      "purpose": "exploratory"
+    },
+    "bar_family_confirmation": {
+      "reference": "experiments/candidates/native/bar-family-confirmation-v1.json",
+      "predeclared_run": "teacher-multisource-20261119-15",
+      "purpose": "independent provisional confirmation"
     }
   },
   "common_cohort_benchmarks": {
@@ -589,7 +616,8 @@
     "evaluation": "experiments/evaluations/teacher-multisource-20261119.json",
     "budget_seconds": 14400,
     "scheduled_end": "2026-11-19T11:49:25.387073+00:00",
-    "reviewed_runs": 11
+    "reviewed_runs": 19
   },
-  "latest_native_candidate": "v0.4.4-native-rc.2"
+  "latest_native_candidate": "v0.4.4-native-rc.2",
+  "latest_machine_candidate": "v0.4.5-machine-rc.1"
 }

@@ -24,3 +24,5 @@
 - Registered the eight-file DirtyInput inventory and a Golden Synthetic development panel with 48 independent groups across nine catalog branches. Measured both shortlist recall and final classification for an experimental fuzzy reserve.
 - Added streaming legacy WebShopXML and supplier TSV readers to the experimental native candidate. Verified identifiers and source locators across all eight supplied exports.
 - Registered family-disjoint catalog training, development and confirmation data, plus a separate natural-language confirmation panel. Preserved the measured 288-update adapter and documented its quality regression.
+- Compared corroborated catalog titles on two provisional Bär cohorts and retained the specialization error for further development.
+- Verified a guarded machine and power-source resolver on native and family-disjoint synthetic inputs. Sealed experimental v0.4.5-machine-rc.1 after a 181-record runtime replay and independent CLI checks.
