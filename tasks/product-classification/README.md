@@ -57,6 +57,13 @@ manifest files record per-source, per-group and evidence-style coverage. The
 four maintenance cases reflect the smaller real export, so that source cannot
 support a separate quality estimate from this corpus.
 
+The November 19 Teacher session scored the complete v3 confirmation split in
+disjoint paired panels. The [session report](deliverables/CurrentState/session-teacher-confirmation-20261119.html)
+records overall and grouped results, separately from the supplier broad-type audit.
+The maintenance boundary sets deliberately add rare export coverage without
+changing the original sample distribution. Their manifests record the distinct
+development and confirmation groups.
+
 Use a new run ID and unique output path for a new experiment. Keep the same session ID across runs within a session. The original semantic fusion development run used a margin of 0.5. Its recorded ablation at 1.0 informed the frozen confirmation candidate. Change the policy in a separate experimental bundle to rerun earlier thresholds. The CLI and configuration entry points are documented in the [framework workflow](../../framework/methodology/WORKFLOW.md).
 
 ```sh
@@ -86,3 +93,8 @@ AGENTTRAINED_MODEL_DIR="$model" .venv/bin/python "$candidate/classify.py" \
 The standalone package combines streaming ingestion and explicit catalog
 evidence with the pinned LFM3 ranker. Its measured scope and limitations are in
 [the three-hour Teacher session report](deliverables/CurrentState/session-teacher-synthetic-20261118.html).
+
+Run `tools/build_catalog_candidate.py` in the same environment to install the
+subsequent v0.4.0 catalog-name experimental bundle. The
+[release decision](experiments/release-decisions/v0.4.0-catalog-rc.1.json)
+links its applicable measurements and the independent CLI replay.
