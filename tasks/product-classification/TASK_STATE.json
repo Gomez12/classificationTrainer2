@@ -57,7 +57,10 @@
     "teacher-synthetic-20261118-06",
     "teacher-synthetic-20261118-07",
     "teacher-synthetic-20261118-08",
-    "teacher-synthetic-20261118-09"
+    "teacher-synthetic-20261118-09",
+    "teacher-sample-20261118-01",
+    "teacher-sample-20261118-02",
+    "teacher-sample-20261118-03"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -90,7 +93,8 @@
     "experiments/evaluations/teacher-title-20261118.json",
     "experiments/evaluations/teacher-5h-20261118.json",
     "experiments/evaluations/teacher-review-20261118.json",
-    "experiments/evaluations/teacher-synthetic-20261118.json"
+    "experiments/evaluations/teacher-synthetic-20261118.json",
+    "experiments/evaluations/teacher-sample-20261118.json"
   ],
   "known_problems": [
     "The dirty-input trial measured experimental ingestion and coverage. Representative real-product accuracy remains unverified because there are no protected verified labels.",
@@ -100,16 +104,16 @@
     "The final supplier audit verifies broad type only. Exact level-4 accuracy on supplied products remains unverified.",
     "One synthetic result changed between two repetitions with the same scoring configuration. Exact replay coverage for early worker sources is incomplete and documented in the replay archive.",
     "Two eligible hammer outcomes and three ambiguous outcomes were incorrect on the frozen synthetic confirmation set. The fixed synthetic report does not estimate population accuracy for supplier data.",
-    "One worker interval showed a substantial gap between wall-clock and monotonic runtime. Confirm elapsed time on future session resumption."
+    "One worker interval showed a substantial gap between wall-clock and monotonic runtime. Confirm elapsed time on future session resumption.",
+    "The four-hour session lost wall time during workstation pauses. Run 3 completed its synthetic panel after the scheduled end. The independent confirmation remained pending."
   ],
   "unfinished_work": [
     "Measure accuracy, coverage and abstention on independently verified representative products.",
     "Promote an initial stable release after the task gates are satisfied."
   ],
   "next_steps": [
-    "Expand Golden Synthetic Data independently around tool disambiguation, missing footwear grades, unclear maintenance functions and accessory descriptions. Freeze new case groups for confirmation.",
-    "Investigate the semantic fallback's near-neighbor errors and ambiguity decisions. Compare against the pinned evidence candidate on the same newly frozen cases.",
-    "Keep real-product verification independent of synthetic development and record exact-label evidence when available."
+    "Compare the fixed development candidate with v0.3 on the frozen sample v3 confirmation split. Use disjoint measured panels and record the next offset after each Teacher review.",
+    "Address remaining semantic ranker errors with independently generated, hard near-neighbor synthetic cases and rare maintenance export coverage."
   ],
   "sessions": [
     {
@@ -176,6 +180,23 @@
       "finished_rounds": 9,
       "complete_comparisons": 9,
       "status": "completed"
+    },
+    {
+      "id": "teacher-sample-20261118",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-sample-20261118.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-sample-20261118.json",
+      "experimental_seconds": 2644.247,
+      "elapsed_seconds": 18726.192,
+      "budget_seconds": 14400,
+      "scheduled_end": "2026-11-18T20:03:49.780940+00:00",
+      "prepared_at": "2026-11-18T16:03:49.780940+00:00",
+      "finished_at": "2026-11-18T21:15:55.973144+00:00",
+      "archived_at": "2026-11-19T01:47:51.770981+00:00",
+      "finished_rounds": 3,
+      "complete_comparisons": 3,
+      "status": "completed_with_wall_clock_interruptions",
+      "confirmation": "pending"
     }
   ],
   "input_fingerprints": {
@@ -231,7 +252,7 @@
     "network": "Default sandbox DNS blocked. Scoped network access downloaded public workbooks, model and dependencies. Inference ran offline.",
     "model_choice": "LFM3-1.7B is the authorized post-trained text checkpoint. The task used text inputs. The Base checkpoint would need instruction adaptation, and the remaining allowed models add modalities not required here.",
     "table_schema_note": "Structural verification used portable synthetic fixtures only.",
-    "latest_teacher_review": "teacher-synthetic-20261118"
+    "latest_teacher_review": "teacher-sample-20261118"
   },
   "pareto_confirmation": [
     {
@@ -279,13 +300,14 @@
     "status": "experimental_only",
     "bundle": "v0.3.0-evidence-rc.1"
   },
-  "active_session": {
-    "id": "teacher-sample-20261118",
-    "progress": ".artifacts/teacher-sample-20261118/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-sample-20261118.html",
+  "pending_confirmation": {
+    "id": "teacher-sample-20261118-03",
+    "configuration": "experiments/configs/teacher-sample-20261118-03.json",
     "evaluation": "experiments/evaluations/teacher-sample-20261118.json",
-    "budget_seconds": 14400,
-    "scheduled_end": "2026-11-18T20:03:49.780940+00:00",
-    "reviewed_runs": 2
+    "reference_bundle": "v0.3.0-evidence-rc.1",
+    "dataset": "datasets/checkdata/goldensynthetic/supplier-sample-v3-confirmation.jsonl",
+    "stage": "frozen_unevaluated",
+    "next_offset": 0,
+    "eligible_and_abstention_records": 1635
   }
 }

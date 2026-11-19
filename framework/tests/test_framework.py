@@ -1,5 +1,6 @@
 """Functional coverage for reusable framework contracts."""
 
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
@@ -72,6 +73,31 @@ class FrameworkTests(unittest.TestCase):
             result = run(directory, extended, "extended", budget_seconds=18_000,
                          authorized_budget_seconds=18_000, run_limit_seconds=1)
             self.assertEqual(result["authorized_budget_seconds"], 18_000)
+
+    def test_experiment_obeys_wall_deadline(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            directory = Path(scratch)
+            spec = directory / "TASK_SPEC.md"
+            spec.write_text("A generic task")
+            (directory / "experiments/runs").mkdir(parents=True)
+            (directory / "TASK_STATE.json").write_text(
+                json.dumps({"task_version": "1", "spec_sha256": digest(spec)})
+            )
+            marker = directory / "started"
+            config = {
+                "id": "expired",
+                "command": ["{python}", "-c", "from pathlib import Path; Path('started').touch()"],
+            }
+            deadline = datetime.now(timezone.utc) - timedelta(seconds=1)
+            result = run(directory, config, "deadline", wall_deadline=deadline)
+            self.assertEqual(result["status"], "wall_deadline_reached")
+            self.assertFalse(marker.exists())
+
+            config = {"id": "running", "command": ["{python}", "-c", "from time import sleep; sleep(5)"]}
+            deadline = datetime.now(timezone.utc) + timedelta(seconds=0.3)
+            result = run(directory, config, "deadline", budget_seconds=10, wall_deadline=deadline)
+            self.assertEqual(result["status"], "wall_deadline_reached")
+            self.assertLess(result["elapsed_seconds"], 4)
 
 
 if __name__ == "__main__":

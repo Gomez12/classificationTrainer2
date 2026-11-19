@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from dataclasses import replace
+from datetime import datetime, timedelta, timezone
 import hashlib
 from importlib import import_module
 from importlib.util import module_from_spec, spec_from_file_location
@@ -47,7 +48,7 @@ def paired_counts(before, after, count, total):
 def select_synthetic_rows(rows, requested, seed):
     """Select a fixed paired panel while spreading cases across equivalent label groups."""
     eligible = [row for row in rows if row.get("label_status") != "unresolved"]
-    if requested is None or requested >= len(eligible):
+    if requested is None:
         return eligible
     if requested <= 0:
         raise ValueError("Synthetic panel size must be positive")
@@ -215,6 +216,12 @@ def main():
     session = read_json(folder / "progress.json")
     current = {"round": index, "hypothesis": spec["hypothesis"], "status": "running",
                "started_at": now(), "metrics": {}, "updated_at": now()}
+    wall_deadline = datetime.fromisoformat(spec["wall_deadline"]) if spec.get("wall_deadline") else None
+    checkpoint_buffer = timedelta(seconds=16)
+
+    def can_start():
+        return (monotonic() < args.deadline - 16
+                and (wall_deadline is None or datetime.now(timezone.utc) < wall_deadline - checkpoint_buffer))
     cases = {method: defaultdict(list) for method in ("reference", "challenger")}
     breakdowns = {method: defaultdict(list) for method in cases}
     diagnostics_path = folder / f"diagnostics-{index:02}.jsonl"
@@ -240,6 +247,10 @@ def main():
         write_json(folder / f"result-{index:02}.json", current)
         page(report, session, current)
 
+    if not can_start():
+        current.update(status="unmeasured", finished_at=now())
+        publish("The interval ended before model setup", True)
+        return
     publish("Loading the verified local model", True)
     standalone = None
     if spec.get("standalone_release"):
@@ -271,9 +282,6 @@ def main():
             raise ValueError("Prediction falls outside the release catalog")
         cases[method]["latency"].append(details["seconds"])
         return status, leaf, details
-
-    def can_start():
-        return monotonic() < args.deadline - 16
 
     def record_case(method, suite, key, status, leaf, info, **reference):
         with diagnostics_path.open("a", encoding="utf-8") as stream:
@@ -309,9 +317,14 @@ def main():
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
         rows = read_jsonl(file)
-        rows = select_synthetic_rows(rows, spec.get("sample_size"), spec.get("sample_seed", 0))
+        size, offset = spec.get("sample_size"), spec.get("sample_offset", 0)
+        if offset < 0 or (offset and size is None):
+            raise ValueError("A panel offset requires a non-negative index and a sample size")
+        rows = select_synthetic_rows(rows, size + offset if size is not None else None, spec.get("sample_seed", 0))[offset:]
+        if not rows:
+            raise ValueError("No eligible records remain in the specified panel")
         current["synthetic_panel"] = {
-            "records": len(rows), "groups": len({row.get("group", row["id"]) for row in rows}),
+            "records": len(rows), "offset": offset, "groups": len({row.get("group", row["id"]) for row in rows}),
             "sources": dict(Counter(row.get("source_profile", row.get("format", "json")) for row in rows)),
             "ids_sha256": hashlib.sha256("\n".join(row["id"] for row in rows).encode()).hexdigest(),
         }
@@ -409,7 +422,9 @@ def main():
             cases["challenger"]["extra"].append(status)
             cases["reference"]["extra"].append(predicted(row["result"])[0])
             publish("Additional supplier coverage against archived release outputs")
-    current.update(status="measured", finished_at=now())
+    panel = current.get("synthetic_panel")
+    complete = panel is None or len(cases["reference"]["synthetic"]) == panel["records"]
+    current.update(status="measured" if complete else "partial", finished_at=now())
     publish("Measurements saved before the interval boundary", True)
 
 

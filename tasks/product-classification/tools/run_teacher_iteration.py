@@ -1,7 +1,7 @@
 """Run the one experiment specified by the active Teacher and stop at its review checkpoint."""
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import monotonic
 
@@ -27,7 +27,8 @@ def main():
     if progress["rounds"] and not progress["rounds"][-1].get("teacher_review"):
         raise ValueError("Complete the previous Teacher review before starting this run")
     budget = progress["budget_seconds"]
-    available = (datetime.fromisoformat(progress["scheduled_end"]) - datetime.now(timezone.utc)).total_seconds()
+    session_end = datetime.fromisoformat(progress["scheduled_end"])
+    available = (session_end - datetime.now(timezone.utc)).total_seconds()
     if available < 900:
         raise TimeoutError("The session has less than one 15-minute interval remaining")
     archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
@@ -38,7 +39,8 @@ def main():
 
     reference = read_json(BUNDLE / "model/reference.json")
     spec_path = folder / f"spec-{index:02}.json"
-    write_json(spec_path, config)
+    wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=895))
+    write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
     worker = config.get("worker", "long_trial.py")
     if worker not in {"long_trial.py", "streaming_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
@@ -51,7 +53,8 @@ def main():
     result = None
     try:
         result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget,
-                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=895)
+                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=895,
+                     wall_deadline=wall_deadline)
     finally:
         snapshot = folder / f"result-{index:02}.json"
         measured = read_json(snapshot) if snapshot.exists() else {

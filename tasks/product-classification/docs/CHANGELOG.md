@@ -11,3 +11,5 @@
 - Added distinct synthetic evaluation sets for explicit product names and material attribution, along with paired comparisons in the session report.
 - Froze supplier-shaped development and confirmation sets and replayed XLSX, WebshopXML and JSON through the corresponding readers.
 - Evaluated explicit footwear grades, garment compositions and maintenance functions against the pinned catalog, then sealed the measured policy in the independent experimental candidate v0.3.0-evidence-rc.1.
+- Generated a 4,929-row supplier-profiled synthetic sample with grouped development and frozen confirmation splits. The four-hour session completed three paired development panels and preserved the pending confirmation work.
+- Added wall-clock limits to manually reviewed task intervals so workers stop opening new cases after a workstation pause.
