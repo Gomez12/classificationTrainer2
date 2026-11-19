@@ -20,11 +20,43 @@
     "independent_cli": true,
     "catalog_validity": true,
     "input_output_replay_parity": true,
-    "representative_real_level4_verified": false
+    "representative_real_level4_verified": false,
+    "common_cohort_no_exact_regression": true
   },
   "evidence_limits": [
     "The targeted independent synthetic suite produced 31/31 exact and 11/15 appropriate abstentions.",
     "The native replay verifies portability on an exposed cohort and is development evidence.",
     "The allowed unadapted LFM3 checkpoint was selected after the separate trained adapter scored lower."
-  ]
+  ],
+  "native_family_holdout": {
+    "run": "teacher-confirmation-20261119-30",
+    "source": "mascot.xml",
+    "records": 40,
+    "reference_labeled": 29,
+    "reference_exact": 4,
+    "candidate_exact": 17,
+    "reference_issued": 16,
+    "candidate_issued": 27,
+    "status": "predeclared_provisional"
+  },
+  "common_cohort_regression": {
+    "runs": [
+      "teacher-confirmation-20261119-31",
+      "teacher-confirmation-20261119-32"
+    ],
+    "dataset_sha256": "805cb738ebf13821a385926e8c48623c38b1f05d4000e133d7401782a5c05f70",
+    "paired": 1635,
+    "eligible": 1414,
+    "reference_exact": 1322,
+    "candidate_exact": 1355,
+    "reference_issued": 1331,
+    "candidate_issued": 1361,
+    "appropriate_abstentions": 215,
+    "ambiguous": 221,
+    "matched_outcomes": {
+      "both": 1322,
+      "neither": 59,
+      "challenger": 33
+    }
+  }
 }
