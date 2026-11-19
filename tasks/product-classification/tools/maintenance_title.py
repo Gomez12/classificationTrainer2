@@ -9,6 +9,7 @@ from maintenance_search import ACCESSORY, DELIVERY_FIELDS, maintenance_index, sp
 
 NAME_FIELDS = {"name", "naam", "article name", "articlename", "productname", "productnaam"}
 TITLE_CONTEXT = re.compile(r"\s*(?:[,;]|\b(?:voor|for|für|pour)\b)\s*", re.IGNORECASE)
+SPECIFICATION_SUFFIX = re.compile(r"\s+(?:dot|din|en|iso|sae)\s*\d[\d./:-]*[a-z]?$", re.IGNORECASE)
 
 
 def title_key(value):
@@ -26,7 +27,7 @@ def exact_title_index(catalog):
             for path in paths if path.startswith("6952/")}
 
 
-def title_maintenance_candidate(catalog, product):
+def title_maintenance_candidate(catalog, product, *, specification_suffix=False):
     names, delivery = set(), []
     for chunk in product.evidence.split(" | "):
         field, _, value = chunk.partition(": ")
@@ -41,7 +42,10 @@ def title_maintenance_candidate(catalog, product):
     if ACCESSORY.search(name):
         return None
     primary_name = TITLE_CONTEXT.split(name, maxsplit=1)[0]
-    if leaf := exact_title_index(catalog).get(primary_name):
+    index = exact_title_index(catalog)
+    if leaf := index.get(primary_name):
+        return leaf
+    if specification_suffix and (leaf := index.get(SPECIFICATION_SUFFIX.sub("", primary_name))):
         return leaf
     labels = specific_labels(primary_name, " ".join(delivery))
     if len(labels) == 1:

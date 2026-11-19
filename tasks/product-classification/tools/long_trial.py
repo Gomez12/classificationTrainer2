@@ -305,7 +305,9 @@ def main():
                 explicit = unicode_footwear_candidate(engine.catalog, product)
                 anchor = "footwear"
             if not explicit and policy.get("title_maintenance"):
-                explicit = title_maintenance_candidate(engine.catalog, product)
+                explicit = title_maintenance_candidate(
+                    engine.catalog, product, specification_suffix=policy.get("maintenance_specification_suffix", False),
+                )
                 anchor = "maintenance"
         if standalone and method == standalone_arm:
             result, details = standalone.classify(product)
@@ -365,6 +367,7 @@ def main():
             "sample-package-check": "supplier-sample-v3-confirmation.jsonl",
             "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
             "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
+            "supplier-maintenance-replay": "supplier-maintenance-confirmation-v1.jsonl",
             "supplier-footwear-grade-confirmation": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-grade-replay": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-compatibility-confirmation": "supplier-footwear-compatibility-confirmation-v1.jsonl",
