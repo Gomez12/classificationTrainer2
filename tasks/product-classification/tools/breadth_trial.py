@@ -23,9 +23,13 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
+from machine_evidence import MachineEvidence
 from native_review import read_native_review
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
+
+
+RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence}
 
 
 class FuzzyReserve:
@@ -53,7 +57,10 @@ def configured_arms(classifier, controls):
             "challenger": (FuzzyReserve(search, classifier.catalog), classifier.config, classifier.instructions, False, None),
         }
     arms = {}
-    direct = DirectTitle(classifier.catalog) if any(item.get("direct_title") for item in controls.values()) else None
+    resolvers = {
+        key: function(classifier.catalog) for key, function in RESOLVER_TYPES.items()
+        if any(item.get(key) for item in controls.values())
+    }
     permitted = {"hybrid_limit", "minimum_retrieval_score", "minimum_model_margin", "fusion_lexical_weight",
                  "fusion_abstain_bias_cap", "fusion_abstain_bias_scale"}
     for name in ("reference", "challenger"):
@@ -71,20 +78,22 @@ def configured_arms(classifier, controls):
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
         candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
-        arms[name] = candidate_search, config, text, item.get("adapted", False), direct if item.get("direct_title") else None
+        selected = [(key, resolver) for key, resolver in resolvers.items() if item.get(key)]
+        if len(selected) > 1:
+            raise ValueError("An experimental arm may use one direct resolver")
+        arms[name] = candidate_search, config, text, item.get("adapted", False), next(iter(selected), None)
     return arms
 
 
 def predict(classifier, product, direct):
     started = monotonic()
-    leaf = direct.choose(product) if direct else None
-    if leaf:
+    if direct and (leaf := direct[1].choose(product)):
         language = classifier.catalog.language("nl-NL", leaf)
         if language:
             detail = classifier.catalog.result(leaf, language)
             return classifier.finish(product, "classified", None, detail, "nl-NL"), {
                 "candidates": [leaf], "seconds": monotonic() - started, "model_seconds": None,
-                "margin": None, "direct_title": True,
+                "margin": None, "resolver": direct[0],
             }
     return classifier.classify(product)
 
@@ -114,6 +123,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.add("tools/title_retrieval.py")
     if policy.get("direct_title"):
         required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
+    if policy.get("machine_evidence"):
+        required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
@@ -171,7 +182,7 @@ def main():
     measurements = defaultdict(lambda: defaultdict(list))
     latencies = defaultdict(list)
     calls = Counter()
-    resolutions = defaultdict(Counter)
+    resolutions = defaultdict(lambda: defaultdict(Counter))
     groups = defaultdict(lambda: defaultdict(list))
     breakdowns = defaultdict(lambda: defaultdict(list))
     last = 0.0
@@ -198,8 +209,7 @@ def main():
                 "semantic_inferences": calls[method],
             } for method in ("reference", "challenger")
         })
-        if resolutions:
-            current["direct_title_resolutions"] = resolutions
+        current.update({f"{kind}_resolutions": values for kind, values in resolutions.items()})
         current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
         write_json(folder / f"result-{number:02}.json", current)
         page(report, session, current)
@@ -259,7 +269,8 @@ def main():
                             raise ValueError("Recorded label or group differs from the selected example")
                         status, leaf = saved["status"], saved["prediction"]
                         info = {"candidates": saved["candidates"], "seconds": None, "model_seconds": None,
-                                "margin": saved.get("margin"), "direct_title": saved.get("direct_title", False)}
+                                "margin": saved.get("margin"),
+                                "resolver": next((key for key in RESOLVER_TYPES if saved.get(key)), None)}
                     else:
                         classifier.search, classifier.config, classifier.instructions = search, config, instructions
                         context = classifier.model.model.disable_adapter() if adapter and not adapted else nullcontext()
@@ -270,8 +281,8 @@ def main():
                             raise ValueError("The classifier changed the product identity or locator")
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
-                    if info.get("direct_title"):
-                        resolutions[suite][method] += 1
+                    if resolver := info.get("resolver"):
+                        resolutions[resolver][suite][method] += 1
                     if leaf and leaf not in classifier.catalog.nodes:
                         raise ValueError("A prediction falls outside the pinned catalog")
                     measure = (expected, leaf == expected, status, leaf, info["candidates"])
@@ -287,7 +298,7 @@ def main():
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "recorded_reference": saved is not None,
-                        "direct_title": info.get("direct_title", False),
+                        **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
                         "validation_status": row.get("validation_status"),
                     }, ensure_ascii=False) + "\n")
                 current["panels"][suite]["paired"] += 1
