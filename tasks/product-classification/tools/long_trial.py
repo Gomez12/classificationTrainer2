@@ -25,7 +25,8 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
-from footwear_grade_spacing import unicode_footwear_candidate
+from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_candidate
+from footwear_search import GEOMETRY
 from golden_inputs import supplier_products
 from long_search import classify
 from runtime.classifier import Classifier
@@ -295,6 +296,8 @@ def main():
 
     def run(method, product):
         started = monotonic()
+        policy = spec[method]
+        compatible_footwear = policy.get("guard_footwear_host") and footwear_host_in_title(product)
         if standalone and method == standalone_arm:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -304,7 +307,7 @@ def main():
                 raise ValueError("Standalone output changed the product or release identifier")
             if leaf and entry["EzBaseClassification"] != engine.catalog.result(leaf, entry["EzBaseClassification"]["DescriptionLanguage"]):
                 raise ValueError("Standalone output disagrees with the pinned catalog")
-        elif (spec[method].get("unicode_footwear_grades") and not product.reason
+        elif (policy.get("unicode_footwear_grades") and not compatible_footwear and not product.reason
               and (explicit := unicode_footwear_candidate(engine.catalog, product))):
             language = engine.catalog.language("nl-NL", explicit)
             result = engine.finish(product, "classified", detail=engine.catalog.result(explicit, language))
@@ -312,9 +315,12 @@ def main():
             details = {"candidates": [leaf], "margin": None, "seconds": monotonic() - started,
                        "footwear_anchor": leaf}
         else:
-            status, leaf, details = classify(engine, base, config, instructions, product, spec[method])
+            status, leaf, details = classify(engine, base, config, instructions, product, policy)
         if leaf is not None and (leaf.count("/") != 3 or leaf not in engine.catalog.nodes):
             raise ValueError("Prediction falls outside the release catalog")
+        if leaf and compatible_footwear and leaf.rsplit("/", 1)[0] in GEOMETRY:
+            status, leaf = predicted(engine.finish(product, "needs_review", "compatible_product_only"))
+            details["compatible_footwear"] = True
         cases[method]["latency"].append(details["seconds"])
         return status, leaf, details
 
@@ -330,6 +336,7 @@ def main():
                 "seconds": info["seconds"],
                 "expansion": info.get("expansion"),
                 "footwear_anchor": info.get("footwear_anchor"),
+                "compatible_footwear": info.get("compatible_footwear"),
                 "textile_anchor": info.get("textile_anchor"),
                 "maintenance_anchor": info.get("maintenance_anchor"),
                 **reference,
@@ -351,6 +358,7 @@ def main():
             "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
             "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
             "supplier-footwear-grade-confirmation": "supplier-footwear-grade-confirmation-v1.jsonl",
+            "supplier-footwear-grade-replay": "supplier-footwear-grade-confirmation-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:

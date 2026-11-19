@@ -1,12 +1,29 @@
 """Resolve general footwear grades whose official labels use Unicode spaces."""
 
 from functools import lru_cache
+import re
 
 from footwear_search import (
     GENERIC_NAMES, GEOMETRY, GRADE, NEGATED_GRADE, NON_PRODUCT, QUALIFYING_FIELDS,
     SAFETY_FOOTWEAR, SPECIALIZED_FOOTWEAR,
 )
 from footwear_aliases import ALIASES, DESCRIPTIVE_FIELDS
+
+
+HOST_RELATION = re.compile(r"\b(?:voor|for|für|pour)\b", re.IGNORECASE)
+NAME_FIELDS = {"name", "naam", "article name", "articlename", "productname", "productnaam"}
+
+
+def footwear_host_in_title(product):
+    """Identify footwear mentioned only as the article's compatible product."""
+    for chunk in product.evidence.split(" | "):
+        field, separator, title = chunk.partition(": ")
+        if not separator or field.casefold() not in NAME_FIELDS:
+            continue
+        first, *context = HOST_RELATION.split(title, maxsplit=1)
+        if context and not SAFETY_FOOTWEAR.search(first) and SAFETY_FOOTWEAR.search(context[0]):
+            return True
+    return False
 
 
 @lru_cache(maxsize=4)
