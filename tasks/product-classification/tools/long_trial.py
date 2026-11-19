@@ -34,6 +34,7 @@ from long_search import classify
 from maintenance_compounds import compound_maintenance_candidate
 from maintenance_title import title_maintenance_candidate
 from native_review import read_native_review
+from recorded_reference import read_recorded_reference
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
 from workwear_names import workwear_name_candidate
@@ -407,6 +408,7 @@ def main():
             "sample-dev": "supplier-sample-v3-development.jsonl",
             "sample-confirmation": "supplier-sample-v3-confirmation.jsonl",
             "sample-package-check": "supplier-sample-v3-confirmation.jsonl",
+            "sample-context-regression": "supplier-sample-v3-confirmation.jsonl",
             "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
             "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
             "supplier-maintenance-replay": "supplier-maintenance-confirmation-v1.jsonl",
@@ -423,6 +425,10 @@ def main():
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
+        recorded = {}
+        if spec.get("recorded_reference"):
+            recorded = read_recorded_reference(TASK, spec["recorded_reference"], file, engine.catalog)
+            current["recorded_reference"] = spec["recorded_reference"]
         rows = read_jsonl(file)
         filters = spec.get("synthetic_filters", {})
         if any(field not in {"segment", "group", "evidence_case", "source_profile"} for field in filters):
@@ -456,15 +462,24 @@ def main():
                 break
             for method in cases:
                 product = (candidate_products if standalone and method == standalone_arm else products)[row["id"]]
-                status, leaf, info = run(method, product)
+                archived = bool(recorded) and method == "reference"
+                if archived:
+                    previous = recorded[row["id"]]
+                    if previous["expected"] != row["expected"] or previous["case_group"] != row.get("group", row["id"]):
+                        raise ValueError("Recorded predictions refer to a different expected outcome or group")
+                    status, leaf = previous["status"], previous["prediction"]
+                    info = {"candidates": previous["candidates"], "margin": None, "seconds": None}
+                else:
+                    status, leaf, info = run(method, product)
+                    cases[method]["synthetic_latency"].append(info["seconds"])
                 measurement = row["expected"], leaf == row["expected"], status, leaf, info["candidates"]
                 cases[method]["synthetic"].append(measurement)
-                cases[method]["synthetic_latency"].append(info["seconds"])
                 tags = {key: row[key] for key in ("format", "language", "segment", "evidence_case", "source_profile") if key in row}
                 for axis, value in tags.items():
                     breakdowns[method][f"{axis}/{value}"].append(measurement)
                 record_case(method, "synthetic", row["id"], status, leaf, info,
-                            expected=row["expected"], case_group=row.get("group", row["id"]), **tags)
+                            expected=row["expected"], case_group=row.get("group", row["id"]),
+                            archived_reference=archived, **tags)
             publish(f"Paired synthetic evaluation · {len(cases['reference']['synthetic'])}/{len(rows)}")
 
     if spec.get("native_review"):

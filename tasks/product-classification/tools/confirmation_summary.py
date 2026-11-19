@@ -21,7 +21,7 @@ def diagnostic_rows(path):
                 # A deadline can interrupt the final append before its newline.
 
 
-def summarize(root, task, progress, corpus):
+def summarize(root, task, progress, corpus, *, suite="sample-confirmation"):
     source_rows = read_jsonl(corpus)
     dataset = {row["id"]: row for row in source_rows if row["label_status"] != "unresolved"}
     checksum = digest(corpus)
@@ -29,13 +29,14 @@ def summarize(root, task, progress, corpus):
     panels = []
     signature = None
     for measurement in progress["rounds"]:
-        if measurement.get("synthetic") != "sample-confirmation":
+        if measurement.get("synthetic") != suite:
             continue
         number = measurement["round"]
         config = read_json(task / "experiments/configs" / f"{progress['session']}-{number:02}.json")
         settings = {key: config[key] for key in (
             "reference", "challenger", "standalone_release", "standalone_arm", "sample_seed", "synthetic_sha256"
         )}
+        settings["recorded_reference"] = config.get("recorded_reference")
         if signature is None:
             signature = settings
         if signature != settings or checksum != config["synthetic_sha256"]:
