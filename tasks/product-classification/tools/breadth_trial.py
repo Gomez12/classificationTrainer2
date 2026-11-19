@@ -230,9 +230,10 @@ def main():
         classifier.model.model = load_adapter(ROOT, classifier.model.model, adapter)
         current["learned_adapter"] = adapter
     base_model = classifier.model
-    compact = CompactOptions(base_model) if any(
-        arm.get("compact_options") for arm in spec.get("arm_policies", {}).values()
-    ) else None
+    model_views = {
+        name: CompactOptions(base_model, arm.get("explicit_abstention", False))
+        for name, arm in spec.get("arm_policies", {}).items() if arm.get("compact_options")
+    }
     current["device"] = base_model.device
     current["standalone_bundle"] = {
         "release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
@@ -280,8 +281,7 @@ def main():
                                 "resolver": next((key for key in RESOLVER_TYPES if saved.get(key)), None)}
                     else:
                         classifier.search, classifier.config, classifier.instructions = search, config, instructions
-                        policy = spec.get("arm_policies", {}).get(method, {})
-                        classifier.model = compact if policy.get("compact_options") else base_model
+                        classifier.model = model_views.get(method, base_model)
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
                             result, info = predict(classifier, product, direct)

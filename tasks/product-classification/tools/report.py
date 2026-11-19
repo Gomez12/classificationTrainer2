@@ -74,6 +74,10 @@ def training_inventory(state):
         ("catalog_breadth_training", "Catalog-derived training", "Training split"),
         ("catalog_breadth_development", "Catalog-derived development", "Development split"),
         ("catalog_breadth_confirmation", "Catalog-derived confirmation", "Frozen confirmation split"),
+        ("golden_synthetic_natural_breadth_confirmation", "Natural-language confirmation", "Frozen confirmation split"),
+        ("golden_synthetic_natural_breadth_confirmation_v2", "Natural-language confirmation v2", "Frozen confirmation split"),
+        ("golden_synthetic_machine_power_development", "Machine power contrasts", "Development split"),
+        ("golden_synthetic_machine_power_confirmation", "Machine power confirmation", "Frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:
@@ -111,6 +115,7 @@ def report(session_id=None):
         ("Release", table(("Field", "Current value"), [
             ("Task definition", state["task_version"]), ("Teacher Framework", state["framework_version"]),
             ("Workspace CLI package", manifest["release_id"]), ("Stable", stable_label),
+            ("Verified experimental machine candidate", state.get("latest_machine_candidate", "None")),
             ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),

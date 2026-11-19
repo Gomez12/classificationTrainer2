@@ -3,6 +3,7 @@
 from itertools import zip_longest
 
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
+from technical_retrieval import TechnicalRetrieval
 
 
 TITLE_MODES = {"title_only", "title_weighted", "title_reserve"}
@@ -69,4 +70,6 @@ class TitleRetrieval:
 def search_view(catalog, lexical, mode):
     if mode in TITLE_MODES:
         return TitleRetrieval(lexical, mode)
+    if mode == "technical":
+        return TechnicalRetrieval(catalog, lexical)
     return CatalogRetrieval(catalog, lexical, mode)
