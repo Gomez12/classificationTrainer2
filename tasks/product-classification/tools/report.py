@@ -44,6 +44,118 @@ def evaluation_section(title, evaluations):
     return title, table(("Method", "Cases", "L4 issued exact", "Coverage", "Overall correct", "Ambiguous abstentions"), values)
 
 
+def session_archive(session):
+    location = session.get("teacher_evaluation") or session.get("evaluation")
+    if location and (TASK / location).is_file():
+        return read_json(TASK / location)
+    return {}
+
+
+def count_chart(rows, total):
+    if not total:
+        return ""
+    measures = []
+    for label, value in rows:
+        measures.append(
+            f"<span style='overflow-wrap:anywhere'>{escape(label)}</span>"
+            f"<span style='text-align:right;white-space:nowrap'>{value:,} / {total:,}</span>"
+            f"<meter min='0' max='{total}' value='{value}' aria-label='{escape(label, quote=True)}' "
+            "style='grid-column:1 / -1;margin-bottom:.25rem'></meter>"
+        )
+    return ("<div style='display:grid;grid-template-columns:minmax(0,1fr) auto;"
+            "gap:.25rem .6rem;align-items:center;font-variant-numeric:tabular-nums'>"
+            + "".join(measures) + "</div>")
+
+
+def dataset_manifest(state, name):
+    location = state.get("datasets", {}).get(name)
+    if location and (TASK / location).is_file():
+        return read_json(TASK / location)
+    return {}
+
+
+def data_volumes(state, trial):
+    files = trial.get("files", {})
+    dirty_articles = sum(item["articles"] for item in files.values()) if files else None
+    training = dataset_manifest(state, "training").get("records")
+    development = dataset_manifest(state, "golden_synthetic_supplier_sample_development").get("records")
+    confirmation = dataset_manifest(state, "golden_synthetic_supplier_sample_confirmation").get("records")
+    sample_total = development + confirmation if development is not None and confirmation is not None else None
+    split_detail = (f"{development:,} development · {confirmation:,} confirmation"
+                    if sample_total is not None else "Supplier-shaped development and confirmation")
+    volumes = [
+        ("DirtyInput articles", dirty_articles, "Articles counted across the recorded supplier exports"),
+        ("Training data", training, "Examples in the registered weight-training dataset"),
+        ("Golden Synthetic sample v3", sample_total, split_detail),
+    ]
+    cards = []
+    for label, count, detail in volumes:
+        number = f"{count:,}" if count is not None else "Unrecorded"
+        cards.append(
+            "<div style='flex:1 1 12rem;padding:1rem;border:1px solid var(--line);border-radius:8px'>"
+            f"<dt>{escape(label)}</dt><dd style='margin:0;font-size:1.55rem;font-weight:650'>{number}</dd>"
+            f"<dd style='margin:0'><small>{escape(detail)}</small></dd></div>"
+        )
+    inventory = count_chart([(name, item["articles"]) for name, item in files.items()], dirty_articles)
+    return ("<dl style='display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem'>"
+            + "".join(cards) + "</dl>" + inventory)
+
+
+def confirmation_view(state, session, archive):
+    summary = archive["confirmation_summary"]
+    arms = summary["metrics"]
+    reference, candidate = arms["reference"], arms["challenger"]
+    eligible = candidate.get("eligible", 0)
+    ambiguous = candidate.get("ambiguous", 0)
+    cohort = (f"<p><strong>{summary['records']:,} / {summary['target']:,} scored records.</strong> "
+              f"{eligible:,} with a Teacher-assigned label and {ambiguous:,} intentionally unclear.</p>")
+    pending = state.get("pending_confirmation", {})
+    reference_label, candidate_label = "Reference runtime", "AgentTrained candidate"
+    if pending.get("confirmation_session") == session["id"] and pending.get("dataset"):
+        if bundle := pending.get("reference_bundle"):
+            reference_label = f"Reference · {bundle}"
+        if bundle := pending.get("bundle"):
+            candidate_label = f"AgentTrained · {bundle}"
+        manifest = (TASK / pending["dataset"]).with_suffix(".manifest.json")
+        if manifest.is_file() and (unresolved := read_json(manifest).get("unresolved")) is not None:
+            cohort += (f"<p><small>{unresolved:,} unresolved reference records excluded from scoring. "
+                       "The supplier sample is primarily Dutch workwear.</small></p>")
+    progress = count_chart([
+        ("Teacher assigned a level-4 reference", eligible),
+        ("AgentTrained classified reference-labeled cases", candidate.get("eligible_classified", 0)),
+        ("AgentTrained matched the Teacher at level 4", candidate.get("correct", 0)),
+    ], eligible)
+    total = (f"<p><small>Across all {summary['records']:,} scored cases, AgentTrained issued "
+             f"{candidate.get('classified', 0):,} labels. The chart follows the {eligible:,} cases "
+             "with a Teacher-assigned reference.</small></p>")
+    measures = table(("Metric", reference_label, candidate_label), [
+        (label, paired_metric(reference, count, population), paired_metric(candidate, count, population))
+        for label, count, population in (
+            ("Correct across reference-labeled cases", "correct", "eligible"),
+            ("Coverage on reference-labeled cases", "eligible_classified", "eligible"),
+            ("Correct among issued on reference-labeled cases", "correct", "eligible_classified"),
+            ("Appropriate abstention on intentionally unclear cases", "appropriate_abstentions", "ambiguous"),
+        )
+    ])
+    link = escape(Path(session["report"]).name, quote=True)
+    return cohort + progress + total + measures + f"<p><a href='{link}'>Open this confirmation report</a></p>"
+
+
+def supplier_audit_view(archive):
+    for run in reversed(archive.get("rounds", [])):
+        audit = run.get("metrics", {}).get("challenger", {}).get("audit", {})
+        if run.get("audit") == "holdout" and run.get("teacher_review") and audit.get("cases"):
+            cases = audit["cases"]
+            bars = count_chart([
+                ("Teacher reviewed a supplier product", cases),
+                ("AgentTrained issued a classification", audit.get("classified", 0)),
+                ("AgentTrained matched the reviewed product type", audit.get("compatible", 0)),
+            ], cases)
+            return (f"<p><strong>Real supplier audit · run {run['round']}.</strong> "
+                    "The audit checks broad product type. Exact supplier accuracy is still unverified.</p>" + bars)
+    return ""
+
+
 def report(session_id=None):
     state = read_json(TASK / "TASK_STATE.json")
     bundle = TASK / "deliverables/agenttrained"
@@ -68,42 +180,42 @@ def report(session_id=None):
             ("Execution", "Experiments running" if active else "No active experiments"),
         ])),
     ]
-    recent_trial = next((item for item in reversed(state.get("sessions", [])) if item.get("evaluation")), None)
-    if recent_trial is not None and session_id is None:
-        trial = read_json(TASK / recent_trial["evaluation"])
-        link = escape(Path(recent_trial["report"]).name, quote=True)
-        rows = [
-            (name, item["articles"], item["identified"], sum(item["semantic"].values()),
-             item["semantic"].get("classified", 0), item["semantic"].get("needs_review", 0))
-            for name, item in trial["files"].items()
-        ]
-        layout.insert(0, ("Latest supplier-input session",
-                          f"<p><a href='{link}'>Open the 30-minute trial report</a></p>" +
-                          table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)))
     if session_id is None:
-        teacher_session = state.get("active_session") or next((
-            item for item in reversed(state.get("sessions", [])) if item.get("mode") == "teacher_review"
-        ), None)
-        if teacher_session:
-            link = escape(Path(teacher_session["report"]).name, quote=True)
+        sessions = list(reversed(state.get("sessions", [])))
+        active_session = state.get("active_session")
+        if active_session:
+            sessions.insert(0, active_session)
+        archives = [(session, session_archive(session)) for session in sessions]
+        trial_session, trial = next(((session, archive) for session, archive in archives
+                                     if archive.get("files") and archive.get("input_unchanged_during_trial")), ({}, {}))
+        overview = []
+        latest_teacher = active_session or next((session for session in sessions
+                                                 if session.get("mode") == "teacher_review"), None)
+        if latest_teacher:
+            link = escape(Path(latest_teacher["report"]).name, quote=True)
             label = "Open live session progress" if state.get("active_session") else "Open the latest session report"
-            layout.insert(0, ("Teacher session", f"<p><a href='{link}'>{label}</a></p>"))
-            evaluation = teacher_session.get("teacher_evaluation", teacher_session.get("evaluation"))
-            if evaluation and (TASK / evaluation).exists():
-                paired = read_json(TASK / evaluation).get("confirmation_summary")
-                if paired and paired["records"]:
-                    arms = paired["metrics"]
-                    layout.insert(1, ("Latest frozen synthetic confirmation", table(
-                        ("Metric", "Reference", "Experimental candidate"), [
-                            (name, paired_metric(arms["reference"], count, total),
-                             paired_metric(arms["challenger"], count, total))
-                            for name, count, total in (
-                                ("Exact level-4 across eligible", "correct", "eligible"),
-                                ("Coverage", "eligible_classified", "eligible"),
-                                ("Exact level-4 among issued", "correct", "eligible_classified"),
-                                ("Appropriate abstention", "appropriate_abstentions", "ambiguous"),
-                            )
-                        ]) + "<p>Supplier-shaped synthetic cases. Most are Dutch workwear.</p>"))
+            overview.append(("Teacher session", f"<p><a href='{link}'>{label}</a></p>"))
+        inventory = data_volumes(state, trial)
+        if trial:
+            link = escape(Path(trial_session["report"]).name, quote=True)
+            rows = [
+                (name, item["articles"], item["identified"], sum(item["semantic"].values()),
+                 item["semantic"].get("classified", 0), item["semantic"].get("needs_review", 0))
+                for name, item in trial["files"].items()
+            ]
+            inventory += ("<details style='margin-top:1rem'><summary>Recorded supplier-input trial</summary>"
+                          f"<p><a href='{link}'>Open the supplier-input trial report</a></p>"
+                          + table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)
+                          + "</details>")
+        overview.append(("Input and dataset volumes", inventory))
+        for session, archive in archives:
+            if archive.get("confirmation_summary", {}).get("records"):
+                overview.append(("Teacher and AgentTrained · frozen synthetic confirmation",
+                                 confirmation_view(state, session, archive)))
+                if audit := supplier_audit_view(archive):
+                    overview.append(("Teacher and AgentTrained · supplier product types", audit))
+                break
+        layout[0:0] = overview
     if confirmation:
         deployed = next((value for value in confirmation if value["method"] == "semantic-fusion"), None)
         if deployed:
@@ -127,7 +239,7 @@ def report(session_id=None):
     if progress_files:
         progress = read_json(progress_files[-1])
         steps = progress["history"]
-        layout.append(("Training progress", table(("Measure", "Value"), [
+        layout.append(("Latest recorded weight training", table(("Measure", "Value"), [
             ("Completed updates", f"{len(steps)} / {progress['steps']}"),
             ("Trainable parameters", f"{progress['trainable_parameters']:,}"),
             ("Device", progress["device"]), ("Seed", progress["seed"]),
