@@ -15,6 +15,9 @@ GENERIC = {
     "article", "artikel", "component", "onderdeel", "zubehör", "toebehoren", "accessoire",
     "accessory", "divers", "overig", "overige", "standard", "standaard",
 }
+FORM_QUALIFIER = re.compile(
+    r"^(?P<title>.+?) (?:met|with|avec|mit|zonder|without|sans|ohne) (?P<qualifier>.+)$"
+)
 
 
 def begins_with_name(description, name):
@@ -34,6 +37,8 @@ class DirectTitle:
         self.names = defaultdict(lambda: defaultdict(set))
         self.variants = defaultdict(set)
         self.qualifiers = defaultdict(set)
+        self.machine_branches = {path for path, labels in catalog.nodes.items()
+                                 if "/" not in path and labels.get("nl-NL", "").casefold() == "machines"}
         for leaf in catalog.leaves:
             for language, label in catalog.nodes[leaf].items():
                 name = normalized_name(label)
@@ -42,6 +47,8 @@ class DirectTitle:
                     parent = leaf.rsplit("/", 1)[0]
                     self.variants[parent].add((leaf, name))
                     main, separator, qualifier = name.partition(",")
+                    if not separator and (match := FORM_QUALIFIER.fullmatch(name)):
+                        main, separator, qualifier = match["title"], " ", match["qualifier"]
                     if separator and (attribute := words(qualifier)):
                         self.qualifiers[main.strip()].add(f" {attribute} ")
 
@@ -64,6 +71,8 @@ class DirectTitle:
         if len(paths) != 1:
             return None
         leaf = paths.pop()
+        if leaf.split("/", 1)[0] in self.machine_branches:
+            return None
         if qualifiers := self.qualifiers.get(title):
             article = f" {words(product.evidence)} "
             if any(qualifier in article for qualifier in qualifiers):
