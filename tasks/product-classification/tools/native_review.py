@@ -5,7 +5,36 @@ from itertools import islice
 from pathlib import Path
 
 from dirty_adapters import records
-from framework.methodology.state import digest, read_json
+from framework.methodology.state import ROOT, digest, read_json
+from runtime.ingest import Product
+
+
+def cached_source(review, descriptor):
+    location = Path(descriptor["path"])
+    path = (ROOT / location).resolve()
+    if location.is_absolute() or not path.is_relative_to(ROOT / ".artifacts") or digest(path) != descriptor["sha256"]:
+        raise ValueError("Native review snapshot differs from its registered local artifact")
+    snapshot = read_json(path)
+    if (snapshot["source"], snapshot["source_sha256"], snapshot["normalized_with_release"],
+        snapshot["source_counts"]["articles"]) != (
+        review["source_name"], review["source_sha256"], review["normalized_with_release"], review["source_records"]
+    ):
+        raise ValueError("Native review snapshot does not match the reviewed source and parser")
+    articles = {}
+    for row in snapshot["articles"]:
+        candidate = Product(**row["normalized"])
+        if candidate.location not in review["records"]:
+            continue
+        record = review["records"][candidate.location]
+        if (candidate.location in articles or not candidate.source.startswith(review["source_name"] + "!")
+                or record["group_sha256"] != row["group_sha256"]
+                or record["stratum"] != row["stratum"]
+                or record["evidence_sha256"] != sha256(candidate.evidence.encode()).hexdigest()):
+            raise ValueError("Native snapshot evidence or original locator changed")
+        articles[candidate.location] = candidate
+    if set(articles) != set(review["records"]):
+        raise ValueError("Native review snapshot is missing original article locators")
+    return articles
 
 
 def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
@@ -44,7 +73,9 @@ def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
             raise ValueError("Native ingestion changed the number of articles or source locators")
         return index
 
-    if review.get("normalized_with_release"):
+    if descriptor := review.get("snapshot"):
+        source_records = independent = cached_source(review, descriptor)
+    elif review.get("normalized_with_release"):
         if file_reader is None:
             raise ValueError("This review requires the standalone reader")
         source_records = by_locator(file_reader(source, source.suffix.lower()))
