@@ -1,0 +1,42 @@
+{
+  "id": "teacher-breadth-20261119-01",
+  "session": "teacher-breadth-20261119",
+  "round": 1,
+  "configuration_version": "1.0",
+  "worker": "archive_trial.py",
+  "hypothesis": "A bounded path-backed ZIP reader opens both blocked WebshopXML exports and preserves locale, identity and traceability on the complete English file and a fixed French prefix.",
+  "reference": {
+    "release": "v0.4.2-supplier-rc.1"
+  },
+  "challenger": {
+    "release": "v0.4.3-archive-rc.1"
+  },
+  "synthetic": null,
+  "audit": null,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "archives": {
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "expected": 88294,
+      "language": "en"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "expected": 1420264,
+      "limit": 160000,
+      "language": "fr"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "cd326ac758b15f4dfff466f0a2be3ef65a27d9b9026ef4369221440ec2678755",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/build_archive_candidate.py": "e0e79f2df17501ee4796749f9d62aee470f97a0b8e880cb3cf9bce5e92d45ea2",
+    "tools/build_supplier_candidate.py": "3cca8625e9e7142076aa6be4316ae0ce6c6b07dcb1ec20aaf40fad30f952c0ed",
+    "experiments/candidates/archive-streaming/test_supplier_archive.py": "465db84049c0b606519aa36e41880ec9dc8063179062ea718c2dd7bb1bc8c39f",
+    "experiments/candidates/archive-streaming/supplier_archive.py": "382f9f37abd4b2ed464f4eb3026af1edc2007182046d4f80afe063db3aecf0ea"
+  }
+}

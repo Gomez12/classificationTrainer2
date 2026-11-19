@@ -1,0 +1,64 @@
+{
+  "id": "teacher-breadth-20261119-03",
+  "session": "teacher-breadth-20261119",
+  "round": 3,
+  "configuration_version": "1.0",
+  "worker": "archive_trial.py",
+  "hypothesis": "The sealed archive reader sustains bounded memory and preserves every identifier, locale and trace locator through the entire French XML member and its end-of-stream integrity check.",
+  "reference": {
+    "release": "v0.4.2-supplier-rc.1"
+  },
+  "challenger": {
+    "release": "v0.4.3-archive-rc.1"
+  },
+  "synthetic": null,
+  "audit": null,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "archives": {
+    "dump-french-webshopxml.xml.zip": {
+      "expected": 1420264,
+      "language": "fr"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "4423adf3572558269028303fc7fb464833408b88e623ce9c83efbd80c998a835",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/build_archive_candidate.py": "e0e79f2df17501ee4796749f9d62aee470f97a0b8e880cb3cf9bce5e92d45ea2",
+    "tools/build_supplier_candidate.py": "3cca8625e9e7142076aa6be4316ae0ce6c6b07dcb1ec20aaf40fad30f952c0ed",
+    "experiments/candidates/archive-streaming/test_supplier_archive.py": "465db84049c0b606519aa36e41880ec9dc8063179062ea718c2dd7bb1bc8c39f",
+    "experiments/candidates/archive-streaming/supplier_archive.py": "382f9f37abd4b2ed464f4eb3026af1edc2007182046d4f80afe063db3aecf0ea",
+    "tools/long_trial.py": "8c4c11b9f51a634397f5fd076edc976d75b4f1cebcd5d8193bcec3f93895a43c",
+    "tools/dashboard.py": "82c10b65c122d6536e05293e763303cc87a70062a549ee6ed35e1c1ffac33b0c"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/archive_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-breadth-20261119/spec-03.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1284136.755091458"
+  ],
+  "session_id": "teacher-breadth-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": 1800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T07:14:33.408541+00:00",
+  "status": "completed",
+  "elapsed_seconds": 566.018,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T07:29:28.406750+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T07:23:59.445027+00:00"
+}

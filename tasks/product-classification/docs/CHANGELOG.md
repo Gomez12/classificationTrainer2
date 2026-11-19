@@ -20,3 +20,5 @@
 - Measured the sealed v0.4.2 supplier candidate on the entire frozen 1,635-record cohort. Recorded matched level-4 comparisons for each complete release and kept real supplier review denominators separate.
 - Recorded standalone classification and review counts for the full WD40 export and the measured XLSX prefix. Added these scopes to CurrentState and to the reproducible session report.
 - Retained an experimental structured-fabric qualifier rule after paired development checks. Fresh confirmation is pending.
+- Added an experimental bounded streaming route for the English and French WebshopXML ZIP exports. Preserved the archive member, article locator and declared export language through the standalone runtime.
+- Registered the eight-file DirtyInput inventory and a Golden Synthetic development panel with 48 independent groups across nine catalog branches. Measured both shortlist recall and final classification for an experimental fuzzy reserve.

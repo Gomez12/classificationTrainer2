@@ -94,7 +94,10 @@
     "teacher-confirmation-20261119-31",
     "teacher-confirmation-20261119-32",
     "teacher-confirmation-20261119-33",
-    "teacher-confirmation-20261119-34"
+    "teacher-confirmation-20261119-34",
+    "teacher-breadth-20261119-01",
+    "teacher-breadth-20261119-02",
+    "teacher-breadth-20261119-03"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -121,7 +124,8 @@
     "golden_synthetic_release_boundary": "datasets/checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json",
     "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json",
     "synthetic_supplier_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json",
-    "golden_synthetic_fabric_qualifier_development": "datasets/checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json"
+    "golden_synthetic_fabric_qualifier_development": "datasets/checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json",
+    "golden_synthetic_supplier_wide_development": "datasets/checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -145,25 +149,25 @@
     "experiments/evaluations/teacher-review-20261118.json",
     "experiments/evaluations/teacher-synthetic-20261118.json",
     "experiments/evaluations/teacher-sample-20261118.json",
-    "experiments/evaluations/teacher-confirmation-20261119.json"
+    "experiments/evaluations/teacher-confirmation-20261119.json",
+    "experiments/evaluations/teacher-breadth-20261119.json"
   ],
   "known_problems": [
     "Independent representative real level-4 accuracy remains unverified. Native reviews are provisional and cover targeted article groups.",
-    "The frozen v3 benchmark is dominated by Dutch workwear. Maintenance, diverse suppliers, and additional languages require broader evidence.",
-    "The standalone runtime processed the full 36-article WD40 source and 628 of 1,739 XLSX articles in the bounded coverage run. The largest XML has only scoped classification checks.",
-    "The runtime heuristic language identification can return und. The selected model does not list Dutch among its core languages.",
+    "The new synthetic breadth panel spans nine catalog branches. The current classifier scored 7/36 exact on eligible cases in this small exploratory panel.",
+    "Makita legacy WebShopXML and Bär tabular routes remain unsupported. The experimental archive bundle supports the large English and French ZIP exports.",
+    "The metadata language is available for both archives. Other native readers can still report und for numeric or ambiguous export metadata.",
     "The source workbook terms have no explicit redistribution license. Keep the local snapshot and source checksums.",
-    "Pi TUI was unavailable in the current execution environment. The independent CLI wrapper passed."
+    "Pi TUI was unavailable in the previous execution environment. The independent CLI wrapper passed ZIP verification."
   ],
   "unfinished_work": [
-    "Independently confirm the fabric-qualifier development policy before packaging it.",
-    "Expand real export outcome coverage and representative provisional native reviews while preserving source groups.",
-    "Promote an initial stable release after the task-specific acceptance gates are satisfied."
+    "Support Makita legacy XML and Bär tabular exports while preserving group/variant traceability.",
+    "Improve candidate recall and sold-item evidence checks on representative unseen product families.",
+    "Confirm current broad multilingual classification quality on independent data before promotion."
   ],
   "next_steps": [
-    "Build a fresh Teacher-authored synthetic confirmation set across unseen garment families, explicit sourcing qualifiers, and packaging or accessory decoys.",
-    "Sample additional native suppliers and product families and record comparable issued labels, reviewed level-4 outcomes, and performance.",
-    "Investigate the XLSX semantic fallback bottleneck and compare safe prompt or batch adaptations on matched protected evaluation panels."
+    "Test the two remaining native readers through the standalone runtime and verify full article counts and identifiers.",
+    "Use a fresh broad panel to test shared shortlist and compatibility errors before adding narrowly scoped rules."
   ],
   "sessions": [
     {
@@ -261,10 +265,29 @@
       "finished_rounds": 34,
       "complete_comparisons": 30,
       "status": "completed"
+    },
+    {
+      "id": "teacher-breadth-20261119",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-breadth-20261119.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-breadth-20261119.json",
+      "experimental_seconds": 861.726,
+      "elapsed_seconds": 1200.908,
+      "budget_seconds": 1800,
+      "prepared_at": "2026-11-19T07:06:01.617339+00:00",
+      "finished_at": "2026-11-19T07:26:02.524986+00:00",
+      "finished_rounds": 3,
+      "complete_comparisons": 3,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
     "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
     "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
     "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
   },
@@ -300,7 +323,8 @@
     "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
     "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
     "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436",
-    "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737"
+    "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737",
+    "checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json": "0085e428d6f23807dab43b2f2f3d78bc8045a9b6d2dbb13dc23ffb258cbb01c4"
   },
   "task_history": [],
   "session_summary": {
@@ -331,7 +355,7 @@
     "network": "Default sandbox DNS blocked. Scoped network access downloaded public workbooks, model and dependencies. Inference ran offline.",
     "model_choice": "LFM3-1.7B is the authorized post-trained text checkpoint. The task used text inputs. The Base checkpoint would need instruction adaptation, and the remaining allowed models add modalities not required here.",
     "table_schema_note": "Structural verification used portable synthetic fixtures only.",
-    "latest_teacher_review": "teacher-confirmation-20261119"
+    "latest_teacher_review": "teacher-breadth-20261119"
   },
   "pareto_confirmation": [
     {
@@ -414,6 +438,16 @@
         "teacher-confirmation-20261119-31",
         "teacher-confirmation-20261119-32"
       ]
+    },
+    "v0.4.3-archive-rc.2": {
+      "release_id": "v0.4.3-archive-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.2",
+      "manifest_sha256": "cd9b70e6f460e28bdd8d517368b30c77adc2a135b1dbf680f63c14253e507910",
+      "release_decision": "experiments/release-decisions/v0.4.3-archive-rc.2.json",
+      "base_release": "v0.4.2-supplier-rc.1",
+      "status": "archive_ingestion_and_compatibility_verified",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "method": "semantic-fusion"
     }
   },
   "retained_experiment": {
@@ -506,5 +540,7 @@
     "config": "experiments/configs/teacher-confirmation-20261119-34.json",
     "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "status": "development_confirmation_pending"
-  }
+  },
+  "latest_archive_candidate": "v0.4.3-archive-rc.2",
+  "source_profile_session": "experiments/sessions/teacher-breadth-20261119-start.json"
 }

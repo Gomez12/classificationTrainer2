@@ -1,0 +1,73 @@
+{
+  "id": "teacher-breadth-20261119-02",
+  "session": "teacher-breadth-20261119",
+  "round": 2,
+  "configuration_version": "1.0",
+  "worker": "breadth_trial.py",
+  "hypothesis": "Reserving two of eight shortlist positions for fuzzy catalog matches increases level-4 shortlist recall across underrepresented branches while preserving accuracy, coverage, and appropriate abstentions on a separate development guard.",
+  "reference": {
+    "shortlist": "current ProductSearch with eight slots",
+    "release": "v0.4.3-archive-rc.1"
+  },
+  "challenger": {
+    "shortlist": "current leading six and up to two fuzzy additions with the prior tail slot scores",
+    "release": "v0.4.3-archive-rc.1"
+  },
+  "synthetic": "supplier-wide-development",
+  "audit": null,
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "4423adf3572558269028303fc7fb464833408b88e623ce9c83efbd80c998a835",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/build_archive_candidate.py": "e0e79f2df17501ee4796749f9d62aee470f97a0b8e880cb3cf9bce5e92d45ea2",
+    "tools/build_supplier_candidate.py": "3cca8625e9e7142076aa6be4316ae0ce6c6b07dcb1ec20aaf40fad30f952c0ed",
+    "experiments/candidates/archive-streaming/test_supplier_archive.py": "465db84049c0b606519aa36e41880ec9dc8063179062ea718c2dd7bb1bc8c39f",
+    "experiments/candidates/archive-streaming/supplier_archive.py": "382f9f37abd4b2ed464f4eb3026af1edc2007182046d4f80afe063db3aecf0ea",
+    "tools/breadth_trial.py": "c437cef9e5ba78bd1356df4b3389b224dbaf65b084e9d517691b80a5c9e9bd5f",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e"
+  },
+  "sample_seed": 2026111915,
+  "panels": {
+    "breadth": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "count": 48
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "count": 48
+    }
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-breadth-20261119/spec-02.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1283899.911521625"
+  ],
+  "session_id": "teacher-breadth-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": 1800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T07:10:36.558166+00:00",
+  "status": "completed",
+  "elapsed_seconds": 187.557,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T07:25:31.556497+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T07:13:44.123493+00:00"
+}

@@ -11,7 +11,7 @@ ROOT = TASK.parents[1]
 sys.path.insert(0, str(ROOT))
 from framework.methodology.state import read_json
 from framework.reporting.html import bullets, chart, render, table
-from dashboard import benchmark, render_index, scroll_table, standalone_coverage_table, supplier_evidence
+from dashboard import benchmark, breadth_evidence, render_index, reviewed_runs, scroll_table, standalone_coverage_table, supplier_evidence
 
 
 OUTPUT = TASK / "deliverables/CurrentState"
@@ -57,6 +57,7 @@ def dataset_manifest(state, name):
 def training_inventory(state):
     training = dataset_manifest(state, "training").get("records")
     roles_training = dataset_manifest(state, "training_roles_v2").get("records")
+    breadth = dataset_manifest(state, "golden_synthetic_supplier_wide_development")
     development = dataset_manifest(state, "golden_synthetic_supplier_sample_development").get("records")
     confirmation = dataset_manifest(state, "golden_synthetic_supplier_sample_confirmation").get("records")
     sample_total = development + confirmation if development is not None and confirmation is not None else None
@@ -66,6 +67,9 @@ def training_inventory(state):
     if roles_training is not None:
         rows.append(("Product-role training data", roles_training, "Separate LoRA trial"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
+    if breadth:
+        rows.append(("Golden Synthetic breadth panel", breadth["records"],
+                     f"Development · {breadth['level1_branches']} catalog branches"))
     return scroll_table(("Dataset", "Examples", "Purpose"), [
         (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in rows
     ])
@@ -133,6 +137,9 @@ def report(session_id=None):
                 break
         evidence = supplier_evidence(trial, archives, recommended, state.get("input_fingerprints"))
         overview.append(("supplier", "Evaluation on actual DirtyInput", evidence))
+        latest_breadth = next((item for item in reviewed_runs(archives) if item.get("panels")), None)
+        if latest_breadth:
+            overview.append(("breadth", "Exploratory classification breadth", breadth_evidence(latest_breadth)))
         inventory = training_inventory(state)
         if trial:
             link = escape(Path(trial_session["report"]).name, quote=True)

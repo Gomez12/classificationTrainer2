@@ -1,0 +1,78 @@
+{
+  "release_id": "v0.4.3-archive-rc.2",
+  "manifest_sha256": "cd9b70e6f460e28bdd8d517368b30c77adc2a135b1dbf680f63c14253e507910",
+  "compared_to": "v0.4.2-supplier-rc.1",
+  "decision": "publish_experimental_archive_candidate",
+  "approved": false,
+  "evaluation": "experiments/evaluations/teacher-breadth-20261119.json",
+  "measured_archive_release": "v0.4.3-archive-rc.1",
+  "measured_archive_manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f",
+  "archive_receipts": {
+    "teacher-breadth-20261119-01": {
+      "english_complete": {
+        "expected": 88294,
+        "target": 88294,
+        "base_identified": 0,
+        "streamed": 88294,
+        "identified": 88294,
+        "sampled": 0,
+        "errors": 0,
+        "missing_evidence": 0,
+        "source_sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+        "complete": true,
+        "base_reasons": [
+          "malformed_or_unsafe_input"
+        ],
+        "seconds": 43.09404800017364,
+        "identifier_stream_sha256": "c54cd0429a4e063ac696ca45bfb229d9efeca03d80891aecfd9d9147ad2080f7",
+        "target_met": true
+      }
+    },
+    "teacher-breadth-20261119-03": {
+      "french_complete": {
+        "expected": 1420264,
+        "target": 1420264,
+        "base_identified": 0,
+        "streamed": 1420264,
+        "identified": 1420264,
+        "sampled": 0,
+        "errors": 0,
+        "missing_evidence": 0,
+        "source_sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+        "complete": true,
+        "base_reasons": [
+          "malformed_or_unsafe_input"
+        ],
+        "seconds": 563.4832935829181,
+        "identifier_stream_sha256": "d09db559baeada764831eaaff53754e71da323863168bd82abbd179188c860c1",
+        "target_met": true
+      }
+    }
+  },
+  "recovery_verification": {
+    "release_id": "v0.4.3-archive-rc.2",
+    "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.2",
+    "manifest_sha256": "cd9b70e6f460e28bdd8d517368b30c77adc2a135b1dbf680f63c14253e507910",
+    "previous_manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f",
+    "portable_tests": 11,
+    "independent_cli_smoke": "passed",
+    "same_successful_reader_rows": {
+      "Dump-English-webshopxml3.1.xml.zip": 128,
+      "dump-french-webshopxml.xml.zip": 128
+    },
+    "same_classifier_and_model": true,
+    "changed_artifacts": [
+      "runtime/supplier_input.py",
+      "tests/test_archive_recovery.py"
+    ]
+  },
+  "rejected_retrieval_experiment": "teacher-breadth-20261119-02",
+  "gates": {
+    "standalone_cli": true,
+    "portable_tests": true,
+    "full_zip_ingestion_in_original_archive_release": true,
+    "unchanged_classifier_model_and_catalog": true,
+    "representative_real_level4_verified": false,
+    "all_dirty_input_formats_supported": false
+  }
+}

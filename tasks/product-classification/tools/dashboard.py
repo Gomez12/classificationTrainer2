@@ -433,6 +433,57 @@ def native_exact_comparison(run, before, after, labels):
     return f"<figure class='native-exact'><figcaption>{caption}</figcaption><dl>{''.join(rows)}</dl></figure>"
 
 
+def profiled_supplier_inputs(profile, runs, fingerprints=None):
+    rows = []
+    articles = 0
+    for name, source in profile.items():
+        checksum = source["sha256"]
+        if fingerprints is not None and fingerprints.get(f"DirtyInputData/{name}") != checksum:
+            continue
+        articles += source["articles"]
+        measured = next((run["ingestion"][name] for run in runs
+                         if run.get("ingestion", {}).get(name, {}).get("source_sha256") == checksum), None)
+        outcome = "Baseline reader available" if source["baseline_route"] == "readable" else "Baseline blocked"
+        if measured is not None:
+            scope = "complete" if measured.get("complete") else "prefix"
+            outcome = f"{measured['identified']:,} identifiers · {scope}"
+            if measured.get("errors"):
+                outcome += f" · {measured['errors']:,} read errors"
+        rows.append((name, source["format"], source["declared_language"], f"{source['articles']:,}",
+                     f"{source['groups']:,}", outcome))
+    if not rows:
+        return ""
+    return (
+        f"<p><strong>{articles:,} profiled article rows across {len(rows)} exports.</strong> "
+        "Exports can repeat articles across languages. These figures describe source structure and ingestion.</p>"
+        + scroll_table(("Source", "Format", "Export language", "Article rows", "Groups", "Reader evidence"), rows)
+    )
+
+
+def breadth_evidence(run):
+    panels = run.get("panels", {})
+    if not panels:
+        return ""
+    comparisons = (
+        ("Level-4 shortlist hits", "shortlist_hits", "eligible"),
+        ("Overall exact level-4", "correct", "eligible"),
+        ("Labels issued on eligible cases", "eligible_classified", "eligible"),
+        ("Appropriate review", "appropriate_abstentions", "ambiguous"),
+    )
+    rows = []
+    for suite, panel in panels.items():
+        name = "New breadth panel" if suite == "breadth" else "Development guard"
+        key = "synthetic" if suite == "breadth" else "guard"
+        results = [run.get("metrics", {}).get(arm, {}).get(key, {}) for arm in ARMS]
+        for label, count, total in comparisons:
+            rows.append((name, label, *(ratio(item, count, total) for item in results)))
+    scope = " · ".join(f"{panel['paired']:,}/{panel['target']:,} paired in {suite}" for suite, panel in panels.items())
+    return (
+        f"<p>{scope}. These paired probes use synthetic development data.</p>"
+        + scroll_table(("Panel", "Measure", "Reference", "Fuzzy reserve"), rows)
+    )
+
+
 def supplier_evidence(trial, archives, recommended, fingerprints=None):
     runs = reviewed_runs(archives)
     files = trial.get("files", {})
@@ -515,8 +566,10 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
         else:
             review = "Level-4 evaluation pending"
         rows.append((source, f"{item['identified']:,} / {item['articles']:,}", review))
+    profile = next((archive["source_profile"] for _, archive in archives if archive.get("source_profile")), {})
+    inventory = profiled_supplier_inputs(profile, runs, fingerprints)
     return (
-        headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
+        inventory + headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
         + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
         + (scroll_table(("DirtyInput export", "Ingested", "Native level-4 evidence"), rows) if rows else "")
         + "<p class='evidence-limit'><strong>Independent real level-4 accuracy remains unverified.</strong> "

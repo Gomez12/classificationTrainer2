@@ -1,0 +1,740 @@
+{
+  "state": {
+    "task_id": "product-classification",
+    "title": "Multilingual Product Classification",
+    "task_version": "1.0.0",
+    "framework_version": "2.0.1",
+    "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+    "stable_release": null,
+    "candidate": {
+      "release_id": "v0.1.0-rc.1",
+      "manifest": "deliverables/agenttrained/manifest.json",
+      "tag": "candidate/product-classification/v0.1.0-rc.1",
+      "decision": "experiments/release-decisions/v0.1.0-rc.1.json",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "method": "semantic-fusion",
+      "manifest_sha256": "b01f5307eeb722f9fc8ec8c6f01c33b7cffad00d94bab9a82c5ec5be3fe0a98c"
+    },
+    "experiments": [
+      "lexical",
+      "fuzzy",
+      "semantic-fuzzy",
+      "lora",
+      "semantic-adapted",
+      "lexical-v2",
+      "semantic-hybrid",
+      "semantic-fusion",
+      "lexical-v2-confirmation",
+      "semantic-fusion-confirmation",
+      "dirty-inputs-20261118",
+      "teacher-title-20261118-iteration-1",
+      "teacher-title-20261118-iteration-2",
+      "teacher-5h-20261118-01",
+      "teacher-5h-20261118-02",
+      "teacher-review-20261118-01",
+      "teacher-review-20261118-02",
+      "teacher-review-20261118-03",
+      "teacher-review-20261118-04",
+      "teacher-review-20261118-05",
+      "teacher-review-20261118-06",
+      "teacher-review-20261118-07",
+      "teacher-review-20261118-08",
+      "teacher-review-20261118-09",
+      "teacher-review-20261118-10",
+      "teacher-review-20261118-11",
+      "teacher-review-20261118-12",
+      "teacher-review-20261118-13",
+      "teacher-review-20261118-14",
+      "teacher-review-20261118-15",
+      "teacher-review-20261118-16",
+      "teacher-review-20261118-17",
+      "teacher-review-20261118-18",
+      "teacher-review-20261118-19",
+      "teacher-synthetic-20261118-01",
+      "teacher-synthetic-20261118-02",
+      "teacher-synthetic-20261118-03",
+      "teacher-synthetic-20261118-04",
+      "teacher-synthetic-20261118-05",
+      "teacher-synthetic-20261118-06",
+      "teacher-synthetic-20261118-07",
+      "teacher-synthetic-20261118-08",
+      "teacher-synthetic-20261118-09",
+      "teacher-sample-20261118-01",
+      "teacher-sample-20261118-02",
+      "teacher-sample-20261118-03",
+      "teacher-confirmation-20261119-01",
+      "teacher-confirmation-20261119-02",
+      "teacher-confirmation-20261119-03",
+      "teacher-confirmation-20261119-04",
+      "teacher-confirmation-20261119-05",
+      "teacher-confirmation-20261119-06",
+      "teacher-confirmation-20261119-07",
+      "teacher-confirmation-20261119-08",
+      "teacher-confirmation-20261119-09",
+      "teacher-confirmation-20261119-10",
+      "teacher-confirmation-20261119-11",
+      "teacher-confirmation-20261119-12",
+      "teacher-confirmation-20261119-13",
+      "teacher-confirmation-20261119-14",
+      "teacher-confirmation-20261119-15",
+      "teacher-confirmation-20261119-16",
+      "teacher-confirmation-20261119-17",
+      "teacher-confirmation-20261119-18",
+      "teacher-confirmation-20261119-19",
+      "teacher-confirmation-20261119-20",
+      "teacher-confirmation-20261119-21",
+      "teacher-confirmation-20261119-22",
+      "teacher-confirmation-20261119-23",
+      "teacher-confirmation-20261119-24",
+      "teacher-confirmation-20261119-25",
+      "teacher-confirmation-20261119-26",
+      "teacher-confirmation-20261119-27",
+      "teacher-confirmation-20261119-28",
+      "teacher-confirmation-20261119-29",
+      "teacher-confirmation-20261119-30",
+      "teacher-confirmation-20261119-31",
+      "teacher-confirmation-20261119-32",
+      "teacher-confirmation-20261119-33",
+      "teacher-confirmation-20261119-34"
+    ],
+    "datasets": {
+      "training": "datasets/syntheticdata/v1.manifest.json",
+      "golden_synthetic_development": "datasets/checkdata/goldensynthetic/v1.manifest.json",
+      "golden_synthetic_confirmation": "datasets/checkdata/goldensynthetic/confirmation-v1.manifest.json",
+      "protected_golden": null,
+      "golden_synthetic_named": "datasets/checkdata/goldensynthetic/named-v1.manifest.json",
+      "golden_synthetic_material": "datasets/checkdata/goldensynthetic/material-v1.manifest.json",
+      "golden_synthetic_supplier_development": "datasets/checkdata/goldensynthetic/supplier-development-v2.manifest.json",
+      "golden_synthetic_supplier_confirmation": "datasets/checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json",
+      "golden_synthetic_supplier_sample_development": "datasets/checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json",
+      "golden_synthetic_supplier_sample_confirmation": "datasets/checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json",
+      "golden_synthetic_maintenance_development": "datasets/checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json",
+      "golden_synthetic_maintenance_confirmation": "datasets/checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json",
+      "golden_synthetic_footwear_grade_confirmation": "datasets/checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json",
+      "golden_synthetic_footwear_compatibility_confirmation": "datasets/checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json",
+      "golden_synthetic_maintenance_specification_confirmation": "datasets/checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json",
+      "golden_synthetic_garment_boundary_development": "datasets/checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json",
+      "synthetic_context_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json",
+      "golden_synthetic_maintenance_compound_development": "datasets/checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json",
+      "golden_synthetic_denim_development": "datasets/checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json",
+      "training_roles_v2": "datasets/syntheticdata/roles-v2.manifest.json",
+      "adapter_fallback_development": "datasets/checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json",
+      "golden_synthetic_release_boundary": "datasets/checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json",
+      "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json",
+      "synthetic_supplier_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json",
+      "golden_synthetic_fabric_qualifier_development": "datasets/checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json"
+    },
+    "checkpoints": [
+      "experiments/artifacts/lora-r8/manifest.json",
+      "experiments/artifacts/lora-roles-v2/manifest.json"
+    ],
+    "evaluations": [
+      "experiments/evaluations/fuzzy.json",
+      "experiments/evaluations/lexical-v2-confirmation.json",
+      "experiments/evaluations/lexical-v2.json",
+      "experiments/evaluations/lexical.json",
+      "experiments/evaluations/semantic-adapted.json",
+      "experiments/evaluations/semantic-fusion-confirmation.json",
+      "experiments/evaluations/semantic-fusion.json",
+      "experiments/evaluations/semantic-fuzzy.json",
+      "experiments/evaluations/semantic-hybrid.json",
+      "experiments/evaluations/pi-tui.json",
+      "experiments/evaluations/standalone-smoke.json",
+      "experiments/evaluations/dirty-inputs-20261118.json",
+      "experiments/evaluations/teacher-title-20261118.json",
+      "experiments/evaluations/teacher-5h-20261118.json",
+      "experiments/evaluations/teacher-review-20261118.json",
+      "experiments/evaluations/teacher-synthetic-20261118.json",
+      "experiments/evaluations/teacher-sample-20261118.json",
+      "experiments/evaluations/teacher-confirmation-20261119.json"
+    ],
+    "known_problems": [
+      "Independent representative real level-4 accuracy remains unverified. Native reviews are provisional and cover targeted article groups.",
+      "The frozen v3 benchmark is dominated by Dutch workwear. Maintenance, diverse suppliers, and additional languages require broader evidence.",
+      "The standalone runtime processed the full 36-article WD40 source and 628 of 1,739 XLSX articles in the bounded coverage run. The largest XML has only scoped classification checks.",
+      "The runtime heuristic language identification can return und. The selected model does not list Dutch among its core languages.",
+      "The source workbook terms have no explicit redistribution license. Keep the local snapshot and source checksums.",
+      "Pi TUI was unavailable in the current execution environment. The independent CLI wrapper passed."
+    ],
+    "unfinished_work": [
+      "Independently confirm the fabric-qualifier development policy before packaging it.",
+      "Expand real export outcome coverage and representative provisional native reviews while preserving source groups.",
+      "Promote an initial stable release after the task-specific acceptance gates are satisfied."
+    ],
+    "next_steps": [
+      "Build a fresh Teacher-authored synthetic confirmation set across unseen garment families, explicit sourcing qualifiers, and packaging or accessory decoys.",
+      "Sample additional native suppliers and product families and record comparable issued labels, reviewed level-4 outcomes, and performance.",
+      "Investigate the XLSX semantic fallback bottleneck and compare safe prompt or batch adaptations on matched protected evaluation panels."
+    ],
+    "sessions": [
+      {
+        "id": "bootstrap",
+        "report": "deliverables/CurrentState/session-bootstrap.html",
+        "experimental_seconds": 274.043,
+        "budget_seconds": 10800,
+        "prepared_at": "2026-11-17T23:56:31.550457+00:00",
+        "finished_at": "2026-11-18T00:10:53.247494+00:00"
+      },
+      {
+        "id": "dirty-inputs-20261118",
+        "report": "deliverables/CurrentState/session-dirty-inputs-20261118.html",
+        "evaluation": "experiments/evaluations/dirty-inputs-20261118.json",
+        "experimental_seconds": 1788.039,
+        "budget_seconds": 1800,
+        "prepared_at": "2026-11-18T00:19:27.028317+00:00",
+        "finished_at": "2026-11-18T00:51:52.867279+00:00"
+      },
+      {
+        "id": "teacher-title-20261118",
+        "report": "deliverables/CurrentState/session-teacher-title-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-title-20261118.json",
+        "experimental_seconds": 1800.09,
+        "budget_seconds": 1800,
+        "prepared_at": "2026-11-18T01:00:14.036566+00:00",
+        "finished_at": "2026-11-18T01:30:14.246849+00:00"
+      },
+      {
+        "id": "teacher-5h-20261118",
+        "report": "deliverables/CurrentState/session-teacher-5h-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-5h-20261118.json",
+        "experimental_seconds": 1269.726,
+        "budget_seconds": 18000,
+        "prepared_at": "2026-11-18T01:43:17.387997+00:00",
+        "finished_at": "2026-11-18T02:04:40.176452+00:00",
+        "finished_rounds": 1,
+        "status": "stopped_by_user"
+      },
+      {
+        "id": "teacher-review-20261118",
+        "mode": "teacher_review",
+        "report": "deliverables/CurrentState/session-teacher-review-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-review-20261118.json",
+        "experimental_seconds": 15958.341,
+        "elapsed_seconds": 18005.746,
+        "budget_seconds": 18000,
+        "prepared_at": "2026-11-18T02:20:37.248740+00:00",
+        "finished_at": "2026-11-18T07:20:42.995139+00:00",
+        "finished_rounds": 19,
+        "complete_comparisons": 18,
+        "status": "completed"
+      },
+      {
+        "id": "teacher-synthetic-20261118",
+        "mode": "teacher_review",
+        "report": "deliverables/CurrentState/session-teacher-synthetic-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-synthetic-20261118.json",
+        "experimental_seconds": 7935.543,
+        "elapsed_seconds": 10812.171,
+        "budget_seconds": 10800,
+        "prepared_at": "2026-11-18T08:16:44.405788+00:00",
+        "finished_at": "2026-11-18T11:16:56.576788+00:00",
+        "finished_rounds": 9,
+        "complete_comparisons": 9,
+        "status": "completed"
+      },
+      {
+        "id": "teacher-sample-20261118",
+        "mode": "teacher_review",
+        "report": "deliverables/CurrentState/session-teacher-sample-20261118.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-sample-20261118.json",
+        "experimental_seconds": 2644.247,
+        "elapsed_seconds": 18726.192,
+        "budget_seconds": 14400,
+        "scheduled_end": "2026-11-18T20:03:49.780940+00:00",
+        "prepared_at": "2026-11-18T16:03:49.780940+00:00",
+        "finished_at": "2026-11-18T21:15:55.973144+00:00",
+        "archived_at": "2026-11-19T01:47:51.770981+00:00",
+        "finished_rounds": 3,
+        "complete_comparisons": 3,
+        "status": "completed_with_wall_clock_interruptions",
+        "confirmation": "pending"
+      },
+      {
+        "id": "teacher-confirmation-20261119",
+        "mode": "teacher_review",
+        "report": "deliverables/CurrentState/session-teacher-confirmation-20261119.html",
+        "teacher_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+        "experimental_seconds": 10745.448,
+        "elapsed_seconds": 13917.614,
+        "budget_seconds": 14400,
+        "prepared_at": "2026-11-19T02:21:27.232966+00:00",
+        "finished_at": "2026-11-19T06:13:24.847036+00:00",
+        "finished_rounds": 34,
+        "complete_comparisons": 30,
+        "status": "completed"
+      }
+    ],
+    "input_fingerprints": {
+      "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "reference_fingerprints": {
+      "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
+      "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
+      "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
+      "raw/NL.xlsx": "a33c4c1fa4710931afd7b7337b968c2566e8208427718bdc99372bf387da5d2c"
+    },
+    "dataset_manifest_fingerprints": {
+      "checkdata/goldensynthetic/confirmation-v1.manifest.json": "1f0affab4a7def3c891cfb62c12a445e47181569ed176ecc98c24973e2d51004",
+      "checkdata/goldensynthetic/v1.manifest.json": "bd04d21720980928d9232b9d40099e57c049021c90b68cfeda59125cb60b39ec",
+      "syntheticdata/v1.manifest.json": "0f0401ee3acf2373e5626c5a9648f8262b9311c63d9ea1b84b1d20b795df89e2",
+      "checkdata/goldensynthetic/named-v1.manifest.json": "8ac05aa6fc6393f0e282b6b7930d02506e6d2c0996197ea23105ff367b069a3b",
+      "checkdata/goldensynthetic/material-v1.manifest.json": "301cb7d3ea486ac7cd1f9e4be39f7340fecb1fd33481eb96a004c6f641eba738",
+      "checkdata/goldensynthetic/supplier-development-v2.manifest.json": "6d93786c2fdeeb22ef280e177739c17b00dcfaba9b259a96935bd7f40283f5cb",
+      "checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json": "0b3c77a7608f4633b62b2f7247a8c32a764d1025e41367b32520c0a3853ec3d9",
+      "checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json": "e22125b0911305827b1a987b9d7f85ac8971ce3d59ca7cf1c3971d52039170be",
+      "checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json": "e66bbd22673800e7995b00d04b37f8bc25a53a558e9843048288b41f5b135aa6",
+      "checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json": "a01f6ce7aad1b64be4e3b4e1140e1b1b2fafb12228c7bb2e0928d9c2992e9cc9",
+      "checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json": "3f5cba8a509a9f1a2aba1a9839e300f9e3db2527d6356769232587c6e2f3f34b",
+      "checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json": "8fab9d6556cba0be09619f0cf5428a90312613d7dc2522b8265ef752121e0c26",
+      "checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json": "c2e17f64082c3c7e5bacaf41e4dd4e3138c58d72a76c1f7ab52eb0b76b0d2568",
+      "checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json": "bbe821373ee9f55548780db8386032e38c12a6f5f4ffea8135ee1b208eb221c8",
+      "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
+      "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5",
+      "checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json": "a24428a9041ae6e5d413a644be7a2b4a11ca3851e5403e0ca8d646f78a06b62f",
+      "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6",
+      "syntheticdata/roles-v2.manifest.json": "f567019838e61351b8cbb2ac7cf5dbf481408f5ddc3296b61a19437044f6ca67",
+      "checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json": "cd6aa5cdcf4a4e4fc27526548458cbca8bd9eea1590bce6ed085a6851e83d6d1",
+      "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
+      "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
+      "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436",
+      "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737"
+    },
+    "task_history": [],
+    "session_summary": {
+      "starting_state": [
+        "The target directory began empty, with no Git repository, task, datasets or releases."
+      ],
+      "changes": [
+        "Created the initial framework and task specification. Both input directories remained empty.",
+        "Acquired four authoritative workbooks. Their hierarchies matched, with no missing translations or conflicting descriptions."
+      ],
+      "work": [
+        "Built the independent runtime and normalized catalog. Implemented multi-record parsing, schema enforcement and a local Pi command.",
+        "Authored 84 training records from 28 seeds, 32 development records, and 20 confirmation records. Training and synthetic evaluation groups were separated.",
+        "Completed lexical, unadapted semantic and LoRA comparisons. Retained the final trained weights and local intermediate checkpoints.",
+        "Pi-agent 1.5.2 passed offline TUI checks for reading a product file and abstaining on inline input.",
+        "The sealed bundle ran from outside the repository and produced the expected classified, needs-review and invalid-input outcomes."
+      ],
+      "tradeoffs": [
+        "Lexical v2 led overall synthetic correctness on confirmation at 7/14. Fusion issued fewer predictions and improved exact match among issued eligible products to 5/6.",
+        "Fusion abstained on 3/6 under-specified confirmation inputs. Lexical v2 abstained on 2/6.",
+        "The unadapted model was selected for the combined candidate. The trained adapter and compact prompt regressed."
+      ],
+      "failures": [
+        "The compact prompt abstained on all development examples and was rejected.",
+        "The first Pi verification saw the result editor at its final record. The functional test was updated to inspect the result from the beginning."
+      ],
+      "environment": "Apple M1 with 8 CPU and 8 GPU cores, 16 GB unified memory and 23 GiB available at preparation. macOS arm64, Python 3.11, PyTorch 2.15, Transformers 5.23. Metal outside the coding sandbox. CPU inference also verified.",
+      "network": "Default sandbox DNS blocked. Scoped network access downloaded public workbooks, model and dependencies. Inference ran offline.",
+      "model_choice": "LFM3-1.7B is the authorized post-trained text checkpoint. The task used text inputs. The Base checkpoint would need instruction adaptation, and the remaining allowed models add modalities not required here.",
+      "table_schema_note": "Structural verification used portable synthetic fixtures only.",
+      "latest_teacher_review": "teacher-confirmation-20261119"
+    },
+    "pareto_confirmation": [
+      {
+        "id": "lexical-v2-confirmation",
+        "overall": 0.5,
+        "issued_exact": 0.7,
+        "ambiguous_abstention": 0.3333333333333333,
+        "median_seconds": 0.0023749585961923003
+      },
+      {
+        "id": "semantic-fusion-confirmation",
+        "overall": 0.35714285714285715,
+        "issued_exact": 0.8333333333333334,
+        "ambiguous_abstention": 0.5,
+        "median_seconds": 1.140016645542346
+      }
+    ],
+    "experimental_candidates": {
+      "v0.2.0-streaming-rc.1": {
+        "path": ".artifacts/releases/product-classification/v0.2.0-streaming-rc.1",
+        "release_id": "v0.2.0-streaming-rc.1",
+        "manifest_sha256": "7242f2ecd0bfb1baae227958c15999b0737eb523130c73a57fa2323354e5267b",
+        "run": "teacher-review-20261118-07",
+        "builder": "tools/build_streaming_candidate.py",
+        "status": "streaming_and_schema_verified",
+        "production_approved": false
+      },
+      "v0.3.0-evidence-rc.1": {
+        "release_id": "v0.3.0-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.3.0-evidence-rc.1",
+        "manifest_sha256": "8091a9a2bb65869f2c0d6a15b6400f3a1f0d1def190ca6602778677cd41cb829",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed",
+        "run": "teacher-synthetic-20261118-09",
+        "builder": "tools/build_evidence_candidate.py",
+        "status": "confirmed_synthetic_quality_and_standalone_compatibility",
+        "production_approved": false,
+        "builder_commit": "bba44d3"
+      },
+      "v0.4.0-catalog-rc.1": {
+        "release_id": "v0.4.0-catalog-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.0-catalog-rc.1",
+        "manifest_sha256": "9a542e519303ab87a3721b47e82ff6599724dffbdb623e1acbe008ed69ed4a19",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed",
+        "run": "teacher-confirmation-20261119-05",
+        "builder": "tools/build_catalog_candidate.py",
+        "builder_commit": "105bd14",
+        "release_decision": "experiments/release-decisions/v0.4.0-catalog-rc.1.json",
+        "status": "confirmed_synthetic_and_packaging_verified",
+        "production_approved": false
+      },
+      "v0.4.1-context-rc.1": {
+        "release_id": "v0.4.1-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+        "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed",
+        "run": "teacher-confirmation-20261119-15",
+        "builder": "tools/build_context_candidate.py",
+        "release_decision": "experiments/release-decisions/v0.4.1-context-rc.1.json",
+        "status": "confirmed_components_and_packaging_verified",
+        "production_approved": false,
+        "builder_commit": "bd8adb6"
+      },
+      "v0.4.2-supplier-rc.1": {
+        "release_id": "v0.4.2-supplier-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.2-supplier-rc.1",
+        "manifest_sha256": "812d9e78b3a79f6efb6ff15cd285fd6cb3f057a223d42f46e3ff3272dadbd342",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed",
+        "run": "teacher-confirmation-20261119-29",
+        "builder": "tools/build_supplier_candidate.py",
+        "builder_commit": "905a830",
+        "release_decision": "experiments/release-decisions/v0.4.2-supplier-rc.1.json",
+        "status": "confirmed_common_cohort_and_packaging_verified",
+        "production_approved": false,
+        "native_coverage_run": "teacher-confirmation-20261119-33",
+        "common_cohort_runs": [
+          "teacher-confirmation-20261119-31",
+          "teacher-confirmation-20261119-32"
+        ]
+      }
+    },
+    "retained_experiment": {
+      "id": "teacher-synthetic-20261118-09",
+      "configuration": "experiments/configs/teacher-synthetic-20261118-09.json",
+      "evaluation": "experiments/evaluations/teacher-synthetic-20261118.json",
+      "status": "experimental_only",
+      "bundle": "v0.3.0-evidence-rc.1"
+    },
+    "pending_confirmation": {
+      "id": "teacher-sample-20261118-03",
+      "configuration": "experiments/configs/teacher-sample-20261118-03.json",
+      "evaluation": "experiments/evaluations/teacher-sample-20261118.json",
+      "reference_bundle": "v0.3.0-evidence-rc.1",
+      "dataset": "datasets/checkdata/goldensynthetic/supplier-sample-v3-confirmation.jsonl",
+      "stage": "confirmed_synthetic",
+      "next_offset": 1635,
+      "eligible_and_abstention_records": 1635,
+      "confirmation_session": "teacher-confirmation-20261119",
+      "confirmation_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+      "bundle": "v0.4.0-catalog-rc.1"
+    },
+    "recommended_experimental_candidate": "v0.4.2-supplier-rc.1",
+    "native_teacher_review": {
+      "id": "maintenance-native-review-v1",
+      "reference": "experiments/candidates/native/maintenance-review-v1.json",
+      "run": "teacher-confirmation-20261119-17",
+      "provisional_teacher_labeled": 23,
+      "source_articles": 36
+    },
+    "native_teacher_reviews": {
+      "maintenance": {
+        "reference": "experiments/candidates/native/maintenance-review-v1.json",
+        "predeclared_run": "teacher-confirmation-20261119-17",
+        "development_replay": "teacher-confirmation-20261119-18"
+      },
+      "workbook": {
+        "reference": "experiments/candidates/native/jeans-review-v1.json",
+        "predeclared_run": "teacher-confirmation-20261119-19",
+        "development_replay": "teacher-confirmation-20261119-20"
+      },
+      "workbook_family_holdout": {
+        "reference": "experiments/candidates/native/jeans-family-holdout-v1.json",
+        "predeclared_run": "teacher-confirmation-20261119-21"
+      },
+      "largest_xml": {
+        "reference": "experiments/candidates/native/workwear-review-v1.json",
+        "predeclared_run": "teacher-confirmation-20261119-22",
+        "development_replay": "teacher-confirmation-20261119-23"
+      },
+      "largest_xml_family_holdout": {
+        "reference": "experiments/candidates/native/workwear-family-holdout-v1.json",
+        "predeclared_run": "teacher-confirmation-20261119-30",
+        "development_replay": "teacher-confirmation-20261119-34"
+      }
+    },
+    "common_cohort_benchmarks": {
+      "v0.4.1-context-rc.1": {
+        "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+        "runs": [
+          "teacher-confirmation-20261119-24",
+          "teacher-confirmation-20261119-25"
+        ],
+        "dataset_sha256": "805cb738ebf13821a385926e8c48623c38b1f05d4000e133d7401782a5c05f70",
+        "records": 1635,
+        "status": "complete"
+      },
+      "v0.4.2-supplier-rc.1": {
+        "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+        "runs": [
+          "teacher-confirmation-20261119-31",
+          "teacher-confirmation-20261119-32"
+        ],
+        "dataset_sha256": "805cb738ebf13821a385926e8c48623c38b1f05d4000e133d7401782a5c05f70",
+        "records": 1635,
+        "status": "complete"
+      }
+    },
+    "latest_training": {
+      "run": "teacher-confirmation-20261119-27",
+      "manifest": "experiments/artifacts/lora-roles-v2/manifest.json",
+      "records": 128,
+      "steps": 64,
+      "progress": "experiments/artifacts/lora-roles-v2/progress.json",
+      "evaluation": "teacher-confirmation-20261119-28",
+      "outcome": "Base 73/106 exact, adapter 72/106. Both retained 58/63 appropriate abstentions. The checkpoint was retained for experimentation."
+    },
+    "fabric_qualifier_experiment": {
+      "run": "teacher-confirmation-20261119-34",
+      "config": "experiments/configs/teacher-confirmation-20261119-34.json",
+      "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+      "status": "development_confirmation_pending"
+    }
+  },
+  "changes": {
+    "inputs": [
+      "DirtyInputData/Bär.txt",
+      "DirtyInputData/Dump-English-webshopxml3.1.xml.zip",
+      "DirtyInputData/Makita.xml",
+      "DirtyInputData/asf-fischer.xml",
+      "DirtyInputData/dump-french-webshopxml.xml.zip"
+    ],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "spec_changed": false,
+  "comparable_by_fingerprint": false,
+  "current_spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "reference_fingerprints": {
+    "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+    "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
+    "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
+    "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
+    "raw/NL.xlsx": "a33c4c1fa4710931afd7b7337b968c2566e8208427718bdc99372bf387da5d2c"
+  },
+  "git_status": "M AGENTS.md\n M tasks/product-classification/tools/run_teacher_iteration.py\n?? tasks/product-classification/experiments/candidates/archive-streaming/\n?? tasks/product-classification/tools/archive_trial.py\n?? tasks/product-classification/tools/build_archive_candidate.py",
+  "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/confirmation-v1.manifest.json": "1f0affab4a7def3c891cfb62c12a445e47181569ed176ecc98c24973e2d51004",
+    "checkdata/goldensynthetic/material-v1.manifest.json": "301cb7d3ea486ac7cd1f9e4be39f7340fecb1fd33481eb96a004c6f641eba738",
+    "checkdata/goldensynthetic/named-v1.manifest.json": "8ac05aa6fc6393f0e282b6b7930d02506e6d2c0996197ea23105ff367b069a3b",
+    "checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json": "cd6aa5cdcf4a4e4fc27526548458cbca8bd9eea1590bce6ed085a6851e83d6d1",
+    "checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json": "0b3c77a7608f4633b62b2f7247a8c32a764d1025e41367b32520c0a3853ec3d9",
+    "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5",
+    "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6",
+    "checkdata/goldensynthetic/supplier-development-v2.manifest.json": "6d93786c2fdeeb22ef280e177739c17b00dcfaba9b259a96935bd7f40283f5cb",
+    "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436",
+    "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737",
+    "checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json": "c2e17f64082c3c7e5bacaf41e4dd4e3138c58d72a76c1f7ab52eb0b76b0d2568",
+    "checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json": "8fab9d6556cba0be09619f0cf5428a90312613d7dc2522b8265ef752121e0c26",
+    "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
+    "checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json": "a24428a9041ae6e5d413a644be7a2b4a11ca3851e5403e0ca8d646f78a06b62f",
+    "checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json": "3f5cba8a509a9f1a2aba1a9839e300f9e3db2527d6356769232587c6e2f3f34b",
+    "checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json": "a01f6ce7aad1b64be4e3b4e1140e1b1b2fafb12228c7bb2e0928d9c2992e9cc9",
+    "checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json": "bbe821373ee9f55548780db8386032e38c12a6f5f4ffea8135ee1b208eb221c8",
+    "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
+    "checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json": "e66bbd22673800e7995b00d04b37f8bc25a53a558e9843048288b41f5b135aa6",
+    "checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json": "e22125b0911305827b1a987b9d7f85ac8971ce3d59ca7cf1c3971d52039170be",
+    "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
+    "checkdata/goldensynthetic/v1.manifest.json": "bd04d21720980928d9232b9d40099e57c049021c90b68cfeda59125cb60b39ec",
+    "syntheticdata/roles-v2.manifest.json": "f567019838e61351b8cbb2ac7cf5dbf481408f5ddc3296b61a19437044f6ca67",
+    "syntheticdata/v1.manifest.json": "0f0401ee3acf2373e5626c5a9648f8262b9311c63d9ea1b84b1d20b795df89e2"
+  },
+  "recent_commits": "72ecfd4 Archive the supervised EZ-base session and real-input dashboard\n58d497f Measure the supplier candidate on the complete frozen cohort\n4a23a0e Publish the independently replayed supplier candidate\nf5d1983 Keep the trained adapter with its measured quality tradeoff\n905a830 Retain the measured LFM3 task adapter and training provenance",
+  "incomplete_runs": [
+    "teacher-5h-20261118-02.json",
+    "teacher-title-20261118-iteration-2.json"
+  ],
+  "started_at": "2026-11-19T07:06:01.617339+00:00",
+  "scheduled_end": "2026-11-19T07:36:01.617339+00:00",
+  "authorized_budget_seconds": 1800,
+  "catalog_refresh": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "0f1298d2f30aa998f06c5c85a376684a548bd843d838047a3b4c327adcd6a9cd",
+        "bytes": 1098201,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "d5552839407f929c7b44a56b051df8a5666757505896bc3f74366f6899c84c38",
+        "bytes": 1102610,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "a672a29ed2b1ae00b5db949d6ea37f116d7b2c99df4ac4d06be3f50bdfde5be4",
+        "bytes": 1105055,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "084698cd57849d158a16b129293acd5716a77fd560c79e78cc8d7fd88cc2f064",
+        "bytes": 1126258,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-19T06:59:32.753522+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "source_workbook_changes": [
+    "nl-NL",
+    "de",
+    "en",
+    "fr"
+  ],
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "unsupported",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "unsupported",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "unsupported",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "unsupported",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    }
+  },
+  "historical_budget_limited_runs": {
+    "teacher-5h-20261118-02.json": "interrupted",
+    "teacher-title-20261118-iteration-2.json": "budget_exhausted"
+  },
+  "profile_provenance": "Read-only structural scan of the eight unchanged files before this session. Archive records include translations of the same identifiers.",
+  "exact_english_french_overlap": {
+    "article_ids": 88294,
+    "group_ids": 13055
+  },
+  "frozen_inputs": {
+    "tasks/product-classification/TASK_SPEC.md": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+    "AGENTS.md": "5efdcab1f077bf7ab9071b0cb5ecfb6aa5f2e510605b69fa34c5c2fa1fa0c658",
+    "framework/TEACHER_SPEC.md": "41509fbaaba600f99d0c5186a13dc3eafb25a122916eea5c61ddace1b3f4914e",
+    "framework/config/allowed_models.yaml": "5fe8a1c2daa4b9e0bdf8f7c578b8b7ceb0475357864f15f5d2ba8315eeaa634e",
+    "tasks/product-classification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "environment": {
+    "machine": "arm64",
+    "cpu_count": 8,
+    "python": "3.11.13",
+    "disk_free_bytes": 25325187072,
+    "model_present": true,
+    "network_catalog_check": "passed"
+  }
+}

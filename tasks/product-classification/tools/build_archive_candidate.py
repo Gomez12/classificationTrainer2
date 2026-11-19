@@ -1,5 +1,6 @@
 """Install an experimental streaming ZIP bundle over the supplier release."""
 
+import argparse
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -11,6 +12,7 @@ from framework.release_management.releases import install, seal, verify
 
 TASK = Path(__file__).resolve().parents[1]
 RELEASE = "v0.4.3-archive-rc.1"
+RECOVERY_RELEASE = "v0.4.3-archive-rc.2"
 SESSION = "teacher-breadth-20261119"
 PROTOTYPE = TASK / "experiments/candidates/archive-streaming"
 IMPORT = "from .archives import MAX_FILE, spreadsheet\n"
@@ -29,11 +31,12 @@ ARCHIVE_ROUTE = '''        if suffix == ".zip":
 '''
 
 
-def build():
+def build(*, recover_invalid_archive=False):
     previous = build_supplier()
     manifest = verify(previous)
+    release_id = RECOVERY_RELEASE if recover_invalid_archive else RELEASE
     with TemporaryDirectory(dir=ROOT / ".artifacts") as directory:
-        bundle = Path(directory) / RELEASE
+        bundle = Path(directory) / release_id
         shutil.copytree(previous, bundle, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         runtime = bundle / "runtime"
         shutil.copy2(PROTOTYPE / "supplier_archive.py", runtime)
@@ -44,6 +47,12 @@ def build():
             raise ValueError("Unexpected supplier router version")
         # Unsupported ZIP compression implementations are reported through the normal input contract.
         code = code.replace("except (BadZipFile,", "except (NotImplementedError, BadZipFile,")
+        if recover_invalid_archive:
+            code = code.replace("from zipfile import BadZipFile\n",
+                                "from zipfile import BadZipFile\nfrom zlib import error as DeflateError\n")
+            code = code.replace("except (NotImplementedError, BadZipFile,",
+                                "except (EOFError, DeflateError, NotImplementedError, BadZipFile,")
+            shutil.copy2(PROTOTYPE / "test_archive_recovery.py", bundle / "tests")
         router.write_text(code.replace(IMPORT, IMPORT + "from .supplier_archive import archived_products, webshop_member\n")
                           .replace(ROUTE, ARCHIVE_ROUTE + ROUTE))
         readme = bundle / "README.md"
@@ -55,7 +64,7 @@ def build():
             + readme.read_text()
         )
         descriptor = {
-            **manifest, "release_id": RELEASE, "status": "experimental",
+            **manifest, "release_id": release_id, "status": "experimental",
             "base_release": manifest["release_id"], "base_manifest_sha256": digest(previous / "manifest.json"),
             "experiment": SESSION,
             "evaluation": {"scope": "Archive ingestion and matched runtime checks", "session": SESSION},
@@ -65,10 +74,17 @@ def build():
                 "runtime/supplier_input.py": "Supplier router with the bounded WebshopXML archive route",
             },
         }
+        if recover_invalid_archive:
+            descriptor["supersedes_release"] = RELEASE
+            descriptor["artifact_origins"]["tests/test_archive_recovery.py"] = (
+                PROTOTYPE / "test_archive_recovery.py"
+            ).relative_to(ROOT).as_posix()
         descriptor.pop("sealed_at", None)
         seal(bundle, descriptor)
         return install(bundle, previous.parent)
 
 
 if __name__ == "__main__":
-    print(build())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recover-invalid-archive", action="store_true")
+    print(build(recover_invalid_archive=parser.parse_args().recover_invalid_archive))

@@ -1,0 +1,553 @@
+{
+  "session": "teacher-breadth-20261119",
+  "mode": "teacher_review",
+  "status": "completed",
+  "phase": "Teacher review and independent verification complete",
+  "started_at": "2026-11-19T07:06:01.617339+00:00",
+  "scheduled_end": "2026-11-19T07:36:01.617339+00:00",
+  "updated_at": "2026-11-19T07:26:02.524986+00:00",
+  "budget_seconds": 1800,
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "A bounded path-backed ZIP reader opens both blocked WebshopXML exports and preserves locale, identity and traceability on the complete English file and a fixed French prefix.",
+      "status": "measured",
+      "started_at": "2026-11-19T07:06:02.001442+00:00",
+      "metrics": {},
+      "ingestion": {
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "expected": 88294,
+          "target": 88294,
+          "base_identified": 0,
+          "streamed": 88294,
+          "identified": 88294,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "source_sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+          "complete": true,
+          "base_reasons": [
+            "malformed_or_unsafe_input"
+          ],
+          "seconds": 43.09404800017364,
+          "identifier_stream_sha256": "c54cd0429a4e063ac696ca45bfb229d9efeca03d80891aecfd9d9147ad2080f7",
+          "target_met": true
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "expected": 1420264,
+          "target": 160000,
+          "base_identified": 0,
+          "streamed": 160000,
+          "identified": 160000,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "source_sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+          "complete": false,
+          "base_reasons": [
+            "malformed_or_unsafe_input"
+          ],
+          "seconds": 62.22501941700466,
+          "identifier_stream_sha256": "58c22fd220852de93609ce02f8e677a3a27179d4cdb579040bd984103d6408ec",
+          "target_met": true
+        }
+      },
+      "phase": "Saved paired archive ingestion results",
+      "updated_at": "2026-11-19T07:07:49.960123+00:00",
+      "peak_process_rss_bytes": 126173184,
+      "standalone_bundle": {
+        "release_id": "v0.4.3-archive-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.1",
+        "manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-19T07:07:49.960118+00:00",
+      "reference": {
+        "release": "v0.4.2-supplier-rc.1"
+      },
+      "challenger": {
+        "release": "v0.4.3-archive-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 108.151,
+      "journal_status": "completed",
+      "decision": "Retain the measured archive route and test classification breadth next",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T07:10:36.343601+00:00",
+        "assessment": "Both baseline archive inputs returned malformed_or_unsafe_input. The challenger streamed 88,294/88,294 English and the planned 160,000/1,420,264 French rows with identifiers, explicit languages, original archive member locators and zero read errors. It passed ten portable tests.",
+        "examples": [
+          "The English archive was consumed completely, including stream integrity checks. The archived source profile contains 13,055 English article groups; French group coverage is limited to the measured prefix.",
+          "The previous release rejects the English archive after opening it and the French archive at the outer file limit. The streaming path never unpacks either file."
+        ],
+        "next_experiment": "Compare the current shortlist against two reserved fuzzy slots on a broad 48-case development panel and a matched 48-case guard panel. Keep model weights and scoring policy fixed."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "Reserving two of eight shortlist positions for fuzzy catalog matches increases level-4 shortlist recall across underrepresented branches while preserving accuracy, coverage, and appropriate abstentions on a separate development guard.",
+      "status": "measured",
+      "started_at": "2026-11-19T07:10:36.710968+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 48,
+            "needs_review": 33,
+            "eligible": 36,
+            "eligible_classified": 12,
+            "correct": 7,
+            "shortlist_hits": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "classified": 15
+          },
+          "guard": {
+            "cases": 48,
+            "classified": 37,
+            "eligible": 44,
+            "eligible_classified": 37,
+            "correct": 37,
+            "shortlist_hits": 43,
+            "needs_review": 11,
+            "ambiguous": 4,
+            "appropriate_abstentions": 4
+          },
+          "synthetic_breakdowns": {
+            "Elektra": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 0,
+              "classified": 2
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 4,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1,
+              "classified": 1
+            },
+            "review": {
+              "cases": 12,
+              "needs_review": 9,
+              "ambiguous": 12,
+              "appropriate_abstentions": 9,
+              "classified": 3
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "classified": 2
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 1,
+              "eligible": 4,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "needs_review": 3
+            },
+            "Verspanende gereedschappen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "needs_review": 2
+            },
+            "Chemie": {
+              "cases": 4,
+              "needs_review": 1,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "classified": 3
+            },
+            "Machines": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 2
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 4,
+              "needs_review": 3,
+              "eligible": 4,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 3,
+              "classified": 1
+            },
+            "Logistiek": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 0
+            }
+          },
+          "group_weighted_exact": 0.19444444444444445,
+          "median_latency_seconds": 1.1423697913996875,
+          "semantic_inferences": 67
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 48,
+            "needs_review": 28,
+            "eligible": 36,
+            "eligible_classified": 14,
+            "correct": 6,
+            "shortlist_hits": 20,
+            "ambiguous": 12,
+            "appropriate_abstentions": 6,
+            "classified": 20
+          },
+          "guard": {
+            "cases": 48,
+            "classified": 38,
+            "eligible": 44,
+            "eligible_classified": 38,
+            "correct": 37,
+            "shortlist_hits": 44,
+            "needs_review": 10,
+            "ambiguous": 4,
+            "appropriate_abstentions": 4
+          },
+          "synthetic_breakdowns": {
+            "Elektra": {
+              "cases": 4,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 0,
+              "classified": 2
+            },
+            "Installatietechniek": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            },
+            "review": {
+              "cases": 12,
+              "needs_review": 6,
+              "ambiguous": 12,
+              "appropriate_abstentions": 6,
+              "classified": 6
+            },
+            "Handgereedschappen": {
+              "cases": 4,
+              "needs_review": 1,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 3,
+              "classified": 3
+            },
+            "Hang- en Sluitwerk": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "needs_review": 2
+            },
+            "Verspanende gereedschappen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 2,
+              "needs_review": 2
+            },
+            "Chemie": {
+              "cases": 4,
+              "needs_review": 1,
+              "eligible": 4,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 2,
+              "classified": 3
+            },
+            "Machines": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 3
+            },
+            "Bevestigingsmaterialen": {
+              "cases": 4,
+              "classified": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "needs_review": 2
+            },
+            "Logistiek": {
+              "cases": 4,
+              "needs_review": 4,
+              "eligible": 4,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 1
+            }
+          },
+          "group_weighted_exact": 0.16666666666666666,
+          "median_latency_seconds": 1.173133791424334,
+          "semantic_inferences": 67
+        }
+      },
+      "panels": {
+        "breadth": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "guard": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+          "groups": 48,
+          "families": 16,
+          "branches": 2
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T07:13:42.188520+00:00",
+      "peak_process_rss_bytes": 1453817856,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.3-archive-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.1",
+        "manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f"
+      },
+      "finished_at": "2026-11-19T07:13:42.188499+00:00",
+      "reference": {
+        "shortlist": "current ProductSearch with eight slots",
+        "release": "v0.4.3-archive-rc.1"
+      },
+      "challenger": {
+        "shortlist": "current leading six and up to two fuzzy additions with the prior tail slot scores",
+        "release": "v0.4.3-archive-rc.1"
+      },
+      "synthetic": "supplier-wide-development",
+      "audit": null,
+      "runtime_seconds": 187.557,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-breadth-20261119/diagnostics-02.jsonl",
+        "sha256": "f023a998830f3078f510f8bce115a409d4acb9b33e90371426298ac88119cfc6"
+      },
+      "decision": "Keep the original ranking policy and verify the complete French archive",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T07:14:33.192724+00:00",
+        "assessment": "The reserve increased shortlist hits from 15/36 to 20/36 across nine catalog branches, but dropped exact outcomes from 7/36 to 6/36 and appropriate reviews from 9/12 to 6/12. The guard retained 37/44 exact but issued one additional wrong label. Both arms made 67 semantic inferences. Throughput was 30.7 pairs per worker minute across 96 pairs.",
+        "examples": [
+          "A compatibility reference to a bimetal hole saw was promoted to a sold-item classification. An unqualified drain accessory was misclassified as a PVC siphon.",
+          "A correctly classified brass stop valve with drain became a review. Five improved shortlists yielded zero new exact outcomes."
+        ],
+        "next_experiment": "Complete the French ZIP read with the exact sealed parser that passed the paired prefix. Check the full count, source locators, locale, integrity, all identifiers and peak memory."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "The sealed archive reader sustains bounded memory and preserves every identifier, locale and trace locator through the entire French XML member and its end-of-stream integrity check.",
+      "status": "measured",
+      "started_at": "2026-11-19T07:14:33.568180+00:00",
+      "metrics": {},
+      "ingestion": {
+        "dump-french-webshopxml.xml.zip": {
+          "expected": 1420264,
+          "target": 1420264,
+          "base_identified": 0,
+          "streamed": 1420264,
+          "identified": 1420264,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "source_sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+          "complete": true,
+          "base_reasons": [
+            "malformed_or_unsafe_input"
+          ],
+          "seconds": 563.4832935829181,
+          "identifier_stream_sha256": "d09db559baeada764831eaaff53754e71da323863168bd82abbd179188c860c1",
+          "target_met": true
+        }
+      },
+      "phase": "Saved paired archive ingestion results",
+      "updated_at": "2026-11-19T07:23:59.405813+00:00",
+      "peak_process_rss_bytes": 104939520,
+      "standalone_bundle": {
+        "release_id": "v0.4.3-archive-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.1",
+        "manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-19T07:23:59.405809+00:00",
+      "reference": {
+        "release": "v0.4.2-supplier-rc.1"
+      },
+      "challenger": {
+        "release": "v0.4.3-archive-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 566.018,
+      "journal_status": "completed",
+      "decision": "Keep the verified archive route as an experimental candidate",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T07:26:02.524858+00:00",
+        "assessment": "The sealed streaming reader consumed the complete French member and retained identifiers, locale and source locators for 1,420,264/1,420,264 articles with zero errors. Ingestion throughput was 2,521 rows/second. Peak worker RSS stayed near 100 MiB.",
+        "examples": [
+          "The original release rejected the French archive before parsing because of the outer file size.",
+          "End-to-end verification exposed an unhandled malformed-deflate exception. The separate recovery revision maps it to a structured error. All 11 portable tests, prefix parity on each ZIP, and the independent CLI smoke passed."
+        ],
+        "next_experiment": "In a future reviewed interval, implement the Makita legacy XML and Bär tabular paths, and test a general sold-item evidence check on additional independent broad families."
+      }
+    }
+  ],
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "unsupported",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "unsupported",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "unsupported",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "unsupported",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    }
+  },
+  "finished_at": "2026-11-19T07:26:02.524986+00:00",
+  "experimental_seconds": 861.726,
+  "elapsed_seconds": 1200.908,
+  "complete_comparisons": 3,
+  "package_verification": {
+    "release_id": "v0.4.3-archive-rc.2",
+    "path": ".artifacts/releases/product-classification/v0.4.3-archive-rc.2",
+    "manifest_sha256": "cd9b70e6f460e28bdd8d517368b30c77adc2a135b1dbf680f63c14253e507910",
+    "previous_manifest_sha256": "78bcdaa99408ed327a695213a875ea18416eb28fff277853868e4ab53a42856f",
+    "portable_tests": 11,
+    "independent_cli_smoke": "passed",
+    "same_successful_reader_rows": {
+      "Dump-English-webshopxml3.1.xml.zip": 128,
+      "dump-french-webshopxml.xml.zip": 128
+    },
+    "same_classifier_and_model": true,
+    "changed_artifacts": [
+      "runtime/supplier_input.py",
+      "tests/test_archive_recovery.py"
+    ]
+  },
+  "summary": {
+    "Starting state": [
+      "The preceding experimental v0.4.2 used the pinned LFM3-1.7B checkpoint and rejected the large ZIP input routes.",
+      "The latest profile counts 1,687,785 article rows across eight files. All 88,294 English article identities also occur in the French export."
+    ],
+    "Changes detected": [
+      "Five added inputs matched the recorded structural scan by SHA-256. The instruction update prioritizes independent product groups and coverage.",
+      "The four publisher workbook byte hashes differ from the stored sources. The normalized catalog version and content hash matched exactly."
+    ],
+    "What improved": [
+      "The archive reader demonstrated complete ingestion on both ZIP exports. It preserved all 88,294 English and 1,420,264 French article identifiers and source locators.",
+      "Registered 48 synthetic development cases with 36 eligible product families across nine top-level catalog branches, plus 12 deliberate review cases.",
+      "The recovery revision closes a malformed-compression failure in the reader. Valid prefixes from both actual files matched its predecessor, and the independent CLI preserved the expected test identity and classification."
+    ],
+    "Regressions and failed approaches": [
+      "The two-slot fuzzy reserve increased level-4 shortlist hits from 15/36 to 20/36, while exact outcomes fell from 7/36 to 6/36 and appropriate review fell from 9/12 to 6/12.",
+      "On the separate 48-case development guard, exact outcomes stayed at 37/44 and the challenger issued one extra incorrect label. The reserve remains an archived experiment."
+    ],
+    "Remaining work": [
+      "Makita legacy XML and Bär tabular ingestion remain unsupported by the candidate.",
+      "The large archive runs measure ingestion coverage. Establish multilingual classification accuracy separately with broad independent references.",
+      "A further complete 15-minute interval did not fit. The task can resume from the preserved source inventory and the paired measurements."
+    ]
+  },
+  "release_decision": {
+    "Candidate": "v0.4.3-archive-rc.2",
+    "Long-run ingestion evidence": "Both archives were fully checked with v0.4.3-archive-rc.1. The recovery revision differs only in the router error handlers and its regression test.",
+    "Compatibility": "11 portable tests, independent ZIP CLI smoke, and 128 identical successful reader records per archive.",
+    "Ranking": "Prior model, catalog, classifier and ranking policy retained.",
+    "Disposition": "Experimental route available. Production promotion remains pending."
+  }
+}

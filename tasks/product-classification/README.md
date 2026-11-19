@@ -127,3 +127,26 @@ Regenerate both views from the repository root.
 ```sh
 .venv/bin/python -B tasks/product-classification/tools/report.py --session teacher-confirmation-20261119
 ```
+
+## Try WebshopXML archive ingestion
+
+The experimental archive bundle accepts a local ZIP containing one WebshopXML
+payload and optional macOS metadata. It streams the member without extracting
+it and includes the member name in source locators. The specialized path is
+bounded to 512 MiB of archive data, a 12 GiB XML member, and an 80-fold
+expansion ratio. The generic format limits still apply to standard input and
+other ZIP layouts.
+
+```sh
+task=tasks/product-classification
+bundle=$(.venv/bin/python -B "$task/tools/build_archive_candidate.py" --recover-invalid-archive)
+model="$PWD/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+.venv/bin/python -B "$bundle/classify.py" --model-dir "$model" --input "$task/input/DirtyInputData/Dump-English-webshopxml3.1.xml.zip"
+```
+
+[Session results](deliverables/CurrentState/session-teacher-breadth-20261119.html)
+record ingestion separately from classification accuracy. The breadth panel
+uses synthetic development data across nine catalog branches. The previous
+frozen benchmark remains available for comparable release evaluation.
+The recovery option keeps malformed compressed data within the normal input
+error contract. It builds a separate sealed revision.
