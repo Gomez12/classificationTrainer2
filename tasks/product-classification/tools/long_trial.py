@@ -185,11 +185,19 @@ def page(report, session, active=None):
 
 
 def select_standalone(model_dir, release):
-    from build_evidence_candidate import RELEASE, build
+    from build_catalog_candidate import RELEASE as CATALOG_RELEASE, build as build_catalog
+    from build_evidence_candidate import RELEASE as EVIDENCE_RELEASE, build as build_evidence
 
-    if release != RELEASE:
+    if release == CATALOG_RELEASE:
+        directory = build_catalog()
+        fixture = {"sku": "SYN-STANDALONE", "Name": "Werkschoen met beschermneus hoog", "Veiligheidsklasse": "S7S"}
+        expected = "7819/8370/8410/366349"
+    elif release == EVIDENCE_RELEASE:
+        directory = build_evidence()
+        fixture = {"sku": "SYN-STANDALONE", "Name": "Hoge veiligheidsschoen", "Veiligheidsklasse": "S2"}
+        expected = "7819/8370/8410/8417"
+    else:
         raise ValueError(f"Unsupported standalone comparison bundle: {release}")
-    directory = build()
     manifest = verify(directory)
     runtime = directory / "runtime"
     package = spec_from_file_location("session_candidate_runtime", runtime / "__init__.py",
@@ -200,7 +208,7 @@ def select_standalone(model_dir, release):
     classifier = import_module(f"{package.name}.classifier").Classifier(directory, model_dir)
     reader = import_module(f"{package.name}.supplier_input").iter_file_products
     subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"], cwd=directory, check=True)
-    payload = '[{"sku":"SYN-STANDALONE","Name":"Hoge veiligheidsschoen","Veiligheidsklasse":"S2"}]'
+    payload = json.dumps([fixture])
     smoke = subprocess.run(
         [sys.executable, "-B", "classify.py", "--format", "json", "--description-language", "en"],
         cwd=directory, input=payload, text=True, capture_output=True, check=True,
@@ -209,7 +217,7 @@ def select_standalone(model_dir, release):
     entry = result["Classification"][0]
     if (result["ProductId"] != "SYN-STANDALONE" or result["ReleaseVersion"] != release
             or entry["Status"] != "classified"
-            or entry["EzBaseClassification"] != classifier.catalog.result("7819/8370/8410/8417", "en")):
+            or entry["EzBaseClassification"] != classifier.catalog.result(expected, "en")):
         raise ValueError("Standalone CLI smoke changed the identifier, language or catalog path")
     return classifier, reader, {
         "release_id": manifest["release_id"], "path": directory.relative_to(ROOT).as_posix(),
@@ -330,6 +338,7 @@ def main():
             "supplier-confirmation": "supplier-confirmation-v2.jsonl",
             "sample-dev": "supplier-sample-v3-development.jsonl",
             "sample-confirmation": "supplier-sample-v3-confirmation.jsonl",
+            "sample-package-check": "supplier-sample-v3-confirmation.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
@@ -434,7 +443,8 @@ def main():
             (hashlib.sha256(f"{index}/{key}".encode()).hexdigest(), row) for key, row in replay.items()
             if key not in keys and key not in hidden and int(key[1]) not in {2, 6, 10, 14, 16}
         ]
-        for _, row in sorted(extras, key=lambda item: item[0]):
+        additional = sorted(extras, key=lambda item: item[0])
+        for _, row in additional[:spec.get("audit_extras_limit")]:
             if not can_start():
                 break
             status, _, _ = run("challenger", product_of(row))

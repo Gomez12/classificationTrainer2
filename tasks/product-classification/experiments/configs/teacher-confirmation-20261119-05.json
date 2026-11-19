@@ -1,0 +1,52 @@
+{
+  "id": "teacher-confirmation-20261119-05",
+  "session": "teacher-confirmation-20261119",
+  "round": 5,
+  "configuration_version": "1.0",
+  "hypothesis": "The independent v0.4 bundle reproduces the confirmed in-task classifier on the same catalog and pinned model across 400 replay cases and native supplier input.",
+  "reference": {
+    "exact_footwear": true,
+    "exact_textile": true,
+    "exact_maintenance": true,
+    "footwear_aliases": true,
+    "catalog_textile": true
+  },
+  "challenger": {
+    "exact_footwear": true,
+    "exact_textile": true,
+    "exact_maintenance": true,
+    "footwear_aliases": true,
+    "catalog_textile": true
+  },
+  "standalone_release": "v0.4.0-catalog-rc.1",
+  "standalone_arm": "challenger",
+  "synthetic": "sample-package-check",
+  "audit": "holdout",
+  "sample_size": 400,
+  "sample_offset": 0,
+  "sample_seed": 2026111810,
+  "synthetic_sha256": "805cb738ebf13821a385926e8c48623c38b1f05d4000e133d7401782a5c05f70",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "implementations": {
+    "long_trial.py": "f734c2f0b1f0ff5fc951acb975a761a71bbad3c173f1f68cf986fead2d941b54",
+    "run_teacher_iteration.py": "f4a03406dff4ec8f2d1c67078a51675b53dcc78683e8e4dd776f10206444a308",
+    "golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "dirty_adapters.py": "4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a",
+    "build_evidence_candidate.py": "3e84fcb71d070f0e09410548524adfb1e1d2174be24e4fbc870ef21c200da1c6",
+    "build_streaming_candidate.py": "f290a839ed7d7b4672375945eb8fb69c566139273665740e1e9ea66b38b7dbd8",
+    "long_search.py": "14b044672081659ea5f67c39d3aebc3bff6b55e3dcaf8c0e79d497987bc7d571",
+    "footwear_search.py": "b853ee1c7634b8771ee86734198b156198909dc5015e0ce8ef4e5fd1ddc92b75",
+    "textile_search.py": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+    "maintenance_search.py": "dd8751cb9bccf6f3c4457c6d1c79a5dbdaa1d7520c77bdbc529e58ccb13b46a2",
+    "footwear_aliases.py": "f6aaa35b10abbefe2dd68c1e56e6f3ad39eeae55a28d490c39d27bef3cd7fe5d",
+    "catalog_textile.py": "34178ee18865a8042c15e9c730d6bc659e8c1d77a28f305bcc1601c3f6d9b117",
+    "confirmation_summary.py": "899f08ec3315d394b72685ef39748ac8e749825b559821c7a9202f8785464784",
+    "build_catalog_candidate.py": "983e6fe735b1e71a8f5c81250c046132e0900e87325b81c1e7301186bdacd3d5"
+  },
+  "audit_extras_limit": 0
+}
