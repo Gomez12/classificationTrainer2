@@ -368,6 +368,7 @@ def main():
             "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
             "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
             "supplier-maintenance-replay": "supplier-maintenance-confirmation-v1.jsonl",
+            "supplier-maintenance-specification-confirmation": "supplier-maintenance-specification-confirmation-v1.jsonl",
             "supplier-footwear-grade-confirmation": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-grade-replay": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-compatibility-confirmation": "supplier-footwear-compatibility-confirmation-v1.jsonl",
