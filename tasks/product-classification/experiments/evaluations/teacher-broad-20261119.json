@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 2",
+  "phase": "Teacher reviewed run 4",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-19T22:45:45.473458+00:00",
+  "updated_at": "2026-11-19T22:54:50.382896+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -228,6 +228,253 @@
           "The correctly offered tow-hook bicycle-carrier family was also rejected; the expected leaf was absent from the final shortlist."
         ],
         "next_experiment": "Measure whether the same permitted model's pooled hidden states can improve candidate recall without an answer-letter or abstention prompt. Use a fixed lexical pool and isolate ranking effects before issuing classifications."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "Pooled hidden-state distances from the unchanged permitted LFM3 improve retrieval recall beyond lexical ranking on the same fixed candidate pool.",
+      "status": "interrupted",
+      "started_at": "2026-11-19T22:45:45.890893+00:00",
+      "metrics": {},
+      "phase": "Encoding catalogue options for french · 16/1747",
+      "updated_at": "2026-11-19T22:45:58.919806+00:00",
+      "shortlist_counts": {},
+      "retrieval_median_seconds": 0.010267792036756873,
+      "query_embedding_batch_median_seconds": null,
+      "peak_process_rss_bytes": 1964589056,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "original lexical order, with a fixed top-40 candidate pool"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "mean hidden-state cosine and fixed reciprocal fusion variants on the same pool"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 14.471,
+      "journal_status": "failed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-03.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retrieval_panels": {
+        "french": {
+          "eligible": 49,
+          "scored": 0,
+          "groups": 49,
+          "families": 45,
+          "options": 1747,
+          "evidence_kind": "native provisional"
+        }
+      },
+      "reporting_error": "The shortlist probe reported its progress under the classification panel key.",
+      "decision": "repair_reporting_and_repeat",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T22:47:39.055910+00:00",
+        "assessment": "A reporting contract failure interrupted the search-only worker after 14.471 seconds. It encoded 16 of 1,747 catalog options but completed zero recall measurements and introduced no new families. Kept the original worker receipt. The corrected worker uses the existing retrieval fields, and the failed experiment remains visible with zero evaluated cases.",
+        "examples": [
+          "The exploratory classification renderer required paired and target keys on a shortlist-progress object.",
+          "The French panel had 49 eligible references and 45 catalog families, but no query vectors were scored."
+        ],
+        "next_experiment": "Replay the same predeclared pools, model and panels with the correct shortlist reporting path. The additional recall cutoffs serve the existing dashboard and do not change the rankings."
+      }
+    },
+    {
+      "round": 4,
+      "hypothesis": "Pooled hidden-state distances from the unchanged permitted LFM3 improve retrieval recall beyond lexical ranking on the same fixed candidate pool.",
+      "status": "measured",
+      "started_at": "2026-11-19T22:47:39.471798+00:00",
+      "metrics": {},
+      "retrieval_panels": {
+        "french": {
+          "eligible": 49,
+          "scored": 49,
+          "groups": 49,
+          "families": 45,
+          "options": 1747,
+          "evidence_kind": "native provisional",
+          "within_pool": 32
+        },
+        "natural_regression": {
+          "eligible": 62,
+          "scored": 62,
+          "groups": 62,
+          "families": 62,
+          "options": 2382,
+          "evidence_kind": "synthetic regression",
+          "within_pool": 47
+        }
+      },
+      "phase": "Saved measured candidate recall. No classifications were issued.",
+      "updated_at": "2026-11-19T22:54:10.010509+00:00",
+      "retrieval_metrics": {
+        "french": {
+          "lexical": {
+            "eligible": 49,
+            "leaf_at_1": 8,
+            "family_at_1": 15,
+            "leaf_at_4": 21,
+            "family_at_4": 26,
+            "leaf_at_8": 24,
+            "family_at_8": 33,
+            "leaf_at_12": 26,
+            "family_at_12": 33,
+            "leaf_at_16": 26,
+            "family_at_16": 33,
+            "leaf_at_24": 28,
+            "family_at_24": 37
+          },
+          "hidden_state": {
+            "eligible": 49,
+            "leaf_at_1": 2,
+            "family_at_1": 6,
+            "leaf_at_4": 11,
+            "family_at_4": 20,
+            "leaf_at_8": 12,
+            "family_at_8": 23,
+            "leaf_at_12": 16,
+            "family_at_12": 27,
+            "leaf_at_16": 19,
+            "family_at_16": 30,
+            "leaf_at_24": 23,
+            "family_at_24": 36
+          },
+          "reciprocal_fusion": {
+            "eligible": 49,
+            "leaf_at_1": 7,
+            "family_at_1": 15,
+            "leaf_at_4": 17,
+            "family_at_4": 24,
+            "leaf_at_8": 22,
+            "family_at_8": 29,
+            "leaf_at_12": 27,
+            "family_at_12": 34,
+            "leaf_at_16": 28,
+            "family_at_16": 35,
+            "leaf_at_24": 30,
+            "family_at_24": 36
+          },
+          "protected_fusion": {
+            "eligible": 49,
+            "leaf_at_1": 8,
+            "family_at_1": 15,
+            "leaf_at_4": 21,
+            "family_at_4": 26,
+            "leaf_at_8": 25,
+            "family_at_8": 31,
+            "leaf_at_12": 27,
+            "family_at_12": 34,
+            "leaf_at_16": 28,
+            "family_at_16": 35,
+            "leaf_at_24": 30,
+            "family_at_24": 36
+          }
+        },
+        "natural_regression": {
+          "lexical": {
+            "eligible": 62,
+            "leaf_at_1": 17,
+            "family_at_1": 21,
+            "leaf_at_4": 32,
+            "family_at_4": 34,
+            "leaf_at_8": 36,
+            "family_at_8": 38,
+            "leaf_at_12": 39,
+            "family_at_12": 39,
+            "leaf_at_16": 40,
+            "family_at_16": 40,
+            "leaf_at_24": 44,
+            "family_at_24": 45
+          },
+          "hidden_state": {
+            "eligible": 62,
+            "leaf_at_1": 4,
+            "family_at_1": 5,
+            "leaf_at_4": 11,
+            "family_at_4": 13,
+            "leaf_at_8": 15,
+            "family_at_8": 18,
+            "leaf_at_12": 25,
+            "family_at_12": 26,
+            "leaf_at_16": 27,
+            "family_at_16": 30,
+            "leaf_at_24": 37,
+            "family_at_24": 43
+          },
+          "reciprocal_fusion": {
+            "eligible": 62,
+            "leaf_at_1": 11,
+            "family_at_1": 13,
+            "leaf_at_4": 24,
+            "family_at_4": 29,
+            "leaf_at_8": 32,
+            "family_at_8": 36,
+            "leaf_at_12": 38,
+            "family_at_12": 41,
+            "leaf_at_16": 42,
+            "family_at_16": 42,
+            "leaf_at_24": 44,
+            "family_at_24": 45
+          },
+          "protected_fusion": {
+            "eligible": 62,
+            "leaf_at_1": 17,
+            "family_at_1": 21,
+            "leaf_at_4": 32,
+            "family_at_4": 34,
+            "leaf_at_8": 36,
+            "family_at_8": 38,
+            "leaf_at_12": 38,
+            "family_at_12": 41,
+            "leaf_at_16": 42,
+            "family_at_16": 42,
+            "leaf_at_24": 44,
+            "family_at_24": 45
+          }
+        }
+      },
+      "retrieval_median_seconds": 0.0074723330326378345,
+      "query_embedding_batch_median_seconds": 0.4912612091284245,
+      "peak_process_rss_bytes": 2329378816,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-19T22:54:10.010466+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "original lexical order, with a fixed top-40 candidate pool"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "ranking": "mean hidden-state cosine and fixed reciprocal fusion variants on the same pool"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 392.046,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-04.jsonl",
+        "sha256": "a4d9d628b00838806867af992d1ee04672ebd3e9be16c0183bf12bf4dadc4713"
+      },
+      "decision": "reject_unadapted_dense_reordering",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T22:54:50.382498+00:00",
+        "assessment": "The completed probe scored 111 eligible cases in 392.046s (17.0 articles/minute) and covered no new evaluation groups. Pure hidden states fell from 24/49 to 12/49 French and 36/62 to 15/62 synthetic at eight leaves. Protecting the first four lexical hits moved French to 25/49, with three gains and two losses. Natural recall stayed 36/62 with exchanged cases. The pool itself contained 32/49 and 47/62. The improvement is too narrow to warrant catalogue reindexing or semantic inference overhead.",
+        "examples": [
+          "Protected fusion added a fixed polyamide caster and a torque spanner, but displaced the spray gun and fixed steel drawer cabinet.",
+          "It added a tow-hitch bicycle carrier and an aluminium edge profile, while dropping an LED reflector and the correctly specified ISO 7380-1 variant."
+        ],
+        "next_experiment": "Train from the original allowed checkpoint on a substantially wider natural-role curriculum. Add 127 fictional scenarios from 106 new families across 22 branches, remove 12 older records overlapping new provisional reference families, and retain matched early and extended checkpoints. The newly frozen French confirmation remains untouched."
       }
     }
   ],

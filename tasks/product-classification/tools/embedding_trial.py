@@ -69,7 +69,7 @@ def main():
     number = spec["round"]
     wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
     result = {"round": number, "hypothesis": spec["hypothesis"], "status": "running",
-              "started_at": now(), "metrics": {}, "panels": {}}
+              "started_at": now(), "metrics": {}, "retrieval_panels": {}}
     counts = defaultdict(lambda: defaultdict(Counter))
     retrieval_times, embedding_times = [], []
     configured = spec["embedding"]
@@ -84,7 +84,7 @@ def main():
         if not force and monotonic() - last < 12:
             return
         last = monotonic()
-        result.update(phase=phase, updated_at=now(), shortlist_counts=counts,
+        result.update(phase=phase, updated_at=now(), retrieval_metrics=counts,
                       retrieval_median_seconds=median(retrieval_times) if retrieval_times else None,
                       query_embedding_batch_median_seconds=median(embedding_times) if embedding_times else None,
                       peak_process_rss_bytes=getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024))
@@ -126,7 +126,7 @@ def main():
                 for path in paths:
                     if path not in vocabularies[product.language]:
                         vocabularies[product.language][path] = catalog_text(classifier.catalog, path, product.language)
-            result["panels"][name] = {
+            result["retrieval_panels"][name] = {
                 "eligible": len(cases), "scored": 0, "groups": len({row["group"] for row, _, _ in cases}),
                 "families": len({row["expected"].rsplit("/", 1)[0] for row, _, _ in cases}),
                 "options": sum(map(len, vocabularies.values())),
@@ -145,7 +145,8 @@ def main():
                     values = embed(model, [vocabulary[path] for path in paths], configured["catalog_tokens"])
                     representations[language].update(zip(paths, values, strict=True))
                     processed += len(paths)
-                    publish(f"Encoding catalogue options for {name} · {processed}/{result['panels'][name]['options']}")
+                    option_count = result["retrieval_panels"][name]["options"]
+                    publish(f"Encoding catalogue options for {name} · {processed}/{option_count}")
                 if not full:
                     break
             if not full:
@@ -164,11 +165,12 @@ def main():
                     ranks = compare(paths, query, representations[product.language], model.torch) if paths else {
                         method: [] for method in ("lexical", "hidden_state", "reciprocal_fusion", "protected_fusion")}
                     family = expected.rsplit("/", 1)[0]
-                    eligible_counts = result["panels"][name]
+                    eligible_counts = result["retrieval_panels"][name]
                     eligible_counts["scored"] += 1
                     eligible_counts["within_pool"] = eligible_counts.get("within_pool", 0) + (expected in paths)
                     compact = {}
                     for method, ranking in ranks.items():
+                        counts[name][method]["eligible"] += 1
                         rank_number = ranking.index(expected) + 1 if expected in ranking else None
                         family_rank = next((i for i, path in enumerate(ranking, 1)
                                             if path.rsplit("/", 1)[0] == family), None)
@@ -180,7 +182,8 @@ def main():
                     diagnostics.write(json.dumps({"suite": name, "id": row["id"], "group": row["group"],
                                                   "expected": expected, "rankings": compact}) + "\n")
                 diagnostics.flush()
-                publish(f"Measuring shortlist recall for {name} · {result['panels'][name]['scored']}/{len(cases)}")
+                measured = result["retrieval_panels"][name]["scored"]
+                publish(f"Measuring shortlist recall for {name} · {measured}/{len(cases)}")
             if not full:
                 break
     result.update(status="measured" if full else "partial", finished_at=now())
