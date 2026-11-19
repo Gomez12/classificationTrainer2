@@ -27,6 +27,7 @@ from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
 from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_candidate
 from footwear_search import GEOMETRY
+from garment_primary import primary_garment_candidate
 from golden_inputs import supplier_products
 from long_search import classify
 from maintenance_title import title_maintenance_candidate
@@ -317,6 +318,9 @@ def main():
                     engine.catalog, product, specification_suffix=policy.get("maintenance_specification_suffix", False),
                 )
                 anchor = "maintenance"
+            if not explicit and policy.get("garment_primary"):
+                explicit = primary_garment_candidate(engine.catalog, product)
+                anchor = "textile"
         if use_standalone:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -381,6 +385,7 @@ def main():
             "supplier-footwear-grade-replay": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-compatibility-confirmation": "supplier-footwear-compatibility-confirmation-v1.jsonl",
             "supplier-context-package-replay": "supplier-context-package-replay-v1.jsonl",
+            "supplier-garment-boundary-dev": "supplier-garment-boundary-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
