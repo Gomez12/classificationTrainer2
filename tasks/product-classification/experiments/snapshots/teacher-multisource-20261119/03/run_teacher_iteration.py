@@ -1,0 +1,84 @@
+"""Run the one experiment specified by the active Teacher and stop at its review checkpoint."""
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from time import monotonic
+
+from long_trial import BUNDLE, ROOT, TASK, page
+from framework.experiments.runner import now, run
+from framework.methodology.state import digest, identifier, read_json, write_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("configuration", type=Path)
+    args = parser.parse_args()
+    config = read_json(args.configuration)
+    session_id = identifier(config["session"])
+    index = config["round"]
+    folder = ROOT / ".artifacts" / session_id
+    progress_path = folder / "progress.json"
+    progress = read_json(progress_path)
+    if progress.get("mode") != "teacher_review":
+        raise ValueError("Expected a Teacher-reviewed session")
+    if index != len(progress["rounds"]) + 1:
+        raise ValueError("Configuration is out of sequence")
+    if progress["rounds"] and not progress["rounds"][-1].get("teacher_review"):
+        raise ValueError("Complete the previous Teacher review before starting this run")
+    budget = progress["budget_seconds"]
+    session_end = datetime.fromisoformat(progress["scheduled_end"])
+    available = (session_end - datetime.now(timezone.utc)).total_seconds()
+    if available < 900:
+        raise TimeoutError("The session has less than one 15-minute interval remaining")
+    archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
+    prepared = read_json(archive)
+    for name, checksum in prepared["frozen_inputs"].items():
+        if digest(ROOT / name) != checksum:
+            raise ValueError(f"Frozen comparison input changed: {name}")
+
+    reference = read_json(BUNDLE / "model/reference.json")
+    spec_path = folder / f"spec-{index:02}.json"
+    wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=895))
+    write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
+    worker = config.get("worker", "long_trial.py")
+    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py",
+                      "native_coverage_trial.py", "archive_trial.py", "breadth_trial.py",
+                      "native_ingestion_trial.py", "integrated_trial.py"}:
+        raise ValueError(f"Unknown Teacher experiment worker: {worker}")
+    command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
+               "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + 895)]
+    report_path = TASK / "deliverables/CurrentState" / f"session-{session_id}.html"
+    progress.update(status="running", phase=f"Run {index} · {config['hypothesis']}", updated_at=now())
+    write_json(progress_path, progress)
+    page(report_path, progress)
+    result = None
+    try:
+        result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget,
+                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=895,
+                     wall_deadline=wall_deadline)
+    finally:
+        snapshot = folder / f"result-{index:02}.json"
+        measured = read_json(snapshot) if snapshot.exists() else {
+            "round": index, "hypothesis": config["hypothesis"], "metrics": {}, "status": "unmeasured",
+        }
+        if result is None:
+            journal = TASK / "experiments/runs" / f"{config['id']}.json"
+            result = read_json(journal) if journal.exists() else {}
+        measured.update(
+            reference=config["reference"], challenger=config["challenger"], synthetic=config["synthetic"],
+            audit=config["audit"], runtime_seconds=result.get("elapsed_seconds", 0),
+            journal_status=result.get("status", "unmeasured"),
+        )
+        diagnostics = folder / f"diagnostics-{index:02}.jsonl"
+        if diagnostics.exists():
+            measured["diagnostics"] = {"path": diagnostics.relative_to(ROOT).as_posix(), "sha256": digest(diagnostics)}
+        progress["rounds"].append(measured)
+        progress.update(status="awaiting_teacher_review", phase=f"Run {index} is ready for Teacher review", updated_at=now())
+        write_json(progress_path, progress)
+        page(report_path, progress)
+    print(f"Run {index} finished. Teacher review required.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,65 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-30",
+  "round": 30,
+  "python_hash_seed": 0,
+  "worker": "resolver_profile_trial.py",
+  "hypothesis": "The packaged routes can be measured on the archive reader without model inference or changes in source record identity.",
+  "bundle": "v0.4.6-title-rc.1",
+  "max_run_seconds": 305,
+  "reference": {
+    "policy": "Pinned archive input inventories"
+  },
+  "challenger": {
+    "policy": "Two guarded direct resolvers"
+  },
+  "sources": [
+    "Dump-English-webshopxml3.1.xml.zip",
+    "dump-french-webshopxml.xml.zip"
+  ],
+  "source_limits": {
+    "dump-french-webshopxml.xml.zip": 320000
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "9d38407614ca591f25ba149bf40474f0ee634c33569ce193cfb772dfcf0848a5",
+    "tools/resolver_profile_trial.py": "9b3225c6b55acc7467b6ae2013217480b284faf15d82259356bdf77f3812ec67",
+    "tools/build_title_candidate.py": "1b4c150435208311313cb3fe081788ceec64242ec9be98b0aa83fa8ef0437cda",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "e2ada67bc269f7262c4b198d5086142d8c4afe2a7e9284034300ec316c3fe47a"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/resolver_profile_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-multisource-20261119/spec-30.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1298549.457330583"
+  ],
+  "session_id": "teacher-multisource-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 305,
+  "started_at": "2026-11-19T11:42:41.557855+00:00",
+  "status": "completed",
+  "elapsed_seconds": 189.644,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T11:47:46.545918+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T11:45:51.212129+00:00"
+}

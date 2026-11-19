@@ -64,14 +64,22 @@ def main():
         source = TASK / "input/DirtyInputData" / name
         if digest(source) != sources[name]["sha256"]:
             raise ValueError("The supplier file changed since preparation")
+        source_total = sources[name]["articles"]
+        target = spec.get("source_limits", {}).get(name, source_total)
+        if type(target) is not int or not 1 <= target <= source_total:
+            raise ValueError("The requested source profile limit is outside the measured inventory")
         count = current["resolver_profile"][name] = {
-            "target": sources[name]["articles"], "read": 0, "machine_evidence": 0, "direct_title": 0,
+            "target": target, "source_articles": source_total,
+            "read": 0, "machine_evidence": 0, "direct_title": 0,
             "remaining": 0, "errors": 0, "complete": False,
         }
         known = Counter()
         began = monotonic()
         with closing(parse(source, source.suffix.lower())) as products:
             while available():
+                if target < source_total and count["read"] == target:
+                    count["complete"] = count["errors"] == 0
+                    break
                 product = next(products, None)
                 if product is None:
                     count["complete"] = count["read"] == count["target"] and count["errors"] == 0
