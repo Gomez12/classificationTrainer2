@@ -133,6 +133,21 @@ def page(report, session, active=None):
                 for group, values in sorted(challenger.items())
             ],
         )))
+    confirmation = session.get("confirmation_summary")
+    if confirmation:
+        reference = confirmation["metrics"]["reference"]
+        challenger = confirmation["metrics"]["challenger"]
+        sections.append(("Frozen confirmation cumulative results", table(("Metric", "Reference → challenger"), [
+            ("Paired cases", f"{confirmation['records']} / {confirmation['target']}"),
+            ("Equivalent groups covered", confirmation["groups"]),
+            ("Exact / eligible", paired_counts(reference, challenger, "correct", "eligible")),
+            ("Exact / labels issued", paired_counts(reference, challenger, "correct", "eligible_classified")),
+            ("Labels issued / eligible", paired_counts(reference, challenger, "eligible_classified", "eligible")),
+            ("Appropriate abstention", paired_counts(reference, challenger, "appropriate_abstentions", "ambiguous")),
+            ("Mean exact rate across eligible groups",
+             f"{reference['equal_group_weight_exact']:.1%} → {challenger['equal_group_weight_exact']:.1%}"
+             if reference["equal_group_weight_exact"] is not None else "—"),
+        ])))
     latest_ingestion = next((item["ingestion"] for item in reversed(rounds) if item.get("ingestion")), {})
     if latest_ingestion:
         sections.append(("Standalone input processing", table(
