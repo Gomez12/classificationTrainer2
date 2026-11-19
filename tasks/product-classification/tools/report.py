@@ -70,6 +70,14 @@ def training_inventory(state):
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],
                      f"Development · {breadth['level1_branches']} catalog branches"))
+    for key, label, purpose in (
+        ("catalog_breadth_training", "Catalog-derived training", "Training split"),
+        ("catalog_breadth_development", "Catalog-derived development", "Development split"),
+        ("catalog_breadth_confirmation", "Catalog-derived confirmation", "Frozen confirmation split"),
+    ):
+        added = dataset_manifest(state, key)
+        if added:
+            rows.append((label, added["records"], f"{purpose} · {added['groups']} independent families"))
     return scroll_table(("Dataset", "Examples", "Purpose"), [
         (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in rows
     ])

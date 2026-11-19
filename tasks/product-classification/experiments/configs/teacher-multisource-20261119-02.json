@@ -1,0 +1,37 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-02",
+  "round": 2,
+  "worker": "native_ingestion_trial.py",
+  "hypothesis": "The bounded supplier TSV reader unlocks all Bär records and preserves source row locators across literal quotes and dynamic attribute columns.",
+  "reference": {
+    "release": "v0.4.4-native-rc.1"
+  },
+  "challenger": {
+    "release": "v0.4.4-native-rc.2"
+  },
+  "sources": {
+    "Bär.txt": {
+      "expected": 34705,
+      "locator": "row"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "a1b87c412c94b268c1a422961b0fde7de29fce8973342fc34692535e5ad1acda",
+    "tools/native_ingestion_trial.py": "da4c2075024bc9ce56ee53db45afd5332173a8f1bfecc511c8cfc72fdff63746",
+    "tools/build_native_candidate.py": "cc9797404a2228d2e5ab5a5b5c5aca01dd2f33e15faf17242ec924aa5e1cfecb",
+    "tools/build_tabular_candidate.py": "765954eac4823e5ab0cfb75e5dbaccf8e964ddaa2b74ecd179c3e8a25172428e",
+    "experiments/candidates/native-streaming/tabular_supplier.py": "689d2f47631bc03caf5ebbd492cdbdd9f165d2a8d8220e53c30e32c658674c60",
+    "experiments/candidates/native-streaming/test_tabular_supplier.py": "b643a191593621eb77b7bd35223170a29f7c1c293a50a7eddaff33c132d9447c"
+  }
+}

@@ -25,7 +25,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
-from dashboard import breadth_evidence, profiled_supplier_inputs, standalone_coverage_table
+from dashboard import breadth_evidence, profiled_supplier_inputs, retrieval_evidence, standalone_coverage_table
 from denim_identity import denim_trouser_candidate
 from fabric_qualifiers import qualified_fabric_candidate
 from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_candidate
@@ -183,6 +183,9 @@ def page(report, session, active=None):
     breadth = next((item for item in reversed(rounds) if item.get("panels")), None)
     if breadth:
         sections.append(("Exploratory classification breadth", breadth_evidence(breadth)))
+    retrieval = next((item for item in reversed(rounds) if item.get("retrieval_metrics")), None)
+    if retrieval:
+        sections.append(("Catalog shortlist recall", retrieval_evidence(retrieval)))
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))

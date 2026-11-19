@@ -472,15 +472,34 @@ def breadth_evidence(run):
     )
     rows = []
     for suite, panel in panels.items():
-        name = "New breadth panel" if suite == "breadth" else "Development guard"
+        name = panel.get("label", "New breadth panel" if suite == "breadth" else "Development guard")
         key = "synthetic" if suite == "breadth" else "guard"
-        results = [run.get("metrics", {}).get(arm, {}).get(key, {}) for arm in ARMS]
+        scores = run.get("panel_scores", {}).get(suite)
+        results = [scores.get(arm, {}) if scores is not None else
+                   run.get("metrics", {}).get(arm, {}).get(key, {}) for arm in ARMS]
         for label, count, total in comparisons:
             rows.append((name, label, *(ratio(item, count, total) for item in results)))
     scope = " · ".join(f"{panel['paired']:,}/{panel['target']:,} paired in {suite}" for suite, panel in panels.items())
     return (
-        f"<p>{scope}. These paired probes use synthetic development data.</p>"
-        + scroll_table(("Panel", "Measure", "Reference", "Fuzzy reserve"), rows)
+        f"<p>{scope}. These paired probes use synthetic examples.</p>"
+        + scroll_table(("Panel", "Measure", "Reference", "Challenger"), rows)
+    )
+
+
+def retrieval_evidence(run):
+    rows = []
+    for panel, methods in run.get("retrieval_metrics", {}).items():
+        for name, scores in methods.items():
+            milliseconds = scores.get("median_seconds")
+            rows.append((panel, name, ratio(scores, "leaf_at_8", "eligible"),
+                         ratio(scores, "leaf_at_12", "eligible"), ratio(scores, "leaf_at_24", "eligible"),
+                         ratio(scores, "family_at_8", "eligible"),
+                         f"{milliseconds * 1_000:.1f} ms" if milliseconds is not None else "—"))
+    if not rows:
+        return ""
+    return (
+        "<p>Shortlist containment on eligible synthetic examples. Final class decisions are evaluated separately.</p>"
+        + scroll_table(("Panel", "Method", "Leaf at 8", "Leaf at 12", "Leaf at 24", "Family at 8", "Median"), rows)
     )
 
 
@@ -569,7 +588,8 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
     profile = next((archive["source_profile"] for _, archive in archives if archive.get("source_profile")), {})
     inventory = profiled_supplier_inputs(profile, runs, fingerprints)
     return (
-        inventory + headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
+        inventory + ("<h3>Earlier native trial</h3>" if inventory and files else "")
+        + headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
         + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
         + (scroll_table(("DirtyInput export", "Ingested", "Native level-4 evidence"), rows) if rows else "")
         + "<p class='evidence-limit'><strong>Independent real level-4 accuracy remains unverified.</strong> "

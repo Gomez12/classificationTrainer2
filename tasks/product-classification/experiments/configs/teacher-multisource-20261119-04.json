@@ -1,0 +1,62 @@
+{
+  "session": "teacher-multisource-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-multisource-20261119-04",
+  "round": 4,
+  "python_hash_seed": 0,
+  "worker": "retrieval_trial.py",
+  "hypothesis": "Combining word, character and product-field retrieval views raises short-list recall across underrepresented product families while retaining the prior development coverage.",
+  "reference": {
+    "retrieval_mode": "baseline"
+  },
+  "challenger": {
+    "retrieval_modes": [
+      "fuzzy",
+      "fused",
+      "role_fused"
+    ]
+  },
+  "retrieval_modes": [
+    "baseline",
+    "fuzzy",
+    "fused",
+    "role_fused"
+  ],
+  "sample_seed": 2026111923,
+  "panels": {
+    "breadth": {
+      "file": "catalog-breadth-v1-development.jsonl",
+      "count": 360,
+      "sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+      "label": "Catalog-derived development panel"
+    },
+    "authored": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Teacher-authored natural product descriptions"
+    },
+    "guard": {
+      "file": "supplier-sample-v3-development.jsonl",
+      "count": 120,
+      "sha256": "f957260d48586561b641426fef9b8d0c955b39776bccbcd06306caa0ee986a86",
+      "label": "Prior supplier development guard"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d0d88f69b2f5034acf0489e8572ee494361a944dbd9ca8f3df636550cbf0766a",
+    "tools/retrieval_trial.py": "b32c4c50d4a5a563b48affcda823e346a3c092b9fcb82ac07a0171979b1b1027",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/catalog_breadth_data.py": "384a7c8f8e5ffa1c86281f3a0e1515222e98746ea1b5a44c4e74cbd5f9fb688f",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e"
+  }
+}

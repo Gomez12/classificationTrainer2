@@ -1,0 +1,36 @@
+{
+  "id": "teacher-multisource-20261119-01",
+  "session": "teacher-multisource-20261119",
+  "round": 1,
+  "configuration_version": "1.0",
+  "worker": "native_ingestion_trial.py",
+  "hypothesis": "The legacy WebShopXML route unlocks the complete Makita export while preserving article identifiers, original locators and declared language.",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "reference": {
+    "release": "v0.4.3-archive-rc.2"
+  },
+  "challenger": {
+    "release": "v0.4.4-native-rc.1"
+  },
+  "sources": {
+    "Makita.xml": {
+      "expected": 57822,
+      "locator": "product"
+    }
+  },
+  "synthetic": null,
+  "audit": null,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "a1b87c412c94b268c1a422961b0fde7de29fce8973342fc34692535e5ad1acda",
+    "tools/native_ingestion_trial.py": "ba82414fd63d0d347537436e48c019783432d0ada33543dae46e06315d8f40c4",
+    "tools/build_native_candidate.py": "cc9797404a2228d2e5ab5a5b5c5aca01dd2f33e15faf17242ec924aa5e1cfecb",
+    "experiments/candidates/native-streaming/test_legacy_supplier.py": "09e6d4d462efe2cadb14b5001a144be1fb1e7dd7eebc51f6d6b9b4b18454079e",
+    "experiments/candidates/native-streaming/legacy_supplier.py": "8ed237f6b9e5cf2cb599cec16c4d0ef266e7f47327807acb7f416d247929ac01"
+  }
+}

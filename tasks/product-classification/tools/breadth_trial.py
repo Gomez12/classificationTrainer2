@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
 import json
@@ -13,10 +14,12 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from archive_trial import reader
+from adapter_trials import load_adapter
 from build_archive_candidate import ROOT, TASK, build
+from catalog_retrieval import CatalogRetrieval
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
-from framework.methodology.state import digest, read_json, write_json
+from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
@@ -38,6 +41,35 @@ class FuzzyReserve:
         used = {path for path, _ in baseline}
         alternatives = (path for path, _ in self.catalog.retrieve(evidence, limit * 3, fuzzy=True) if path not in used)
         return baseline[:-2] + [(next(alternatives, path), score) for path, score in baseline[-2:]]
+
+
+def configured_arms(classifier, controls):
+    search = classifier.search
+    if not controls:
+        return ({
+            "reference": (search, classifier.config, classifier.instructions, False),
+            "challenger": (FuzzyReserve(search, classifier.catalog), classifier.config, classifier.instructions, False),
+        })
+    arms = {}
+    permitted = {"hybrid_limit", "minimum_retrieval_score", "minimum_model_margin", "fusion_lexical_weight",
+                 "fusion_abstain_bias_cap", "fusion_abstain_bias_scale"}
+    for name in ("reference", "challenger"):
+        item = controls[name]
+        overrides = item.get("overrides", {})
+        if overrides.keys() - permitted:
+            raise ValueError("Unrecognized experimental classifier settings")
+        config = {**classifier.config, **overrides}
+        if not 2 <= config["hybrid_limit"] <= 12:
+            raise ValueError("Unsupported candidate count for LFM3 scoring")
+        text = classifier.instructions
+        if prompt := item.get("prompt"):
+            source = (TASK / prompt["path"]).resolve()
+            if not source.is_relative_to(TASK) or digest(source) != prompt["sha256"]:
+                raise ValueError("Experimental prompt fingerprint changed")
+            text = source.read_text(encoding="utf-8")
+        candidate_search = CatalogRetrieval(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
+        arms[name] = candidate_search, config, text, item.get("adapted", False)
+    return arms
 
 
 def main():
@@ -70,7 +102,10 @@ def main():
         if not force and monotonic() - last < 10:
             return
         last = monotonic()
-        current.update(phase=phase, updated_at=now(), metrics={
+        current.update(phase=phase, updated_at=now(), panel_scores={
+            name: {method: quality(values[name]) for method, values in measurements.items()}
+            for name in spec["panels"]
+        }, metrics={
             method: {
                 "synthetic": quality(measurements[method]["breadth"]),
                 "guard": quality(measurements[method]["guard"]),
@@ -85,18 +120,25 @@ def main():
         page(report, session, current)
 
     publish("Loading the verified model and the two retrieval policies", True)
-    bundle = build()
+    bundle = (ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+              if spec.get("bundle") else build())
     manifest = verify(bundle)
     parse_file = reader(bundle, "breadth_trial_runtime")
     classifier_type = import_module("breadth_trial_runtime.classifier").Classifier
     classifier = classifier_type(bundle, args.model_dir)
     classifier.warm()
+    adapter = spec.get("adapter")
+    if adapter:
+        classifier.model.model = load_adapter(ROOT, classifier.model.model, adapter)
+        current["learned_adapter"] = adapter
     current["device"] = classifier.model.device
     current["standalone_bundle"] = {
         "release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
         "manifest_sha256": digest(bundle / "manifest.json"),
     }
-    methods = {"reference": classifier.search, "challenger": FuzzyReserve(classifier.search, classifier.catalog)}
+    methods = configured_arms(classifier, spec.get("arm_policies"))
+    if not adapter and any(arm[3] for arm in methods.values()):
+        raise ValueError("An adapted arm requires a verified adapter")
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
     all_paired = True
     with diagnostics.open("x", encoding="utf-8") as output:
@@ -109,6 +151,7 @@ def main():
                 raise ValueError("The evaluation panel is smaller than predeclared")
             current["panels"][suite] = {
                 "target": len(rows), "paired": 0, "dataset_sha256": panel["sha256"],
+                "label": panel.get("label", "New breadth panel" if suite == "breadth" else "Development guard"),
                 "groups": len({row["group"] for row in rows}),
                 "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
                 "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
@@ -123,9 +166,11 @@ def main():
                 expected = row["expected"]
                 if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
                     raise ValueError("An expected label falls outside the pinned catalog")
-                for method, search in methods.items():
-                    classifier.search = search
-                    result, info = classifier.classify(product)
+                for method, (search, config, instructions, adapted) in methods.items():
+                    classifier.search, classifier.config, classifier.instructions = search, config, instructions
+                    context = classifier.model.model.disable_adapter() if adapter and not adapted else nullcontext()
+                    with context:
+                        result, info = classifier.classify(product)
                     status, leaf = predicted(result)
                     if result["ProductId"] != row["id"] or result["Source"]["Locator"] != product.location:
                         raise ValueError("The classifier changed the product identity or locator")
@@ -141,8 +186,9 @@ def main():
                             groups[method][row["group"]].append(leaf == expected)
                     output.write(json.dumps({
                         "suite": suite, "method": method, "id": row["id"], "expected": expected, "prediction": leaf,
+                        "group": row["group"], "language": row.get("language"), "segment": row.get("segment"),
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
-                        "model_seconds": info["model_seconds"],
+                        "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                     }, ensure_ascii=False) + "\n")
                 current["panels"][suite]["paired"] += 1
                 publish(f"Paired {suite} evaluation · {current['panels'][suite]['paired']}/{len(rows)}")
