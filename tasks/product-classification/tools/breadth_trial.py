@@ -19,6 +19,7 @@ from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
 from direct_title import DirectTitle
+from explicit_review import ExplicitReview
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -38,7 +39,8 @@ from title_trial import predicted, quality
 
 
 RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
-                  "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence}
+                  "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
+                  "explicit_review": lambda _: ExplicitReview()}
 
 
 class FuzzyReserve:
@@ -99,8 +101,9 @@ def configured_arms(classifier, controls):
 def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
-        if direct[0] == "standard_conflict_evidence":
-            return classifier.finish(product, "needs_review", "ambiguous_product"), {
+        if direct[0] in {"standard_conflict_evidence", "explicit_review"}:
+            reason = leaf if direct[0] == "explicit_review" else "ambiguous_product"
+            return classifier.finish(product, "needs_review", reason), {
                 "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
                 "margin": None, "resolver": direct[0],
             }
@@ -216,6 +219,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/scoring_trace.py", "tools/breadth_trial.py"))
     if policy.get("family_search"):
         required.update(("tools/family_search.py", "tools/breadth_trial.py"))
+    if policy.get("explicit_review"):
+        required.update(("tools/explicit_review.py", "tools/breadth_trial.py", "tools/product_names.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
