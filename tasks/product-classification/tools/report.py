@@ -109,12 +109,18 @@ def report(session_id=None):
         if latest_teacher:
             label = "Open live session progress" if active_session else "Open the latest session report"
             live = Path(latest_teacher["report"]).name, label
+        common_benchmarks = {}
+        for _, archive in reversed(archives):
+            for release, entry in archive.get("common_cohort_benchmarks", {}).items():
+                if entry.get("status") == "complete" or common_benchmarks.get(release, {}).get("status") != "complete":
+                    common_benchmarks[release] = entry
         for session, archive in archives:
             if archive.get("confirmation_summary", {}).get("records"):
                 overview.append(("hero", "Exact match against the frozen Golden Synthetic benchmark",
-                                 benchmark(state, session, archive)))
+                                 benchmark(state, session, archive, common_benchmarks)))
                 break
-        overview.append(("supplier", "Evaluation on actual DirtyInput", supplier_evidence(trial, archives, recommended)))
+        evidence = supplier_evidence(trial, archives, recommended, state.get("input_fingerprints"))
+        overview.append(("supplier", "Evaluation on actual DirtyInput", evidence))
         inventory = training_inventory(state)
         if trial:
             link = escape(Path(trial_session["report"]).name, quote=True)

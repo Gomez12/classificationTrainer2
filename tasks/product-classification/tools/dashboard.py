@@ -3,7 +3,7 @@
 from html import escape
 from pathlib import Path
 
-from framework.methodology.state import read_json
+from framework.methodology.state import digest, read_json
 from framework.reporting.html import STYLE, table
 
 
@@ -155,15 +155,56 @@ def quality_chart(points, labels):
     )
 
 
-def release_milestones(reference, candidate, labels, targeted_release):
-    total = candidate["eligible"]
-    if reference.get("eligible") != total:
+def common_cohort_releases(summary, labels, manifest, benchmarks):
+    """Connect complete measurements to their matching recorded predecessors."""
+    releases = {label: (summary["metrics"][arm], "Frozen Golden Synthetic comparison")
+                for arm, label in zip(ARMS, labels)}
+    if not manifest:
+        return releases
+    cases = manifest["records"] - manifest["unresolved"]
+    eligible = manifest["eligible"]
+    ambiguous = manifest["deliberate_review"]
+    population = {"cases": cases, "eligible": eligible, "ambiguous": ambiguous}
+
+    def matches_population(metrics):
+        return all(metrics.get(key) == number for key, number in population.items())
+
+    if (summary["records"] != cases or summary["target"] != cases or cases != eligible + ambiguous
+            or not all(matches_population(metrics) for metrics, _ in releases.values())):
+        return releases
+    while True:
+        accepted = len(releases)
+        for release, entry in benchmarks.items():
+            predecessor = entry.get("reference_release_id")
+            if (release in releases or entry.get("release_id") != release or predecessor not in releases
+                    or entry.get("status") != "complete" or entry.get("dataset_sha256") != manifest["sha256"]):
+                continue
+            result = entry.get("result", {})
+            metrics = result.get("metrics", {})
+            challenger = metrics.get("challenger", {})
+            if (result.get("records") == cases == result.get("target")
+                    and metrics.get("reference") == releases[predecessor][0]
+                    and matches_population(challenger)
+                    and 0 <= challenger.get("correct", -1) <= challenger.get("eligible_classified", -1) <= eligible
+                    and 0 <= challenger.get("appropriate_abstentions", -1) <= ambiguous):
+                releases[release] = (challenger, entry.get("basis") or "Same-cohort replay")
+        if len(releases) == accepted:
+            return releases
+
+
+def release_milestones(releases, targeted_release, progress):
+    if len(releases) < 2:
+        return ""
+    total = next(iter(releases.values()))[0]["eligible"]
+    if not total or any(metrics.get("eligible") != total for metrics, _ in releases.values()):
         return ""
     rows, rates = [], []
-    for label, values, css in zip(labels, (reference, candidate), ("reference", "candidate")):
+    latest_release = next(reversed(releases))
+    for label, (values, _) in releases.items():
         exact = values.get("correct", 0)
         rate = exact / total
         rates.append(rate)
+        css = "candidate" if label == latest_release else "reference"
         rows.append(
             f"<div class='milestone-row {css}'><div class='milestone-label'>"
             f"<div><strong>{escape(label)}</strong><span class='run-meta'>{exact:,} / {total:,} exact</span></div>"
@@ -172,11 +213,17 @@ def release_milestones(reference, candidate, labels, targeted_release):
         )
     targeted = ""
     if targeted_release:
+        status = "<p>Targeted checks only</p><p class='run-meta'>Comparable full-cohort score pending.</p>"
+        if progress:
+            measured, planned = progress
+            status = (f"<p>Common-cohort replay in progress</p>"
+                      f"<p class='run-meta'>{measured:,} / {planned:,} cases measured.</p>")
         targeted = (
             f"<aside class='milestone-targeted'><strong>{escape(targeted_release)}</strong>"
-            "<p>Targeted checks only</p><p class='run-meta'>Comparable full-cohort score pending.</p></aside>"
+            + status + "</aside>"
         )
-    change = (rates[1] - rates[0]) * 100
+    change = (rates[-1] - rates[0]) * 100
+    first_release = next(iter(releases))
     grid_class = "milestone-grid with-targeted" if targeted else "milestone-grid"
     return (
         f"<figure class='release-chart'><div class='{grid_class}'><div class='milestone-measured'>"
@@ -184,7 +231,7 @@ def release_milestones(reference, candidate, labels, targeted_release):
         "<span>100% Golden reference</span></div>"
         + "".join(rows) + "</div>" + targeted + "</div>"
         f"<figcaption class='milestone-change'>{change:+.1f} percentage points in exact level-4 match"
-        " across the two releases.</figcaption></figure>"
+        f" from {escape(first_release)} to {escape(latest_release)}.</figcaption></figure>"
     )
 
 
@@ -195,23 +242,40 @@ def metric_cards(rows):
     ) + "</div>"
 
 
-def benchmark(state, session, archive):
+def benchmark(state, session, archive, benchmarks=None):
     summary = archive["confirmation_summary"]
-    reference, candidate = (summary["metrics"][arm] for arm in ARMS)
-    latest_eligible = candidate.get("eligible", 0)
+    latest_eligible = summary["metrics"]["challenger"].get("eligible", 0)
     if not latest_eligible:
         return "<p>The frozen cohort is awaiting scored articles.</p>"
     labels = ("Reference runtime", "Experimental candidate")
-    unresolved = None
+    unresolved, manifest = None, {}
     pending = state.get("pending_confirmation", {})
     if pending.get("confirmation_session") == session["id"]:
         labels = (pending.get("reference_bundle") or labels[0], pending.get("bundle") or labels[1])
         if pending.get("dataset"):
-            manifest = (TASK / pending["dataset"]).with_suffix(".manifest.json")
-            if manifest.is_file():
-                unresolved = read_json(manifest).get("unresolved")
+            corpus = TASK / pending["dataset"]
+            manifest_path = corpus.with_suffix(".manifest.json")
+            if manifest_path.is_file():
+                manifest = read_json(manifest_path)
+                unresolved = manifest.get("unresolved")
+                if not corpus.is_file() or digest(corpus) != manifest.get("sha256"):
+                    manifest = {}
+    benchmarks = archive.get("common_cohort_benchmarks", {}) if benchmarks is None else benchmarks
+    releases = common_cohort_releases(summary, labels, manifest, benchmarks)
+    latest_release = next(reversed(releases))
+    candidate, basis = releases[latest_release]
     recommended = state.get("recommended_experimental_candidate")
-    milestones = release_milestones(reference, candidate, labels, recommended if recommended not in labels else None)
+    targeted_release = recommended if recommended not in releases else None
+    progress = None
+    pending_replay = benchmarks.get(targeted_release, {})
+    if (pending_replay.get("status") == "partial" and manifest
+            and pending_replay.get("dataset_sha256") == manifest["sha256"]
+            and pending_replay.get("reference_release_id") in releases):
+        result = pending_replay.get("result", {})
+        measured, planned = result.get("records", 0), summary["target"]
+        if result.get("target") == planned and 0 < measured < planned:
+            progress = measured, planned
+    milestones = release_milestones(releases, targeted_release, progress)
     points = paired_checkpoints(archive)
     cards = []
     for label, numerator, denominator in (
@@ -229,13 +293,14 @@ def benchmark(state, session, archive):
     groups, group_rate = candidate.get("eligible_groups"), candidate.get("equal_group_weight_exact")
     if groups and group_rate is not None:
         caveat += f" Equal weighting across {groups:,} product groups gives {group_rate:.1%} exact."
-    workwear = summary.get("breakdowns", {}).get("challenger", {}).get("segment/Werkkleding", {})
+    latest = benchmarks[latest_release]["result"] if latest_release not in labels else summary
+    workwear = latest.get("breakdowns", {}).get("challenger", {}).get("segment/Werkkleding", {})
     if workwear.get("cases"):
         caveat += f" {workwear['cases']:,} of the scored cases are workwear."
     details = "<details><summary>View cumulative trace and exact counts</summary>"
     details += quality_chart(points, labels)
-    details += scroll_table(("Measure", *labels), [
-        (label, ratio(reference, numerator, denominator), ratio(candidate, numerator, denominator))
+    details += scroll_table(("Measure", *releases), [
+        (label, *(ratio(metrics, numerator, denominator) for metrics, _ in releases.values()))
         for label, numerator, denominator in (
             ("Exact / Teacher-labeled", "correct", "eligible"),
             ("Classified / Teacher-labeled", "eligible_classified", "eligible"),
@@ -249,7 +314,8 @@ def benchmark(state, session, archive):
             (point["round"], point["time"] or "—", f"{point['cases']:,}", f"{point['eligible']:,}",
              *(f"{point[arm]:,} / {point['eligible']:,}" for arm in ARMS)) for point in points
         ])
-    return milestones + metric_cards(cards) + f"<p class='scope'>{caveat}</p>" + details + "</details>"
+    scope = f"<p class='scope'>Metrics for <strong>{escape(latest_release)}</strong> · {escape(basis)}.</p>"
+    return milestones + scope + metric_cards(cards) + f"<p class='scope'>{caveat}</p>" + details + "</details>"
 
 
 def reviewed_runs(archives):
@@ -257,7 +323,43 @@ def reviewed_runs(archives):
             if run.get("teacher_review")]
 
 
-def supplier_evidence(trial, archives, recommended):
+def native_review_coverage(runs, fingerprints):
+    """Count committed locators once per source snapshot in complete predeclared reviews."""
+    manifests = {}
+    for path in sorted((TASK / "experiments/candidates/native").glob("*.json")):
+        data = read_json(path)
+        if data.get("split") == "teacher_native_review":
+            manifests[(data["source_name"], data["id"])] = data
+    coverage, sources = {}, {}
+    for run in runs:
+        review = run.get("native_review", {})
+        if (run.get("status") != "measured" or run.get("journal_status", "completed") != "completed"
+                or review.get("purpose", "predeclared_provisional_review") != "predeclared_provisional_review"):
+            continue
+        source = review.get("source")
+        manifest = manifests.get((source, review.get("id")), {})
+        if not manifest:
+            continue
+        records = manifest["records"]
+        labeled = {locator for locator, entry in records.items() if entry.get("expected")}
+        if len(records) != review["records"] or len(labeled) != review["eligible"]:
+            continue
+        outcomes = [run.get("metrics", {}).get(arm, {}).get("native_teacher", {}) for arm in ARMS]
+        if any(arm.get("cases") != len(records) or arm.get("labeled", {}).get("eligible", 0) != len(labeled)
+               for arm in outcomes):
+            continue
+        checksum = manifest.get("source_sha256")
+        current = fingerprints.get(f"DirtyInputData/{source}") or sources.get(source, checksum)
+        if not checksum or checksum != current:
+            continue
+        sources[source] = checksum
+        reviewed, provisional = coverage.setdefault(source, (set(), set()))
+        reviewed.update(records)
+        provisional.update(labeled)
+    return coverage
+
+
+def supplier_evidence(trial, archives, recommended, fingerprints=None):
     runs = reviewed_runs(archives)
     files = trial.get("files", {})
     identified = sum(item["identified"] for item in files.values())
@@ -269,7 +371,7 @@ def supplier_evidence(trial, archives, recommended):
         review = run.get("native_review")
         if review and all(run.get("metrics", {}).get(arm, {}).get("native_teacher", {}).get("cases") for arm in ARMS):
             native.setdefault((review["source"], review["id"]), []).append(run)
-    cards, coverage = [], {}
+    cards = []
     for (source, _), results in native.items():
         first = next((r for r in reversed(results)
                       if r["native_review"].get("purpose", "predeclared_provisional_review") != "development_replay"), None)
@@ -280,8 +382,6 @@ def supplier_evidence(trial, archives, recommended):
             release = review.get("candidate_label") or first.get("standalone_bundle", {}).get("release_id")
             eligible = review["eligible"]
             labeled = after["labeled"]
-            if after["cases"] > coverage.get(source, (0,))[0]:
-                coverage[source] = after["cases"], eligible, labeled
             source_records = review.get("source_records") or files.get(source, {}).get("articles")
             source_scope = f" from a {source_records:,}-article export" if source_records else ""
             cards.append(
@@ -321,18 +421,25 @@ def supplier_evidence(trial, archives, recommended):
             f"{audit.get('needs_review', 0):,} sent for review.</p>"
             f"<p class='run-meta'>Teacher-reviewed product types (run {audit_run['round']}).</p></article>"
         )
+    coverage = native_review_coverage(runs, fingerprints or {})
+    reviewed = sum(len(locators) for locators, _ in coverage.values())
+    provisionally_labeled = sum(len(locators) for _, locators in coverage.values())
+    review_summary = ""
+    if reviewed:
+        review_summary = (
+            f"<p><strong>{reviewed:,} unique articles reviewed · {provisionally_labeled:,} provisionally labeled</strong> "
+            f"across {len(coverage)} DirtyInput exports in completed predeclared cohorts.</p>"
+        )
     rows = []
     for source, item in files.items():
         if source in coverage:
-            measured, labeled, outcomes = coverage[source]
-            review = f"{measured:,} / {item['articles']:,} evaluated · {labeled:,} provisional labels"
-            if outcomes.get("eligible"):
-                review += f" · {outcomes.get('correct', 0):,} / {outcomes['eligible']:,} exact"
+            measured, labeled = (len(locators) for locators in coverage[source])
+            review = f"{measured:,} / {item['articles']:,} reviewed · {labeled:,} provisionally labeled"
         else:
             review = "Level-4 evaluation pending"
         rows.append((source, f"{item['identified']:,} / {item['articles']:,}", review))
     return (
-        headline + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
+        headline + review_summary + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
         + (scroll_table(("DirtyInput export", "Ingested", "Native level-4 evidence"), rows) if rows else "")
         + "<p class='evidence-limit'><strong>Independent real level-4 accuracy remains unverified.</strong> "
           "The provisional and broad-type reviews cover a small share of the exports. "
