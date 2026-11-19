@@ -25,6 +25,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
+from footwear_grade_spacing import unicode_footwear_candidate
 from golden_inputs import supplier_products
 from long_search import classify
 from runtime.classifier import Classifier
@@ -293,6 +294,7 @@ def main():
         standalone.search, standalone.model = base, engine.model
 
     def run(method, product):
+        started = monotonic()
         if standalone and method == standalone_arm:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -302,6 +304,13 @@ def main():
                 raise ValueError("Standalone output changed the product or release identifier")
             if leaf and entry["EzBaseClassification"] != engine.catalog.result(leaf, entry["EzBaseClassification"]["DescriptionLanguage"]):
                 raise ValueError("Standalone output disagrees with the pinned catalog")
+        elif (spec[method].get("unicode_footwear_grades") and not product.reason
+              and (explicit := unicode_footwear_candidate(engine.catalog, product))):
+            language = engine.catalog.language("nl-NL", explicit)
+            result = engine.finish(product, "classified", detail=engine.catalog.result(explicit, language))
+            status, leaf = predicted(result)
+            details = {"candidates": [leaf], "margin": None, "seconds": monotonic() - started,
+                       "footwear_anchor": leaf}
         else:
             status, leaf, details = classify(engine, base, config, instructions, product, spec[method])
         if leaf is not None and (leaf.count("/") != 3 or leaf not in engine.catalog.nodes):
@@ -344,6 +353,10 @@ def main():
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
             raise ValueError("Synthetic evaluation fingerprint changed")
         rows = read_jsonl(file)
+        filters = spec.get("synthetic_filters", {})
+        if any(field not in {"segment", "group", "evidence_case", "source_profile"} for field in filters):
+            raise ValueError("Unsupported synthetic filter")
+        rows = [row for row in rows if all(row.get(key) in values for key, values in filters.items())]
         size, offset = spec.get("sample_size"), spec.get("sample_offset", 0)
         if offset < 0 or (offset and size is None):
             raise ValueError("A panel offset requires a non-negative index and a sample size")
