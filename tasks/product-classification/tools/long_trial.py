@@ -31,6 +31,7 @@ from garment_primary import primary_garment_candidate
 from golden_inputs import supplier_products
 from long_search import classify
 from maintenance_title import title_maintenance_candidate
+from native_review import read_native_review
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
 
@@ -162,6 +163,18 @@ def page(report, session, active=None):
     bundle = next((item["standalone_bundle"] for item in reversed(rounds) if item.get("standalone_bundle")), None)
     if bundle:
         sections.append(("Standalone candidate", table(("Field", "Value"), list(bundle.items()))))
+    native = next((item for item in reversed(rounds) if item.get("native_review")), None)
+    if native:
+        data = native["native_review"]
+        before = native.get("metrics", {}).get("reference", {}).get("native_teacher", {})
+        after = native.get("metrics", {}).get("challenger", {}).get("native_teacher", {})
+        sections.append(("Native maintenance review", table(("Measure", "Result"), [
+            ("Source and measured articles", f"{data['source']} · {after.get('cases', 0)}/{data['records']}"),
+            ("Teacher-assigned provisional level-4 labels", data["eligible"]),
+            ("Unresolved references", data["records"] - data["eligible"]),
+            ("Exact / labeled", paired_counts(before.get("labeled", {}), after.get("labeled", {}), "correct", "eligible")),
+            ("Classified / measured", paired_counts(before, after, "classified", "cases")),
+        ]) + "<p>Teacher judgments on real input are provisional. Unresolved cases are excluded from exact scoring.</p>"))
     readers = session.get("operational_verification", {}).get("full_supplier_ingestion", {})
     if readers:
         sections.append(("Packaged supplier readers", table(("File", "Articles", "Identifiers", "Parse seconds"), [
@@ -274,6 +287,10 @@ def main():
                 "synthetic_breakdowns": {group: quality(rows) for group, rows in breakdowns[method].items()},
                 "paired_synthetic_median_seconds": median(values["synthetic_latency"]) if values["synthetic_latency"] else None,
                 "median_latency_seconds": median(values["latency"]) if values["latency"] else None,
+                "native_teacher": {
+                    "cases": len(values["native_statuses"]), **Counter(values["native_statuses"]),
+                    "labeled": quality(values["native_labeled"]),
+                },
             } for method, values in cases.items()
         })
         current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
@@ -285,7 +302,7 @@ def main():
         publish("The interval ended before model setup", True)
         return
     publish("Loading the verified local model", True)
-    standalone = None
+    standalone, file_reader = None, None
     standalone_arm = spec.get("standalone_arm", "challenger")
     if standalone_arm not in cases:
         raise ValueError(f"Unknown standalone comparison arm: {standalone_arm}")
@@ -334,7 +351,7 @@ def main():
             language = engine.catalog.language("nl-NL", explicit)
             result = engine.finish(product, "classified", detail=engine.catalog.result(explicit, language))
             status, leaf = predicted(result)
-            details = {"candidates": [leaf], "margin": None, "seconds": monotonic() - started,
+            details = {"candidates": [leaf], "margin": None, "model_seconds": None, "seconds": monotonic() - started,
                        f"{anchor}_anchor": leaf}
         else:
             status, leaf, details = classify(engine, base, config, instructions, product, policy)
@@ -434,6 +451,26 @@ def main():
                             expected=row["expected"], case_group=row.get("group", row["id"]), **tags)
             publish(f"Paired synthetic evaluation · {len(cases['reference']['synthetic'])}/{len(rows)}")
 
+    if spec.get("native_review"):
+        review, native_products, standalone_products = read_native_review(
+            TASK, spec["native_review"], engine.catalog, engine.manifest["catalog"]["sha256"], file_reader,
+        )
+        current["native_review"] = {"id": review["id"], "source": review["source_name"],
+                                    "records": len(native_products), "eligible": review["eligible"]}
+        for key, entry in review["records"].items():
+            if not can_start():
+                break
+            for method in cases:
+                product = standalone_products[key] if standalone and method == standalone_arm else native_products[key]
+                status, leaf, info = run(method, product)
+                cases[method]["native_statuses"].append(status)
+                expected = entry["expected"]
+                if expected:
+                    cases[method]["native_labeled"].append((expected, leaf == expected, status, leaf, info["candidates"]))
+                record_case(method, "native_teacher", key, status, leaf, info,
+                            expected=expected, reference_status="teacher_labeled" if expected else "unresolved")
+            publish(f"Native Teacher review · {len(cases['reference']['native_statuses'])}/{len(native_products)}")
+
     if synthetic == "confirmation" and not audit_split:
         distractions = (
             "Delivery: Steel storage cabinet for workshop pickup",
@@ -504,6 +541,8 @@ def main():
             publish("Additional supplier coverage against archived release outputs")
     panel = current.get("synthetic_panel")
     complete = panel is None or len(cases["reference"]["synthetic"]) == panel["records"]
+    if current.get("native_review"):
+        complete = complete and len(cases["reference"]["native_statuses"]) == current["native_review"]["records"]
     current.update(status="measured" if complete else "partial", finished_at=now())
     publish("Measurements saved before the interval boundary", True)
 

@@ -156,6 +156,36 @@ def supplier_audit_view(archive):
     return ""
 
 
+def native_teacher_view(archive):
+    for run in reversed(archive.get("rounds", [])):
+        review = run.get("native_review")
+        if not review or not run.get("teacher_review"):
+            continue
+        before, after = (run["metrics"][arm]["native_teacher"] for arm in ("reference", "challenger"))
+        labeled = after["labeled"]
+        eligible = labeled.get("eligible", 0)
+        source = escape(review["source"])
+        bars = count_chart([
+            ("Teacher assigned a provisional level-4 reference", eligible),
+            ("AgentTrained classified a reference-labeled article", labeled.get("eligible_classified", 0)),
+            ("AgentTrained matched the Teacher at level 4", labeled.get("correct", 0)),
+        ], eligible)
+        return (
+            f"<p><strong>{source} · {after['cases']:,} of {review['records']:,} articles processed.</strong> "
+            f"AgentTrained issued {after.get('classified', 0):,} labels overall. "
+            f"{review['records'] - review['eligible']:,} unresolved references are outside exact scoring.</p>"
+            + bars + table(("Metric", "Reference", "Candidate"), [
+                ("Exact / provisionally labeled", paired_metric(before["labeled"], "correct", "eligible"),
+                 paired_metric(labeled, "correct", "eligible")),
+                ("Classified / processed", paired_metric(before, "classified", "cases"),
+                 paired_metric(after, "classified", "cases")),
+            ])
+            + "<p><small>These are provisional Teacher judgments from one supplier file. "
+              "Independent real-world accuracy remains unverified.</small></p>"
+        )
+    return ""
+
+
 def report(session_id=None):
     state = read_json(TASK / "TASK_STATE.json")
     bundle = TASK / "deliverables/agenttrained"
@@ -214,6 +244,10 @@ def report(session_id=None):
                                  confirmation_view(state, session, archive)))
                 if audit := supplier_audit_view(archive):
                     overview.append(("Teacher and AgentTrained · supplier product types", audit))
+                break
+        for _, archive in archives:
+            if native := native_teacher_view(archive):
+                overview.append(("Teacher and AgentTrained · native maintenance review", native))
                 break
         layout[0:0] = overview
     if confirmation:
