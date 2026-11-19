@@ -25,6 +25,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, render, table
+from denim_identity import denim_trouser_candidate
 from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_candidate
 from footwear_search import GEOMETRY
 from garment_primary import primary_garment_candidate
@@ -343,6 +344,9 @@ def main():
             if not explicit and policy.get("garment_primary"):
                 explicit = primary_garment_candidate(engine.catalog, product)
                 anchor = "textile"
+            if not explicit and policy.get("denim_identity"):
+                explicit = denim_trouser_candidate(engine.catalog, product)
+                anchor = "textile"
         if use_standalone:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -409,6 +413,7 @@ def main():
             "supplier-context-package-replay": "supplier-context-package-replay-v1.jsonl",
             "supplier-garment-boundary-dev": "supplier-garment-boundary-development-v1.jsonl",
             "supplier-maintenance-compound-dev": "supplier-maintenance-compound-development-v1.jsonl",
+            "supplier-denim-dev": "supplier-denim-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:
