@@ -16,6 +16,7 @@ from time import monotonic
 from archive_trial import reader
 from adapter_trials import load_adapter
 from build_archive_candidate import ROOT, TASK, build
+from direct_title import DirectTitle
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -23,7 +24,7 @@ from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
 from native_review import read_native_review
-from title_retrieval import search_view
+from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
 
 
@@ -48,10 +49,11 @@ def configured_arms(classifier, controls):
     search = classifier.search
     if not controls:
         return {
-            "reference": (search, classifier.config, classifier.instructions, False),
-            "challenger": (FuzzyReserve(search, classifier.catalog), classifier.config, classifier.instructions, False),
+            "reference": (search, classifier.config, classifier.instructions, False, None),
+            "challenger": (FuzzyReserve(search, classifier.catalog), classifier.config, classifier.instructions, False, None),
         }
     arms = {}
+    direct = DirectTitle(classifier.catalog) if any(item.get("direct_title") for item in controls.values()) else None
     permitted = {"hybrid_limit", "minimum_retrieval_score", "minimum_model_margin", "fusion_lexical_weight",
                  "fusion_abstain_bias_cap", "fusion_abstain_bias_scale"}
     for name in ("reference", "challenger"):
@@ -69,8 +71,22 @@ def configured_arms(classifier, controls):
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
         candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
-        arms[name] = candidate_search, config, text, item.get("adapted", False)
+        arms[name] = candidate_search, config, text, item.get("adapted", False), direct if item.get("direct_title") else None
     return arms
+
+
+def predict(classifier, product, direct):
+    started = monotonic()
+    leaf = direct.choose(product) if direct else None
+    if leaf:
+        language = classifier.catalog.language("nl-NL", leaf)
+        if language:
+            detail = classifier.catalog.result(leaf, language)
+            return classifier.finish(product, "classified", None, detail, "nl-NL"), {
+                "candidates": [leaf], "seconds": monotonic() - started, "model_seconds": None,
+                "margin": None, "direct_title": True,
+            }
+    return classifier.classify(product)
 
 
 def recorded_predictions(spec, bundle_sha256, device):
@@ -92,7 +108,16 @@ def recorded_predictions(spec, bundle_sha256, device):
             or config.get("adapter") != spec.get("adapter")
             or config["arm_policies"][arm] != spec["arm_policies"]["reference"]):
         raise ValueError("The recorded arm differs from the current reference configuration")
-    for name in ("tools/catalog_retrieval.py", "tools/golden_inputs.py"):
+    required = {"tools/catalog_retrieval.py", "tools/golden_inputs.py"}
+    policy = spec["arm_policies"]["reference"]
+    if policy.get("retrieval_mode") in TITLE_MODES:
+        required.add("tools/title_retrieval.py")
+    if policy.get("direct_title"):
+        required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
+    if any(panel.get("native_review") and panel == config["panels"].get(name)
+           for name, panel in spec["panels"].items()):
+        required.add("tools/native_review.py")
+    for name in required:
         if config["implementations"][name] != spec["implementations"][name]:
             raise ValueError("The reference retrieval or normalization code changed")
     source = prior["diagnostics"]
@@ -146,6 +171,7 @@ def main():
     measurements = defaultdict(lambda: defaultdict(list))
     latencies = defaultdict(list)
     calls = Counter()
+    resolutions = defaultdict(Counter)
     groups = defaultdict(lambda: defaultdict(list))
     breakdowns = defaultdict(lambda: defaultdict(list))
     last = 0.0
@@ -172,6 +198,8 @@ def main():
                 "semantic_inferences": calls[method],
             } for method in ("reference", "challenger")
         })
+        if resolutions:
+            current["direct_title_resolutions"] = resolutions
         current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
         write_json(folder / f"result-{number:02}.json", current)
         page(report, session, current)
@@ -224,24 +252,26 @@ def main():
                 expected = row["expected"]
                 if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
                     raise ValueError("An expected label falls outside the pinned catalog")
-                for method, (search, config, instructions, adapted) in methods.items():
+                for method, (search, config, instructions, adapted, direct) in methods.items():
                     saved = cached.get(suite, {}).get(row["id"]) if method == "reference" else None
                     if saved:
                         if (saved["expected"], saved["group"]) != (expected, row["group"]):
                             raise ValueError("Recorded label or group differs from the selected example")
                         status, leaf = saved["status"], saved["prediction"]
                         info = {"candidates": saved["candidates"], "seconds": None, "model_seconds": None,
-                                "margin": saved.get("margin")}
+                                "margin": saved.get("margin"), "direct_title": saved.get("direct_title", False)}
                     else:
                         classifier.search, classifier.config, classifier.instructions = search, config, instructions
                         context = classifier.model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
-                            result, info = classifier.classify(product)
+                            result, info = predict(classifier, product, direct)
                         status, leaf = predicted(result)
                         if result["ProductId"] != product.product_id or result["Source"]["Locator"] != product.location:
                             raise ValueError("The classifier changed the product identity or locator")
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
+                    if info.get("direct_title"):
+                        resolutions[suite][method] += 1
                     if leaf and leaf not in classifier.catalog.nodes:
                         raise ValueError("A prediction falls outside the pinned catalog")
                     measure = (expected, leaf == expected, status, leaf, info["candidates"])
@@ -257,6 +287,7 @@ def main():
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "recorded_reference": saved is not None,
+                        "direct_title": info.get("direct_title", False),
                         "validation_status": row.get("validation_status"),
                     }, ensure_ascii=False) + "\n")
                 current["panels"][suite]["paired"] += 1
