@@ -1,0 +1,109 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-18",
+  "round": 18,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "hypothesis": "A unique exact catalog title with corroborating standard, product role and trait evidence resolves a narrow class of technical products without issuing contradictory direct decisions.",
+  "reference": {
+    "release": "v0.4.6-title-rc.1"
+  },
+  "challenger": {
+    "release": "v0.4.6-title-rc.1",
+    "resolver": "corroborated technical standard"
+  },
+  "bundle": "v0.4.6-title-rc.1",
+  "sample_seed": 2026111923,
+  "recorded_reference": {
+    "round": 9
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "standard_evidence": true
+    }
+  },
+  "panels": {
+    "french": {
+      "count": 96,
+      "label": "French DirtyInput provisional Teacher review",
+      "native_review": {
+        "file": "french-archive-review-v1.json",
+        "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+      }
+    },
+    "asf": {
+      "count": 20,
+      "label": "ASF native provisional",
+      "native_review": {
+        "file": "asf-wide-review-v1.json",
+        "sha256": "2f66507141f32090ed8453fc05dd9fff25697b2193ed2ffbaf1c2124aa1704d0"
+      }
+    },
+    "standards": {
+      "file": "standard-evidence-development-v1.jsonl",
+      "count": 48,
+      "sha256": "77c0f0b86805d9b4dd135c731996b3f0aece7965d33a99647d99a2f16fd05e5f",
+      "label": "Targeted bilingual standard evidence and contradictions"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "341ac222dbdbd035872410351225373fe39778cf672f397ed5c6ffdfb0d76b37",
+    "tools/retrieval_trial.py": "e07d23244f65a4ab9345473cad8e9c19d4637e89b7fe705be069c68417837beb",
+    "tools/breadth_trial.py": "f5be92d31c38ebeafa04667f8fef40a569a51e660a54b5f6d973537214a548bb",
+    "tools/title_retrieval.py": "9be45759a2de13157d4140d2fd1005bd285887a75b88ec15ca6af57438487628",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/query_reformulation.py": "d748c4eda6f404f448fb31103af71e6258fe57edd5ccde7c9f36c50849e55f4b",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "2ce4862063a0ab0f10083985de22b1299865e6da5c1f2b366444734914805e21",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "53be054f929280303914de7bbe687246243ad1b1ca28cb481c1c131c28668d2f",
+    "tools/scoring_trace.py": "ebba8fae1a3bf74643c4f2563c23e77e44b286f8c7cd8c001f5a996a95d8df2d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/direct_title.py": "478d560a51ff3d60ec622059ccf987613b983aea45c15fbe8b66ecfe054fba30",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retrieval-20261119/spec-18.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1307588.749752291"
+  ],
+  "session_id": "teacher-retrieval-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T15:27:09.511445+00:00",
+  "status": "completed",
+  "elapsed_seconds": 330.728,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T15:42:04.506320+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T15:32:40.235335+00:00"
+}

@@ -75,6 +75,19 @@ def run(spec, folder, deadline):
     sample.update(articles=0, groups=0, eligible_groups=0, usable_sample=0, overlapping_groups=0,
                   excluded_translation_groups=len(other_groups), excluded_translation_articles=len(other_articles))
     expected = receipt["source_profile"][source_path.name]
+    previous_groups, previous_products = set(), set()
+    if previous := spec.get("exclude_previous_sample"):
+        relative = Path(previous["path"])
+        path = (ROOT / relative).resolve()
+        if relative.is_absolute() or not path.is_relative_to(ROOT / ".artifacts") or digest(path) != previous["sha256"]:
+            raise ValueError("Prior review snapshot differs from its registered artifact")
+        saved = read_json(path)
+        if saved["source"] != source_path.name or saved["source_sha256"] != expected["sha256"]:
+            raise ValueError("Prior review snapshot belongs to another source version")
+        previous_groups = {row["group_sha256"] for row in saved["articles"]}
+        previous_products = {(row["normalized"]["supplier_id"], row["normalized"]["product_id"])
+                             for row in saved["articles"]}
+        sample["earlier_review_groups"] = 0
     strata = spec["strata"]
     quota = spec["groups_per_stratum"]
     buckets = [[] for _ in range(strata)]
@@ -90,21 +103,27 @@ def run(spec, folder, deadline):
             bucket = buckets[min(strata - 1, sample["groups"] * strata // expected["groups"])]
             sample["groups"] += 1
             overlap = group in other_groups
+            group_hash = sha256(group.encode()).hexdigest()
+            earlier = group_hash in previous_groups
             selected, eligible = None, 0
             for _, product in members:
                 sample["articles"] += 1
                 if product.product_id in other_articles:
                     overlap = True
-                if not overlap and product.evidence and product.product_id and not product.reason:
+                if (product.supplier_id, product.product_id) in previous_products:
+                    earlier = True
+                if not overlap and not earlier and product.evidence and product.product_id and not product.reason:
                     eligible += 1
                     if rng.randrange(eligible) == 0:
                         selected = product
             if overlap:
                 sample["overlapping_groups"] += 1
-            if not overlap and selected is not None:
+            if earlier:
+                sample["earlier_review_groups"] += 1
+            if not overlap and not earlier and selected is not None:
                 sample["eligible_groups"] += 1
                 rank = rng.getrandbits(63)
-                entry = (rank, sample["groups"], sha256(group.encode()).hexdigest(), selected)
+                entry = (rank, sample["groups"], group_hash, selected)
                 if len(bucket) < quota:
                     heappush(bucket, entry)
                     sample["usable_sample"] += 1
@@ -120,7 +139,8 @@ def run(spec, folder, deadline):
     write_json(snapshot, {
         "source": source_path.name, "source_sha256": expected["sha256"], "source_counts": sample,
         "normalized_with_release": spec["bundle"], "manifest_sha256": digest(bundle / "manifest.json"),
-        "selection": {"seed": spec["sample_seed"], "strata": strata, "quota_per_stratum": quota},
+        "selection": {"seed": spec["sample_seed"], "strata": strata, "quota_per_stratum": quota,
+                      "exclude_previous_sample": spec.get("exclude_previous_sample")},
         "articles": [{"stratum": stratum, "group_sha256": group, "normalized": asdict(product)}
                      for stratum, bucket in enumerate(buckets, 1)
                      for _, _, group, product in sorted(bucket, key=lambda entry: entry[1])],

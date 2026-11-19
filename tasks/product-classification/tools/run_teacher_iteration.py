@@ -69,6 +69,8 @@ def main():
         if result is None:
             journal = TASK / "experiments/runs" / f"{config['id']}.json"
             result = read_json(journal) if journal.exists() else {}
+        if measured["status"] == "running" and result.get("status") != "completed":
+            measured["status"] = "interrupted"
         measured.update(
             reference=config["reference"], challenger=config["challenger"], synthetic=config["synthetic"],
             audit=config["audit"], runtime_seconds=result.get("elapsed_seconds", 0),

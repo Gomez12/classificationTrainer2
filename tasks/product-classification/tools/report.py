@@ -124,6 +124,7 @@ def report(session_id=None):
             ("Workspace CLI package", manifest["release_id"]), ("Stable", stable_label),
             ("Verified experimental machine candidate", state.get("latest_machine_candidate", "None")),
             ("Verified experimental title and machine candidate", state.get("latest_title_candidate", "None")),
+            ("Verified experimental standard candidate", state.get("latest_standard_candidate", "None")),
             ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),

@@ -219,9 +219,10 @@ def page(report, session, active=None):
         ])))
     profile = {name: row for item in rounds for name, row in item.get("resolver_profile", {}).items()}
     if profile:
-        sections.append(("Full-source deterministic route eligibility", table(
-            ("Source", "Articles read", "Source inventory", "Guarded title", "Machine evidence", "Other routes", "Incomplete input"), [
-                (name, f"{row['read']:,}/{row['target']:,}", f"{row.get('source_articles', row['target']):,}", f"{row['direct_title']:,}",
+        sections.append(("DirtyInput route eligibility", table(
+            ("Source", "Articles read", "Source inventory", "Standard evidence", "Guarded title", "Machine evidence", "Other routes", "Incomplete input"), [
+                (name, f"{row['read']:,}/{row['target']:,}", f"{row.get('source_articles', row['target']):,}",
+                 f"{row.get('standard_evidence', 0):,}", f"{row['direct_title']:,}",
                  f"{row['machine_evidence']:,}", f"{row['remaining']:,}", f"{row['errors']:,}")
                 for name, row in profile.items()
             ]) + "<p>These counts show route eligibility. No model fallback was run and no full-file accuracy is inferred.</p>"))

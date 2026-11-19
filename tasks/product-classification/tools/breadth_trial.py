@@ -30,11 +30,14 @@ from permutation_options import PermutationOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from scoring_trace import ScoringTrace
 from semantic_options import CompactOptions
+from standard_conflict_evidence import StandardConflictEvidence
+from standard_evidence import StandardEvidence
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
 
 
-RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence}
+RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
+                  "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence}
 
 
 class FuzzyReserve:
@@ -93,6 +96,11 @@ def configured_arms(classifier, controls):
 def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
+        if direct[0] == "standard_conflict_evidence":
+            return classifier.finish(product, "needs_review", "ambiguous_product"), {
+                "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
+                "margin": None, "resolver": direct[0],
+            }
         language = classifier.catalog.language("nl-NL", leaf)
         if language:
             detail = classifier.catalog.result(leaf, language)
@@ -100,7 +108,10 @@ def predict(classifier, product, direct):
                 "candidates": [leaf], "seconds": monotonic() - started, "model_seconds": None,
                 "margin": None, "resolver": direct[0],
             }
-    return classifier.classify(product)
+    result, info = classifier.classify(product)
+    if info.get("standard_anchor"):
+        info["resolver"] = "standard_evidence"
+    return result, info
 
 
 def predict_with_review_recovery(classifier, product, direct, binary, base):
@@ -182,12 +193,19 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
     if policy.get("machine_evidence"):
         required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
+    if policy.get("standard_evidence"):
+        required.update(("tools/standard_evidence.py", "tools/technical_retrieval.py", "tools/breadth_trial.py"))
+    if policy.get("standard_conflict_evidence"):
+        required.update(("tools/standard_evidence.py", "tools/standard_conflict_evidence.py",
+                         "tools/technical_retrieval.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if policy.get("permutation_options"):
         required.update(("tools/permutation_options.py", "tools/breadth_trial.py"))
     if "binary_review_score" in policy:
         required.update(("tools/binary_options.py", "tools/breadth_trial.py"))
+    if policy.get("source_language_options"):
+        required.update(("tools/scoring_trace.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
@@ -321,11 +339,12 @@ def main():
            for name in recovery_arms):
         raise ValueError("Review recovery requires a binary model view and the original decision policy")
     for name, arm in spec.get("arm_policies", {}).items():
-        if arm.get("trace_scores"):
+        if arm.get("trace_scores") or arm.get("source_language_options"):
             if name in model_views or spec.get("challenger_bundle"):
                 raise ValueError("Traced inference requires the original LFM3 option scores and one verified bundle")
             search, *policy = methods[name]
-            trace = ScoringTrace(search, base_model)
+            catalog = classifier.catalog if arm.get("source_language_options") else None
+            trace = ScoringTrace(search, base_model, catalog)
             methods[name] = (trace, *policy)
             model_views[name] = trace
     engines = {"reference": classifier, "challenger": classifier}

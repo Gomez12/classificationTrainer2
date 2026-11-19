@@ -53,7 +53,8 @@ def main():
     manifest = verify(bundle)
     parse = reader(bundle, "resolver_profile_runtime")
     engine = import_module("resolver_profile_runtime.classifier").Classifier(bundle)
-    resolvers = {name: getattr(engine, name, None) for name in ("direct_title", "machine_evidence")}
+    resolvers = {name: getattr(engine, name, None)
+                 for name in ("standard_evidence", "direct_title", "machine_evidence")}
     current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
                                     "manifest_sha256": digest(bundle / "manifest.json")}
     for name in spec["sources"]:
@@ -70,7 +71,7 @@ def main():
             raise ValueError("The requested source profile limit is outside the measured inventory")
         count = current["resolver_profile"][name] = {
             "target": target, "source_articles": source_total,
-            "read": 0, "machine_evidence": 0, "direct_title": 0,
+            "read": 0, "standard_evidence": 0, "machine_evidence": 0, "direct_title": 0,
             "remaining": 0, "errors": 0, "complete": False,
         }
         known = Counter()

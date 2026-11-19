@@ -1,0 +1,429 @@
+"""Compare the sealed semantic classifier with a two-slot fuzzy shortlist."""
+
+import argparse
+from collections import Counter, defaultdict
+from contextlib import nullcontext
+from datetime import datetime, timedelta, timezone
+from importlib import import_module
+import json
+from pathlib import Path
+from resource import RUSAGE_SELF, getrusage
+from statistics import fmean, median
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic
+
+from archive_trial import reader
+from adapter_trials import load_adapter
+from binary_options import BinaryOptions
+from build_archive_candidate import ROOT, TASK, build
+from direct_title import DirectTitle
+from framework.datasets.registry import read_jsonl
+from framework.experiments.runner import now
+from framework.methodology.state import digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
+from golden_inputs import supplier_products
+from long_trial import page, select_synthetic_rows
+from machine_evidence import MachineEvidence
+from native_review import read_native_review
+from permutation_options import PermutationOptions
+from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
+from scoring_trace import ScoringTrace
+from semantic_options import CompactOptions
+from title_retrieval import TITLE_MODES, search_view
+from title_trial import predicted, quality
+
+
+RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence}
+
+
+class FuzzyReserve:
+    """Keep the leading lexical options and fill two tail slots from the fuzzy index."""
+
+    def __init__(self, lexical, catalog):
+        self.lexical = lexical
+        self.catalog = catalog
+        catalog.build_index(True)
+
+    def retrieve(self, evidence, limit, language):
+        baseline = self.lexical.retrieve(evidence, limit, language)
+        if limit < 4 or len(baseline) != limit:
+            return baseline
+        used = {path for path, _ in baseline}
+        alternatives = (path for path, _ in self.catalog.retrieve(evidence, limit * 3, fuzzy=True) if path not in used)
+        return baseline[:-2] + [(next(alternatives, path), score) for path, score in baseline[-2:]]
+
+
+def configured_arms(classifier, controls):
+    search = classifier.search
+    if not controls:
+        return {
+            "reference": (search, classifier.config, classifier.instructions, False, None),
+            "challenger": (FuzzyReserve(search, classifier.catalog), classifier.config, classifier.instructions, False, None),
+        }
+    arms = {}
+    resolvers = {
+        key: function(classifier.catalog) for key, function in RESOLVER_TYPES.items()
+        if any(item.get(key) for item in controls.values())
+    }
+    permitted = {"hybrid_limit", "minimum_retrieval_score", "minimum_model_margin", "fusion_lexical_weight",
+                 "fusion_abstain_bias_cap", "fusion_abstain_bias_scale"}
+    for name in ("reference", "challenger"):
+        item = controls[name]
+        overrides = item.get("overrides", {})
+        if overrides.keys() - permitted:
+            raise ValueError("Unrecognized experimental classifier settings")
+        config = {**classifier.config, **overrides}
+        if not 2 <= config["hybrid_limit"] <= 12:
+            raise ValueError("Unsupported candidate count for LFM3 scoring")
+        text = classifier.instructions
+        if prompt := item.get("prompt"):
+            source = (TASK / prompt["path"]).resolve()
+            if not source.is_relative_to(TASK) or digest(source) != prompt["sha256"]:
+                raise ValueError("Experimental prompt fingerprint changed")
+            text = source.read_text(encoding="utf-8")
+        candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
+        selected = [(key, resolver) for key, resolver in resolvers.items() if item.get(key)]
+        if len(selected) > 1:
+            raise ValueError("An experimental arm may use one direct resolver")
+        arms[name] = candidate_search, config, text, item.get("adapted", False), next(iter(selected), None)
+    return arms
+
+
+def predict(classifier, product, direct):
+    started = monotonic()
+    if direct and (leaf := direct[1].choose(product)):
+        language = classifier.catalog.language("nl-NL", leaf)
+        if language:
+            detail = classifier.catalog.result(leaf, language)
+            return classifier.finish(product, "classified", None, detail, "nl-NL"), {
+                "candidates": [leaf], "seconds": monotonic() - started, "model_seconds": None,
+                "margin": None, "resolver": direct[0],
+            }
+    return classifier.classify(product)
+
+
+def predict_with_review_recovery(classifier, product, direct, binary, base):
+    classifier.model = base
+    result, original = predict(classifier, product, direct)
+    if predicted(result)[0] != "needs_review":
+        return result, original
+    config = classifier.config
+    classifier.model = binary
+    classifier.config = {**config, "fusion_abstain_bias_cap": 0, "fusion_abstain_bias_scale": 0}
+    try:
+        candidate, retrieved = predict(classifier, product, direct)
+    finally:
+        classifier.model, classifier.config = base, config
+    selected = predicted(candidate)[0] == "classified"
+    model_times = [entry["model_seconds"] for entry in (original, retrieved) if entry["model_seconds"] is not None]
+    return (candidate if selected else result), {
+        **(retrieved if selected else original),
+        "seconds": original["seconds"] + retrieved["seconds"],
+        "model_seconds": sum(model_times) if model_times else None,
+        "binary_scores": binary.last if retrieved["model_seconds"] is not None else None,
+        "review_recovered": selected,
+    }
+
+
+def sealed_challenger(spec, bundle, reference, model_dir):
+    name = spec.get("challenger_bundle")
+    if not name:
+        return None, None
+    if spec.get("adapter") or spec.get("recorded_reference"):
+        raise ValueError("A sealed package comparison needs fresh, unadapted inference")
+    candidate = bundle.parent / identifier(name)
+    manifest = verify(candidate)
+    shared = (
+        "resources/policy.json", "model/reference.json", "runtime/retrieval.py", "runtime/semantic.py",
+        "runtime/catalog.py", "runtime/archives.py", "schemas/product-result.schema.json", "instructions/classify.md",
+        "runtime/ingest.py", "runtime/supplier_input.py", "runtime/supplier_adapters.py",
+        "runtime/supplier_archive.py", "runtime/legacy_supplier.py", "runtime/tabular_supplier.py",
+    )
+    if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
+            or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
+        raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
+    reader(candidate, "breadth_challenger_runtime")
+    factory = import_module("breadth_challenger_runtime.classifier").Classifier
+    engine = factory(candidate, model_dir)
+    engine.model, engine.search = reference.model, reference.search
+    return engine, {
+        "release_id": manifest["release_id"], "path": candidate.relative_to(ROOT).as_posix(),
+        "manifest_sha256": digest(candidate / "manifest.json"),
+    }
+
+
+def recorded_predictions(spec, bundle_sha256, device):
+    descriptor = spec.get("recorded_reference")
+    if not descriptor:
+        return {}
+    run = descriptor["round"]
+    arm = descriptor.get("arm", "reference")
+    if arm not in {"reference", "challenger"} or not 0 < run < spec["round"]:
+        raise ValueError("Invalid recorded comparison arm")
+    session = identifier(spec["session"])
+    archive = read_json(TASK / "experiments/evaluations" / f"{session}.json")
+    prior = next(item for item in archive["rounds"] if item["round"] == run)
+    config = read_json(TASK / "experiments/configs" / f"{session}-{run:02}.json")
+    if (prior["status"] not in {"measured", "partial"} or not prior.get("teacher_review") or prior["device"] != device
+            or prior["standalone_bundle"]["manifest_sha256"] != bundle_sha256
+            or config["models"] != spec["models"] or config["sample_seed"] != spec["sample_seed"]
+            or config.get("python_hash_seed") != spec.get("python_hash_seed")
+            or config.get("adapter") != spec.get("adapter")
+            or config["arm_policies"][arm] != spec["arm_policies"]["reference"]):
+        raise ValueError("The recorded arm differs from the current reference configuration")
+    required = {"tools/catalog_retrieval.py", "tools/golden_inputs.py"}
+    policy = spec["arm_policies"]["reference"]
+    if policy.get("retrieval_mode") in TITLE_MODES:
+        required.add("tools/title_retrieval.py")
+    if policy.get("retrieval_mode") in ROLE_MODES | PROTECTED_COUNTS.keys():
+        required.update(("tools/title_retrieval.py", "tools/role_retrieval.py", "tools/product_names.py"))
+    if policy.get("direct_title"):
+        required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
+    if policy.get("machine_evidence"):
+        required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
+    if policy.get("compact_options"):
+        required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
+    if policy.get("permutation_options"):
+        required.update(("tools/permutation_options.py", "tools/breadth_trial.py"))
+    if "binary_review_score" in policy:
+        required.update(("tools/binary_options.py", "tools/breadth_trial.py"))
+    if any(panel.get("native_review") and panel == config["panels"].get(name)
+           for name, panel in spec["panels"].items()):
+        required.add("tools/native_review.py")
+    for name in required:
+        if config["implementations"][name] != spec["implementations"][name]:
+            raise ValueError("The reference retrieval or normalization code changed")
+    source = prior["diagnostics"]
+    path = ROOT / source["path"]
+    if digest(path) != source["sha256"]:
+        raise ValueError("The recorded predictions differ from their checksum")
+    matched = {name for name, panel in spec["panels"].items() if panel == config["panels"].get(name)
+               and prior["panels"].get(name, {}).get("paired") == panel["count"]}
+    predictions = defaultdict(dict)
+    for row in read_jsonl(path):
+        if row["method"] == arm and row["suite"] in matched:
+            values = predictions[row["suite"]]
+            if row["id"] in values:
+                raise ValueError("Duplicate recorded outcome")
+            values[row["id"]] = row
+    if any(len(predictions[name]) != spec["panels"][name]["count"] for name in matched):
+        raise ValueError("Incomplete recorded panel")
+    return predictions
+
+
+def load_panel(panel, seed, parse_file, classifier, manifest, folder):
+    if descriptor := panel.get("native_review"):
+        review, products, _ = read_native_review(TASK, descriptor, classifier.catalog,
+                                                manifest["catalog"]["sha256"], parse_file)
+        rows = [{"id": name, "expected": row["expected"], "group": row["group_sha256"],
+                 "segment": review["source_name"], "validation_status": row["validation_status"],
+                 "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
+                for name, row in review["records"].items()]
+        return rows, products
+    dataset = TASK / "datasets/checkdata/goldensynthetic" / panel["file"]
+    if digest(dataset) != panel["sha256"]:
+        raise ValueError("The predeclared dataset differs from its fingerprint")
+    rows = select_synthetic_rows(read_jsonl(dataset), panel["count"], seed)
+    with TemporaryDirectory(dir=folder) as fixtures:
+        products = supplier_products(rows, Path(fixtures), parse_file)
+    return rows, products
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    folder = args.spec.parent
+    number = spec["round"]
+    session = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
+    current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running", "started_at": now(),
+               "metrics": {}, "panels": {}}
+    measurements = defaultdict(lambda: defaultdict(list))
+    latencies = defaultdict(list)
+    calls = Counter()
+    resolutions = defaultdict(lambda: defaultdict(Counter))
+    groups = defaultdict(lambda: defaultdict(list))
+    breakdowns = defaultdict(lambda: defaultdict(list))
+    last = 0.0
+
+    def available():
+        return (monotonic() < args.deadline - 18
+                and datetime.now(timezone.utc) < wall_deadline - timedelta(seconds=18))
+
+    def publish(phase, force=False):
+        nonlocal last
+        if not force and monotonic() - last < 10:
+            return
+        last = monotonic()
+        current.update(phase=phase, updated_at=now(), panel_scores={
+            name: {method: quality(values[name]) for method, values in measurements.items()}
+            for name in spec["panels"]
+        }, metrics={
+            method: {
+                "synthetic": quality(measurements[method]["breadth"]),
+                "guard": quality(measurements[method]["guard"]),
+                "synthetic_breakdowns": {name: quality(rows) for name, rows in breakdowns[method].items()},
+                "group_weighted_exact": fmean(fmean(values) for values in groups[method].values()) if groups[method] else None,
+                "median_latency_seconds": median(latencies[method]) if latencies[method] else None,
+                "semantic_inferences": calls[method],
+            } for method in ("reference", "challenger")
+        })
+        current.update({f"{kind}_resolutions": values for kind, values in resolutions.items()})
+        current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+        write_json(folder / f"result-{number:02}.json", current)
+        page(report, session, current)
+
+    publish("Loading the verified model and the two retrieval policies", True)
+    bundle = (ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+              if spec.get("bundle") else build())
+    manifest = verify(bundle)
+    parse_file = reader(bundle, "breadth_trial_runtime")
+    classifier_type = import_module("breadth_trial_runtime.classifier").Classifier
+    classifier = classifier_type(bundle, args.model_dir)
+    classifier.warm()
+    adapter = spec.get("adapter")
+    if adapter:
+        classifier.model.model = load_adapter(ROOT, classifier.model.model, adapter)
+        current["learned_adapter"] = adapter
+    base_model = classifier.model
+    model_views = {
+        name: CompactOptions(base_model, arm.get("explicit_abstention", False))
+        for name, arm in spec.get("arm_policies", {}).items() if arm.get("compact_options")
+    }
+    for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("permutation_options"):
+            if name in model_views:
+                raise ValueError("Option permutation and compaction are separate probes")
+            model_views[name] = PermutationOptions(base_model)
+        if "binary_review_score" in arm:
+            if name in model_views:
+                raise ValueError("Binary scoring requires the original option data")
+            model_views[name] = BinaryOptions(base_model, arm["binary_review_score"])
+    current["device"] = base_model.device
+    current["standalone_bundle"] = {
+        "release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
+        "manifest_sha256": digest(bundle / "manifest.json"),
+    }
+    methods = configured_arms(classifier, spec.get("arm_policies"))
+    recovery_arms = {name for name, config in spec.get("arm_policies", {}).items() if config.get("binary_review_recovery")}
+    if any(not isinstance(model_views.get(name), BinaryOptions) or spec["arm_policies"][name].get("overrides")
+           for name in recovery_arms):
+        raise ValueError("Review recovery requires a binary model view and the original decision policy")
+    for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("trace_scores"):
+            if name in model_views or spec.get("challenger_bundle"):
+                raise ValueError("Traced inference requires the original LFM3 option scores and one verified bundle")
+            search, *policy = methods[name]
+            trace = ScoringTrace(search, base_model)
+            methods[name] = (trace, *policy)
+            model_views[name] = trace
+    engines = {"reference": classifier, "challenger": classifier}
+    alternate, alternate_bundle = sealed_challenger(spec, bundle, classifier, args.model_dir)
+    if alternate:
+        engines["challenger"] = alternate
+        methods["challenger"] = configured_arms(alternate, spec.get("arm_policies"))["challenger"]
+        current["challenger_bundle"] = alternate_bundle
+    if not adapter and any(arm[3] for arm in methods.values()):
+        raise ValueError("An adapted arm requires a verified adapter")
+    cached = recorded_predictions(spec, current["standalone_bundle"]["manifest_sha256"], classifier.model.device)
+    if cached:
+        current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
+    diagnostics = folder / f"diagnostics-{number:02}.jsonl"
+    all_paired = True
+    with diagnostics.open("x", encoding="utf-8") as output:
+        for suite, panel in spec["panels"].items():
+            rows, products = load_panel(panel, spec["sample_seed"], parse_file, classifier, manifest, folder)
+            if len(rows) != panel["count"]:
+                raise ValueError("The evaluation panel is smaller than predeclared")
+            current["panels"][suite] = {
+                "target": len(rows), "paired": 0,
+                "dataset_sha256": panel["native_review"]["sha256"] if panel.get("native_review") else panel["sha256"],
+                "label": panel.get("label", "New breadth panel" if suite == "breadth" else "Development guard"),
+                "evidence_kind": "native provisional" if panel.get("native_review") else panel.get("split", "synthetic development"),
+                "unresolved": sum(row.get("validation_status") == "unresolved" for row in rows),
+                "groups": len({row["group"] for row in rows}),
+                "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
+                "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
+            }
+            for row in rows:
+                if not available():
+                    all_paired = False
+                    break
+                product = products[row["id"]]
+                expected = row["expected"]
+                if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
+                    raise ValueError("An expected label falls outside the pinned catalog")
+                for method, (search, config, instructions, adapted, direct) in methods.items():
+                    saved = cached.get(suite, {}).get(row["id"]) if method == "reference" else None
+                    if saved:
+                        if (saved["expected"], saved["group"]) != (expected, row["group"]):
+                            raise ValueError("Recorded label or group differs from the selected example")
+                        status, leaf = saved["status"], saved["prediction"]
+                        info = {"candidates": saved["candidates"], "seconds": None, "model_seconds": None,
+                                "margin": saved.get("margin"),
+                                "resolver": next((key for key in RESOLVER_TYPES if saved.get(key)), None)}
+                    else:
+                        engine = engines[method]
+                        engine.search, engine.config, engine.instructions = search, config, instructions
+                        engine.model = model_views.get(method, base_model)
+                        context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
+                        with context:
+                            if method in recovery_arms:
+                                result, info = predict_with_review_recovery(engine, product, direct, model_views[method], base_model)
+                            else:
+                                result, info = predict(engine, product, direct)
+                        status, leaf = predicted(result)
+                        if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
+                            info["option_order"] = engine.model.last
+                        if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
+                            info["binary_scores"] = engine.model.last
+                        if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
+                            info["score_trace"] = engine.model.last
+                        if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
+                            product.product_id, product.location, engine.manifest["release_id"]
+                        ):
+                            raise ValueError("The classifier changed the product identity, locator or release")
+                        latencies[method].append(info["seconds"])
+                        calls[method] += info["model_seconds"] is not None
+                    if resolver := info.get("resolver"):
+                        resolutions[resolver][suite][method] += 1
+                    if leaf and leaf not in classifier.catalog.nodes:
+                        raise ValueError("A prediction falls outside the pinned catalog")
+                    measure = (expected, leaf == expected, status, leaf, info["candidates"])
+                    if row.get("validation_status") != "unresolved":
+                        measurements[method][suite].append(measure)
+                    if suite == "breadth":
+                        breakdowns[method][row["segment"]].append(measure)
+                        if expected:
+                            groups[method][row["group"]].append(leaf == expected)
+                    output.write(json.dumps({
+                        "suite": suite, "method": method, "id": row["id"], "expected": expected, "prediction": leaf,
+                        "group": row["group"], "language": row.get("language"), "segment": row.get("segment"),
+                        "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
+                        "model_seconds": info["model_seconds"], "margin": info.get("margin"),
+                        "option_order": info.get("option_order"),
+                        "binary_scores": info.get("binary_scores"),
+                        "score_trace": info.get("score_trace"),
+                        "review_recovered": info.get("review_recovered", False),
+                        "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
+                        "recorded_reference": saved is not None,
+                        **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
+                        "validation_status": row.get("validation_status"),
+                    }, ensure_ascii=False) + "\n")
+                current["panels"][suite]["paired"] += 1
+                publish(f"Paired {suite} evaluation · {current['panels'][suite]['paired']}/{len(rows)}")
+            output.flush()
+            if not all_paired:
+                break
+    current.update(status="measured" if all_paired else "partial", finished_at=now())
+    publish("Saved paired breadth and regression measurements", True)
+
+
+if __name__ == "__main__":
+    main()

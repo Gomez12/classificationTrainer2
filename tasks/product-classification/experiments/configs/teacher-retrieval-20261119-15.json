@@ -1,0 +1,66 @@
+{
+  "session": "teacher-retrieval-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retrieval-20261119-15",
+  "round": 15,
+  "python_hash_seed": 0,
+  "worker": "archive_group_trial.py",
+  "hypothesis": "A new group-stratified French sample provides independent source evidence for the preselected conservative adaptation policy.",
+  "reference": {
+    "source": "Prior 96-group French development cohort"
+  },
+  "challenger": {
+    "strata": 8,
+    "groups_per_stratum": 12,
+    "exclude": "English export plus first French review sample"
+  },
+  "bundle": "v0.4.6-title-rc.1",
+  "source": "dump-french-webshopxml.xml.zip",
+  "exclude_translations_of": "Dump-English-webshopxml3.1.xml.zip",
+  "strata": 8,
+  "groups_per_stratum": 12,
+  "sample_seed": 2026111997,
+  "exclude_previous_sample": {
+    "path": ".artifacts/teacher-retrieval-20261119/supplier-snapshot-04.json",
+    "sha256": "253183bf98de3ea713b6c22b1c1429946eb18a225977741567233e91395d8117"
+  },
+  "confirmation_policy": {
+    "bundle": "v0.4.6-title-rc.1",
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "role_keep4",
+      "adapted": true,
+      "overrides": {
+        "minimum_model_margin": 1.8
+      }
+    },
+    "adapter": {
+      "path": ".artifacts/teacher-retrieval-20261119/adapter-11/step-192",
+      "files": {
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "adapter_model.safetensors": "6813c4b3cab7a655b5c39fb8b6ff94941eeaf2514f63eef0efde8068e29e9172"
+      },
+      "dataset_sha256": "53642af03b129745e073ec5a0d4153561f26da102546929ae2b3a97711759237",
+      "steps": 192
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "341ac222dbdbd035872410351225373fe39778cf672f397ed5c6ffdfb0d76b37",
+    "tools/archive_group_trial.py": "935a155f3bedd37a8c8bab80635bc6c817db5ffaaff19f389a548e4c4711d1f2",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "53be054f929280303914de7bbe687246243ad1b1ca28cb481c1c131c28668d2f",
+    "tools/build_title_candidate.py": "1b4c150435208311313cb3fe081788ceec64242ec9be98b0aa83fa8ef0437cda"
+  }
+}

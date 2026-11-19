@@ -27,3 +27,6 @@
 - Compared corroborated catalog titles on two provisional Bär cohorts and retained the specialization error for further development.
 - Verified a guarded machine and power-source resolver on native and family-disjoint synthetic inputs. Sealed experimental v0.4.5-machine-rc.1 after a 181-record runtime replay and independent CLI checks.
 - Sealed experimental v0.4.6-title-rc.1 with guarded non-machine titles atop the machine candidate. Added cross-family form and polymer guards and replayed the 96-case evidence through the standalone package.
+- Added a stratified French review with 96 actual article groups and a separate 74-record natural-language Golden Synthetic confirmation set.
+- Trained a runtime-aligned LoRA adapter on the separate 1,093-record corpus. Retained the 96- and 192-update checkpoints and recorded their exact-match and review trade-offs.
+- Sealed experimental v0.4.7-standard-rc.1 after the independent standard confirmation, 206-record paired package comparison, and standalone CLI checks.
