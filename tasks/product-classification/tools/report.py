@@ -11,6 +11,7 @@ ROOT = TASK.parents[1]
 sys.path.insert(0, str(ROOT))
 from framework.methodology.state import read_json
 from framework.reporting.html import bullets, chart, render, table
+from dashboard import benchmark, render_index, scroll_table, supplier_evidence
 
 
 OUTPUT = TASK / "deliverables/CurrentState"
@@ -25,11 +26,6 @@ NAMES = {
 
 def metric(value):
     return f"{value['count']}/{value['n']} · {value['rate']:.1%}" if value["n"] else "—"
-
-
-def paired_metric(arm, count, total):
-    numerator, denominator = arm.get(count, 0), arm.get(total, 0)
-    return f"{numerator:,}/{denominator:,} · {numerator / denominator:.1%}" if denominator else "—"
 
 
 def evaluation_section(title, evaluations):
@@ -51,22 +47,6 @@ def session_archive(session):
     return {}
 
 
-def count_chart(rows, total):
-    if not total:
-        return ""
-    measures = []
-    for label, value in rows:
-        measures.append(
-            f"<span style='overflow-wrap:anywhere'>{escape(label)}</span>"
-            f"<span style='text-align:right;white-space:nowrap'>{value:,} / {total:,}</span>"
-            f"<meter min='0' max='{total}' value='{value}' aria-label='{escape(label, quote=True)}' "
-            "style='grid-column:1 / -1;margin-bottom:.25rem'></meter>"
-        )
-    return ("<div style='display:grid;grid-template-columns:minmax(0,1fr) auto;"
-            "gap:.25rem .6rem;align-items:center;font-variant-numeric:tabular-nums'>"
-            + "".join(measures) + "</div>")
-
-
 def dataset_manifest(state, name):
     location = state.get("datasets", {}).get(name)
     if location and (TASK / location).is_file():
@@ -74,116 +54,19 @@ def dataset_manifest(state, name):
     return {}
 
 
-def data_volumes(state, trial):
-    files = trial.get("files", {})
-    dirty_articles = sum(item["articles"] for item in files.values()) if files else None
+def training_inventory(state):
     training = dataset_manifest(state, "training").get("records")
     development = dataset_manifest(state, "golden_synthetic_supplier_sample_development").get("records")
     confirmation = dataset_manifest(state, "golden_synthetic_supplier_sample_confirmation").get("records")
     sample_total = development + confirmation if development is not None and confirmation is not None else None
     split_detail = (f"{development:,} development · {confirmation:,} confirmation"
                     if sample_total is not None else "Supplier-shaped development and confirmation")
-    volumes = [
-        ("DirtyInput articles", dirty_articles, "Articles counted across the recorded supplier exports"),
-        ("Training data", training, "Examples in the registered weight-training dataset"),
-        ("Golden Synthetic sample v3", sample_total, split_detail),
-    ]
-    cards = []
-    for label, count, detail in volumes:
-        number = f"{count:,}" if count is not None else "Unrecorded"
-        cards.append(
-            "<div style='flex:1 1 12rem;padding:1rem;border:1px solid var(--line);border-radius:8px'>"
-            f"<dt>{escape(label)}</dt><dd style='margin:0;font-size:1.55rem;font-weight:650'>{number}</dd>"
-            f"<dd style='margin:0'><small>{escape(detail)}</small></dd></div>"
-        )
-    inventory = count_chart([(name, item["articles"]) for name, item in files.items()], dirty_articles)
-    return ("<dl style='display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem'>"
-            + "".join(cards) + "</dl>" + inventory)
-
-
-def confirmation_view(state, session, archive):
-    summary = archive["confirmation_summary"]
-    arms = summary["metrics"]
-    reference, candidate = arms["reference"], arms["challenger"]
-    eligible = candidate.get("eligible", 0)
-    ambiguous = candidate.get("ambiguous", 0)
-    cohort = (f"<p><strong>{summary['records']:,} / {summary['target']:,} scored records.</strong> "
-              f"{eligible:,} with a Teacher-assigned label and {ambiguous:,} intentionally unclear.</p>")
-    pending = state.get("pending_confirmation", {})
-    reference_label, candidate_label = "Reference runtime", "AgentTrained candidate"
-    if pending.get("confirmation_session") == session["id"] and pending.get("dataset"):
-        if bundle := pending.get("reference_bundle"):
-            reference_label = f"Reference · {bundle}"
-        if bundle := pending.get("bundle"):
-            candidate_label = f"AgentTrained · {bundle}"
-        manifest = (TASK / pending["dataset"]).with_suffix(".manifest.json")
-        if manifest.is_file() and (unresolved := read_json(manifest).get("unresolved")) is not None:
-            cohort += (f"<p><small>{unresolved:,} unresolved reference records excluded from scoring. "
-                       "The supplier sample is primarily Dutch workwear.</small></p>")
-    progress = count_chart([
-        ("Teacher assigned a level-4 reference", eligible),
-        ("AgentTrained classified reference-labeled cases", candidate.get("eligible_classified", 0)),
-        ("AgentTrained matched the Teacher at level 4", candidate.get("correct", 0)),
-    ], eligible)
-    total = (f"<p><small>Across all {summary['records']:,} scored cases, AgentTrained issued "
-             f"{candidate.get('classified', 0):,} labels. The chart follows the {eligible:,} cases "
-             "with a Teacher-assigned reference.</small></p>")
-    measures = table(("Metric", reference_label, candidate_label), [
-        (label, paired_metric(reference, count, population), paired_metric(candidate, count, population))
-        for label, count, population in (
-            ("Correct across reference-labeled cases", "correct", "eligible"),
-            ("Coverage on reference-labeled cases", "eligible_classified", "eligible"),
-            ("Correct among issued on reference-labeled cases", "correct", "eligible_classified"),
-            ("Appropriate abstention on intentionally unclear cases", "appropriate_abstentions", "ambiguous"),
+    return scroll_table(("Dataset", "Examples", "Purpose"), [
+        (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in (
+            ("Training data", training, "Registered weight-training dataset"),
+            ("Golden Synthetic sample v3", sample_total, split_detail),
         )
     ])
-    link = escape(Path(session["report"]).name, quote=True)
-    return cohort + progress + total + measures + f"<p><a href='{link}'>Open this confirmation report</a></p>"
-
-
-def supplier_audit_view(archive):
-    for run in reversed(archive.get("rounds", [])):
-        audit = run.get("metrics", {}).get("challenger", {}).get("audit", {})
-        if run.get("audit") == "holdout" and run.get("teacher_review") and audit.get("cases"):
-            cases = audit["cases"]
-            bars = count_chart([
-                ("Teacher reviewed a supplier product", cases),
-                ("AgentTrained issued a classification", audit.get("classified", 0)),
-                ("AgentTrained matched the reviewed product type", audit.get("compatible", 0)),
-            ], cases)
-            return (f"<p><strong>Real supplier audit · run {run['round']}.</strong> "
-                    "The audit checks broad product type. Exact supplier accuracy is still unverified.</p>" + bars)
-    return ""
-
-
-def native_teacher_view(archive):
-    for run in reversed(archive.get("rounds", [])):
-        review = run.get("native_review")
-        if not review or not run.get("teacher_review"):
-            continue
-        before, after = (run["metrics"][arm]["native_teacher"] for arm in ("reference", "challenger"))
-        labeled = after["labeled"]
-        eligible = labeled.get("eligible", 0)
-        source = escape(review["source"])
-        bars = count_chart([
-            ("Teacher assigned a provisional level-4 reference", eligible),
-            ("AgentTrained classified a reference-labeled article", labeled.get("eligible_classified", 0)),
-            ("AgentTrained matched the Teacher at level 4", labeled.get("correct", 0)),
-        ], eligible)
-        return (
-            f"<p><strong>{source} · {after['cases']:,} of {review['records']:,} articles processed.</strong> "
-            f"AgentTrained issued {after.get('classified', 0):,} labels overall. "
-            f"{review['records'] - review['eligible']:,} unresolved references are outside exact scoring.</p>"
-            + bars + table(("Metric", "Reference", "Candidate"), [
-                ("Exact / provisionally labeled", paired_metric(before["labeled"], "correct", "eligible"),
-                 paired_metric(labeled, "correct", "eligible")),
-                ("Classified / processed", paired_metric(before, "classified", "cases"),
-                 paired_metric(after, "classified", "cases")),
-            ])
-            + "<p><small>These are provisional Teacher judgments from one supplier file. "
-              "Independent real-world accuracy remains unverified.</small></p>"
-        )
-    return ""
 
 
 def report(session_id=None):
@@ -203,7 +86,7 @@ def report(session_id=None):
     layout = [
         ("Release", table(("Field", "Current value"), [
             ("Task definition", state["task_version"]), ("Teacher Framework", state["framework_version"]),
-            ("Candidate", manifest["release_id"]), ("Stable", stable_label),
+            ("Workspace CLI package", manifest["release_id"]), ("Stable", stable_label),
             ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),
@@ -218,14 +101,21 @@ def report(session_id=None):
         archives = [(session, session_archive(session)) for session in sessions]
         trial_session, trial = next(((session, archive) for session, archive in archives
                                      if archive.get("files") and archive.get("input_unchanged_during_trial")), ({}, {}))
+        recommended = state.get("recommended_experimental_candidate")
+        live = None
         overview = []
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:
-            link = escape(Path(latest_teacher["report"]).name, quote=True)
-            label = "Open live session progress" if state.get("active_session") else "Open the latest session report"
-            overview.append(("Teacher session", f"<p><a href='{link}'>{label}</a></p>"))
-        inventory = data_volumes(state, trial)
+            label = "Open live session progress" if active_session else "Open the latest session report"
+            live = Path(latest_teacher["report"]).name, label
+        for session, archive in archives:
+            if archive.get("confirmation_summary", {}).get("records"):
+                overview.append(("hero", "Exact match against the frozen Golden Synthetic benchmark",
+                                 benchmark(state, session, archive)))
+                break
+        overview.append(("supplier", "Evaluation on actual DirtyInput", supplier_evidence(trial, archives, recommended)))
+        inventory = training_inventory(state)
         if trial:
             link = escape(Path(trial_session["report"]).name, quote=True)
             rows = [
@@ -235,26 +125,14 @@ def report(session_id=None):
             ]
             inventory += ("<details style='margin-top:1rem'><summary>Recorded supplier-input trial</summary>"
                           f"<p><a href='{link}'>Open the supplier-input trial report</a></p>"
-                          + table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)
+                          + scroll_table(("File", "Articles", "Identified", "Sample", "Classified", "Needs review"), rows)
                           + "</details>")
-        overview.append(("Input and dataset volumes", inventory))
-        for session, archive in archives:
-            if archive.get("confirmation_summary", {}).get("records"):
-                overview.append(("Teacher and AgentTrained · frozen synthetic confirmation",
-                                 confirmation_view(state, session, archive)))
-                if audit := supplier_audit_view(archive):
-                    overview.append(("Teacher and AgentTrained · supplier product types", audit))
-                break
-        for _, archive in archives:
-            if native := native_teacher_view(archive):
-                overview.append(("Teacher and AgentTrained · native maintenance review", native))
-                break
-        layout[0:0] = overview
+        layout.insert(0, ("Data and training inventory", inventory))
     if confirmation:
         deployed = next((value for value in confirmation if value["method"] == "semantic-fusion"), None)
         if deployed:
             metrics = deployed["metrics"]
-            layout.append(("Candidate quality on synthetic confirmation", chart([
+            layout.append(("Early candidate quality on synthetic confirmation", chart([
                 (label, metrics[name]["rate"], f"n={metrics[name]['n']}")
                 for name, label in (("level4_exact_match", "Issued exact match"), ("coverage", "Coverage"),
                                     ("overall_correct", "Overall correct"), ("appropriate_abstention", "Appropriate abstention"))
@@ -320,8 +198,7 @@ def report(session_id=None):
             session_links.append(f"<li><a href='{escape(path, quote=True)}'>{escape(item['id'])}</a></li>")
         if session_links:
             layout.append(("Session reports", "<ul>" + "".join(session_links) + "</ul>"))
-        render(OUTPUT / "index.html", "Multilingual Product Classification",
-               "Current release, experiment results and training status.", layout)
+        render_index(OUTPUT / "index.html", overview, layout, recommended, live)
 
 
 def main():
