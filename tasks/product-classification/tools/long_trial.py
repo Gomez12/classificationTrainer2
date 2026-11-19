@@ -189,9 +189,15 @@ def page(report, session, active=None):
 
 def select_standalone(model_dir, release):
     from build_catalog_candidate import RELEASE as CATALOG_RELEASE, build as build_catalog
+    from build_context_candidate import RELEASE as CONTEXT_RELEASE, build as build_context
     from build_evidence_candidate import RELEASE as EVIDENCE_RELEASE, build as build_evidence
 
-    if release == CATALOG_RELEASE:
+    if release == CONTEXT_RELEASE:
+        directory = build_context()
+        fixture = {"sku": "SYN-STANDALONE", "Name": "Remvloeistof DOT 5.1",
+                   "Description": "Reinig de omgeving eerst met remmenreiniger."}
+        expected = "6952/7349/7367/7378"
+    elif release == CATALOG_RELEASE:
         directory = build_catalog()
         fixture = {"sku": "SYN-STANDALONE", "Name": "Werkschoen met beschermneus hoog", "Veiligheidsklasse": "S7S"}
         expected = "7819/8370/8410/366349"
@@ -298,9 +304,11 @@ def main():
     def run(method, product):
         started = monotonic()
         policy = spec[method]
-        compatible_footwear = policy.get("guard_footwear_host") and footwear_host_in_title(product)
+        use_standalone = standalone is not None and method == standalone_arm
+        compatible_footwear = (not use_standalone and policy.get("guard_footwear_host")
+                               and footwear_host_in_title(product))
         explicit, anchor = None, None
-        if not product.reason:
+        if not use_standalone and not product.reason:
             if policy.get("unicode_footwear_grades") and not compatible_footwear:
                 explicit = unicode_footwear_candidate(engine.catalog, product)
                 anchor = "footwear"
@@ -309,7 +317,7 @@ def main():
                     engine.catalog, product, specification_suffix=policy.get("maintenance_specification_suffix", False),
                 )
                 anchor = "maintenance"
-        if standalone and method == standalone_arm:
+        if use_standalone:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
             entry = result["Classification"][0]
@@ -372,6 +380,7 @@ def main():
             "supplier-footwear-grade-confirmation": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-grade-replay": "supplier-footwear-grade-confirmation-v1.jsonl",
             "supplier-footwear-compatibility-confirmation": "supplier-footwear-compatibility-confirmation-v1.jsonl",
+            "supplier-context-package-replay": "supplier-context-package-replay-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
         if spec.get("synthetic_sha256") and digest(file) != spec["synthetic_sha256"]:

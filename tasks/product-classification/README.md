@@ -98,3 +98,10 @@ Run `tools/build_catalog_candidate.py` in the same environment to install the
 subsequent v0.4.0 catalog-name experimental bundle. The
 [release decision](experiments/release-decisions/v0.4.0-catalog-rc.1.json)
 links its applicable measurements and the independent CLI replay.
+
+The newer context-aware v0.4.1 experimental bundle also resolves explicit
+footwear grades and maintenance article names with standard suffixes. Set
+`candidate` with `.venv/bin/python "$task/tools/build_context_candidate.py"`
+to use it in the same standalone command or set `AGENTTRAINED_BUNDLE` for the
+CLI wrapper. The [v0.4.1 release decision](experiments/release-decisions/v0.4.1-context-rc.1.json)
+records its targeted quality comparisons and 460 paired replay checks.

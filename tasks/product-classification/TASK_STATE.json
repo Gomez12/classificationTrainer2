@@ -72,7 +72,14 @@
     "golden_synthetic_supplier_development": "datasets/checkdata/goldensynthetic/supplier-development-v2.manifest.json",
     "golden_synthetic_supplier_confirmation": "datasets/checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json",
     "golden_synthetic_supplier_sample_development": "datasets/checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json",
-    "golden_synthetic_supplier_sample_confirmation": "datasets/checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json"
+    "golden_synthetic_supplier_sample_confirmation": "datasets/checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json",
+    "golden_synthetic_maintenance_development": "datasets/checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json",
+    "golden_synthetic_maintenance_confirmation": "datasets/checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json",
+    "golden_synthetic_footwear_grade_confirmation": "datasets/checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json",
+    "golden_synthetic_footwear_compatibility_confirmation": "datasets/checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json",
+    "golden_synthetic_maintenance_specification_confirmation": "datasets/checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json",
+    "golden_synthetic_garment_boundary_development": "datasets/checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json",
+    "synthetic_context_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json"
@@ -221,7 +228,14 @@
     "checkdata/goldensynthetic/supplier-development-v2.manifest.json": "6d93786c2fdeeb22ef280e177739c17b00dcfaba9b259a96935bd7f40283f5cb",
     "checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json": "0b3c77a7608f4633b62b2f7247a8c32a764d1025e41367b32520c0a3853ec3d9",
     "checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json": "e22125b0911305827b1a987b9d7f85ac8971ce3d59ca7cf1c3971d52039170be",
-    "checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json": "e66bbd22673800e7995b00d04b37f8bc25a53a558e9843048288b41f5b135aa6"
+    "checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json": "e66bbd22673800e7995b00d04b37f8bc25a53a558e9843048288b41f5b135aa6",
+    "checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json": "a01f6ce7aad1b64be4e3b4e1140e1b1b2fafb12228c7bb2e0928d9c2992e9cc9",
+    "checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json": "3f5cba8a509a9f1a2aba1a9839e300f9e3db2527d6356769232587c6e2f3f34b",
+    "checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json": "8fab9d6556cba0be09619f0cf5428a90312613d7dc2522b8265ef752121e0c26",
+    "checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json": "c2e17f64082c3c7e5bacaf41e4dd4e3138c58d72a76c1f7ab52eb0b76b0d2568",
+    "checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json": "bbe821373ee9f55548780db8386032e38c12a6f5f4ffea8135ee1b208eb221c8",
+    "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
+    "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5"
   },
   "task_history": [],
   "session_summary": {
@@ -304,6 +318,18 @@
       "release_decision": "experiments/release-decisions/v0.4.0-catalog-rc.1.json",
       "status": "confirmed_synthetic_and_packaging_verified",
       "production_approved": false
+    },
+    "v0.4.1-context-rc.1": {
+      "release_id": "v0.4.1-context-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+      "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+      "independent_cli_smoke": "passed",
+      "portable_tests": "passed",
+      "run": "teacher-confirmation-20261119-15",
+      "builder": "tools/build_context_candidate.py",
+      "release_decision": "experiments/release-decisions/v0.4.1-context-rc.1.json",
+      "status": "confirmed_components_and_packaging_verified",
+      "production_approved": false
     }
   },
   "retained_experiment": {
@@ -333,6 +359,7 @@
     "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "budget_seconds": 14400,
     "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
-    "reviewed_runs": 6
-  }
+    "reviewed_runs": 14
+  },
+  "recommended_experimental_candidate": "v0.4.1-context-rc.1"
 }
