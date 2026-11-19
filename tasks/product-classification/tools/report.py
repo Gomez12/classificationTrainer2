@@ -27,6 +27,11 @@ def metric(value):
     return f"{value['count']}/{value['n']} · {value['rate']:.1%}" if value["n"] else "—"
 
 
+def paired_metric(arm, count, total):
+    numerator, denominator = arm.get(count, 0), arm.get(total, 0)
+    return f"{numerator:,}/{denominator:,} · {numerator / denominator:.1%}" if denominator else "—"
+
+
 def evaluation_section(title, evaluations):
     values = []
     for evaluation in evaluations:
@@ -83,6 +88,22 @@ def report(session_id=None):
             link = escape(Path(teacher_session["report"]).name, quote=True)
             label = "Open live session progress" if state.get("active_session") else "Open the latest session report"
             layout.insert(0, ("Teacher session", f"<p><a href='{link}'>{label}</a></p>"))
+            evaluation = teacher_session.get("teacher_evaluation", teacher_session.get("evaluation"))
+            if evaluation and (TASK / evaluation).exists():
+                paired = read_json(TASK / evaluation).get("confirmation_summary")
+                if paired and paired["records"]:
+                    arms = paired["metrics"]
+                    layout.insert(1, ("Latest frozen synthetic confirmation", table(
+                        ("Metric", "Reference", "Experimental candidate"), [
+                            (name, paired_metric(arms["reference"], count, total),
+                             paired_metric(arms["challenger"], count, total))
+                            for name, count, total in (
+                                ("Exact level-4 across eligible", "correct", "eligible"),
+                                ("Coverage", "eligible_classified", "eligible"),
+                                ("Exact level-4 among issued", "correct", "eligible_classified"),
+                                ("Appropriate abstention", "appropriate_abstentions", "ambiguous"),
+                            )
+                        ]) + "<p>Supplier-shaped synthetic cases. Most are Dutch workwear.</p>"))
     if confirmation:
         deployed = next((value for value in confirmation if value["method"] == "semantic-fusion"), None)
         if deployed:
