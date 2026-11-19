@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 4",
+  "phase": "Teacher reviewed run 5",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-19T22:54:50.382896+00:00",
+  "updated_at": "2026-11-19T23:08:07.491021+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -475,6 +475,68 @@
           "It added a tow-hitch bicycle carrier and an aluminium edge profile, while dropping an LED reflector and the correctly specified ISO 7380-1 variant."
         ],
         "next_experiment": "Train from the original allowed checkpoint on a substantially wider natural-role curriculum. Add 127 fictional scenarios from 106 new families across 22 branches, remove 12 older records overlapping new provisional reference families, and retain matched early and extended checkpoints. The newly frozen French confirmation remains untouched."
+      }
+    },
+    {
+      "round": 5,
+      "hypothesis": "A larger family-diverse natural-role curriculum improves LFM3's discrimination between the sold product, a related host and a catalog variant without collapsing appropriate review.",
+      "status": "measured",
+      "started_at": "2026-11-19T22:54:50.795206+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-19T23:07:35.213683+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 384,
+        "completed": 384,
+        "first_loss": 0.35046717524528503,
+        "last_loss": 0.9477492570877075,
+        "records": 1208,
+        "parameters": 53248,
+        "targets": {
+          "supported": 249,
+          "authored": 192,
+          "missing_expected": 77,
+          "insufficient": 58
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-05/step-384",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "9977dc283629593bd2d770b4271ae0209b356a896820f301ed7e19d6be39a2b4"
+        },
+        "dataset_sha256": "716ac09a6010914b2223db32494df2751f32257ed3ad841fec8c383878525fca",
+        "steps": 384
+      },
+      "finished_at": "2026-11-19T23:07:35.213664+00:00",
+      "peak_process_rss_bytes": 2402254848,
+      "reference": {
+        "model": "unadapted pinned LFM3-1.7B and prior v2-curriculum step-192 checkpoint as a historical control"
+      },
+      "challenger": {
+        "adapter": "rank-8 LoRA on layer 22 attention query and value projections",
+        "steps": 384,
+        "planned_checks": [
+          192,
+          384
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 764.638,
+      "journal_status": "completed",
+      "decision": "measure_early_checkpoint_on_development",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T23:08:07.490599+00:00",
+        "assessment": "The pinned LFM3 model completed 384 rank-8 LoRA steps in 764.638 seconds on MPS, with peak process RSS of 2.40 GB. Checkpoint 192 and checkpoint 384 were fingerprinted and retained. Updates included 192 distinct concise authored cases, 249 supported exact choices, 77 cases whose expected leaf was absent and 58 insufficient evidence cases. Median training loss changed from 1.259 on steps 1–48 to 0.603 on steps 145–192 and 0.415 on steps 337–384. This run evaluated no held-out cases and makes no accuracy claim. Golden Synthetic v4 adds 60 independent groups across 20 branches.",
+        "examples": [
+          "The early training target for a piston-ring installation collar had a high loss.",
+          "The late segment still showed difficult cases for replacement axle rings and a handle-less ditch cutting tool."
+        ],
+        "next_experiment": "Compare the 192-update checkpoint against the base model with the same role-aware shortlist, runtime and fixed previous development examples. Inspect exact decisions, appropriate review and raw model ordering before selecting a policy. Leave both new independent confirmation cohorts unscored."
       }
     }
   ],
