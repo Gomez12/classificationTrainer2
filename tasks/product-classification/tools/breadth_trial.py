@@ -25,6 +25,7 @@ from golden_inputs import supplier_products
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
+from semantic_options import CompactOptions
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
 
@@ -125,6 +126,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
     if policy.get("machine_evidence"):
         required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
+    if policy.get("compact_options"):
+        required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
@@ -226,7 +229,11 @@ def main():
     if adapter:
         classifier.model.model = load_adapter(ROOT, classifier.model.model, adapter)
         current["learned_adapter"] = adapter
-    current["device"] = classifier.model.device
+    base_model = classifier.model
+    compact = CompactOptions(base_model) if any(
+        arm.get("compact_options") for arm in spec.get("arm_policies", {}).values()
+    ) else None
+    current["device"] = base_model.device
     current["standalone_bundle"] = {
         "release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
         "manifest_sha256": digest(bundle / "manifest.json"),
@@ -273,7 +280,9 @@ def main():
                                 "resolver": next((key for key in RESOLVER_TYPES if saved.get(key)), None)}
                     else:
                         classifier.search, classifier.config, classifier.instructions = search, config, instructions
-                        context = classifier.model.model.disable_adapter() if adapter and not adapted else nullcontext()
+                        policy = spec.get("arm_policies", {}).get(method, {})
+                        classifier.model = compact if policy.get("compact_options") else base_model
+                        context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
                             result, info = predict(classifier, product, direct)
                         status, leaf = predicted(result)
