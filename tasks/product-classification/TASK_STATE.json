@@ -79,7 +79,9 @@
     "golden_synthetic_footwear_compatibility_confirmation": "datasets/checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json",
     "golden_synthetic_maintenance_specification_confirmation": "datasets/checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json",
     "golden_synthetic_garment_boundary_development": "datasets/checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json",
-    "synthetic_context_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json"
+    "synthetic_context_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json",
+    "golden_synthetic_maintenance_compound_development": "datasets/checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json",
+    "golden_synthetic_denim_development": "datasets/checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json"
@@ -235,7 +237,9 @@
     "checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json": "c2e17f64082c3c7e5bacaf41e4dd4e3138c58d72a76c1f7ab52eb0b76b0d2568",
     "checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json": "bbe821373ee9f55548780db8386032e38c12a6f5f4ffea8135ee1b208eb221c8",
     "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
-    "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5"
+    "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5",
+    "checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json": "a24428a9041ae6e5d413a644be7a2b4a11ca3851e5403e0ca8d646f78a06b62f",
+    "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6"
   },
   "task_history": [],
   "session_summary": {
@@ -360,7 +364,7 @@
     "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "budget_seconds": 14400,
     "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
-    "reviewed_runs": 17
+    "reviewed_runs": 21
   },
   "recommended_experimental_candidate": "v0.4.1-context-rc.1",
   "native_teacher_review": {
@@ -369,5 +373,21 @@
     "run": "teacher-confirmation-20261119-17",
     "provisional_teacher_labeled": 23,
     "source_articles": 36
+  },
+  "native_teacher_reviews": {
+    "maintenance": {
+      "reference": "experiments/candidates/native/maintenance-review-v1.json",
+      "predeclared_run": "teacher-confirmation-20261119-17",
+      "development_replay": "teacher-confirmation-20261119-18"
+    },
+    "workbook": {
+      "reference": "experiments/candidates/native/jeans-review-v1.json",
+      "predeclared_run": "teacher-confirmation-20261119-19",
+      "development_replay": "teacher-confirmation-20261119-20"
+    },
+    "workbook_family_holdout": {
+      "reference": "experiments/candidates/native/jeans-family-holdout-v1.json",
+      "predeclared_run": "teacher-confirmation-20261119-21"
+    }
   }
 }

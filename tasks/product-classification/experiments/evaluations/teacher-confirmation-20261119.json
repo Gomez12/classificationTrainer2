@@ -2,9 +2,9 @@
   "session": "teacher-confirmation-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed native maintenance comparison",
+  "phase": "Teacher review complete. Inspecting a new native cohort from the largest export",
   "started_at": "2026-11-19T02:21:27.232966+00:00",
-  "updated_at": "2026-11-19T04:06:30.743526+00:00",
+  "updated_at": "2026-11-19T04:22:36.240071+00:00",
   "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
   "rounds": [
     {
@@ -5540,13 +5540,924 @@
       },
       "decision": "Keep the provisional native results separate and address named maintenance compounds as a new hypothesis.",
       "teacher_review": {
-        "reviewed_at": "2026-11-19T04:06:30.743436+00:00",
+        "reviewed_at": "2026-11-19T04:09:07.202447+00:00",
         "assessment": "Both policies processed and preserved all 36 native identities, issued 27 labels, and matched 17/23 predeclared provisional level-4 references.",
-        "next_experiment": "Test conservative recognition of explicit compound maintenance names with product form evidence.",
+        "next_experiment": "Test conservative recognition of explicit compound maintenance names with product form evidence on fresh controls and compare changes on the exposed native review.",
         "examples": [
           "The two general lubricant spray articles were incorrectly assigned Rubberhamersteel, essen.",
           "Both white lithium aerosol greases abstained despite explicit title and packaging.",
           "Thirteen articles have unresolved references, including incompatible slot-spray and silicone-spray descriptions."
+        ]
+      }
+    },
+    {
+      "round": 18,
+      "hypothesis": "A minimal compound-name resolver corroborated by packaging recovers explicit maintenance products while avoiding compatible accessories and conflicting package descriptions.",
+      "status": "measured",
+      "started_at": "2026-11-19T04:09:07.631902+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 22,
+            "needs_review": 14,
+            "eligible": 15,
+            "eligible_classified": 7,
+            "correct": 5,
+            "shortlist_hits": 10,
+            "classified": 8,
+            "ambiguous": 7,
+            "appropriate_abstentions": 6
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 5,
+              "needs_review": 2,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "classified": 3,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "language/nl-NL": {
+              "cases": 22,
+              "needs_review": 14,
+              "eligible": 15,
+              "eligible_classified": 7,
+              "correct": 5,
+              "shortlist_hits": 10,
+              "classified": 8,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6
+            },
+            "segment/Maintenance": {
+              "cases": 22,
+              "needs_review": 14,
+              "eligible": 15,
+              "eligible_classified": 7,
+              "correct": 5,
+              "shortlist_hits": 10,
+              "classified": 8,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6
+            },
+            "evidence_case/explicit_article_form": {
+              "cases": 15,
+              "needs_review": 8,
+              "eligible": 15,
+              "eligible_classified": 7,
+              "correct": 5,
+              "shortlist_hits": 10,
+              "classified": 7
+            },
+            "source_profile/supplier-03-style": {
+              "cases": 22,
+              "needs_review": 14,
+              "eligible": 15,
+              "eligible_classified": 7,
+              "correct": 5,
+              "shortlist_hits": 10,
+              "classified": 8,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6
+            },
+            "format/json": {
+              "cases": 7,
+              "needs_review": 5,
+              "eligible": 5,
+              "eligible_classified": 2,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2,
+              "classified": 2
+            },
+            "format/xml": {
+              "cases": 10,
+              "classified": 3,
+              "eligible": 6,
+              "eligible_classified": 3,
+              "correct": 2,
+              "shortlist_hits": 4,
+              "needs_review": 7,
+              "ambiguous": 4,
+              "appropriate_abstentions": 4
+            },
+            "evidence_case/insufficient": {
+              "cases": 7,
+              "classified": 1,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6,
+              "needs_review": 6
+            }
+          },
+          "paired_synthetic_median_seconds": 1.1739691250259057,
+          "median_latency_seconds": 1.1670927085215226,
+          "native_teacher": {
+            "cases": 36,
+            "classified": 28,
+            "needs_review": 8,
+            "labeled": {
+              "cases": 23,
+              "classified": 20,
+              "eligible": 23,
+              "eligible_classified": 20,
+              "correct": 17,
+              "shortlist_hits": 18,
+              "needs_review": 3
+            }
+          }
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 22,
+            "classified": 16,
+            "eligible": 15,
+            "eligible_classified": 15,
+            "correct": 15,
+            "shortlist_hits": 15,
+            "ambiguous": 7,
+            "appropriate_abstentions": 6,
+            "needs_review": 6
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 5,
+              "classified": 5,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4,
+              "ambiguous": 1,
+              "appropriate_abstentions": 0
+            },
+            "language/nl-NL": {
+              "cases": 22,
+              "classified": 16,
+              "eligible": 15,
+              "eligible_classified": 15,
+              "correct": 15,
+              "shortlist_hits": 15,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6,
+              "needs_review": 6
+            },
+            "segment/Maintenance": {
+              "cases": 22,
+              "classified": 16,
+              "eligible": 15,
+              "eligible_classified": 15,
+              "correct": 15,
+              "shortlist_hits": 15,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6,
+              "needs_review": 6
+            },
+            "evidence_case/explicit_article_form": {
+              "cases": 15,
+              "classified": 15,
+              "eligible": 15,
+              "eligible_classified": 15,
+              "correct": 15,
+              "shortlist_hits": 15
+            },
+            "source_profile/supplier-03-style": {
+              "cases": 22,
+              "classified": 16,
+              "eligible": 15,
+              "eligible_classified": 15,
+              "correct": 15,
+              "shortlist_hits": 15,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6,
+              "needs_review": 6
+            },
+            "format/json": {
+              "cases": 7,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "format/xml": {
+              "cases": 10,
+              "classified": 6,
+              "eligible": 6,
+              "eligible_classified": 6,
+              "correct": 6,
+              "shortlist_hits": 6,
+              "needs_review": 4,
+              "ambiguous": 4,
+              "appropriate_abstentions": 4
+            },
+            "evidence_case/insufficient": {
+              "cases": 7,
+              "classified": 1,
+              "ambiguous": 7,
+              "appropriate_abstentions": 6,
+              "needs_review": 6
+            }
+          },
+          "paired_synthetic_median_seconds": 0.0002616040874272585,
+          "median_latency_seconds": 0.0003114579012617469,
+          "native_teacher": {
+            "cases": 36,
+            "classified": 31,
+            "needs_review": 5,
+            "labeled": {
+              "cases": 23,
+              "classified": 23,
+              "eligible": 23,
+              "eligible_classified": 23,
+              "correct": 23,
+              "shortlist_hits": 23
+            }
+          }
+        }
+      },
+      "updated_at": "2026-11-19T04:10:42.218315+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 1563099136,
+      "standalone_bundle": {
+        "release_id": "v0.4.1-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+        "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "synthetic_panel": {
+        "records": 22,
+        "offset": 0,
+        "groups": 10,
+        "sources": {
+          "supplier-03-style": 22
+        },
+        "ids_sha256": "8a4899092e57f03d76a61fc3647b6cc4f32fe1af18fd13f1db355078fda90c6d"
+      },
+      "native_review": {
+        "id": "maintenance-native-review-v1",
+        "source": "wd40.xml",
+        "records": 36,
+        "eligible": 23,
+        "purpose": "development_replay"
+      },
+      "finished_at": "2026-11-19T04:10:42.218310+00:00",
+      "reference": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true
+      },
+      "challenger": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true,
+        "maintenance_compounds": true
+      },
+      "synthetic": "supplier-maintenance-compound-dev",
+      "audit": null,
+      "runtime_seconds": 96.008,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-confirmation-20261119/diagnostics-18.jsonl",
+        "sha256": "18e0abe979358035c00cb9d66196875eef7f64311a99dac6b625fff9d2d4f890"
+      },
+      "decision": "Retain the compound-name rules for independent confirmation as an experimental candidate. Keep the native replay distinct from predeclared evidence.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T04:12:32.924534+00:00",
+        "assessment": "The changes improved exact maintenance development from 5/15 to 15/15 with 6/7 appropriate abstentions in both arms. The same 36 native records improved from 17/23 to 23/23 provisional exact; exposure to their errors informed the change.",
+        "next_experiment": "Check actual v0.4.1 quality against the earliest candidate on a separately drawn and predeclared workbook sample.",
+        "examples": [
+          "Both general lubricant spray rows and both white lithium aerosol grease rows now match the provisional references.",
+          "The workbook sample is one row per 18 vendor groups, excludes previously executed product IDs, and three edges lack an unambiguous reference."
+        ]
+      }
+    },
+    {
+      "round": 19,
+      "hypothesis": "The measured v0.4.1 package retains standalone workbook ingestion and improves or preserves classification quality relative to the earliest runtime on an independently inspected 18-group XLSX cohort.",
+      "status": "measured",
+      "started_at": "2026-11-19T04:12:33.257146+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {},
+          "paired_synthetic_median_seconds": null,
+          "median_latency_seconds": 1.7405030415393412,
+          "native_teacher": {
+            "cases": 18,
+            "needs_review": 8,
+            "classified": 10,
+            "labeled": {
+              "cases": 15,
+              "needs_review": 6,
+              "eligible": 15,
+              "eligible_classified": 9,
+              "correct": 2,
+              "shortlist_hits": 15,
+              "classified": 9
+            }
+          }
+        },
+        "challenger": {
+          "synthetic": {},
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {},
+          "paired_synthetic_median_seconds": null,
+          "median_latency_seconds": 1.7586381250293925,
+          "native_teacher": {
+            "cases": 18,
+            "needs_review": 8,
+            "classified": 10,
+            "labeled": {
+              "cases": 15,
+              "needs_review": 6,
+              "eligible": 15,
+              "eligible_classified": 9,
+              "correct": 2,
+              "shortlist_hits": 15,
+              "classified": 9
+            }
+          }
+        }
+      },
+      "updated_at": "2026-11-19T04:13:50.535975+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2241757184,
+      "standalone_bundle": {
+        "release_id": "v0.4.1-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+        "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "native_review": {
+        "id": "jeans-native-review-v1",
+        "source": "247jeans.xlsx",
+        "records": 18,
+        "eligible": 15,
+        "source_records": 1739,
+        "purpose": "predeclared_provisional_review",
+        "reference_label": "v0.1.0-rc.1",
+        "candidate_label": "v0.4.1-context-rc.1"
+      },
+      "finished_at": "2026-11-19T04:13:50.535960+00:00",
+      "reference": {},
+      "challenger": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 78.534,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-confirmation-20261119/diagnostics-19.jsonl",
+        "sha256": "6846d5dd1ab96b3ba1c44a0d49ee37c2f844bb46451cf20e6816a96e2d8a9ab6"
+      },
+      "decision": "Record the predeclared workbook result as preliminary evidence, and prioritize a structured denim identity experiment.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T04:17:34.196470+00:00",
+        "assessment": "The two runtimes preserved the 18 reviewed article IDs and processed the 1,739-row workbook. Both issued 10/18 and matched just 2/15 provisional references, despite having the right leaf on the candidate list for all 15.",
+        "next_experiment": "Test denim material and trouser shape evidence when supplier titles carry only model names, with new controls and an explicit workbook replay.",
+        "examples": [
+          "Several full-length denim records with mixed fabrics were assigned Vest, katoen/elastaan.",
+          "The source includes waist and inseam fields and detailed narrative affirming that the article is a trouser.",
+          "Three workbook references remain unresolved, including a short and two pure-cotton denim cases."
+        ]
+      }
+    },
+    {
+      "round": 20,
+      "hypothesis": "A scoped resolver for mixed-fabric denim trousers improves supplier classification when a title is a model code and the article type appears in dimensions and detailed product text.",
+      "status": "measured",
+      "started_at": "2026-11-19T04:17:34.546597+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 22,
+            "needs_review": 15,
+            "eligible": 12,
+            "eligible_classified": 6,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "classified": 7,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 8,
+              "needs_review": 5,
+              "eligible": 4,
+              "eligible_classified": 2,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "classified": 3,
+              "ambiguous": 4,
+              "appropriate_abstentions": 3
+            },
+            "language/nl-NL": {
+              "cases": 15,
+              "needs_review": 11,
+              "eligible": 7,
+              "eligible_classified": 3,
+              "correct": 1,
+              "shortlist_hits": 2,
+              "classified": 4,
+              "ambiguous": 8,
+              "appropriate_abstentions": 7
+            },
+            "segment/Werkkleding": {
+              "cases": 22,
+              "needs_review": 15,
+              "eligible": 12,
+              "eligible_classified": 6,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 7,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9
+            },
+            "evidence_case/explicit_article_form": {
+              "cases": 12,
+              "needs_review": 6,
+              "eligible": 12,
+              "eligible_classified": 6,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 6
+            },
+            "source_profile/supplier-01-style": {
+              "cases": 22,
+              "needs_review": 15,
+              "eligible": 12,
+              "eligible_classified": 6,
+              "correct": 1,
+              "shortlist_hits": 4,
+              "classified": 7,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9
+            },
+            "format/xml": {
+              "cases": 9,
+              "needs_review": 7,
+              "eligible": 5,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "classified": 2,
+              "ambiguous": 4,
+              "appropriate_abstentions": 4
+            },
+            "language/de": {
+              "cases": 1,
+              "needs_review": 1,
+              "eligible": 1,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 0
+            },
+            "evidence_case/insufficient": {
+              "cases": 10,
+              "classified": 1,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9,
+              "needs_review": 9
+            },
+            "format/json": {
+              "cases": 5,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "needs_review": 3,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/en": {
+              "cases": 5,
+              "classified": 2,
+              "eligible": 3,
+              "eligible_classified": 2,
+              "correct": 0,
+              "shortlist_hits": 1,
+              "needs_review": 3,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/fr": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 0,
+              "shortlist_hits": 1
+            }
+          },
+          "paired_synthetic_median_seconds": 1.2240839374717325,
+          "median_latency_seconds": 1.326468167011626,
+          "native_teacher": {
+            "cases": 18,
+            "needs_review": 8,
+            "classified": 10,
+            "labeled": {
+              "cases": 15,
+              "needs_review": 6,
+              "eligible": 15,
+              "eligible_classified": 9,
+              "correct": 2,
+              "shortlist_hits": 15,
+              "classified": 9
+            }
+          }
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 22,
+            "classified": 13,
+            "eligible": 12,
+            "eligible_classified": 12,
+            "correct": 12,
+            "shortlist_hits": 12,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "needs_review": 9
+          },
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {
+            "format/xlsx": {
+              "cases": 8,
+              "classified": 5,
+              "eligible": 4,
+              "eligible_classified": 4,
+              "correct": 4,
+              "shortlist_hits": 4,
+              "ambiguous": 4,
+              "appropriate_abstentions": 3,
+              "needs_review": 3
+            },
+            "language/nl-NL": {
+              "cases": 15,
+              "classified": 8,
+              "eligible": 7,
+              "eligible_classified": 7,
+              "correct": 7,
+              "shortlist_hits": 7,
+              "ambiguous": 8,
+              "appropriate_abstentions": 7,
+              "needs_review": 7
+            },
+            "segment/Werkkleding": {
+              "cases": 22,
+              "classified": 13,
+              "eligible": 12,
+              "eligible_classified": 12,
+              "correct": 12,
+              "shortlist_hits": 12,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9,
+              "needs_review": 9
+            },
+            "evidence_case/explicit_article_form": {
+              "cases": 12,
+              "classified": 12,
+              "eligible": 12,
+              "eligible_classified": 12,
+              "correct": 12,
+              "shortlist_hits": 12
+            },
+            "source_profile/supplier-01-style": {
+              "cases": 22,
+              "classified": 13,
+              "eligible": 12,
+              "eligible_classified": 12,
+              "correct": 12,
+              "shortlist_hits": 12,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9,
+              "needs_review": 9
+            },
+            "format/xml": {
+              "cases": 9,
+              "classified": 5,
+              "eligible": 5,
+              "eligible_classified": 5,
+              "correct": 5,
+              "shortlist_hits": 5,
+              "needs_review": 4,
+              "ambiguous": 4,
+              "appropriate_abstentions": 4
+            },
+            "language/de": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            },
+            "evidence_case/insufficient": {
+              "cases": 10,
+              "classified": 1,
+              "ambiguous": 10,
+              "appropriate_abstentions": 9,
+              "needs_review": 9
+            },
+            "format/json": {
+              "cases": 5,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/en": {
+              "cases": 5,
+              "classified": 3,
+              "eligible": 3,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 3,
+              "needs_review": 2,
+              "ambiguous": 2,
+              "appropriate_abstentions": 2
+            },
+            "language/fr": {
+              "cases": 1,
+              "classified": 1,
+              "eligible": 1,
+              "eligible_classified": 1,
+              "correct": 1,
+              "shortlist_hits": 1
+            }
+          },
+          "paired_synthetic_median_seconds": 0.6411642919993028,
+          "median_latency_seconds": 0.0007482294458895922,
+          "native_teacher": {
+            "cases": 18,
+            "classified": 15,
+            "needs_review": 3,
+            "labeled": {
+              "cases": 15,
+              "classified": 14,
+              "eligible": 15,
+              "eligible_classified": 14,
+              "correct": 14,
+              "shortlist_hits": 15,
+              "needs_review": 1
+            }
+          }
+        }
+      },
+      "updated_at": "2026-11-19T04:19:05.915386+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2169438208,
+      "standalone_bundle": {
+        "release_id": "v0.4.1-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+        "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "synthetic_panel": {
+        "records": 22,
+        "offset": 0,
+        "groups": 17,
+        "sources": {
+          "supplier-01-style": 22
+        },
+        "ids_sha256": "980c45c71c734514c62e5fdd98611cdfef5d1cc5591e4ad48d8e936ecb0553c7"
+      },
+      "native_review": {
+        "id": "jeans-native-review-v1",
+        "source": "247jeans.xlsx",
+        "records": 18,
+        "eligible": 15,
+        "source_records": 1739,
+        "purpose": "development_replay",
+        "reference_label": "v0.4.1-context-rc.1",
+        "candidate_label": "Experimental denim policy"
+      },
+      "finished_at": "2026-11-19T04:19:05.915376+00:00",
+      "reference": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true
+      },
+      "challenger": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true,
+        "denim_identity": true
+      },
+      "synthetic": "supplier-denim-dev",
+      "audit": null,
+      "runtime_seconds": 92.634,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-confirmation-20261119/diagnostics-20.jsonl",
+        "sha256": "24cc5184219b73467d18f4c75aaa6a92e2a8ab370964b498e1a29f64c3104962"
+      },
+      "decision": "Freeze the denim interpretation for a new distinct-family workbook test.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T04:20:52.055392+00:00",
+        "assessment": "The targeted development set improved from 1/12 to 12/12 exact without changing 9/10 appropriate abstentions. The exposed workbook cohort improved from 2/15 to 14/15 provisional exact. The same-workbook replay is development evidence.",
+        "next_experiment": "Evaluate the untouched rule against seven articles from remaining model families excluded from the first workbook cohort. Keep the five predeclared level-4 references and two unresolved choices unchanged.",
+        "examples": [
+          "Multiple denim fits originally labeled as a vest were recovered as explicit denim trousers.",
+          "A second raw workbook family cohort includes a separately sold pocket and short/pure-cotton boundary finds."
+        ]
+      }
+    },
+    {
+      "round": 21,
+      "hypothesis": "The denim policy transfers to new native article families while preserving behavior on separate pockets, short trousers and unresolved pure-cotton records.",
+      "status": "measured",
+      "started_at": "2026-11-19T04:20:52.386905+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {},
+          "paired_synthetic_median_seconds": null,
+          "median_latency_seconds": 1.5776635420043021,
+          "native_teacher": {
+            "cases": 7,
+            "needs_review": 6,
+            "classified": 1,
+            "labeled": {
+              "cases": 5,
+              "needs_review": 5,
+              "eligible": 5,
+              "eligible_classified": 0,
+              "correct": 0,
+              "shortlist_hits": 2
+            }
+          }
+        },
+        "challenger": {
+          "synthetic": {},
+          "audit": {},
+          "extra": {
+            "cases": 0
+          },
+          "robustness": {},
+          "synthetic_breakdowns": {},
+          "paired_synthetic_median_seconds": null,
+          "median_latency_seconds": 1.3464007498696446,
+          "native_teacher": {
+            "cases": 7,
+            "needs_review": 3,
+            "classified": 4,
+            "labeled": {
+              "cases": 5,
+              "needs_review": 2,
+              "eligible": 5,
+              "eligible_classified": 3,
+              "correct": 3,
+              "shortlist_hits": 4,
+              "classified": 3
+            }
+          }
+        }
+      },
+      "updated_at": "2026-11-19T04:21:24.243780+00:00",
+      "phase": "Measurements saved before the interval boundary",
+      "peak_process_rss_bytes": 2426454016,
+      "standalone_bundle": {
+        "release_id": "v0.4.1-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.1-context-rc.1",
+        "manifest_sha256": "7c1a76b6af4c1dd667927db440d3b2c3a900ead3d222478c3d403b111b2e80c3",
+        "independent_cli_smoke": "passed",
+        "portable_tests": "passed"
+      },
+      "device": "mps",
+      "native_review": {
+        "id": "jeans-native-family-holdout-v1",
+        "source": "247jeans.xlsx",
+        "records": 7,
+        "eligible": 5,
+        "source_records": 1739,
+        "purpose": "predeclared_provisional_review",
+        "reference_label": "v0.4.1-context-rc.1",
+        "candidate_label": "Experimental denim policy"
+      },
+      "finished_at": "2026-11-19T04:21:24.243762+00:00",
+      "reference": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true
+      },
+      "challenger": {
+        "exact_footwear": true,
+        "exact_textile": true,
+        "exact_maintenance": true,
+        "footwear_aliases": true,
+        "catalog_textile": true,
+        "unicode_footwear_grades": true,
+        "guard_footwear_host": true,
+        "title_maintenance": true,
+        "maintenance_specification_suffix": true,
+        "denim_identity": true
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 33.066,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-confirmation-20261119/diagnostics-21.jsonl",
+        "sha256": "12dd0c7033a5b44cb687bd5d52ef5b64d9dffe6fb0273aad6097cad8a4ff1b72"
+      },
+      "decision": "Retain the denim policy as a targeted experimental candidate and establish third-source native coverage.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T04:22:36.239686+00:00",
+        "assessment": "On seven previously unseen model families, the two arms achieved 0/5 and 3/5 exact provisional labels. The challenger preserved review on a short and did not mistake the removable pocket for full trousers.",
+        "next_experiment": "Measure the current independent bundle on a source-stratified sample from the largest original XML export before broad release decisions.",
+        "examples": [
+          "The three exact recoveries were distinct full-length mixed denim trousers.",
+          "The removable pocket and one fit-code-only jeans article remained in review.",
+          "Both arms issued an exact-looking label to one unresolved pure-cotton record. It remains outside the accuracy denominator."
         ]
       }
     }
