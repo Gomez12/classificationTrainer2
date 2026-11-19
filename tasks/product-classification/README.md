@@ -105,3 +105,13 @@ footwear grades and maintenance article names with standard suffixes. Set
 to use it in the same standalone command or set `AGENTTRAINED_BUNDLE` for the
 CLI wrapper. The [v0.4.1 release decision](experiments/release-decisions/v0.4.1-context-rc.1.json)
 records its targeted quality comparisons and 460 paired replay checks.
+
+The supplier evidence candidate v0.4.2 adds mixed-denim handling, explicit
+maintenance compounds, and workwear identity with supporting fabric fields.
+Build it with `.venv/bin/python "$task/tools/build_supplier_candidate.py"` and
+use its printed location for the CLI or the Pi wrapper. The
+[v0.4.2 release decision](experiments/release-decisions/v0.4.2-supplier-rc.1.json)
+links its tested scope and the compatibility results. The strongest tested
+runtime uses the unadapted LFM3 checkpoint. The separately measured
+[LoRA checkpoint](experiments/artifacts/lora-roles-v2/manifest.json) remains
+available for experiments.

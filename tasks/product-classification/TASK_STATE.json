@@ -85,7 +85,8 @@
     "training_roles_v2": "datasets/syntheticdata/roles-v2.manifest.json",
     "adapter_fallback_development": "datasets/checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json",
     "golden_synthetic_release_boundary": "datasets/checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json",
-    "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json"
+    "golden_synthetic_workwear_names_development": "datasets/checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json",
+    "synthetic_supplier_candidate_replay": "datasets/checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -248,7 +249,8 @@
     "syntheticdata/roles-v2.manifest.json": "f567019838e61351b8cbb2ac7cf5dbf481408f5ddc3296b61a19437044f6ca67",
     "checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json": "cd6aa5cdcf4a4e4fc27526548458cbca8bd9eea1590bce6ed085a6851e83d6d1",
     "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
-    "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf"
+    "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
+    "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436"
   },
   "task_history": [],
   "session_summary": {
@@ -344,6 +346,19 @@
       "status": "confirmed_components_and_packaging_verified",
       "production_approved": false,
       "builder_commit": "bd8adb6"
+    },
+    "v0.4.2-supplier-rc.1": {
+      "release_id": "v0.4.2-supplier-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.2-supplier-rc.1",
+      "manifest_sha256": "812d9e78b3a79f6efb6ff15cd285fd6cb3f057a223d42f46e3ff3272dadbd342",
+      "independent_cli_smoke": "passed",
+      "portable_tests": "passed",
+      "run": "teacher-confirmation-20261119-29",
+      "builder": "tools/build_supplier_candidate.py",
+      "builder_commit": "905a830",
+      "release_decision": "experiments/release-decisions/v0.4.2-supplier-rc.1.json",
+      "status": "confirmed_components_and_packaging_verified",
+      "production_approved": false
     }
   },
   "retained_experiment": {
@@ -373,9 +388,9 @@
     "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "budget_seconds": 14400,
     "scheduled_end": "2026-11-19T06:21:27.232966+00:00",
-    "reviewed_runs": 27
+    "reviewed_runs": 29
   },
-  "recommended_experimental_candidate": "v0.4.1-context-rc.1",
+  "recommended_experimental_candidate": "v0.4.2-supplier-rc.1",
   "native_teacher_review": {
     "id": "maintenance-native-review-v1",
     "reference": "experiments/candidates/native/maintenance-review-v1.json",

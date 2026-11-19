@@ -374,7 +374,8 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
     cards = []
     for (source, _), results in native.items():
         first = next((r for r in reversed(results)
-                      if r["native_review"].get("purpose", "predeclared_provisional_review") != "development_replay"), None)
+                      if r["native_review"].get("purpose", "predeclared_provisional_review")
+                      == "predeclared_provisional_review"), None)
         replay = next((r for r in results if r["native_review"].get("purpose") == "development_replay"), None)
         if first:
             review = first["native_review"]

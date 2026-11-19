@@ -1,0 +1,30 @@
+{
+  "release_id": "v0.4.2-supplier-rc.1",
+  "manifest_sha256": "812d9e78b3a79f6efb6ff15cd285fd6cb3f057a223d42f46e3ff3272dadbd342",
+  "compared_to": "v0.4.1-context-rc.1",
+  "decision": "publish_experimental_candidate",
+  "approved": false,
+  "evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
+  "quality_runs": [
+    "teacher-confirmation-20261119-21",
+    "teacher-confirmation-20261119-26"
+  ],
+  "compatibility_run": "teacher-confirmation-20261119-29",
+  "paired_replay": {
+    "synthetic": 156,
+    "native_teacher": 36,
+    "different_status_or_path": 0
+  },
+  "gates": {
+    "portable_tests": true,
+    "independent_cli": true,
+    "catalog_validity": true,
+    "input_output_replay_parity": true,
+    "representative_real_level4_verified": false
+  },
+  "evidence_limits": [
+    "The targeted independent synthetic suite produced 31/31 exact and 11/15 appropriate abstentions.",
+    "The native replay verifies portability on an exposed cohort and is development evidence.",
+    "The allowed unadapted LFM3 checkpoint was selected after the separate trained adapter scored lower."
+  ]
+}

@@ -445,6 +445,7 @@ def main():
             "sample-confirmation": "supplier-sample-v3-confirmation.jsonl",
             "sample-package-check": "supplier-sample-v3-confirmation.jsonl",
             "sample-context-regression": "supplier-sample-v3-confirmation.jsonl",
+            "sample-supplier-regression": "supplier-sample-v3-confirmation.jsonl",
             "supplier-maintenance-dev": "supplier-maintenance-development-v1.jsonl",
             "supplier-maintenance-confirmation": "supplier-maintenance-confirmation-v1.jsonl",
             "supplier-maintenance-replay": "supplier-maintenance-confirmation-v1.jsonl",
@@ -458,6 +459,7 @@ def main():
             "supplier-denim-dev": "supplier-denim-development-v1.jsonl",
             "supplier-workwear-names-dev": "supplier-workwear-names-development-v1.jsonl",
             "supplier-release-boundary-confirmation": "supplier-release-boundary-confirmation-v1.jsonl",
+            "supplier-evidence-package-replay": "supplier-evidence-package-replay-v1.jsonl",
             "supplier-adapter-fallback-dev": "supplier-adapter-fallback-development-v1.jsonl",
         }[synthetic]
         file = SYNTHETIC / name
