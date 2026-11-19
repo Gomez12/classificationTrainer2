@@ -29,6 +29,7 @@ from footwear_grade_spacing import footwear_host_in_title, unicode_footwear_cand
 from footwear_search import GEOMETRY
 from golden_inputs import supplier_products
 from long_search import classify
+from maintenance_title import title_maintenance_candidate
 from runtime.classifier import Classifier
 from runtime.ingest import Product, safe_parse
 
@@ -298,6 +299,14 @@ def main():
         started = monotonic()
         policy = spec[method]
         compatible_footwear = policy.get("guard_footwear_host") and footwear_host_in_title(product)
+        explicit, anchor = None, None
+        if not product.reason:
+            if policy.get("unicode_footwear_grades") and not compatible_footwear:
+                explicit = unicode_footwear_candidate(engine.catalog, product)
+                anchor = "footwear"
+            if not explicit and policy.get("title_maintenance"):
+                explicit = title_maintenance_candidate(engine.catalog, product)
+                anchor = "maintenance"
         if standalone and method == standalone_arm:
             result, details = standalone.classify(product)
             status, leaf = predicted(result)
@@ -307,13 +316,12 @@ def main():
                 raise ValueError("Standalone output changed the product or release identifier")
             if leaf and entry["EzBaseClassification"] != engine.catalog.result(leaf, entry["EzBaseClassification"]["DescriptionLanguage"]):
                 raise ValueError("Standalone output disagrees with the pinned catalog")
-        elif (policy.get("unicode_footwear_grades") and not compatible_footwear and not product.reason
-              and (explicit := unicode_footwear_candidate(engine.catalog, product))):
+        elif explicit:
             language = engine.catalog.language("nl-NL", explicit)
             result = engine.finish(product, "classified", detail=engine.catalog.result(explicit, language))
             status, leaf = predicted(result)
             details = {"candidates": [leaf], "margin": None, "seconds": monotonic() - started,
-                       "footwear_anchor": leaf}
+                       f"{anchor}_anchor": leaf}
         else:
             status, leaf, details = classify(engine, base, config, instructions, product, policy)
         if leaf is not None and (leaf.count("/") != 3 or leaf not in engine.catalog.nodes):
