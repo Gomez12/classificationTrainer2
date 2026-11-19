@@ -13,3 +13,7 @@
 - Evaluated explicit footwear grades, garment compositions and maintenance functions against the pinned catalog, then sealed the measured policy in the independent experimental candidate v0.3.0-evidence-rc.1.
 - Generated a 4,929-row supplier-profiled synthetic sample with grouped development and frozen confirmation splits. The four-hour session completed three paired development panels and preserved the pending confirmation work.
 - Added wall-clock limits to manually reviewed task intervals so workers stop opening new cases after a workstation pause.
+- Completed the frozen v3 comparison over 1,635 scorable cases. Verified experimental releases v0.4.0 and v0.4.1 through their standalone CLIs and sealed artifact inventories.
+- Recorded provisional level-4 reviews of native XLSX and XML articles from all three supplied exports. Kept predeclared cohorts, development replays, and broad product-type evidence separate.
+- Added an offline CurrentState view of comparable release results, coverage, abstention, real article review coverage, and live Teacher run progress.
+- Trained and archived a 64-update LFM3 adapter on a separate 128-example role-training corpus. Kept its weights and measurements distinct from the unadapted release candidates.
