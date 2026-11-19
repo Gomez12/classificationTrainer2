@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 5",
+  "phase": "Teacher reviewed run 6",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-19T23:08:07.491021+00:00",
+  "updated_at": "2026-11-19T23:20:39.877946+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -537,6 +537,174 @@
           "The late segment still showed difficult cases for replacement axle rings and a handle-less ditch cutting tool."
         ],
         "next_experiment": "Compare the 192-update checkpoint against the base model with the same role-aware shortlist, runtime and fixed previous development examples. Inspect exact decisions, appropriate review and raw model ordering before selecting a policy. Leave both new independent confirmation cohorts unscored."
+      }
+    },
+    {
+      "round": 6,
+      "hypothesis": "The broader curriculum improves exact decisions and preserves appropriate review at the 192-update checkpoint on the same candidate shortlist.",
+      "status": "measured",
+      "started_at": "2026-11-19T23:08:07.927588+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.868157957913354,
+          "semantic_inferences": 168
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8805652079172432,
+          "semantic_inferences": 168
+        }
+      },
+      "panels": {
+        "french": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928",
+          "label": "French DirtyInput provisional Teacher review",
+          "evidence_kind": "native provisional",
+          "unresolved": 36,
+          "groups": 96,
+          "families": 45,
+          "branches": 10
+        },
+        "natural_regression": {
+          "target": 74,
+          "paired": 74,
+          "dataset_sha256": "e32637c559e1df1539c23823427dd7f0d42979b988bf4560b304bd17bdc98b3f",
+          "label": "Natural multilingual family confirmation v3",
+          "evidence_kind": "synthetic regression",
+          "unresolved": 0,
+          "groups": 74,
+          "families": 62,
+          "branches": 23
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T23:19:37.282900+00:00",
+      "panel_scores": {
+        "french": {
+          "reference": {
+            "cases": 60,
+            "needs_review": 39,
+            "eligible": 49,
+            "eligible_classified": 19,
+            "correct": 7,
+            "shortlist_hits": 32,
+            "level1_correct": 14,
+            "level2_correct": 12,
+            "level3_correct": 10,
+            "classified": 21,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.14285714285714285
+          },
+          "challenger": {
+            "cases": 60,
+            "needs_review": 36,
+            "eligible": 49,
+            "eligible_classified": 20,
+            "correct": 10,
+            "shortlist_hits": 32,
+            "level1_correct": 14,
+            "level2_correct": 14,
+            "level3_correct": 11,
+            "classified": 24,
+            "ambiguous": 11,
+            "appropriate_abstentions": 7,
+            "group_weighted_exact": 0.20408163265306123
+          }
+        },
+        "natural_regression": {
+          "reference": {
+            "cases": 74,
+            "needs_review": 40,
+            "eligible": 62,
+            "eligible_classified": 30,
+            "correct": 11,
+            "shortlist_hits": 43,
+            "level1_correct": 23,
+            "level2_correct": 21,
+            "level3_correct": 16,
+            "classified": 34,
+            "ambiguous": 12,
+            "appropriate_abstentions": 8,
+            "group_weighted_exact": 0.1774193548387097
+          },
+          "challenger": {
+            "cases": 74,
+            "needs_review": 50,
+            "eligible": 62,
+            "eligible_classified": 18,
+            "correct": 12,
+            "shortlist_hits": 43,
+            "level1_correct": 18,
+            "level2_correct": 18,
+            "level3_correct": 14,
+            "ambiguous": 12,
+            "appropriate_abstentions": 6,
+            "classified": 24,
+            "group_weighted_exact": 0.1935483870967742
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2133753856,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-05/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "b11563fdc1f0c4accd613c9fe8ca7ca19ed6f0eaf05ef7ceb38e42c741053a0b"
+        },
+        "dataset_sha256": "716ac09a6010914b2223db32494df2751f32257ed3ad841fec8c383878525fca",
+        "steps": 192
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "standard_evidence_resolutions": {
+        "french": {
+          "reference": 1,
+          "challenger": 1
+        }
+      },
+      "finished_at": "2026-11-19T23:19:37.282876+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "checkpoint": "base model with LoRA disabled",
+        "retrieval": "role_keep4"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "checkpoint": "catalog-natural-roles-v3-step-192",
+        "retrieval": "role_keep4"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 692.349,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-06.jsonl",
+        "sha256": "28577e885df4d5a1a886c544536ecf12bac7def6f4f6cb0b2db15a4129380703"
+      },
+      "decision": "compare_extended_checkpoint_before_confirmation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T23:20:39.877532+00:00",
+        "assessment": "All 170 pairs completed in 692.349 s (14.7 pairs/min). On the same role-aware shortlist, the early adapter improved provisional French exact 7/49 to 10/49 and synthetic exact 11/62 to 12/62. Appropriate review declined 9/11 to 7/11 and 8/12 to 6/12. Issued exact precision improved from 7/19 to 10/20 and from 11/30 to 12/18. Raw best non-X option correctness among available positive natural leaves improved 3/43 to 22/43. There were 16 newly correct families and 12 losses across the exposed panels, with no new groups sampled. Exploratory raising of the margin from 1.0 to 1.5 restored the French review count but reduced natural exact to 8/62. Changing lexical fusion also traded off appropriate review. Keep early settings as a diagnostic control, without selecting them.",
+        "examples": [
+          "The early adapter recovered a DIN 338 jobber drill and a reflector LED lamp. It abstained on a previously correct hacksaw frame and jigsaw blade set.",
+          "A French listing without an identifiable supplied item received a moisture sensor label. A synthetic compatibility-only cooker hood listing incorrectly received a ditch-cutting implement label."
+        ],
+        "next_experiment": "Compare the 384-update checkpoint on the identical development panels and shortlist. The choice of adapter or subsequent evidence guard must respond to the paired results. Keep both new independent confirmation cohorts untouched."
       }
     }
   ],

@@ -191,7 +191,8 @@
     "golden_synthetic_standard_development": "datasets/checkdata/goldensynthetic/standard-evidence-development-v1.manifest.json",
     "golden_synthetic_standard_confirmation": "datasets/checkdata/goldensynthetic/standard-evidence-confirmation-v1.manifest.json",
     "training_catalog_natural_roles_v3": "datasets/syntheticdata/catalog-and-natural-roles-v3-train.manifest.json",
-    "golden_synthetic_natural_role_confirmation_v4": "datasets/checkdata/goldensynthetic/natural-role-confirmation-v4.manifest.json"
+    "golden_synthetic_natural_role_confirmation_v4": "datasets/checkdata/goldensynthetic/natural-role-confirmation-v4.manifest.json",
+    "golden_synthetic_natural_role_confirmation_v4_1": "datasets/checkdata/goldensynthetic/natural-role-confirmation-v4.1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -443,7 +444,8 @@
     "checkdata/goldensynthetic/standard-evidence-development-v1.manifest.json": "ef88bbf625afe6a139009041aa9c7b911805f8fe7e9d1e691abcdf2cff1d605b",
     "checkdata/goldensynthetic/standard-evidence-confirmation-v1.manifest.json": "ed6e567f5c95b4738336b001cf1b91460741487fbaae3b49f9b31a83815005b7",
     "syntheticdata/catalog-and-natural-roles-v3-train.manifest.json": "90d52157c5843bde4c956274729c42fcdce389592a8796acd6caafc547d424e9",
-    "checkdata/goldensynthetic/natural-role-confirmation-v4.manifest.json": "9d8c4c5b2cae2b867fea2ed2d24b0efe099c6b3c8a5b391f49a730c29417b67f"
+    "checkdata/goldensynthetic/natural-role-confirmation-v4.manifest.json": "9d8c4c5b2cae2b867fea2ed2d24b0efe099c6b3c8a5b391f49a730c29417b67f",
+    "checkdata/goldensynthetic/natural-role-confirmation-v4.1.manifest.json": "3763b261b4f2e3cee8c6cd902b146cb083d570c3dbf5ab12cfa56f396111b221"
   },
   "task_history": [],
   "session_summary": {
@@ -803,6 +805,13 @@
     "evaluation": "experiments/evaluations/teacher-broad-20261119.json",
     "budget_seconds": 32400,
     "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-    "reviewed_runs": 5
+    "reviewed_runs": 6
+  },
+  "dataset_revision_notes": {
+    "natural-role-confirmation-v4": {
+      "superseded_by": "natural-role-confirmation-v4.1",
+      "reason": "Original review templates parallel the training recipe. Fifteen matched controls were independently rewritten before any model scored the panel.",
+      "positive_groups_retained": 60
+    }
   }
 }
