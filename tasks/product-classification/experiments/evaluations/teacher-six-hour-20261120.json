@@ -1,0 +1,332 @@
+{
+  "session": "teacher-six-hour-20261120",
+  "mode": "teacher_review",
+  "status": "awaiting_teacher_review",
+  "phase": "Teacher completed the blinded Dutch source review and selected paired semantic inference",
+  "started_at": "2026-11-20T08:33:09.084087+00:00",
+  "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
+  "updated_at": "2026-11-20T08:48:44.855824+00:00",
+  "budget_seconds": 21600,
+  "preparation": {
+    "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
+    "Dutch export": "1,441,895 articles · 338,529 groups · 372 supplier identifiers.",
+    "Primary ingestion gap": "The sealed reader accepts supplier XML inside ZIP and regular TSV files. The Dutch export requires bounded TSV streaming inside ZIP.",
+    "Official catalog": "All four refreshed workbooks normalize to the identical ezbase-2c326a7942e50dfe69df snapshot. Workbook bytes changed in 4 downloads.",
+    "Baseline": "v0.4.12-cutting-tool-rc.1; previously 35 of 147 provisional references matched on actual DirtyInput.",
+    "First hypothesis": "Sharing the existing supplier TSV normalization with the verified ZIP streaming constraints restores access to the new source while preserving older readers."
+  },
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "unsupported",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "unsupported",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715"
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "blocked: existing ZIP supplier reader accepts XML members and ordinary TSV has a 512 MiB limit",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "annotation_representation": "Four Dutch catalog descriptions, used only as sampling hints",
+      "candidate_reader": {
+        "release_id": "v0.4.13-archive-tsv-rc.1",
+        "manifest_sha256": "981c2da2df8ae4f7c8a29502a5309fb90bde5497fa3631aa7b8cbfb708776087",
+        "identified": 1441895,
+        "errors": 0,
+        "evidence": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "run": 1
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "hypothesis": "Reusing verified ZIP bounds and the supplier table normalizer restores all Dutch article and row identities while preserving the existing plain TSV reader.",
+      "status": "measured",
+      "started_at": "2026-11-20T08:35:32.655031+00:00",
+      "metrics": {},
+      "ingestion": {
+        "Dump-dutch-webshop.txt.zip": {
+          "expected": 1441895,
+          "target": 1441895,
+          "base_identified": 0,
+          "streamed": 1441895,
+          "identified": 1441895,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+          "base_reasons": {
+            "malformed_or_unsafe_input": 1
+          },
+          "seconds": 142.2359615410678,
+          "unique_product_ids": 1372256,
+          "languages": {
+            "und": 794867,
+            "nl": 646464,
+            "en": 294,
+            "de": 43,
+            "fr": 7,
+            "frans": 173,
+            "engels": 46,
+            "spaans": 1
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "c0f1b00c839cae387f8401338447cce08a530d596753e8ff5f69ef014c9a4471"
+        },
+        "Bär.txt": {
+          "expected": 34705,
+          "target": 34705,
+          "base_identified": 34705,
+          "streamed": 34705,
+          "identified": 34705,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+          "base_reasons": {},
+          "seconds": 5.329764583846554,
+          "unique_product_ids": 34705,
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "7be66b9e7d121ca77cff653b169262ca31d208e42684e66692a1dede62a065be"
+        }
+      },
+      "device": "cpu",
+      "phase": "Saved the paired native reader comparison",
+      "updated_at": "2026-11-20T08:38:12.818262+00:00",
+      "peak_process_rss_bytes": 241270784,
+      "standalone_bundle": {
+        "release_id": "v0.4.13-archive-tsv-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.13-archive-tsv-rc.1",
+        "manifest_sha256": "981c2da2df8ae4f7c8a29502a5309fb90bde5497fa3631aa7b8cbfb708776087",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-20T08:38:12.818253+00:00",
+      "reference": {
+        "release": "v0.4.12-cutting-tool-rc.1",
+        "manifest_sha256": "fce37d5b9974411fe3abed4e3208382dfcc183910037cd85de39431d15b37acd",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "release": "v0.4.13-archive-tsv-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 160.386,
+      "journal_status": "completed",
+      "decision": "Retain the candidate reader and add native Dutch evaluation without translation leakage",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T08:39:35.864606+00:00",
+        "assessment": "The candidate read all 1,441,895 Dutch records with identifiers and increasing physical row locators in 142.236s, no errors or missing evidence. The baseline rejected the archive before producing any identifier. The paired ordinary TSV control preserved 34,705/34,705 identified records. At 160.386s total, paired TSV control throughput was about 12,983 articles/min; Dutch candidate-only throughput was about 608,240 articles/min. The independent raw profile measured 338,529 groups and 372 supplier identifiers; no classification was scored. The suite passed 41 standalone tests. The main bottleneck is new representative native evaluation and source-language provenance, not record availability.",
+        "examples": [
+          "Supplier rows keep their outer archive, internal member and physical row references while removing source ClassificationLevel columns from evidence.",
+          "The earlier plain supplier table retained its ID stream and 34,705 recognized records.",
+          "Most Dutch records are marked nl or und. A small set exposed free-text product language names as declared language tags, including 173 frans, 46 engels and one spaans."
+        ],
+        "next_experiment": "Draw a stratified new Dutch provisional panel with independent groups from high-volume and underrepresented families. Verify exclusions against the pinned French/English normalized streams and earlier reviewed groups, count actual overlaps, and use source class labels for sampling only. Normalize the selected physical rows with the sealed reader and audit structured language fields separately."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "The new Dutch table provides enough distinct, independently reviewable product groups across ten targeted branches after exact group overlap and past review exclusions.",
+      "status": "measured",
+      "started_at": "2026-11-20T08:41:20.897798+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "tabular_archive_sampling": {
+        "counts": {
+          "articles": 1441895,
+          "mapped_hint_articles": 292813,
+          "groups": 338529,
+          "groups_in_counterpart_archives": 225338,
+          "groups_outside_counterpart_archives": 113191
+        },
+        "selected": {
+          "1": {
+            "eligible_groups": 1702,
+            "eligible_hint_families": 132,
+            "selected_groups": 7,
+            "selected_hint_families": 7,
+            "requested": 7
+          },
+          "10838": {
+            "eligible_groups": 10160,
+            "eligible_hint_families": 446,
+            "selected_groups": 8,
+            "selected_hint_families": 8,
+            "requested": 8
+          },
+          "14938": {
+            "eligible_groups": 6603,
+            "eligible_hint_families": 149,
+            "selected_groups": 7,
+            "selected_hint_families": 7,
+            "requested": 7
+          },
+          "17148": {
+            "eligible_groups": 51542,
+            "eligible_hint_families": 212,
+            "selected_groups": 9,
+            "selected_hint_families": 9,
+            "requested": 9
+          },
+          "18438": {
+            "eligible_groups": 1583,
+            "eligible_hint_families": 151,
+            "selected_groups": 6,
+            "selected_hint_families": 6,
+            "requested": 6
+          },
+          "20323": {
+            "eligible_groups": 750,
+            "eligible_hint_families": 63,
+            "selected_groups": 6,
+            "selected_hint_families": 6,
+            "requested": 6
+          },
+          "6129": {
+            "eligible_groups": 1595,
+            "eligible_hint_families": 95,
+            "selected_groups": 7,
+            "selected_hint_families": 7,
+            "requested": 7
+          },
+          "6952": {
+            "eligible_groups": 587,
+            "eligible_hint_families": 77,
+            "selected_groups": 8,
+            "selected_hint_families": 8,
+            "requested": 8
+          },
+          "7819": {
+            "eligible_groups": 3080,
+            "eligible_hint_families": 109,
+            "selected_groups": 8,
+            "selected_hint_families": 8,
+            "requested": 8
+          },
+          "9065": {
+            "eligible_groups": 5690,
+            "eligible_hint_families": 133,
+            "selected_groups": 8,
+            "selected_hint_families": 8,
+            "requested": 8
+          }
+        },
+        "counterpart_overlap": {
+          "dump-french-webshopxml.xml.zip": 225338,
+          "Dump-English-webshopxml3.1.xml.zip": 13055
+        }
+      },
+      "phase": "Saved independently sampled table groups",
+      "updated_at": "2026-11-20T08:43:41.522086+00:00",
+      "peak_process_rss_bytes": 230227968,
+      "private_supplier_snapshot": {
+        "path": ".artifacts/teacher-six-hour-20261120/dutch-source-sample-02.json",
+        "sha256": "7994fc711f45aa474a424d462003462a1448daba7266577a396d8ea34b4ae2d8"
+      },
+      "finished_at": "2026-11-20T08:43:41.522079+00:00",
+      "reference": {
+        "release": "v0.4.13-archive-tsv-rc.1",
+        "manifest_sha256": "981c2da2df8ae4f7c8a29502a5309fb90bde5497fa3631aa7b8cbfb708776087"
+      },
+      "challenger": {
+        "design": "blinded family-first Dutch sampling"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 140.902,
+      "journal_status": "completed",
+      "decision": "Freeze independent Dutch references and test a prompt that distinguishes article evidence from shared specifications",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T08:48:18.726905+00:00",
+        "assessment": "R02 processed 1,441,895 rows in 140.902s on CPU with peak RSS 230,227,968 bytes. It found 225,338 of 338,529 Dutch groups sharing exact keys with French and 13,055 with English. Removing the union leaves 113,191 groups relative to those two exports. The masked draw materialized all 74 groups across ten branches, with 74 distinct supplier-hint families and no classification yet (31.51 reviewed sample groups per minute of worker time). Supplier hints are catalog titles; only the sampled branch and sanitized article evidence were exposed to the Teacher. Distinct wording and variant provenance that survive long shared specifications are the main observed bottleneck.",
+        "examples": [
+          "An exact variant is identified by independent physical fields, for example the SDS-PLUS attachment or nickel-plated housing of a full-bore valve.",
+          "Broad source hints can disagree with the item sold. A lighting system description accompanies a sold end cap and a fitting-sealant family accompanies a sold mixing nozzle.",
+          "Controls include a bare product role with missing variant and a trade garment whose exact fabric option remains uncertain."
+        ],
+        "next_experiment": "Freeze all Dutch human-reviewed labels before any LFM3 scoring, then run the original policy and one scoped Dutch supplier-field instruction on matched native and natural synthetic cases. Trace raw and lexical scores so later runs can separate retrieval failure and option-selection failure."
+      }
+    }
+  ]
+}

@@ -239,6 +239,19 @@ def page(report, session, active=None):
                     for name, row in stratified["selected"].items()
                 ],
             ) + "<p>These article counts determine sampling priority. Each sampled family contributes one article for review.</p>"))
+    table_sample = next((item["tabular_archive_sampling"] for item in reversed(rounds)
+                         if item.get("tabular_archive_sampling", {}).get("selected")), None)
+    if table_sample:
+        counts = table_sample["counts"]
+        sections.append(("Independent supplier table sampling", table(
+            ("Measure", "Groups"), [
+                ("Distinct source groups", f"{counts['groups']:,}"),
+                ("Groups with the same identity in another language export", f"{counts['groups_in_counterpart_archives']:,}"),
+                ("Groups outside the counterpart exports", f"{counts['groups_outside_counterpart_archives']:,}"),
+            ]) + table(("Catalog branch", "Requested groups", "Selected groups", "Hint families"), [
+                (branch, stats["requested"], stats["selected_groups"], stats["selected_hint_families"])
+                for branch, stats in table_sample["selected"].items()
+            ])))
     annotations = next((item["supplier_annotations"] for item in reversed(rounds)
                         if item.get("supplier_annotations")), None)
     if annotations:

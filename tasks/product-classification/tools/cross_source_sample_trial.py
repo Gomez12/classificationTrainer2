@@ -33,6 +33,8 @@ def source_records(path, kind, modules):
         records = legacy.legacy_records(path)
     elif kind == "TSV":
         records = tabular.tabular_records(path, tabular.supplier_columns(path))
+    elif kind == "ZIP-supplier-TSV":
+        records = tabular.archived_tabular_records(path)
     else:
         raise ValueError(f"Unsupported profiled source format: {kind}")
     with closing(records):

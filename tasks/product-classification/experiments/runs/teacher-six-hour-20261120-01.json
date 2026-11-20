@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "session": "teacher-six-hour-20261120",
+  "id": "teacher-six-hour-20261120-01",
+  "round": 1,
+  "worker": "native_ingestion_trial.py",
+  "hypothesis": "Reusing verified ZIP bounds and the supplier table normalizer restores all Dutch article and row identities while preserving the existing plain TSV reader.",
+  "max_run_seconds": 895,
+  "python_hash_seed": 0,
+  "reference": {
+    "release": "v0.4.12-cutting-tool-rc.1",
+    "manifest_sha256": "fce37d5b9974411fe3abed4e3208382dfcc183910037cd85de39431d15b37acd",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": {
+    "release": "v0.4.13-archive-tsv-rc.1"
+  },
+  "candidate_bundle": "v0.4.13-archive-tsv-rc.1",
+  "sources": {
+    "Dump-dutch-webshop.txt.zip": {
+      "expected": 1441895,
+      "locator": "row",
+      "source_name": "Dump-dutch-webshop.txt.zip!Dump-dutch-webshop.txt"
+    },
+    "Bär.txt": {
+      "expected": 34705,
+      "locator": "row"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "e84b21d995db06dc00edf37a5431775dfc838ee206243b6c1cdfdd8902d1f4b1",
+    "tools/native_ingestion_trial.py": "9b345670f3e81139fe876e01d4854ff416e27f845efbe611eebb69c9c3470f14",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/build_archive_tabular_candidate.py": "f10721b7b288af0cd9ab2384a69ae52baed631952b9599f06c30fae0c0f369ff",
+    "tools/cross_source_sample_trial.py": "000edf7c66439c57e8b545ecbd08d866f73ab23ac45ca35c65c6417563a9b609",
+    "tools/long_trial.py": "2e1eb8ccba5c4e00ea06dab402cfb2c0636547aa574e9e9fd789d49465add6e2",
+    "experiments/candidates/archive-tabular/supplier_archive.py": "e06cf13f933ce43e4fb169fd7fc3fd68f57591f18224b91c67b48caaf5aa39b5",
+    "experiments/candidates/archive-tabular/tabular_supplier.py": "73d36a99b30eb960bdadb52babb8090193c7b32f165b6091ad891c7362fff449",
+    "experiments/candidates/archive-tabular/test_archived_table.py": "eb56e5d3e0b4bd47faadfa2953e039ddd5b7164469ede89623f5ebc3e12c7b91"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/native_ingestion_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-six-hour-20261120/spec-01.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1363608.681057041"
+  ],
+  "session_id": "teacher-six-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T08:35:32.433841+00:00",
+  "status": "completed",
+  "elapsed_seconds": 160.386,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T08:50:27.430979+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T08:38:12.861897+00:00"
+}

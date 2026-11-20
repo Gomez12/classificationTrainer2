@@ -35,7 +35,7 @@ def main():
     start = read_json(TASK / "experiments/sessions" / f"{session_id}-start.json")
     wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
     current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running", "started_at": now(),
-               "metrics": {}, "ingestion": {}}
+               "metrics": {}, "ingestion": {}, "device": "cpu"}
     last_update = 0.0
 
     def available():
@@ -53,12 +53,17 @@ def main():
         page(report, progress, current)
 
     checkpoint("Verifying the reference and candidate bundles", True)
-    candidate = build_tabular() if spec["challenger"]["release"] == TABULAR_RELEASE else build()
+    if candidate_id := spec.get("candidate_bundle"):
+        candidate = ROOT / ".artifacts/releases/product-classification" / identifier(candidate_id)
+    else:
+        candidate = build_tabular() if spec["challenger"]["release"] == TABULAR_RELEASE else build()
     base = candidate.parent / identifier(spec["reference"]["release"])
     manifest = verify(candidate)
     verify(base)
     if manifest["release_id"] != spec["challenger"]["release"]:
         raise ValueError("Unexpected candidate release")
+    if (expected_hash := spec["reference"].get("manifest_sha256")) and digest(base / "manifest.json") != expected_hash:
+        raise ValueError("The reference reader differs from the approved bundle")
     current["standalone_bundle"] = {
         "release_id": manifest["release_id"], "path": candidate.relative_to(ROOT).as_posix(),
         "manifest_sha256": digest(candidate / "manifest.json"),
@@ -107,7 +112,7 @@ def main():
                 row["identified"] += bool(entry.product_id)
                 row["missing_evidence"] += not bool(entry.evidence)
                 prefix, _, position = entry.location.partition(":")
-                if (entry.source != name or prefix != spec_source["locator"] or not position.isdecimal()
+                if (entry.source != spec_source.get("source_name", name) or prefix != spec_source["locator"] or not position.isdecimal()
                         or int(position) <= last_locator):
                     raise ValueError("The candidate lost source or record locator")
                 last_locator = int(position)
