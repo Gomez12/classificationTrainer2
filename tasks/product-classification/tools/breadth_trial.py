@@ -534,13 +534,25 @@ def main():
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
     language_fallback = spec.get("catalog_language_fallback", False)
-    if language_fallback:
+    language_metadata = spec.get("verify_catalog_language_metadata", False)
+    language_trial = language_fallback or language_metadata
+    if language_trial:
         if (reference_policy != {"retrieval_mode": "baseline"} or scope_policy != reference_policy
-                or adapter or alternate or rescue_margin or spec.get("review_shortlist")):
+                or adapter or rescue_margin or spec.get("review_shortlist")
+                or bool(alternate) != language_metadata or (language_fallback and language_metadata)):
             raise ValueError("Language experiments require two otherwise identical unadapted runtime policies")
-        locale_evidence = CatalogLanguage(classifier.catalog)
         language_of = import_module("breadth_trial_runtime.ingest").language_of
         current["catalog_language_fallback"] = {}
+        if language_fallback:
+            locale_evidence = CatalogLanguage(classifier.catalog)
+        else:
+            base_files = manifest["artifacts"]
+            altered_files = alternate.manifest["artifacts"]
+            differences = {name for name in base_files.keys() | altered_files.keys()
+                           if base_files.get(name, {}).get("sha256") != altered_files.get(name, {}).get("sha256")}
+            if differences != {"runtime/classifier.py", "runtime/catalog_language.py",
+                               "tests/test_catalog_language_metadata.py"}:
+                raise ValueError("Expected only the sealed language metadata and its tests to differ")
     elif any(panel.get("hide_declared_language") for panel in spec["panels"].values()):
         raise ValueError("Only the controlled language experiment can mask language declarations")
     reuse_original_context = (isinstance(model_views.get("challenger"), RepeatedLeafOptions)
@@ -572,20 +584,21 @@ def main():
                 "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
             }
             language_stats = Counter()
-            if language_fallback:
+            if language_trial:
                 current["catalog_language_fallback"][suite] = language_stats
             for row in rows:
                 if not available():
                     all_paired = False
                     break
                 product = products[row["id"]]
-                amended_product = product
-                if language_fallback:
+                if language_trial:
                     if panel.get("hide_declared_language"):
                         product = replace(product, language=language_of(article_language_text(product.evidence)))
-                    amended_product = locale_evidence.assign(product)
                     language_stats["cases"] += 1
                     language_stats["initially_und"] += product.language == "und"
+                amended_product = product
+                if language_fallback:
+                    amended_product = locale_evidence.assign(product)
                     language_stats["inferred"] += amended_product.language != product.language
                     if panel.get("hide_declared_language"):
                         expected_language = row["language"].split("-", 1)[0]
@@ -599,6 +612,7 @@ def main():
                 original = reference_result = None
                 for method, (search, config, instructions, adapted, direct) in methods.items():
                     evaluated = product if method == "reference" else amended_product
+                    observed_language = evaluated.language
                     unchanged_language = (method == "challenger" and language_fallback and evaluated is product)
                     recorded = cached.get(suite, {}).get(row["id"])
                     unchanged_context = (method == "challenger" and reuse_original_context and recorded
@@ -649,6 +663,25 @@ def main():
                             else:
                                 result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
+                        if language_metadata:
+                            observed_language = result["InputLanguage"]
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"],
+                                            "InputLanguage": observed_language}
+                                if result != matching or info["candidates"] != original[2]["candidates"]:
+                                    raise ValueError("The metadata candidate changed classification or ranking")
+                                changed = observed_language != reference_result["InputLanguage"]
+                                if changed and reference_result["InputLanguage"] != "und":
+                                    raise ValueError("The metadata candidate overwrote a known input language")
+                                language_stats["inferred"] += changed
+                                language_stats["classification_unchanged"] += 1
+                            if panel.get("hide_declared_language"):
+                                expected_tag = row["language"].split("-", 1)[0]
+                                tag = observed_language.split("-", 1)[0]
+                                language_stats[f"{method}_correct"] += tag == expected_tag
+                                language_stats[f"{method}_wrong"] += tag not in {"und", expected_tag}
                         if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
                             info["option_order"] = engine.model.last
                         if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
@@ -725,7 +758,7 @@ def main():
                         "structured_evidence": info.get("structured_evidence"),
                         "repeated_leaf_context": info.get("repeated_leaf_context"),
                         "sibling_evidence_reserve": info.get("sibling_evidence_reserve"),
-                        "evaluated_input_language": evaluated.language,
+                        "evaluated_input_language": observed_language,
                         "language_unchanged_replay": unchanged_language,
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None or unchanged_language,
@@ -734,6 +767,8 @@ def main():
                     }, ensure_ascii=False) + "\n")
                 current["panels"][suite]["paired"] += 1
                 publish(f"Paired {suite} evaluation · {current['panels'][suite]['paired']}/{len(rows)}")
+            if language_metadata and language_stats["classification_unchanged"] != current["panels"][suite]["paired"]:
+                raise ValueError("The metadata comparison did not validate every completed pair")
             output.flush()
             if not all_paired:
                 break

@@ -205,10 +205,12 @@ def page(report, session, active=None):
                     if item.get("catalog_language_fallback")), None)
     if locales:
         sections.append(("Catalog-supported language fallback", table(
-            ("Panel", "Records", "Initially und", "Assigned language", "Correct known tags", "Wrong known tags"), [
+            ("Panel", "Records", "Initially und", "Assigned language", "Correct known tags", "Wrong known tags",
+             "Identical classification and ranking"), [
                 (name, scores.get("cases", 0), scores.get("initially_und", 0), scores.get("inferred", 0),
                  f"{scores['reference_correct']} → {scores['challenger_correct']}" if "reference_correct" in scores else "—",
-                 f"{scores['reference_wrong']} → {scores['challenger_wrong']}" if "reference_wrong" in scores else "—")
+                 f"{scores['reference_wrong']} → {scores['challenger_wrong']}" if "reference_wrong" in scores else "—",
+                 scores.get("classification_unchanged", "—"))
                 for name, scores in locales.items()
             ]) + "<p>Known tags come from synthetic controls. Native counts record coverage.</p>"))
     sampled_variants = next((item for item in reversed(rounds) if item.get("variant_sampling")), None)

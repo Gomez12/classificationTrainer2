@@ -6,8 +6,8 @@
   "started_at": "2026-11-20T22:00:03.322308+00:00",
   "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed the four blind cohorts and selected a catalog-supported language fallback",
-  "updated_at": "2026-11-20T22:41:47.507213+00:00",
+  "phase": "Teacher stopped the invalid comparison and verified the metadata checker placement",
+  "updated_at": "2026-11-20T23:05:03.713841+00:00",
   "rounds": [
     {
       "round": 1,
@@ -544,6 +544,844 @@
           "Six related locker configurations from one catalog range are one evaluation group. Article count is not independent family breadth."
         ],
         "next_experiment": "Measure whether official catalog words found in article titles or descriptions can safely resolve a subset of und inputs and improve downstream exact results. Compare using the same model, retrieval and decision policy on the independently labeled real data and known-language synthetic controls with declaration removed. Preserve unresolved exact labels independently from language assignment."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "Extending vocabulary for unknown article language with unambiguous official catalog terms recovers correctly tagged products and improves the exact shortlist and final outcomes.",
+      "status": "measured",
+      "started_at": "2026-11-20T22:41:58.075208+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5191856045275927,
+          "semantic_inferences": 444
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6695742500014603,
+          "semantic_inferences": 212
+        }
+      },
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12,
+          "groups": 32,
+          "families": 21,
+          "branches": 6
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "new_dutch_native": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed",
+          "label": "New blind Dutch source groups · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 8,
+          "groups": 24,
+          "families": 16,
+          "branches": 10
+        },
+        "new_english_native": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664",
+          "label": "New blind English source groups · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 9,
+          "groups": 23,
+          "families": 13,
+          "branches": 7
+        },
+        "new_french_native": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8",
+          "label": "New blind French source groups · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 8,
+          "groups": 23,
+          "families": 15,
+          "branches": 7
+        },
+        "new_bar_native": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d",
+          "label": "New blind Bar source groups · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 19,
+          "families": 17,
+          "branches": 5
+        },
+        "natural_product_new_development": {
+          "target": 28,
+          "paired": 28,
+          "dataset_sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "label": "44-family natural product corpus · development split",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 23,
+          "families": 23,
+          "branches": 21
+        },
+        "natural_development": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "label": "Existing natural product development evidence",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "natural_product_v2_development": {
+          "target": 25,
+          "paired": 25,
+          "dataset_sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+          "label": "New natural cases across 20 unused families and four formats",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 20,
+          "families": 20,
+          "branches": 16
+        },
+        "article_role_development": {
+          "target": 70,
+          "paired": 70,
+          "dataset_sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+          "label": "Article role and nearby catalog alternatives",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 30,
+          "families": 60,
+          "branches": 16
+        },
+        "variant_role_development": {
+          "target": 109,
+          "paired": 109,
+          "dataset_sha256": "a6ec6b2ae9ec969df8abaab972855bb0f52382fd0b8529706f2bf59c952e1b04",
+          "label": "Independent catalog families with stated and contextual variants",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 76,
+          "families": 76,
+          "branches": 21
+        },
+        "catalog_breadth_development": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "5fef879b150e344da01ff9331cb29d2581637bbee7f3dd5de25efd07879e9675",
+          "label": "Stratified development sample from official catalog families",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 96,
+          "families": 75,
+          "branches": 32
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T22:59:43.708780+00:00",
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 16,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 8,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          }
+        },
+        "new_dutch_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 9,
+            "eligible": 16,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 13,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 8,
+            "needs_review": 7,
+            "group_weighted_exact": 0.4375
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 9,
+            "eligible": 16,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 13,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 8,
+            "needs_review": 7,
+            "group_weighted_exact": 0.4375
+          }
+        },
+        "new_english_native": {
+          "reference": {
+            "cases": 15,
+            "classified": 6,
+            "eligible": 15,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 4,
+            "needs_review": 9,
+            "group_weighted_exact": 0.14285714285714285
+          },
+          "challenger": {
+            "cases": 15,
+            "classified": 6,
+            "eligible": 15,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 4,
+            "needs_review": 9,
+            "group_weighted_exact": 0.14285714285714285
+          }
+        },
+        "new_french_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 5,
+            "group_weighted_exact": 0.06666666666666667
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 5,
+            "group_weighted_exact": 0.06666666666666667
+          }
+        },
+        "new_bar_native": {
+          "reference": {
+            "cases": 22,
+            "needs_review": 10,
+            "eligible": 22,
+            "eligible_classified": 12,
+            "correct": 9,
+            "shortlist_hits": 13,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "classified": 12,
+            "group_weighted_exact": 0.28431372549019607
+          },
+          "challenger": {
+            "cases": 22,
+            "needs_review": 10,
+            "eligible": 22,
+            "eligible_classified": 12,
+            "correct": 9,
+            "shortlist_hits": 13,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "classified": 12,
+            "group_weighted_exact": 0.28431372549019607
+          }
+        },
+        "natural_product_new_development": {
+          "reference": {
+            "cases": 28,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "classified": 11,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.08695652173913043
+          },
+          "challenger": {
+            "cases": 28,
+            "needs_review": 15,
+            "eligible": 23,
+            "eligible_classified": 9,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "classified": 13,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.08695652173913043
+          }
+        },
+        "natural_development": {
+          "reference": {
+            "cases": 48,
+            "needs_review": 33,
+            "eligible": 36,
+            "eligible_classified": 12,
+            "correct": 7,
+            "shortlist_hits": 16,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "classified": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.19444444444444445
+          },
+          "challenger": {
+            "cases": 48,
+            "needs_review": 32,
+            "eligible": 36,
+            "eligible_classified": 12,
+            "correct": 7,
+            "shortlist_hits": 16,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "classified": 16,
+            "ambiguous": 12,
+            "appropriate_abstentions": 8,
+            "group_weighted_exact": 0.19444444444444445
+          }
+        },
+        "natural_product_v2_development": {
+          "reference": {
+            "cases": 25,
+            "classified": 7,
+            "eligible": 20,
+            "eligible_classified": 7,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 18,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "group_weighted_exact": 0.1
+          },
+          "challenger": {
+            "cases": 25,
+            "classified": 8,
+            "eligible": 20,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 17,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "group_weighted_exact": 0.1
+          }
+        },
+        "article_role_development": {
+          "reference": {
+            "cases": 70,
+            "needs_review": 19,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 51,
+            "eligible": 60,
+            "eligible_classified": 50,
+            "correct": 45,
+            "shortlist_hits": 51,
+            "level1_correct": 49,
+            "level2_correct": 49,
+            "level3_correct": 45,
+            "group_weighted_exact": 0.75
+          },
+          "challenger": {
+            "cases": 70,
+            "needs_review": 17,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 53,
+            "eligible": 60,
+            "eligible_classified": 52,
+            "correct": 45,
+            "shortlist_hits": 51,
+            "level1_correct": 50,
+            "level2_correct": 50,
+            "level3_correct": 45,
+            "group_weighted_exact": 0.75
+          }
+        },
+        "variant_role_development": {
+          "reference": {
+            "cases": 109,
+            "needs_review": 40,
+            "ambiguous": 33,
+            "appropriate_abstentions": 14,
+            "classified": 69,
+            "eligible": 76,
+            "eligible_classified": 50,
+            "correct": 41,
+            "shortlist_hits": 74,
+            "level1_correct": 50,
+            "level2_correct": 50,
+            "level3_correct": 50,
+            "group_weighted_exact": 0.5394736842105263
+          },
+          "challenger": {
+            "cases": 109,
+            "needs_review": 40,
+            "ambiguous": 33,
+            "appropriate_abstentions": 15,
+            "classified": 69,
+            "eligible": 76,
+            "eligible_classified": 51,
+            "correct": 41,
+            "shortlist_hits": 74,
+            "level1_correct": 51,
+            "level2_correct": 51,
+            "level3_correct": 51,
+            "group_weighted_exact": 0.5394736842105263
+          }
+        },
+        "catalog_breadth_development": {
+          "reference": {
+            "cases": 96,
+            "classified": 73,
+            "eligible": 75,
+            "eligible_classified": 61,
+            "correct": 61,
+            "shortlist_hits": 75,
+            "level1_correct": 61,
+            "level2_correct": 61,
+            "level3_correct": 61,
+            "needs_review": 23,
+            "ambiguous": 21,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.8133333333333334
+          },
+          "challenger": {
+            "cases": 96,
+            "classified": 73,
+            "eligible": 75,
+            "eligible_classified": 61,
+            "correct": 61,
+            "shortlist_hits": 75,
+            "level1_correct": 61,
+            "level2_correct": 61,
+            "level3_correct": 61,
+            "needs_review": 23,
+            "ambiguous": 21,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.8133333333333334
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1475117056,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.25-reproducible-retrieval-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09"
+      },
+      "recorded_reference": {
+        "round": 1,
+        "arm": "reference",
+        "panels": [
+          "dutch_underrepresented_native",
+          "french_stratified_native"
+        ]
+      },
+      "catalog_language_fallback": {
+        "dutch_underrepresented_native": {
+          "cases": 36,
+          "initially_und": 26,
+          "inferred": 8,
+          "unchanged_replays": 28
+        },
+        "french_stratified_native": {
+          "cases": 95,
+          "initially_und": 0,
+          "inferred": 0,
+          "unchanged_replays": 95
+        },
+        "new_dutch_native": {
+          "cases": 24,
+          "initially_und": 10,
+          "inferred": 1,
+          "unchanged_replays": 23
+        },
+        "new_english_native": {
+          "cases": 24,
+          "initially_und": 0,
+          "inferred": 0,
+          "unchanged_replays": 24
+        },
+        "new_french_native": {
+          "cases": 24,
+          "initially_und": 0,
+          "inferred": 0,
+          "unchanged_replays": 24
+        },
+        "new_bar_native": {
+          "cases": 24,
+          "initially_und": 5,
+          "inferred": 1,
+          "unchanged_replays": 23
+        },
+        "natural_product_new_development": {
+          "cases": 28,
+          "initially_und": 24,
+          "inferred": 18,
+          "reference_correct": 4,
+          "reference_wrong": 0,
+          "challenger_correct": 22,
+          "challenger_wrong": 0,
+          "unchanged_replays": 10
+        },
+        "natural_development": {
+          "cases": 48,
+          "initially_und": 27,
+          "inferred": 18,
+          "reference_correct": 21,
+          "reference_wrong": 0,
+          "challenger_correct": 39,
+          "challenger_wrong": 0,
+          "unchanged_replays": 30
+        },
+        "natural_product_v2_development": {
+          "cases": 25,
+          "initially_und": 19,
+          "inferred": 13,
+          "reference_correct": 6,
+          "reference_wrong": 0,
+          "challenger_correct": 19,
+          "challenger_wrong": 0,
+          "unchanged_replays": 12
+        },
+        "article_role_development": {
+          "cases": 70,
+          "initially_und": 70,
+          "inferred": 42,
+          "reference_correct": 0,
+          "reference_wrong": 0,
+          "challenger_correct": 42,
+          "challenger_wrong": 0,
+          "unchanged_replays": 28
+        },
+        "variant_role_development": {
+          "cases": 109,
+          "initially_und": 100,
+          "inferred": 85,
+          "reference_correct": 9,
+          "reference_wrong": 0,
+          "challenger_correct": 94,
+          "challenger_wrong": 0,
+          "unchanged_replays": 24
+        },
+        "catalog_breadth_development": {
+          "cases": 96,
+          "initially_und": 95,
+          "inferred": 33,
+          "reference_correct": 1,
+          "reference_wrong": 0,
+          "challenger_correct": 34,
+          "challenger_wrong": 0,
+          "unchanged_replays": 63
+        }
+      },
+      "finished_at": "2026-11-20T22:59:43.708770+00:00",
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "normalization": "A catalog-language fallback for und inputs using article names and descriptions only."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1067.044,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-03.jsonl",
+        "sha256": "0f41512328e50906527a511435016f17e35abc31bc841ccd444bcff2153106b2"
+      },
+      "decision": "Keep the original language used for ranking and test the verified detection improvement only as output metadata.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T23:00:35.515828+00:00",
+        "assessment": "Run 3 completed 603 pairs in 1,067.044 seconds (33.91 pairs/min, 1.475 GB process RSS on MPS). It reused 131 old reference outcomes and 384 unchanged challenger contexts, with 444 fresh reference and 212 challenger model calls. Its 897.80-second checkpoint held 535 pairs; the longer interval finished another 68. Across 376 masked-development controls, right tags rose from 41 to 250, without incorrect tags. The control applies the existing heuristic to the same article text, excludes declared language and does not change the actual native reference pipeline. Ten inspected native records changed from und to correct Dutch. Native exact remained 34/163, eligible wrong results increased 39 to 40. Synthetic exact stayed 158/290, wrong results increased 29 to 35. Appropriate reviews remained 2/2 native and 47/86 synthetic. The new independent native set measured 19/69 exact in both arms. French is 1/16 with the exact leaf absent in 12. No release change.",
+        "examples": [
+          "The parser correctly recognized Dutch on a short T-junction, while applying the language preference to retrieval induced an unsupported clamp classification.",
+          "A Dutch tyre trolley gained a correct language tag and retained its original catalog decision.",
+          "The French gas detector and automatic cable stripper explicitly state their sold types in their numbered specifications. Inspect those fields in a later ranking hypothesis."
+        ],
+        "next_experiment": "Build a sealed experimental metadata-only candidate that uses the same original tag for classification and fills only unknown InputLanguage at output. Use independent held-out data and unchanged confirmed native product families under fresh inference to check every other output field and catalog path."
+      }
+    },
+    {
+      "round": 4,
+      "hypothesis": "The sealed output-only catalog language fallback increases correct language tags on held-out product data while preserving all catalog decisions and candidate lists.",
+      "status": "interrupted",
+      "started_at": "2026-11-20T23:03:03.299927+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.358643958112225,
+          "semantic_inferences": 18
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3751337497960776,
+          "semantic_inferences": 18
+        }
+      },
+      "panels": {
+        "dutch_breadth_confirmation": {
+          "target": 74,
+          "paired": 21,
+          "dataset_sha256": "f5f2750812346ea35515bfdda1e308046e7d342f52a121bca4560e76dffc4418",
+          "label": "First blinded Dutch tabular native panel",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 74,
+          "families": 47,
+          "branches": 10
+        }
+      },
+      "phase": "Paired dutch_breadth_confirmation evaluation · 21/74",
+      "updated_at": "2026-11-20T23:04:07.221760+00:00",
+      "panel_scores": {
+        "dutch_breadth_confirmation": {
+          "reference": {
+            "cases": 13,
+            "classified": 8,
+            "eligible": 12,
+            "eligible_classified": 8,
+            "correct": 5,
+            "shortlist_hits": 9,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 5,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.4166666666666667
+          },
+          "challenger": {
+            "cases": 13,
+            "classified": 8,
+            "eligible": 12,
+            "eligible_classified": 8,
+            "correct": 5,
+            "shortlist_hits": 9,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 5,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.4166666666666667
+          }
+        },
+        "french_volume_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        },
+        "natural_unseen_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        },
+        "bar_family_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        },
+        "natural_v2_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        },
+        "article_role_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        },
+        "variant_role_confirmation": {
+          "reference": {
+            "group_weighted_exact": null
+          },
+          "challenger": {
+            "group_weighted_exact": null
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1630765056,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.25-reproducible-retrieval-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.28-catalog-input-language-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.28-catalog-input-language-rc.1",
+        "manifest_sha256": "f68525c63a878b442efb4ad1942be2d7512c7328340b785cc5906b40c660847e"
+      },
+      "catalog_language_fallback": {
+        "dutch_breadth_confirmation": {
+          "cases": 21,
+          "initially_und": 8
+        }
+      },
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "release": "v0.4.28-catalog-input-language-rc.1",
+        "manifest_sha256": "f68525c63a878b442efb4ad1942be2d7512c7328340b785cc5906b40c660847e",
+        "changes": "InputLanguage inferred only at output for otherwise unknown valid products."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 72.573,
+      "journal_status": "interrupted",
+      "diagnostics": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-04.jsonl",
+        "sha256": "73ceea1c36f4ccd49e20b9b1e811751dc4ec6380d985d59066ff8b5b629b4fdf"
+      },
+      "decision": "Discard Run 4 as confirmation and rerun the same predeclared cohorts with verified per-record comparison.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T23:05:03.713604+00:00",
+        "assessment": "At 72.573 seconds and 21 published pairs, the expected output-comparison counters were absent. The checks were accidentally placed in the independent shortlist-retry branch and did not run on ordinary inference. The Teacher interrupted the controlled worker, preserved its journal and archived its partial diagnostics. No labels or classification results from this attempt support promotion. The sealed .28 candidate stays byte-identical. Moved the verification into the ordinary fresh-inference branch and added a counter invariant for every panel.",
+        "examples": [
+          "The first Dutch progress report had processed positive counts without the required unchanged-classification counter.",
+          "The next experiment compares the exact serialized result except InputLanguage and release identity, and requires the same candidate list."
+        ],
+        "next_experiment": "Retry the same candidate, sample seed and 435 frozen/provisional cases with the fixed evaluation path. Check the counters as soon as fresh records complete."
       }
     }
   ],
