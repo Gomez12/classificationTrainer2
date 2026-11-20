@@ -215,6 +215,9 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/cross_field_catalog.py", "tools/title_retrieval.py",
                          "tools/product_names.py", "tools/role_retrieval.py",
                          "tools/standard_evidence.py", "tools/technical_retrieval.py"))
+    if policy.get("retrieval_mode") in {"powered_catalog", "powered_catalog_aliases"}:
+        required.update(("tools/powered_catalog.py", "tools/title_retrieval.py", "tools/machine_evidence.py",
+                         "tools/product_names.py", "tools/role_retrieval.py"))
     if policy.get("machine_evidence"):
         required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
     if policy.get("standard_evidence"):

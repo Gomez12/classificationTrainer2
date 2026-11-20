@@ -4,6 +4,7 @@ from itertools import zip_longest
 
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
+from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from technical_retrieval import TechnicalRetrieval
 
@@ -81,6 +82,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return TitleRetrieval(lexical, mode)
     if mode == "cross_field_catalog":
         return CrossFieldCatalog(catalog, lexical)
+    if mode in {"powered_catalog", "powered_catalog_aliases"}:
+        return PoweredCatalogSearch(catalog, lexical, include_aliases=mode == "powered_catalog_aliases")
     if mode == "technical":
         return TechnicalRetrieval(catalog, lexical)
     return CatalogRetrieval(catalog, lexical, mode)

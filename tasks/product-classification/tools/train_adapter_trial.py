@@ -52,7 +52,7 @@ def main():
         page(report, progress, result)
 
     objectives = {"candidate_choice": "tools/train.py", "candidate_entailment": "tools/train.py",
-                  "sold_item_query": "tools/train_query.py"}
+                  "sold_item_query": "tools/train_query.py", "catalog_embedding": "tools/train_retrieval_adapter.py"}
     objective = controls.get("objective", "candidate_choice")
     if objective not in objectives:
         raise ValueError("Unknown experimental training objective")
@@ -68,6 +68,10 @@ def main():
         bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
         command.extend(("--objective", objective, "--bundle", str(bundle),
                         "--natural-every", str(controls.get("natural_every", 0))))
+    elif objective == "catalog_embedding":
+        bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+        command.extend(("--bundle", str(bundle), "--natural-every", str(controls["natural_every"]),
+                        "--token-limit", str(controls["token_limit"]), "--temperature", str(controls["temperature"])))
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))

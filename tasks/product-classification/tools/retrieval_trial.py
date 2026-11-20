@@ -38,7 +38,7 @@ def main():
     report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
     wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
     current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running", "started_at": now(),
-               "metrics": {}, "retrieval_metrics": {}, "retrieval_panels": {}}
+               "metrics": {}, "device": "cpu", "retrieval_metrics": {}, "retrieval_panels": {}}
     last_update = 0.0
 
     def available():
@@ -94,6 +94,7 @@ def main():
             if not eligible:
                 raise ValueError("Retrieval requires at least one eligible outcome")
             panel = {"target": len(eligible), "paired": 0, "groups": len({row["group"] for row in eligible}),
+                     "families": len({row["expected"].rsplit("/", 1)[0] for row in eligible}),
                      "branches": len({row["expected"].split("/")[0] for row in eligible}),
                      "evidence_kind": "native provisional" if cfg.get("native_review") else "synthetic development",
                      "sha256": cfg.get("native_review", cfg)["sha256"]}

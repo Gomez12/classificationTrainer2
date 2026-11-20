@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 45",
+  "phase": "Teacher reviewed run 51",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-20T03:16:54.596822+00:00",
+  "updated_at": "2026-11-20T03:34:58.316016+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -6299,6 +6299,1036 @@
           "Training uses normalized predeclared supplier-shaped evidence. Candidate supervision applies to one exact leaf and one plausible unsupported alternative per training article where available."
         ],
         "next_experiment": "Compare this adapter with the unmodified base on fresh synthetic confirmation, existing matched synthetic development, and provisional DirtyInput Bär and English records. Test the candidate scoring stage before altering classification thresholds or deploying it."
+      }
+    },
+    {
+      "round": 46,
+      "hypothesis": "The support-trained LoRA scores the exact catalog leaf above plausible alternatives more often than the pinned base model, while continuing to reject unsupported choices on disjoint Golden Synthetic and provisional supplier articles.",
+      "status": "measured",
+      "started_at": "2026-11-20T03:16:57.986950+00:00",
+      "metrics": {
+        "reference": {
+          "median_article_model_seconds": 1.0389202500227839
+        },
+        "challenger": {
+          "median_article_model_seconds": 1.0485239170957357
+        }
+      },
+      "support_panels": {
+        "supplied_role_confirmation": {
+          "case_count": 19,
+          "available_cases": 19,
+          "observed_articles": 19,
+          "groups": 8,
+          "families": 9,
+          "dataset_sha256": "8ff982681b70cd2a918b7cde1aff3d0d9e7fb63a47a14929530606fa2b69cba3",
+          "label": "Frozen supplied-role confirmation",
+          "candidate_types": {
+            "sibling": 9,
+            "unsupported_article": 3,
+            "nearest_other_role": 7
+          }
+        },
+        "supplied_role_development": {
+          "case_count": 27,
+          "available_cases": 27,
+          "observed_articles": 27,
+          "groups": 12,
+          "families": 13,
+          "dataset_sha256": "5538ff4fe9ead29a5777a7c61ec67736f007a10816e3148d8905e6c6439c328d",
+          "label": "Audited four-language supplied configuration development",
+          "candidate_types": {
+            "sibling": 17,
+            "nearest_other_role": 7,
+            "unsupported_article": 3
+          }
+        },
+        "bar_structured_variant": {
+          "case_count": 32,
+          "available_cases": 29,
+          "observed_articles": 29,
+          "groups": 25,
+          "families": 14,
+          "dataset_sha256": "9bbc2bc85871b5e95cbe5c8d27a6ff3cacedd03a07df5f3782cc219a2f90b668",
+          "label": "Bär DirtyInput · masked Teacher provisional variant sample",
+          "candidate_types": {
+            "sibling": 14,
+            "nearest_other_role": 15
+          }
+        },
+        "english_structured_variant": {
+          "case_count": 17,
+          "available_cases": 16,
+          "observed_articles": 16,
+          "groups": 16,
+          "families": 14,
+          "dataset_sha256": "e6362564dc5a516c84cb44226cae482a8a7a090b74e05fdf0f3846f3f5f2f6cf",
+          "label": "English DirtyInput · masked Teacher provisional variant sample",
+          "candidate_types": {
+            "nearest_other_role": 5,
+            "sibling": 11
+          }
+        }
+      },
+      "comparison_mode": "binary_support_fixed_candidates",
+      "phase": "Saved the matched candidate scores for Teacher review",
+      "updated_at": "2026-11-20T03:21:30.772207+00:00",
+      "peak_process_rss_bytes": 2866987008,
+      "support_scores": {
+        "supplied_role_confirmation": {
+          "reference": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 35,
+            "supported_pairs": 16,
+            "correct_supported": 14,
+            "unsupported_pairs": 19,
+            "correct_unsupported": 4,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 1,
+            "balanced_accuracy": 0.5427631578947368
+          },
+          "challenger": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 12,
+            "candidate_pairs": 35,
+            "supported_pairs": 16,
+            "correct_supported": 6,
+            "unsupported_pairs": 19,
+            "correct_unsupported": 17,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 3,
+            "balanced_accuracy": 0.6348684210526316
+          }
+        },
+        "supplied_role_development": {
+          "reference": {
+            "two_candidate_articles": 24,
+            "exact_preferred": 17,
+            "candidate_pairs": 51,
+            "supported_pairs": 24,
+            "correct_supported": 22,
+            "unsupported_pairs": 27,
+            "correct_unsupported": 6,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 1,
+            "balanced_accuracy": 0.5694444444444444
+          },
+          "challenger": {
+            "two_candidate_articles": 24,
+            "exact_preferred": 18,
+            "candidate_pairs": 51,
+            "supported_pairs": 24,
+            "correct_supported": 9,
+            "unsupported_pairs": 27,
+            "correct_unsupported": 20,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 3,
+            "balanced_accuracy": 0.5578703703703703
+          }
+        },
+        "bar_structured_variant": {
+          "reference": {
+            "two_candidate_articles": 29,
+            "exact_preferred": 20,
+            "candidate_pairs": 58,
+            "supported_pairs": 29,
+            "correct_supported": 29,
+            "unsupported_pairs": 29,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          },
+          "challenger": {
+            "two_candidate_articles": 29,
+            "exact_preferred": 20,
+            "candidate_pairs": 58,
+            "supported_pairs": 29,
+            "correct_supported": 21,
+            "unsupported_pairs": 29,
+            "correct_unsupported": 10,
+            "balanced_accuracy": 0.5344827586206897
+          }
+        },
+        "english_structured_variant": {
+          "reference": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 32,
+            "supported_pairs": 16,
+            "correct_supported": 16,
+            "unsupported_pairs": 16,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          },
+          "challenger": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 32,
+            "supported_pairs": 16,
+            "correct_supported": 15,
+            "unsupported_pairs": 16,
+            "correct_unsupported": 1,
+            "balanced_accuracy": 0.5
+          }
+        }
+      },
+      "device": "mps",
+      "learned_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-45/step-384",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "8c0f7ac4fafe753e1bab148ac0fede9258b1605369fce5d9d2e523db4af624ed"
+        },
+        "dataset_sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+        "steps": 384
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1"
+      },
+      "finished_at": "2026-11-20T03:21:30.772151+00:00",
+      "reference": {
+        "weights": "Unadapted LFM3-1.7B",
+        "method": "Fixed per-candidate Yes/No"
+      },
+      "challenger": {
+        "weights": "384-step candidate-support LoRA",
+        "method": "Same fixed per-candidate Yes/No"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 274.334,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-46.jsonl",
+        "sha256": "f0fc2527d7e07f113c39731240572176e82151b341632016a9547c4bff68d7d4"
+      },
+      "decision": "Compare the two raw scorers at matched sensitivity before considering deployment",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:22:30.886602+00:00",
+        "assessment": "Measured 91 article comparisons and 176 candidate pairs in 274.334s (19.90 paired articles/min, 38.49 candidates/min). The new frozen synthetic panel adds eight groups and nine catalog families to measured weight evaluation. Exact option was scored higher 11→12/16 on confirmation, 17→18/24 on development, 20→20/29 on provisional Bär and 11→11/16 on provisional English. At a zero margin, confirmation supported options accepted fell 14→6/16 while correctly rejected alternatives rose 4→17/19. Both synthetic panel review-only controls improve from 1/3 to 3/3. Native outcomes with uncertain exact references were excluded. These are candidate scores with the exact leaf explicitly offered, not end-to-end accuracy.",
+        "examples": [
+          "The adapter rejected competing trim screwdriver set choices but also rejected an individually sold trim screwdriver.",
+          "The adapter rejected some wrong suction lifter variants and a pressed part, yet wrongly rejected the supported plastic and aluminium suction lifters in other articles.",
+          "The median measured model time remained near 1.04 seconds per article per arm in the two-option comparison."
+        ],
+        "next_experiment": "Select each scorer's score cutoff on the same rated development cases at a target of at least 90% supported options accepted. Apply those fixed thresholds to the separate confirmation and native measurements. Inspect threshold-independent ordering as well."
+      }
+    },
+    {
+      "round": 47,
+      "hypothesis": "At matched development sensitivity the adapted candidate scorer rejects more unsupported fixed choices on disjoint confirmation and provisional supplier cases while keeping valid support.",
+      "status": "measured",
+      "device": "cpu",
+      "started_at": "2026-11-20T03:22:31.462419+00:00",
+      "updated_at": "2026-11-20T03:22:31.464546+00:00",
+      "finished_at": "2026-11-20T03:22:31.464553+00:00",
+      "metrics": {},
+      "phase": "Saved threshold estimates learned from the development panel",
+      "comparison_mode": "fixed-sensitivity score replay",
+      "support_panels": {
+        "supplied_role_confirmation": {
+          "case_count": 19,
+          "available_cases": 19,
+          "observed_articles": 19,
+          "groups": 8,
+          "families": 9,
+          "dataset_sha256": "8ff982681b70cd2a918b7cde1aff3d0d9e7fb63a47a14929530606fa2b69cba3",
+          "label": "Frozen supplied-role confirmation",
+          "candidate_types": {
+            "sibling": 9,
+            "unsupported_article": 3,
+            "nearest_other_role": 7
+          }
+        },
+        "supplied_role_development": {
+          "case_count": 27,
+          "available_cases": 27,
+          "observed_articles": 27,
+          "groups": 12,
+          "families": 13,
+          "dataset_sha256": "5538ff4fe9ead29a5777a7c61ec67736f007a10816e3148d8905e6c6439c328d",
+          "label": "Audited four-language supplied configuration development",
+          "candidate_types": {
+            "sibling": 17,
+            "nearest_other_role": 7,
+            "unsupported_article": 3
+          }
+        },
+        "bar_structured_variant": {
+          "case_count": 32,
+          "available_cases": 29,
+          "observed_articles": 29,
+          "groups": 25,
+          "families": 14,
+          "dataset_sha256": "9bbc2bc85871b5e95cbe5c8d27a6ff3cacedd03a07df5f3782cc219a2f90b668",
+          "label": "Bär DirtyInput · masked Teacher provisional variant sample",
+          "candidate_types": {
+            "sibling": 14,
+            "nearest_other_role": 15
+          }
+        },
+        "english_structured_variant": {
+          "case_count": 17,
+          "available_cases": 16,
+          "observed_articles": 16,
+          "groups": 16,
+          "families": 14,
+          "dataset_sha256": "e6362564dc5a516c84cb44226cae482a8a7a090b74e05fdf0f3846f3f5f2f6cf",
+          "label": "English DirtyInput · masked Teacher provisional variant sample",
+          "candidate_types": {
+            "nearest_other_role": 5,
+            "sibling": 11
+          }
+        }
+      },
+      "support_scores": {
+        "supplied_role_confirmation": {
+          "reference": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 35,
+            "supported_pairs": 16,
+            "correct_supported": 14,
+            "unsupported_pairs": 19,
+            "correct_unsupported": 5,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 1,
+            "balanced_accuracy": 0.569078947368421
+          },
+          "challenger": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 12,
+            "candidate_pairs": 35,
+            "supported_pairs": 16,
+            "correct_supported": 14,
+            "unsupported_pairs": 19,
+            "correct_unsupported": 5,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 2,
+            "balanced_accuracy": 0.569078947368421
+          }
+        },
+        "supplied_role_development": {
+          "reference": {
+            "two_candidate_articles": 24,
+            "exact_preferred": 17,
+            "candidate_pairs": 51,
+            "supported_pairs": 24,
+            "correct_supported": 22,
+            "unsupported_pairs": 27,
+            "correct_unsupported": 6,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 1,
+            "balanced_accuracy": 0.5694444444444444
+          },
+          "challenger": {
+            "two_candidate_articles": 24,
+            "exact_preferred": 18,
+            "candidate_pairs": 51,
+            "supported_pairs": 24,
+            "correct_supported": 22,
+            "unsupported_pairs": 27,
+            "correct_unsupported": 5,
+            "articles_without_supported_candidate": 3,
+            "all_unsupported_rejected": 1,
+            "balanced_accuracy": 0.5509259259259259
+          }
+        },
+        "bar_structured_variant": {
+          "reference": {
+            "two_candidate_articles": 29,
+            "exact_preferred": 20,
+            "candidate_pairs": 58,
+            "supported_pairs": 29,
+            "correct_supported": 29,
+            "unsupported_pairs": 29,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          },
+          "challenger": {
+            "two_candidate_articles": 29,
+            "exact_preferred": 20,
+            "candidate_pairs": 58,
+            "supported_pairs": 29,
+            "correct_supported": 29,
+            "unsupported_pairs": 29,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          }
+        },
+        "english_structured_variant": {
+          "reference": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 32,
+            "supported_pairs": 16,
+            "correct_supported": 16,
+            "unsupported_pairs": 16,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          },
+          "challenger": {
+            "two_candidate_articles": 16,
+            "exact_preferred": 11,
+            "candidate_pairs": 32,
+            "supported_pairs": 16,
+            "correct_supported": 16,
+            "unsupported_pairs": 16,
+            "correct_unsupported": 0,
+            "balanced_accuracy": 0.5
+          }
+        }
+      },
+      "support_calibration": {
+        "source_round": 46,
+        "diagnostics_sha256": "f0fc2527d7e07f113c39731240572176e82151b341632016a9547c4bff68d7d4",
+        "development_panel": "supplied_role_development",
+        "minimum_sensitivity": 0.9,
+        "thresholds": {
+          "reference": 0.03125,
+          "challenger": -3.921875
+        },
+        "area_under_roc": {
+          "supplied_role_confirmation": {
+            "reference": 0.6200657894736842,
+            "challenger": 0.6266447368421053
+          },
+          "supplied_role_development": {
+            "reference": 0.6226851851851852,
+            "challenger": 0.6358024691358025
+          },
+          "bar_structured_variant": {
+            "reference": 0.570154577883472,
+            "challenger": 0.6147443519619501
+          },
+          "english_structured_variant": {
+            "reference": 0.634765625,
+            "challenger": 0.6171875
+          }
+        }
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1"
+      },
+      "learned_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-45/step-384",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "8c0f7ac4fafe753e1bab148ac0fede9258b1605369fce5d9d2e523db4af624ed"
+        },
+        "dataset_sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+        "steps": 384
+      },
+      "reference": {
+        "recorded_round": 46,
+        "arm": "reference"
+      },
+      "challenger": {
+        "recorded_round": 46,
+        "arm": "challenger",
+        "target_development_sensitivity": 0.9
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.248,
+      "journal_status": "completed",
+      "decision": "Retain the learned scorer and test a structurally corroborated machine shortlist",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:23:30.390134+00:00",
+        "assessment": "R47 reused all 176 checksum-matched candidate scores across 91 articles in 0.248 seconds with no new labels, groups or inference. Thresholds chosen independently at 22/24 supported development choices accepted (minimum 90%) were 0.03125 and -3.921875. On frozen confirmation both accepted 14/16 supported and rejected 5/19 unsupported. Native Bär and English recovered base sensitivity but rejected no tested alternatives, the same as base. Rank area changes were small and mixed (confirmation 0.620→0.627, Bär 0.570→0.615, English 0.635→0.617). The adapter's lower acceptance at zero margin does not translate to practically better decisions at comparable sensitivity. Keep checkpoint only for experiment.",
+        "examples": [
+          "Even at fixed sensitivity, the two models collectively reject only five of the nineteen offered wrong confirmation options in either arm.",
+          "A plausible false candidate and the exact choice often both receive scores within the same acceptance range.",
+          "Previously reviewed stratified French machine examples demonstrated no baseline exact output across twelve positives, despite independently named machine types and some explicit power evidence."
+        ],
+        "next_experiment": "Measure whether a conservatively corroborated machine type and unique catalog power variant can reserve one final shortlist slot, with the main native French and Dutch machine regression and broader synthetic controls. No final decisions are issued."
+      }
+    },
+    {
+      "round": 48,
+      "hypothesis": "Machine-type agreement in independent supplier fields together with one explicit power group increases exact leaf shortlist recall on French and Dutch product groups while preserving navigation for other categories.",
+      "status": "measured",
+      "started_at": "2026-11-20T03:23:30.844838+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "french_stratified_native": {
+          "baseline": {
+            "eligible": 71,
+            "leaf_at_8": 35,
+            "leaf_at_12": 38,
+            "leaf_at_24": 44,
+            "family_at_8": 43,
+            "median_seconds": 0.024222916923463345
+          },
+          "powered_catalog": {
+            "eligible": 71,
+            "leaf_at_8": 36,
+            "leaf_at_12": 39,
+            "leaf_at_24": 44,
+            "family_at_8": 44,
+            "median_seconds": 0.021830750163644552
+          }
+        },
+        "machines": {
+          "baseline": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.012750125024467707
+          },
+          "powered_catalog": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.0074266670271754265
+          }
+        },
+        "supplied_role_development": {
+          "baseline": {
+            "eligible": 24,
+            "leaf_at_8": 22,
+            "leaf_at_12": 22,
+            "leaf_at_24": 24,
+            "family_at_8": 23,
+            "median_seconds": 0.007443458074703813
+          },
+          "powered_catalog": {
+            "eligible": 24,
+            "leaf_at_8": 22,
+            "leaf_at_12": 22,
+            "leaf_at_24": 24,
+            "family_at_8": 23,
+            "median_seconds": 0.005852874950505793
+          }
+        },
+        "golden_confirmation": {
+          "baseline": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.007228145492263138
+          },
+          "powered_catalog": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.005442874971777201
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "machines": {
+          "target": 3,
+          "paired": 3,
+          "groups": 3,
+          "families": 3,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43"
+        },
+        "supplied_role_development": {
+          "target": 24,
+          "paired": 24,
+          "groups": 12,
+          "families": 13,
+          "branches": 7,
+          "evidence_kind": "synthetic development",
+          "sha256": "5538ff4fe9ead29a5777a7c61ec67736f007a10816e3148d8905e6c6439c328d"
+        },
+        "golden_confirmation": {
+          "target": 60,
+          "paired": 60,
+          "groups": 60,
+          "families": 60,
+          "branches": 20,
+          "evidence_kind": "synthetic development",
+          "sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T03:23:37.839270+00:00",
+      "peak_process_rss_bytes": 318865408,
+      "finished_at": "2026-11-20T03:23:37.839264+00:00",
+      "reference": {
+        "retrieval": "Sealed standard lexical and exact anchor retrieval"
+      },
+      "challenger": {
+        "retrieval": "One reserved candidate if sold machine type and power source are independently supported and yield a unique catalog leaf"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 7.726,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-48.jsonl",
+        "sha256": "0880d2d3b42c418e6cfc811863412232fd4f67082688d8410eb8203f8f166ee8"
+      },
+      "decision": "Try independently controlled machine terminology without relaxing power evidence",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:25:46.651789+00:00",
+        "assessment": "R48 completed 158 eligible paired shortlist comparisons in 7.726s (1,227 pairs/min; no semantic model calls or classifications). No groups or families newly labeled. French top-8 exact option 35→36/71 overall, with one gain in the 12 supported machine cases, no displacements. Dutch machine sample steady 1/3; supplied-role and larger natural synthetic panels unchanged. This adds a retrieval option and does not establish exact classification improvement.",
+        "examples": [
+          "A French article giving both a straight grinder type and cordless 18 V evidence now includes the exact battery-powered catalog leaf.",
+          "A supplied surface sander used a French trade alias in the title and a Dutch sanding-machine expression in its article description.",
+          "The oscillating multi-tool record lacks confirmed power type. The manual or powered ratchet is also unresolved from a low voltage figure alone for this rule."
+        ],
+        "next_experiment": "Compare standard and original powered search with a controlled multilingual machine role alias table on the same panels and a prior machine-specific development reference. Keep the role agreement and explicit drive constraints."
+      }
+    },
+    {
+      "round": 49,
+      "hypothesis": "A small catalog-checked terminology map across French, Dutch, English and German improves the coverage of independently corroborated machine roles without filling allowed slots on unknown power or part-only cases.",
+      "status": "measured",
+      "started_at": "2026-11-20T03:25:47.106949+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "french_stratified_native": {
+          "baseline": {
+            "eligible": 71,
+            "leaf_at_8": 35,
+            "leaf_at_12": 38,
+            "leaf_at_24": 44,
+            "family_at_8": 43,
+            "median_seconds": 0.021277250023558736
+          },
+          "powered_catalog": {
+            "eligible": 71,
+            "leaf_at_8": 36,
+            "leaf_at_12": 39,
+            "leaf_at_24": 44,
+            "family_at_8": 44,
+            "median_seconds": 0.01761475019156933
+          },
+          "powered_catalog_aliases": {
+            "eligible": 71,
+            "leaf_at_8": 37,
+            "leaf_at_12": 40,
+            "leaf_at_24": 45,
+            "family_at_8": 44,
+            "median_seconds": 0.017307041911408305
+          }
+        },
+        "machines": {
+          "baseline": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.012349999975413084
+          },
+          "powered_catalog": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.00694387499243021
+          },
+          "powered_catalog_aliases": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.006882042158395052
+          }
+        },
+        "supplied_role_development": {
+          "baseline": {
+            "eligible": 24,
+            "leaf_at_8": 22,
+            "leaf_at_12": 22,
+            "leaf_at_24": 24,
+            "family_at_8": 23,
+            "median_seconds": 0.00702154147438705
+          },
+          "powered_catalog": {
+            "eligible": 24,
+            "leaf_at_8": 22,
+            "leaf_at_12": 22,
+            "leaf_at_24": 24,
+            "family_at_8": 23,
+            "median_seconds": 0.005374562577344477
+          },
+          "powered_catalog_aliases": {
+            "eligible": 24,
+            "leaf_at_8": 22,
+            "leaf_at_12": 22,
+            "leaf_at_24": 24,
+            "family_at_8": 23,
+            "median_seconds": 0.0054751255083829165
+          }
+        },
+        "golden_confirmation": {
+          "baseline": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.006647354457527399
+          },
+          "powered_catalog": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.005219666636548936
+          },
+          "powered_catalog_aliases": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.005231083487160504
+          }
+        },
+        "machine_power_development": {
+          "baseline": {
+            "eligible": 16,
+            "leaf_at_8": 9,
+            "leaf_at_12": 10,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.0020511250477284193
+          },
+          "powered_catalog": {
+            "eligible": 16,
+            "leaf_at_8": 9,
+            "leaf_at_12": 10,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.0012655829777941108
+          },
+          "powered_catalog_aliases": {
+            "eligible": 16,
+            "leaf_at_8": 9,
+            "leaf_at_12": 10,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.0012521044118329883
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "machines": {
+          "target": 3,
+          "paired": 3,
+          "groups": 3,
+          "families": 3,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43"
+        },
+        "supplied_role_development": {
+          "target": 24,
+          "paired": 24,
+          "groups": 12,
+          "families": 13,
+          "branches": 7,
+          "evidence_kind": "synthetic development",
+          "sha256": "5538ff4fe9ead29a5777a7c61ec67736f007a10816e3148d8905e6c6439c328d"
+        },
+        "golden_confirmation": {
+          "target": 60,
+          "paired": 60,
+          "groups": 60,
+          "families": 60,
+          "branches": 20,
+          "evidence_kind": "synthetic development",
+          "sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43"
+        },
+        "machine_power_development": {
+          "target": 16,
+          "paired": 16,
+          "groups": 10,
+          "families": 10,
+          "branches": 1,
+          "evidence_kind": "synthetic development",
+          "sha256": "8a49fddfc18ec2c736cc62aea5f23e2f8b5679da07e58ead0f5452f6e9a99e61"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T03:25:55.392308+00:00",
+      "peak_process_rss_bytes": 319684608,
+      "finished_at": "2026-11-20T03:25:55.392303+00:00",
+      "reference": {
+        "retrieval": "Pinned standard and unchanged R48 machine variant rule"
+      },
+      "challenger": {
+        "retrieval": "Catalog-checked trade aliases, same one-reserve and explicit power rule"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 9.001,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-49.jsonl",
+        "sha256": "407e73588834881cf4c9007369c806da370bdf6dda83bbe0f8c9d11f24cb0903"
+      },
+      "decision": "Measure overall classification with the revised machine shortlist",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:26:50.109916+00:00",
+        "assessment": "174 matched eligible shortlist cases in 9.001 seconds, 1,160 eligible paired cases/min, no new families added or model calls. French exact retrieval at eight choices 35→36→37/71 across baseline, original powered search and powered search with controlled aliases. No displaced exact leaf. Other native and synthetic top-eight results unchanged, including machine Golden development 9/16. The additional retrieved category matches a French title and its Dutch product description with independent 18 V battery evidence. A recall result alone is insufficient to make a release decision.",
+        "examples": [
+          "The supported surface-sander category replaces a sanding-paper dispenser option.",
+          "The battery straight-grinder category replaces an unrelated cold-resistant cable tie.",
+          "A multitool without reliable drive and a torque wrench without independently supported powered ratchet type remain outside scope."
+        ],
+        "next_experiment": "Compare fixed standard LFM decisions against the same model and validation policy with the alias-aware machine shortlist, including prior French DirtyInput and a machine-specific synthetic regression. Reuse exact matched French reference predictions."
+      }
+    },
+    {
+      "round": 50,
+      "hypothesis": "The two newly retrieved supported machine options result in improvements in end-to-end exact classification without disturbing previous regression decisions or appropriate abstention.",
+      "status": "measured",
+      "started_at": "2026-11-20T03:26:52.983544+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.1754813538864255,
+          "semantic_inferences": 18
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4356175418943167,
+          "semantic_inferences": 110
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "machine_power_regression": {
+          "target": 22,
+          "paired": 22,
+          "dataset_sha256": "15faee88314f3664f65d125c891f958b60f4ff31c881dd1185328a879d5c816c",
+          "label": "Previously evaluated machine-power Golden Synthetic regression",
+          "evidence_kind": "synthetic development reuse",
+          "unresolved": 0,
+          "groups": 22,
+          "families": 14,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T03:30:09.990343+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 36,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          }
+        },
+        "machine_power_regression": {
+          "reference": {
+            "cases": 22,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "ambiguous": 8,
+            "appropriate_abstentions": 6,
+            "needs_review": 13,
+            "group_weighted_exact": 0.35714285714285715
+          },
+          "challenger": {
+            "cases": 22,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "ambiguous": 8,
+            "appropriate_abstentions": 6,
+            "needs_review": 13,
+            "group_weighted_exact": 0.35714285714285715
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2339946496,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "recorded_reference": {
+        "round": 29,
+        "arm": "reference",
+        "panels": [
+          "french_stratified_native"
+        ]
+      },
+      "finished_at": "2026-11-20T03:30:09.990301+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "model": "Unadapted LFM3-1.7B",
+        "retrieval": "Sealed standard"
+      },
+      "challenger": {
+        "model": "Identical unadapted LFM3-1.7B",
+        "retrieval": "One alias-aware and independently power-supported machine reserve"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 198.287,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-50.jsonl",
+        "sha256": "a071cb58afcd407731e463e1d3a57c2d529a2a15b128fa681039b414682900d0"
+      },
+      "decision": "Retain the machine shortlist and test a different learned ranking objective",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:32:21.093089+00:00",
+        "assessment": "R50 completed 117 paired end-to-end outputs in 198.287 seconds, 35.4 pairs/min with 95 recorded and fingerprint-matched baselines. No new evaluated groups or families. Provisional French exact remained 4/71 with 1/1 appropriate insufficient review, though the correct leaf appeared 34→36/71. Machine Golden regression remained 5/14 exact and 6/8 appropriate review. The alias-aware shortlist alone provides no measured classification improvement.",
+        "examples": [
+          "Both the battery sheet sander and the battery straight grinder were correctly added to the shortlist. In both cases the model still requested review.",
+          "Other measured classifications, coverage and appropriate review counts were identical. Similar failures motivated a representation objective that learns the ordering between an exact label and a plausible competitor."
+        ],
+        "next_experiment": "Train a separately stored LFM3 LoRA on reviewed synthetic evidence and catalog triplets, maximizing contrastive similarity to the exact leaf over a hard alternative without relying on prompt answer tokens or choosing production thresholds."
+      }
+    },
+    {
+      "round": 51,
+      "hypothesis": "Supervised comparison of article embeddings and competing catalog labels improves relative candidate similarity beyond unadapted hidden-state pooling or independent Yes/No tuning.",
+      "status": "measured",
+      "started_at": "2026-11-20T03:32:24.363301+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-20T03:33:49.906384+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 192,
+        "completed": 192,
+        "first_loss": 0.6833513975143433,
+        "last_loss": 0.33778154850006104,
+        "records": 1272,
+        "parameters": 53248,
+        "targets": {
+          "nearest_other_role": 104,
+          "authored": 64,
+          "sibling": 88
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-51/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "3fbf043f211e2495b1ed4ae279179d86913af79623f980e2556e89991ad0db98"
+        },
+        "dataset_sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+        "steps": 192
+      },
+      "finished_at": "2026-11-20T03:33:49.906371+00:00",
+      "peak_process_rss_bytes": 2422243328,
+      "reference": {
+        "weights": "Unadapted LFM3-1.7B",
+        "objective": "Existing hidden-state similarity without task-specific weights"
+      },
+      "challenger": {
+        "weights": "Rank-8 LFM3 LoRA",
+        "objective": "Two-candidate contrastive similarity loss on independently supported exact and hard alternative leaves"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 85.727,
+      "journal_status": "completed",
+      "decision": "Measure future candidate retrieval with unchanged candidate pools",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T03:34:58.315674+00:00",
+        "assessment": "R51 finished 192 measured contrastive rank-8 LoRA updates in 85.727 seconds, 224 updates/min on MPS, 53,248 trainable parameters. The drawn examples include 88 sibling and 104 other-role hard alternatives, with 64 authored examples among them. The first/last 32 update loss means were .698/.642, and the exact option scored higher in 18/32 and 22/32 sampled training steps. Different training objects are seen, and no evaluation or new families were scored during training. Retain the actual named checkpoint for independent ranking comparison.",
+        "examples": [
+          "Original article evidence, exact option and a plausible alternative are encoded together for each update.",
+          "The task trains similarity ordering without targeting answer tokens and uses the same algorithm for both model conditions."
+        ],
+        "next_experiment": "Rank the same limited lexical pool using base and learned representations. Use the audited supplied-role development panel and independently labeled French DirtyInput. Compare exact top-eight recall for dense-only and leading-four-protected retrieval."
       }
     }
   ],
