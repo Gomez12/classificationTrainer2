@@ -44,15 +44,44 @@ COMPARISONS = {
         "group_weighted": True,
         "verify_previous_scope": True,
     },
+    "xml-standard-review": {
+        "panels": {
+            38: ("french_stratified_native", "english_archive_native", "makita_wide_native",
+                 *ADDITIONAL_PANELS, "maintenance_group_native"),
+            41: ("french_volume_native", "dutch_table_frozen_native"),
+        },
+        "output": f"{SESSION}-matched-xml-standard-review.json",
+        "previous": f"{SESSION}-matched-xml-ranking.json",
+        "group_weighted": True,
+        "verify_previous_scope": True,
+        "inactive_search_factory_updates": True,
+    },
 }
 ARMS = ("reference", "challenger")
-CONTEXT = ("catalog_version", "models", "configuration_version", "python_hash_seed", "arm_policies", "implementations")
+CONTEXT = ("catalog_version", "models", "configuration_version", "python_hash_seed", "arm_policies")
 FIELDS = ("records", "eligible", "eligible_classified", "correct", "unresolved", "review_controls", "appropriate_reviews")
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def verify_configuration_context(profile, configs, earlier):
+    reference = configs[earlier]
+    require(all(reference[key] == config[key] for config in configs.values() for key in CONTEXT),
+            "Paired experiment settings differ")
+    inactive = set()
+    if profile.get("inactive_search_factory_updates"):
+        require(reference["arm_policies"] == {arm: {"retrieval_mode": "baseline"} for arm in ARMS},
+                "The verification expects only sealed internal retrieval")
+        # Both arms use the sealed package search. The experiment factory is reached only for other modes.
+        inactive.add("tools/title_retrieval.py")
+    for config in configs.values():
+        current, original = config["implementations"], reference["implementations"]
+        require(current.keys() == original.keys()
+                and all(current[name] == original[name] for name in original.keys() - inactive),
+                "Paired experiment implementation fingerprints differ")
 
 
 def panel_counts(rows, catalog):
@@ -128,8 +157,7 @@ def main():
     configs = {number: read_json(EXPERIMENTS / "configs" / f"{SESSION}-{number:02}.json") for number in required}
     earlier = min(required)
     baseline, candidate = (runs[earlier][field] for field in ("standalone_bundle", "challenger_bundle"))
-    require(all(configs[earlier][key] == configs[number][key] for number in required for key in CONTEXT),
-            "Paired experiment settings differ")
+    verify_configuration_context(profile, configs, earlier)
     for arm, artifact in zip(ARMS, (baseline, candidate)):
         require(digest(ROOT / artifact["path"] / "manifest.json") == artifact["manifest_sha256"],
                 f"The {arm} package changed")

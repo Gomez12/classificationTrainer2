@@ -11,6 +11,8 @@ from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from technical_retrieval import TechnicalRetrieval
 from xml_context_search import XMLContextSearch, XML_SEARCH_MODES
+from xml_article_properties import XMLArticleProperties, XML_PROPERTY_MODES
+from xml_corroborated_search import XML_CORROBORATED_MODE, XMLCorroboratedSearch
 
 
 TITLE_MODES = {"title_only", "title_weighted", "title_reserve"}
@@ -83,6 +85,10 @@ def search_view(catalog, lexical, mode, role_search=None):
         return FieldReserveSearch(lexical, mode)
     if mode in XML_SEARCH_MODES:
         return XMLContextSearch(lexical, mode)
+    if mode in XML_PROPERTY_MODES:
+        return XMLArticleProperties(lexical, mode)
+    if mode == XML_CORROBORATED_MODE:
+        return XMLCorroboratedSearch(catalog, lexical)
     if mode in PROTECTED_COUNTS:
         indexed = role_search if role_search is not None else RoleRetrieval(catalog, lexical, "role_chars")
         return ProtectedRoleSearch(indexed, PROTECTED_COUNTS[mode])
