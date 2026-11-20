@@ -288,6 +288,13 @@ def page(report, session, active=None):
             sections.append(("Standalone DirtyInput outcome coverage", coverage))
     if "release_decision" in session:
         sections.append(("Release decision", table(("Field", "Outcome"), list(session["release_decision"].items()))))
+    generated = next((item for item in reversed(rounds) if item.get("synthetic_inventory")), None)
+    if generated:
+        sections.append(("New synthetic variants", table(
+            ("Split", "Examples", "Product groups", "Catalog branches", "Identities retained by parser"), [
+                (split, row["records"], row["groups"], row["branches"], row["verified_parsing"])
+                for split, row in generated["synthetic_inventory"].items()
+            ]) + "<p>These counts describe generation and ingestion. The training section reports the audited inventory used for weight updates.</p>"))
     training = next((item for item in reversed(rounds) if item.get("training_progress")), None)
     if training:
         values = training["training_progress"]

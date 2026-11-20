@@ -1,0 +1,72 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-32",
+  "round": 32,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "hypothesis": "Supervising the distinction between same-role variants with the correct category present teaches LFM3 to choose supported catalog variants, while explicit conflicts retain the review option.",
+  "reference": {
+    "model": "Unadapted pinned LFM3-1.7B"
+  },
+  "challenger": {
+    "adaptation": "Existing rank-8 PEFT candidate-choice recipe on audited variant contrasts",
+    "target_steps": 384
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "training": {
+    "objective": "candidate_choice",
+    "dataset": "catalog-variant-roles-v1-training-audit1.jsonl",
+    "sha256": "b8c693ce28f3aab70ac7cfab5118041fd19b9d7299b0a7960904b1797c579211",
+    "steps": 384,
+    "seed": 2026112032,
+    "learning_rate": 0.00012,
+    "retrieval": "semantic-fusion"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "780fd9418e225105a8842c5597d5ee2fe104bac135c744e56c48ce3894f00691",
+    "tools/train_adapter_trial.py": "a50a8dde90a1d9ef7097e6880f3415b0e7ea54e9921f21686914e5befff6cfff",
+    "tools/train.py": "ef3b0438954f09190cbc4f5db0afcc287775c269b8ef49d083e8e6317c2b9cdb",
+    "tools/title_retrieval.py": "207d0fd10e2016e95d8bb01784210e7ef940e7c91a8867534f77652fb2dcb01b",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/cross_field_catalog.py": "885e6406198b17ae4da9c61a3e49232aaf22ae0d1f912e0738c720ab4dd4d823",
+    "tools/variant_role_data.py": "3667f722fd57b12046ebc3c25513e02e460cd066f80a88e02c9e810bbee9e656",
+    "tools/variant_synthesis_trial.py": "55076f7aee7c91de444018e2320bbb7e7b792d451e4e13b6fcbf1d261e73c446",
+    "tools/long_trial.py": "efbe725ca55ca23b976194f9b0fdee6df37374f29c9dd92e15a0db131ad77062"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-32.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1340859.736590166"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T02:01:13.624173+00:00",
+  "status": "completed",
+  "elapsed_seconds": 728.346,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T02:16:08.618509+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T02:13:22.056301+00:00"
+}
