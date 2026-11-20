@@ -201,7 +201,7 @@ def common_cohort_releases(summary, labels, manifest, benchmarks):
             return releases
 
 
-def release_milestones(releases, targeted_release, progress):
+def release_milestones(releases, targeted_release, progress, *, reference_caption="100% Golden reference"):
     if len(releases) < 2:
         return ""
     total = next(iter(releases.values()))[0]["eligible"]
@@ -237,7 +237,7 @@ def release_milestones(releases, targeted_release, progress):
     return (
         f"<figure class='release-chart'><div class='{grid_class}'><div class='milestone-measured'>"
         f"<div class='milestone-axis'><span>Same {total:,} Teacher-labeled articles</span>"
-        "<span>100% Golden reference</span></div>"
+        f"<span>{escape(reference_caption)}</span></div>"
         + "".join(rows) + "</div>" + targeted + "</div>"
         f"<figcaption class='milestone-change'>{change:+.1f} percentage points in exact level-4 match"
         f" from {escape(first_release)} to {escape(latest_release)}.</figcaption></figure>"
@@ -465,6 +465,13 @@ def matched_native_evidence(comparison):
                   f"{comparison['evaluation_groups']:,} evaluation groups. Group-weighted exact level-4 "
                   f"matched {rates['reference']:.1%} and {rates['challenger']:.1%} across "
                   f"{comparison['eligible_evaluation_groups']:,} provisionally labeled groups.</p>")
+    trend = ""
+    if continuity := comparison.get("previous_scope_continuity"):
+        releases = {label: ({"correct": correct, "eligible": continuity["eligible"]}, None)
+                    for label, correct in continuity["releases"].items()}
+        trend = (f"<details><summary>Release trend on the same {continuity['records']:,} articles</summary>"
+                 + release_milestones(releases, None, None, reference_caption="100% of labeled articles")
+                 + "</details>")
     return (
         chart
         + scroll_table(("Measure", *labels), [
@@ -479,7 +486,7 @@ def matched_native_evidence(comparison):
         f"Exact results use {eligible:,} provisional Teacher references and exclude "
         f"{candidate['unresolved']:,} unresolved references. "
         "The sample measures these releases on the reviewed articles.</p>"
-        + groups + details
+        + groups + trend + details
     )
 
 

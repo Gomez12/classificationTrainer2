@@ -33,6 +33,17 @@ COMPARISONS = {
         "previous": f"{SESSION}-matched-article-context.json",
         "group_weighted": True,
     },
+    "xml-ranking": {
+        "panels": {
+            34: ("french_volume_native",),
+            35: ("french_stratified_native", "dutch_table_frozen_native"),
+            36: ("english_archive_native", "makita_wide_native", *ADDITIONAL_PANELS, "maintenance_group_native"),
+        },
+        "output": f"{SESSION}-matched-xml-ranking.json",
+        "previous": f"{SESSION}-matched-cross-format.json",
+        "group_weighted": True,
+        "verify_previous_scope": True,
+    },
 }
 ARMS = ("reference", "challenger")
 CONTEXT = ("catalog_version", "models", "configuration_version", "python_hash_seed", "arm_policies", "implementations")
@@ -69,6 +80,43 @@ def panel_counts(rows, catalog):
     return dict(totals)
 
 
+def previous_scope(previous, baseline, candidate, panels, current_predictions):
+    require(previous["challenger"] == baseline, "The last measured release differs from the current reference")
+    overlapping = previous["panels"]
+    require(overlapping.keys() <= panels.keys(), "The current result does not cover the previous panel scope")
+    for name, panel in overlapping.items():
+        require(all(panel[key] == panels[name][key] for key in ("source_sha256", "native_review_sha256")),
+                f"The previous review panel changed in {name}")
+
+    seen = set()
+    for trace in previous["diagnostics_by_run"].values():
+        path = ROOT / trace["path"]
+        require(digest(path) == trace["sha256"], "The previous diagnostic trace changed")
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                row = json.loads(line)
+                if row["method"] != "challenger" or row["suite"] not in overlapping:
+                    continue
+                key = row["suite"], row["id"]
+                fields = ("group", "expected", "validation_status", "status", "prediction")
+                require(key in current_predictions and key not in seen
+                        and all(row[field] == current_predictions[key][field] for field in fields),
+                        f"The repeated reference outcome differs at {key}")
+                seen.add(key)
+    records = sum(panels[name]["reference"]["records"] for name in overlapping)
+    require(len(seen) == records, "The previous diagnostic trace does not cover the matched panel scope")
+    return {
+        "records": records,
+        "panels": len(overlapping),
+        "eligible": previous["totals"]["challenger"]["eligible"],
+        "releases": {
+            previous["reference"]["release_id"]: previous["totals"]["reference"]["correct"],
+            baseline["release_id"]: previous["totals"]["challenger"]["correct"],
+            candidate["release_id"]: sum(panels[name]["challenger"]["correct"] for name in overlapping),
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comparison", choices=COMPARISONS, default="article-series")
@@ -94,6 +142,7 @@ def main():
     evaluation_groups = set()
     exact_by_group = {arm: defaultdict(list) for arm in ARMS}
     source_fingerprints = set()
+    current_predictions = {}
     for number, names in required.items():
         run = runs[number]
         require(run["status"] in {"measured", "partial"} and run["device"] == "mps" and run.get("teacher_review"),
@@ -131,6 +180,8 @@ def main():
                     require(all(row[field] == label[field] for field in ("validation_status", "expected"))
                             and row["group"] == label.get("evaluation_group", label["group_sha256"]),
                             f"Native outcome has a different reference in {suite}")
+                    if arm == "reference" and profile.get("verify_previous_scope"):
+                        current_predictions[suite, key] = row
                     evaluation_groups.add(row["group"])
                     if row["validation_status"] == "provisional_exact":
                         exact_by_group[arm][row["group"]].append(row["prediction"] == row["expected"])
@@ -161,6 +212,11 @@ def main():
                     "group_weighted_exact": {
                         arm: fmean(fmean(results) for results in exact_by_group[arm].values()) for arm in ARMS
                     }}
+    if profile.get("verify_previous_scope"):
+        extended["previous_scope_continuity"] = previous_scope(
+            read_json(EXPERIMENTS / "evaluations" / profile["previous"]),
+            baseline, candidate, panels, current_predictions,
+        )
     write_json(location, {
         "session": SESSION,
         "evidence": "Matched supplier article groups with provisional Teacher references",

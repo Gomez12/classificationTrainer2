@@ -506,15 +506,15 @@
     "paired_cutting_package_records": 274,
     "reference_candidate": "v0.4.7-standard-rc.1",
     "recommended_experimental_candidate": "v0.4.2-supplier-rc.1",
-    "source_files": 8,
-    "source_articles": 1687785,
+    "source_files": 9,
+    "source_articles": 3129680,
     "synthetic_variant_training_records": 387,
     "synthetic_variant_development_records": 109,
     "synthetic_variant_confirmation_records": 103,
     "trained_variant_checkpoint": "experiments/artifacts/lora-catalog-variant-roles-v1-step384/manifest.json",
     "trained_candidate_support_checkpoint": "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
     "trained_contrastive_retrieval_checkpoint": "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
-    "matched_native_comparison": "experiments/evaluations/teacher-six-hour-20261120-matched-cross-format.json",
+    "matched_native_comparison": "experiments/evaluations/teacher-six-hour-20261120-matched-xml-ranking.json",
     "source_snapshot_manifest": "experiments/snapshots/teacher-broad-20261119/manifest.json",
     "broad_exact": {
       "reference_correct": 22,
@@ -849,6 +849,21 @@
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_article_context_candidate.py",
       "builder_commit": "ee363df"
+    },
+    "v0.4.18-xml-ranking-rc.1": {
+      "release_id": "v0.4.18-xml-ranking-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.18-xml-ranking-rc.1",
+      "manifest_sha256": "01759b669671da416044484f4b50414a146d31d6058cbf83bd261451db8c05c9",
+      "release_decision": "experiments/release-decisions/v0.4.18-xml-ranking-rc.1.json",
+      "status": "experimental_xml_ranking_measured",
+      "production_approved": false,
+      "portable_tests": "50 passed",
+      "independent_cli_smoke": "pending",
+      "paired_package_records": 378,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_xml_rank_candidate.py",
+      "builder_commit": "2aad105",
+      "matched_native_comparison": "experiments/evaluations/teacher-six-hour-20261120-matched-xml-ranking.json"
     }
   },
   "retained_experiment": {
@@ -1277,8 +1292,8 @@
     "status": "development_confirmation_pending"
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
-  "source_profile_session": "experiments/sessions/teacher-multisource-20261119-start.json",
-  "latest_native_candidate": "v0.4.4-native-rc.2",
+  "source_profile_session": "experiments/sessions/teacher-six-hour-20261120-start.json",
+  "latest_native_candidate": "v0.4.18-xml-ranking-rc.1",
   "latest_machine_candidate": "v0.4.5-machine-rc.1",
   "latest_title_candidate": "v0.4.6-title-rc.1",
   "latest_experimental_comparison": "teacher-multisource-20261119-29",
@@ -1318,7 +1333,7 @@
     "evaluation": "experiments/evaluations/teacher-six-hour-20261120.json",
     "budget_seconds": 21600,
     "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-    "reviewed_runs": 34
+    "reviewed_runs": 37
   },
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1"
 }

@@ -13,6 +13,7 @@ from time import monotonic
 
 from archive_trial import reader
 from article_field_retrieval import ARTICLE_FIELD_MODES
+from article_standard_review import ArticleStandardReview
 from breadth_trial import RESOLVER_TYPES, load_panel, recorded_predictions
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
@@ -60,9 +61,10 @@ def main():
     resolver_name = spec["resolver"]
     if resolver_name == "standard_conflict_evidence":
         raise ValueError("Use a catalog resolver or the explicit review guard")
-    resolver_types = {**RESOLVER_TYPES, "unresolved_variant_review": lambda _: UnresolvedVariantReview()}
+    resolver_types = {**RESOLVER_TYPES, "unresolved_variant_review": lambda _: UnresolvedVariantReview(),
+                      "article_standard_review": lambda _: ArticleStandardReview()}
     resolver = resolver_types[resolver_name](classifier.catalog)
-    review_resolver = resolver_name in {"explicit_review", "unresolved_variant_review"}
+    review_resolver = resolver_name in {"explicit_review", "unresolved_variant_review", "article_standard_review"}
     current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
                                     "manifest_sha256": bundle_hash}
     complete = True
