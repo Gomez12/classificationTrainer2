@@ -123,6 +123,7 @@ def report(session_id=None):
         ("Release", table(("Field", "Current value"), [
             ("Task definition", state["task_version"]), ("Teacher Framework", state["framework_version"]),
             ("Workspace CLI package", manifest["release_id"]), ("Stable", stable_label),
+            ("Recommended experimental package", state.get("recommended_experimental_candidate") or "None"),
             ("Verified experimental machine candidate", state.get("latest_machine_candidate", "None")),
             ("Verified experimental title and machine candidate", state.get("latest_title_candidate", "None")),
             ("Verified experimental standard candidate", state.get("latest_standard_candidate", "None")),
@@ -141,8 +142,14 @@ def report(session_id=None):
         trial_session, trial = next(((session, archive) for session, archive in archives
                                      if archive.get("files") and archive.get("input_unchanged_during_trial")), ({}, {}))
         recommended = state.get("recommended_experimental_candidate")
+        headline = f"Experimental package · {recommended}" if recommended else "Experimental package evaluation"
         live = None
         overview = []
+        receipt = metadata.get("matched_native_comparison")
+        if receipt:
+            comparison = read_json(TASK / receipt)
+            headline = "Matched evaluation on actual DirtyInput"
+            overview.append(("matched-native", "Current classification quality", matched_native_evidence(comparison)))
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:
@@ -155,14 +162,16 @@ def report(session_id=None):
                     common_benchmarks[release] = entry
         for session, archive in archives:
             if archive.get("confirmation_summary", {}).get("records"):
-                overview.append(("hero", "Exact match against the frozen Golden Synthetic benchmark",
-                                 benchmark(state, session, archive, common_benchmarks)))
+                frozen = benchmark(state, session, archive, common_benchmarks)
+                if receipt:
+                    scope = "<p>This benchmark records regression results on the earlier supplier-shaped synthetic dataset.</p>"
+                    layout.append(("Historical frozen Golden Synthetic benchmark", scope + frozen))
+                else:
+                    overview.append(("hero", "Exact match against the frozen Golden Synthetic benchmark", frozen))
                 break
-        evidence = supplier_evidence(trial, archives, recommended, state.get("input_fingerprints"))
+        evidence = supplier_evidence(trial, archives, recommended, state.get("input_fingerprints"),
+                                     collapse_reviews=bool(receipt))
         overview.append(("supplier", "Evaluation on actual DirtyInput", evidence))
-        if receipt := metadata.get("matched_native_comparison"):
-            comparison = read_json(TASK / receipt)
-            overview.append(("matched-native", "Latest matched DirtyInput comparison", matched_native_evidence(comparison)))
         latest_breadth = next((item for item in reviewed_runs(archives) if item.get("panels")), None)
         if latest_breadth:
             overview.append(("breadth", "Exploratory classification breadth", breadth_evidence(latest_breadth)))
@@ -258,7 +267,7 @@ def report(session_id=None):
             session_links.append(f"<li><a href='{escape(path, quote=True)}'>{escape(item['id'])}</a></li>")
         if session_links:
             layout.append(("Session reports", "<ul>" + "".join(session_links) + "</ul>"))
-        render_index(OUTPUT / "index.html", overview, layout, recommended, live)
+        render_index(OUTPUT / "index.html", overview, layout, headline, live)
 
 
 def main():

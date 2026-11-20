@@ -21,7 +21,7 @@ header .live-link{border:1px solid var(--line);background:var(--surface);padding
 section{border-radius:10px;padding:24px;margin:14px 0}
 section h2{font-size:1.37rem;line-height:1.2;margin:0 0 12px}
 section h3{font-size:1rem;margin:0 0 8px}
-.hero{border-top:4px solid var(--accent)}
+.hero,.matched-native{border-top:4px solid var(--accent)}
 .release-chart{margin:16px 0 20px}
 .milestone-grid{display:grid;gap:20px}
 .milestone-grid.with-targeted{grid-template-columns:minmax(0,1fr) minmax(13rem,25%)}
@@ -423,8 +423,8 @@ def native_exact_comparison(run, before, after, labels):
     rows = []
     for outcome, label, arm in zip(outcomes, labels, ("reference", "candidate")):
         metric = outcome["labeled"]
-        correct, total = metric.get("correct", 0), metric.get("eligible", 0)
-        value = f"{correct:,} / {total:,}" if total else "—"
+        correct = metric.get("correct", 0)
+        value = ratio(metric, "correct", "eligible")
         row = f"<div class='{arm}'><dt>{escape(label)}</dt><dd>{value}</dd>"
         if paired:
             row += (f"<dd class='milestone-track' aria-hidden='true'>"
@@ -446,7 +446,7 @@ def matched_native_evidence(comparison):
         comparison_run,
         {"cases": records, "labeled": baseline},
         {"cases": records, "labeled": candidate},
-        labels,
+        (f"Baseline · {labels[0]}", f"Experimental candidate · {labels[1]}"),
     )
     return (
         chart
@@ -544,7 +544,7 @@ def retrieval_evidence(run):
     )
 
 
-def supplier_evidence(trial, archives, recommended, fingerprints=None):
+def supplier_evidence(trial, archives, recommended, fingerprints=None, *, collapse_reviews=False):
     runs = reviewed_runs(archives)
     files = trial.get("files", {})
     identified = sum(item["identified"] for item in files.values())
@@ -628,19 +628,24 @@ def supplier_evidence(trial, archives, recommended, fingerprints=None):
         rows.append((source, f"{item['identified']:,} / {item['articles']:,}", review))
     profile = next((archive["source_profile"] for _, archive in archives if archive.get("source_profile")), {})
     inventory = profiled_supplier_inputs(profile, runs, fingerprints)
-    return (
-        inventory + ("<h3>Earlier native trial</h3>" if inventory and files else "")
-        + headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
+    reviews = (
+        headline + review_summary + (f"<h3>Standalone outcome coverage</h3>{standalone}" if standalone else "")
         + ("<div class='supplier-evidence'>" + "".join(cards) + "</div>" if cards else "")
         + (scroll_table(("DirtyInput export", "Ingested", "Native level-4 evidence"), rows) if rows else "")
+    )
+    if collapse_reviews:
+        reviews = "<details><summary>Supplier trials and review details</summary>" + reviews + "</details>"
+    elif inventory and files:
+        reviews = "<h3>Earlier native trial</h3>" + reviews
+    return (
+        inventory + reviews
         + "<p class='evidence-limit'><strong>Independent real level-4 accuracy remains unverified.</strong> "
           "The provisional and broad-type reviews cover a small share of the exports. "
           "Representative coverage across suppliers and product categories remains open.</p>"
     )
 
 
-def render_index(path, overview, background, recommended, live):
-    status = f"Experimental package · {recommended}" if recommended else "Experimental package evaluation"
+def render_index(path, overview, background, headline, live):
     live_link = ""
     if live:
         href, label = live
@@ -653,7 +658,7 @@ def render_index(path, overview, background, recommended, live):
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         f"<title>{TITLE}</title><style>{STYLE}{DASHBOARD_STYLE}</style></head>"
-        f"<body><main><header><div><h1>{TITLE}</h1><p>{escape(status)}</p></div>"
+        f"<body><main><header><div><h1>{TITLE}</h1><p>{escape(headline)}</p></div>"
         f"<nav aria-label='Evaluation links'>{live_link}<a href='#supplier'>DirtyInput evidence</a></nav></header>"
         + sections + "<section><h2>Supporting data and history</h2>" + history + "</section></main></body></html>\n"
     )
