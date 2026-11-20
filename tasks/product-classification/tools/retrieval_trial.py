@@ -23,6 +23,7 @@ from long_trial import page
 from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSearch
 from role_retrieval import PROTECTED_COUNTS, RoleRetrieval
 from title_retrieval import search_view
+from xml_context_search import XMLContextSearch
 
 
 def main():
@@ -61,6 +62,9 @@ def main():
     manifest = verify(bundle)
     parse = reader(bundle, "retrieval_trial_runtime")
     modes = spec["retrieval_modes"]
+    depths = tuple(spec.get("rank_depths", (8, 12, 24)))
+    if not depths or 8 not in depths or tuple(sorted(set(depths))) != depths or depths[0] < 1 or depths[-1] > 48:
+        raise ValueError("Expected distinct ascending ranking depths including eight")
     query_modes = {name: ("adapted", name.removeprefix("adapted_"))
                    if name.startswith("adapted_") else ("base", name)
                    for name in modes if name.removeprefix("adapted_") in QUERY_MODES}
@@ -111,7 +115,10 @@ def main():
                 family = expected.rsplit("/", 1)[0]
                 for mode, method in methods.items():
                     started = perf_counter()
-                    lists = {limit: method.retrieve(product.evidence, limit, product.language) for limit in (8, 12, 24)}
+                    if isinstance(method, XMLContextSearch):
+                        lists = {limit: method.retrieve_product(product, limit) for limit in depths}
+                    else:
+                        lists = {limit: method.retrieve(product.evidence, limit, product.language) for limit in depths}
                     candidates = [leaf for leaf, _ in lists[8]]
                     times[mode].append(perf_counter() - started)
                     counts = counters[mode]

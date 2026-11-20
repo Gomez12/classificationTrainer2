@@ -32,3 +32,9 @@ def evidence_structure(evidence):
             properties += 1
     distinct = len(article) >= 4 and len(article - group) >= 2
     return numbered, bool(article), distinct, properties
+
+
+def has_distinct_xml_article(product):
+    source = product.source.rsplit("!", 1)[-1].casefold()
+    numbered, _, distinct, _ = evidence_structure(product.evidence)
+    return bool(not product.reason and source.endswith(".xml") and numbered and distinct)

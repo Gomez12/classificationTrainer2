@@ -2,10 +2,10 @@
   "session": "teacher-six-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher froze 72 provisional article records before the XML context comparison",
+  "phase": "Teacher reviewed the positive XML ranking result and selected independent broad regression panels",
   "started_at": "2026-11-20T08:33:09.084087+00:00",
   "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-  "updated_at": "2026-11-20T12:25:51.436677+00:00",
+  "updated_at": "2026-11-20T12:42:39.997175+00:00",
   "budget_seconds": 21600,
   "preparation": {
     "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
@@ -5807,6 +5807,650 @@
           "The source sampling intentionally overrepresents description-only records so those harder cases remain visible."
         ],
         "next_experiment": "Author exact or explicitly uncertain provisional references for the 72 blinded records before any evaluation inference. Compare the sealed original input with an experimental number-only group-context filter on those records and a matched older French regression panel."
+      }
+    },
+    {
+      "round": 32,
+      "hypothesis": "Masking only numbered XML group text for articles with a distinct description improves semantic decisions without changing candidate retrieval.",
+      "status": "measured",
+      "started_at": "2026-11-20T12:26:03.301993+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3663039379753172,
+          "semantic_inferences": 69
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2211106659378856,
+          "semantic_inferences": 130
+        }
+      },
+      "panels": {
+        "french_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+          "label": "Blinded French XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 20,
+          "groups": 36,
+          "families": 15,
+          "branches": 9
+        },
+        "english_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+          "label": "Blinded English XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 35,
+          "families": 15,
+          "branches": 7
+        },
+        "french_volume_native": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776",
+          "label": "High-volume French DirtyInput families · independently authored provisional references",
+          "evidence_kind": "native provisional",
+          "unresolved": 11,
+          "groups": 72,
+          "families": 56,
+          "branches": 9
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T12:30:43.845196+00:00",
+      "panel_scores": {
+        "french_numbered_context_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 7,
+            "eligible": 16,
+            "eligible_classified": 7,
+            "correct": 3,
+            "shortlist_hits": 10,
+            "level1_correct": 7,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "needs_review": 9,
+            "group_weighted_exact": 0.1875
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 8,
+            "eligible": 16,
+            "eligible_classified": 8,
+            "correct": 4,
+            "shortlist_hits": 10,
+            "level1_correct": 8,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 8,
+            "group_weighted_exact": 0.25
+          }
+        },
+        "english_numbered_context_native": {
+          "reference": {
+            "cases": 17,
+            "needs_review": 7,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 4,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.26666666666666666
+          },
+          "challenger": {
+            "cases": 17,
+            "needs_review": 6,
+            "eligible": 15,
+            "eligible_classified": 11,
+            "correct": 4,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 5,
+            "classified": 11,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.26666666666666666
+          }
+        },
+        "french_volume_native": {
+          "reference": {
+            "cases": 61,
+            "classified": 25,
+            "eligible": 58,
+            "eligible_classified": 25,
+            "correct": 17,
+            "shortlist_hits": 31,
+            "level1_correct": 22,
+            "level2_correct": 22,
+            "level3_correct": 21,
+            "needs_review": 36,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.29310344827586204
+          },
+          "challenger": {
+            "cases": 61,
+            "classified": 27,
+            "eligible": 58,
+            "eligible_classified": 27,
+            "correct": 18,
+            "shortlist_hits": 31,
+            "level1_correct": 23,
+            "level2_correct": 23,
+            "level3_correct": 22,
+            "needs_review": 34,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.3103448275862069
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1856749568,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.17-article-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.17-article-context-rc.1",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "recorded_reference": {
+        "round": 28,
+        "arm": "challenger",
+        "panels": [
+          "french_volume_native"
+        ]
+      },
+      "finished_at": "2026-11-20T12:30:43.845147+00:00",
+      "reference": {
+        "release": "v0.4.17-article-context-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger": {
+        "policy": "numbered XML model context filtering",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 282.214,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-32.jsonl",
+        "sha256": "0e1e179c6365c3714f11b50cf5c4395ab992adc4dda3045b35f8894d3be3358e"
+      },
+      "decision": "Keep the model-input-only XML filter experimental and investigate leading candidate positions",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T12:31:44.902141+00:00",
+        "assessment": "R32 finished 144 pairs in 282.214 seconds MPS at 30.62/min (1.86 GB RSS), with 72 fresh and 72 reused reference outcomes under matching fingerprints. 71 newly measured evaluation groups carry 31 provisional exact references over 29 distinct catalog families, including the cross-language pallet truck family. French new3→4/16 exact, English new4/15 unchanged with both insufficient surcharge lines reviewed, older French17→18/58 exact with 3/3 review preserved. Two exact gains, zero exact losses, two additional known wrong classifications, and seven previously unresolved articles newly issued. 35 French, 34 English and 20 older French calls reached the filter. Shortlists identical at every row. Exact leaves are missing in 13 of the 31 new positive cases and in 27 of 58 older French articles. Median current challenger latency1.221s. This mild scoped effect warrants probing retrieval with separate article evidence before sealing anything.",
+        "examples": [
+          "Filtering group prose recovered a French triple-flint torch lighter and an older lever clamp.",
+          "The English trench-rammer accessory was wrongly issued as an installation kit.",
+          "An earlier French drill group was incorrectly issued as loaded decking screws. The qualifiers need better candidate evidence."
+        ],
+        "next_experiment": "Compare the existing scoped search with two numbered XML article-field search variants. Preserve ordinary input fallback and explicitly measure top-one and top-four recall as well as the broad shortlist."
+      }
+    },
+    {
+      "round": 33,
+      "hypothesis": "Removing numbered group prose and giving distinct article descriptions greater lexical weight improves leading exact catalog candidates on XML without changing unrelated input routes.",
+      "status": "measured",
+      "started_at": "2026-11-20T12:32:23.173232+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "french_numbered_context_native": {
+          "article_series_scope": {
+            "eligible": 16,
+            "leaf_at_1": 6,
+            "leaf_at_4": 10,
+            "leaf_at_8": 10,
+            "leaf_at_12": 11,
+            "leaf_at_24": 11,
+            "family_at_8": 12,
+            "median_seconds": 0.040108104003593326
+          },
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_1": 8,
+            "leaf_at_4": 8,
+            "leaf_at_8": 9,
+            "leaf_at_12": 9,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.007660999894142151
+          },
+          "xml_rank_description_primary": {
+            "eligible": 16,
+            "leaf_at_1": 6,
+            "leaf_at_4": 6,
+            "leaf_at_8": 10,
+            "leaf_at_12": 10,
+            "leaf_at_24": 11,
+            "family_at_8": 11,
+            "median_seconds": 0.0067600414622575045
+          }
+        },
+        "english_numbered_context_native": {
+          "article_series_scope": {
+            "eligible": 15,
+            "leaf_at_1": 3,
+            "leaf_at_4": 6,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "family_at_8": 10,
+            "median_seconds": 0.041041084099560976
+          },
+          "xml_rank_article_fields": {
+            "eligible": 15,
+            "leaf_at_1": 4,
+            "leaf_at_4": 6,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 9,
+            "family_at_8": 9,
+            "median_seconds": 0.01203362480737269
+          },
+          "xml_rank_description_primary": {
+            "eligible": 15,
+            "leaf_at_1": 3,
+            "leaf_at_4": 5,
+            "leaf_at_8": 6,
+            "leaf_at_12": 7,
+            "leaf_at_24": 7,
+            "family_at_8": 8,
+            "median_seconds": 0.01179620809853077
+          }
+        },
+        "french_volume_native": {
+          "article_series_scope": {
+            "eligible": 58,
+            "leaf_at_1": 14,
+            "leaf_at_4": 20,
+            "leaf_at_8": 25,
+            "leaf_at_12": 30,
+            "leaf_at_24": 32,
+            "family_at_8": 38,
+            "median_seconds": 0.044782707933336496
+          },
+          "xml_rank_article_fields": {
+            "eligible": 58,
+            "leaf_at_1": 20,
+            "leaf_at_4": 30,
+            "leaf_at_8": 33,
+            "leaf_at_12": 35,
+            "leaf_at_24": 37,
+            "family_at_8": 40,
+            "median_seconds": 0.03209143795538694
+          },
+          "xml_rank_description_primary": {
+            "eligible": 58,
+            "leaf_at_1": 17,
+            "leaf_at_4": 27,
+            "leaf_at_8": 34,
+            "leaf_at_12": 35,
+            "leaf_at_24": 38,
+            "family_at_8": 40,
+            "median_seconds": 0.032218499458394945
+          }
+        },
+        "french_stratified_native": {
+          "article_series_scope": {
+            "eligible": 71,
+            "leaf_at_1": 10,
+            "leaf_at_4": 27,
+            "leaf_at_8": 35,
+            "leaf_at_12": 38,
+            "leaf_at_24": 44,
+            "family_at_8": 43,
+            "median_seconds": 0.04228874994441867
+          },
+          "xml_rank_article_fields": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_4": 29,
+            "leaf_at_8": 40,
+            "leaf_at_12": 40,
+            "leaf_at_24": 43,
+            "family_at_8": 48,
+            "median_seconds": 0.01732224994339049
+          },
+          "xml_rank_description_primary": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_4": 29,
+            "leaf_at_8": 37,
+            "leaf_at_12": 38,
+            "leaf_at_24": 43,
+            "family_at_8": 45,
+            "median_seconds": 0.019071334041655064
+          }
+        },
+        "dutch_table_frozen_native": {
+          "article_series_scope": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "leaf_at_12": 39,
+            "leaf_at_24": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.004316292121075094
+          },
+          "xml_rank_article_fields": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "leaf_at_12": 39,
+            "leaf_at_24": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.0038368954556062818
+          },
+          "xml_rank_description_primary": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "leaf_at_12": 39,
+            "leaf_at_24": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.003595812595449388
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_numbered_context_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 16,
+          "families": 15,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74"
+        },
+        "english_numbered_context_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 15,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a"
+        },
+        "french_volume_native": {
+          "target": 58,
+          "paired": 58,
+          "groups": 58,
+          "families": 56,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "dutch_table_frozen_native": {
+          "target": 52,
+          "paired": 52,
+          "groups": 52,
+          "families": 51,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T12:32:42.318843+00:00",
+      "peak_process_rss_bytes": 318750720,
+      "finished_at": "2026-11-20T12:32:42.318836+00:00",
+      "reference": {
+        "release": "v0.4.17-article-context-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger": {
+        "policy": "XML article field ranking, weighted title or primary description",
+        "model": "No weight changes"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 19.927,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-33.jsonl",
+        "sha256": "e742964145cb5717fdc98ac6e6e510b45f45afbf619e6d95f5a957f770fdeaf2"
+      },
+      "decision": "Compare the strongest source-limited retrieval in an independent sealed runtime",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T12:33:45.917208+00:00",
+        "assessment": "R33 evaluated 212 eligible records in 19.927 seconds CPU (638.3 per minute across all probes, 319 MB peak RSS). For 160 XML positive references, article-field weights change exact top-one 33→46/160 (18 gains, five losses), top-four 63→73 and top-eight 77→89. A description-primary variant reached40/160 at one and87/160 at eight. Native Dutch 52 control candidate orders are fully identical. No new groups. The stronger balanced article-field version retains group title and drops only numbered group prose before lexical matching. Missing or lower-ranked exact paths remain a larger bottleneck than model input length alone.",
+        "examples": [
+          "The French hand pallet truck and polypropylene stack crate become first-ranked.",
+          "The English battery optical smoke detector and one French switch lock lose the first position, so end-to-end evaluation is required.",
+          "The older French volume panel moves14→20/58 exact first-ranked; stratified moves10→14/71."
+        ],
+        "next_experiment": "Seal only the stronger XML candidate retrieval in a new experimental package over v0.4.17, preserving the original model conversation and guards. Freshly compare the full package on the two new native XML panels and the earlier French volume panel."
+      }
+    },
+    {
+      "round": 34,
+      "hypothesis": "The XML-specific lexical gains turn into higher exact class quality with the original guarded model decision policy.",
+      "status": "measured",
+      "started_at": "2026-11-20T12:35:08.337402+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4210487708915025,
+          "semantic_inferences": 130
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3793545205844566,
+          "semantic_inferences": 130
+        }
+      },
+      "panels": {
+        "french_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+          "label": "Blinded French XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 20,
+          "groups": 36,
+          "families": 15,
+          "branches": 9
+        },
+        "english_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+          "label": "Blinded English XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 35,
+          "families": 15,
+          "branches": 7
+        },
+        "french_volume_native": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776",
+          "label": "High-volume French DirtyInput families · independently authored provisional references",
+          "evidence_kind": "native provisional",
+          "unresolved": 11,
+          "groups": 72,
+          "families": 56,
+          "branches": 9
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T12:41:52.355623+00:00",
+      "panel_scores": {
+        "french_numbered_context_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 7,
+            "eligible": 16,
+            "eligible_classified": 7,
+            "correct": 3,
+            "shortlist_hits": 10,
+            "level1_correct": 7,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "needs_review": 9,
+            "group_weighted_exact": 0.1875
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.3125
+          }
+        },
+        "english_numbered_context_native": {
+          "reference": {
+            "cases": 17,
+            "needs_review": 7,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 4,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.26666666666666666
+          },
+          "challenger": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        },
+        "french_volume_native": {
+          "reference": {
+            "cases": 61,
+            "classified": 25,
+            "eligible": 58,
+            "eligible_classified": 25,
+            "correct": 17,
+            "shortlist_hits": 31,
+            "level1_correct": 22,
+            "level2_correct": 22,
+            "level3_correct": 21,
+            "needs_review": 36,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.29310344827586204
+          },
+          "challenger": {
+            "cases": 61,
+            "classified": 32,
+            "eligible": 58,
+            "eligible_classified": 32,
+            "correct": 22,
+            "shortlist_hits": 38,
+            "level1_correct": 28,
+            "level2_correct": 27,
+            "level3_correct": 25,
+            "needs_review": 29,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.3793103448275862
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2245345280,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.17-article-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.17-article-context-rc.1",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.18-xml-ranking-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.18-xml-ranking-rc.1",
+        "manifest_sha256": "01759b669671da416044484f4b50414a146d31d6058cbf83bd261451db8c05c9"
+      },
+      "finished_at": "2026-11-20T12:41:52.355587+00:00",
+      "reference": {
+        "release": "v0.4.17-article-context-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger": {
+        "release": "v0.4.18-xml-ranking-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "01759b669671da416044484f4b50414a146d31d6058cbf83bd261451db8c05c9"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 405.774,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-34.jsonl",
+        "sha256": "ba3c74577e5d47f6948031ee15c9480a13a0a73c69a2572ba519e413771db131"
+      },
+      "decision": "Retain the experimental XML package and test the independent French and TSV controls",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T12:42:39.997062+00:00",
+        "assessment": "R34 completed144 fresh pairs in405.774s MPS (21.29/min; 2.25GB RSS). Combined provisional exact 24→32/89 with ten gains and two losses, and eligible interpretation 42→53/89 issued. New French3→5/16, wrong issued4→6. New English4→5/15, both insufficient controls appropriately reviewed. Older French volume17→22/58, correct review3/3. No new groups compared with R32. Two exact losses are the English optical battery smoke detector and a French add-on rack. The three French native sets remain useful only as purposive reference evidence. Standalone 50 tests passed. Verify the next broader stratified set and the non-XML route before considering an overview update.",
+        "examples": [
+          "French polypropylene stacking crate and empty modular tool case become exact.",
+          "English tub and triple-lock carabiner become exact, while a previously exact smoke detector becomes review.",
+          "Older French Bermuda, polyester sweatshirt and descaler exact results outweigh one rack loss."
+        ],
+        "next_experiment": "Freshly pair the same sealed packages on the 95 independently sampled French stratified articles and the 92 Dutch archive articles. Check individual decisions as well as level-four exact, coverage and established review behavior."
       }
     }
   ]

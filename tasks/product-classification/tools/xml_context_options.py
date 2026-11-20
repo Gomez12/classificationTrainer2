@@ -2,7 +2,7 @@
 
 import json
 
-from xml_context_evidence import NUMBERED_SPECIFICATION, evidence_structure
+from xml_context_evidence import NUMBERED_SPECIFICATION, has_distinct_xml_article
 
 
 class XMLContextOptions:
@@ -15,9 +15,7 @@ class XMLContextOptions:
 
     def prepare(self, product):
         self.applied = False
-        source = product.source.rsplit("!", 1)[-1].casefold()
-        numbered, _, distinct, _ = evidence_structure(product.evidence)
-        self.eligible = bool(not product.reason and source.endswith(".xml") and numbered and distinct)
+        self.eligible = has_distinct_xml_article(product)
 
     def choose(self, conversation, count):
         if not self.eligible:
