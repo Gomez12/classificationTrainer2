@@ -10,7 +10,7 @@ from pathlib import Path
 from catalog_article_role_data import excluded_families
 from catalog_breadth_data import Catalog, COPY, LANGUAGES, ROOT, TASK
 from framework.datasets.registry import validate_split_groups
-from framework.methodology.state import digest, read_json, write_json
+from framework.methodology.state import digest, identifier, read_json, write_json
 
 
 STEM = "natural-product-evidence-v1"
@@ -19,7 +19,7 @@ SPLITS = ("development", "confirmation")
 FORMATS = {"json", "xml", "xlsx", "zip"}
 
 
-def records(catalog, authored, exclusions):
+def records(catalog, authored, exclusions, case_prefix="SYN-NATURAL-PRODUCT"):
     lookup = defaultdict(list)
     for leaf in catalog.leaves:
         lookup[leaf.rsplit("/", 1)[1]].append(leaf)
@@ -48,7 +48,7 @@ def records(catalog, authored, exclusions):
                 scenarios.append((unspecified, reason, {compatibility: catalog.nodes[leaf][language]}, None,
                                   "The compatible host is stated and the supplied product remains unknown."))
             for index, (title, text, traits, expected, reason) in enumerate(scenarios, base):
-                product_id = f"SYN-NATURAL-PRODUCT-{split.upper()}-{index:03}"
+                product_id = f"{case_prefix}-{split.upper()}-{index:03}"
                 evidence = {"name": title, "description": text, "attributes": traits}
                 encoded = json.dumps(evidence, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
                 produced[split].append({
@@ -69,6 +69,8 @@ def main():
     args.add_argument("--catalog", type=Path, required=True)
     args.add_argument("--output", type=Path, required=True)
     args.add_argument("--exclusions", type=Path)
+    args.add_argument("--authored", type=Path, default=SOURCE)
+    args.add_argument("--dataset-id", type=identifier, default=STEM)
     options = args.parse_args()
     catalog = Catalog(options.catalog)
     fingerprint = digest(options.catalog)
@@ -76,14 +78,15 @@ def main():
                  {"catalog_sha256": fingerprint, "families": sorted(excluded_families())})
     if inventory["catalog_sha256"] != fingerprint:
         raise ValueError("The family inventory belongs to a different catalog")
-    content = records(catalog, SOURCE, inventory["families"])
+    prefix = "SYN-NATURAL-PRODUCT" if options.dataset_id == STEM else f"SYN-{options.dataset_id.upper()}"
+    content = records(catalog, options.authored, inventory["families"], prefix)
     options.output.mkdir(parents=True, exist_ok=True)
-    snapshot = options.output / f"{STEM}-excluded-families.json"
+    snapshot = options.output / f"{options.dataset_id}-excluded-families.json"
     write_json(snapshot, inventory)
     for split, rows in content.items():
         if not rows:
             raise ValueError(f"The authored {split} split is empty")
-        destination = options.output / f"{STEM}-{split}.jsonl"
+        destination = options.output / f"{options.dataset_id}-{split}.jsonl"
         with destination.open("x", encoding="utf-8") as output:
             for row in rows:
                 output.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -94,7 +97,8 @@ def main():
             "branches": len({row["segment"] for row in rows}), "catalog_version": catalog.version,
             "catalog_sha256": fingerprint, "sha256": digest(destination),
             "exclusions_sha256": digest(snapshot),
-            "authored_source": {"path": SOURCE.relative_to(ROOT).as_posix(), "sha256": digest(SOURCE)},
+            "authored_source": {"path": options.authored.resolve().relative_to(ROOT).as_posix(),
+                                "sha256": digest(options.authored)},
             "generator": {"path": Path(__file__).relative_to(ROOT).as_posix(), "sha256": digest(Path(__file__))},
             "breakdown": {key: dict(Counter(row[key] for row in rows))
                           for key in ("format", "language", "segment", "evidence_case")},

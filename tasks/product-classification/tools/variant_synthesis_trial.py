@@ -86,9 +86,18 @@ def main():
     splits = getattr(corpus, "SPLITS", None) or tuple(corpus.QUOTAS)
     publish("Generating disjoint examples for " + ", ".join(splits))
     script = Path(corpus.__file__)
-    subprocess.run([sys.executable, "-B", str(script), "--catalog", str(catalog_source),
-                    "--output", str(output)], cwd=ROOT, check=True)
-    sets = {split: read_jsonl(output / f"{corpus.STEM}-{split}.jsonl") for split in splits}
+    command = [sys.executable, "-B", str(script), "--catalog", str(catalog_source), "--output", str(output)]
+    dataset_id = corpus.STEM
+    if authored := spec.get("authored_product_evidence"):
+        source = (TASK / authored["source"]).resolve()
+        if (corpus is not natural_product_evidence_data
+                or not source.is_relative_to(TASK / "experiments/candidates")
+                or digest(source) != authored["sha256"]):
+            raise ValueError("The supplied authored product corpus differs from its registered source")
+        dataset_id = identifier(authored["dataset_id"])
+        command.extend(("--authored", str(source), "--dataset-id", dataset_id))
+    subprocess.run(command, cwd=ROOT, check=True)
+    sets = {split: read_jsonl(output / f"{dataset_id}-{split}.jsonl") for split in splits}
     validate_split_groups(sets, lambda row: (row["group"], row["evidence_key"]))
     complete = True
     leaf_ids = set(catalog.leaves)
@@ -98,7 +107,7 @@ def main():
             if not available():
                 complete = False
                 break
-            path = output / f"{corpus.STEM}-{split}.jsonl"
+            path = output / f"{dataset_id}-{split}.jsonl"
             descriptor = read_json(path.with_suffix(".manifest.json"))
             if (descriptor["record_count"], descriptor["sha256"]) != (len(records), digest(path)):
                 raise ValueError("Synthetic artifact disagrees with its manifest")

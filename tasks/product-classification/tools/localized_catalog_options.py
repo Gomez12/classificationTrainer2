@@ -6,6 +6,20 @@ import json
 DISPLAY_LANGUAGES = {"fr": "french", "de": "german"}
 
 
+def original_paths(engine, product, options, count):
+    if engine.series_search is not None:
+        ranked = engine.series_search.retrieve_product(product, count)
+    else:
+        ranked = engine.search.retrieve(product.evidence, count, product.language)
+    if len(ranked) != count or len(options) != count:
+        raise ValueError("The option view requires the original candidate count")
+    paths = [leaf for leaf, _ in ranked]
+    for option, leaf in zip(options, paths, strict=True):
+        if option["dutch"] != engine.catalog.labels(leaf, "nl-NL")[1:]:
+            raise ValueError("The original candidate labels changed before presentation")
+    return paths
+
+
 class LocalizedCatalogOptions:
     def __init__(self, model):
         self.model = model
@@ -22,20 +36,12 @@ class LocalizedCatalogOptions:
             return self.model.choose(conversation, count)
 
         engine, product = self.classifier, self.product
-        if engine.series_search is not None:
-            ranked = engine.series_search.retrieve_product(product, count)
-        else:
-            ranked = engine.search.retrieve(product.evidence, count, product.language)
         message = conversation[-1]
         payload = json.loads(message["content"])
         options = payload["options"]
-        if len(ranked) != count or len(options) != count:
-            raise ValueError("The localized choice requires the original candidate count")
-
+        paths = original_paths(engine, product, options, count)
         field = DISPLAY_LANGUAGES[self.language]
-        for index, (option, (leaf, _)) in enumerate(zip(options, ranked, strict=True)):
-            if option["dutch"] != engine.catalog.labels(leaf, "nl-NL")[1:]:
-                raise ValueError("The candidate identity changed before localization")
+        for index, (option, leaf) in enumerate(zip(options, paths, strict=True)):
             localized = engine.catalog.labels(leaf, self.language)[1:]
             if all(localized):
                 options[index] = {"option": option["option"], field: localized, "english": option["english"]}

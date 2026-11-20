@@ -37,7 +37,8 @@ from native_review import read_native_review
 from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import ReviewShortlist
+from review_shortlist import AmbiguousReviewPair, ReviewShortlist
+from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
@@ -302,6 +303,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/localized_catalog_options.py", "tools/breadth_trial.py"))
     if policy.get("structured_evidence_options"):
         required.update(("tools/structured_evidence_options.py", "tools/breadth_trial.py"))
+    if policy.get("repeated_leaf_options"):
+        required.update(("tools/repeated_leaf_options.py", "tools/localized_catalog_options.py", "tools/breadth_trial.py"))
     if policy.get("trace_scores"):
         required.add("tools/scoring_trace.py")
     if policy.get("family_search"):
@@ -460,6 +463,10 @@ def main():
             if name in model_views:
                 raise ValueError("Structured evidence requires the original candidates")
             model_views[name] = StructuredEvidenceOptions(base_model)
+        if arm.get("repeated_leaf_options"):
+            if name in model_views:
+                raise ValueError("Repeated-leaf context requires the original candidate presentation")
+            model_views[name] = RepeatedLeafOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -502,12 +509,19 @@ def main():
         raise ValueError("Review rescue requires fresh, paired base and adapted calls with a positive margin")
     if cached:
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
+    reference_policy = spec.get("arm_policies", {}).get("reference", {})
+    scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    reuse_original_context = (isinstance(model_views.get("challenger"), RepeatedLeafOptions)
+                              and scope_policy == {**reference_policy, "repeated_leaf_options": True})
     review_shortlist = None
-    if spec.get("review_shortlist"):
+    if review_mode := spec.get("review_shortlist"):
         baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
         if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
-        review_shortlist = ReviewShortlist(classifier)
+        policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair}
+        if review_mode not in policies:
+            raise ValueError("Unknown shortlist review policy")
+        review_shortlist = policies[review_mode](classifier)
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
     all_paired = True
     with diagnostics.open("x", encoding="utf-8") as output:
@@ -535,7 +549,13 @@ def main():
                     raise ValueError("An expected label falls outside the pinned catalog")
                 original = reference_result = None
                 for method, (search, config, instructions, adapted, direct) in methods.items():
-                    saved = cached.get(suite, {}).get(row["id"]) if method == "reference" else None
+                    recorded = cached.get(suite, {}).get(row["id"])
+                    unchanged_context = (method == "challenger" and reuse_original_context and recorded
+                                         and not affects_candidates(classifier.catalog, recorded["candidates"]))
+                    saved = recorded if method == "reference" or unchanged_context else None
+                    if unchanged_context:
+                        current["unchanged_candidate_context_replays"] = current.get(
+                            "unchanged_candidate_context_replays", 0) + 1
                     rescue = rescue_margin is not None and method == "challenger"
                     if rescue and (original[0] != "needs_review" or not original[2]["candidates"]):
                         status, leaf, recorded_info = original
@@ -563,7 +583,7 @@ def main():
                         engine.model = model_views.get(method, base_model)
                         if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions)):
                             engine.model.prepare(product)
-                        if isinstance(engine.model, LocalizedCatalogOptions):
+                        if isinstance(engine.model, (LocalizedCatalogOptions, RepeatedLeafOptions)):
                             engine.model.prepare(engine, product)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None
@@ -590,6 +610,8 @@ def main():
                             info["localized_option_language"] = engine.model.applied
                         if isinstance(engine.model, StructuredEvidenceOptions) and info["model_seconds"] is not None:
                             info["structured_evidence"] = engine.model.applied
+                        if isinstance(engine.model, RepeatedLeafOptions) and info["model_seconds"] is not None:
+                            info["repeated_leaf_context"] = engine.model.applied
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -646,6 +668,7 @@ def main():
                         "xml_context_filtered": info.get("xml_context_filtered"),
                         "localized_option_language": info.get("localized_option_language"),
                         "structured_evidence": info.get("structured_evidence"),
+                        "repeated_leaf_context": info.get("repeated_leaf_context"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
