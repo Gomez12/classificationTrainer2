@@ -208,7 +208,8 @@
     "article_series_confirmation": "datasets/checkdata/goldensynthetic/catalog-article-series-v1-confirmation.manifest.json",
     "article_role_v2_training": "datasets/syntheticdata/catalog-article-role-v2-training.manifest.json",
     "article_role_v2_development": "datasets/checkdata/goldensynthetic/catalog-article-role-v2-development.manifest.json",
-    "article_role_v2_confirmation": "datasets/checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json"
+    "article_role_v2_confirmation": "datasets/checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json",
+    "article_role_curriculum": "datasets/syntheticdata/article-role-curriculum-v1-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -222,7 +223,8 @@
     "experiments/artifacts/lora-sold-item-query-v1-step288/manifest.json",
     "experiments/artifacts/lora-catalog-variant-roles-v1-step384/manifest.json",
     "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
-    "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json"
+    "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
+    "experiments/artifacts/lora-article-role-curriculum-v1-step192/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -494,7 +496,8 @@
     "checkdata/goldensynthetic/catalog-article-series-v1-confirmation.manifest.json": "68a6861f472f1b12dc3a92c2c2fc379872640d7bb3d21a3bc1d1236e65d79e64",
     "syntheticdata/catalog-article-role-v2-training.manifest.json": "c7545335bda38e746774abef3a7906832ca5d09002410804655d806a46368270",
     "checkdata/goldensynthetic/catalog-article-role-v2-development.manifest.json": "51bd28a22df8a7ada3666a6994e272b1d2549ae57de8d24c7a8fa8009fb1e43e",
-    "checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json": "4e82804a3c50f4f144dc3abddbc88d91b8005f340e84247a5dc738096b869692"
+    "checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json": "4e82804a3c50f4f144dc3abddbc88d91b8005f340e84247a5dc738096b869692",
+    "syntheticdata/article-role-curriculum-v1-train.manifest.json": "dfb9cd86639c198841f78b4b3a1fedf5ef8a34b40bf42fcbc873eb404b075263"
   },
   "task_history": [],
   "session_summary": {
@@ -792,6 +795,20 @@
       "independent_cli_smoke": "passed",
       "paired_package_comparison": "teacher-six-hour-20261120-13",
       "paired_package_records": 248
+    },
+    "v0.4.15-table-provenance-rc.1": {
+      "release_id": "v0.4.15-table-provenance-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.15-table-provenance-rc.1",
+      "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf",
+      "release_decision": "experiments/release-decisions/v0.4.15-table-provenance-rc.1.json",
+      "status": "experimental_table_provenance_verified",
+      "production_approved": false,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_table_provenance_candidate.py",
+      "builder_commit": "3ba6aab",
+      "portable_tests": "45 passed",
+      "ingestion_verification": "teacher-six-hour-20261120-15",
+      "verified_input_rows": 1476600
     }
   },
   "retained_experiment": {
@@ -1177,18 +1194,18 @@
     }
   },
   "latest_training": {
-    "session": "teacher-broad-20261119",
-    "run": 51,
+    "session": "teacher-six-hour-20261120",
+    "run": 18,
     "status": "measured",
-    "checkpoint": "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
-    "checkpoint_sha256": "b13f63cb52320d7785a3ba588d82fbc68f0bed1cdb81bd67c80e1406d47bfbd4",
-    "progress": "experiments/artifacts/lora-catalog-embedding-v1-step192/progress.json",
+    "checkpoint": "experiments/artifacts/lora-article-role-curriculum-v1-step192/manifest.json",
+    "checkpoint_sha256": "728a5183ce9da97e81bc9140369f17c36c8c2bf3bfc0a06979364bae04684e0a",
+    "progress": "experiments/artifacts/lora-article-role-curriculum-v1-step192/progress.json",
     "device": "mps",
     "steps": 192,
-    "training_dataset_sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
-    "objective": "catalog_embedding",
-    "runtime_seconds": 85.727,
-    "outcome": "Retained for experiments. The learned catalog ranking did not surpass the lexical or unadapted shortlist on native reviews."
+    "training_dataset_sha256": "836361df835ac82a08af5d7291a0c344d9de8136f27ff060d036c0c9198135e6",
+    "objective": "candidate_choice",
+    "runtime_seconds": 292.612,
+    "outcome": "Matched held-out evaluation in progress."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -1238,6 +1255,6 @@
     "evaluation": "experiments/evaluations/teacher-six-hour-20261120.json",
     "budget_seconds": 21600,
     "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-    "reviewed_runs": 16
+    "reviewed_runs": 18
   }
 }

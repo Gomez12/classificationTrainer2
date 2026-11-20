@@ -1,0 +1,53 @@
+{
+  "session": "teacher-six-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-six-hour-20261120-18",
+  "round": 18,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112052,
+  "hypothesis": "A small supervised update can learn which evidence identifies the sold role while retaining abstention for insufficient or unlisted classes, using the full sealed runtime prompt.",
+  "reference": {
+    "release": "v0.4.15-table-provenance-rc.1",
+    "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+  },
+  "bundle": "v0.4.15-table-provenance-rc.1",
+  "challenger": {
+    "adaptation": "rank-8 LoRA q/v in the final attention block",
+    "model": "Pinned LFM3-1.7B"
+  },
+  "training": {
+    "objective": "candidate_choice",
+    "dataset": "article-role-curriculum-v1-train.jsonl",
+    "steps": 192,
+    "seed": 2026112052,
+    "learning_rate": 0.00011,
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_series",
+    "natural_every": 3,
+    "sha256": "836361df835ac82a08af5d7291a0c344d9de8136f27ff060d036c0c9198135e6"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f3cc10cd93b0ed869a43efb2f33f1ce1eccbdfd43f217fa17e971360cf221d53",
+    "tools/train_adapter_trial.py": "d49c9ce1a770567f17408c636d853cefd299ffb177ca73e4942d9d21c4db5a42",
+    "tools/train.py": "7f18acee544bdfef74cd679b27c84f91d26828bee3c52de84dbdd8d5b5a20a7c",
+    "tools/build_article_role_curriculum.py": "fe2a3722f308dd5360b992d82d86176a2195590b0f587880fdb43c25313c00da",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "1d9d1e88d00df1c4f4c58630e30276d3f2cc3d67e7119694374d174a78b996c3",
+    "tools/title_retrieval.py": "f400bba260ad1ba78283489193bf77c46f52afcd49360459a97247c70e15e74f",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/article_series_policy.py": "cd64f16ab239fb43c53a9d5901dd723b6f8beeed6c1c1d8e239f73fc48e371fd",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/catalog_breadth_data.py": "384a7c8f8e5ffa1c86281f3a0e1515222e98746ea1b5a44c4e74cbd5f9fb688f"
+  }
+}

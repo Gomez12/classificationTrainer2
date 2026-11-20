@@ -2,10 +2,12 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+from importlib import import_module
 from pathlib import Path
 import random
 from collections import Counter
 import sys
+from tempfile import TemporaryDirectory
 from time import monotonic, perf_counter
 
 TASK = Path(__file__).resolve().parents[1]
@@ -51,7 +53,7 @@ def training_inventory(dataset):
     return rows, metadata
 
 
-def ranking_example(classifier, product, row, deployment_search, rng):
+def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages):
     search = deployment_search or classifier.search
     candidates = (search.retrieve(product.evidence, 8, product.language) if search
                   else classifier.catalog.retrieve(product.evidence, 6, True))
@@ -77,7 +79,7 @@ def ranking_example(classifier, product, row, deployment_search, rng):
     options = CHOICES[:len(model_paths)] + ABSTAIN
     correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
     purpose = "supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"
-    conversation = messages(classifier.instructions, product.evidence, classifier.catalog, model_paths)
+    conversation = render_messages(classifier.instructions, product.evidence, classifier.catalog, model_paths)
     return conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct), adjustments, purpose
 
 
@@ -94,6 +96,28 @@ def entailment_example(classifier, row, answer_tokens):
     return conversation, answer_tokens, 0 if supported else 1, None, row["contrast"]
 
 
+def sealed_runtime(args, rows):
+    from archive_trial import reader
+    from framework.release_management.releases import verify
+    from golden_inputs import supplier_products
+
+    manifest = verify(args.bundle)
+    if digest(args.bundle / "manifest.json") != args.bundle_sha256:
+        raise ValueError("The package differs from the selected training runtime")
+    package = "supervised_series_training_runtime"
+    parse_file = reader(args.bundle, package)
+    classifier = import_module(f"{package}.classifier").Classifier(args.bundle, args.model_dir,
+                                                                   args.device, method=args.retrieval)
+    if (classifier.manifest != manifest or not classifier.article_series_review
+            or classifier.method != "semantic-fusion"):
+        raise ValueError("Expected the sealed series release and its production search recipe")
+    with TemporaryDirectory(dir=args.output.parent) as folder:
+        products = supplier_products(rows, Path(folder), parse_file)
+    formatter = import_module(f"{package}.semantic").messages
+    search_type = import_module(f"{package}.article_series_policy").ArticleSeriesSearch
+    return classifier, products, formatter, search_type
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
@@ -101,6 +125,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--dataset", type=Path, default=TRAINING)
     parser.add_argument("--bundle", type=Path, default=BUNDLE)
+    parser.add_argument("--bundle-sha256")
     parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
     parser.add_argument("--adapter-path", type=Path, help="Resume from a saved adapter with a fresh optimizer")
     parser.add_argument("--policy", type=Path)
@@ -108,7 +133,7 @@ def main():
     parser.add_argument("--seed", type=int, default=14027)
     parser.add_argument("--learning-rate", type=float, default=0.00035)
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
-    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4"))
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
@@ -129,15 +154,26 @@ def main():
     rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
-    classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
+    packaged = args.deployment_search == "sealed_series"
+    products = None
+    formatter = messages
+    if packaged:
+        if not args.bundle_sha256 or args.policy:
+            parser.error("Sealed deployment search requires a pinned bundle and its original policy")
+        classifier, products, formatter, search_type = sealed_runtime(args, rows)
+    else:
+        classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
     if binary and (metadata["catalog_version"] != classifier.catalog.version
                    or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
         raise ValueError("Training pairs belong to a different official catalog")
     classifier.warm()
     model = classifier.model
     answer_tokens = tuple(token_ids(model.tokenizer, answer) for answer in ("Yes", "No")) if binary else None
-    deployment_search = (search_view(classifier.catalog, classifier.search, args.deployment_search)
-                         if args.deployment_search else None)
+    if packaged:
+        deployment_search = search_type(classifier.search)
+    else:
+        deployment_search = (search_view(classifier.catalog, classifier.search, args.deployment_search)
+                             if args.deployment_search else None)
     args.output.mkdir(parents=True, exist_ok=False)
     if args.adapter_path:
         base = PeftModel.from_pretrained(model.model, args.adapter_path, local_files_only=True, is_trainable=True)
@@ -177,9 +213,9 @@ def main():
         if binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         else:
-            product = normalized(row["input"], "synthetic-training", row["id"])
+            product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
-                classifier, product, row, deployment_search, rng
+                classifier, product, row, deployment_search, rng, formatter
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
@@ -205,6 +241,7 @@ def main():
             "training_records": len(rows), "retrieval": args.retrieval, "learning_rate": args.learning_rate,
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
+            "bundle_sha256": args.bundle_sha256,
         })
         print(event, flush=True)
 

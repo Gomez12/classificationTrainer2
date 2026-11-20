@@ -70,6 +70,9 @@ def training_inventory(state):
     if authored := dataset_manifest(state, "training_catalog_natural_roles_v2"):
         rows.append(("Catalog and natural product-role training v2", authored["records"],
                      f"Training split · {authored['authored_records']} additional authored examples"))
+    if curriculum := dataset_manifest(state, "article_role_curriculum"):
+        rows.append(("Article-role adaptation curriculum", curriculum["records"],
+                     f"Training split · {curriculum['groups']} groups after the overlap audit"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],

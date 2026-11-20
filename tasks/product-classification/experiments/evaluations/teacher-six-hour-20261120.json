@@ -2,10 +2,10 @@
   "session": "teacher-six-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher selected a source metadata provenance correction after the broader regression",
+  "phase": "Teacher reviewed the saved adapter and selected a matched weight-only evaluation",
   "started_at": "2026-11-20T08:33:09.084087+00:00",
   "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-  "updated_at": "2026-11-20T10:07:41.904023+00:00",
+  "updated_at": "2026-11-20T10:34:44.016650+00:00",
   "budget_seconds": 21600,
   "preparation": {
     "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
@@ -2516,6 +2516,454 @@
           "Archived Dutch ingestion previously emitted 220 unregistered primary tags derived from supplier property values such as Frans, Engels and Spaans."
         ],
         "next_experiment": "Validate a parser-only package that isolates dynamic product property names from canonical metadata and format fields. Rerun both complete physical table streams and require their identifier and locator fingerprints to match."
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "Treating dynamic supplier cells as product properties prevents them from claiming source identity or article language while preserving the full Dutch archived and ordinary Bär article streams.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:07:46.892547+00:00",
+      "metrics": {},
+      "ingestion": {
+        "Dump-dutch-webshop.txt.zip": {
+          "expected": 1441895,
+          "target": 1441895,
+          "base_identified": 1441895,
+          "streamed": 1441895,
+          "identified": 1441895,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+          "base_reasons": {},
+          "seconds": 149.51517966692336,
+          "unique_product_ids": 1372256,
+          "languages": {
+            "und": 795034,
+            "nl": 646518,
+            "en": 293,
+            "de": 43,
+            "fr": 7
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "c0f1b00c839cae387f8401338447cce08a530d596753e8ff5f69ef014c9a4471"
+        },
+        "Bär.txt": {
+          "expected": 34705,
+          "target": 34705,
+          "base_identified": 34705,
+          "streamed": 34705,
+          "identified": 34705,
+          "sampled": 0,
+          "errors": 0,
+          "missing_evidence": 0,
+          "complete": true,
+          "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+          "base_reasons": {},
+          "seconds": 5.736956916982308,
+          "unique_product_ids": 34705,
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "errors_by_reason": {},
+          "identifier_stream_sha256": "7be66b9e7d121ca77cff653b169262ca31d208e42684e66692a1dede62a065be"
+        }
+      },
+      "device": "cpu",
+      "phase": "Saved the paired native reader comparison",
+      "updated_at": "2026-11-20T10:12:58.836300+00:00",
+      "peak_process_rss_bytes": 260358144,
+      "standalone_bundle": {
+        "release_id": "v0.4.15-table-provenance-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf",
+        "portable_tests": "passed"
+      },
+      "finished_at": "2026-11-20T10:12:58.836295+00:00",
+      "reference": {
+        "release": "v0.4.14-article-series-rc.1",
+        "manifest_sha256": "758f33fb2d1348ac6739ea8cd027d1723a6c9bca00148d76e0f6b14c3e6fd359"
+      },
+      "challenger": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 312.116,
+      "journal_status": "completed",
+      "decision": "Retain the table metadata correction and broaden the independent role data",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:14:04.878957+00:00",
+        "assessment": "R15 completed both supplier-table streams in 312.116 seconds on CPU at 260 MB peak RSS. Both the 1,441,895 archived Dutch records and 34,705 ordinary Bär records have exact identifier and physical locator fingerprints matching R01, with zero ingestion errors. The corrected reader emitted only und, nl, en, de and fr for the Dutch archive; the 220 metadata-derived unregistered forms disappeared. Two new tests independently demonstrate the defect with product language, supplier and identifier aliases. Runtime and model digests confirm a parser-only change. No new families or paired semantic outputs. The latest 129 eligible French records surface the exact leaf for just 65 and classify 24 correctly. Broaden product-role data instead of reinforcing a single format or material sibling corpus.",
+        "examples": [
+          "A French language property describes the article itself. The new parser keeps that value in evidence without assigning the description language.",
+          "Dynamic aliases such as Article Id and Vendor ID cannot fill unprovided physical identifiers.",
+          "The new role corpus targets co-mentioned neighboring catalog roles across a broad set of independent branches."
+        ],
+        "next_experiment": "Create family-disjoint training, development and frozen confirmation data that contrasts distinct sold article roles, varies which fields carry trustworthy state, and exercises explicit cases with the article identity unknown."
+      }
+    },
+    {
+      "round": 16,
+      "hypothesis": "Distinct role pairs sampled from neighboring catalog families can add meaningful breadth beyond material variants while preserving label and parser validity.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:15:15.847684+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "synthetic_inventory": {
+        "training": {
+          "records": 203,
+          "positives": 174,
+          "groups": 87,
+          "families": 174,
+          "branches": 17,
+          "formats": {
+            "zip": 27,
+            "xml": 87,
+            "json": 74,
+            "xlsx": 15
+          },
+          "languages": {
+            "nl-NL": 82,
+            "en": 42,
+            "fr": 39,
+            "de": 40
+          },
+          "verified_parsing": 203,
+          "path": ".artifacts/teacher-six-hour-20261120/variant-corpus-16/catalog-article-role-v2-training.jsonl",
+          "sha256": "bb52f0a467a4a4196a520713d070a10455c80f66eb2a98ea6cdc3119d32d23f2",
+          "manifest_sha256": "c7545335bda38e746774abef3a7906832ca5d09002410804655d806a46368270"
+        },
+        "development": {
+          "records": 70,
+          "positives": 60,
+          "groups": 30,
+          "families": 60,
+          "branches": 16,
+          "formats": {
+            "json": 25,
+            "xml": 29,
+            "zip": 11,
+            "xlsx": 5
+          },
+          "languages": {
+            "nl-NL": 28,
+            "en": 14,
+            "fr": 14,
+            "de": 14
+          },
+          "verified_parsing": 70,
+          "path": ".artifacts/teacher-six-hour-20261120/variant-corpus-16/catalog-article-role-v2-development.jsonl",
+          "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+          "manifest_sha256": "51bd28a22df8a7ada3666a6994e272b1d2549ae57de8d24c7a8fa8009fb1e43e"
+        },
+        "confirmation": {
+          "records": 98,
+          "positives": 84,
+          "groups": 42,
+          "families": 84,
+          "branches": 16,
+          "formats": {
+            "json": 40,
+            "xlsx": 11,
+            "xml": 33,
+            "zip": 14
+          },
+          "languages": {
+            "nl-NL": 40,
+            "en": 21,
+            "fr": 17,
+            "de": 20
+          },
+          "verified_parsing": 98,
+          "path": ".artifacts/teacher-six-hour-20261120/variant-corpus-16/catalog-article-role-v2-confirmation.jsonl",
+          "sha256": "ad57e0e8a406aa50116529023247570b277e1b06bf6ce68708ab8082238d2895",
+          "manifest_sha256": "4e82804a3c50f4f144dc3abddbc88d91b8005f340e84247a5dc738096b869692"
+        }
+      },
+      "phase": "Saved synthetic coverage and parser checks for Teacher review",
+      "updated_at": "2026-11-20T10:15:16.754004+00:00",
+      "peak_process_rss_bytes": 96518144,
+      "finished_at": "2026-11-20T10:15:16.753987+00:00",
+      "reference": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "challenger": {
+        "dataset": "catalog-article-role-v2",
+        "model": "No weight updates in this run"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1.199,
+      "journal_status": "completed",
+      "decision": "Compare the effect of article-only semantic evidence on the verified development sets",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:17:12.712261+00:00",
+        "assessment": "The CPU generation run completed in 1.199s at 96.5 MB peak RSS. It added 371 verified parser records over 159 independent paired groups and 318 distinct catalog families in 17 branches and four languages. Split counts: 203/87 groups training, 70/30 development and 98/42 frozen confirmation. All original example identifiers were preserved in their serialized input format. Teacher spot-checked eight spread examples per split and reviewed official leaf evidence, including plastic insulating ring versus combination ring, container wheel lock versus swivel wheel, and two unknown delivery contexts. This controlled corpus deliberately identifies examples by explicit fields. Natural input still needs paired evidence.",
+        "examples": [
+          "A trolley for a bulk bag is the delivered item while a sided pallet appears in the comparison photo.",
+          "A delivery description can identify the swivel wheel even when the title is a generic stocking label.",
+          "The catalog series may show both possible supplies without resolving which appears on the order."
+        ],
+        "next_experiment": "Retain the same sealed classifier, exact candidate list, instructions and model revision. Compare original evidence with masked explicit surrounding series and reference fields only for records with article-specific evidence. Use untouched role development plus the first Dutch sample and the earlier French volume panel."
+      }
+    },
+    {
+      "round": 17,
+      "hypothesis": "An original LFM3 choice on the same shortlisted paths is more reliable when explicit adjacent series and reference fields are omitted from semantic scoring for well-formed article records.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:17:24.090023+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4371032499475405,
+          "semantic_inferences": 197
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2017723540775478,
+          "semantic_inferences": 197
+        }
+      },
+      "panels": {
+        "article_role_development": {
+          "target": 70,
+          "paired": 70,
+          "dataset_sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+          "label": "Previously unscored article/adjacent-role development over 16 catalog branches",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 30,
+          "families": 60,
+          "branches": 16
+        },
+        "dutch_native_first": {
+          "target": 74,
+          "paired": 74,
+          "dataset_sha256": "f5f2750812346ea35515bfdda1e308046e7d342f52a121bca4560e76dffc4418",
+          "label": "Blinded Dutch supplier table across ten catalog branches",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 74,
+          "families": 47,
+          "branches": 10
+        },
+        "french_volume_native": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776",
+          "label": "High-volume French DirtyInput families · independently authored provisional references",
+          "evidence_kind": "native provisional",
+          "unresolved": 11,
+          "groups": 72,
+          "families": 56,
+          "branches": 9
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T10:27:04.191150+00:00",
+      "panel_scores": {
+        "article_role_development": {
+          "reference": {
+            "cases": 70,
+            "needs_review": 22,
+            "eligible": 60,
+            "eligible_classified": 44,
+            "correct": 40,
+            "shortlist_hits": 52,
+            "level1_correct": 43,
+            "level2_correct": 43,
+            "level3_correct": 40,
+            "classified": 48,
+            "ambiguous": 10,
+            "appropriate_abstentions": 6,
+            "group_weighted_exact": 0.6666666666666666
+          },
+          "challenger": {
+            "cases": 70,
+            "classified": 55,
+            "eligible": 60,
+            "eligible_classified": 50,
+            "correct": 45,
+            "shortlist_hits": 52,
+            "level1_correct": 50,
+            "level2_correct": 50,
+            "level3_correct": 45,
+            "needs_review": 15,
+            "ambiguous": 10,
+            "appropriate_abstentions": 5,
+            "group_weighted_exact": 0.75
+          }
+        },
+        "dutch_native_first": {
+          "reference": {
+            "cases": 51,
+            "classified": 22,
+            "eligible": 48,
+            "eligible_classified": 22,
+            "correct": 14,
+            "shortlist_hits": 30,
+            "level1_correct": 18,
+            "level2_correct": 18,
+            "level3_correct": 17,
+            "needs_review": 29,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2916666666666667
+          },
+          "challenger": {
+            "cases": 51,
+            "classified": 27,
+            "eligible": 48,
+            "eligible_classified": 27,
+            "correct": 17,
+            "shortlist_hits": 30,
+            "level1_correct": 23,
+            "level2_correct": 23,
+            "level3_correct": 21,
+            "needs_review": 24,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.3541666666666667
+          }
+        },
+        "french_volume_native": {
+          "reference": {
+            "cases": 61,
+            "classified": 25,
+            "eligible": 58,
+            "eligible_classified": 25,
+            "correct": 17,
+            "shortlist_hits": 31,
+            "level1_correct": 22,
+            "level2_correct": 22,
+            "level3_correct": 21,
+            "needs_review": 36,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.29310344827586204
+          },
+          "challenger": {
+            "cases": 61,
+            "classified": 25,
+            "eligible": 58,
+            "eligible_classified": 25,
+            "correct": 17,
+            "shortlist_hits": 31,
+            "level1_correct": 22,
+            "level2_correct": 22,
+            "level3_correct": 21,
+            "needs_review": 36,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.29310344827586204
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2014232576,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.15-table-provenance-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "finished_at": "2026-11-20T10:27:04.191141+00:00",
+      "reference": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "challenger": {
+        "policy": "article_context_options",
+        "model": "Unchanged pinned LFM3"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 581.639,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-17.jsonl",
+        "sha256": "fd0b4238825f4b81d29169413cfbf340ac9088e995caeb68905e87fda5fb7df9"
+      },
+      "decision": "Preserve the masking probe and train a bounded adapter without deleting evidence",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:27:52.733880+00:00",
+        "assessment": "R17 completed 216 fresh pairs in 581.639 seconds on MPS at 22.28 pairs/min and 2.01 GB peak RSS. All paths in all shortlists matched. New synthetic development is 40→45/60 exact with 6→5/10 appropriate reviews. The exposed Dutch panel is 14→17/48 exact, coverage 22→27/48 and appropriate review 3/3 unchanged. The 72 French records had no scoped filtering and identical statuses and classes. There are eight exact gains and zero exact losses, one synthetic review regression, five changed issues on unresolved native records, and two new wrong leaf decisions on provisionally labeled native records. Median latency 1.437→1.202 seconds. This run measures 30 new synthetic groups and 60 families. Pilot a small adapter that sees explicit article and context differences together with unanswered cases.",
+        "examples": [
+          "The fixed candidate list recovers cable wheel, face mill and butyl tape for structured supply rows.",
+          "Removing context incorrectly issued a clamping tool set on an unresolved synthetic order.",
+          "Dutch D4 structural adhesive, primer and tarpaulin are new exact matches; a 3/4-inch socket changed from review to a wrong 1/4-inch candidate."
+        ],
+        "next_experiment": "Train a new 192-update rank-8 LoRA from pinned unadapted LFM3-1.7B. Train on isolated synthetic adjacent roles, article-series variants and prior authored natural cases after a fresh family leakage audit. Use the same current package readers, candidate ranking and complete evidence."
+      }
+    },
+    {
+      "round": 18,
+      "hypothesis": "A small supervised update can learn which evidence identifies the sold role while retaining abstention for insufficient or unlisted classes, using the full sealed runtime prompt.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:29:06.203712+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-20T10:33:58.651192+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 192,
+        "completed": 192,
+        "first_loss": 2.7656617164611816,
+        "last_loss": 3.5269510746002197,
+        "records": 436,
+        "parameters": 53248,
+        "targets": {
+          "missing_expected": 50,
+          "authored": 64,
+          "supported": 112,
+          "insufficient": 30
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-six-hour-20261120/adapter-18/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "631c919dfa11b689914f3d79ea7f02e86637d11224d4553cfa302dea78b32ed9"
+        },
+        "dataset_sha256": "836361df835ac82a08af5d7291a0c344d9de8136f27ff060d036c0c9198135e6",
+        "steps": 192
+      },
+      "finished_at": "2026-11-20T10:33:58.651171+00:00",
+      "peak_process_rss_bytes": 2124972032,
+      "reference": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "challenger": {
+        "adaptation": "rank-8 LoRA q/v in the final attention block",
+        "model": "Pinned LFM3-1.7B"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 292.612,
+      "journal_status": "completed",
+      "decision": "Measure the trained checkpoint on the same development and native regression panels",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:34:44.016328+00:00",
+        "assessment": "R18 completed all 192 actual optimizer updates on MPS in 292.612 seconds at 39.37 updates/min and 2.12 GB peak RSS. The current sealed parser prepared a 436-example training inventory over 276 groups; five records were excluded by the protected-reference audit and 69 older records lacked a compatible serialized format. Training used 112 supported option choices, 50 missing-leaf choices and 30 intrinsically insufficient examples, 64 independently authored among them. The four adapter tensors were verified and the B weights are nonzero. First/last 24 median loss 1.857→1.112 and mean 1.578→2.053; examples differ and this establishes no held-out improvement. No new evaluation groups or inference pairs in this fitting run.",
+        "examples": [
+          "The curriculum combines 124 scrutinized prior authored records, 109 article-series variants and 203 adjacent-role rows.",
+          "When the correct leaf is absent in the deployment shortlist the supervised target is abstention.",
+          "All model weight choices for R19 are separate from the R17 evidence masking."
+        ],
+        "next_experiment": "Run the same 216 development and provisional native comparisons with fresh full-text calls under the unadapted and 192-step model variants. Hold the same classifier path and shortlists to isolate the LoRA effect."
       }
     }
   ]

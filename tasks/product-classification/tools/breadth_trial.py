@@ -15,6 +15,7 @@ from time import monotonic
 
 from archive_trial import reader
 from adapter_trials import load_adapter
+from article_context_options import ArticleContextOptions
 from article_field_retrieval import ARTICLE_FIELD_MODES
 from article_series_policy import SEARCH_MODE, ArticleSeriesReview
 from binary_options import BinaryOptions
@@ -254,6 +255,9 @@ def recorded_predictions(spec, bundle_sha256, device):
                          "tools/technical_retrieval.py", "tools/breadth_trial.py"))
     if policy.get("scoped_evidence_options"):
         required.update(("tools/scoped_evidence_options.py", "tools/product_names.py", "tools/breadth_trial.py"))
+    if policy.get("article_context_options"):
+        required.update(("tools/article_context_options.py", "tools/article_field_retrieval.py",
+                         "tools/catalog_retrieval.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if policy.get("permutation_options"):
@@ -400,6 +404,10 @@ def main():
             if name in model_views:
                 raise ValueError("Grouped evidence requires the original shortlist presentation")
             model_views[name] = ScopedEvidenceOptions(base_model)
+        if arm.get("article_context_options"):
+            if name in model_views:
+                raise ValueError("Article context filtering requires the original shortlist presentation")
+            model_views[name] = ArticleContextOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -501,6 +509,8 @@ def main():
                             info["binary_scores"] = engine.model.last
                         if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
                             info["score_trace"] = engine.model.last
+                        if isinstance(engine.model, ArticleContextOptions) and info["model_seconds"] is not None:
+                            info["article_context_filtered"] = engine.model.applied
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -550,6 +560,7 @@ def main():
                         "review_recovered": info.get("review_recovered", False),
                         "review_rescue": info.get("review_rescue"),
                         "second_stage": info.get("second_stage"),
+                        "article_context_filtered": info.get("article_context_filtered"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
