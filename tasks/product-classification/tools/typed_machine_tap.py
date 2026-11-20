@@ -14,13 +14,14 @@ OTHER_ARTICLE = re.compile(
     r"(?:tap|taraud)\s+(?:holder|chuck|adapter|set|kit|guide)|set of|jeu de tarauds|"
     r"machinetapset|tappenset|gewindebohrersatz|handtap\w*|hand[- ]taps?|handgewindebohrer|"
     r"tarauds?\s+(?:manuel\w*|à main)|compatible|compatibel|kompatibel|spare part|pièce de rechange|"
-    r"porte[- ]tarauds?|taphouder|gewindebohrerhalter)\b", re.I,
+    r"porte[- ]tarauds?|taphouder|gewindebohrerhalter|eindsnijder|tarauds?\s+finisseurs?|finishing tap)\b", re.I,
 )
 HOLES = {
-    "blind": re.compile(r"\b(?:blind(?:e)?(?: gaten| holes?)|trous? aveugles?|sackloch\w*)\b", re.I),
+    "blind": re.compile(r"\b(?:blind(?:e)?(?: gaten| holes?)|trous? (?:aveugles?|borgnes?)|sackloch\w*)\b", re.I),
     "through": re.compile(r"\b(?:doorlopende(?: gaten)?|through[- ]holes?|trous? (?:débouchants?|traversants?)|"
                           r"durchgangs(?:loch|löcher)\w*)\b", re.I),
 }
+EXECUTION_HOLES = {"aveugle": "blind", "borgne": "blind", "traversant": "through", "débouchant": "through"}
 BOTH_HOLES = re.compile(
     r"\b(?:blind\s+(?:and|&)\s+through[- ]holes?|through\s+(?:and|&)\s+blind holes?|"
     r"trous?\s+(?:aveugles?\s+et\s+(?:débouchants?|traversants?)|"
@@ -47,7 +48,10 @@ FINE = re.compile(r"\b(?:mf|m[ée]tri(?:sch\w*|que\w*|c\w*)\s+(?:fijn|fin\w*|fei
                   r"metrisches feingewinde)\b", re.I)
 TRAPEZOIDAL = re.compile(r"\b(?:trapezoidal|trapezium|trapézoïdale?|trapezgewinde)\b", re.I)
 G_DESIGNATION = re.compile(r"\bg\s*\(\s*bsp\s*\)", re.I)
+G_FRACTION = re.compile(r"\bg\s+[0-9]{1,2}\s*/\s*[0-9]{1,2}\b", re.I)
 G_SIZE = re.compile(r"g\s*\d", re.I)
+VARIANT_MENU = re.compile(r"\b(?:disponible en|available as|verkrijgbaar in|verfügbar als)\b", re.I)
+VARIANT_NUMBER = re.compile(r"\b(?:no\.?|n[°º])\s*(\d{1,2})\b", re.I)
 ACRONYMS = {
     "ba": "ba", "bsc": "bsc (rijwieldraad)", "bsf": "bsf", "bsp": "bsp (gasdraad)",
     "bspp": "rp (bspp)", "bspt": "bspt (conische gasdraad)", "bsw": "bsw (whitworth)",
@@ -71,6 +75,8 @@ def typed_holes(fields):
             if NEGATED_HOLE.search(value) or UNCERTAIN_HOLE.search(value):
                 return set()
             yes.update(hole_types(value))
+        elif name in {"exécution", "execution"} and value in EXECUTION_HOLES:
+            yes.add(EXECUTION_HOLES[value])
         elif value in YES | NO and SUITABILITY.search(name):
             (yes if value in YES else no).update(hole_types(name))
     return yes if yes.isdisjoint(no) else set()
@@ -78,7 +84,7 @@ def typed_holes(fields):
 
 def thread_types(value):
     found = {ACRONYMS[match.group().lower()] for match in ACRONYM_PATTERN.finditer(value)}
-    if G_DESIGNATION.search(value) or value == "g":
+    if G_DESIGNATION.search(value) or G_FRACTION.search(value) or value == "g":
         found.discard("bsp (gasdraad)")
         found.add("g")
     if TRAPEZOIDAL.search(value):
@@ -88,6 +94,13 @@ def thread_types(value):
     elif value == "m" or METRIC.search(value):
         found.add("metrisch")
     return found
+
+
+def presents_multiple_variants(fields):
+    return any(
+        VARIANT_MENU.search(value) and len(set(VARIANT_NUMBER.findall(value))) > 1
+        for name, value in fields if name in DESCRIPTION_FIELDS or name.startswith("specification ")
+    )
 
 
 class TypedMachineTap:
@@ -112,6 +125,7 @@ class TypedMachineTap:
         role_evidence = [*sold, *(value for name, value in fields if name in ROLE_FIELDS)]
         if (not any(ROLE.search(value) for value in sold)
                 or any(OTHER_ARTICLE.search(value) for value in role_evidence)
+                or presents_multiple_variants(fields)
                 or self.guard.choose(product)):
             return None
         holes = typed_holes(fields)
@@ -129,6 +143,8 @@ class TypedMachineTap:
         if any(G_SIZE.match(value) for name, value in fields if name in THREAD_SIZE_FIELDS):
             declared_thread.discard("bsp (gasdraad)")
             declared_thread.add("g")
+        elif declared_thread == {"bsp (gasdraad)"} and sold_thread == {"g"}:
+            declared_thread = sold_thread.copy()
         if left:
             declared_thread = {family + " links" for family in declared_thread}
             sold_thread = {family + " links" for family in sold_thread}
