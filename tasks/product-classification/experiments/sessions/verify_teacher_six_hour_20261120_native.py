@@ -1,5 +1,6 @@
-"""Publish the matched native evidence for the archived-table and series packages."""
+"""Publish matched native evidence spanning the earlier and recent supplier packages."""
 
+import argparse
 from collections import Counter, defaultdict
 import gzip
 import json
@@ -11,9 +12,18 @@ from framework.methodology.state import ROOT, digest, read_json, write_json
 TASK = Path(__file__).resolve().parents[2]
 EXPERIMENTS = TASK / "experiments"
 SESSION = "teacher-six-hour-20261120"
-PANELS = {
-    13: ("dutch_table_frozen_native",),
-    14: ("french_volume_native", "french_stratified_native", "english_archive_native", "makita_wide_native"),
+EARLIER_PANELS = ("french_volume_native", "french_stratified_native", "english_archive_native", "makita_wide_native")
+COMPARISONS = {
+    "article-series": {
+        "panels": {13: ("dutch_table_frozen_native",), 14: EARLIER_PANELS},
+        "output": f"{SESSION}-matched-native.json",
+        "previous": "teacher-broad-20261119-matched-bridge.json",
+    },
+    "article-context": {
+        "panels": {27: ("dutch_table_frozen_native",), 28: EARLIER_PANELS},
+        "output": f"{SESSION}-matched-article-context.json",
+        "previous": f"{SESSION}-matched-native.json",
+    },
 }
 ARMS = ("reference", "challenger")
 CONTEXT = ("catalog_version", "models", "configuration_version", "python_hash_seed", "arm_policies", "implementations")
@@ -51,10 +61,15 @@ def panel_counts(rows, catalog):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--comparison", choices=COMPARISONS, default="article-series")
+    args = parser.parse_args()
+    profile = COMPARISONS[args.comparison]
+    required = profile["panels"]
     evaluation = read_json(EXPERIMENTS / "evaluations" / f"{SESSION}.json")
-    runs = {run["round"]: run for run in evaluation["rounds"] if run["round"] in PANELS}
-    configs = {number: read_json(EXPERIMENTS / "configs" / f"{SESSION}-{number:02}.json") for number in PANELS}
-    earlier, later = sorted(PANELS)
+    runs = {run["round"]: run for run in evaluation["rounds"] if run["round"] in required}
+    configs = {number: read_json(EXPERIMENTS / "configs" / f"{SESSION}-{number:02}.json") for number in required}
+    earlier, later = sorted(required)
     baseline, candidate = (runs[earlier][field] for field in ("standalone_bundle", "challenger_bundle"))
     require(all(configs[earlier][key] == configs[later][key] for key in CONTEXT), "Paired experiment settings differ")
     for arm, artifact in zip(ARMS, (baseline, candidate)):
@@ -66,9 +81,9 @@ def main():
 
     panels = {}
     groups_seen = set()
-    for number, names in PANELS.items():
+    for number, names in required.items():
         run = runs[number]
-        require(run["status"] == "measured" and run["device"] == "mps" and run.get("teacher_review"),
+        require(run["status"] in {"measured", "partial"} and run["device"] == "mps" and run.get("teacher_review"),
                 f"Run {number} needs a completed Teacher review")
         require((run["standalone_bundle"], run["challenger_bundle"]) == (baseline, candidate),
                 f"Run {number} used a different package")
@@ -113,16 +128,18 @@ def main():
                 "source_sha256": review["source_sha256"],
                 "label": panel["label"],
             }
+            if run["status"] == "partial":
+                panels[suite]["source_run_status"] = "Native panel complete within a partially measured run"
     totals = {
         arm: {field: sum(result[arm][field] for result in panels.values()) for field in FIELDS}
         for arm in ARMS
     }
-    location = EXPERIMENTS / "evaluations" / f"{SESSION}-matched-native.json"
+    location = EXPERIMENTS / "evaluations" / profile["output"]
     write_json(location, {
         "session": SESSION,
         "evidence": "Matched supplier article groups with provisional Teacher references",
         "reference": baseline, "challenger": candidate, "panels": panels, "totals": totals,
-        "previous_comparison": "experiments/evaluations/teacher-broad-20261119-matched-bridge.json",
+        "previous_comparison": f"experiments/evaluations/{profile['previous']}",
         "diagnostics_by_run": {str(number): run["diagnostics"] for number, run in runs.items()},
         "method": [
             "Both sealed packages produced fresh predictions for the same article in every pair.",

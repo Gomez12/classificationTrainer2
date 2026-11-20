@@ -1,0 +1,195 @@
+{
+  "id": "v0.4.17-article-context-rc.1",
+  "status": "experimental_guarded_article_context_verified",
+  "production_approved": false,
+  "decision": "Retain the independently sealed article-context package for measured series and article roles.",
+  "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e",
+  "artifact_path": ".artifacts/releases/product-classification/v0.4.17-article-context-rc.1",
+  "builder": "tools/build_article_context_candidate.py",
+  "builder_commit": "ee363df",
+  "base_release": "v0.4.15-table-provenance-rc.1",
+  "base_manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "evaluation": "experiments/evaluations/teacher-six-hour-20261120.json",
+  "runs": [
+    "teacher-six-hour-20261120-25",
+    "teacher-six-hour-20261120-26",
+    "teacher-six-hour-20261120-27"
+  ],
+  "portable_tests": {
+    "passed": 48
+  },
+  "independent_cli_smoke": {
+    "passed": true,
+    "verified_at": "2026-11-20T11:40:15.048760+00:00",
+    "elapsed_seconds": 15.479,
+    "requested_device": "mps",
+    "release_id": "v0.4.17-article-context-rc.1",
+    "input_sha256": "d00791e1d16878b4bee283ba7bd71d74c33bae7cf7c3bedf1e50e953044e1d07",
+    "output_sha256": "73f0eedc570571fcd9b3a911a337917797236f511610125b49cccf8c7ec814aa",
+    "schemas_validated": 5,
+    "statuses": [
+      "classified",
+      "needs_review",
+      "needs_review",
+      "invalid_input",
+      "classified"
+    ],
+    "reasons": [
+      null,
+      "insufficient_information",
+      "ambiguous_product",
+      "missing_product_id",
+      null
+    ],
+    "exact_level4": [
+      "1726",
+      "366508"
+    ],
+    "source_locators": [
+      "$[0]",
+      "$[1]",
+      "$[2]",
+      "$[3]",
+      "$[4]"
+    ]
+  },
+  "paired_package_records": 235,
+  "paired_runtime_seconds": 600.208,
+  "paired_quality": {
+    "article_role_confirmation": {
+      "reference": {
+        "cases": 98,
+        "classified": 74,
+        "ambiguous": 14,
+        "appropriate_abstentions": 2,
+        "needs_review": 24,
+        "eligible": 84,
+        "eligible_classified": 62,
+        "correct": 56,
+        "shortlist_hits": 74,
+        "level1_correct": 60,
+        "level2_correct": 60,
+        "level3_correct": 56,
+        "group_weighted_exact": 0.6666666666666666
+      },
+      "challenger": {
+        "cases": 98,
+        "needs_review": 22,
+        "ambiguous": 14,
+        "appropriate_abstentions": 13,
+        "classified": 76,
+        "eligible": 84,
+        "eligible_classified": 75,
+        "correct": 64,
+        "shortlist_hits": 74,
+        "level1_correct": 70,
+        "level2_correct": 70,
+        "level3_correct": 64,
+        "group_weighted_exact": 0.7619047619047619
+      }
+    },
+    "dutch_table_frozen_native": {
+      "reference": {
+        "cases": 54,
+        "classified": 30,
+        "eligible": 52,
+        "eligible_classified": 29,
+        "correct": 20,
+        "shortlist_hits": 37,
+        "level1_correct": 25,
+        "level2_correct": 24,
+        "level3_correct": 21,
+        "needs_review": 24,
+        "ambiguous": 2,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.38461538461538464
+      },
+      "challenger": {
+        "cases": 54,
+        "classified": 35,
+        "eligible": 52,
+        "eligible_classified": 34,
+        "correct": 23,
+        "shortlist_hits": 37,
+        "level1_correct": 28,
+        "level2_correct": 27,
+        "level3_correct": 25,
+        "needs_review": 19,
+        "ambiguous": 2,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.4423076923076923
+      }
+    },
+    "article_series_frozen_confirmation": {
+      "reference": {
+        "cases": 45,
+        "needs_review": 10,
+        "ambiguous": 8,
+        "appropriate_abstentions": 5,
+        "classified": 35,
+        "eligible": 37,
+        "eligible_classified": 32,
+        "correct": 32,
+        "shortlist_hits": 37,
+        "level1_correct": 32,
+        "level2_correct": 32,
+        "level3_correct": 32,
+        "group_weighted_exact": 0.8648648648648649
+      },
+      "challenger": {
+        "cases": 45,
+        "needs_review": 9,
+        "ambiguous": 8,
+        "appropriate_abstentions": 7,
+        "classified": 36,
+        "eligible": 37,
+        "eligible_classified": 35,
+        "correct": 34,
+        "shortlist_hits": 37,
+        "level1_correct": 35,
+        "level2_correct": 34,
+        "level3_correct": 34,
+        "group_weighted_exact": 0.918918918918919
+      }
+    }
+  },
+  "limitations": [
+    "Native labels are provisional. The data measure the sampled reference scope.",
+    "The Dutch conductive-fibre T-shirt becomes a review. Eligible wrong classifications rise by two on that Dutch panel.",
+    "Synthetic held-out role examples are controlled supplier-shaped examples."
+  ],
+  "broader_native_regression": {
+    "run": "teacher-six-hour-20261120-28",
+    "run_status": "partial",
+    "paired_records": 205,
+    "same_classification_codes_and_statuses": 205,
+    "technical_pairs_measured": 28,
+    "technical_pairs_planned": 36,
+    "matched_native_receipt": "experiments/evaluations/teacher-six-hour-20261120-matched-article-context.json"
+  }
+}

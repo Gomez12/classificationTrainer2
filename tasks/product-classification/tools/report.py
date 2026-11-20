@@ -137,6 +137,7 @@ def report(session_id=None):
             ("Verified experimental machine candidate", state.get("latest_machine_candidate", "None")),
             ("Verified experimental title and machine candidate", state.get("latest_title_candidate", "None")),
             ("Verified experimental standard candidate", state.get("latest_standard_candidate", "None")),
+            ("Verified experimental article-context candidate", state.get("latest_article_context_candidate", "None")),
             ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),
@@ -160,10 +161,13 @@ def report(session_id=None):
             comparison = read_json(TASK / receipt)
             headline = "Matched evaluation on actual DirtyInput"
             overview.append(("matched-native", "Current classification quality", matched_native_evidence(comparison)))
-            if earlier := comparison.get("previous_comparison"):
+            seen = {receipt}
+            while (earlier := comparison.get("previous_comparison")) and earlier not in seen:
+                seen.add(earlier)
                 historic = read_json(TASK / earlier)
                 heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
                 layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
+                comparison = historic
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:
