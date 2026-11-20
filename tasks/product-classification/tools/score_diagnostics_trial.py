@@ -159,7 +159,11 @@ def main():
                 reason = output["Classification"][0]["Reason"]
                 if raw is not None:
                     search = engine.series_search or engine.search
-                    ranked = search.retrieve(product.evidence, engine.config.get("hybrid_limit", 8), product.language)
+                    limit = len(paths)
+                    if hasattr(search, "retrieve_product"):
+                        ranked = search.retrieve_product(product, limit)
+                    else:
+                        ranked = search.retrieve(product.evidence, limit, product.language)
                     if [path for path, _ in ranked] != paths:
                         raise ValueError("The recorded and scored candidate lists differ")
                     counters["semantic_calls"] += 1

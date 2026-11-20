@@ -30,6 +30,7 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from localized_workwear import LocalizedWorkwear
+from localized_catalog_options import LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
@@ -283,6 +284,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/binary_options.py", "tools/breadth_trial.py"))
     if policy.get("source_language_options"):
         required.update(("tools/scoring_trace.py", "tools/breadth_trial.py"))
+    if policy.get("localized_catalog_options"):
+        required.update(("tools/localized_catalog_options.py", "tools/breadth_trial.py"))
     if policy.get("trace_scores"):
         required.add("tools/scoring_trace.py")
     if policy.get("family_search"):
@@ -433,6 +436,10 @@ def main():
             if name in model_views:
                 raise ValueError("XML context filtering requires the original shortlist presentation")
             model_views[name] = XMLContextOptions(base_model)
+        if arm.get("localized_catalog_options"):
+            if name in model_views:
+                raise ValueError("Localized catalog paths require the original shortlist presentation")
+            model_views[name] = LocalizedCatalogOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -536,6 +543,8 @@ def main():
                         engine.model = model_views.get(method, base_model)
                         if isinstance(engine.model, XMLContextOptions):
                             engine.model.prepare(product)
+                        if isinstance(engine.model, LocalizedCatalogOptions):
+                            engine.model.prepare(engine, product)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
@@ -557,6 +566,8 @@ def main():
                             info["numeric_scores"] = engine.model.last
                         if isinstance(engine.model, XMLContextOptions) and info["model_seconds"] is not None:
                             info["xml_context_filtered"] = engine.model.applied
+                        if isinstance(engine.model, LocalizedCatalogOptions) and info["model_seconds"] is not None:
+                            info["localized_option_language"] = engine.model.applied
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -611,6 +622,7 @@ def main():
                         "article_context_filtered": info.get("article_context_filtered"),
                         "numeric_scores": info.get("numeric_scores"),
                         "xml_context_filtered": info.get("xml_context_filtered"),
+                        "localized_option_language": info.get("localized_option_language"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
