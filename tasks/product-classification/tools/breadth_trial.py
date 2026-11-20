@@ -42,6 +42,7 @@ from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
+from sibling_evidence_search import SIBLING_EVIDENCE_MODE, SiblingEvidenceSearch
 from sold_configuration import SoldConfiguration
 from standard_conflict_evidence import StandardConflictEvidence
 from standard_evidence import StandardEvidence
@@ -114,7 +115,12 @@ def configured_arms(classifier, controls):
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
         mode = item.get("retrieval_mode", "baseline")
-        candidate_search = search if mode == "baseline" else search_view(classifier.catalog, search, mode)
+        if mode == SIBLING_EVIDENCE_MODE:
+            if not classifier.article_series_review or item.get("family_search"):
+                raise ValueError("Sibling reserve requires the original article-scoped search")
+            candidate_search = SiblingEvidenceSearch(classifier.catalog, search)
+        else:
+            candidate_search = search if mode == "baseline" else search_view(classifier.catalog, search, mode)
         if item.get("family_search"):
             candidate_search = FamilySearch(classifier.catalog, candidate_search, classifier.model)
         selected = [(key, resolver) for key, resolver in resolvers.items() if item.get(key)]
@@ -140,7 +146,18 @@ def predict(classifier, product, direct):
                 "candidates": [leaf], "seconds": monotonic() - started, "model_seconds": None,
                 "margin": None, "resolver": direct[0],
             }
-    result, info = classifier.classify(product)
+    search = classifier.search
+    if isinstance(search, SiblingEvidenceSearch):
+        original = classifier.series_search
+        classifier.search, classifier.series_search = search.baseline.lexical, search
+        search.applied = False
+        try:
+            result, info = classifier.classify(product)
+            info["sibling_evidence_reserve"] = search.applied
+        finally:
+            classifier.search, classifier.series_search = search, original
+    else:
+        result, info = classifier.classify(product)
     if info.get("localized_workwear_anchor"):
         info["resolver"] = "localized_workwear"
     elif info.get("standard_anchor"):
@@ -241,6 +258,9 @@ def recorded_predictions(spec, bundle_sha256, device):
         raise ValueError("The recorded arm differs from the current reference configuration")
     required = {"tools/catalog_retrieval.py", "tools/golden_inputs.py"}
     policy = spec["arm_policies"]["reference"]
+    if policy.get("retrieval_mode") == SIBLING_EVIDENCE_MODE:
+        required.update(("tools/breadth_trial.py", "tools/sibling_evidence_search.py", "tools/xml_context_search.py",
+                         "tools/role_retrieval.py"))
     if policy.get("retrieval_mode") in ARTICLE_FIELD_MODES:
         required.update(("tools/article_field_retrieval.py", "tools/title_retrieval.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") == SEARCH_MODE or policy.get("article_series_review"):
@@ -669,6 +689,7 @@ def main():
                         "localized_option_language": info.get("localized_option_language"),
                         "structured_evidence": info.get("structured_evidence"),
                         "repeated_leaf_context": info.get("repeated_leaf_context"),
+                        "sibling_evidence_reserve": info.get("sibling_evidence_reserve"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},

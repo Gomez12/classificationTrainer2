@@ -88,7 +88,9 @@ def select_synthetic_rows(rows, requested, seed):
 def page(report, session, active=None):
     rounds = session["rounds"] + ([active] if active else [])
     interactive = session.get("mode") == "teacher_review"
-    budget = f"{session['budget_seconds'] / 3600:g} hours · review between 15-minute runs" if interactive else "Five hours · twenty 15-minute experimental intervals"
+    review_minutes = session.get("review_interval_seconds", 900) / 60
+    budget = (f"{session['budget_seconds'] / 3600:g} hours · review between {review_minutes:g}-minute runs"
+              if interactive else "Five hours · twenty 15-minute experimental intervals")
     finished = str(len(session["rounds"])) if interactive else f"{len(session['rounds'])}/20"
     if "complete_comparisons" in session:
         finished = f"{session['complete_comparisons']} fully measured out of {len(session['rounds'])} attempts"

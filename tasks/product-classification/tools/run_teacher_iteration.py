@@ -11,6 +11,13 @@ from framework.experiments.runner import now, run
 from framework.methodology.state import digest, identifier, read_json, write_json
 
 
+def review_interval(prepared):
+    authorized = prepared.get("authorized_review_interval_seconds", 900)
+    if type(authorized) is not int or authorized < 65:
+        raise ValueError("Expected an authorized session review interval in seconds")
+    return authorized
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("configuration", type=Path)
@@ -29,14 +36,16 @@ def main():
         raise ValueError("Complete the previous Teacher review before starting this run")
     budget = progress["budget_seconds"]
     session_end = datetime.fromisoformat(progress["scheduled_end"])
-    run_limit = config.get("max_run_seconds", 895)
-    if type(run_limit) is not int or not 60 <= run_limit <= 895:
-        raise ValueError("A bounded experiment must allow between 60 and 895 seconds")
+    archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
+    prepared = read_json(archive)
+    interval = review_interval(prepared)
+    maximum = interval - 5
+    run_limit = config.get("max_run_seconds", maximum)
+    if type(run_limit) is not int or not 60 <= run_limit <= maximum:
+        raise ValueError(f"A bounded experiment must allow between 60 and {maximum} seconds")
     available = (session_end - datetime.now(timezone.utc)).total_seconds()
     if available < run_limit + 5:
         raise TimeoutError("The requested interval exceeds the remaining session time")
-    archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
-    prepared = read_json(archive)
     for name, checksum in prepared["frozen_inputs"].items():
         if digest(ROOT / name) != checksum:
             raise ValueError(f"Frozen comparison input changed: {name}")
@@ -73,7 +82,7 @@ def main():
     page(report_path, progress)
     result = None
     try:
-        result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget,
+        result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget, review_seconds=interval,
                      authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=run_limit,
                      wall_deadline=wall_deadline)
     finally:
