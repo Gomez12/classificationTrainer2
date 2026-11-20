@@ -17,7 +17,7 @@ from breadth_trial import load_panel
 from build_native_candidate import ROOT, TASK
 from build_tabular_candidate import build
 from framework.experiments.runner import now
-from framework.methodology.state import identifier, read_json, write_json
+from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import page
 from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSearch
@@ -60,6 +60,11 @@ def main():
     bundle = (ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
               if spec.get("bundle") else build())
     manifest = verify(bundle)
+    manifest_sha256 = digest(bundle / "manifest.json")
+    if (expected := spec.get("reference", {}).get("manifest_sha256")) and expected != manifest_sha256:
+        raise ValueError("The sealed retrieval reference changed")
+    current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
+                                    "manifest_sha256": manifest_sha256}
     parse = reader(bundle, "retrieval_trial_runtime")
     modes = spec["retrieval_modes"]
     depths = tuple(spec.get("rank_depths", (8, 12, 24)))

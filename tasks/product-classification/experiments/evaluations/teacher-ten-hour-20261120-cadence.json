@@ -260,6 +260,49 @@
         "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-03.jsonl",
         "sha256": "0f41512328e50906527a511435016f17e35abc31bc841ccd444bcff2153106b2"
       }
+    },
+    {
+      "run": 5,
+      "started_at": "2026-11-20T23:05:14.464291+00:00",
+      "source_checkpoint_timestamp": "2026-11-20T23:20:08.363727+00:00",
+      "worker_seconds": 893.899436,
+      "matched_cases": 234,
+      "panels": {
+        "dutch_breadth_confirmation": {
+          "matched_cases": 74,
+          "target": 74
+        },
+        "french_volume_confirmation": {
+          "matched_cases": 72,
+          "target": 72
+        },
+        "natural_unseen_confirmation": {
+          "matched_cases": 27,
+          "target": 27
+        },
+        "bar_family_confirmation": {
+          "matched_cases": 36,
+          "target": 36
+        },
+        "natural_v2_confirmation": {
+          "matched_cases": 25,
+          "target": 25
+        }
+      },
+      "model_calls": {
+        "reference": 214,
+        "challenger": 214
+      },
+      "matched_cases_at_review": 435,
+      "worker_seconds_at_review": 1546.658,
+      "matched_cases_after_checkpoint": 201,
+      "fresh_reference_model_calls": 401,
+      "fresh_challenger_model_calls": 401,
+      "quality_outcome": "All 435 classifications and rankings matched. The candidate fixed 165 additional tags on 253 synthetic records and annotated 12 manually verified Dutch records.",
+      "reference_source": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-05.jsonl",
+        "sha256": "df39d7dbede4b507b462cb30ae8416eda0be6fc609c5fe607a5d4a97fc11bea2"
+      }
     }
   ],
   "scope": "The earlier nominal cadence and this live trial use different workloads and cache coverage. Within-run observations show additional work with a single loaded model and do not estimate the independent causal effect of changing the review deadline.",
@@ -279,6 +322,13 @@
       "catalog_families": 58,
       "new_catalog_families": 4,
       "catalog_branches": 18
+    },
+    {
+      "run": 4,
+      "task": "Interrupted metadata validation attempt",
+      "worker_seconds": 72.573,
+      "reason": "Per-record verification was not wired to the normal inference path.",
+      "included_in_completed_comparisons": false
     }
   ]
 }

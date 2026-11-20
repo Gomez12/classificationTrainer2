@@ -1,0 +1,64 @@
+{
+  "release_id": "v0.4.28-catalog-input-language-rc.1",
+  "manifest_sha256": "f68525c63a878b442efb4ad1942be2d7512c7328340b785cc5906b40c660847e",
+  "status": "verified_experimental",
+  "approved": false,
+  "production_approved": false,
+  "compared_to": "v0.4.25-reproducible-retrieval-rc.1",
+  "decision": "Retain the output-metadata improvement as an independently validated experimental bundle. Preserve the current broad classification reference.",
+  "gates": {
+    "sealed_package_integrity": true,
+    "offline_cli_contract": true,
+    "portable_runtime_tests": true,
+    "all_classification_fields_and_rankings_preserved": true,
+    "held_out_language_tag_improvement": true,
+    "verified_real_population_accuracy": false
+  },
+  "portable_tests": 55,
+  "session": "teacher-ten-hour-20261120",
+  "run": 5,
+  "evaluation": "experiments/runs/teacher-ten-hour-20261120-05.json",
+  "classification": {
+    "paired": 435,
+    "unchanged": 435,
+    "native_articles": 182,
+    "native_eligible": 121,
+    "native_exact": 45,
+    "synthetic_articles": 253,
+    "synthetic_eligible": 197,
+    "synthetic_exact": 109
+  },
+  "input_language": {
+    "native_inferred": 12,
+    "native_correct_on_manual_review": 12,
+    "synthetic_correct_before": 23,
+    "synthetic_correct_after": 188,
+    "synthetic_records": 253,
+    "synthetic_wrong_before": 0,
+    "synthetic_wrong_after": 0
+  },
+  "cli_evidence": {
+    "path": ".artifacts/teacher-ten-hour-20261120/language-cli-verification.json",
+    "sha256": "67c2eb391c572e10e87742ce36581c3caf4e28895dabd4184614ba9639e872cc",
+    "records": 3,
+    "records_run_through_independent_cli": 6,
+    "classification_equal": 3,
+    "assigned_language": 1,
+    "statuses": {
+      "needs_review": 1,
+      "classified": 1,
+      "invalid_input": 1
+    },
+    "interpreter_hash_seed": 7,
+    "offline": true,
+    "output_sha256": {
+      "lang-cli-v0.4.25-reproducible-retrieval-rc.1.json": "add03a72e3c589475338344004d11e1842eed4dd68ad9f9064298f48debb298a",
+      "lang-cli-v0.4.28-catalog-input-language-rc.1.json": "e0bffd248bf013e25840fc1772d145689ac36587f9ced516bc5d19e3e98fdba7"
+    },
+    "fixture_sha256": "07ac31391da308e7f467d799d9ec4cc9315ed294aff735e972d8931ba2dba18a"
+  },
+  "limitations": [
+    "The runtime changes only output InputLanguage metadata.",
+    "Native classification references are provisional. Independent known-tag evidence is synthetic."
+  ]
+}
