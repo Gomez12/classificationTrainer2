@@ -53,12 +53,19 @@ def training_inventory(dataset):
     return rows, metadata
 
 
-def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages):
+def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
+                    require_supported=False):
     search = deployment_search or classifier.search
-    candidates = (search.retrieve(product.evidence, 8, product.language) if search
-                  else classifier.catalog.retrieve(product.evidence, 6, True))
+    if hasattr(search, "retrieve_product"):
+        candidates = search.retrieve_product(product, classifier.config["hybrid_limit"])
+    elif search:
+        candidates = search.retrieve(product.evidence, 8, product.language)
+    else:
+        candidates = classifier.catalog.retrieve(product.evidence, 6, True)
     ranked = model_paths = [path for path, _ in candidates]
     expected = row["expected"]
+    if require_supported and (len(ranked) < 2 or expected is not None and expected not in ranked):
+        raise ValueError("The pinned ranking no longer supports the audited training example")
     adjustments = None
     if deployment_search:
         if not candidates:
@@ -114,7 +121,11 @@ def sealed_runtime(args, rows):
     with TemporaryDirectory(dir=args.output.parent) as folder:
         products = supplier_products(rows, Path(folder), parse_file)
     formatter = import_module(f"{package}.semantic").messages
-    search_type = import_module(f"{package}.article_series_policy").ArticleSeriesSearch
+    if args.deployment_search == "sealed_xml":
+        xml_search = import_module(f"{package}.xml_context_search").XMLContextSearch
+        search_type = lambda lexical: xml_search(lexical, "xml_rank_article_fields")
+    else:
+        search_type = import_module(f"{package}.article_series_policy").ArticleSeriesSearch
     return classifier, products, formatter, search_type
 
 
@@ -133,7 +144,7 @@ def main():
     parser.add_argument("--seed", type=int, default=14027)
     parser.add_argument("--learning-rate", type=float, default=0.00035)
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
-    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series"))
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
@@ -154,7 +165,7 @@ def main():
     rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
-    packaged = args.deployment_search == "sealed_series"
+    packaged = args.deployment_search in {"sealed_series", "sealed_xml"}
     products = None
     formatter = messages
     if packaged:
@@ -215,7 +226,8 @@ def main():
         else:
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
-                classifier, product, row, deployment_search, rng, formatter
+                classifier, product, row, deployment_search, rng, formatter,
+                require_supported=args.deployment_search == "sealed_xml",
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"

@@ -1,0 +1,74 @@
+{
+  "session": "teacher-four-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-four-hour-20261120-14",
+  "round": 14,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112114,
+  "hypothesis": "A low-rate adapter trained mostly on disjoint, already offered exact choices improves semantic discrimination while preserving supported reviews.",
+  "bundle": "v0.4.19-xml-standard-review-rc.1",
+  "reference": {
+    "release": "v0.4.19-xml-standard-review-rc.1",
+    "model": "Pinned LFM3 unchanged",
+    "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+  },
+  "challenger": {
+    "adaptation": "Rank-eight LoRA on final layer query and value projections"
+  },
+  "training": {
+    "dataset": "shortlisted-choice-v1-train.jsonl",
+    "sha256": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_xml",
+    "steps": 120,
+    "seed": 2026112114,
+    "learning_rate": 5e-05
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "102c957c3b42970f5c3c66495f71cbbeff5ad018c189a5d0fe6838c1c22b9a77",
+    "tools/train_adapter_trial.py": "12e12d71ccf9d25b9376417437ab557606577cc625ac43ad3db9d8421f1d23f8",
+    "tools/train.py": "93b9aa7dc20c7cb5821bbc2ea902f7170277055005e506e95cfb0c9a730eb1e9",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "d24e189429b9e02e4554ffe0ec218cd77674de954cdc74b6e295fb161dac3e08",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/shortlisted_training_trial.py": "920df666d5eb8dc91cfd242f953c2fd4f2a790a2a7ebce315075f84bf954cde2",
+    "tools/title_retrieval.py": "aa4e201358b14c7bd84e9014cd0efc8162e0fc07b7b07d054fd1d69c8a146344",
+    "datasets/syntheticdata/shortlisted-choice-v1-train.jsonl": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+    "datasets/syntheticdata/shortlisted-choice-v1-train.manifest.json": "7ef608484ebf117e652de39bf61cfdad853be90b70cee77280eb729cc4a86dc7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-four-hour-20261120/spec-14.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1398556.9516135"
+  ],
+  "session_id": "teacher-four-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T19:21:39.082474+00:00",
+  "status": "running",
+  "elapsed_seconds": 0,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T19:36:34.078093+00:00"
+}

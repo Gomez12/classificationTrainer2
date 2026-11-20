@@ -57,7 +57,7 @@ def main():
                       "binary_support_replay.py", "contrastive_retrieval_trial.py", "archive_normalization_trial.py",
                       "tabular_archive_sampling_trial.py", "score_diagnostics_trial.py", "choice_prior_trial.py",
                       "xml_context_inventory_trial.py", "xml_group_variant_inventory_trial.py",
-                      "native_risk_review_trial.py"}:
+                      "native_risk_review_trial.py", "shortlisted_training_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]

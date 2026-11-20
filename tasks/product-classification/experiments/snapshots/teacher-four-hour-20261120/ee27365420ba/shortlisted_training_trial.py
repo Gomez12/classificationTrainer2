@@ -1,0 +1,194 @@
+"""Select disjoint training examples that exercise the pinned candidate search."""
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from importlib import import_module
+import json
+from pathlib import Path
+import random
+from resource import RUSAGE_SELF, getrusage
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic
+
+from archive_trial import reader
+from framework.datasets.registry import read_jsonl, validate_split_groups
+from framework.experiments.runner import now
+from framework.methodology.state import digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
+from golden_inputs import supplier_products
+from long_trial import ROOT, TASK, page
+
+
+AUTHOR = "teacher-authored-natural-training"
+
+
+def family(row):
+    return row.get("catalog_family") or (row["expected"].rsplit("/", 1)[0] if row.get("expected") else None)
+
+
+def row_keys(row):
+    return tuple(value for key in ("group", "evidence_key") if (value := row.get(key)))
+
+
+def with_format(row):
+    if row.get("format"):
+        return row
+    product = row["input"]
+    if set(product) != {"Name", "Description", "Language", "ProductId"}:
+        raise ValueError("An authored article has no recognized fixture format")
+    return {**row, "format": "json",
+            "input": {**product, "name": product["Name"], "description": product["Description"], "attributes": {}}}
+
+
+def select_groups(rows, quotas):
+    chosen, consumed, keys = [], set(), set()
+    for kind, quota in quotas.items():
+        per_branch = defaultdict(list)
+        for row in rows:
+            if row["selection_scope"] == kind:
+                branch = (family(row) or "unclassified").split("/", 1)[0]
+                per_branch[branch].append(row)
+        counts = Counter()
+        while sum(counts.values()) < quota and per_branch:
+            for branch in list(per_branch):
+                pending = per_branch[branch]
+                while pending:
+                    row = pending.pop()
+                    parent, fingerprints = family(row), row_keys(row)
+                    if parent not in consumed and not keys.intersection(fingerprints):
+                        chosen.append(row)
+                        if parent:
+                            consumed.add(parent)
+                        keys.update(fingerprints)
+                        counts[branch] += 1
+                        break
+                if not pending:
+                    del per_branch[branch]
+                if sum(counts.values()) == quota:
+                    break
+    return chosen
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    folder, number = args.spec.parent, spec["round"]
+    progress = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    wall = datetime.fromisoformat(spec["wall_deadline"]) - timedelta(seconds=15)
+    current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running",
+               "started_at": now(), "device": "cpu", "metrics": {}, "synthetic_inventory": {}}
+    last = 0.0
+
+    def available():
+        return monotonic() < args.deadline - 15 and datetime.now(timezone.utc) < wall
+
+    def publish(phase, force=False):
+        nonlocal last
+        if not force and monotonic() - last < 8:
+            return
+        last = monotonic()
+        memory = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+        current.update(phase=phase, updated_at=now(), peak_process_rss_bytes=memory)
+        write_json(folder / f"result-{number:02}.json", current)
+        page(report, progress, current)
+
+    publish("Checking the sealed parser and evaluation exclusions", True)
+    controls = spec["training_selection"]
+    source = TASK / "datasets/syntheticdata" / (identifier(controls["parent"]) + ".jsonl")
+    if digest(source) != controls["parent_sha256"]:
+        raise ValueError("The source corpus fingerprint changed")
+    held = []
+    for relative, fingerprint in controls["evaluations"].items():
+        path = (TASK / relative).resolve()
+        if not path.is_relative_to(TASK) or digest(path) != fingerprint:
+            raise ValueError("An evaluation partition differs from its fingerprint")
+        held.extend(read_json(path)["records"].values() if path.suffix == ".json" else read_jsonl(path))
+    reserved_families = {entry for row in held if (entry := family(row))}
+    reserved_keys = {key for row in held for key in row_keys(row)}
+    parent = read_jsonl(source)
+    usable = [with_format(row) for row in parent
+              if row["label_status"] == "synthetic" and family(row) not in reserved_families
+              and not reserved_keys.intersection(row_keys(row))]
+    random.Random(spec["sample_seed"]).shuffle(usable)
+
+    bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+    manifest = verify(bundle)
+    if digest(bundle / "manifest.json") != spec["reference"]["manifest_sha256"]:
+        raise ValueError("The parser or ranking runtime changed")
+    package = "shortlisted_training_runtime"
+    parse = reader(bundle, package)
+    classifier = import_module(f"{package}.classifier").Classifier(bundle, method="lexical-v2")
+    classifier.warm()
+    if classifier.catalog.version != spec["catalog_version"]:
+        raise ValueError("Training must use the pinned official catalog")
+    search_type = import_module(f"{package}.xml_context_search").XMLContextSearch
+    search = search_type(classifier.search, "xml_rank_article_fields")
+    with TemporaryDirectory(dir=folder) as temporary:
+        products = supplier_products(usable, Path(temporary), parse)
+    counts, supported = Counter(), []
+    for row in usable:
+        if not available():
+            current.update(status="partial", finished_at=now())
+            publish("Saved incomplete training corpus audit", True)
+            return
+        product = products[row["id"]]
+        expected = row["expected"]
+        if expected and expected not in classifier.catalog.nodes:
+            raise ValueError("A synthetic label is outside the pinned catalog")
+        ranked = [leaf for leaf, _ in search.retrieve_product(product, classifier.config["hybrid_limit"])]
+        counts["parsed"] += 1
+        if len(ranked) >= 2 and (expected is None or expected in ranked):
+            positive = "authored_positive" if row.get("source_profile") == AUTHOR else "catalog_positive"
+            scope = positive if expected else "insufficient"
+            supported.append({**row, "selection_scope": scope})
+            counts[scope] += 1
+            if expected and ranked.index(expected) >= 4:
+                counts["positive_in_tail"] += 1
+        publish(f"Auditing original candidate availability · {counts['parsed']}/{len(usable)}")
+    chosen = select_groups(supported, controls["quotas"])
+    validate_split_groups({"train": chosen, "evaluation": held}, row_keys)
+    families = {entry for row in chosen if (entry := family(row))}
+    if families & reserved_families:
+        raise ValueError("Selected training cases overlap an evaluation family")
+    selected = Counter(row["selection_scope"] for row in chosen)
+    complete = all(selected[kind] == target for kind, target in controls["quotas"].items())
+    inventory = {
+        "records": len(chosen), "positives": sum(row["expected"] is not None for row in chosen),
+        "groups": len({row["group"] for row in chosen}), "families": len(families),
+        "branches": len({entry.split("/", 1)[0] for entry in families}),
+        "formats": dict(Counter(row["format"] for row in chosen)),
+        "languages": dict(Counter(row["language"] for row in chosen)),
+        "selected": dict(selected), "source_audit": dict(counts),
+        "excluded_evaluation_families": len(reserved_families), "excluded_parent_records": len(parent) - len(usable),
+    }
+    if complete:
+        name = identifier(controls["dataset_id"])
+        path = folder / f"{name}.jsonl"
+        with path.open("x", encoding="utf-8") as output:
+            for row in chosen:
+                output.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        metadata = path.with_suffix(".manifest.json")
+        write_json(metadata, {
+            **inventory, "dataset_id": name, "split": "train", "version": "1.0.0", "sha256": digest(path),
+            "catalog_version": classifier.catalog.version, "catalog_sha256": manifest["catalog"]["sha256"],
+            "parent": source.relative_to(TASK).as_posix(), "parent_sha256": controls["parent_sha256"],
+            "origin_session": spec["session"], "origin_round": number, "seed": spec["sample_seed"],
+            "parser_manifest_sha256": spec["reference"]["manifest_sha256"],
+            "description": "Audited synthetic records with supported or genuinely insufficient option sets.",
+            "source_policy": "Fictional synthetic data. Evaluation group, evidence and catalog families excluded.",
+        })
+        inventory.update(path=path.relative_to(ROOT).as_posix(), sha256=digest(path), manifest_sha256=digest(metadata))
+    current["synthetic_inventory"]["train"] = inventory
+    current.update(status="measured" if complete else "partial", finished_at=now())
+    publish("Saved the audited option-ranking training split", True)
+
+
+if __name__ == "__main__":
+    main()

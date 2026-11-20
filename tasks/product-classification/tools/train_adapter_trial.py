@@ -75,7 +75,7 @@ def main():
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))
-        if controls["deployment_search"] == "sealed_series":
+        if controls["deployment_search"] in {"sealed_series", "sealed_xml"}:
             bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
             command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
     checkpoint("Loading the verified LFM3 checkpoint for training")

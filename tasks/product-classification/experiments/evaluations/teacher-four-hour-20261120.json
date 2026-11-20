@@ -2,11 +2,11 @@
   "session": "teacher-four-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher retained existing option labels and selected a raw-score diagnosis",
+  "phase": "Teacher verified the 240-example training split and selected a bounded LoRA run",
   "budget_seconds": 14400,
   "started_at": "2026-11-20T17:49:20.190762+00:00",
   "scheduled_end": "2026-11-20T21:49:20.190762+00:00",
-  "updated_at": "2026-11-20T19:08:58.192623+00:00",
+  "updated_at": "2026-11-20T19:21:27.406131+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2690,6 +2690,485 @@
           "A localized polyester/cotton jacket name can look correct in Dutch display while the hierarchical ID still differs. Level-four IDs determine the match."
         ],
         "next_experiment": "Trace the original LFM3 option scores and precise lexical ranking for the already matched French, Dutch and new natural panels. Require exact reproduction of published outcomes and deterministic score replay. Isolate raw model preference, lexical effects and review margins before choosing a narrowly justified change."
+      }
+    },
+    {
+      "round": 11,
+      "hypothesis": "Raw LFM3 logits with checksum-reproduced original outputs distinguish retrieval omissions, option preference, lexical penalties and abstention margins.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:09:05.947864+00:00",
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "groups": 32,
+          "families": 21,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "groups": 95,
+          "families": 71,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23
+        },
+        "natural_product_new_development": {
+          "target": 28,
+          "paired": 28,
+          "groups": 23,
+          "families": 23,
+          "dataset_sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "label": "44-family natural product corpus · development split",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0
+        }
+      },
+      "metrics": {},
+      "score_diagnostics": {
+        "dutch_underrepresented_native": {
+          "reproduced": 36,
+          "semantic_calls": 34,
+          "eligible_exact_offered": 13,
+          "expected_choice_leads_raw_non_review": 5,
+          "expected_choice_leads_all_raw": 5
+        },
+        "french_stratified_native": {
+          "reproduced": 95,
+          "semantic_calls": 89,
+          "eligible_exact_offered": 35,
+          "expected_choice_leads_raw_non_review": 4,
+          "expected_choice_leads_all_raw": 4,
+          "eligible_exact_in_tail": 9,
+          "tail_exact_leads_raw_non_review": 0
+        },
+        "natural_product_new_development": {
+          "reproduced": 28,
+          "semantic_calls": 28,
+          "eligible_exact_offered": 4,
+          "expected_choice_leads_raw_non_review": 2,
+          "expected_choice_leads_all_raw": 2,
+          "eligible_exact_in_tail": 1,
+          "tail_exact_leads_raw_non_review": 0
+        }
+      },
+      "phase": "Saved the original and replayed score policies",
+      "updated_at": "2026-11-20T19:15:45.201352+00:00",
+      "replay_scores": {
+        "dutch_underrepresented_native": {
+          "normal": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "half_lexical": {
+            "cases": 24,
+            "needs_review": 18,
+            "eligible": 23,
+            "eligible_classified": 6,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 5,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 6,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "raw_only": {
+            "cases": 24,
+            "needs_review": 22,
+            "eligible": 23,
+            "eligible_classified": 2,
+            "correct": 2,
+            "shortlist_hits": 14,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "classified": 2,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "protected_tail": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          }
+        },
+        "french_stratified_native": {
+          "normal": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "half_lexical": {
+            "cases": 72,
+            "needs_review": 55,
+            "eligible": 71,
+            "eligible_classified": 17,
+            "correct": 8,
+            "shortlist_hits": 39,
+            "level1_correct": 13,
+            "level2_correct": 12,
+            "level3_correct": 10,
+            "classified": 17,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "raw_only": {
+            "cases": 72,
+            "needs_review": 65,
+            "eligible": 71,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 39,
+            "level1_correct": 7,
+            "level2_correct": 6,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "protected_tail": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          }
+        },
+        "natural_product_new_development": {
+          "normal": {
+            "cases": 28,
+            "classified": 12,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "needs_review": 16
+          },
+          "half_lexical": {
+            "cases": 28,
+            "classified": 10,
+            "eligible": 23,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 18,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1
+          },
+          "raw_only": {
+            "cases": 28,
+            "needs_review": 28,
+            "eligible": 23,
+            "eligible_classified": 0,
+            "correct": 0,
+            "shortlist_hits": 4,
+            "level1_correct": 0,
+            "level2_correct": 0,
+            "level3_correct": 0,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5
+          },
+          "protected_tail": {
+            "cases": 28,
+            "classified": 12,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "needs_review": 16
+          }
+        }
+      },
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 18,
+            "eligible": 23,
+            "eligible_classified": 6,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 5,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 6,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 55,
+            "eligible": 71,
+            "eligible_classified": 17,
+            "correct": 8,
+            "shortlist_hits": 39,
+            "level1_correct": 13,
+            "level2_correct": 12,
+            "level3_correct": 10,
+            "classified": 17,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1
+          }
+        },
+        "natural_product_new_development": {
+          "reference": {
+            "cases": 28,
+            "classified": 12,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "needs_review": 16
+          },
+          "challenger": {
+            "cases": 28,
+            "classified": 10,
+            "eligible": 23,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 18,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2209841152,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "source_comparison_sha256": "6bc00a9d5858ab04d9ef20c01a599a444e1248b1fe600f8aaef9b73be40ba6bf",
+      "finished_at": "2026-11-20T19:15:45.200258+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "analysis": "Raw choice and deterministic lexical-weight replays"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 400.823,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-11.jsonl",
+        "sha256": "8b3ba8df608ab434b815877023133a0136a49736c0ac55348a9b5f4921d41352"
+      },
+      "decision": "Keep the existing lexical policy and check a disjoint training mix for a smaller, support-oriented adaptation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:16:35.959897+00:00",
+        "assessment": "Run 11 reproduced all 159 measured outputs in 400.823 s on MPS (23.80 trace rows/min, 2.210 GB RSS). The exact leaf was offered in 52 actual semantic calls and led the raw choices in 11. None of ten exact leaves offered in the latter half led the non-review raw scores. Current policy 17/117 exact, half lexical 14/117, no lexical contribution 6/117, protected tail 17/117. Current reviews and all current legal identifiers were reproduced. No new groups were annotated. The weaker model-only performance supports preserving lexical retrieval while working on supported choice discrimination.",
+        "examples": [
+          "The raw model favours an external threaded anchor for a product whose supplied role is internal threaded.",
+          "A neodymium magnet is confused with LED-strip mounting equipment, and a refrigerant recovery machine with its service hose.",
+          "An insulation tape and a stainless barrier appear as appropriate candidates and remain for review after the existing margin rule."
+        ],
+        "next_experiment": "Audit a family-balanced subset of independently authored and catalog-derived training examples against all synthetic evaluations, protected inputs and provisional native families. Count how often the exact target is offered by the pinned production parser and retrieval. The measured audit will determine whether a conservative support-oriented adapter run is justified."
+      }
+    },
+    {
+      "round": 12,
+      "hypothesis": "Already supported positive options across disjoint authored and catalog-derived families create a usable curriculum for semantic discrimination.",
+      "status": "interrupted",
+      "started_at": "2026-11-20T19:18:50.223003+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "synthetic_inventory": {},
+      "phase": "Checking the sealed parser and evaluation exclusions",
+      "updated_at": "2026-11-20T19:18:50.223104+00:00",
+      "peak_process_rss_bytes": 53608448,
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "design": "Audited candidate-choice training corpus"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 2.13,
+      "journal_status": "failed",
+      "decision": "Run the same audit with the legacy structured JSON article keys mapped into its established fixture renderer",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:20:02.629275+00:00",
+        "assessment": "Run 12 exited after 2.130 s CPU with zero records audited and 53.6 MB peak RSS. The earlier worker registration preflight was corrected before this journaled attempt. The actual audit failed because 69 of 1,208 parent records predate the format field and use Name and Description instead of lower-case generator keys. The audit now preserves these supported fields and uses the original language and identity. A direct fixture test reproduced all 69 article identifiers and names.",
+        "examples": [
+          "An independently authored record carries Name, Description, Language and ProductId in its existing JSON object.",
+          "Formatted catalog, WebshopXML and spreadsheet records already use the shared fixture structure and require no input mapping."
+        ],
+        "next_experiment": "Repeat the frozen corpus selection and proof with the corrected input renderer. Record the number of genuinely shortlisted positive groups and coverage diversity before authorizing a model run."
+      }
+    },
+    {
+      "round": 13,
+      "hypothesis": "Already supported positive options across disjoint authored and catalog-derived families create a usable curriculum for semantic discrimination.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:20:03.132203+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "synthetic_inventory": {
+        "train": {
+          "records": 240,
+          "positives": 192,
+          "groups": 240,
+          "families": 239,
+          "branches": 32,
+          "formats": {
+            "xml": 145,
+            "json": 83,
+            "xlsx": 12
+          },
+          "languages": {
+            "fr": 61,
+            "en": 66,
+            "de": 58,
+            "nl-NL": 55
+          },
+          "selected": {
+            "authored_positive": 64,
+            "catalog_positive": 128,
+            "insufficient": 48
+          },
+          "source_audit": {
+            "parsed": 1139,
+            "catalog_positive": 784,
+            "insufficient": 200,
+            "authored_positive": 68,
+            "positive_in_tail": 14
+          },
+          "excluded_evaluation_families": 1597,
+          "excluded_parent_records": 69,
+          "path": ".artifacts/teacher-four-hour-20261120/shortlisted-choice-v1-train.jsonl",
+          "sha256": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+          "manifest_sha256": "7ef608484ebf117e652de39bf61cfdad853be90b70cee77280eb729cc4a86dc7",
+          "verified_parsing": 240,
+          "published_path": "datasets/syntheticdata/shortlisted-choice-v1-train.jsonl"
+        }
+      },
+      "phase": "Saved the audited option-ranking training split",
+      "updated_at": "2026-11-20T19:20:06.550048+00:00",
+      "peak_process_rss_bytes": 354795520,
+      "finished_at": "2026-11-20T19:20:06.550033+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "design": "Audited candidate-choice training corpus"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 4.148,
+      "journal_status": "failed",
+      "decision": "Use the verified subset for a low-rate LoRA on the unchanged production candidate and prompt paths",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:21:27.406037+00:00",
+        "assessment": "Run 13 parsed 1,139 records and selected 240 groups in 4.148 s CPU. The training artifacts completed with 192 exact supported choices and 48 insufficient controls. 64 positives are authored, 128 catalog-derived. 239 families and the 32 catalog branches are represented. The dashboard omitted a verified-parsing field, causing the journal to record a reporting failure after the measured data and hashes were written. The audit has a verified parsing count of 240 and the published copy passed the normal training split and family checks. No further candidate data was generated from evaluation cases.",
+        "examples": [
+          "The four official locales contribute 55 Dutch, 61 French, 66 English and 58 German examples across JSON, XML and spreadsheets.",
+          "One independently authored furniture hardware group uses a natural role description, and the wider catalog-derived choices support adjacent category discrimination.",
+          "For all 192 positives the expected ID already occurs among the eight ordinary production candidates. Insufficient articles retain their explicit no-exact-label target."
+        ],
+        "next_experiment": "Train 120 rank-eight updates on the pinned unadapted text model at learning rate 0.00005. Use the sealed XML-aware production retrieval for the actual offered candidates. Keep the model architecture, task prompt and runtime policy. Require a separate matched evaluation for quality."
       }
     }
   ],
