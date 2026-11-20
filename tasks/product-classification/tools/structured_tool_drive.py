@@ -31,6 +31,12 @@ FERROUS = re.compile(r"\b(?:acier|steel|staal|stahl|crv)\b", re.I)
 NONFERROUS = re.compile(r"\b(?:bronze|titanium|titane|titaan|beryllium|copper|cuivre|koper)\b", re.I)
 ENGLISH_PROFILE = re.compile(r"\bdrive:\s*(twelve[- ]sided|six[- ]sided|twelve[- ]point|"
                              r"six[- ]point|hexagon(?:al)?|torx)\b", re.I)
+SPARK_PLUG = re.compile(r"\b(?:spark[- ]plug|bougiedop\w*|douilles?\s+pour\s+bougies?|"
+                        r"zündkerzen\w*)\b", re.I)
+CENTERING_PLATE = re.compile(r"\b(?:plaques?\s+d['’]écartement|plaques? de centrage|"
+                             r"centering plates?)\b", re.I)
+PIPE_SOCKET = re.compile(r"\b(?:douilles?\s+à tuyauter|flare[- ]nut sockets?)\b", re.I)
+PIERCED_BIT = re.compile(r"\b(?:perc[ée]e?s?|perfor[ée]e?s?|bore hole|pierced)\b", re.I)
 DISTINCT_PROFILE = {
     "pozidriv": r"\b(?:pozidriv|pz[ -]?\d{1,2})\b",
     "phillips": r"\b(?:phillips|ph[ -]?\d{1,2})\b",
@@ -93,6 +99,14 @@ def field_values(fields, names):
     return [value for name in names for value in fields[name]]
 
 
+def socket_safety(sold, fields, specification):
+    typed = [*field_values(fields, CERT_FIELDS), *specification]
+    evidence = [*sold, *typed]
+    return (any(ELECTRICAL.search(value) for value in evidence),
+            any(ELECTRICAL_CERT.search(value) for value in typed),
+            any(NONSPARKING.search(value) for value in evidence))
+
+
 class StructuredToolDrive:
     def __init__(self, catalog):
         self.guard = ExplicitReview()
@@ -132,7 +146,7 @@ class StructuredToolDrive:
             profile, = typed_profiles
             if any(SOCKET.search(value) for value in sold):
                 if any(SCREWDRIVER_SOCKET.search(value) for value in sold):
-                    title = f'Schroevendraaierdopsleutel {mount}" torx' if mount and profile == "torx" else None
+                    title = self.screwdriver_socket_title(sold, fields, mount, profile, specification)
                 else:
                     title = self.socket_title(sold, fields, mount, profile, specification)
             elif any(BIT.search(value) for value in sold):
@@ -146,7 +160,7 @@ class StructuredToolDrive:
     def bit_title(fields, mount, sold, profile):
         if profile not in BIT_LABELS or mount not in {None, "1/4", "5/16"}:
             return None
-        if any(ELECTRICAL.search(value) for value in sold):
+        if any(ELECTRICAL.search(value) or PIERCED_BIT.search(value) for value in sold):
             return None
         if any(value in {"oui", "yes", "ja", "true"} for value in
                field_values(fields, {"avec trou", "met gat", "with hole", "double face", "double ended"})):
@@ -157,18 +171,34 @@ class StructuredToolDrive:
         return f"{prefix} {BIT_LABELS[profile]}"
 
     @staticmethod
+    def screwdriver_socket_title(sold, fields, mount, profile, specification):
+        if not mount or profile != "torx":
+            return None
+        electrical, certified, nonsparking = socket_safety(sold, fields, specification)
+        if nonsparking or electrical and not certified:
+            return None
+        suffix = " VDE" if electrical else ""
+        return f'Schroevendraaierdopsleutel {mount}" torx{suffix}'
+
+    @staticmethod
     def socket_title(sold, fields, mount, profile, specification):
         if not mount or profile not in SOCKET_LABELS:
             return None
         impact = any(IMPACT.search(value) for value in sold)
         prefix = "Slagdopsleutel" if impact else "Dopsleutel"
-        certs = [*field_values(fields, CERT_FIELDS), *specification]
-        electrical = any(ELECTRICAL.search(value) for value in (*sold, *certs))
-        nonsparking = any(NONSPARKING.search(value) for value in (*sold, *certs))
+        electrical, certified, nonsparking = socket_safety(sold, fields, specification)
+        if any(PIPE_SOCKET.search(value) for value in sold):
+            return None
+        if any(SPARK_PLUG.search(value) for value in sold):
+            if impact or electrical or nonsparking or profile != "hex":
+                return None
+            return f'Bougiedopsleutel {mount}"'
+        if any(CENTERING_PLATE.search(value) for value in sold):
+            if electrical or nonsparking or not any(CENTERING_PLATE.search(value) for value in specification):
+                return None
+            return "Dopsleutel speciale uitvoering"
         if electrical:
-            if impact or nonsparking or profile == "external torx" or not any(
-                ELECTRICAL_CERT.search(value) for value in certs
-            ):
+            if impact or nonsparking or profile == "external torx" or not certified:
                 return None
             return f'{prefix} {mount}" {SOCKET_LABELS[profile]} VDE'
         if profile == "external torx":
