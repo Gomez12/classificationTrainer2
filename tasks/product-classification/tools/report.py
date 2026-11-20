@@ -135,6 +135,9 @@ def report(session_id=None):
     development = [read_json(eval_dir / f"{name}.json") for name in NAMES if (eval_dir / f"{name}.json").exists()]
     confirmation = [read_json(path) for path in sorted(eval_dir.glob("*-confirmation.json"))]
     active = [run for run in runs if run["status"] == "running"]
+    active_session = state.get("active_session")
+    execution = ("Teacher session active · see live progress" if active_session
+                 else "Experiments running" if active else "No active experiments")
     metadata = state.get("session_summary", {})
     stable = state["stable_release"]
     stable_label = stable["release_id"] if stable else "No release promoted"
@@ -150,12 +153,11 @@ def report(session_id=None):
             ("Experimental bundles", ", ".join(state.get("experimental_candidates", {})) or "None"),
             ("Model", f"LFM3-1.7B · {manifest['models'][0]['revision'][:12]} · unadapted"),
             ("Catalog", f"{catalog['version']} · {catalog['validation']['nodes_by_depth']['4']:,} leaves · Dutch, German, English, French"),
-            ("Execution", "Experiments running" if active else "No active experiments"),
+            ("Execution", execution),
         ])),
     ]
     if session_id is None:
         sessions = list(reversed(state.get("sessions", [])))
-        active_session = state.get("active_session")
         if active_session:
             sessions.insert(0, active_session)
         archives = [(session, session_archive(session)) for session in sessions]
