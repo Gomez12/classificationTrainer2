@@ -1,11 +1,11 @@
 {
   "session": "teacher-six-hour-20261120",
   "mode": "teacher_review",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher diagnosed the current native errors and selected a broad frozen regression check",
+  "status": "completed",
+  "phase": "Teacher reviewed all recorded intervals",
   "started_at": "2026-11-20T08:33:09.084087+00:00",
   "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-  "updated_at": "2026-11-20T14:20:45.250908+00:00",
+  "updated_at": "2026-11-20T14:33:26.115273+00:00",
   "budget_seconds": 21600,
   "preparation": {
     "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
@@ -10710,6 +10710,222 @@
         ],
         "next_experiment": "Use the last model window for two broad frozen Golden Synthetic tests comparing earlier article-context with the currently recommended .19 runtime. This checks both natural-language catalog breadth and sales-role regressions outside the newly targeted XML cohort."
       }
+    },
+    {
+      "round": 56,
+      "hypothesis": "The selected XML package preserves broad multilingual natural descriptions and earlier independent article-role controls.",
+      "status": "measured",
+      "started_at": "2026-11-20T14:20:55.355329+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.0712650830391794,
+          "semantic_inferences": 158
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.0706186250317842,
+          "semantic_inferences": 158
+        }
+      },
+      "panels": {
+        "natural_breadth_frozen": {
+          "target": 74,
+          "paired": 74,
+          "dataset_sha256": "e32637c559e1df1539c23823427dd7f0d42979b988bf4560b304bd17bdc98b3f",
+          "label": "Natural product descriptions · 23 catalog branches",
+          "evidence_kind": "frozen Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 74,
+          "families": 62,
+          "branches": 23
+        },
+        "article_role_earlier_frozen": {
+          "target": 98,
+          "paired": 98,
+          "dataset_sha256": "ad57e0e8a406aa50116529023247570b277e1b06bf6ce68708ab8082238d2895",
+          "label": "Independent article and adjacent-role records · original frozen set",
+          "evidence_kind": "frozen Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 42,
+          "families": 84,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T14:26:58.010133+00:00",
+      "panel_scores": {
+        "natural_breadth_frozen": {
+          "reference": {
+            "cases": 74,
+            "classified": 31,
+            "eligible": 62,
+            "eligible_classified": 29,
+            "correct": 11,
+            "shortlist_hits": 36,
+            "level1_correct": 21,
+            "level2_correct": 20,
+            "level3_correct": 14,
+            "needs_review": 43,
+            "ambiguous": 12,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.1774193548387097
+          },
+          "challenger": {
+            "cases": 74,
+            "classified": 31,
+            "eligible": 62,
+            "eligible_classified": 29,
+            "correct": 11,
+            "shortlist_hits": 36,
+            "level1_correct": 21,
+            "level2_correct": 20,
+            "level3_correct": 14,
+            "needs_review": 43,
+            "ambiguous": 12,
+            "appropriate_abstentions": 10,
+            "group_weighted_exact": 0.1774193548387097
+          }
+        },
+        "article_role_earlier_frozen": {
+          "reference": {
+            "cases": 98,
+            "classified": 76,
+            "eligible": 84,
+            "eligible_classified": 75,
+            "correct": 64,
+            "shortlist_hits": 74,
+            "level1_correct": 70,
+            "level2_correct": 70,
+            "level3_correct": 64,
+            "needs_review": 22,
+            "ambiguous": 14,
+            "appropriate_abstentions": 13,
+            "group_weighted_exact": 0.7619047619047619
+          },
+          "challenger": {
+            "cases": 98,
+            "classified": 76,
+            "eligible": 84,
+            "eligible_classified": 75,
+            "correct": 64,
+            "shortlist_hits": 74,
+            "level1_correct": 70,
+            "level2_correct": 70,
+            "level3_correct": 64,
+            "needs_review": 22,
+            "ambiguous": 14,
+            "appropriate_abstentions": 13,
+            "group_weighted_exact": 0.7619047619047619
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2192015360,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.17-article-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.17-article-context-rc.1",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "finished_at": "2026-11-20T14:26:58.010095+00:00",
+      "reference": {
+        "release": "v0.4.17-article-context-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 364.077,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-56.jsonl",
+        "sha256": "c8b5c740d5db041fd7031843da72484b635b6bb1b032ae9116b1ff142697d0ca"
+      },
+      "decision": "Conclude model work and retain v0.4.19 as the broad experimental selection",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T14:27:35.286929+00:00",
+        "assessment": "R56 completed172 fresh pairs in364.077s MPS (28.35 pairs/min,2.19 GB RSS). Every status, canonical class path and candidate order stayed individually equal between the selected v0.4.19 and earlier v0.4.17 packages. Natural-language breadth remained11/62 exact and10/12 appropriate review, and earlier article roles remained64/84 exact and13/14 appropriate review. These independent frozen regression scopes cover earlier article and natural descriptions. The task still has major native shortlist and decision gaps.",
+        "examples": [
+          "The older broad panel retains every measured real-looking natural product decision across its 23 catalog branches.",
+          "The earlier article-role confirmation retains every supported article-specific decision and appropriate review."
+        ],
+        "next_experiment": "Finish the approved session at the recorded deadline with no further model runs. Future sessions should widen released-case recall and role choice using disjoint family evidence."
+      }
     }
-  ]
+  ],
+  "finished_at": "2026-11-20T14:33:26.115273+00:00",
+  "elapsed_seconds": 21617.031,
+  "experimental_seconds": 15042.046,
+  "complete_comparisons": 50,
+  "run_status_counts": {
+    "measured": 50,
+    "interrupted": 5,
+    "partial": 1
+  },
+  "summary": {
+    "Starting state": [
+      "The session resumed the existing article classification prototypes, task definition and previous release history.",
+      "The new Dutch supplier archive represented the largest previously unsupported ingestion route."
+    ],
+    "Changes detected": [
+      "The nine exports contain 3,129,680 article rows. The Dutch archive contains 1,441,895 rows across 338,529 source article groups and 372 suppliers.",
+      "The four official source catalog files were checked. The normalized catalog remained ezbase-2c326a7942e50dfe69df with 25,934 leaves and descriptions in four languages."
+    ],
+    "What improved": [
+      "The independent table reader streamed the new Dutch archive with complete identifiers and locators and corrected incorrectly sourced language tags.",
+      "On 378 matched actual articles from nine exports, exact classification improved from 92/260 to 102/260 provisional references and eligible labels issued rose from 141 to 149. Six of eight known review cases were handled appropriately.",
+      "Across the earlier identical 361 articles, the comparison preserves exact progression from 76 to 82 to 92 among 248 provisional references.",
+      "Two new numbered WebshopXML Golden Synthetic sets contain 294 examples across 110 independent families. Actual XML parsing preserved each product ID and numbered group field.",
+      "On the frozen XML cohort overall exact level-4 match rose from 32/129 to 92/129, with appropriate reviews 9/18 to 10/18. A separate group-variant candidate reached 98/129 under synthetic conditions.",
+      "The selected package passed 53 portable tests and emitted five schema-valid outcomes through its independent CLI.",
+      "All 172 final frozen natural-description and earlier article-role controls preserve class, review status and exact candidate order. These panels measure 11/62 and 64/84 exact, respectively.",
+      "The five reusable framework tests passed. Both retained package manifests reproduce, the new synthetic payloads regenerate byte for byte, and all 4,890 source fingerprints for the 56 run configurations resolve."
+    ],
+    "Regressions and failed approaches": [
+      "The supervised article-role LoRA adapter completed 192 rank-8 updates, then scored lower on three matched panels. Its weights, license and data fingerprints are preserved for research.",
+      "Candidate reserves added shortlist hits and incorrect final French outcomes. Alternative answer identifiers and neutral-position adjustment weakened measured decisions. LFM3 weights in the selected package remain original.",
+      "Reducing structural property weights lost relevant catalog leaves. Stricter raw model margins reduced correct native classifications, so the current choice policy was retained.",
+      "The new group-rule candidate changes zero rankings across all 1,651,341 rows in the six current XML exports. Its improvement on constructed examples remains a separate experiment.",
+      "The independent CLI assigned a replacement lid to a metal crate leaf and sent a plastic crate to review.",
+      "Interrupted runs and their recovered parser, dataset-generation and diagnostic measurements remain in the session archive."
+    ],
+    "Remaining work": [
+      "Improve retrieval for 90 eligible native misses without the correct leaf and selection for 68 misses where the exact leaf was already offered.",
+      "Improve review behavior on diverse unselected and compatibility-only product groups.",
+      "Use independently verified real evaluation when available and continue autonomous Golden Synthetic development.",
+      "The generic CLI ran this session. The local Pi TUI executable was unavailable."
+    ]
+  },
+  "release_decision": {
+    "Recommended experimental candidate": "v0.4.19-xml-standard-review-rc.1",
+    "Experimental group-variant candidate": "v0.4.21-xml-group-lead-rc.1",
+    "Production approval": "Pending the task release gates",
+    "Native comparison scope": "378 articles from nine supplier exports",
+    "Independent runtime": "53 tests and five schema-validated wrapper outputs",
+    "Retained trained adapter": "192 rank-8 LoRA updates, research only"
+  },
+  "source_snapshot_manifest": {
+    "path": "experiments/snapshots/teacher-six-hour-20261120/manifest.json",
+    "sha256": "4a8a0979b7fb5efb3fa17fd1f58f3d30dbb7a157bc984492e9938c9549559958"
+  },
+  "matched_native_comparison": {
+    "path": "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json",
+    "sha256": "85bc190a747752ffbad49787b894ffa242b800c13809f39534f7742c67f5b9b0"
+  }
 }
