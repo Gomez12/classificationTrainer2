@@ -8,7 +8,8 @@ from pathlib import Path
 from resource import RUSAGE_CHILDREN, getrusage
 import subprocess
 import sys
-from time import monotonic
+from statistics import median
+from time import monotonic, perf_counter
 
 from archive_trial import reader
 from breadth_trial import load_panel
@@ -51,9 +52,11 @@ def measure(spec, folder):
             if not leaf:
                 continue
             product = products[row["id"]]
-            result = {"panel": name, "id": row["id"], "expected": leaf}
+            result = {"panel": name, "id": row["id"], "expected": leaf, "retrieval_seconds": {}}
             for side, (_, _, runtime, retrieval) in loaded.items():
+                started = perf_counter()
                 rank = retrieval.retrieve_product(product, runtime.config["hybrid_limit"])
+                result["retrieval_seconds"][side] = perf_counter() - started
                 if any(path not in runtime.catalog.nodes or path.count("/") != 3 for path, _ in rank):
                     raise ValueError("An evaluated candidate is outside the catalog")
                 result[side] = rank
@@ -81,6 +84,10 @@ def outcome_counts(records, previous):
             row["exact_offered"] += after["expected"] in codes(selection)
             row["changed_order"] += codes(selection) != codes(original)
             row["changed_scores_or_order"] += selection != original
+    for name, scope in scopes.items():
+        panel_records = [row for row in records if row["panel"] == name]
+        for side in SIDES:
+            scope[side]["median_retrieval_seconds"] = median(row["retrieval_seconds"][side] for row in panel_records)
     return scopes
 
 

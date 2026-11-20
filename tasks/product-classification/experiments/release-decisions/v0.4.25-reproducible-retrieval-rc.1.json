@@ -1,0 +1,42 @@
+{
+  "release_id": "v0.4.25-reproducible-retrieval-rc.1",
+  "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+  "status": "recommended_experimental",
+  "compared_to": "v0.4.19-xml-standard-review-rc.1",
+  "approved": false,
+  "production_approved": false,
+  "decision": "Use this package as the reproducible experimental reference. Preserve both immutable packages.",
+  "gates": {
+    "package_integrity": true,
+    "standalone_cli_output_schema": true,
+    "portable_runtime_tests": true,
+    "retrieval_reproducibility": true,
+    "exact_native_nonregression_on_matched_sample": true,
+    "exact_frozen_synthetic_nonregression": true,
+    "frozen_synthetic_wrong_issue_nonregression": false
+  },
+  "standalone_cli_check": {
+    "path": ".artifacts/teacher-four-hour-20261120/reproducible-runtime-smoke.json",
+    "sha256": "34b85202931fe8e600510d3d4347ae6807cd00190d493f200b10d8b7d63e5ee8",
+    "schema_valid_records": 3,
+    "statuses": [
+      "needs_review",
+      "needs_review",
+      "invalid_input"
+    ],
+    "interpreter_hash_seed": 1
+  },
+  "portable_tests": 53,
+  "native_comparison": "experiments/evaluations/teacher-four-hour-20261120-matched-reproducible-retrieval.json",
+  "session": "teacher-four-hour-20261120",
+  "runs": {
+    "repeatability": 19,
+    "development": 20,
+    "additional_sources_and_confirmation": 21
+  },
+  "limitations": [
+    "The nine-source comparison uses provisional, stratified Teacher references.",
+    "Exact native outcomes remain 55/173 and the package adds one incorrect issue on the independent synthetic set.",
+    "The deterministic improvement applies to candidate order. Broad exact classification remains limited."
+  ]
+}

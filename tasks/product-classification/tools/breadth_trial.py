@@ -187,13 +187,26 @@ def sealed_challenger(spec, bundle, reference, model_dir):
         "runtime/ingest.py", "runtime/supplier_input.py", "runtime/supplier_adapters.py",
         "runtime/supplier_archive.py", "runtime/legacy_supplier.py", "runtime/tabular_supplier.py",
     )
+    retrieval_source = "runtime/retrieval.py"
+    retrieval_change = spec.get("retrieval_implementation")
+    if retrieval_change:
+        base_files = {path: item["sha256"] for path, item in reference.manifest["artifacts"].items()}
+        test_files = {path: item["sha256"] for path, item in manifest["artifacts"].items()}
+        differences = {path for path in base_files.keys() | test_files.keys()
+                       if base_files.get(path) != test_files.get(path)}
+        if (differences != {retrieval_source}
+                or retrieval_change != {"reference_sha256": base_files.get(retrieval_source),
+                                        "challenger_sha256": test_files.get(retrieval_source)}):
+            raise ValueError("Expected exactly the registered retrieval source change")
+        shared = tuple(path for path in shared if path != retrieval_source)
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
     reader(candidate, "breadth_challenger_runtime")
-    factory = import_module("breadth_challenger_runtime.classifier").Classifier
-    engine = factory(candidate, model_dir)
-    engine.model, engine.search = reference.model, reference.search
+    runtime = import_module("breadth_challenger_runtime.classifier")
+    engine = runtime.Classifier(candidate, model_dir)
+    engine.model = reference.model
+    engine.search = runtime.ProductSearch(engine.catalog) if retrieval_change else reference.search
     return engine, {
         "release_id": manifest["release_id"], "path": candidate.relative_to(ROOT).as_posix(),
         "manifest_sha256": candidate_hash,
