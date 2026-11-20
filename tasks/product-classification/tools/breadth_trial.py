@@ -33,6 +33,7 @@ from localized_workwear import LocalizedWorkwear
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
+from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from scoring_trace import ScoringTrace
@@ -47,6 +48,7 @@ from structured_tool_drive import StructuredToolDrive
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
 from typed_machine_tap import TypedMachineTap
+from unresolved_supply_review import UnresolvedSupplyReview
 from workwear_corroboration import ConfirmedWorkwear
 
 
@@ -54,6 +56,7 @@ RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEviden
                   "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
                   "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear,
                   "article_series_review": lambda _: ArticleSeriesReview(),
+                  "unresolved_supply_review": lambda _: UnresolvedSupplyReview(),
                   "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
                   "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard,
                   "typed_machine_tap": TypedMachineTap, "structured_tool_drive": StructuredToolDrive,
@@ -119,7 +122,7 @@ def configured_arms(classifier, controls):
 def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
-        if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review"}:
+        if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review", "unresolved_supply_review"}:
             reason = "ambiguous_product" if direct[0] == "standard_conflict_evidence" else leaf
             return classifier.finish(product, "needs_review", reason), {
                 "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
@@ -262,6 +265,11 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("article_context_options"):
         required.update(("tools/article_context_options.py", "tools/article_field_retrieval.py",
                          "tools/catalog_retrieval.py", "tools/breadth_trial.py"))
+    if policy.get("numeric_options"):
+        required.update(("tools/numeric_options.py", "tools/binary_options.py", "tools/breadth_trial.py"))
+    if policy.get("unresolved_supply_review"):
+        required.update(("tools/unresolved_supply_review.py", "tools/article_field_retrieval.py",
+                         "tools/product_names.py", "tools/explicit_review.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if policy.get("permutation_options"):
@@ -412,6 +420,10 @@ def main():
             if name in model_views:
                 raise ValueError("Article context filtering requires the original shortlist presentation")
             model_views[name] = ArticleContextOptions(base_model)
+        if arm.get("numeric_options"):
+            if name in model_views:
+                raise ValueError("Numeric identifiers require the original shortlist presentation")
+            model_views[name] = NumericOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -515,6 +527,8 @@ def main():
                             info["score_trace"] = engine.model.last
                         if isinstance(engine.model, ArticleContextOptions) and info["model_seconds"] is not None:
                             info["article_context_filtered"] = engine.model.applied
+                        if isinstance(engine.model, NumericOptions) and info["model_seconds"] is not None:
+                            info["numeric_scores"] = engine.model.last
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -565,6 +579,7 @@ def main():
                         "review_rescue": info.get("review_rescue"),
                         "second_stage": info.get("second_stage"),
                         "article_context_filtered": info.get("article_context_filtered"),
+                        "numeric_scores": info.get("numeric_scores"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
