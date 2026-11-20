@@ -21,6 +21,7 @@ from long_trial import page
 from xml_context_evidence import NUMBERED_SPECIFICATION
 import article_series_data
 import catalog_article_role_data
+import natural_product_evidence_data
 import sold_configuration_data
 import variant_role_data
 import xml_provenance_data
@@ -32,6 +33,7 @@ CORPORA = {
     variant_role_data.STEM: variant_role_data,
     sold_configuration_data.STEM: sold_configuration_data,
     xml_provenance_data.STEM: xml_provenance_data,
+    natural_product_evidence_data.STEM: natural_product_evidence_data,
 }
 
 
@@ -81,11 +83,12 @@ def main():
     output = folder / f"variant-corpus-{number:02}"
     output.mkdir(exist_ok=False)
     corpus = CORPORA[spec.get("corpus", variant_role_data.STEM)]
-    publish("Generating disjoint examples for " + ", ".join(corpus.QUOTAS))
+    splits = getattr(corpus, "SPLITS", None) or tuple(corpus.QUOTAS)
+    publish("Generating disjoint examples for " + ", ".join(splits))
     script = Path(corpus.__file__)
     subprocess.run([sys.executable, "-B", str(script), "--catalog", str(catalog_source),
                     "--output", str(output)], cwd=ROOT, check=True)
-    sets = {split: read_jsonl(output / f"{corpus.STEM}-{split}.jsonl") for split in corpus.QUOTAS}
+    sets = {split: read_jsonl(output / f"{corpus.STEM}-{split}.jsonl") for split in splits}
     validate_split_groups(sets, lambda row: (row["group"], row["evidence_key"]))
     complete = True
     leaf_ids = set(catalog.leaves)

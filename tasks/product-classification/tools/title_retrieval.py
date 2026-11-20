@@ -6,6 +6,7 @@ from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
+from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from powered_catalog import PoweredCatalogSearch
@@ -85,6 +86,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return ArticleSeriesSearch(lexical)
     if mode in FIELD_RESERVE_MODES:
         return FieldReserveSearch(lexical, mode)
+    if mode in FIELD_FUSION_MODES:
+        return FieldRankFusion(lexical, mode)
     if mode in LABEL_COVERAGE_MODES:
         return LabelCoverageSearch(catalog, lexical, mode)
     if mode in XML_SEARCH_MODES:

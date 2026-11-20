@@ -2,11 +2,11 @@
   "session": "teacher-four-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed candidate coverage and selected a fresh model comparison",
+  "phase": "Teacher isolated issue-rate regression and selected baseline score spacing",
   "budget_seconds": 14400,
   "started_at": "2026-11-20T17:49:20.190762+00:00",
   "scheduled_end": "2026-11-20T21:49:20.190762+00:00",
-  "updated_at": "2026-11-20T17:53:06.055184+00:00",
+  "updated_at": "2026-11-20T18:24:08.818434+00:00",
   "rounds": [
     {
       "round": 1,
@@ -504,6 +504,953 @@
           "Three raw Makita gains have limited relevance because the sealed runtime also applies separate typed anchors."
         ],
         "next_experiment": "Compare a sealed coverage-blend package with unchanged v0.4.19 on affected French groups, the natural development set and the Dutch TSV control. Retain the exact-output and appropriate-review comparison."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "An article label coverage blend recovers missing catalog leaves without reducing correct classification or appropriate review.",
+      "status": "measured",
+      "started_at": "2026-11-20T17:53:15.769101+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3843321250751615,
+          "semantic_inferences": 260
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3739438329357654,
+          "semantic_inferences": 260
+        }
+      },
+      "panels": {
+        "french_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+          "label": "Blinded French XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 20,
+          "groups": 36,
+          "families": 15,
+          "branches": 9
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "natural_development": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "label": "Existing natural product development evidence",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "dutch_table_frozen_native": {
+          "target": 92,
+          "paired": 92,
+          "dataset_sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5",
+          "label": "Second blinded Dutch DirtyInput panel over sixteen catalog branches",
+          "evidence_kind": "native provisional",
+          "unresolved": 38,
+          "groups": 92,
+          "families": 51,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T18:06:04.677672+00:00",
+      "panel_scores": {
+        "french_numbered_context_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.3125
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 12,
+            "eligible": 16,
+            "eligible_classified": 12,
+            "correct": 6,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 7,
+            "needs_review": 4,
+            "group_weighted_exact": 0.375
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 41,
+            "eligible": 71,
+            "eligible_classified": 31,
+            "correct": 12,
+            "shortlist_hits": 42,
+            "level1_correct": 24,
+            "level2_correct": 21,
+            "level3_correct": 14,
+            "classified": 31,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.16901408450704225
+          }
+        },
+        "natural_development": {
+          "reference": {
+            "cases": 48,
+            "needs_review": 32,
+            "eligible": 36,
+            "eligible_classified": 13,
+            "correct": 7,
+            "shortlist_hits": 15,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "classified": 16,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.19444444444444445
+          },
+          "challenger": {
+            "cases": 48,
+            "needs_review": 31,
+            "eligible": 36,
+            "eligible_classified": 12,
+            "correct": 6,
+            "shortlist_hits": 16,
+            "level1_correct": 9,
+            "level2_correct": 8,
+            "level3_correct": 6,
+            "classified": 17,
+            "ambiguous": 12,
+            "appropriate_abstentions": 7,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        },
+        "dutch_table_frozen_native": {
+          "reference": {
+            "cases": 54,
+            "classified": 35,
+            "eligible": 52,
+            "eligible_classified": 34,
+            "correct": 23,
+            "shortlist_hits": 37,
+            "level1_correct": 28,
+            "level2_correct": 27,
+            "level3_correct": 25,
+            "needs_review": 19,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.4423076923076923
+          },
+          "challenger": {
+            "cases": 54,
+            "classified": 37,
+            "eligible": 52,
+            "eligible_classified": 36,
+            "correct": 24,
+            "shortlist_hits": 36,
+            "level1_correct": 28,
+            "level2_correct": 27,
+            "level3_correct": 26,
+            "needs_review": 17,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.46153846153846156
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1425424384,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.22-label-coverage-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.22-label-coverage-rc.1",
+        "manifest_sha256": "338d25335bccc6f0af60212521290169af53632850c2910cc182d64d071f88a3"
+      },
+      "finished_at": "2026-11-20T18:06:04.677658+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "release": "v0.4.22-label-coverage-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "338d25335bccc6f0af60212521290169af53632850c2910cc182d64d071f88a3"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 770.801,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-02.jsonl",
+        "sha256": "0365f55a4f47db31c9551de86e62cbc48d60c8d2a5134b0da4b0610b1e1921b2"
+      },
+      "decision": "Archive the blend as an experiment and verify the newly authored supplier-style examples",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T18:06:34.168608+00:00",
+        "assessment": "Run 2 completed 271 fresh MPS pairs in 770.801 seconds (21.09 pairs/minute, 1.43 GB RSS). French panels improve 16→18/87 and Dutch TSV 23→24/52. French and Dutch issue 6 more eligible labels, adding 3 exact and 3 wrong labels. Natural development falls 7→6/36 and appropriate review 9→7/12. At least four native exact losses occur. No new native groups. Median latency 1.384→1.374 seconds. Keep v0.4.19.",
+        "examples": [
+          "French welding lighter and folding toe-plate trolley become exact.",
+          "The French empty tool case lost its exact decision, and a Dutch stainless sphere grille goes to review.",
+          "The natural stopcock labels its drain rather than the complete product."
+        ],
+        "next_experiment": "Verify actual ingestion of the independently authored natural product and compatibility-control corpus. Exact labels and family disjointness will be verified before a model comparison. Keep its confirmation split separate."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "Independent authored Dutch, English, French and German product evidence can broaden the Golden Synthetic cohorts through the verified supplier readers.",
+      "status": "measured",
+      "started_at": "2026-11-20T18:06:34.776939+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "synthetic_inventory": {
+        "development": {
+          "records": 28,
+          "positives": 23,
+          "groups": 23,
+          "families": 23,
+          "branches": 21,
+          "formats": {
+            "xlsx": 5,
+            "xml": 18,
+            "json": 5
+          },
+          "languages": {
+            "nl-NL": 8,
+            "fr": 9,
+            "en": 5,
+            "de": 6
+          },
+          "verified_parsing": 28,
+          "path": ".artifacts/teacher-four-hour-20261120/variant-corpus-03/natural-product-evidence-v1-development.jsonl",
+          "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "manifest_sha256": "bb32a0a92dffc53fd7abd1f1ee207e29f7914ca9fca30aab18f038922c7dbc19"
+        },
+        "confirmation": {
+          "records": 27,
+          "positives": 21,
+          "groups": 21,
+          "families": 21,
+          "branches": 20,
+          "formats": {
+            "xlsx": 6,
+            "json": 6,
+            "xml": 15
+          },
+          "languages": {
+            "nl-NL": 12,
+            "en": 5,
+            "de": 5,
+            "fr": 5
+          },
+          "verified_parsing": 27,
+          "path": ".artifacts/teacher-four-hour-20261120/variant-corpus-03/natural-product-evidence-v1-confirmation.jsonl",
+          "sha256": "bbc7cd723e9504549cb0720d6698f2f35dc791d174548cc5644cfb57afb189e4",
+          "manifest_sha256": "14ca1939c24867a399f323523e2c1eb230c75276ae1923e2e5f54fc8b743e17e"
+        }
+      },
+      "phase": "Saved synthetic coverage and parser checks for Teacher review",
+      "updated_at": "2026-11-20T18:06:35.219034+00:00",
+      "peak_process_rss_bytes": 94519296,
+      "finished_at": "2026-11-20T18:06:35.219026+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "policy": "44 independently authored catalog families and separately stated compatibility controls"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.661,
+      "journal_status": "completed",
+      "decision": "Register both disjoint splits and test normalized ranks of separate evidence fields",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T18:07:19.787615+00:00",
+        "assessment": "Run 3 parsed all 55 authored cases in 0.661 seconds CPU. Development has 28 records from 23 previously unused families across 21 catalog branches. Confirmation has 27 records from 21 other unused families across 20 branches. All include source-based rationale and four languages. Eleven have an explicitly unspecified supplied article. Every label and normalized identifier is validated. The earlier broad coverage change shifted model outputs in both directions. Compare a score fusion using bounded fields instead of additive token coverage.",
+        "examples": [
+          "The developer cohort distinguishes a solar end clamp and an edge-protection bracket from generic clamps.",
+          "The confirmation split covers an interior window sill, insulated-role contrasts and a shop trolley deposit lock."
+        ],
+        "next_experiment": "Measure a balanced reciprocal-rank combination and a corroboration-only version against the original shortlist on matched native development cohorts and the newly authored development set. Do not evaluate the new frozen confirmation in this run."
+      }
+    },
+    {
+      "round": 4,
+      "hypothesis": "Rank agreement between bounded article names, descriptions and properties improves retrieval across product families.",
+      "status": "measured",
+      "started_at": "2026-11-20T18:07:51.489762+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "french_numbered_context_native": {
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_1": 8,
+            "leaf_at_4": 8,
+            "leaf_at_8": 9,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.008093229494988918
+          },
+          "field_rank_fusion": {
+            "eligible": 16,
+            "leaf_at_1": 6,
+            "leaf_at_4": 9,
+            "leaf_at_8": 10,
+            "leaf_at_24": 12,
+            "family_at_8": 11,
+            "median_seconds": 0.004179125069640577
+          },
+          "field_rank_corroboration": {
+            "eligible": 16,
+            "leaf_at_1": 7,
+            "leaf_at_4": 8,
+            "leaf_at_8": 8,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.0039662704803049564
+          }
+        },
+        "french_stratified_native": {
+          "xml_rank_article_fields": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_4": 29,
+            "leaf_at_8": 40,
+            "leaf_at_24": 43,
+            "family_at_8": 48,
+            "median_seconds": 0.02013037516735494
+          },
+          "field_rank_fusion": {
+            "eligible": 71,
+            "leaf_at_1": 16,
+            "leaf_at_4": 27,
+            "leaf_at_8": 39,
+            "leaf_at_24": 52,
+            "family_at_8": 50,
+            "median_seconds": 0.006493624998256564
+          },
+          "field_rank_corroboration": {
+            "eligible": 71,
+            "leaf_at_1": 16,
+            "leaf_at_4": 29,
+            "leaf_at_8": 37,
+            "leaf_at_24": 47,
+            "family_at_8": 48,
+            "median_seconds": 0.006081708939746022
+          }
+        },
+        "dutch_table_frozen_native": {
+          "xml_rank_article_fields": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "leaf_at_24": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.004069708054885268
+          },
+          "field_rank_fusion": {
+            "eligible": 52,
+            "leaf_at_1": 29,
+            "leaf_at_4": 35,
+            "leaf_at_8": 38,
+            "leaf_at_24": 40,
+            "family_at_8": 39,
+            "median_seconds": 0.002543875016272068
+          },
+          "field_rank_corroboration": {
+            "eligible": 52,
+            "leaf_at_1": 27,
+            "leaf_at_4": 34,
+            "leaf_at_8": 38,
+            "leaf_at_24": 41,
+            "family_at_8": 38,
+            "median_seconds": 0.0021704998798668385
+          }
+        },
+        "fasteners_cross_format_native": {
+          "xml_rank_article_fields": {
+            "eligible": 12,
+            "leaf_at_1": 3,
+            "leaf_at_4": 6,
+            "leaf_at_8": 7,
+            "leaf_at_24": 8,
+            "family_at_8": 8,
+            "median_seconds": 0.01871181302703917
+          },
+          "field_rank_fusion": {
+            "eligible": 12,
+            "leaf_at_1": 5,
+            "leaf_at_4": 10,
+            "leaf_at_8": 12,
+            "leaf_at_24": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.004983311984688044
+          },
+          "field_rank_corroboration": {
+            "eligible": 12,
+            "leaf_at_1": 4,
+            "leaf_at_4": 12,
+            "leaf_at_8": 12,
+            "leaf_at_24": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.005061771022155881
+          }
+        },
+        "maintenance_group_native": {
+          "xml_rank_article_fields": {
+            "eligible": 12,
+            "leaf_at_1": 5,
+            "leaf_at_4": 7,
+            "leaf_at_8": 7,
+            "leaf_at_24": 8,
+            "family_at_8": 7,
+            "median_seconds": 0.025094812619499862
+          },
+          "field_rank_fusion": {
+            "eligible": 12,
+            "leaf_at_1": 7,
+            "leaf_at_4": 9,
+            "leaf_at_8": 9,
+            "leaf_at_24": 11,
+            "family_at_8": 9,
+            "median_seconds": 0.004252729006111622
+          },
+          "field_rank_corroboration": {
+            "eligible": 12,
+            "leaf_at_1": 7,
+            "leaf_at_4": 9,
+            "leaf_at_8": 9,
+            "leaf_at_24": 9,
+            "family_at_8": 9,
+            "median_seconds": 0.004782770993188024
+          }
+        },
+        "natural_development": {
+          "xml_rank_article_fields": {
+            "eligible": 36,
+            "leaf_at_1": 10,
+            "leaf_at_4": 14,
+            "leaf_at_8": 15,
+            "leaf_at_24": 20,
+            "family_at_8": 19,
+            "median_seconds": 0.007922187447547913
+          },
+          "field_rank_fusion": {
+            "eligible": 36,
+            "leaf_at_1": 7,
+            "leaf_at_4": 12,
+            "leaf_at_8": 14,
+            "leaf_at_24": 20,
+            "family_at_8": 20,
+            "median_seconds": 0.002240437548607588
+          },
+          "field_rank_corroboration": {
+            "eligible": 36,
+            "leaf_at_1": 9,
+            "leaf_at_4": 15,
+            "leaf_at_8": 15,
+            "leaf_at_24": 20,
+            "family_at_8": 19,
+            "median_seconds": 0.0029068748699501157
+          }
+        },
+        "natural_product_new_development": {
+          "xml_rank_article_fields": {
+            "eligible": 23,
+            "leaf_at_1": 2,
+            "leaf_at_4": 3,
+            "leaf_at_8": 4,
+            "leaf_at_24": 7,
+            "family_at_8": 4,
+            "median_seconds": 0.007364625111222267
+          },
+          "field_rank_fusion": {
+            "eligible": 23,
+            "leaf_at_1": 3,
+            "leaf_at_4": 4,
+            "leaf_at_8": 4,
+            "leaf_at_24": 6,
+            "family_at_8": 5,
+            "median_seconds": 0.0028020411264151335
+          },
+          "field_rank_corroboration": {
+            "eligible": 23,
+            "leaf_at_1": 2,
+            "leaf_at_4": 2,
+            "leaf_at_8": 5,
+            "leaf_at_24": 6,
+            "family_at_8": 5,
+            "median_seconds": 0.0029892080929130316
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_numbered_context_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 16,
+          "families": 15,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "dutch_table_frozen_native": {
+          "target": 52,
+          "paired": 52,
+          "groups": 52,
+          "families": 51,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5"
+        },
+        "fasteners_cross_format_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 12,
+          "families": 12,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec"
+        },
+        "maintenance_group_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 11,
+          "families": 5,
+          "branches": 1,
+          "evidence_kind": "native provisional",
+          "sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2"
+        },
+        "natural_development": {
+          "target": 36,
+          "paired": 36,
+          "groups": 36,
+          "families": 36,
+          "branches": 9,
+          "evidence_kind": "synthetic development",
+          "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c"
+        },
+        "natural_product_new_development": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 23,
+          "branches": 21,
+          "evidence_kind": "synthetic development",
+          "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T18:08:00.061163+00:00",
+      "peak_process_rss_bytes": 320274432,
+      "finished_at": "2026-11-20T18:08:00.061144+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "policy": "Independent reciprocal ranks with or without two-field corroboration"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 9.397,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-04.jsonl",
+        "sha256": "700adb63a6e2c5d8dd053082138073556913be80085fcece51b83a1f862d2e17"
+      },
+      "decision": "Measure the full rank fusion on contrasting supplier panels before discussing scope",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T18:08:57.858965+00:00",
+        "assessment": "Run 4 completed 222 eligible comparisons in 9.397 s CPU, 1,417.5 comparisons/min and 320.3 MB RSS. Native top-eight recall 100→108/163 for full rank fusion, with 14 gains and 6 losses; top-one 60→63. Corroboration gives 104/163 and loses seven previous hits. Fusion rescues five exact leaves on the 12-label fastener panel and two on maintenance. Its natural top-eight falls 19→18/59. The added authored development has 23 new families and only 4/23 exact shortlist hits for baseline and fusion.",
+        "examples": [
+          "Decoupeerzaagblad T schacht, Tegelboor and Indraaispouwanker reach the first eight.",
+          "The French polyester/cotton jacket and several exact workwear compositions leave the first eight.",
+          "The corroboration-only rule recovers a rigid-foam frame connector in the new natural set."
+        ],
+        "next_experiment": "Use fresh .19 and sealed rank-fusion inference on the high-gain native cohorts, representative French context and both synthetic development panels. Inspect exact decisions, unresolved changes and appropriate reviews."
+      }
+    },
+    {
+      "round": 5,
+      "hypothesis": "Independent field ranks improve final classification for fasteners and maintenance while preserving broader natural cases and review behavior.",
+      "status": "measured",
+      "started_at": "2026-11-20T18:10:05.470985+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5511080420110375,
+          "semantic_inferences": 222
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.547164604649879,
+          "semantic_inferences": 222
+        }
+      },
+      "panels": {
+        "french_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+          "label": "Blinded French XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 20,
+          "groups": 36,
+          "families": 15,
+          "branches": 9
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "fasteners_cross_format_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+          "label": "ASF-Fischer WebshopXML · previously reviewed provisional native cohort",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 16,
+          "families": 12,
+          "branches": 8
+        },
+        "maintenance_group_native": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+          "label": "Grouped census of the WD-40 DirtyInput export with one contribution per article group",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 5,
+          "branches": 1
+        },
+        "natural_development": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "label": "Existing natural product development evidence",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 48,
+          "families": 36,
+          "branches": 9
+        },
+        "natural_product_new_development": {
+          "target": 28,
+          "paired": 28,
+          "dataset_sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "label": "44-family natural product corpus · development split",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 23,
+          "families": 23,
+          "branches": 21
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T18:22:15.732732+00:00",
+      "panel_scores": {
+        "french_numbered_context_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.3125
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 14,
+            "eligible": 16,
+            "eligible_classified": 14,
+            "correct": 5,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.3125
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "classified": 57,
+            "eligible": 71,
+            "eligible_classified": 57,
+            "correct": 17,
+            "shortlist_hits": 38,
+            "level1_correct": 42,
+            "level2_correct": 37,
+            "level3_correct": 22,
+            "needs_review": 15,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.23943661971830985
+          }
+        },
+        "fasteners_cross_format_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 12,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.4166666666666667
+          }
+        },
+        "maintenance_group_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 11,
+            "eligible": 12,
+            "eligible_classified": 11,
+            "correct": 11,
+            "shortlist_hits": 12,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 11,
+            "needs_review": 1,
+            "group_weighted_exact": 0.9090909090909091
+          }
+        },
+        "natural_development": {
+          "reference": {
+            "cases": 48,
+            "classified": 16,
+            "eligible": 36,
+            "eligible_classified": 13,
+            "correct": 7,
+            "shortlist_hits": 15,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 32,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "group_weighted_exact": 0.19444444444444445
+          },
+          "challenger": {
+            "cases": 48,
+            "classified": 19,
+            "eligible": 36,
+            "eligible_classified": 15,
+            "correct": 7,
+            "shortlist_hits": 14,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "needs_review": 29,
+            "ambiguous": 12,
+            "appropriate_abstentions": 8,
+            "group_weighted_exact": 0.19444444444444445
+          }
+        },
+        "natural_product_new_development": {
+          "reference": {
+            "cases": 28,
+            "needs_review": 16,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "classified": 12,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.08695652173913043
+          },
+          "challenger": {
+            "cases": 28,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 10,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "classified": 11,
+            "ambiguous": 5,
+            "appropriate_abstentions": 4,
+            "group_weighted_exact": 0.08695652173913043
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2213773312,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.23-field-rank-fusion-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.23-field-rank-fusion-rc.1",
+        "manifest_sha256": "ac678f0b5d3940601855f35d47eee9f65dfe9f62a3bd337ee1f80ac26b5c29b7"
+      },
+      "finished_at": "2026-11-20T18:22:15.732718+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "release": "v0.4.23-field-rank-fusion-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "ac678f0b5d3940601855f35d47eee9f65dfe9f62a3bd337ee1f80ac26b5c29b7"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 732.066,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-05.jsonl",
+        "sha256": "0aae3f478ceae49d03cf9df473fa3493c1082523c9ee6da88de0cf974c26f1ad"
+      },
+      "decision": "Retain .19 as recommended and isolate the effect of lexical score spacing",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T18:22:34.023144+00:00",
+        "assessment": "Run 5 measured 240 fresh paired classifications in 732.066 s (19.67 pairs/min, 2.214 GB peak RSS). Native exact 28→38/111, issued 54→92, wrong issues 26→54. Across 59 eligible natural cases exact stayed 9, issued 21→25, appropriate review 10→12/17. No new group labels were added in this run. The dominant regression is over-issuing on the French stratified panel; novel natural shortlist still only 4/23.",
+        "examples": [
+          "French stratified confirms neodymium magnet, insulation tape and cold chisel set gains; misses include an explicit DIN 580 eye bolt issued as DIN 931 hex bolt.",
+          "Fastener gains include T-shank jigsaw blades and driven cavity-wall anchors, while a tile drill is still issued as a dry diamond saw and an FFP2 mask is newly left for review.",
+          "Natural examples show a repair clamp confused with a generic clamp, a folding hand truck with a steel cutting disc, and useful recovery of review on compatibility-only goods."
+        ],
+        "next_experiment": "Hold RRF candidate order fixed but reuse the complete baseline rank-score profile. This removes compressed score spacing, leaving the pinned semantic policy and original review gates intact. Compare the sealed challenger against .19 on matched native and natural controls; interpret the prior .23 arm as historical context only."
       }
     }
   ],
