@@ -201,7 +201,8 @@
     "variant_role_development": "datasets/checkdata/goldensynthetic/catalog-variant-roles-v1-development.manifest.json",
     "variant_role_confirmation": "datasets/checkdata/goldensynthetic/catalog-variant-roles-v1-confirmation.manifest.json",
     "supplied_configuration_development": "datasets/checkdata/goldensynthetic/supplied-configuration-v1-development.manifest.json",
-    "supplied_configuration_confirmation": "datasets/checkdata/goldensynthetic/supplied-configuration-v1-confirmation.manifest.json"
+    "supplied_configuration_confirmation": "datasets/checkdata/goldensynthetic/supplied-configuration-v1-confirmation.manifest.json",
+    "candidate_entailment_training": "datasets/syntheticdata/candidate-entailment-v1-train-audit1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -213,7 +214,8 @@
     "experiments/artifacts/lora-catalog-natural-roles-v3-step192/manifest.json",
     "experiments/artifacts/lora-catalog-natural-roles-v3-step384/manifest.json",
     "experiments/artifacts/lora-sold-item-query-v1-step288/manifest.json",
-    "experiments/artifacts/lora-catalog-variant-roles-v1-step384/manifest.json"
+    "experiments/artifacts/lora-catalog-variant-roles-v1-step384/manifest.json",
+    "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -465,7 +467,8 @@
     "checkdata/goldensynthetic/catalog-variant-roles-v1-development.manifest.json": "7f5e5a6fcf4a9d0ee1cd5aa19ca5e38f8dc9285e32dbd9e4992fd2e33cd602dc",
     "checkdata/goldensynthetic/catalog-variant-roles-v1-confirmation.manifest.json": "4e0608610507abb290818a690ceeae9c6fe7707b80191202bf1658a72f6d8b8c",
     "checkdata/goldensynthetic/supplied-configuration-v1-development.manifest.json": "bce8435d1b1eeb8dcc37ed282de056ce6d82443059670c27dbe7839fb2923500",
-    "checkdata/goldensynthetic/supplied-configuration-v1-confirmation.manifest.json": "0c08d6638a9ae2303fe545b9277bc0afa48b5540455b9a3910d2a7b825dd75be"
+    "checkdata/goldensynthetic/supplied-configuration-v1-confirmation.manifest.json": "0c08d6638a9ae2303fe545b9277bc0afa48b5540455b9a3910d2a7b825dd75be",
+    "syntheticdata/candidate-entailment-v1-train-audit1.manifest.json": "fc2a830d7a5cff9f3763a2cc13725a22b4d708efdf73bd1388fb4e6d13759178"
   },
   "task_history": [],
   "session_summary": {
@@ -881,20 +884,18 @@
     }
   },
   "latest_training": {
-    "run": "teacher-retrieval-20261119-11",
-    "manifest": "experiments/artifacts/lora-catalog-natural-roles-v2/manifest.json",
-    "earlier_checkpoint": "experiments/artifacts/lora-catalog-natural-roles-v2-step096/manifest.json",
-    "records": 1093,
-    "steps": 192,
-    "progress": "experiments/artifacts/lora-catalog-natural-roles-v2/progress.json",
-    "outcome": "The 192-update adapter improved development exact from 60/140 to 67/140 and lost appropriate review (27/32 to 16/32). The 96-update checkpoint scored 48/140. The stricter 192-update configuration scored 12/62 versus 11/62 on independent natural descriptions, with a French subset regression. Both checkpoints are retained for experimentation.",
-    "evaluation": "experiments/evaluations/teacher-retrieval-20261119.json",
-    "evaluation_rounds": [
-      12,
-      13,
-      16
-    ],
-    "production_approved": false
+    "session": "teacher-broad-20261119",
+    "run": 45,
+    "status": "measured",
+    "checkpoint": "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
+    "checkpoint_sha256": "d5fe72ed8945ea5c03b8fea56723136255a8f53962f8f434e43fcdf5cc4ce162",
+    "device": "mps",
+    "steps": 384,
+    "training_dataset_sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+    "objective": "candidate_entailment",
+    "runtime_seconds": 206.407,
+    "progress": "experiments/artifacts/lora-candidate-entailment-v1-step384/progress.json",
+    "outcome": "Weight training completed. Paired candidate support evaluation in progress."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -917,7 +918,7 @@
     "evaluation": "experiments/evaluations/teacher-broad-20261119.json",
     "budget_seconds": 32400,
     "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-    "reviewed_runs": 40
+    "reviewed_runs": 45
   },
   "dataset_revision_notes": {
     "natural-role-confirmation-v4": {

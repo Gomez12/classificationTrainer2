@@ -8,7 +8,7 @@ import sys
 
 from long_trial import ROOT, TASK, page
 from framework.experiments.runner import now
-from framework.methodology.state import digest, read_json, write_json
+from framework.methodology.state import digest, identifier, read_json, write_json
 
 
 def main():
@@ -51,7 +51,8 @@ def main():
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
-    objectives = {"candidate_choice": "tools/train.py", "sold_item_query": "tools/train_query.py"}
+    objectives = {"candidate_choice": "tools/train.py", "candidate_entailment": "tools/train.py",
+                  "sold_item_query": "tools/train_query.py"}
     objective = controls.get("objective", "candidate_choice")
     if objective not in objectives:
         raise ValueError("Unknown experimental training objective")
@@ -63,6 +64,10 @@ def main():
     ]
     if objective == "sold_item_query":
         command.extend(("--natural-every", str(controls.get("natural_every", 2))))
+    elif objective == "candidate_entailment":
+        bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+        command.extend(("--objective", objective, "--bundle", str(bundle),
+                        "--natural-every", str(controls.get("natural_every", 0))))
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))

@@ -314,6 +314,20 @@ def page(report, session, active=None):
             ("Trainable parameters", f"{values['parameters']:,}"),
             ("First and latest observed losses", f"{values['first_loss']:.3f} → {values['last_loss']:.3f}"),
         ]) + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
+    support = next((item for item in reversed(rounds) if item.get("support_scores")), None)
+    if support:
+        rows = []
+        for name, sides in support["support_scores"].items():
+            panel = support["support_panels"][name]
+            first, second = sides.get("reference", {}), sides.get("challenger", {})
+            rows.append((panel["label"], f"{panel['observed_articles']} / {panel['available_cases']}",
+                         paired_counts(first, second, "correct_supported", "supported_pairs"),
+                         paired_counts(first, second, "correct_unsupported", "unsupported_pairs"),
+                         paired_counts(first, second, "exact_preferred", "two_candidate_articles")))
+        sections.append(("Candidate support comparison", table(
+            ("Panel", "Articles evaluated", "Supported options accepted", "Unsupported options rejected",
+             "Exact option scored above alternative"), rows,
+        ) + "<p>The expected class is supplied as an option. These measurements isolate candidate scoring.</p>"))
     summary = session.get("summary", {})
     if summary:
         sections.extend((name, bullets(summary[name])) for name in (

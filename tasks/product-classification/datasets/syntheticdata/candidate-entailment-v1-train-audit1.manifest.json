@@ -1,0 +1,77 @@
+{
+  "id": "candidate-entailment-v1-train-audit1",
+  "version": "1.0.1",
+  "split": "train",
+  "sha256": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+  "sources": [
+    {
+      "file": "catalog-and-natural-roles-v3-train.jsonl",
+      "sha256": "716ac09a6010914b2223db32494df2751f32257ed3ad841fec8c383878525fca"
+    },
+    {
+      "file": "catalog-variant-roles-v1-training-audit1.jsonl",
+      "sha256": "b8c693ce28f3aab70ac7cfab5118041fd19b9d7299b0a7960904b1797c579211"
+    }
+  ],
+  "seed": 2026112043,
+  "generator_sha256": "c1409f8dbe8a9eec08169b1d5aec4586ef29aecd4c9569a03898796ab4ce6621",
+  "pairs": 2837,
+  "records": 1565,
+  "families": 952,
+  "groups": 963,
+  "roles": {
+    "unsupported_article": 291,
+    "exact": 1274,
+    "nearest_other_role": 596,
+    "sibling": 676
+  },
+  "exclusions": {
+    "excluded_groups": 17,
+    "excluded_records": 29
+  },
+  "languages": {
+    "nl-NL": 661,
+    "en": 818,
+    "de": 647,
+    "fr": 711
+  },
+  "formats": {
+    "xml": 1657,
+    "json": 1014,
+    "xlsx": 166
+  },
+  "source_profiles": {
+    "catalog-grounded": 1805,
+    "catalog-variant-role-contrasts": 678,
+    "teacher-authored-natural-training": 354
+  },
+  "audit": {
+    "source_round": 44,
+    "draft_sha256": "362e936cf842b7637477380bd6d206c81a1a8f9bd50a8c0d65e5ef3b7c66971e",
+    "catalog_review_sample": 32,
+    "sample_seed": 2026112044,
+    "excluded_pairs": [
+      {
+        "article": "SYN-BREADTH-V1-TRAIN-0737",
+        "pair_id": "4c4ee23d428de620f3e04d019f4d06b6e5d630dc8adc906f1bb0f72e3a9272de",
+        "candidate": "10478/10778/10789/10790",
+        "reason": "Filter could be a valid generic reading if exact role is unavailable. Remove the underspecified contrast."
+      },
+      {
+        "article": "SYN-BREADTH-V1-TRAIN-0933",
+        "pair_id": "3f97ea67c9023d1d7303ff72b8e72dec871e61d669d25abc3c3ba965f389889b",
+        "candidate": "17148/17744/17781/17782",
+        "reason": "Hose reel is broad enough to leave a plausible generic classification for the pressure hose reel. Do not require a confident No."
+      },
+      {
+        "article": "SYN-TEACHER-ROLE-TRAIN-V1-067",
+        "pair_id": "e47d7d5617d94435b3b4e62b4d40517777c26761d1766aa061ad84ea113e43db",
+        "candidate": "16219/17101/17102/17104",
+        "reason": "The generic replacement blade leaf might fit the supplied blade even though type and host are not independently identified."
+      }
+    ],
+    "status": "Teacher-reviewed sample and declared exclusions"
+  }
+}

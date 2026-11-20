@@ -15,6 +15,7 @@ TRAINING = TASK / "datasets/syntheticdata/v1.jsonl"
 sys.path[:0] = [str(ROOT), str(BUNDLE)]
 from framework.datasets.registry import read_jsonl, validate_split_groups
 from framework.methodology.state import digest, read_json, write_json
+from binary_options import binary_messages, token_ids
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
 from runtime.semantic import ABSTAIN, CHOICES, messages
@@ -50,12 +51,57 @@ def training_inventory(dataset):
     return rows, metadata
 
 
+def ranking_example(classifier, product, row, deployment_search, rng):
+    search = deployment_search or classifier.search
+    candidates = (search.retrieve(product.evidence, 8, product.language) if search
+                  else classifier.catalog.retrieve(product.evidence, 6, True))
+    ranked = model_paths = [path for path, _ in candidates]
+    expected = row["expected"]
+    adjustments = None
+    if deployment_search:
+        if not candidates:
+            candidates = [(leaf, classifier.config["minimum_retrieval_score"])
+                          for leaf in rng.sample([path for path in classifier.catalog.leaves if path != expected], 4)]
+        top_score = max(value for _, value in candidates)
+        rng.shuffle(candidates)
+        model_paths = [path for path, _ in candidates]
+        adjustments = [classifier.config["fusion_lexical_weight"] * (value - top_score) for _, value in candidates]
+        adjustments.append(-min(classifier.config["fusion_abstain_bias_cap"],
+                                classifier.config["fusion_abstain_bias_scale"] * top_score))
+    else:
+        if expected and expected not in ranked:
+            model_paths = ranked[:max(5, len(ranked) - 1)] + [expected]
+        if len(model_paths) < 2:
+            model_paths = list(dict.fromkeys(model_paths + rng.sample(list(classifier.catalog.leaves), 4)))
+        rng.shuffle(model_paths)
+    options = CHOICES[:len(model_paths)] + ABSTAIN
+    correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
+    purpose = "supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"
+    conversation = messages(classifier.instructions, product.evidence, classifier.catalog, model_paths)
+    return conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct), adjustments, purpose
+
+
+def entailment_example(classifier, row, answer_tokens):
+    candidate = row["candidate"]
+    supported = row["supported"]
+    if (not row["model_evidence"] or type(supported) is not bool
+            or candidate.count("/") != 3 or candidate not in classifier.catalog.nodes
+            or supported != (candidate == row["expected"])):
+        raise ValueError("Invalid synthetic support label or catalog candidate")
+    entry = {"dutch": classifier.catalog.labels(candidate, "nl-NL")[1:],
+             "english": classifier.catalog.labels(candidate, "en")[2:]}
+    conversation = binary_messages(row["model_evidence"], entry)
+    return conversation, answer_tokens, 0 if supported else 1, None, row["contrast"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--dataset", type=Path, default=TRAINING)
+    parser.add_argument("--bundle", type=Path, default=BUNDLE)
+    parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
     parser.add_argument("--adapter-path", type=Path, help="Resume from a saved adapter with a fresh optimizer")
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--steps", type=int, default=24)
@@ -73,16 +119,23 @@ def main():
         parser.error("--learning-rate must be positive")
     if args.deployment_search and args.retrieval != "semantic-fusion":
         parser.error("--deployment-search requires the semantic-fusion training recipe")
-    if args.natural_every and (args.natural_every < 2 or not args.deployment_search):
-        parser.error("--natural-every requires deployment search and an interval of at least two")
+    binary = args.objective == "candidate_entailment"
+    if binary and args.deployment_search:
+        parser.error("Candidate entailment uses the predeclared candidate pairs")
+    if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
+        parser.error("--natural-every requires deployment search or candidate entailment and an interval of at least two")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
-    classifier = Classifier(BUNDLE, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
+    classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
+    if binary and (metadata["catalog_version"] != classifier.catalog.version
+                   or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
+        raise ValueError("Training pairs belong to a different official catalog")
     classifier.warm()
     model = classifier.model
+    answer_tokens = tuple(token_ids(model.tokenizer, answer) for answer in ("Yes", "No")) if binary else None
     deployment_search = (search_view(classifier.catalog, classifier.search, args.deployment_search)
                          if args.deployment_search else None)
     args.output.mkdir(parents=True, exist_ok=False)
@@ -99,7 +152,8 @@ def main():
     history = []
     start = perf_counter()
     # Start with one variant per product, then shuffle additional formatting variants.
-    unique = list({row["evidence_key"]: row for row in reversed(rows)}.values())
+    key = "pair_id" if binary else "evidence_key"
+    unique = list({row[key]: row for row in reversed(rows)}.values())
     rng.shuffle(unique)
     natural = [row for row in unique if row.get("source_profile") == "teacher-authored-natural-training"]
     ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
@@ -120,40 +174,22 @@ def main():
                    else ordinary[(step - authored_steps - 1) % len(ordinary)])
         else:
             row = unique[(step - 1) % len(unique)] if step <= len(unique) else rng.choice(rows)
-        product = normalized(row["input"], "synthetic-training", row["id"])
-        search = deployment_search or classifier.search
-        candidates = (search.retrieve(product.evidence, 8, product.language) if search
-                      else classifier.catalog.retrieve(product.evidence, 6, True))
-        ranked = model_paths = [path for path, _ in candidates]
-        expected = row["expected"]
-        adjustments = None
-        if deployment_search:
-            if not candidates:
-                candidates = [(leaf, classifier.config["minimum_retrieval_score"])
-                              for leaf in rng.sample([path for path in classifier.catalog.leaves if path != expected], 4)]
-            top_score = max(value for _, value in candidates)
-            rng.shuffle(candidates)
-            model_paths = [path for path, _ in candidates]
-            adjustments = [classifier.config["fusion_lexical_weight"] * (value - top_score) for _, value in candidates]
-            adjustments.append(-min(classifier.config["fusion_abstain_bias_cap"],
-                                    classifier.config["fusion_abstain_bias_scale"] * top_score))
+        if binary:
+            conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         else:
-            if expected and expected not in ranked:
-                model_paths = ranked[:max(5, len(ranked) - 1)] + [expected]
-            if len(model_paths) < 2:
-                model_paths = list(dict.fromkeys(model_paths + rng.sample(list(classifier.catalog.leaves), 4)))
-            rng.shuffle(model_paths)
-        options = CHOICES[:len(model_paths)] + ABSTAIN
-        correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
-        targets["supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"] += 1
+            product = normalized(row["input"], "synthetic-training", row["id"])
+            conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
+                classifier, product, row, deployment_search, rng
+            )
+        targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
-        encoded = model.encode(messages(classifier.instructions, product.evidence, classifier.catalog, model_paths))
+        encoded = model.encode(conversation)
         optimizer.zero_grad(set_to_none=True)
         scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
-        weights = torch.stack([scores[model.tokens[letter]].max() for letter in options]).unsqueeze(0)
+        weights = torch.stack([scores[tokens].max() for tokens in candidate_tokens]).unsqueeze(0)
         if adjustments is not None:
             weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
-        target = torch.tensor([options.index(correct)], device=model.device)
+        target = torch.tensor([index], device=model.device)
         loss = torch.nn.functional.cross_entropy(weights, target)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(trainable, 1.0)
@@ -167,6 +203,7 @@ def main():
             "trainable_parameters": sum(parameter.numel() for parameter in trainable),
             "training_sha256": metadata["sha256"],
             "training_records": len(rows), "retrieval": args.retrieval, "learning_rate": args.learning_rate,
+            "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
         })
         print(event, flush=True)
