@@ -199,6 +199,22 @@ def page(report, session, active=None):
                  item["counts"].get("excluded_groups", 0), item["counts"].get("selected_groups", 0))
                 for name, item in cross_source.items()
             ])))
+    stratified = next((item["stratified_sampling"] for item in reversed(rounds)
+                       if item.get("stratified_sampling")), None)
+    if stratified and stratified["selected"]:
+        materialized = next((item["source_materialization"] for item in reversed(rounds)
+                             if item.get("source_materialization")), {})
+        counts = materialized.get("counts", {})
+        sections.append(("Stratified French DirtyInput cohort", table(
+            ("Category area", "Selected groups", "Distinct sampling families"), [
+                (name.replace("_", " "), row["groups"], row["supplier_hint_families"])
+                for name, row in stratified["selected"].items()
+            ]) + table(("Measure", "Count"), [
+                ("French source groups read", stratified["counts"].get("source_groups_read", 0)),
+                ("Source locators recovered", counts.get("matched_locators", "—")),
+                ("Usable products", counts.get("selected_records", "—")),
+                ("Possible English counterparts excluded", materialized.get("rejected", {}).get("possible_translation", "—")),
+            ]) + "<p>Supplier categories determine sampling strata. Teacher references are based on article evidence and the pinned catalog.</p>"))
     annotations = next((item["supplier_annotations"] for item in reversed(rounds)
                         if item.get("supplier_annotations")), None)
     if annotations:

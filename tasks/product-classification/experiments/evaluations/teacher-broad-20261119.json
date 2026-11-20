@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 25",
+  "phase": "Teacher reviewed run 29",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-20T01:17:15.270663+00:00",
+  "updated_at": "2026-11-20T01:50:27.569759+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -3764,6 +3764,582 @@
           "The same one-per-family rule selected 16 hand-tool and 16 machine groups from distinct broad source families."
         ],
         "next_experiment": "Verify every frozen locator and group hash through the sealed source parser, mask possible English counterparts by product identity, and snapshot only normalized product evidence. Do not run classification or infer expected labels in this run. Review the resulting cohorts before assigning provisional references."
+      }
+    },
+    {
+      "round": 26,
+      "hypothesis": "The sealed ingestion runtime recovers the locators and unlabelled evidence of all selected native groups while rejecting translation or duplicate identities.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:17:15.660402+00:00",
+      "updated_at": "2026-11-20T01:27:13.213681+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "source_materialization": {
+        "counts": {
+          "translation_articles_read": 88294,
+          "source_articles_read": 1420264,
+          "matched_locators": 96,
+          "selected_records": 95
+        },
+        "rejected": {
+          "possible_translation": 1
+        }
+      },
+      "phase": "Saved verified native evidence for Teacher review",
+      "peak_process_rss_bytes": 68927488,
+      "private_supplier_snapshot": {
+        "path": ".artifacts/teacher-broad-20261119/supplier-snapshot-26.json",
+        "sha256": "a72895a9c28b904348a55e1ebd0e8099f19465961b9dd2bd0d95580b9315e742"
+      },
+      "finished_at": "2026-11-20T01:27:13.213669+00:00",
+      "reference": {
+        "source": "French DirtyInput ZIP",
+        "draw_round": 25,
+        "unique_locators": 96
+      },
+      "challenger": {
+        "configuration": "Sealed normalized evidence and English product-identity exclusion"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 597.705,
+      "journal_status": "completed",
+      "decision": "confirm-the-corroborated-workwear-package-on-new-cases",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:28:16.715558+00:00",
+        "assessment": "Run 26 completed a 1,420,264-article sealed-runtime source scan and an 88,294-article translation-identity scan in 597.705s. All 96 frozen locators matched their group hashes; 95 unique French records across seven strata remained (9.5 eligible records/minute). One chemical record was excluded due to a matching English product ID. No source classification field was in the snapshot. These are newly observed groups with labels to be reviewed. The slow step was full archive normalization, which is now cached by immutable fingerprint.",
+        "examples": [
+          "The new cohort contains distinct fastener, garment, logistics, hand tool, cutting, machine and chemical items, including supplier prose in more than one language.",
+          "Representative garment and machine records preserve the original article designations and structured properties through the standalone parser."
+        ],
+        "next_experiment": "While the Teacher labels the frozen native sample, evaluate the immutable, separately corroborated workwear implementation on 40 fresh Golden Synthetic records plus the French provisional and real Dutch workwear regression subsets. Require positive exact gains and no additional wrong issue on fresh review controls. This isolates the single policy change from LFM, parsing and catalog changes."
+      }
+    },
+    {
+      "round": 27,
+      "hypothesis": "The sealed corroborated workwear policy improves exact classifications on previously unseen garment variants and does not issue additional unsupported decisions on new wrong-role and specification-conflict controls.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:28:17.178866+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4632595625007525,
+          "semantic_inferences": 127
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4579039795789868,
+          "semantic_inferences": 107
+        }
+      },
+      "panels": {
+        "workwear_confirmation_v3": {
+          "target": 40,
+          "paired": 40,
+          "dataset_sha256": "1f4f290228ef21abdc910dcca565a4f2a37aa37c037fc9eefb99de5c853c32e7",
+          "label": "Fresh multilingual garments and corroborated-role controls",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 40,
+          "families": 9,
+          "branches": 1
+        },
+        "dutch_workwear_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+          "label": "Dutch DirtyInput workwear regression",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 16,
+          "families": 9,
+          "branches": 1
+        },
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T01:34:43.979859+00:00",
+      "panel_scores": {
+        "workwear_confirmation_v3": {
+          "reference": {
+            "cases": 40,
+            "classified": 26,
+            "eligible": 24,
+            "eligible_classified": 16,
+            "correct": 14,
+            "shortlist_hits": 21,
+            "level1_correct": 15,
+            "level2_correct": 15,
+            "level3_correct": 14,
+            "needs_review": 14,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "group_weighted_exact": 0.5833333333333334
+          },
+          "challenger": {
+            "cases": 40,
+            "classified": 39,
+            "eligible": 24,
+            "eligible_classified": 24,
+            "correct": 23,
+            "shortlist_hits": 23,
+            "level1_correct": 23,
+            "level2_correct": 23,
+            "level3_correct": 23,
+            "ambiguous": 16,
+            "appropriate_abstentions": 1,
+            "needs_review": 1,
+            "group_weighted_exact": 0.9583333333333334
+          }
+        },
+        "dutch_workwear_native": {
+          "reference": {
+            "cases": 14,
+            "needs_review": 5,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "classified": 9,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 14,
+            "needs_review": 5,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "classified": 9,
+            "group_weighted_exact": 0.5
+          }
+        },
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 21,
+            "shortlist_hits": 40,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2876712328767123
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2049605632,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.8-workwear-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.8-workwear-rc.2",
+        "manifest_sha256": "4331cb60378e25e704b6fa89d6fbf16c7e7f17fe94187811b3ec0f3499663c70"
+      },
+      "localized_workwear_resolutions": {
+        "workwear_confirmation_v3": {
+          "challenger": 31
+        },
+        "dutch_workwear_native": {
+          "challenger": 1
+        },
+        "french_confirmation": {
+          "challenger": 2
+        }
+      },
+      "finished_at": "2026-11-20T01:34:43.979823+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1"
+      },
+      "challenger": {
+        "release": "v0.4.8-workwear-rc.2"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 388.121,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-27.jsonl",
+        "sha256": "eb08d34be0ddc1e225c11196f74ec1e25615e07a45f250a8d70d91c494fa7525"
+      },
+      "decision": "defer-the-workwear-release-and-investigate-catalog-breadth",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:36:41.521466+00:00",
+        "assessment": "Run 27 ran 152 comparisons in 388.121s (23.5 pairs/minute) and added 40 newly observed synthetic groups from nine targeted families. Exact workwear results improved from 14/24 to 23/24 on the fresh panel, but appropriate review fell from 6/16 to 1/16 with five additional unsupported issues. Dutch source workwear remained 7/14; French provisional exact improved from 19/73 to 21/73 with 3/4 appropriate review in both arms. The immutable rc.2 is retained as an experimental artifact and is unsuitable for recommendation. The new real source sample has been separately frozen with 71 provisional exact references across 71 catalog families, including 29 previously unrepresented families, one insufficient record and 23 unresolved.",
+        "examples": [
+          "A repair kit inherited its jacket's fabric information; a comparative garment photo and a group-level jacket entry also failed to establish what was supplied.",
+          "Previously measured French and cross-format outputs include 43/133 eligible cases with the correct level-three family absent from the shortlist. That is a broader bottleneck than the individual workwear route."
+        ],
+        "next_experiment": "On exposed regression groups, compare normal retrieval, the prior role-protected shortlist and a tail reserve backed by separate title and description agreement. Inspect exact and family recall, displaced alternatives and retrieval cost before choosing a semantic test. Keep the newly frozen DirtyInput cohort out of this development probe."
+      }
+    },
+    {
+      "round": 28,
+      "hypothesis": "Corroborated catalog roles in separate source fields improve shortlist recall for heterogeneous article exports while protecting leading lexical candidates.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:36:41.984459+00:00",
+      "metrics": {},
+      "retrieval_metrics": {
+        "french_confirmation": {
+          "baseline": {
+            "eligible": 73,
+            "leaf_at_8": 35,
+            "leaf_at_12": 38,
+            "leaf_at_24": 45,
+            "family_at_8": 48,
+            "median_seconds": 0.021676083095371723
+          },
+          "role_keep4": {
+            "eligible": 73,
+            "leaf_at_8": 49,
+            "leaf_at_12": 49,
+            "leaf_at_24": 53,
+            "family_at_8": 59,
+            "median_seconds": 0.07958358293399215
+          },
+          "cross_field_catalog": {
+            "eligible": 73,
+            "leaf_at_8": 38,
+            "leaf_at_12": 41,
+            "leaf_at_24": 46,
+            "family_at_8": 51,
+            "median_seconds": 0.020108249969780445
+          }
+        },
+        "golden_confirmation": {
+          "baseline": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.006772270426154137
+          },
+          "role_keep4": {
+            "eligible": 60,
+            "leaf_at_8": 31,
+            "leaf_at_12": 34,
+            "leaf_at_24": 39,
+            "family_at_8": 32,
+            "median_seconds": 0.12999720848165452
+          },
+          "cross_field_catalog": {
+            "eligible": 60,
+            "leaf_at_8": 25,
+            "leaf_at_12": 28,
+            "leaf_at_24": 31,
+            "family_at_8": 28,
+            "median_seconds": 0.005324645899236202
+          }
+        },
+        "fasteners": {
+          "baseline": {
+            "eligible": 12,
+            "leaf_at_8": 6,
+            "leaf_at_12": 7,
+            "leaf_at_24": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.012393187615089118
+          },
+          "role_keep4": {
+            "eligible": 12,
+            "leaf_at_8": 12,
+            "leaf_at_12": 12,
+            "leaf_at_24": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.06904304155614227
+          },
+          "cross_field_catalog": {
+            "eligible": 12,
+            "leaf_at_8": 9,
+            "leaf_at_12": 10,
+            "leaf_at_24": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.008996916934847832
+          }
+        },
+        "machines": {
+          "baseline": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.012011917075142264
+          },
+          "role_keep4": {
+            "eligible": 3,
+            "leaf_at_8": 0,
+            "leaf_at_12": 0,
+            "leaf_at_24": 1,
+            "family_at_8": 0,
+            "median_seconds": 0.014137875055894256
+          },
+          "cross_field_catalog": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "leaf_at_12": 1,
+            "leaf_at_24": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.00708204205147922
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_confirmation": {
+          "target": 73,
+          "paired": 73,
+          "groups": 73,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2"
+        },
+        "golden_confirmation": {
+          "target": 60,
+          "paired": 60,
+          "groups": 60,
+          "branches": 20,
+          "evidence_kind": "synthetic development",
+          "sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43"
+        },
+        "fasteners": {
+          "target": 12,
+          "paired": 12,
+          "groups": 12,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec"
+        },
+        "machines": {
+          "target": 3,
+          "paired": 3,
+          "groups": 3,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T01:37:06.279520+00:00",
+      "peak_process_rss_bytes": 1049755648,
+      "finished_at": "2026-11-20T01:37:06.279514+00:00",
+      "reference": {
+        "retrieval": "baseline (sealed v0.4.7-standard-rc.1 shortlist)"
+      },
+      "challenger": {
+        "retrieval": "cross_field_catalog (up to two corroborated reserve candidates), compared with former role_keep4"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 25.813,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-28.jsonl",
+        "sha256": "29a54609d27b161732c73d27043c65402b4501388beb79265701f9fa45645fac"
+      },
+      "decision": "test-fresh-native-classification-with-corroborated-retrieval",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:38:10.978452+00:00",
+        "assessment": "Run 28 examined 148 eligible previously exposed groups with three candidate rankers in 25.813s (344 matched examples/minute, CPU, no model classification). Cross-field reserve raised top-eight recall from 35/73 to 38/73 on French and from 6/12 to 9/12 on Dutch fasteners. It maintained 25/60 on the natural Golden Synthetic panel and 1/3 in the machine subset. No prior exact shortlist hit was displaced. Role-keep4 offered higher broad recall on these panels but has a documented weaker end-to-end result. Corroborated reserve changes fewer options and remains computationally close to the unmodified shortlist; cache warmth means the apparent speed advantage is not established.",
+        "examples": [
+          "Separate sold-object fields pulled the centrifuge pump and a protective bollard into the eight candidates without removing the previous family evidence.",
+          "The Dutch contact evidence returned the matching masonry anchor and tile drill while retaining the leading lexical candidates."
+        ],
+        "next_experiment": "Compare the original and corroborated-reserve classifications on the fresh stratified 95-group native review and the existing natural Golden Synthetic regression. Evaluate per-source-stratum outcomes, exact and hierarchical validity, appropriate review, and matched latency. Do not promote if the new recall does not lead to materially more correct and well supported decisions."
+      }
+    },
+    {
+      "round": 29,
+      "hypothesis": "A corroborated two-slot reserve increases exact EZ-base classifications on the newly annotated French DirtyInput groups without adding unsupported decisions on uncertain cases.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:38:11.408123+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8118900415720418,
+          "semantic_inferences": 166
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8120917085325345,
+          "semantic_inferences": 166
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "golden_confirmation": {
+          "target": 75,
+          "paired": 75,
+          "dataset_sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43",
+          "label": "Previously exposed natural multilingual Golden Synthetic regression",
+          "evidence_kind": "synthetic development reuse",
+          "unresolved": 0,
+          "groups": 60,
+          "families": 60,
+          "branches": 20
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T01:48:44.056446+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 43,
+            "eligible": 71,
+            "eligible_classified": 29,
+            "correct": 5,
+            "shortlist_hits": 36,
+            "level1_correct": 16,
+            "level2_correct": 13,
+            "level3_correct": 8,
+            "classified": 29,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.07042253521126761
+          }
+        },
+        "golden_confirmation": {
+          "reference": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2306293760,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-20T01:48:44.056397+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "retrieval": "unchanged"
+      },
+      "challenger": {
+        "policy": "Cross-field corroboration as a shortlist reserve; same pinned LFM scorer and output contract"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 634.312,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-29.jsonl",
+        "sha256": "273cb5f4c906fdde2203c0e33fc0a0be87cfea8fab0e5c28b0c055970dff5263"
+      },
+      "decision": "isolate-semantic-choice-from-retrieval",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:50:27.569308+00:00",
+        "assessment": "Run 29 compared 170 inputs in 634.312s (16.1 pairs/minute). The new native cohort added 95 distinct groups and 71 exact provisional families, including 29 previously uncovered. Exact native results improved from 4/71 to 5/71, while shortlist hits moved from 34/71 to 36/71. The sole insufficient record received review in both arms. Natural Golden Synthetic remained 10/60 exact with 14/15 appropriate reviews and runtime latency was comparable at about 1.81s per record. The modest recall improvement did not resolve the broader task. Thirty eligible native records already had a correct shortlist choice that the reference did not select.",
+        "examples": [
+          "The corroborated reserve recovered an aluminium telescopic ladder. It did not fix the clear neodymium magnet, which had an exact nearby option yet received an unrelated LED-strip label.",
+          "Several selected fasteners have explicit standard or material values, but the generic catalog-group material details dominated the contextual hints."
+        ],
+        "next_experiment": "Compare the same catalog shortlist and scorer with a structured representation of the full evidence already present in the runtime input. Mark the separate actual article description, group name, technical specifications and structured properties. Reuse the R29 reference decisions using identical checksums, and measure changes to correct selections, wrong issues and appropriate review on the now-exposed evidence."
       }
     }
   ],

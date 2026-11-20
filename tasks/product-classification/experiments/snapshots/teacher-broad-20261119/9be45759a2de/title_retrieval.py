@@ -1,0 +1,83 @@
+"""Compare primary article names with the full normalized product evidence."""
+
+from itertools import zip_longest
+
+from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
+from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
+from technical_retrieval import TechnicalRetrieval
+
+
+TITLE_MODES = {"title_only", "title_weighted", "title_reserve"}
+DESCRIPTIONS = {"description", "omschrijving", "beschreibung", "omschrijvingartikel"}
+ADDITIONAL_TITLES = {"bezeichnung", "article name", "articletext"}
+
+
+def primary_text(evidence):
+    titles, descriptions = [], []
+    for field in evidence.split(" | "):
+        key, separator, value = field.partition(": ")
+        if not separator:
+            continue
+        name = key.casefold()
+        if name in TITLE_FIELDS | ADDITIONAL_TITLES:
+            titles.append(value[:160])
+        elif name in DESCRIPTIONS:
+            descriptions.append(value[:160])
+    return " ".join(list(dict.fromkeys(titles or descriptions))[:3])
+
+
+class TitleRetrieval:
+    def __init__(self, lexical, mode):
+        if mode not in TITLE_MODES:
+            raise ValueError(f"Unknown title retrieval mode: {mode}")
+        self.lexical = lexical
+        self.mode = mode
+
+    def retrieve(self, evidence, limit, language):
+        title = primary_text(evidence)
+        if not title or limit < 2:
+            return self.lexical.retrieve(evidence, limit, language)
+        if self.mode == "title_only":
+            return self.lexical.retrieve(title, limit, language)
+
+        pool = max(32, limit * 3)
+        baseline = self.lexical.retrieve(evidence, pool, language)
+        title_ranked = self.lexical.retrieve(title, pool, language)
+        if not baseline or not title_ranked:
+            return (baseline or title_ranked)[:limit]
+        baseline_scores = dict(baseline)
+        scale = baseline[0][1] / title_ranked[0][1]
+        title_scores = {path: score * scale for path, score in title_ranked}
+        if self.mode == "title_weighted":
+            combined = [(path, 0.45 * baseline_scores.get(path, 0) + 0.55 * title_scores.get(path, 0))
+                        for path in baseline_scores.keys() | title_scores.keys()]
+            return sorted(combined, key=lambda item: (-item[1], item[0]))[:limit]
+
+        retained = baseline[:(limit + 1) // 2]
+        seen = {path for path, _ in retained}
+        tail = []
+        for primary, full in zip_longest(title_scores, baseline_scores):
+            for path in (primary, full):
+                if path is None or path in seen:
+                    continue
+                seen.add(path)
+                score = max(baseline_scores.get(path, 0), title_scores.get(path, 0))
+                tail.append((path, min(score, retained[-1][1])))
+                if len(retained) + len(tail) == limit:
+                    return retained + tail
+        return retained + tail
+
+
+def search_view(catalog, lexical, mode, role_search=None):
+    if mode in PROTECTED_COUNTS:
+        indexed = role_search if role_search is not None else RoleRetrieval(catalog, lexical, "role_chars")
+        return ProtectedRoleSearch(indexed, PROTECTED_COUNTS[mode])
+    if mode in ROLE_MODES:
+        if mode == "role_chars" and role_search is not None:
+            return role_search
+        return RoleRetrieval(catalog, lexical, mode)
+    if mode in TITLE_MODES:
+        return TitleRetrieval(lexical, mode)
+    if mode == "technical":
+        return TechnicalRetrieval(catalog, lexical)
+    return CatalogRetrieval(catalog, lexical, mode)

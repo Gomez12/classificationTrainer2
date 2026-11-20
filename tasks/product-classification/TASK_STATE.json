@@ -195,7 +195,8 @@
     "golden_synthetic_natural_role_confirmation_v4_1": "datasets/checkdata/goldensynthetic/natural-role-confirmation-v4.1.manifest.json",
     "training_sold_item_query_v1": "datasets/syntheticdata/natural-role-query-v1-train.manifest.json",
     "golden_synthetic_localized_workwear_confirmation_v1": "datasets/checkdata/goldensynthetic/localized-workwear-confirmation-v1.manifest.json",
-    "golden_synthetic_localized_workwear_confirmation_v2": "datasets/checkdata/goldensynthetic/localized-workwear-confirmation-v2.manifest.json"
+    "golden_synthetic_localized_workwear_confirmation_v2": "datasets/checkdata/goldensynthetic/localized-workwear-confirmation-v2.manifest.json",
+    "workwear_locale_confirmation_v3": "datasets/checkdata/goldensynthetic/localized-workwear-confirmation-v3.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -452,7 +453,8 @@
     "checkdata/goldensynthetic/natural-role-confirmation-v4.1.manifest.json": "3763b261b4f2e3cee8c6cd902b146cb083d570c3dbf5ab12cfa56f396111b221",
     "syntheticdata/natural-role-query-v1-train.manifest.json": "317ae11b472c7986db17e4abe3ddec5d082c15ea60b5d6a3cd214c771393d131",
     "checkdata/goldensynthetic/localized-workwear-confirmation-v1.manifest.json": "e139172c90d7690456bebe66007589a9a7d60a86c0445345e53c6cb16c9c2f0e",
-    "checkdata/goldensynthetic/localized-workwear-confirmation-v2.manifest.json": "0f5f46ea909f14e2f124b5628138f03bc74e05d2aa28fbde7b29471598a1766f"
+    "checkdata/goldensynthetic/localized-workwear-confirmation-v2.manifest.json": "0f5f46ea909f14e2f124b5628138f03bc74e05d2aa28fbde7b29471598a1766f",
+    "checkdata/goldensynthetic/localized-workwear-confirmation-v3.manifest.json": "b24c858bdd8e398a85e790fc484cebace25f760d6d9b982c36f4024fcb51567b"
   },
   "task_history": [],
   "session_summary": {
@@ -635,6 +637,34 @@
       "independent_cli_smoke": "passed",
       "paired_package_comparison": "teacher-retrieval-20261119-20",
       "paired_package_records": 206
+    },
+    "v0.4.8-workwear-rc.1": {
+      "release_id": "v0.4.8-workwear-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.8-workwear-rc.1",
+      "manifest_sha256": "0b04ab0e1cceff65323468ce059a1a3b2ceecd6dace3a3e8d202074bf08c38c3",
+      "run": "teacher-broad-20261119-23",
+      "builder": "tools/build_workwear_candidate.py",
+      "build_arguments": [
+        "--revision",
+        "1"
+      ],
+      "release_decision": "experiments/release-decisions/v0.4.8-workwear-rc.1.json",
+      "status": "experimental_review_regression",
+      "production_approved": false
+    },
+    "v0.4.8-workwear-rc.2": {
+      "release_id": "v0.4.8-workwear-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.8-workwear-rc.2",
+      "manifest_sha256": "4331cb60378e25e704b6fa89d6fbf16c7e7f17fe94187811b3ec0f3499663c70",
+      "run": "teacher-broad-20261119-27",
+      "builder": "tools/build_workwear_candidate.py",
+      "build_arguments": [
+        "--revision",
+        "2"
+      ],
+      "release_decision": "experiments/release-decisions/v0.4.8-workwear-rc.2.json",
+      "status": "experimental_review_regression",
+      "production_approved": false
     }
   },
   "retained_experiment": {
@@ -806,6 +836,15 @@
       "sampling_run": "teacher-broad-20261119-16",
       "predeclared_run": "teacher-broad-20261119-17",
       "purpose": "independent provisional cross-format confirmation"
+    },
+    "french_stratified_provisional": {
+      "reference": "experiments/candidates/native/french-stratified-review-v1.json",
+      "predeclared_run": "teacher-broad-20261119-29",
+      "purpose": "Independent provisional references across seven category areas.",
+      "records": 95,
+      "provisional_exact": 71,
+      "unresolved": 23,
+      "insufficient": 1
     }
   },
   "common_cohort_benchmarks": {
@@ -867,7 +906,7 @@
     "evaluation": "experiments/evaluations/teacher-broad-20261119.json",
     "budget_seconds": 32400,
     "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-    "reviewed_runs": 25
+    "reviewed_runs": 29
   },
   "dataset_revision_notes": {
     "natural-role-confirmation-v4": {

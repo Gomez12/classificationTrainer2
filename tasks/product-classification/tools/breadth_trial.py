@@ -32,6 +32,7 @@ from native_review import read_native_review
 from permutation_options import PermutationOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from scoring_trace import ScoringTrace
+from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
 from standard_conflict_evidence import StandardConflictEvidence
 from standard_evidence import StandardEvidence
@@ -207,6 +208,10 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/title_retrieval.py", "tools/role_retrieval.py", "tools/product_names.py"))
     if policy.get("direct_title"):
         required.update(("tools/direct_title.py", "tools/breadth_trial.py"))
+    if policy.get("retrieval_mode") == "cross_field_catalog":
+        required.update(("tools/cross_field_catalog.py", "tools/title_retrieval.py",
+                         "tools/product_names.py", "tools/role_retrieval.py",
+                         "tools/standard_evidence.py", "tools/technical_retrieval.py"))
     if policy.get("machine_evidence"):
         required.update(("tools/machine_evidence.py", "tools/breadth_trial.py"))
     if policy.get("standard_evidence"):
@@ -214,6 +219,8 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("standard_conflict_evidence"):
         required.update(("tools/standard_evidence.py", "tools/standard_conflict_evidence.py",
                          "tools/technical_retrieval.py", "tools/breadth_trial.py"))
+    if policy.get("scoped_evidence_options"):
+        required.update(("tools/scoped_evidence_options.py", "tools/product_names.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if policy.get("permutation_options"):
@@ -349,6 +356,10 @@ def main():
         for name, arm in spec.get("arm_policies", {}).items() if arm.get("compact_options")
     }
     for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("scoped_evidence_options"):
+            if name in model_views:
+                raise ValueError("Grouped evidence requires the original shortlist presentation")
+            model_views[name] = ScopedEvidenceOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
