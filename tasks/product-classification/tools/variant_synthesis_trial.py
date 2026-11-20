@@ -18,10 +18,12 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page
+from xml_context_evidence import NUMBERED_SPECIFICATION
 import article_series_data
 import catalog_article_role_data
 import sold_configuration_data
 import variant_role_data
+import xml_provenance_data
 
 
 CORPORA = {
@@ -29,7 +31,20 @@ CORPORA = {
     catalog_article_role_data.STEM: catalog_article_role_data,
     variant_role_data.STEM: variant_role_data,
     sold_configuration_data.STEM: sold_configuration_data,
+    xml_provenance_data.STEM: xml_provenance_data,
 }
+
+
+def verify_group_context(row, product):
+    expected = row["input"].get("group_specifications", ())
+    if not expected:
+        return False
+    fields = [part.partition(": ") for part in product.evidence.split(" | ")]
+    actual = [value for name, separator, value in fields
+              if separator and NUMBERED_SPECIFICATION.fullmatch(name.casefold())]
+    if actual != [" ".join(value.split()) for value in expected]:
+        raise ValueError("Numbered WebshopXML group context changed during normalization")
+    return True
 
 
 def main():
@@ -65,8 +80,8 @@ def main():
     parse = reader(bundle, "variant_synthesis_runtime")
     output = folder / f"variant-corpus-{number:02}"
     output.mkdir(exist_ok=False)
-    publish("Generating disjoint training, development and confirmation examples")
     corpus = CORPORA[spec.get("corpus", variant_role_data.STEM)]
+    publish("Generating disjoint examples for " + ", ".join(corpus.QUOTAS))
     script = Path(corpus.__file__)
     subprocess.run([sys.executable, "-B", str(script), "--catalog", str(catalog_source),
                     "--output", str(output)], cwd=ROOT, check=True)
@@ -96,6 +111,7 @@ def main():
                          and bool(parsed[row["id"]].evidence) for row in records)
             if stable != len(records):
                 raise ValueError("The standalone readers changed or lost synthetic article identities")
+            numbered = sum(verify_group_context(row, parsed[row["id"]]) for row in records)
             result["synthetic_inventory"][split] = {
                 "records": len(records), "positives": sum(row["expected"] is not None for row in records),
                 "groups": len({row["group"] for row in records}), "families": descriptor["families"],
@@ -105,6 +121,8 @@ def main():
                 "verified_parsing": stable, "path": path.relative_to(ROOT).as_posix(),
                 "sha256": descriptor["sha256"], "manifest_sha256": digest(path.with_suffix(".manifest.json")),
             }
+            if numbered:
+                result["synthetic_inventory"][split]["verified_numbered_group_context"] = numbered
             publish(f"Verified {stable:,} {split} example identities and the full catalog paths")
     result.update(status="measured" if complete else "partial", finished_at=now())
     publish("Saved synthetic coverage and parser checks for Teacher review")

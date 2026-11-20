@@ -18,7 +18,8 @@ def xml_export(path, rows, language):
     for row in rows:
         fields = row["input"]
         identity = row["id"]
-        key = row["group"], fields["name"], tuple(fields["attributes"])
+        specifications = tuple(fields.get("group_specifications", ()))
+        key = row["group"], fields["name"], tuple(fields["attributes"]), specifications
         if key not in nodes:
             group = ET.SubElement(groups, "ArticleGroup", {"id": f"fixture-{len(nodes) + 1}"})
             ET.SubElement(group, "Name").text = fields["name"]
@@ -26,6 +27,11 @@ def xml_export(path, rows, language):
             headers = ET.SubElement(group, "SupplierHeaders")
             for column, label in enumerate(fields["attributes"]):
                 ET.SubElement(headers, "SupplierHeader", {"id": str(column), "name": label})
+            if specifications:
+                specifications_node = ET.SubElement(group, "Specifications")
+                for specification in specifications:
+                    item = ET.SubElement(specifications_node, "Specification")
+                    ET.SubElement(item, "Header").text = specification
             nodes[key] = ET.SubElement(group, "Articles")
         article = ET.SubElement(nodes[key], "Article", {"id": f"internal-{identity}"})
         ET.SubElement(article, "ArticleNumber").text = identity

@@ -95,6 +95,8 @@ def training_inventory(state):
         ("article_role_v2_training", "Article and adjacent roles", "Training split"),
         ("article_role_v2_development", "Article and adjacent roles", "Development split"),
         ("article_role_v2_confirmation", "Article and adjacent roles", "Frozen confirmation split"),
+        ("xml_provenance_development", "Numbered WebshopXML evidence", "Golden Synthetic development split"),
+        ("xml_provenance_confirmation", "Numbered WebshopXML evidence", "Golden Synthetic frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:
