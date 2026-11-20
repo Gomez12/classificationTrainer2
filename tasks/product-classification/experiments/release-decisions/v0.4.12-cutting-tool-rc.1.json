@@ -1,0 +1,336 @@
+{
+  "id": "v0.4.12-cutting-tool-rc.1",
+  "status": "experimental_cutting_tool_and_regression_scope_verified",
+  "production_approved": false,
+  "decision": "Retain the corroborated twist-drill and countersink package for scoped technical trials. Broad performance remains below the task guide, and the recommended default is preserved.",
+  "manifest_sha256": "fce37d5b9974411fe3abed4e3208382dfcc183910037cd85de39431d15b37acd",
+  "artifact_path": ".artifacts/releases/product-classification/v0.4.12-cutting-tool-rc.1",
+  "builder": "tools/build_cutting_tool_candidate.py",
+  "builder_commit": "80abe1f",
+  "base_release": "v0.4.11-tool-drive-rc.1",
+  "base_manifest_sha256": "ebc09475f06b31385eefd15095ebce2f83d425d2b8a446d7485e82cc0b08ee13",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "evaluation": "experiments/evaluations/teacher-broad-20261119.json",
+  "runs": [
+    "teacher-broad-20261119-82",
+    "teacher-broad-20261119-83",
+    "teacher-broad-20261119-84",
+    "teacher-broad-20261119-85",
+    "teacher-broad-20261119-86",
+    "teacher-broad-20261119-87",
+    "teacher-broad-20261119-88"
+  ],
+  "portable_tests": {
+    "passed": 36
+  },
+  "independent_cli_smoke": {
+    "verified_at": "2026-11-20T07:05:59.507742+00:00",
+    "passed": true,
+    "device": "mps",
+    "release_id": "v0.4.12-cutting-tool-rc.1",
+    "input_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+    "output_sha256": "ef914ee9fd1727b437a764abe9b00d184fc8047b58d38044eb649e2e059412a1",
+    "schemas_validated": 4,
+    "outcomes": [
+      "needs_review",
+      "classified",
+      "needs_review",
+      "invalid_input"
+    ],
+    "source_location_preserved": true
+  },
+  "paired_package_records": 274,
+  "paired_runtime_seconds": 813.641,
+  "paired_quality": {
+    "english_cutting_confirmation": {
+      "reference": {
+        "cases": 10,
+        "classified": 8,
+        "eligible": 10,
+        "eligible_classified": 8,
+        "correct": 0,
+        "shortlist_hits": 6,
+        "level1_correct": 8,
+        "level2_correct": 7,
+        "level3_correct": 7,
+        "needs_review": 2,
+        "group_weighted_exact": 0.0
+      },
+      "challenger": {
+        "cases": 10,
+        "classified": 10,
+        "eligible": 10,
+        "eligible_classified": 10,
+        "correct": 9,
+        "shortlist_hits": 9,
+        "level1_correct": 10,
+        "level2_correct": 10,
+        "level3_correct": 10,
+        "group_weighted_exact": 0.9444444444444444
+      }
+    },
+    "french_cutting_confirmation": {
+      "reference": {
+        "cases": 12,
+        "classified": 8,
+        "eligible": 12,
+        "eligible_classified": 8,
+        "correct": 1,
+        "shortlist_hits": 4,
+        "level1_correct": 7,
+        "level2_correct": 3,
+        "level3_correct": 3,
+        "needs_review": 4,
+        "group_weighted_exact": 0.09090909090909091
+      },
+      "challenger": {
+        "cases": 12,
+        "classified": 11,
+        "eligible": 12,
+        "eligible_classified": 11,
+        "correct": 9,
+        "shortlist_hits": 10,
+        "level1_correct": 11,
+        "level2_correct": 10,
+        "level3_correct": 10,
+        "needs_review": 1,
+        "group_weighted_exact": 0.7727272727272727
+      }
+    },
+    "makita_cutting_confirmation": {
+      "reference": {
+        "cases": 7,
+        "classified": 5,
+        "eligible": 7,
+        "eligible_classified": 5,
+        "correct": 0,
+        "shortlist_hits": 5,
+        "level1_correct": 5,
+        "level2_correct": 0,
+        "level3_correct": 0,
+        "needs_review": 2,
+        "group_weighted_exact": 0.0
+      },
+      "challenger": {
+        "cases": 7,
+        "classified": 7,
+        "eligible": 7,
+        "eligible_classified": 7,
+        "correct": 7,
+        "shortlist_hits": 7,
+        "level1_correct": 7,
+        "level2_correct": 7,
+        "level3_correct": 7,
+        "group_weighted_exact": 1.0
+      }
+    },
+    "english_cutting_tool": {
+      "reference": {
+        "cases": 13,
+        "classified": 10,
+        "eligible": 13,
+        "eligible_classified": 10,
+        "correct": 1,
+        "shortlist_hits": 7,
+        "level1_correct": 10,
+        "level2_correct": 9,
+        "level3_correct": 8,
+        "needs_review": 3,
+        "group_weighted_exact": 0.09090909090909091
+      },
+      "challenger": {
+        "cases": 13,
+        "classified": 13,
+        "eligible": 13,
+        "eligible_classified": 13,
+        "correct": 13,
+        "shortlist_hits": 13,
+        "level1_correct": 13,
+        "level2_correct": 13,
+        "level3_correct": 13,
+        "group_weighted_exact": 1.0
+      }
+    },
+    "french_cutting_tool": {
+      "reference": {
+        "cases": 14,
+        "classified": 10,
+        "eligible": 14,
+        "eligible_classified": 10,
+        "correct": 2,
+        "shortlist_hits": 6,
+        "level1_correct": 8,
+        "level2_correct": 7,
+        "level3_correct": 7,
+        "needs_review": 4,
+        "group_weighted_exact": 0.18181818181818182
+      },
+      "challenger": {
+        "cases": 14,
+        "classified": 13,
+        "eligible": 14,
+        "eligible_classified": 13,
+        "correct": 13,
+        "shortlist_hits": 13,
+        "level1_correct": 13,
+        "level2_correct": 13,
+        "level3_correct": 13,
+        "needs_review": 1,
+        "group_weighted_exact": 0.9545454545454546
+      }
+    },
+    "makita_countersink_controls": {
+      "reference": {
+        "cases": 6,
+        "needs_review": 1,
+        "eligible": 6,
+        "eligible_classified": 5,
+        "correct": 0,
+        "shortlist_hits": 4,
+        "level1_correct": 5,
+        "level2_correct": 0,
+        "level3_correct": 0,
+        "classified": 5,
+        "group_weighted_exact": 0.0
+      },
+      "challenger": {
+        "cases": 6,
+        "classified": 6,
+        "eligible": 6,
+        "eligible_classified": 6,
+        "correct": 6,
+        "shortlist_hits": 6,
+        "level1_correct": 6,
+        "level2_correct": 6,
+        "level3_correct": 6,
+        "group_weighted_exact": 1.0
+      }
+    },
+    "french_volume_native": {
+      "reference": {
+        "cases": 61,
+        "classified": 24,
+        "eligible": 58,
+        "eligible_classified": 24,
+        "correct": 16,
+        "shortlist_hits": 31,
+        "level1_correct": 21,
+        "level2_correct": 21,
+        "level3_correct": 20,
+        "needs_review": 37,
+        "ambiguous": 3,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.27586206896551724
+      },
+      "challenger": {
+        "cases": 61,
+        "classified": 25,
+        "eligible": 58,
+        "eligible_classified": 25,
+        "correct": 17,
+        "shortlist_hits": 31,
+        "level1_correct": 22,
+        "level2_correct": 22,
+        "level3_correct": 21,
+        "needs_review": 36,
+        "ambiguous": 3,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.29310344827586204
+      }
+    },
+    "french_stratified_native": {
+      "reference": {
+        "cases": 72,
+        "needs_review": 42,
+        "eligible": 71,
+        "eligible_classified": 30,
+        "correct": 6,
+        "shortlist_hits": 34,
+        "level1_correct": 17,
+        "level2_correct": 14,
+        "level3_correct": 9,
+        "classified": 30,
+        "ambiguous": 1,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.08450704225352113
+      },
+      "challenger": {
+        "cases": 72,
+        "needs_review": 42,
+        "eligible": 71,
+        "eligible_classified": 30,
+        "correct": 7,
+        "shortlist_hits": 34,
+        "level1_correct": 17,
+        "level2_correct": 14,
+        "level3_correct": 9,
+        "classified": 30,
+        "ambiguous": 1,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.09859154929577464
+      }
+    },
+    "standard_synthetic_regression": {
+      "reference": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "needs_review": 4,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.9583333333333334
+      },
+      "challenger": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "needs_review": 4,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.9583333333333334
+      }
+    }
+  },
+  "limitations": [
+    "The targeted native references are provisional. The scoped exact outcomes do not estimate accuracy over the overall input population.",
+    "The two broader French panels remain weak in categories outside the measured technical routes.",
+    "The inherited standard, tap and drive routes use explicit corroboration. Records lacking reliable product role or variant evidence may require review.",
+    "The package uses the unadapted pinned LFM3 model for ordinary semantic decisions. Trained adapters remain separate artifacts."
+  ]
+}

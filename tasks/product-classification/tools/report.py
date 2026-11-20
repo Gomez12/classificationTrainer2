@@ -11,7 +11,8 @@ ROOT = TASK.parents[1]
 sys.path.insert(0, str(ROOT))
 from framework.methodology.state import read_json
 from framework.reporting.html import bullets, chart, render, table
-from dashboard import benchmark, breadth_evidence, render_index, reviewed_runs, scroll_table, standalone_coverage_table, supplier_evidence
+from dashboard import (benchmark, breadth_evidence, matched_native_evidence, render_index, reviewed_runs,
+                       scroll_table, standalone_coverage_table, supplier_evidence)
 
 
 OUTPUT = TASK / "deliverables/CurrentState"
@@ -159,6 +160,9 @@ def report(session_id=None):
                 break
         evidence = supplier_evidence(trial, archives, recommended, state.get("input_fingerprints"))
         overview.append(("supplier", "Evaluation on actual DirtyInput", evidence))
+        if receipt := metadata.get("matched_native_comparison"):
+            comparison = read_json(TASK / receipt)
+            overview.append(("matched-native", "Latest matched DirtyInput comparison", matched_native_evidence(comparison)))
         latest_breadth = next((item for item in reviewed_runs(archives) if item.get("panels")), None)
         if latest_breadth:
             overview.append(("breadth", "Exploratory classification breadth", breadth_evidence(latest_breadth)))

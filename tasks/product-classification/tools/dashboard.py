@@ -433,6 +433,38 @@ def native_exact_comparison(run, before, after, labels):
     return f"<figure class='native-exact'><figcaption>{caption}</figcaption><dl>{''.join(rows)}</dl></figure>"
 
 
+def matched_native_evidence(comparison):
+    """Present a complete broader native comparison from the session receipt."""
+    baseline, candidate = (comparison["totals"][arm] for arm in ARMS)
+    eligible = candidate["eligible"]
+    records = candidate["records"]
+    if not eligible or (baseline["eligible"], baseline["records"]) != (eligible, records):
+        raise ValueError("The native comparison needs matched counts")
+    comparison_run = {"status": "measured", "native_review": {"eligible": eligible, "records": records}}
+    labels = tuple(comparison[arm]["release_id"] for arm in ARMS)
+    chart = native_exact_comparison(
+        comparison_run,
+        {"cases": records, "labeled": baseline},
+        {"cases": records, "labeled": candidate},
+        labels,
+    )
+    return (
+        chart
+        + scroll_table(("Measure", *labels), [
+            ("Labels issued on eligible articles", *(ratio(arm, "eligible_classified", "eligible")
+                                                      for arm in (baseline, candidate))),
+            ("Exact level-4 among issued labels", *(ratio(arm, "correct", "eligible_classified")
+                                                     for arm in (baseline, candidate))),
+            ("Appropriate review", *(ratio(arm, "appropriate_reviews", "review_controls")
+                                      for arm in (baseline, candidate))),
+        ])
+        + f"<p class='scope'>{records:,} actual articles across {len(comparison['panels'])} sampled panels. "
+        f"Exact results use {eligible:,} provisional Teacher references and exclude "
+        f"{candidate['unresolved']:,} unresolved references. "
+        "The sample measures these releases on the reviewed articles.</p>"
+    )
+
+
 def profiled_supplier_inputs(profile, runs, fingerprints=None):
     rows = []
     articles = 0

@@ -1,0 +1,147 @@
+{
+  "session": "teacher-broad-20261119",
+  "evidence": "Broadly sampled native articles with provisional Teacher references",
+  "reference": {
+    "release_id": "v0.4.7-standard-rc.1",
+    "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+    "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+  },
+  "challenger": {
+    "release_id": "v0.4.12-cutting-tool-rc.1",
+    "path": ".artifacts/releases/product-classification/v0.4.12-cutting-tool-rc.1",
+    "manifest_sha256": "fce37d5b9974411fe3abed4e3208382dfcc183910037cd85de39431d15b37acd"
+  },
+  "panels": {
+    "french_volume_native": {
+      "reference": {
+        "records": 72,
+        "eligible": 58,
+        "eligible_classified": 19,
+        "correct": 8,
+        "unresolved": 11,
+        "review_controls": 3,
+        "appropriate_reviews": 3
+      },
+      "challenger": {
+        "records": 72,
+        "eligible": 58,
+        "eligible_classified": 25,
+        "correct": 17,
+        "unresolved": 11,
+        "review_controls": 3,
+        "appropriate_reviews": 3
+      },
+      "source_runs": [
+        81,
+        88
+      ]
+    },
+    "french_stratified_native": {
+      "reference": {
+        "records": 95,
+        "unresolved": 23,
+        "eligible": 71,
+        "eligible_classified": 28,
+        "correct": 4,
+        "review_controls": 1,
+        "appropriate_reviews": 1
+      },
+      "challenger": {
+        "records": 95,
+        "unresolved": 23,
+        "eligible": 71,
+        "eligible_classified": 30,
+        "correct": 7,
+        "review_controls": 1,
+        "appropriate_reviews": 1
+      },
+      "source_runs": [
+        81,
+        88
+      ]
+    },
+    "english_archive_native": {
+      "reference": {
+        "records": 23,
+        "unresolved": 14,
+        "eligible": 7,
+        "eligible_classified": 1,
+        "correct": 1,
+        "review_controls": 2,
+        "appropriate_reviews": 1
+      },
+      "challenger": {
+        "records": 23,
+        "unresolved": 14,
+        "eligible": 7,
+        "eligible_classified": 2,
+        "correct": 2,
+        "review_controls": 2,
+        "appropriate_reviews": 1
+      },
+      "source_runs": [
+        89
+      ]
+    },
+    "makita_wide_native": {
+      "reference": {
+        "records": 15,
+        "eligible": 11,
+        "eligible_classified": 9,
+        "correct": 9,
+        "unresolved": 4
+      },
+      "challenger": {
+        "records": 15,
+        "eligible": 11,
+        "eligible_classified": 9,
+        "correct": 9,
+        "unresolved": 4
+      },
+      "source_runs": [
+        89
+      ]
+    }
+  },
+  "totals": {
+    "reference": {
+      "records": 205,
+      "eligible": 147,
+      "eligible_classified": 57,
+      "correct": 22,
+      "unresolved": 52,
+      "review_controls": 6,
+      "appropriate_reviews": 5
+    },
+    "challenger": {
+      "records": 205,
+      "eligible": 147,
+      "eligible_classified": 66,
+      "correct": 35,
+      "unresolved": 52,
+      "review_controls": 6,
+      "appropriate_reviews": 5
+    }
+  },
+  "diagnostics_by_run": {
+    "81": {
+      "path": ".artifacts/teacher-broad-20261119/diagnostics-81.jsonl",
+      "sha256": "c5331461ffc889a2ee3ad4464ce45917be17f9197da9fc462e92aa2f19e0799c"
+    },
+    "88": {
+      "path": ".artifacts/teacher-broad-20261119/diagnostics-88.jsonl",
+      "sha256": "549248a7f559472b8e5214d4b32f00e3f1aa9b1afc7b6c881368a70e8872d4be"
+    },
+    "89": {
+      "path": ".artifacts/teacher-broad-20261119/diagnostics-89.jsonl",
+      "sha256": "a405b44c5ebdf47d243946bb04cc4dc821f38e319ed017105780fc28ccfe3c1b"
+    }
+  },
+  "method": [
+    "The 167 French records are joined across runs 81 and 88 using the measured, immutable intermediate release.",
+    "The join requires identical dataset, model, catalog, policy, device and seed, plus per-record product groups, labels, candidates, output statuses and predicted paths for the shared arm.",
+    "Between those runs the evaluation-only source diffs registered the cutting-tool plugin and a sampling selector. Neither is active in the shared sealed arm.",
+    "The 38 English and Makita records were freshly paired in run 89. Their repeated baseline outcomes were checked against run 81.",
+    "Unresolved references are kept outside exact and coverage denominators. The panels are purposive and do not imply a population estimate."
+  ]
+}
