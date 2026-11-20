@@ -89,10 +89,14 @@ def training_inventory(state):
         ("article_series_training", "Article and series evidence", "Training split"),
         ("article_series_development", "Article and series evidence", "Development split"),
         ("article_series_confirmation", "Article and series evidence", "Frozen confirmation split"),
+        ("article_role_v2_training", "Article and adjacent roles", "Training split"),
+        ("article_role_v2_development", "Article and adjacent roles", "Development split"),
+        ("article_role_v2_confirmation", "Article and adjacent roles", "Frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:
-            rows.append((label, added["records"], f"{purpose} · {added['groups']} independent families"))
+            families = added.get("families", added["groups"])
+            rows.append((label, added["records"], f"{purpose} · {families} catalog families"))
     return scroll_table(("Dataset", "Examples", "Purpose"), [
         (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in rows
     ])

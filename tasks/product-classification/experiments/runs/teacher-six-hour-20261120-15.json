@@ -1,0 +1,73 @@
+{
+  "session": "teacher-six-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-six-hour-20261120-15",
+  "round": 15,
+  "python_hash_seed": 0,
+  "worker": "native_ingestion_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112049,
+  "hypothesis": "Treating dynamic supplier cells as product properties prevents them from claiming source identity or article language while preserving the full Dutch archived and ordinary Bär article streams.",
+  "reference": {
+    "release": "v0.4.14-article-series-rc.1",
+    "manifest_sha256": "758f33fb2d1348ac6739ea8cd027d1723a6c9bca00148d76e0f6b14c3e6fd359"
+  },
+  "challenger": {
+    "release": "v0.4.15-table-provenance-rc.1",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "candidate_bundle": "v0.4.15-table-provenance-rc.1",
+  "sources": {
+    "Dump-dutch-webshop.txt.zip": {
+      "expected": 1441895,
+      "locator": "row",
+      "source_name": "Dump-dutch-webshop.txt.zip!Dump-dutch-webshop.txt"
+    },
+    "Bär.txt": {
+      "expected": 34705,
+      "locator": "row"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f3cc10cd93b0ed869a43efb2f33f1ce1eccbdfd43f217fa17e971360cf221d53",
+    "tools/native_ingestion_trial.py": "9b345670f3e81139fe876e01d4854ff416e27f845efbe611eebb69c9c3470f14",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/build_table_provenance_candidate.py": "e24e33103edb6c78f9c40593b1f95c85705df7b5d9054f8c9eddde81f3ad5857",
+    "tools/build_article_series_candidate.py": "39e28d5db14d94389b0fcab0d3ddc64b959b388e6de182c9c50a8b37955c6285",
+    "experiments/candidates/archive-tabular/test_table_provenance.py": "b58415d6cae1abcc4de611906c63804da384645ca5ca68441097826d72015a4b"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/native_ingestion_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-six-hour-20261120/spec-15.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1369142.666389333"
+  ],
+  "session_id": "teacher-six-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T10:07:46.717171+00:00",
+  "status": "completed",
+  "elapsed_seconds": 312.116,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T10:22:41.713053+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T10:12:58.906862+00:00"
+}
