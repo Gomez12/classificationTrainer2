@@ -36,6 +36,7 @@ from native_review import read_native_review
 from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
+from review_shortlist import ReviewShortlist
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
@@ -474,6 +475,12 @@ def main():
         raise ValueError("Review rescue requires fresh, paired base and adapted calls with a positive margin")
     if cached:
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
+    review_shortlist = None
+    if spec.get("review_shortlist"):
+        baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
+        if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
+            raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
+        review_shortlist = ReviewShortlist(classifier)
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
     all_paired = True
     with diagnostics.open("x", encoding="utf-8") as output:
@@ -499,7 +506,7 @@ def main():
                 expected = row["expected"]
                 if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
                     raise ValueError("An expected label falls outside the pinned catalog")
-                original = None
+                original = reference_result = None
                 for method, (search, config, instructions, adapted, direct) in methods.items():
                     saved = cached.get(suite, {}).get(row["id"]) if method == "reference" else None
                     rescue = rescue_margin is not None and method == "challenger"
@@ -507,6 +514,15 @@ def main():
                         status, leaf, recorded_info = original
                         info = {**recorded_info, "review_rescue": "not_attempted"}
                         staged[suite]["preserved_without_second_stage"] += 1
+                    elif review_shortlist and method == "challenger":
+                        result, info = review_shortlist.retry(product, reference_result, original[2])
+                        status, leaf = predicted(result)
+                        stages = staged[suite]
+                        stages[info["review_rescue"]] += 1
+                        if second_stage := info.get("second_stage"):
+                            stages["second_stage_attempts"] += 1
+                            stages["second_stage_model_calls"] += second_stage["model_called"]
+                            calls[method] += second_stage["model_called"]
                     elif saved:
                         if (saved["expected"], saved["group"]) != (expected, row["group"]):
                             raise ValueError("Recorded label or group differs from the selected example")
@@ -567,6 +583,8 @@ def main():
                         calls[method] += info["model_seconds"] is not None
                     if method == "reference":
                         original = status, leaf, info
+                        if review_shortlist:
+                            reference_result = result
                     if resolver := info.get("resolver"):
                         resolutions[resolver][suite][method] += 1
                     if leaf and leaf not in classifier.catalog.nodes:
