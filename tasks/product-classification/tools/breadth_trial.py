@@ -16,6 +16,7 @@ from time import monotonic
 from archive_trial import reader
 from adapter_trials import load_adapter
 from article_field_retrieval import ARTICLE_FIELD_MODES
+from article_series_policy import SEARCH_MODE, ArticleSeriesReview
 from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
@@ -51,6 +52,7 @@ from workwear_corroboration import ConfirmedWorkwear
 RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
                   "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
                   "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear,
+                  "article_series_review": lambda _: ArticleSeriesReview(),
                   "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
                   "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard,
                   "typed_machine_tap": TypedMachineTap, "structured_tool_drive": StructuredToolDrive,
@@ -102,7 +104,8 @@ def configured_arms(classifier, controls):
             if not source.is_relative_to(TASK) or digest(source) != prompt["sha256"]:
                 raise ValueError("Experimental prompt fingerprint changed")
             text = source.read_text(encoding="utf-8")
-        candidate_search = search_view(classifier.catalog, search, item.get("retrieval_mode", "baseline"))
+        mode = item.get("retrieval_mode", "baseline")
+        candidate_search = search if mode == "baseline" else search_view(classifier.catalog, search, mode)
         if item.get("family_search"):
             candidate_search = FamilySearch(classifier.catalog, candidate_search, classifier.model)
         selected = [(key, resolver) for key, resolver in resolvers.items() if item.get(key)]
@@ -115,8 +118,8 @@ def configured_arms(classifier, controls):
 def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
-        if direct[0] in {"standard_conflict_evidence", "explicit_review"}:
-            reason = leaf if direct[0] == "explicit_review" else "ambiguous_product"
+        if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review"}:
+            reason = "ambiguous_product" if direct[0] == "standard_conflict_evidence" else leaf
             return classifier.finish(product, "needs_review", reason), {
                 "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
                 "margin": None, "resolver": direct[0],
@@ -214,6 +217,9 @@ def recorded_predictions(spec, bundle_sha256, device):
     policy = spec["arm_policies"]["reference"]
     if policy.get("retrieval_mode") in ARTICLE_FIELD_MODES:
         required.update(("tools/article_field_retrieval.py", "tools/title_retrieval.py", "tools/product_names.py"))
+    if policy.get("retrieval_mode") == SEARCH_MODE or policy.get("article_series_review"):
+        required.update(("tools/article_field_retrieval.py", "tools/article_series_policy.py", "tools/title_retrieval.py",
+                         "tools/explicit_review.py", "tools/product_names.py", "tools/breadth_trial.py"))
     if policy.get("retrieval_mode") in TITLE_MODES:
         required.add("tools/title_retrieval.py")
     if policy.get("retrieval_mode") in ROLE_MODES | PROTECTED_COUNTS.keys():
