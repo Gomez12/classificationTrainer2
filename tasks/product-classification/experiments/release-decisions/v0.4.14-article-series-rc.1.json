@@ -1,0 +1,209 @@
+{
+  "id": "v0.4.14-article-series-rc.1",
+  "status": "experimental_article_series_and_dutch_scope_verified",
+  "production_approved": false,
+  "decision": "Retain the independently verified article-specific search for scoped evaluation.",
+  "manifest_sha256": "758f33fb2d1348ac6739ea8cd027d1723a6c9bca00148d76e0f6b14c3e6fd359",
+  "artifact_path": ".artifacts/releases/product-classification/v0.4.14-article-series-rc.1",
+  "builder": "tools/build_article_series_candidate.py",
+  "builder_commit": "8666ba1",
+  "base_release": "v0.4.13-archive-tsv-rc.1",
+  "base_manifest_sha256": "981c2da2df8ae4f7c8a29502a5309fb90bde5497fa3631aa7b8cbfb708776087",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "evaluation": "experiments/evaluations/teacher-six-hour-20261120.json",
+  "runs": [
+    "teacher-six-hour-20261120-08",
+    "teacher-six-hour-20261120-09",
+    "teacher-six-hour-20261120-10",
+    "teacher-six-hour-20261120-11",
+    "teacher-six-hour-20261120-12",
+    "teacher-six-hour-20261120-13"
+  ],
+  "portable_tests": {
+    "passed": 43
+  },
+  "independent_cli_smoke": {
+    "passed": true,
+    "verified_at": "2026-11-20T09:41:31.725234+00:00",
+    "device": "mps",
+    "release_id": "v0.4.14-article-series-rc.1",
+    "input_sha256": "84719d6c9a7fde53977c9590531289fafd77919046ffaafd53c16d915118b954",
+    "output_sha256": "93a9143853c5c0f096443f4b997247931404135fd714973e21b9251f913fba8c",
+    "schemas_validated": 3,
+    "outcomes": [
+      "classified",
+      "needs_review",
+      "invalid_input"
+    ],
+    "exact_level4": "1726",
+    "source_location_preserved": true
+  },
+  "paired_package_records": 248,
+  "paired_runtime_seconds": 648.252,
+  "paired_quality": {
+    "article_series_frozen_confirmation": {
+      "reference": {
+        "cases": 45,
+        "classified": 25,
+        "ambiguous": 8,
+        "appropriate_abstentions": 4,
+        "eligible": 37,
+        "eligible_classified": 21,
+        "correct": 12,
+        "shortlist_hits": 36,
+        "level1_correct": 21,
+        "level2_correct": 21,
+        "level3_correct": 21,
+        "needs_review": 20,
+        "group_weighted_exact": 0.32432432432432434
+      },
+      "challenger": {
+        "cases": 45,
+        "classified": 35,
+        "ambiguous": 8,
+        "appropriate_abstentions": 5,
+        "eligible": 37,
+        "eligible_classified": 32,
+        "correct": 32,
+        "shortlist_hits": 37,
+        "level1_correct": 32,
+        "level2_correct": 32,
+        "level3_correct": 32,
+        "needs_review": 10,
+        "group_weighted_exact": 0.8648648648648649
+      }
+    },
+    "dutch_table_frozen_native": {
+      "reference": {
+        "cases": 54,
+        "needs_review": 25,
+        "eligible": 52,
+        "eligible_classified": 28,
+        "correct": 12,
+        "shortlist_hits": 26,
+        "level1_correct": 17,
+        "level2_correct": 16,
+        "level3_correct": 14,
+        "classified": 29,
+        "ambiguous": 2,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.23076923076923078
+      },
+      "challenger": {
+        "cases": 54,
+        "classified": 30,
+        "eligible": 52,
+        "eligible_classified": 29,
+        "correct": 20,
+        "shortlist_hits": 37,
+        "level1_correct": 25,
+        "level2_correct": 24,
+        "level3_correct": 21,
+        "needs_review": 24,
+        "ambiguous": 2,
+        "appropriate_abstentions": 1,
+        "group_weighted_exact": 0.38461538461538464
+      }
+    },
+    "natural_synthetic_reuse": {
+      "reference": {
+        "cases": 75,
+        "classified": 20,
+        "eligible": 60,
+        "eligible_classified": 19,
+        "correct": 10,
+        "shortlist_hits": 25,
+        "level1_correct": 12,
+        "level2_correct": 12,
+        "level3_correct": 12,
+        "needs_review": 55,
+        "ambiguous": 15,
+        "appropriate_abstentions": 14,
+        "group_weighted_exact": 0.16666666666666666
+      },
+      "challenger": {
+        "cases": 75,
+        "classified": 20,
+        "eligible": 60,
+        "eligible_classified": 19,
+        "correct": 10,
+        "shortlist_hits": 25,
+        "level1_correct": 12,
+        "level2_correct": 12,
+        "level3_correct": 12,
+        "needs_review": 55,
+        "ambiguous": 15,
+        "appropriate_abstentions": 14,
+        "group_weighted_exact": 0.16666666666666666
+      }
+    },
+    "standard_synthetic_regression": {
+      "reference": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "needs_review": 4,
+        "group_weighted_exact": 0.9583333333333334
+      },
+      "challenger": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "needs_review": 4,
+        "group_weighted_exact": 0.9583333333333334
+      }
+    }
+  },
+  "limitations": [
+    "The native references are provisional. Purposive panels do not estimate population accuracy.",
+    "A synthetic carbide dovetail cutter became a review decision. Three of eight frozen ambiguity controls still produced a classification.",
+    "The archived table parser inherits the earlier language metadata ambiguity. Training weights are unchanged.",
+    "The four older real panels preserved outcomes. Broader native exact rates remain limited, so this is an experimental package."
+  ],
+  "broader_native_regression": {
+    "run": "teacher-six-hour-20261120-14",
+    "paired_records": 205,
+    "same_classification_codes_and_statuses": 205,
+    "receipt": "experiments/evaluations/teacher-six-hour-20261120-matched-native.json"
+  }
+}

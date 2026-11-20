@@ -86,6 +86,9 @@ def training_inventory(state):
         ("golden_synthetic_natural_breadth_confirmation_v2", "Natural-language confirmation v2", "Frozen confirmation split"),
         ("golden_synthetic_machine_power_development", "Machine power contrasts", "Development split"),
         ("golden_synthetic_machine_power_confirmation", "Machine power confirmation", "Frozen confirmation split"),
+        ("article_series_training", "Article and series evidence", "Training split"),
+        ("article_series_development", "Article and series evidence", "Development split"),
+        ("article_series_confirmation", "Article and series evidence", "Frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:
@@ -150,6 +153,10 @@ def report(session_id=None):
             comparison = read_json(TASK / receipt)
             headline = "Matched evaluation on actual DirtyInput"
             overview.append(("matched-native", "Current classification quality", matched_native_evidence(comparison)))
+            if earlier := comparison.get("previous_comparison"):
+                historic = read_json(TASK / earlier)
+                heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
+                layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:

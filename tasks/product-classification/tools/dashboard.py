@@ -448,6 +448,16 @@ def matched_native_evidence(comparison):
         {"cases": records, "labeled": candidate},
         (f"Baseline · {labels[0]}", f"Experimental candidate · {labels[1]}"),
     )
+    breakdown = [
+        (panel["label"], panel["challenger"]["records"],
+         *(ratio(panel[arm], "correct", "eligible") for arm in ARMS))
+        for panel in comparison["panels"].values() if panel.get("label")
+    ]
+    details = (
+        "<details><summary>Exact results by DirtyInput panel</summary>"
+        + scroll_table(("Panel", "Articles", *labels), breakdown) + "</details>"
+        if breakdown else ""
+    )
     return (
         chart
         + scroll_table(("Measure", *labels), [
@@ -462,6 +472,7 @@ def matched_native_evidence(comparison):
         f"Exact results use {eligible:,} provisional Teacher references and exclude "
         f"{candidate['unresolved']:,} unresolved references. "
         "The sample measures these releases on the reviewed articles.</p>"
+        + details
     )
 
 
