@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 18",
+  "phase": "Teacher reviewed run 22",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-20T00:22:54.264927+00:00",
+  "updated_at": "2026-11-20T00:52:08.200336+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -2641,6 +2641,674 @@
           "The early recipe found a milling-body designation difficult; later high-loss targets included a transport tube and a weld-seam sole plate."
         ],
         "next_experiment": "Measure whether the frozen query checkpoint improves top-eight catalog recall over unmodified query generation, lexical baseline and role-aware retrieval. Separately count usable queries for explicitly insufficient descriptions. This probe measures candidate recall without issuing a classification."
+      }
+    },
+    {
+      "round": 19,
+      "hypothesis": "Supervised sold-item search phrasing increases useful shortlist recall over prompt-only query generation and yields fewer usable queries for unsupported items.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:22:54.728649+00:00",
+      "metrics": {},
+      "retrieval_metrics": {
+        "french": {
+          "baseline": {
+            "eligible": 49,
+            "leaf_at_8": 24,
+            "leaf_at_12": 26,
+            "leaf_at_24": 28,
+            "family_at_8": 33,
+            "median_seconds": 0.02561333286575973
+          },
+          "role_keep4": {
+            "eligible": 49,
+            "leaf_at_8": 32,
+            "leaf_at_12": 36,
+            "leaf_at_24": 36,
+            "family_at_8": 37,
+            "median_seconds": 0.07830358296632767
+          },
+          "generated_query": {
+            "eligible": 49,
+            "leaf_at_8": 21,
+            "leaf_at_12": 21,
+            "leaf_at_24": 26,
+            "family_at_8": 24,
+            "median_seconds": 1.7996657909825444
+          },
+          "adapted_generated_query": {
+            "eligible": 49,
+            "leaf_at_8": 14,
+            "leaf_at_12": 15,
+            "leaf_at_24": 18,
+            "family_at_8": 17,
+            "median_seconds": 1.5735227090772241
+          },
+          "adapted_query_reserve": {
+            "eligible": 49,
+            "leaf_at_8": 25,
+            "leaf_at_12": 27,
+            "leaf_at_24": 29,
+            "family_at_8": 30,
+            "median_seconds": 0.024492250056937337
+          }
+        },
+        "natural_regression": {
+          "baseline": {
+            "eligible": 62,
+            "leaf_at_8": 36,
+            "leaf_at_12": 39,
+            "leaf_at_24": 44,
+            "family_at_8": 38,
+            "median_seconds": 0.012606792035512626
+          },
+          "role_keep4": {
+            "eligible": 62,
+            "leaf_at_8": 43,
+            "leaf_at_12": 47,
+            "leaf_at_24": 52,
+            "family_at_8": 45,
+            "median_seconds": 0.1308866459876299
+          },
+          "generated_query": {
+            "eligible": 62,
+            "leaf_at_8": 28,
+            "leaf_at_12": 30,
+            "leaf_at_24": 33,
+            "family_at_8": 29,
+            "median_seconds": 1.431519333506003
+          },
+          "adapted_generated_query": {
+            "eligible": 62,
+            "leaf_at_8": 17,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "family_at_8": 18,
+            "median_seconds": 0.80551941646263
+          },
+          "adapted_query_reserve": {
+            "eligible": 62,
+            "leaf_at_8": 38,
+            "leaf_at_12": 39,
+            "leaf_at_24": 44,
+            "family_at_8": 40,
+            "median_seconds": 0.009182333596982062
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french": {
+          "target": 49,
+          "paired": 49,
+          "groups": 49,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928",
+          "query_generation": {
+            "base": {
+              "positive_queries": 49,
+              "usable_positive_queries": 49,
+              "positive_median_seconds": 1.7418311249930412,
+              "insufficient_queries": 11,
+              "usable_insufficient_queries": 11
+            },
+            "adapted": {
+              "positive_queries": 49,
+              "usable_positive_queries": 48,
+              "positive_median_seconds": 1.5030180839821696,
+              "insufficient_queries": 11,
+              "usable_insufficient_queries": 8
+            }
+          }
+        },
+        "natural_regression": {
+          "target": 62,
+          "paired": 62,
+          "groups": 62,
+          "branches": 23,
+          "evidence_kind": "synthetic development",
+          "sha256": "e32637c559e1df1539c23823427dd7f0d42979b988bf4560b304bd17bdc98b3f",
+          "query_generation": {
+            "base": {
+              "positive_queries": 62,
+              "usable_positive_queries": 62,
+              "positive_median_seconds": 1.4188115211436525,
+              "insufficient_queries": 12,
+              "usable_insufficient_queries": 9
+            },
+            "adapted": {
+              "positive_queries": 62,
+              "usable_positive_queries": 62,
+              "positive_median_seconds": 0.7860925623681396,
+              "insufficient_queries": 12,
+              "usable_insufficient_queries": 1
+            }
+          }
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T00:29:14.099204+00:00",
+      "peak_process_rss_bytes": 2147385344,
+      "device": "mps",
+      "learned_query_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-18/step-288",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "37aef83265b02e68082a3b9f2551c29bca0ab312ee4d168b0e1e06666bb039a3",
+          "adapter_model.safetensors": "bbdd437442cc43fe5a15cb957c8e32d64efd2e7e22182fd73dca513cd4acfba5"
+        },
+        "dataset_sha256": "6b12b3ee1290102e2b55fb4c398a3bed29d22e37386d9b37a16ed377d1039e8c",
+        "steps": 288
+      },
+      "finished_at": "2026-11-20T00:29:14.099182+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "retrieval": [
+          "lexical baseline",
+          "role-aware shortlist",
+          "unmodified LFM3 query"
+        ]
+      },
+      "challenger": {
+        "objective": "sold-item catalogue query",
+        "checkpoint": "sold-item-query-288",
+        "retrieval": [
+          "adapted LFM3 query",
+          "adapted query in shortlist reserve"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 381.798,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-19.jsonl",
+        "sha256": "27f6cf3d513e298137c468f50140cfb7e6298ffd598da2189bf8ed36055d47a9"
+      },
+      "decision": "retain_lexical_search_and_test_structured_multilingual_evidence",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:31:27.932767+00:00",
+        "assessment": "The search-only probe completed 111 positive observations and 23 insufficient-control probes in 381.798s (17.4 eligible articles/minute), across the same older groups. Adapted query recall was 14/49 and 17/62, below base query recall 21/49 and 28/62 and the best role-aware search at 32/49 and 43/62. A query reserve added one and two exact candidate hits over lexical search, but remained far behind the existing role-aware retrieval. Adaptation produced usable queries for 8/11 rather than 11/11 French insufficient controls and 1/12 rather than 9/12 synthetic controls. This is not a final classification or statistical calibration. Retain checkpoint for reproducibility.",
+        "examples": [
+          "The tuned generator dropped the DIN 7980 washer standard and turned the light galvanized sheep fence into a phrase about lighting gas.",
+          "It recovered useful phrases for a hot-air gun and the attachment post for a traffic sign. Those isolated gains did not compensate for the observed shortlist losses."
+        ],
+        "next_experiment": "Probe explicit multilingual garment name and complete fiber fields in a controlled comparison with the existing runtime. Clothing is a substantial archive branch. Guard accessory, specialist-protection, contradictory material and ambiguous catalog labels. Compare exposed French, source workwear and broad synthetic evidence before deciding whether a fresh confirmation warrants more work."
+      }
+    },
+    {
+      "round": 20,
+      "hypothesis": "Recognizing explicit localized garment titles and structured fabric fields adds reliable exact labels while preserving broad regression outcomes.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:31:28.381190+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.605656374944374,
+          "semantic_inferences": 176
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.591954540926963,
+          "semantic_inferences": 174
+        }
+      },
+      "panels": {
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        },
+        "source_workwear": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+          "label": "New probable native references · workwear",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 16,
+          "families": 9,
+          "branches": 1
+        },
+        "golden_confirmation": {
+          "target": 75,
+          "paired": 75,
+          "dataset_sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43",
+          "label": "Untouched multilingual Golden Synthetic role panel v4.1",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 60,
+          "families": 60,
+          "branches": 20
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T00:41:07.445213+00:00",
+      "panel_scores": {
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 21,
+            "shortlist_hits": 40,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2876712328767123
+          }
+        },
+        "source_workwear": {
+          "reference": {
+            "cases": 14,
+            "needs_review": 5,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "classified": 9,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 14,
+            "needs_review": 5,
+            "eligible": 14,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "classified": 9,
+            "group_weighted_exact": 0.5
+          }
+        },
+        "golden_confirmation": {
+          "reference": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1913995264,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "localized_workwear_resolutions": {
+        "french_confirmation": {
+          "challenger": 2
+        },
+        "source_workwear": {
+          "challenger": 1
+        }
+      },
+      "finished_at": "2026-11-20T00:41:07.445181+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unchanged baseline geometry and semantic fallback"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unique localized garment and complete fabric match before semantic fallback"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 580.501,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-20.jsonl",
+        "sha256": "5eaa7464ee0dc9d268a401065b7fa9b717b828e9d43e6894a55e1abc482f3c8f"
+      },
+      "decision": "freeze_localized_workwear_for_targeted_confirmation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:41:54.738159+00:00",
+        "assessment": "All 187 pairs completed in 580.501 seconds (19.3 pairs/min). French provisional exact increased 19/73 to 21/73. The source workwear panel stayed 7/14 and independent natural regression stayed 10/60. Appropriate review was unchanged on every panel. The rule issued three direct results, all supported by the provisional labels, with two new exact families. No additional groups were assessed in these exposed comparison panels.",
+        "examples": [
+          "A thermal jacket with an explicit polyester material field changed from review to the supported thermojack leaf.",
+          "A polyester and cotton polo also changed from review. The directly matched source workwear T-shirt was already correct."
+        ],
+        "next_experiment": "Freeze the current localized rule and compare it on the untouched 42-case multilanguage clothing panel, including ten independently written uncertain cases. Evaluate exact leaf, coverage and correct review. Proceed only from those new outcomes."
+      }
+    },
+    {
+      "round": 21,
+      "hypothesis": "Localized garment and explicit fiber alignment generalizes to new authored clothing cases without ordering unsupported roles or variants.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:41:55.204743+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2124922290677205,
+          "semantic_inferences": 32
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 0.0007230835035443306,
+          "semantic_inferences": 5
+        }
+      },
+      "panels": {
+        "workwear_confirmation": {
+          "target": 42,
+          "paired": 42,
+          "dataset_sha256": "d616f2ad3aee5f0f6318f851ab74ce52fdc87e5acff9e9aa53a4bfa0503511ed",
+          "label": "Untouched four-language workwear and review controls",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 42,
+          "families": 9,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T00:42:53.013592+00:00",
+      "panel_scores": {
+        "workwear_confirmation": {
+          "reference": {
+            "cases": 42,
+            "needs_review": 24,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 18,
+            "eligible": 32,
+            "eligible_classified": 17,
+            "correct": 16,
+            "shortlist_hits": 26,
+            "level1_correct": 17,
+            "level2_correct": 17,
+            "level3_correct": 16,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 42,
+            "classified": 37,
+            "ambiguous": 10,
+            "appropriate_abstentions": 5,
+            "needs_review": 5,
+            "eligible": 32,
+            "eligible_classified": 32,
+            "correct": 32,
+            "shortlist_hits": 32,
+            "level1_correct": 32,
+            "level2_correct": 32,
+            "level3_correct": 32,
+            "group_weighted_exact": 1.0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1482440704,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "localized_workwear_resolutions": {
+        "workwear_confirmation": {
+          "challenger": 35
+        }
+      },
+      "finished_at": "2026-11-20T00:42:53.013564+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unchanged baseline geometry and semantic fallback"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unique localized garment and complete fabric match before semantic fallback"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 59.104,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-21.jsonl",
+        "sha256": "62b63bb5c4f0b29e74ca8796993f9df591250ef115b5585a3c460254840d16eb"
+      },
+      "decision": "strengthen_sold_item_evidence_before_direct_workwear_resolution",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:44:32.960851+00:00",
+        "assessment": "All 42 held-out synthetic pairs completed in 59.104s. The localized rule improved exact positives from 16/32 to 32/32, with 31 supported direct results. Appropriate review regressed from 9/10 to 5/10. Four direct decisions matched material and name while ignoring explicit unresolved sold-item evidence. The candidate does not pass confirmation. New evidence contains 42 independent product scenarios, with nine workwear catalog families and authored ambiguity controls.",
+        "examples": [
+          "A bib overall could instead be its detachable braces; the listing lacked the chosen item.",
+          "The cases describing a shirt versus fabric swatch and a separately supplied lining also produced inappropriate labels."
+        ],
+        "next_experiment": "Require the localized resolver to defer on explicit missing supplied identity or unresolved supply alternatives, reusing the product-role checker. Replay the now-exposed controls and verify that the two French real-source gains remain.",
+        "metadata_correction": "Corrected the family count from the pinned dataset manifest. Outcomes are unchanged."
+      }
+    },
+    {
+      "round": 22,
+      "hypothesis": "A multilingual sold-item ambiguity guard preserves material-supported workwear decisions and avoids new unsupported classifications.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:44:33.404929+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8920089164748788,
+          "semantic_inferences": 93
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.54159322893247,
+          "semantic_inferences": 100
+        }
+      },
+      "panels": {
+        "workwear_confirmation": {
+          "target": 42,
+          "paired": 42,
+          "dataset_sha256": "d616f2ad3aee5f0f6318f851ab74ce52fdc87e5acff9e9aa53a4bfa0503511ed",
+          "label": "Untouched four-language workwear and review controls",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 42,
+          "families": 9,
+          "branches": 1
+        },
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T00:51:06.646641+00:00",
+      "panel_scores": {
+        "workwear_confirmation": {
+          "reference": {
+            "cases": 42,
+            "needs_review": 24,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 18,
+            "eligible": 32,
+            "eligible_classified": 17,
+            "correct": 16,
+            "shortlist_hits": 26,
+            "level1_correct": 17,
+            "level2_correct": 17,
+            "level3_correct": 16,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 42,
+            "needs_review": 9,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 33,
+            "eligible": 32,
+            "eligible_classified": 32,
+            "correct": 32,
+            "shortlist_hits": 32,
+            "level1_correct": 32,
+            "level2_correct": 32,
+            "level3_correct": 32,
+            "group_weighted_exact": 1.0
+          }
+        },
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 21,
+            "shortlist_hits": 40,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2876712328767123
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2417623040,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "recorded_reference": {
+        "round": 21,
+        "arm": "reference",
+        "panels": [
+          "workwear_confirmation"
+        ]
+      },
+      "localized_workwear_resolutions": {
+        "workwear_confirmation": {
+          "challenger": 30
+        },
+        "french_confirmation": {
+          "challenger": 2
+        }
+      },
+      "finished_at": "2026-11-20T00:51:06.646630+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unchanged baseline geometry and semantic fallback"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "policy": "unique localized garment and complete fabric match before semantic fallback",
+        "guard": "defer to baseline on explicit missing or contradictory supplied-item evidence"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 394.671,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-22.jsonl",
+        "sha256": "ad3e37b9a9f8ed8d0dc2cf333f544d26e6f3696c4a6de7e199483d6e50fd7544"
+      },
+      "decision": "seal-and-measure-the-same-guarded-implementation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:52:08.200177+00:00",
+        "assessment": "Run 22 completed 138 pairs in 394.671s. The stronger sold-item check kept 32/32 exact and restored appropriate review from the previous candidate's 5/10 to baseline 9/10. The two French gains remained, 19/73 to 21/73, with review unchanged at 3/4. Expert inspection found no negative case routed through the corrected gate. The outcomes support a new, independent confirmation while the prior baseline remains recommended.",
+        "examples": [
+          "The revised resolver let the ordinary runtime handle an unresolved shirt-versus-swatch delivery and a bib-overall-versus-detachable-braces case.",
+          "The thermal polyester jacket and polycotton polo continued to receive the supported exact labels."
+        ],
+        "next_experiment": "Seal precisely this version over the current baseline and compare the two packages on a newly frozen 56-record targeted multilingual workwear panel, plus the real French regression panel. The artifacts remain experimental until acceptance is demonstrated."
       }
     }
   ],

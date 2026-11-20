@@ -25,6 +25,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
+from localized_workwear import LocalizedWorkwear
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
@@ -40,7 +41,7 @@ from title_trial import predicted, quality
 
 RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
                   "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
-                  "explicit_review": lambda _: ExplicitReview()}
+                  "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear}
 
 
 class FuzzyReserve:
@@ -115,7 +116,9 @@ def predict(classifier, product, direct):
                 "margin": None, "resolver": direct[0],
             }
     result, info = classifier.classify(product)
-    if info.get("standard_anchor"):
+    if info.get("localized_workwear_anchor"):
+        info["resolver"] = "localized_workwear"
+    elif info.get("standard_anchor"):
         info["resolver"] = "standard_evidence"
     return result, info
 
@@ -221,6 +224,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/family_search.py", "tools/breadth_trial.py"))
     if policy.get("explicit_review"):
         required.update(("tools/explicit_review.py", "tools/breadth_trial.py", "tools/product_names.py"))
+    if policy.get("localized_workwear"):
+        required.update(("tools/localized_workwear.py", "tools/textile_search.py", "tools/breadth_trial.py"))
     if any(panel.get("native_review") and panel == config["panels"].get(name)
            for name, panel in spec["panels"].items()):
         required.add("tools/native_review.py")
