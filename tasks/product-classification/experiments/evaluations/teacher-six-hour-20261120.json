@@ -2,10 +2,10 @@
   "session": "teacher-six-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher froze catalog-valid numbered XML data for independent model evaluation",
+  "phase": "Teacher isolated outcome losses when the group rule preserves the leading leaf",
   "started_at": "2026-11-20T08:33:09.084087+00:00",
   "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-  "updated_at": "2026-11-20T13:37:03.817569+00:00",
+  "updated_at": "2026-11-20T13:56:08.208117+00:00",
   "budget_seconds": 21600,
   "preparation": {
     "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
@@ -9424,6 +9424,545 @@
           "The English trailer electrical connector distinguishes its junction box using an identified exact leaf."
         ],
         "next_experiment": "Run the sealed pre-XML and current XML packages on the new development split, checking both exact labels and review outcomes by evidence type. Keep the confirmation split frozen."
+      }
+    },
+    {
+      "round": 47,
+      "hypothesis": "The current XML package classifies correctly when article descriptions, typed properties or invariant group evidence identify the sold item, and reviews unselected alternatives.",
+      "status": "measured",
+      "started_at": "2026-11-20T13:37:14.589709+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2253364999778569,
+          "semantic_inferences": 139
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.202197124948725,
+          "semantic_inferences": 139
+        }
+      },
+      "panels": {
+        "xml_provenance_development": {
+          "target": 147,
+          "paired": 147,
+          "dataset_sha256": "f08b5ecd96dfc8dc190b70cff393094d78d1a2d00493828fd0fa1dd28eacc0ba",
+          "label": "Numbered WebshopXML Golden Synthetic development · family-disjoint",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 55,
+          "families": 55,
+          "branches": 18
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T13:43:10.829720+00:00",
+      "panel_scores": {
+        "xml_provenance_development": {
+          "reference": {
+            "cases": 147,
+            "classified": 97,
+            "eligible": 129,
+            "eligible_classified": 85,
+            "correct": 37,
+            "shortlist_hits": 119,
+            "level1_correct": 80,
+            "level2_correct": 80,
+            "level3_correct": 80,
+            "needs_review": 50,
+            "ambiguous": 18,
+            "appropriate_abstentions": 6,
+            "group_weighted_exact": 0.27575757575757576
+          },
+          "challenger": {
+            "cases": 147,
+            "classified": 110,
+            "eligible": 129,
+            "eligible_classified": 106,
+            "correct": 95,
+            "shortlist_hits": 119,
+            "level1_correct": 100,
+            "level2_correct": 100,
+            "level3_correct": 100,
+            "needs_review": 37,
+            "ambiguous": 18,
+            "appropriate_abstentions": 14,
+            "group_weighted_exact": 0.7696969696969698
+          }
+        }
+      },
+      "peak_process_rss_bytes": 3280437248,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.17-article-context-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.17-article-context-rc.1",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "finished_at": "2026-11-20T13:43:10.829691+00:00",
+      "reference": {
+        "release": "v0.4.17-article-context-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "9386e45f891edd8624d9d481db6948c4098c740bbb4d9ef07424a2831012152e"
+      },
+      "challenger": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 358.071,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-47.jsonl",
+        "sha256": "d76cdb527c737b2408abb788e1c693acbecf33d8091847b5dabb26043f66f088"
+      },
+      "decision": "Preserve current XML retrieval and explore a tightly corroborated group-only fallback",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T13:43:40.985008+00:00",
+        "assessment": "R47 measured all147 fresh pairs in358.071s MPS (24.63/min,3.28GB RSS) across55 new families. Compared v0.4.17 with v0.4.19. Exact37→95/129, eligible issued85→106 and appropriate review6→14/18. Group-weighted development exact27.6→77.0%. Properly distinguish evidence. Article-specific15→49/55 and typed-property13→42/55. Group invariant9→4/19 exact, shortlist19→17/19, scoped losses. The original all-record shortlist count119/129 is unchanged. Results are synthetic development on constructed field contrasts.",
+        "examples": [
+          "Article evidence correctly separates steel-plate caster without a brake and a variant with a brake.",
+          "A typed nickel finish distinguishes the Dutch push-button window closure.",
+          "A group-only mini USB cable and independent fire-service roof-hook handle previously classified exactly but now go to review."
+        ],
+        "next_experiment": "Measure a narrow fallback that uses whole-context ranking only for administrative article descriptions plus one uniquely supported official variant within the named product family. Keep the first development split for hypothesis testing and leave confirmation frozen."
+      }
+    },
+    {
+      "round": 48,
+      "hypothesis": "Only administrative XML article descriptions with one specifically supported numbered group variant benefit from whole-context ranking.",
+      "status": "measured",
+      "started_at": "2026-11-20T13:44:41.226252+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "xml_provenance_development": {
+          "xml_rank_article_fields": {
+            "eligible": 129,
+            "leaf_at_1": 117,
+            "leaf_at_4": 123,
+            "leaf_at_8": 127,
+            "family_at_8": 127,
+            "median_seconds": 0.003012666944414377
+          },
+          "xml_rank_group_variant": {
+            "eligible": 129,
+            "leaf_at_1": 124,
+            "leaf_at_4": 127,
+            "leaf_at_8": 128,
+            "family_at_8": 128,
+            "median_seconds": 0.0030575839336961508
+          }
+        },
+        "french_numbered_context_native": {
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_1": 8,
+            "leaf_at_4": 8,
+            "leaf_at_8": 9,
+            "family_at_8": 10,
+            "median_seconds": 0.005314395995810628
+          },
+          "xml_rank_group_variant": {
+            "eligible": 16,
+            "leaf_at_1": 8,
+            "leaf_at_4": 8,
+            "leaf_at_8": 9,
+            "family_at_8": 10,
+            "median_seconds": 0.003940583555959165
+          }
+        },
+        "english_numbered_context_native": {
+          "xml_rank_article_fields": {
+            "eligible": 15,
+            "leaf_at_1": 4,
+            "leaf_at_4": 6,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.006492499960586429
+          },
+          "xml_rank_group_variant": {
+            "eligible": 15,
+            "leaf_at_1": 4,
+            "leaf_at_4": 6,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.006048124982044101
+          }
+        },
+        "french_volume_native": {
+          "xml_rank_article_fields": {
+            "eligible": 58,
+            "leaf_at_1": 20,
+            "leaf_at_4": 30,
+            "leaf_at_8": 33,
+            "family_at_8": 40,
+            "median_seconds": 0.019186479039490223
+          },
+          "xml_rank_group_variant": {
+            "eligible": 58,
+            "leaf_at_1": 20,
+            "leaf_at_4": 30,
+            "leaf_at_8": 33,
+            "family_at_8": 40,
+            "median_seconds": 0.018457792000845075
+          }
+        },
+        "french_stratified_native": {
+          "xml_rank_article_fields": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_4": 29,
+            "leaf_at_8": 40,
+            "family_at_8": 48,
+            "median_seconds": 0.012603416107594967
+          },
+          "xml_rank_group_variant": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_4": 29,
+            "leaf_at_8": 40,
+            "family_at_8": 48,
+            "median_seconds": 0.010406500194221735
+          }
+        },
+        "dutch_table_frozen_native": {
+          "xml_rank_article_fields": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "family_at_8": 37,
+            "median_seconds": 0.0028316046809777617
+          },
+          "xml_rank_group_variant": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_4": 35,
+            "leaf_at_8": 37,
+            "family_at_8": 37,
+            "median_seconds": 0.0021847495809197426
+          }
+        },
+        "maintenance_group_native": {
+          "xml_rank_article_fields": {
+            "eligible": 12,
+            "leaf_at_1": 5,
+            "leaf_at_4": 7,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.013171271421015263
+          },
+          "xml_rank_group_variant": {
+            "eligible": 12,
+            "leaf_at_1": 5,
+            "leaf_at_4": 7,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.008374208468012512
+          }
+        }
+      },
+      "retrieval_panels": {
+        "xml_provenance_development": {
+          "target": 129,
+          "paired": 129,
+          "groups": 55,
+          "families": 55,
+          "branches": 18,
+          "evidence_kind": "synthetic development",
+          "sha256": "f08b5ecd96dfc8dc190b70cff393094d78d1a2d00493828fd0fa1dd28eacc0ba"
+        },
+        "french_numbered_context_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 16,
+          "families": 15,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74"
+        },
+        "english_numbered_context_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 15,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a"
+        },
+        "french_volume_native": {
+          "target": 58,
+          "paired": 58,
+          "groups": 58,
+          "families": 56,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "dutch_table_frozen_native": {
+          "target": 52,
+          "paired": 52,
+          "groups": 52,
+          "families": 51,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5"
+        },
+        "maintenance_group_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 11,
+          "families": 5,
+          "branches": 1,
+          "evidence_kind": "native provisional",
+          "sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T13:44:50.181305+00:00",
+      "peak_process_rss_bytes": 319930368,
+      "finished_at": "2026-11-20T13:44:50.181294+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "policy": "scoped whole-context ranking with one corroborated group qualifier"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 9.737,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-48.jsonl",
+        "sha256": "8e068dc1bbf30bf5045c9ad060edfb9cdf4d7e951b8f088213a6169755297088"
+      },
+      "decision": "Seal the group-variant retrieval candidate for fresh end-to-end comparison",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T13:45:22.201472+00:00",
+        "assessment": "R48 completed353 eligible pairs in9.737s CPU (about2175/min,320MB RSS). Development top1 117→124/129, top4 123→127/129, top8 127→128/129. Eleven lists change, all group-invariant, with seven new first-ranked exact matches and no first-rank losses by aggregate and per-case top option. The 224 reviewed native eligible paths across six panels keep the complete candidate order. Rates are raw retrieval. The new branch has not shown native gains.",
+        "examples": [
+          "The group-only mini USB cable and the stainless non-locking window stay become first candidate.",
+          "The article-shape check excludes the remaining controls and any source with independent nonmetadata properties."
+        ],
+        "next_experiment": "Seal only this retrieval branch atop .19. Compare fresh outcomes on the entire 147-case development cohort, including unselected variants, and a compact independent native guard. Check exact per case, partial goal preservation and resource use."
+      }
+    },
+    {
+      "round": 49,
+      "hypothesis": "The sealed group-variant ranking improves exact group-only decisions and preserves article-specific, typed-attribute and review outcomes.",
+      "status": "measured",
+      "started_at": "2026-11-20T13:46:40.704506+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2133654995122924,
+          "semantic_inferences": 180
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2128334580920637,
+          "semantic_inferences": 180
+        }
+      },
+      "panels": {
+        "xml_provenance_development": {
+          "target": 147,
+          "paired": 147,
+          "dataset_sha256": "f08b5ecd96dfc8dc190b70cff393094d78d1a2d00493828fd0fa1dd28eacc0ba",
+          "label": "Numbered WebshopXML Golden Synthetic development · family-disjoint",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 55,
+          "families": 55,
+          "branches": 18
+        },
+        "french_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+          "label": "Blinded French XML groups with distinct article descriptions",
+          "evidence_kind": "native provisional",
+          "unresolved": 20,
+          "groups": 36,
+          "families": 15,
+          "branches": 9
+        },
+        "maintenance_group_native": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+          "label": "Grouped census of the WD-40 DirtyInput export with one contribution per article group",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 5,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T13:54:42.177687+00:00",
+      "panel_scores": {
+        "xml_provenance_development": {
+          "reference": {
+            "cases": 147,
+            "classified": 110,
+            "eligible": 129,
+            "eligible_classified": 106,
+            "correct": 95,
+            "shortlist_hits": 119,
+            "level1_correct": 100,
+            "level2_correct": 100,
+            "level3_correct": 100,
+            "needs_review": 37,
+            "ambiguous": 18,
+            "appropriate_abstentions": 14,
+            "group_weighted_exact": 0.7696969696969698
+          },
+          "challenger": {
+            "cases": 147,
+            "classified": 111,
+            "eligible": 129,
+            "eligible_classified": 107,
+            "correct": 97,
+            "shortlist_hits": 120,
+            "level1_correct": 102,
+            "level2_correct": 102,
+            "level3_correct": 102,
+            "needs_review": 36,
+            "ambiguous": 18,
+            "appropriate_abstentions": 14,
+            "group_weighted_exact": 0.7818181818181819
+          }
+        },
+        "french_numbered_context_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.3125
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.3125
+          }
+        },
+        "maintenance_group_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1853636608,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.20-xml-group-variant-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.20-xml-group-variant-rc.1",
+        "manifest_sha256": "4ab1cdb578615b42e200a527182b3d25a92fb3e1a90c1e677810fb6ebda495d1"
+      },
+      "finished_at": "2026-11-20T13:54:42.177646+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "release": "v0.4.20-xml-group-variant-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "4ab1cdb578615b42e200a527182b3d25a92fb3e1a90c1e677810fb6ebda495d1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 483.016,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-49.jsonl",
+        "sha256": "714e91bf25e7a0c70dbb7a05801591ebaefb5906fa0c348f5b2a3cee33bdd1a6"
+      },
+      "decision": "Protect the existing ranking when the corroborated group variant is already first",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T13:55:09.786735+00:00",
+        "assessment": "R49 completed200 fresh pairs in483.016s MPS (24.84/min,1.85GB RSS). The synthetic development exact count rose95→97/129, issued106→107, appropriate review14/18 unchanged. Group-invariant4→6/19, five exact gains and three losses. Other 128 development cases and all53 native pairs retained original outcomes. Each exact loss occurs with the same leading leaf, and each exact gain changes that leading leaf. Retain both measured results but refine before opening the frozen set.",
+        "examples": [
+          "The unchanged first option for an eye reflector strap still loses an exact classification when the tail and scores change.",
+          "The exact mini USB cable and stainless window stay are recovered when the supported group variant moves to first.",
+          "The French and WD-40 control articles retain identical status, classification and candidate order."
+        ],
+        "next_experiment": "Verify a sealed fallback that requires the corroborated group variant to be a new leading option. Check the full development set and the native groups already sampled before testing disjoint frozen confirmation."
       }
     }
   ]
