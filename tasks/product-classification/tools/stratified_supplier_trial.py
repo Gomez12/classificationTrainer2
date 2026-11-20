@@ -98,10 +98,14 @@ def main():
         return
 
     strata = spec["strata"]
+    selection = spec.get("family_selection", "diverse")
+    if selection not in {"diverse", "article_volume"}:
+        raise ValueError("Unknown product-family selection criterion")
     prefixes = {item["prefix"]: name for name, item in strata.items()}
     if len(prefixes) != len(strata) or any(not key.endswith("/") for key in prefixes):
         raise ValueError("Every stratum needs a unique catalog prefix")
     by_family = defaultdict(dict)
+    family_articles = defaultdict(Counter)
     used_groups = set()
     seed = str(spec["sample_seed"]).encode()
     with archives.webshop_member(source_path(receipt, source)) as archive:
@@ -125,6 +129,7 @@ def main():
                 continue
             counts[name + "_eligible"] += 1
             family = leaf.rsplit("/", 1)[0]
+            family_articles[name][family] += end - first + 1
             rank = sha256(seed + bytes.fromhex(group)).digest()
             buckets = by_family[name].setdefault(family, [])
             locator = first + int.from_bytes(rank[-8:], "big") % (end - first + 1)
@@ -133,20 +138,35 @@ def main():
     complete = (counts["source_groups_read"], counts["source_articles_read"]) == (expected["groups"], expected["articles"])
     candidates = []
     for name, options in strata.items():
-        buckets = [sorted(values) for values in by_family[name].values()]
         quota = options["quota"]
-        candidates_by_rank = [(offset, *item) for bucket in buckets for offset, item in enumerate(bucket[:quota])]
-        draw = sorted(candidates_by_rank)[:quota]
+        pools = by_family[name]
+        if selection == "article_volume":
+            ordered = sorted(pools, key=lambda family: (-family_articles[name][family], -len(pools[family]), family))
+            chosen = ordered[:quota]
+            draw = [(0, *min(pools[family])) for family in chosen]
+            selected_volume = {"eligible_family_count": len(pools), "selected_family_count": len(chosen),
+                               "eligible_articles": sum(family_articles[name].values()),
+                               "selected_family_articles": sum(family_articles[name][family] for family in chosen),
+                               "selected_family_groups": sum(len(pools[family]) for family in chosen)}
+        else:
+            buckets = [sorted(values) for values in pools.values()]
+            candidates_by_rank = [(offset, *item) for bucket in buckets for offset, item in enumerate(bucket[:quota])]
+            draw = sorted(candidates_by_rank)[:quota]
+            selected_volume = {}
         selected[name] = {"groups": len(draw), "supplier_hint_families": sum(offset == 0 for offset, *_ in draw)}
+        selected[name].update(selected_volume)
         candidates.extend({"stratum": name, "location": f"article:{locator}", "group_sha256": group}
                           for _, _, locator, group in draw)
         complete &= len(draw) == quota
     if complete:
         destination = folder / f"stratified-source-draw-{number:02}.json"
+        description = ("Independent groups from families ranked by article volume. Supplier category hints choose "
+                       "strata and sampling weights only." if selection == "article_volume"
+                       else "Group-based sampling. Supplier categories nominate strata only and do not enter the references.")
         write_json(destination, {
             "source": source, "source_sha256": expected["sha256"], "source_counts": {"articles": expected["articles"],
                 "groups": expected["groups"]}, "seed": spec["sample_seed"], "strata": strata,
-            "selection": "Group-based sampling. Supplier categories nominate strata only and do not enter the references.",
+            "selection": description,
             "articles": sorted(candidates, key=lambda item: int(item["location"].split(":")[1])),
         })
         result["private_source_draw"] = {"path": destination.relative_to(ROOT).as_posix(), "sha256": digest(destination)}

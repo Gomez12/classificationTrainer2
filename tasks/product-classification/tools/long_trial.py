@@ -199,11 +199,25 @@ def page(report, session, active=None):
                  item["counts"].get("excluded_groups", 0), item["counts"].get("selected_groups", 0))
                 for name, item in cross_source.items()
             ])))
-    stratified = next((item["stratified_sampling"] for item in reversed(rounds)
-                       if item.get("stratified_sampling")), None)
-    if stratified and stratified["selected"]:
+    sampled_variants = next((item for item in reversed(rounds) if item.get("variant_sampling")), None)
+    if sampled_variants:
+        sample_rows = []
+        for name, source_stats in sampled_variants["variant_sampling"].items():
+            counts = source_stats["counts"]
+            sample_rows.append((name, format(counts.get("articles", 0), ","),
+                                format(counts["applicable_articles"], ",") if "applicable_articles" in counts else "—",
+                                counts.get("applicable_groups", "—"), counts.get("selected_eligible", "—"),
+                                counts.get("selected_near_control", "—")))
+        sections.append(("Native evidence applicability", table(
+            ("Source", "Articles read", "Applicable articles", "Applicable groups", "Sampled applicable groups",
+             "Sampled near controls"), sample_rows,
+        ) + "<p>Applicability counts articles that meet the resolver conditions. Paired measurements track correctness.</p>"))
+    sample = next((item for item in reversed(rounds)
+                   if item.get("stratified_sampling", {}).get("selected")), None)
+    if sample:
+        stratified = sample["stratified_sampling"]
         materialized = next((item["source_materialization"] for item in reversed(rounds)
-                             if item.get("source_materialization")), {})
+                             if item["round"] > sample["round"] and item.get("source_materialization")), {})
         counts = materialized.get("counts", {})
         sections.append(("Stratified French DirtyInput cohort", table(
             ("Category area", "Selected groups", "Distinct sampling families"), [
@@ -215,6 +229,16 @@ def page(report, session, active=None):
                 ("Usable products", counts.get("selected_records", "—")),
                 ("Possible English counterparts excluded", materialized.get("rejected", {}).get("possible_translation", "—")),
             ]) + "<p>Supplier categories determine sampling strata. Teacher references are based on article evidence and the pinned catalog.</p>"))
+        if any("selected_family_articles" in row for row in stratified["selected"].values()):
+            sections.append(("Article volume in the sampled families", table(
+                ("Category area", "Eligible families", "Sampled families", "Articles in sampled families",
+                 "Articles in eligible families"), [
+                    (name.replace("_", " "), format(row["eligible_family_count"], ","),
+                     format(row["selected_family_count"], ","), format(row["selected_family_articles"], ","),
+                     format(row["eligible_articles"], ","))
+                    for name, row in stratified["selected"].items()
+                ],
+            ) + "<p>These article counts determine sampling priority. Each sampled family contributes one article for review.</p>"))
     annotations = next((item["supplier_annotations"] for item in reversed(rounds)
                         if item.get("supplier_annotations")), None)
     if annotations:

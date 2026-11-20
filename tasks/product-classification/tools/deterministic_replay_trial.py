@@ -64,11 +64,12 @@ def main():
             source = spec["recorded_sources"][suite]
             old_run = next(item for item in progress["rounds"] if item["round"] == source["round"])
             config = read_json(TASK / "experiments/configs" / f"{spec['session']}-{source['round']:02}.json")
-            if config["arm_policies"]["reference"] != {"retrieval_mode": "baseline"}:
+            policy = config["arm_policies"]["reference"]
+            if policy.get("retrieval_mode") != "baseline" or policy.keys() - {"retrieval_mode", "trace_scores"}:
                 raise ValueError("Expected a previously reviewed unadapted standard baseline")
             method = {**spec, "recorded_reference": {"round": source["round"], "arm": "reference"},
                       "sample_seed": config["sample_seed"], "adapter": config.get("adapter"),
-                      "panels": {suite: panel}, "arm_policies": {"reference": {"retrieval_mode": "baseline"}}}
+                      "panels": {suite: panel}, "arm_policies": {"reference": policy}}
             saved = recorded_predictions(method, bundle_hash, old_run["device"])
             if len(saved.get(suite, {})) != panel["count"]:
                 raise ValueError("Every article must have the recorded baseline before replay")
