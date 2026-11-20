@@ -45,6 +45,7 @@ from sold_configuration import SoldConfiguration
 from standard_conflict_evidence import StandardConflictEvidence
 from standard_evidence import StandardEvidence
 from structured_cutting_tool import StructuredCuttingTool
+from structured_evidence_options import StructuredEvidenceOptions
 from structured_standard import StructuredStandard
 from structured_tool_drive import StructuredToolDrive
 from title_retrieval import TITLE_MODES, search_view
@@ -299,6 +300,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/scoring_trace.py", "tools/breadth_trial.py"))
     if policy.get("localized_catalog_options"):
         required.update(("tools/localized_catalog_options.py", "tools/breadth_trial.py"))
+    if policy.get("structured_evidence_options"):
+        required.update(("tools/structured_evidence_options.py", "tools/breadth_trial.py"))
     if policy.get("trace_scores"):
         required.add("tools/scoring_trace.py")
     if policy.get("family_search"):
@@ -453,6 +456,10 @@ def main():
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
             model_views[name] = LocalizedCatalogOptions(base_model)
+        if arm.get("structured_evidence_options"):
+            if name in model_views:
+                raise ValueError("Structured evidence requires the original candidates")
+            model_views[name] = StructuredEvidenceOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -554,7 +561,7 @@ def main():
                         engine = engines[method]
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
-                        if isinstance(engine.model, XMLContextOptions):
+                        if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions)):
                             engine.model.prepare(product)
                         if isinstance(engine.model, LocalizedCatalogOptions):
                             engine.model.prepare(engine, product)
@@ -581,6 +588,8 @@ def main():
                             info["xml_context_filtered"] = engine.model.applied
                         if isinstance(engine.model, LocalizedCatalogOptions) and info["model_seconds"] is not None:
                             info["localized_option_language"] = engine.model.applied
+                        if isinstance(engine.model, StructuredEvidenceOptions) and info["model_seconds"] is not None:
+                            info["structured_evidence"] = engine.model.applied
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -636,6 +645,7 @@ def main():
                         "numeric_scores": info.get("numeric_scores"),
                         "xml_context_filtered": info.get("xml_context_filtered"),
                         "localized_option_language": info.get("localized_option_language"),
+                        "structured_evidence": info.get("structured_evidence"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},

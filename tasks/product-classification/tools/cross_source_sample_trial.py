@@ -98,11 +98,18 @@ def main():
     publish("Verifying sealed readers and previous source identities", True)
     bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(bundle)
+    fingerprint = digest(bundle / "manifest.json")
+    if (expected := spec["reference"].get("manifest_sha256")) and expected != fingerprint:
+        raise ValueError("The selected sampling runtime changed")
     package = "cross_source_trial_runtime"
     reader(bundle, package)
     modules = [import_module(f"{package}.{name}") for name in
                ("supplier_archive", "supplier_adapters", "legacy_supplier", "tabular_supplier")]
     blocked, identities, prior_samples = exclusions(spec)
+    shared_groups = (set().union(*(groups for groups, _ in blocked.values()))
+                     if spec.get("disjoint_across_sources") else set())
+    selected_groups = set()
+    selected_identities = set()
     for index, name in enumerate(spec["sources"], 1):
         if not available():
             break
@@ -127,7 +134,7 @@ def main():
                 counts["articles"] += 1
                 group = sha256(group_id.encode()).hexdigest()
                 visited.add(group)
-                if group in blocked_groups or product.location in blocked_locations:
+                if group in blocked_groups or group in shared_groups or product.location in blocked_locations:
                     excluded.add(group)
                 if (product.supplier_id, product.product_id) in identities:
                     excluded.add(group)
@@ -140,7 +147,18 @@ def main():
                     counts["groups"] = len(visited)
                     publish(f"Reading supplier groups · {name} · {counts['articles']:,} articles")
         eligible = set(buckets) - excluded
-        groups = sorted(eligible, key=lambda group: sha256((prefix + group).encode()).digest())[:spec["quota"]]
+        candidates = sorted(eligible, key=lambda group: sha256((prefix + group).encode()).digest())
+        groups = []
+        for group in candidates:
+            if len(groups) >= spec["quota"]:
+                break
+            product = buckets[group][1]
+            identity = product.supplier_id, product.product_id
+            if spec.get("disjoint_across_sources") and (group in selected_groups or identity in selected_identities):
+                continue
+            groups.append(group)
+            selected_groups.add(group)
+            selected_identities.add(identity)
         counts["groups"] = len(visited)
         counts["excluded_groups"] = len(excluded)
         counts["eligible_groups"] = len(eligible)
@@ -149,9 +167,11 @@ def main():
         destination = folder / f"cross-source-{number:02}-{index:02}.json"
         write_json(destination, {
             "source": name, "source_sha256": known["sha256"], "source_counts": counts,
-            "normalized_with_release": manifest["release_id"], "manifest_sha256": digest(bundle / "manifest.json"),
+            "normalized_with_release": manifest["release_id"], "manifest_sha256": fingerprint,
             "selection": {"seed": spec["sample_seed"], "quota": spec["quota"], "complete": row["complete"],
-                          "prior_sample": prior_samples.get(name), "prior_review_fingerprints": spec["prior_reviews"]},
+                          "prior_sample": prior_samples.get(name), "prior_review_fingerprints": spec["prior_reviews"],
+                          "candidate_codes_masked": True,
+                          "disjoint_across_sources": bool(spec.get("disjoint_across_sources"))},
             "articles": [{"stratum": name, "group_sha256": group, "normalized": asdict(buckets[group][1])}
                          for group in groups],
         })
