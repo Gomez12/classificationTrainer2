@@ -2,11 +2,11 @@
   "session": "teacher-four-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the 240-example training split and selected a bounded LoRA run",
+  "phase": "Teacher isolated cross-process variation before crediting modest ranking changes",
   "budget_seconds": 14400,
   "started_at": "2026-11-20T17:49:20.190762+00:00",
   "scheduled_end": "2026-11-20T21:49:20.190762+00:00",
-  "updated_at": "2026-11-20T19:21:27.406131+00:00",
+  "updated_at": "2026-11-20T19:44:05.558842+00:00",
   "rounds": [
     {
       "round": 1,
@@ -3169,6 +3169,616 @@
           "For all 192 positives the expected ID already occurs among the eight ordinary production candidates. Insufficient articles retain their explicit no-exact-label target."
         ],
         "next_experiment": "Train 120 rank-eight updates on the pinned unadapted text model at learning rate 0.00005. Use the sealed XML-aware production retrieval for the actual offered candidates. Keep the model architecture, task prompt and runtime policy. Require a separate matched evaluation for quality."
+      }
+    },
+    {
+      "round": 14,
+      "hypothesis": "A low-rate adapter trained mostly on disjoint, already offered exact choices improves semantic discrimination while preserving supported reviews.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:21:39.247606+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-20T19:24:27.796877+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 120,
+        "completed": 120,
+        "first_loss": 0.1650335043668747,
+        "last_loss": 0.05753995105624199,
+        "records": 240,
+        "parameters": 53248,
+        "targets": {
+          "supported": 95,
+          "authored": 29,
+          "insufficient": 25
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-four-hour-20261120/adapter-14/step-120",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "6898fb6cfb8e4d05012a67da3f2442e5c704ba4ef80107c80f1c22a628eb393d"
+        },
+        "dataset_sha256": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+        "steps": 120
+      },
+      "finished_at": "2026-11-20T19:24:27.796860+00:00",
+      "peak_process_rss_bytes": 2356199424,
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "adaptation": "Rank-eight LoRA on final layer query and value projections"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 168.779,
+      "journal_status": "completed",
+      "decision": "Evaluate the completed adapter against fresh original-model scoring on the three existing development panels",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:24:57.103903+00:00",
+        "assessment": "Run 14 completed all 120 rank-eight LoRA updates in 168.779 s on MPS (42.66 steps/min, 2.356 GB peak RSS). The same pinned LFM3 received 95 supported and 25 insufficient objectives, with 29 independently authored inputs. 53,248 trainable parameters are represented in the retained adapter. Mean sample loss was 1.261 over the first 24 updates and 1.161 over the final 24 on different examples. No quality evaluation or new labels occurred during training. The final safe-tensors and adapter descriptor checksums match the record.",
+        "examples": [
+          "The audit gives the complete official catalog path for supported options on synthetic articles.",
+          "The training run kept insufficient cases in the sample and successfully preserved the original production parser and candidate set constraints."
+        ],
+        "next_experiment": "Run code-identical reference and adapter scoring on 36 Dutch provisional articles, 95 French provisional articles and 28 authored multilingual development records. Compare exact counts, review, precision, label validity and end-to-end latency. The frozen new natural confirmation remains reserved."
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "The audited 120-step support adapter increases exact semantic decisions under the same retrieval and review policy, with compact matched development tests.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:25:07.232383+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8396852079313248,
+          "semantic_inferences": 151
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8541879588738084,
+          "semantic_inferences": 151
+        }
+      },
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12,
+          "groups": 32,
+          "families": 21,
+          "branches": 6
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "natural_product_new_development": {
+          "target": 28,
+          "paired": 28,
+          "dataset_sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "label": "44-family natural product corpus · development split",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 23,
+          "families": 23,
+          "branches": 21
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T19:34:51.775960+00:00",
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 14,
+            "eligible": 23,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 14,
+            "level1_correct": 7,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.21739130434782608
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          }
+        },
+        "natural_product_new_development": {
+          "reference": {
+            "cases": 28,
+            "classified": 12,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "needs_review": 16,
+            "group_weighted_exact": 0.08695652173913043
+          },
+          "challenger": {
+            "cases": 28,
+            "classified": 13,
+            "eligible": 23,
+            "eligible_classified": 9,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "needs_review": 15,
+            "group_weighted_exact": 0.08695652173913043
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2773696512,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-four-hour-20261120/adapter-14/step-120",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "6898fb6cfb8e4d05012a67da3f2442e5c704ba4ef80107c80f1c22a628eb393d"
+        },
+        "dataset_sha256": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+        "steps": 120
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.19-xml-standard-review-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "finished_at": "2026-11-20T19:34:51.775943+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "adaptation": "120-step shortlisted choice rank-eight LoRA",
+        "model": "Pinned LFM3 plus verified adapter"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 585.814,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-15.jsonl",
+        "sha256": "f9f9bafe1b19000ebed5ca46e5a1cbaffbf188b5b0ee589a17fa6c46c63615b4"
+      },
+      "decision": "Retain the original runtime and keep the 120-step adapter for research",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:35:26.014920+00:00",
+        "assessment": "Run 15 completed 159 fresh pairs in 585.814 s MPS (16.29 pairs/min, 2.774 GB RSS). The two native panels together rose from 15 to 16/94 exact, with the three extra issues including two wrong. The new natural panel retained 2/23 exact and added one wrong issue. Appropriate reviews remained 3/7 overall. The candidate lists stayed identical. Three unresolved Dutch inputs received new classifications and cannot support correctness claims. No new annotated groups. The small product-level gain gives insufficient evidence to switch the current runtime.",
+        "examples": [
+          "The adapter newly classifies the AA/AAA charger correctly.",
+          "A structural T-fitting acquires an unsupported zinc variant, and a low-voltage LED strip lead is mistaken for an air coupling set.",
+          "A protecting profile with uncertain ground truth is issued as a cutting-tool insert. Incorrect types and the large original shortlist gap remain important."
+        ],
+        "next_experiment": "Profile repeated short product names across independent Dutch supplier groups under strict existing-sample exclusions. Official uniquely mapped supplier annotations will only propose catalog checks. Capture candidate aliases with cross-supplier support, conflicting evidence and no raw identities. Review proposals before using any in runtime."
+      }
+    },
+    {
+      "round": 16,
+      "hypothesis": "Independent supplier consensus on generic wording can identify catalog vocabulary gaps without copying individual products or accepting annotation labels.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:37:04.011160+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "catalog_alias_inventory": {
+        "articles": 1441895,
+        "source_groups_considered": 40342,
+        "independently_excluded_groups": 202,
+        "normalized_phrases": 17487,
+        "proposals": 0,
+        "proposals_without_family_hit": 0
+      },
+      "phase": "Saved aggregated terminology proposals for independent review",
+      "updated_at": "2026-11-20T19:37:21.875618+00:00",
+      "peak_process_rss_bytes": 376832000,
+      "finished_at": "2026-11-20T19:37:21.875471+00:00",
+      "private_alias_proposals": {
+        "path": ".artifacts/teacher-four-hour-20261120/catalog-alias-proposals-16.json",
+        "sha256": "49b52a6e4dabcb6e342d46def1b7fec31322a7eb9f200df6436d848c155792c0"
+      },
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "design": "Cross-supplier aggregate product-role vocabulary discovery"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 18.219,
+      "journal_status": "completed",
+      "decision": "Diagnose which support requirement limits reusable cross-supplier terminology",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:38:22.321148+00:00",
+        "assessment": "Run 16 scanned 1,441,895 source rows in 18.219 s CPU, 376.8 MB RSS. It found 40,342 considered groups, excluded 202 previously reviewed groups or identities, and looked at 17,487 normalized short phrases. Zero proposals passed the strict combined criteria. No end-to-end classification pairs or new evaluation labels were measured. The output receipt contains an empty list. The recorded aggregate has no per-filter breakdown, so it cannot distinguish data frequency, catalog disagreement or vocabulary already available in the official catalog.",
+        "examples": [
+          "The complete pinned Dutch source was read, and the first physically relevant article in each group was used only to compute aggregate lexical support.",
+          "This method excludes the French and English counterpart group inventories. Supplier labels remain preliminary hints."
+        ],
+        "next_experiment": "Count outcomes at each filter and isolate how support changes for two independent suppliers. Preserve the original four groups and ninety percent family-consensus controls. Review the resulting hints as hypotheses only."
+      }
+    },
+    {
+      "round": 17,
+      "hypothesis": "Per-filter counters distinguish rare independent agreement from phrasing already represented in the catalog.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:38:47.627538+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "catalog_alias_inventory": {
+        "articles": 1441895,
+        "source_groups_considered": 40342,
+        "independently_excluded_groups": 202,
+        "normalized_phrases": 17487,
+        "phrases_with_group_support": 1251,
+        "phrases_with_family_consensus": 1046,
+        "phrases_supported_by_two_suppliers": 12,
+        "phrases_supported_by_three_suppliers": 0,
+        "phrases_already_in_catalog": 3,
+        "proposals": 9,
+        "proposals_without_family_hit": 3
+      },
+      "phase": "Saved aggregated terminology proposals for independent review",
+      "updated_at": "2026-11-20T19:39:05.570585+00:00",
+      "peak_process_rss_bytes": 377241600,
+      "finished_at": "2026-11-20T19:39:05.570489+00:00",
+      "private_alias_proposals": {
+        "path": ".artifacts/teacher-four-hour-20261120/catalog-alias-proposals-17.json",
+        "sha256": "925dda86db47976752fb3b1fa765a8fb5b0ca92284d858c66790a52fb8afc6d6"
+      },
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "design": "Two-supplier diagnostic with the existing group and family-consensus controls"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 18.725,
+      "journal_status": "completed",
+      "decision": "Keep supplier terminology as research and test a task-owned index over official catalog families",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:40:02.028159+00:00",
+        "assessment": "Run 17 re-read the same 1,441,895 rows in 18.725 s CPU, 377.2 MB RSS. 1,251 phrases had at least four groups in one hinted family, 1,046 passed 90 percent mapped-family agreement, 12 appeared under two independent suppliers, zero under three. Nine differ from the current official wording and three are outside the original phrase-only top-eight families. All nine were reviewed as clues. Supplier diversity is the limiting stage and the few added forms do not warrant adopting product-level lookup. No new annotated articles, groups or classification pairs.",
+        "examples": [
+          "Square and round tubing terms identify geometry and leave material and application unresolved. Profile-stock support remains a proposal.",
+          "An overturning ratchet, magnetic dial-indicator stand and elastic bandage already retrieve their broad family.",
+          "The handle-and-handle assembly wording plausibly relates to a door fitting family, but the two-supplier occurrence is too narrow to generalize to material or plate style."
+        ],
+        "next_experiment": "Build an independent official level-three name index and test whether family names nominate valid candidates missed by the full leaf search. Compare a conservative reserved-slot policy and a modest family-score blend on the existing cross-source development panels."
+      }
+    },
+    {
+      "round": 18,
+      "hypothesis": "An independent official family name index improves exact or family shortlist recall while protecting proven leading options.",
+      "status": "measured",
+      "started_at": "2026-11-20T19:41:09.307091+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "dutch_underrepresented_native": {
+          "xml_rank_article_fields": {
+            "eligible": 23,
+            "leaf_at_1": 7,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.004749042214825749
+          },
+          "catalog_family_reserve": {
+            "eligible": 23,
+            "leaf_at_1": 7,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 16,
+            "median_seconds": 0.008879000088199973
+          },
+          "catalog_family_blend": {
+            "eligible": 23,
+            "leaf_at_1": 7,
+            "leaf_at_8": 13,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.008691875031217933
+          }
+        },
+        "dutch_table_frozen_native": {
+          "xml_rank_article_fields": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_8": 37,
+            "leaf_at_12": 39,
+            "leaf_at_24": 41,
+            "leaf_at_48": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.004511228995397687
+          },
+          "catalog_family_reserve": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_8": 38,
+            "leaf_at_12": 40,
+            "leaf_at_24": 40,
+            "leaf_at_48": 41,
+            "family_at_8": 39,
+            "median_seconds": 0.009271958493627608
+          },
+          "catalog_family_blend": {
+            "eligible": 52,
+            "leaf_at_1": 30,
+            "leaf_at_8": 39,
+            "leaf_at_12": 40,
+            "leaf_at_24": 40,
+            "leaf_at_48": 41,
+            "family_at_8": 39,
+            "median_seconds": 0.00972102046944201
+          }
+        },
+        "french_stratified_native": {
+          "xml_rank_article_fields": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_8": 39,
+            "leaf_at_12": 40,
+            "leaf_at_24": 43,
+            "leaf_at_48": 52,
+            "family_at_8": 47,
+            "median_seconds": 0.021866625174880028
+          },
+          "catalog_family_reserve": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_8": 37,
+            "leaf_at_12": 41,
+            "leaf_at_24": 41,
+            "leaf_at_48": 51,
+            "family_at_8": 46,
+            "median_seconds": 0.014185332925990224
+          },
+          "catalog_family_blend": {
+            "eligible": 71,
+            "leaf_at_1": 14,
+            "leaf_at_8": 41,
+            "leaf_at_12": 41,
+            "leaf_at_24": 42,
+            "leaf_at_48": 52,
+            "family_at_8": 49,
+            "median_seconds": 0.014919334091246128
+          }
+        },
+        "natural_development": {
+          "xml_rank_article_fields": {
+            "eligible": 36,
+            "leaf_at_1": 10,
+            "leaf_at_8": 15,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "leaf_at_48": 26,
+            "family_at_8": 19,
+            "median_seconds": 0.00782991643063724
+          },
+          "catalog_family_reserve": {
+            "eligible": 36,
+            "leaf_at_1": 10,
+            "leaf_at_8": 16,
+            "leaf_at_12": 18,
+            "leaf_at_24": 20,
+            "leaf_at_48": 26,
+            "family_at_8": 21,
+            "median_seconds": 0.015941708465106785
+          },
+          "catalog_family_blend": {
+            "eligible": 36,
+            "leaf_at_1": 10,
+            "leaf_at_8": 14,
+            "leaf_at_12": 17,
+            "leaf_at_24": 20,
+            "leaf_at_48": 26,
+            "family_at_8": 20,
+            "median_seconds": 0.016559917014092207
+          }
+        },
+        "natural_product_new_development": {
+          "xml_rank_article_fields": {
+            "eligible": 23,
+            "leaf_at_1": 2,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "leaf_at_48": 10,
+            "family_at_8": 4,
+            "median_seconds": 0.008576582884415984
+          },
+          "catalog_family_reserve": {
+            "eligible": 23,
+            "leaf_at_1": 2,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "leaf_at_48": 11,
+            "family_at_8": 7,
+            "median_seconds": 0.018340291921049356
+          },
+          "catalog_family_blend": {
+            "eligible": 23,
+            "leaf_at_1": 2,
+            "leaf_at_8": 6,
+            "leaf_at_12": 6,
+            "leaf_at_24": 8,
+            "leaf_at_48": 10,
+            "family_at_8": 6,
+            "median_seconds": 0.01859091711230576
+          }
+        }
+      },
+      "retrieval_panels": {
+        "dutch_underrepresented_native": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 21,
+          "branches": 6,
+          "evidence_kind": "native provisional",
+          "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+        },
+        "dutch_table_frozen_native": {
+          "target": 52,
+          "paired": 52,
+          "groups": 52,
+          "families": 51,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "natural_development": {
+          "target": 36,
+          "paired": 36,
+          "groups": 36,
+          "families": 36,
+          "branches": 9,
+          "evidence_kind": "synthetic development",
+          "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c"
+        },
+        "natural_product_new_development": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 23,
+          "branches": 21,
+          "evidence_kind": "synthetic development",
+          "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T19:41:21.245469+00:00",
+      "peak_process_rss_bytes": 474038272,
+      "finished_at": "2026-11-20T19:41:21.245463+00:00",
+      "reference": {
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "model": "Pinned LFM3 unchanged",
+        "manifest_sha256": "d29e879cf83cb8e1d61dc132d632fd426f95006f0b3695c0c4ab8fcd9773ce52"
+      },
+      "challenger": {
+        "retrieval": [
+          "catalog_family_reserve",
+          "catalog_family_blend"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 13.0,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-four-hour-20261120/diagnostics-18.jsonl",
+        "sha256": "301d5a22ffc9fff90b9becde60cb20cfc5b7d04e4d0574b285dda79078d8219b"
+      },
+      "decision": "Test reproducible runtime ordering across independent interpreter hash seeds",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T19:42:31.659009+00:00",
+        "assessment": "Run 18 measured 205 eligible cases in 13.000 s CPU (946.15 cases/min, 474.0 MB RSS). Base native 90/146, family blend 93, reserve 89. Natural 19/59, blend 20, reserve 23. All modes preserve the measured number of first-ranked exact leaves. A separate direct match with the Run 8 reference shows 205 identical case IDs and expected labels, with 12 original top-eight orders differing across interpreter processes. One French exact leaf changes shortlist presence. The caller passed an explicit hash seed for Run 8. Run 18 inherited the shell default. The original lexical candidate generator truncates a Counter of terms built from unordered sets, which can choose different members at tied counts.",
+        "examples": [
+          "Family blend adds a tap holder and the concrete nail to the tested French shortlist, while dropping a Dutch structural pipe cross.",
+          "Family reserve helps the scale, butterfly-valve lock and wiring duct in the new synthetic cohort but loses four previously matched French labels.",
+          "The concrete nail changes shortlist presence even between the two original reference recordings. Exact controlled comparison requires stable candidate order."
+        ],
+        "next_experiment": "Use the same inputs to compare the sealed reference and a sorted tied-term cutoff under distinct Python hash seeds. Prescribe the task runner hash seed from its versioned configuration. Accept no quality attribution until the exact paths and score profiles reproduce."
       }
     }
   ],

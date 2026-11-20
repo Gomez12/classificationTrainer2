@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
 from time import monotonic
 
@@ -57,8 +58,13 @@ def main():
                       "binary_support_replay.py", "contrastive_retrieval_trial.py", "archive_normalization_trial.py",
                       "tabular_archive_sampling_trial.py", "score_diagnostics_trial.py", "choice_prior_trial.py",
                       "xml_context_inventory_trial.py", "xml_group_variant_inventory_trial.py",
-                      "native_risk_review_trial.py", "shortlisted_training_trial.py"}:
+                      "native_risk_review_trial.py", "shortlisted_training_trial.py",
+                      "catalog_alias_inventory_trial.py", "retrieval_stability_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
+    hash_seed = config.get("python_hash_seed", 0)
+    if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
+        raise ValueError("Expected a fixed Python process hash seed")
+    os.environ["PYTHONHASHSEED"] = str(hash_seed)
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]
     report_path = TASK / "deliverables/CurrentState" / f"session-{session_id}.html"
