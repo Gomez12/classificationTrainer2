@@ -18,7 +18,14 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page
-from variant_role_data import QUOTAS, STEM
+import sold_configuration_data
+import variant_role_data
+
+
+CORPORA = {
+    variant_role_data.STEM: variant_role_data,
+    sold_configuration_data.STEM: sold_configuration_data,
+}
 
 
 def main():
@@ -55,10 +62,11 @@ def main():
     output = folder / f"variant-corpus-{number:02}"
     output.mkdir(exist_ok=False)
     publish("Generating disjoint training, development and confirmation examples")
-    script = TASK / "tools/variant_role_data.py"
+    corpus = CORPORA[spec.get("corpus", variant_role_data.STEM)]
+    script = Path(corpus.__file__)
     subprocess.run([sys.executable, "-B", str(script), "--catalog", str(catalog_source),
                     "--output", str(output)], cwd=ROOT, check=True)
-    sets = {split: read_jsonl(output / f"{STEM}-{split}.jsonl") for split in QUOTAS}
+    sets = {split: read_jsonl(output / f"{corpus.STEM}-{split}.jsonl") for split in corpus.QUOTAS}
     validate_split_groups(sets, lambda row: (row["group"], row["evidence_key"]))
     complete = True
     leaf_ids = set(catalog.leaves)
@@ -68,7 +76,7 @@ def main():
             if not available():
                 complete = False
                 break
-            path = output / f"{STEM}-{split}.jsonl"
+            path = output / f"{corpus.STEM}-{split}.jsonl"
             descriptor = read_json(path.with_suffix(".manifest.json"))
             if (descriptor["record_count"], descriptor["sha256"]) != (len(records), digest(path)):
                 raise ValueError("Synthetic artifact disagrees with its manifest")
@@ -86,7 +94,8 @@ def main():
                 raise ValueError("The standalone readers changed or lost synthetic article identities")
             result["synthetic_inventory"][split] = {
                 "records": len(records), "positives": sum(row["expected"] is not None for row in records),
-                "groups": len({row["group"] for row in records}), "branches": descriptor["branches"],
+                "groups": len({row["group"] for row in records}), "families": descriptor["families"],
+                "branches": descriptor["branches"],
                 "formats": dict(Counter(row["format"] for row in records)),
                 "languages": dict(Counter(row["language"] for row in records)),
                 "verified_parsing": stable, "path": path.relative_to(ROOT).as_posix(),

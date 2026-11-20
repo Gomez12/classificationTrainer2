@@ -261,6 +261,15 @@ def page(report, session, active=None):
                  f"{row['machine_evidence']:,}", f"{row['remaining']:,}", f"{row['errors']:,}")
                 for name, row in profile.items()
             ]) + "<p>These counts show route eligibility. No model fallback was run and no full-file accuracy is inferred.</p>"))
+    variant_profile = next((item["declared_variant_profile"] for item in reversed(rounds)
+                            if item.get("declared_variant_profile")), None)
+    if variant_profile:
+        sections.append(("Declared variants in DirtyInput", table(
+            ("Source", "Explicit variant fields", "Two named fields", "Unique role", "Eligible for lookup"), [
+                (name, row.get("typed_variant_fields", 0), row.get("typed_variant_with_two_role_fields", 0),
+                 row.get("typed_variant_with_unique_catalog_role", 0), row.get("declared_variant_matches", 0))
+                for name, row in variant_profile.items()
+            ])))
     native = next((item for item in reversed(rounds) if item.get("native_review")), None)
     if native:
         data = native["native_review"]

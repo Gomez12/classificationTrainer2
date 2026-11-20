@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
 from pathlib import Path
@@ -12,10 +13,12 @@ from time import monotonic
 
 from archive_trial import reader
 from build_archive_candidate import ROOT, TASK
+from declared_variant import DeclaredVariant, normalized_fields
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import page
+from role_retrieval import words
 
 
 def main():
@@ -55,6 +58,10 @@ def main():
     engine = import_module("resolver_profile_runtime.classifier").Classifier(bundle)
     resolvers = {name: getattr(engine, name, None)
                  for name in ("standard_evidence", "direct_title", "machine_evidence")}
+    declared_variant = DeclaredVariant(engine.catalog) if spec.get("profile_declared_variant") else None
+    if declared_variant:
+        variants = current["declared_variant_profile"] = {}
+    representative_matches = {}
     current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
                                     "manifest_sha256": digest(bundle / "manifest.json")}
     for name in spec["sources"]:
@@ -74,6 +81,9 @@ def main():
             "read": 0, "standard_evidence": 0, "machine_evidence": 0, "direct_title": 0,
             "remaining": 0, "errors": 0, "complete": False,
         }
+        if declared_variant:
+            variant_counts = variants[name] = Counter()
+            representative_matches[name] = {}
         known = Counter()
         began = monotonic()
         with closing(parse(source, source.suffix.lower())) as products:
@@ -89,6 +99,20 @@ def main():
                 if product.reason or not product.product_id or not product.location:
                     count["errors"] += 1
                 else:
+                    if declared_variant:
+                        titles, descriptions, properties = normalized_fields(product.evidence)
+                        variant_counts["typed_variant_fields"] += bool(properties)
+                        variant_counts["typed_variant_with_two_role_fields"] += bool(properties and len(titles) == 1 and descriptions)
+                        if properties and len(titles) == 1:
+                            role = tuple(words(next(iter(titles))))
+                            variant_counts["typed_variant_with_unique_catalog_role"] += role in declared_variant.unambiguous_roles
+                        if properties and (variant_leaf := declared_variant.choose(product)):
+                            if variant_leaf not in engine.catalog.nodes or variant_leaf.count("/") != 3:
+                                raise ValueError("A declared variant proposed a path outside the catalog")
+                            variant_counts["declared_variant_matches"] += 1
+                            examples = representative_matches[name]
+                            if len(examples) < 8 and variant_leaf not in examples:
+                                examples[variant_leaf] = asdict(product)
                     for kind, resolver in resolvers.items():
                         if resolver and (leaf := resolver.choose(product)):
                             if leaf not in engine.catalog.nodes or leaf.count("/") != 3:
@@ -104,6 +128,10 @@ def main():
         publish(f"Saved route eligibility for {name}", True)
     complete = (list(current["resolver_profile"]) == spec["sources"]
                 and all(row["complete"] for row in current["resolver_profile"].values()))
+    if declared_variant and any(representative_matches.values()):
+        snapshot = folder / f"declared-variant-source-matches-{index:02}.json"
+        write_json(snapshot, representative_matches)
+        current["private_variant_matches"] = {"path": snapshot.relative_to(ROOT).as_posix(), "sha256": digest(snapshot)}
     current.update(status="measured" if complete else "partial", finished_at=now())
     publish("Saved deterministic route eligibility counts", True)
 

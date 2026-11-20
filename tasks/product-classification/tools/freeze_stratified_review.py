@@ -17,6 +17,7 @@ def main():
     parser.add_argument("round", type=int)
     parser.add_argument("review_id")
     parser.add_argument("annotations", type=Path)
+    parser.add_argument("--source", help="Select a source from a multi-source sampling run")
     args = parser.parse_args()
     session = identifier(args.session)
     review_id = identifier(args.review_id)
@@ -24,11 +25,14 @@ def main():
     run = next((row for row in progress["rounds"] if row["round"] == args.round), None)
     if not run or run["status"] != "measured" or not run.get("teacher_review"):
         raise ValueError("Complete and review the source materialization before registering references")
-    descriptor = run["private_supplier_snapshot"]
+    descriptor = (run["private_source_snapshots"][args.source] if args.source
+                  else run["private_supplier_snapshot"])
     snapshot_path = (ROOT / descriptor["path"]).resolve()
     if not snapshot_path.is_relative_to(ROOT / ".artifacts" / session) or digest(snapshot_path) != descriptor["sha256"]:
         raise ValueError("The normalized source sample checksum changed")
     snapshot = read_json(snapshot_path)
+    if args.source and snapshot["source"] != args.source:
+        raise ValueError("The selected snapshot belongs to another source")
     release = identifier(snapshot["normalized_with_release"])
     bundle = ROOT / ".artifacts/releases/product-classification" / release
     manifest = verify(bundle)
@@ -64,6 +68,9 @@ def main():
             "evaluation_group": sha256(f"{snapshot['source']}/{cluster}".encode()).hexdigest(),
             "family_seen_in_prior_data": family in prior if family else None,
         }
+    sampling_basis = ("Predicted catalog codes were masked during reference labeling."
+                      if snapshot["selection"].get("candidate_codes_masked")
+                      else "Supplier annotations were used only for sampling strata.")
     review = {
         "id": review_id, "split": "teacher_native_review", "status": "provisional",
         "source_name": snapshot["source"], "source_sha256": snapshot["source_sha256"],
@@ -71,7 +78,7 @@ def main():
         "catalog_version": catalog.version, "catalog_sha256": digest(catalog_file), "snapshot": descriptor,
         "selection": snapshot["selection"], "origin_session": session, "origin_round": args.round,
         "label_basis": "Teacher review of the article evidence and official multilingual catalog, before model evaluation. "
-                       "Supplier annotations were used only for sampling strata.",
+                       + sampling_basis,
         "records": records,
     }
     cached_source(review, descriptor)

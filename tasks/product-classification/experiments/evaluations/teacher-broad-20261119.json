@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 32",
+  "phase": "Teacher reviewed run 40",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-20T02:14:08.879836+00:00",
+  "updated_at": "2026-11-20T02:58:13.707285+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -4651,6 +4651,1157 @@
           "A different high-loss case required separating the shovel blade from the complete tool by its explicitly stated supplied form."
         ],
         "next_experiment": "Pair the unadapted and adapted LFM3 scorers through the same sealed classifier, with unchanged retrieval, instructions and output validity checks. Use the frozen 103-example independent variant cohort and the already exposed 95-group French source regression. Require evidence from exact and appropriate-review outcomes before deciding whether the new weights help."
+      }
+    },
+    {
+      "round": 33,
+      "hypothesis": "The variant-trained LoRA selects more correct level-four options in unchanged shortlists on new variant groups while preserving appropriate review and native regression quality.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:14:09.401540+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.137297916924581,
+          "semantic_inferences": 195
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.1680666665779427,
+          "semantic_inferences": 195
+        }
+      },
+      "panels": {
+        "variant_roles_confirmation": {
+          "target": 103,
+          "paired": 103,
+          "dataset_sha256": "e41c56f707e82dbf7da4190ceb1ca487e5d79fe2675160793ff39e19104c1e06",
+          "label": "Untouched structured variant Golden Synthetic confirmation",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 72,
+          "families": 72,
+          "branches": 19
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T02:28:44.337891+00:00",
+      "panel_scores": {
+        "variant_roles_confirmation": {
+          "reference": {
+            "cases": 103,
+            "classified": 60,
+            "eligible": 72,
+            "eligible_classified": 50,
+            "correct": 44,
+            "shortlist_hits": 69,
+            "level1_correct": 49,
+            "level2_correct": 49,
+            "level3_correct": 49,
+            "needs_review": 43,
+            "ambiguous": 31,
+            "appropriate_abstentions": 21,
+            "group_weighted_exact": 0.6111111111111112
+          },
+          "challenger": {
+            "cases": 103,
+            "needs_review": 46,
+            "eligible": 72,
+            "eligible_classified": 45,
+            "correct": 37,
+            "shortlist_hits": 69,
+            "level1_correct": 45,
+            "level2_correct": 43,
+            "level3_correct": 43,
+            "classified": 57,
+            "ambiguous": 31,
+            "appropriate_abstentions": 19,
+            "group_weighted_exact": 0.5138888888888888
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 42,
+            "eligible": 71,
+            "eligible_classified": 29,
+            "correct": 8,
+            "shortlist_hits": 34,
+            "level1_correct": 19,
+            "level2_correct": 17,
+            "level3_correct": 10,
+            "classified": 30,
+            "ambiguous": 1,
+            "appropriate_abstentions": 0,
+            "group_weighted_exact": 0.11267605633802817
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2639478784,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-32/step-384",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "5f33dabb88be5d6bc6025c6689813ab1473e92249a2eac8a1fbb9a2ab62c4429"
+        },
+        "dataset_sha256": "b8c693ce28f3aab70ac7cfab5118041fd19b9d7299b0a7960904b1797c579211",
+        "steps": 384
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-20T02:28:44.337870+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "weights": "Unadapted LFM3-1.7B"
+      },
+      "challenger": {
+        "weights": "Variant-focused supervised adapter from run 32",
+        "steps": 384
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 876.486,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-33.jsonl",
+        "sha256": "f6f7753a9f1a5dd7c4691d31997546d5da823828cea3fb4db2524af2b7d7d616"
+      },
+      "decision": "test-gated-adapter-recovery-from-explicit-standards",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:30:19.186625+00:00",
+        "assessment": "Run 33 completed 198 matched comparisons in 876.486s (13.55/minute). The new synthetic confirmation added 72 independent variant groups and 72 families. Exact results declined from 44/72 to 37/72 despite the same 69/72 shortlist hits, and appropriate review declined from 21/31 to 19/31. On the previously exposed 95-group French cohort, exact improved from 4/71 to 8/71 with no native exact losses, but the one insufficient record received an unsupported classification. Preserve the adapter as experimental, with no general deployment recommendation.",
+        "examples": [
+          "The adapter recovered a galvanized DIN 94 split pin and an A4 Phillips DIN 7981C sheet-metal screw without changing their candidate lists.",
+          "It also confused an unidentified secondary tool handle with an electronic connector and issued a load trolley class for its accessory."
+        ],
+        "next_experiment": "Replay both recorded scorers on their own exact matched fingerprints. Rescue only a baseline review when the adapted label already occurs in both unchanged shortlists and separate structured material and standard fields corroborate the proposed label. This tests the observed fastener signal across all labels covered without selecting decisions using expected labels. A replay is developmental evidence, not new inference or a production gate."
+      }
+    },
+    {
+      "round": 34,
+      "hypothesis": "A structured standard, material and sold-role gate keeps useful adapted recoveries while excluding unsupported outcomes on the existing paired panels.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:30:19.698477+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "panels": {
+        "variant_roles_confirmation": {
+          "target": 103,
+          "paired": 103,
+          "dataset_sha256": "e41c56f707e82dbf7da4190ceb1ca487e5d79fe2675160793ff39e19104c1e06",
+          "groups": 72,
+          "families": 72,
+          "label": "Untouched structured variant Golden Synthetic confirmation",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "groups": 95,
+          "families": 71,
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23
+        }
+      },
+      "panel_scores": {
+        "variant_roles_confirmation": {
+          "reference": {
+            "cases": 103,
+            "classified": 60,
+            "eligible": 72,
+            "eligible_classified": 50,
+            "correct": 44,
+            "shortlist_hits": 69,
+            "level1_correct": 49,
+            "level2_correct": 49,
+            "level3_correct": 49,
+            "needs_review": 43,
+            "ambiguous": 31,
+            "appropriate_abstentions": 21,
+            "group_weighted_exact": 0.6111111111111112
+          },
+          "challenger": {
+            "cases": 103,
+            "classified": 60,
+            "eligible": 72,
+            "eligible_classified": 50,
+            "correct": 44,
+            "shortlist_hits": 69,
+            "level1_correct": 49,
+            "level2_correct": 49,
+            "level3_correct": 49,
+            "needs_review": 43,
+            "ambiguous": 31,
+            "appropriate_abstentions": 21,
+            "group_weighted_exact": 0.6111111111111112
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 42,
+            "eligible": 71,
+            "eligible_classified": 30,
+            "correct": 6,
+            "shortlist_hits": 34,
+            "level1_correct": 17,
+            "level2_correct": 14,
+            "level3_correct": 9,
+            "classified": 30,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.08450704225352113
+          }
+        }
+      },
+      "resolver_replay": {
+        "variant_roles_confirmation": {
+          "eligible_for_evidence_check": 25,
+          "baseline_outcome_retained": 103,
+          "recorded_round": 33
+        },
+        "french_stratified_native": {
+          "eligible_for_evidence_check": 21,
+          "baseline_outcome_retained": 93,
+          "supported_adapter_outcome": 2,
+          "recorded_round": 33
+        }
+      },
+      "comparison_mode": "recorded_adapter_paired_with_structured_standard_gate",
+      "phase": "Saved structured-evidence replay of both recorded scorers",
+      "updated_at": "2026-11-20T02:30:20.601537+00:00",
+      "peak_process_rss_bytes": 162955264,
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-20T02:30:20.601531+00:00",
+      "reference": {
+        "recorded_round": 33,
+        "arm": "reference"
+      },
+      "challenger": {
+        "recorded_round": 33,
+        "policy": "Recover baseline review only using a corroborated adapted label"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1.179,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-34.jsonl",
+        "sha256": "7f8d9ea5e7444573d2b5e34149d7a1660100f9d495a4abd6c037a58994ae7c71"
+      },
+      "decision": "compare-generic-structured-variant-evidence",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:31:50.743892+00:00",
+        "assessment": "Run 34 applied the frozen evidence gate to 198 checksum-matched outcome pairs in 1.179s on CPU. It issued two supported native recoveries across two previously measured catalog families, changing provisional exact from 4/71 to 6/71 and preserving the native review control (1/1). It kept all 103 synthetic decisions at baseline, including 44/72 exact and 21/31 appropriate review. Forty-six second-stage outcomes were eligible for an evidence check and only two passed. This replay establishes a useful explicit-evidence pattern on exposed cases, with no end-to-end throughput or independent confirmation claim.",
+        "examples": [
+          "The two supported outcomes were the declared DIN 94 zinc-coated split pin and the declared DIN 7981C A4 sheet-metal screw.",
+          "The unsupported connector for the ambiguous secondary tool handle did not meet any declared standard, material and type proof."
+        ],
+        "next_experiment": "Compare a broader model-independent catalog lookup backed by two independent role fields and an explicit complete variant. Reuse the R33 base outcomes only when the source and panel checksums match, preserve fallback decisions, and inspect both native applicability and review controls before selecting a real runtime test."
+      }
+    },
+    {
+      "round": 35,
+      "hypothesis": "The same exact catalog role independently named in the article description and a separate complete structured variant can improve broad explicit-variant decisions with no additional unsupported classifications.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:31:51.207611+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "panels": {
+        "variant_roles_confirmation": {
+          "target": 103,
+          "paired": 103,
+          "dataset_sha256": "e41c56f707e82dbf7da4190ceb1ca487e5d79fe2675160793ff39e19104c1e06",
+          "groups": 72,
+          "families": 72,
+          "label": "Untouched structured variant Golden Synthetic confirmation",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0
+        },
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "groups": 95,
+          "families": 71,
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23
+        }
+      },
+      "panel_scores": {
+        "variant_roles_confirmation": {
+          "reference": {
+            "cases": 103,
+            "classified": 60,
+            "eligible": 72,
+            "eligible_classified": 50,
+            "correct": 44,
+            "shortlist_hits": 69,
+            "level1_correct": 49,
+            "level2_correct": 49,
+            "level3_correct": 49,
+            "needs_review": 43,
+            "ambiguous": 31,
+            "appropriate_abstentions": 21,
+            "group_weighted_exact": 0.6111111111111112
+          },
+          "challenger": {
+            "cases": 103,
+            "classified": 76,
+            "eligible": 72,
+            "eligible_classified": 66,
+            "correct": 63,
+            "shortlist_hits": 70,
+            "level1_correct": 65,
+            "level2_correct": 65,
+            "level3_correct": 65,
+            "needs_review": 27,
+            "ambiguous": 31,
+            "appropriate_abstentions": 21,
+            "group_weighted_exact": 0.875
+          }
+        },
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 4,
+            "shortlist_hits": 34,
+            "level1_correct": 15,
+            "level2_correct": 12,
+            "level3_correct": 7,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.056338028169014086
+          }
+        }
+      },
+      "resolver_replay": {
+        "variant_roles_confirmation": {
+          "recorded_fallback": 50,
+          "resolved": 53,
+          "recorded_round": 33
+        },
+        "french_stratified_native": {
+          "recorded_fallback": 95,
+          "recorded_round": 33
+        }
+      },
+      "comparison_mode": "recorded_semantic_fallback_with_deterministic_resolver",
+      "phase": "Saved deterministic resolver comparisons using recorded semantic outcomes",
+      "updated_at": "2026-11-20T02:31:52.594038+00:00",
+      "peak_process_rss_bytes": 215351296,
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-20T02:31:52.594029+00:00",
+      "reference": {
+        "recorded_round": 33,
+        "arm": "reference"
+      },
+      "challenger": {
+        "policy": "Declared variant with two corroborating role fields and a unique catalog candidate"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1.69,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-35.jsonl",
+        "sha256": "9df71fc4d1e4b7f531a14ff7b0891f24d049f423fa4ccabbe340d78a177f0e83"
+      },
+      "decision": "profile-applicability-across-the-other-dirtyinput-exports",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:34:26.501728+00:00",
+        "assessment": "Run 35 replayed 198 aligned decisions in 1.690s on CPU. The declared-variant path correctly resolved all 53 direct matches on the exposed structured synthetic panel, adding 19 exact matches across 19 families (44/72 to 63/72) and retaining 21/31 appropriate reviews. It resolved zero of 95 French native inputs and every provisional native outcome was unchanged. These are selective effects measured on matched development data. Profiling actual field prevalence will determine whether this version serves any meaningful native scope.",
+        "examples": [
+          "An explicit polished finish and supplied form recovered the correct spade variant. Separate dimming and current information identified the exact LED driver.",
+          "The broad French cohort often supplied legitimate material attributes, but its group title and SKU-oriented description did not reproduce an exact unique catalog role."
+        ],
+        "next_experiment": "Scan the other seven pinned DirtyInput files with the standalone readers. Count variant-bearing rows, rows with two name fields, roles that can be matched uniquely to the catalog, and rows eligible for this exact route. Save a few representative matching records locally for Teacher review."
+      }
+    },
+    {
+      "round": 36,
+      "hypothesis": "Some supplied native formats provide enough explicitly declared variant information and consistent role fields for the observed high-precision route.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:34:26.931836+00:00",
+      "metrics": {},
+      "resolver_profile": {
+        "247jeans.xlsx": {
+          "target": 1739,
+          "source_articles": 1739,
+          "read": 1739,
+          "standard_evidence": 0,
+          "machine_evidence": 0,
+          "direct_title": 0,
+          "remaining": 1739,
+          "errors": 0,
+          "complete": true,
+          "seconds": 0.712155417073518,
+          "distinct_catalog_paths": 0
+        },
+        "mascot.xml": {
+          "target": 47511,
+          "source_articles": 47511,
+          "read": 47511,
+          "standard_evidence": 0,
+          "machine_evidence": 0,
+          "direct_title": 0,
+          "remaining": 47511,
+          "errors": 0,
+          "complete": true,
+          "seconds": 30.663314083125442,
+          "distinct_catalog_paths": 0
+        },
+        "wd40.xml": {
+          "target": 36,
+          "source_articles": 36,
+          "read": 36,
+          "standard_evidence": 0,
+          "machine_evidence": 0,
+          "direct_title": 11,
+          "remaining": 25,
+          "errors": 0,
+          "complete": true,
+          "seconds": 0.01984958304092288,
+          "distinct_catalog_paths": 5
+        },
+        "asf-fischer.xml": {
+          "target": 37414,
+          "source_articles": 37414,
+          "read": 37414,
+          "standard_evidence": 0,
+          "machine_evidence": 1,
+          "direct_title": 11,
+          "remaining": 37402,
+          "errors": 0,
+          "complete": true,
+          "seconds": 14.014688082970679,
+          "distinct_catalog_paths": 6
+        },
+        "Makita.xml": {
+          "target": 57822,
+          "source_articles": 57822,
+          "read": 57822,
+          "standard_evidence": 0,
+          "machine_evidence": 583,
+          "direct_title": 0,
+          "remaining": 57239,
+          "errors": 0,
+          "complete": true,
+          "seconds": 14.523413417162374,
+          "distinct_catalog_paths": 17
+        },
+        "Bär.txt": {
+          "target": 34705,
+          "source_articles": 34705,
+          "read": 34705,
+          "standard_evidence": 0,
+          "machine_evidence": 0,
+          "direct_title": 8191,
+          "remaining": 26514,
+          "errors": 0,
+          "complete": true,
+          "seconds": 7.4598563748877496,
+          "distinct_catalog_paths": 164
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "target": 88294,
+          "source_articles": 88294,
+          "read": 88294,
+          "standard_evidence": 0,
+          "machine_evidence": 2,
+          "direct_title": 166,
+          "remaining": 88126,
+          "errors": 0,
+          "complete": true,
+          "seconds": 50.19984070910141,
+          "distinct_catalog_paths": 33
+        }
+      },
+      "device": "cpu",
+      "phase": "Saved deterministic route eligibility counts",
+      "updated_at": "2026-11-20T02:36:26.553152+00:00",
+      "peak_process_rss_bytes": 215040000,
+      "declared_variant_profile": {
+        "247jeans.xlsx": {
+          "typed_variant_fields": 1710,
+          "typed_variant_with_two_role_fields": 1710,
+          "typed_variant_with_unique_catalog_role": 0
+        },
+        "mascot.xml": {
+          "typed_variant_fields": 116,
+          "typed_variant_with_two_role_fields": 12,
+          "typed_variant_with_unique_catalog_role": 0
+        },
+        "wd40.xml": {
+          "typed_variant_fields": 15,
+          "typed_variant_with_two_role_fields": 15,
+          "typed_variant_with_unique_catalog_role": 11
+        },
+        "asf-fischer.xml": {
+          "typed_variant_fields": 3180,
+          "typed_variant_with_two_role_fields": 3180,
+          "typed_variant_with_unique_catalog_role": 1320
+        },
+        "Makita.xml": {
+          "typed_variant_fields": 0,
+          "typed_variant_with_two_role_fields": 0
+        },
+        "Bär.txt": {
+          "typed_variant_fields": 20053,
+          "typed_variant_with_two_role_fields": 20053,
+          "typed_variant_with_unique_catalog_role": 5367,
+          "declared_variant_matches": 242
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "typed_variant_fields": 42692,
+          "typed_variant_with_two_role_fields": 42632,
+          "typed_variant_with_unique_catalog_role": 485,
+          "declared_variant_matches": 52
+        }
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "private_variant_matches": {
+        "path": ".artifacts/teacher-broad-20261119/declared-variant-source-matches-36.json",
+        "sha256": "bc60af216f169c9c5b21f22b64b6f11485856ea449c50daf3928a84c27668a00"
+      },
+      "finished_at": "2026-11-20T02:36:26.553146+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "scope": "Sealed source readers and current deterministic routes"
+      },
+      "challenger": {
+        "configuration": "Declared variant proof prerequisites and matches"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 119.839,
+      "journal_status": "completed",
+      "decision": "draw-a-masked-native-variant-confirmation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:38:25.356626+00:00",
+        "assessment": "Run 36 parsed all 267,521 records over seven non-French DirtyInput exports in 119.839s with no lost source identifiers or read errors. The declared-variant rule fires on 294 rows: 242 Bär TSV and 52 English ZIP. The other five sources have zero qualifying rows despite 5,021 variant-bearing records across them. These are route applicability counts, with repeated variants. They do not establish quality or independent group coverage.",
+        "examples": [
+          "Some English ventilation grilles and Bär ladders supplied separate article names and unambiguous material fields.",
+          "A Bär entry calls the article a tool cart in its headline but describes a tool cabinet in the longer specification. The two short names alone are not enough to establish that match."
+        ],
+        "next_experiment": "Draw independent source groups from the two formats with matching routes. Balance selected eligible groups by their proposed catalog leaf and draw similar non-matching controls with explicit variant fields. Mask catalog predictions before labeling and exclude the previously inspected examples, older reviewed groups and known counterpart identities."
+      }
+    },
+    {
+      "round": 37,
+      "hypothesis": "The two source formats with measurable declared-variant eligibility provide independent product groups and near controls for a blinded native confirmation.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:38:25.847294+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "variant_sampling": {
+        "Bär.txt": {
+          "counts": {
+            "articles": 34705,
+            "groups": 12127,
+            "excluded_known_groups": 117,
+            "eligible_match_groups": 107,
+            "near_control_groups": 7111,
+            "distinct_matching_catalog_leaves": 6,
+            "selected_eligible": 16,
+            "selected_near_control": 16
+          },
+          "complete": true,
+          "format": "TSV"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "counts": {
+            "articles": 88294,
+            "groups": 13055,
+            "excluded_known_groups": 44,
+            "eligible_match_groups": 1,
+            "near_control_groups": 3166,
+            "distinct_matching_catalog_leaves": 1,
+            "selected_eligible": 1,
+            "selected_near_control": 16
+          },
+          "complete": true,
+          "format": "ZIP-WebshopXML"
+        }
+      },
+      "private_source_snapshots": {
+        "Bär.txt": {
+          "path": ".artifacts/teacher-broad-20261119/variant-native-37-01.json",
+          "sha256": "38625d7461dce6055305cfb9d630682c3549bb465792b549cfeb18cc0ca02657"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "path": ".artifacts/teacher-broad-20261119/variant-native-37-02.json",
+          "sha256": "103244f9505a7b8e1150bda73f9d7143c7ddf6f307ed51f455868698bde1f102"
+        }
+      },
+      "phase": "Saved independent native variant candidates and near controls",
+      "updated_at": "2026-11-20T02:39:21.417071+00:00",
+      "peak_process_rss_bytes": 163004416,
+      "finished_at": "2026-11-20T02:39:21.417065+00:00",
+      "reference": {
+        "source": "Full sibling source scans and past reference groups"
+      },
+      "challenger": {
+        "scope": "Masked native probe and near-control sample"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 55.783,
+      "journal_status": "completed",
+      "decision": "freeze-provisional-labels-before-opening-candidate-decisions",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:39:51.016471+00:00",
+        "assessment": "Run 37 read 122,999 pinned articles across 25,182 reported source groups in 55.783s and drew 49 distinct native groups (52.7 groups/minute in the source selection operation). Bär supplied 16 eligible groups across six proposed leaves and 16 near controls. After group, locator and counterpart exclusions, English supplied one new eligible group, plus 16 near controls. Proposed codes and model outputs remain masked in the local evidence snapshot. This is a targeted sample, not a source prevalence estimator.",
+        "examples": [
+          "The selected strata span office shelving and access steps plus near controls with similar structured materials and different sold roles.",
+          "English ventilation variants share source groups, so counting each row as independent would inflate this evaluation."
+        ],
+        "next_experiment": "Before starting inference, review the independent article evidence against the pinned multilingual catalog and record explicit provisional exact, unresolved or insufficient references. Compare the runtime candidates only after those labels are frozen."
+      }
+    },
+    {
+      "round": 38,
+      "hypothesis": "Corroborated exact variant roles recover useful live classifications on two previously unseen supplier exports while preserving appropriate review and handling nearby roles and sold-unit controls.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:44:53.970852+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3714560624212027,
+          "semantic_inferences": 146
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.1582022710936144,
+          "semantic_inferences": 80
+        }
+      },
+      "panels": {
+        "bar_structured_variant": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "9bbc2bc85871b5e95cbe5c8d27a6ff3cacedd03a07df5f3782cc219a2f90b668",
+          "label": "Bär DirtyInput · masked Teacher provisional variant sample",
+          "evidence_kind": "native provisional",
+          "unresolved": 3,
+          "groups": 28,
+          "families": 14,
+          "branches": 4
+        },
+        "english_structured_variant": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "e6362564dc5a516c84cb44226cae482a8a7a090b74e05fdf0f3846f3f5f2f6cf",
+          "label": "English DirtyInput · masked Teacher provisional variant sample",
+          "evidence_kind": "native provisional",
+          "unresolved": 1,
+          "groups": 17,
+          "families": 14,
+          "branches": 5
+        },
+        "variant_roles_development": {
+          "target": 109,
+          "paired": 109,
+          "dataset_sha256": "a6ec6b2ae9ec969df8abaab972855bb0f52382fd0b8529706f2bf59c952e1b04",
+          "label": "Structured variant Golden Synthetic development",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 76,
+          "families": 76,
+          "branches": 21
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T02:50:38.225599+00:00",
+      "panel_scores": {
+        "bar_structured_variant": {
+          "reference": {
+            "cases": 29,
+            "needs_review": 16,
+            "eligible": 29,
+            "eligible_classified": 13,
+            "correct": 8,
+            "shortlist_hits": 16,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 11,
+            "classified": 13,
+            "group_weighted_exact": 0.26
+          },
+          "challenger": {
+            "cases": 29,
+            "classified": 23,
+            "eligible": 29,
+            "eligible_classified": 23,
+            "correct": 15,
+            "shortlist_hits": 17,
+            "level1_correct": 21,
+            "level2_correct": 21,
+            "level3_correct": 21,
+            "needs_review": 6,
+            "group_weighted_exact": 0.48
+          }
+        },
+        "english_structured_variant": {
+          "reference": {
+            "cases": 16,
+            "needs_review": 6,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 7,
+            "level1_correct": 10,
+            "level2_correct": 9,
+            "level3_correct": 5,
+            "classified": 10,
+            "group_weighted_exact": 0.1875
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 4,
+            "shortlist_hits": 7,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.25
+          }
+        },
+        "variant_roles_development": {
+          "reference": {
+            "cases": 109,
+            "classified": 69,
+            "eligible": 76,
+            "eligible_classified": 51,
+            "correct": 41,
+            "shortlist_hits": 74,
+            "level1_correct": 51,
+            "level2_correct": 51,
+            "level3_correct": 51,
+            "needs_review": 40,
+            "ambiguous": 33,
+            "appropriate_abstentions": 15,
+            "group_weighted_exact": 0.5394736842105263
+          },
+          "challenger": {
+            "cases": 109,
+            "classified": 84,
+            "eligible": 76,
+            "eligible_classified": 66,
+            "correct": 62,
+            "shortlist_hits": 75,
+            "level1_correct": 66,
+            "level2_correct": 66,
+            "level3_correct": 66,
+            "needs_review": 25,
+            "ambiguous": 33,
+            "appropriate_abstentions": 15,
+            "group_weighted_exact": 0.8157894736842105
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1791082496,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "declared_variant_resolutions": {
+        "bar_structured_variant": {
+          "challenger": 16
+        },
+        "english_structured_variant": {
+          "challenger": 1
+        },
+        "variant_roles_development": {
+          "challenger": 50
+        }
+      },
+      "finished_at": "2026-11-20T02:50:38.225569+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "weights": "Unadapted LFM3-1.7B"
+      },
+      "challenger": {
+        "weights": "Unadapted LFM3-1.7B",
+        "policy": "Declared variant resolver"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 346.177,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-38.jsonl",
+        "sha256": "4c4bb249d6568391f7d8b8d886c9aa793027cf9c7b79a91061aaa43de74d0e2d"
+      },
+      "decision": "Test sold composition against recorded baseline before new confirmation",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:52:10.888065+00:00",
+        "assessment": "Measured 158 pairs in 346.177 seconds (27.38 pairs/min) on 45 native reference groups and 76 synthetic families. The native cohorts introduced three previously uncovered families. Exact native 11/45 to 19/45 (7 Bär and one English additional exact decision), wrong eligible issues 12 to 15. Synthetic 41/76 to 62/76 exact, 15/33 appropriate review in both arms. Median latency 1.371 to 1.158 seconds. No acceptance or release recommendation.",
+        "examples": [
+          "Both suction-lifter sets were sold as two complete lifters in a carrying case yet issued the single aluminium-lifter code.",
+          "The equipped tool cart includes a tool assortment. The material-only route issued an empty steel cart rather than the complete equipped cart.",
+          "Three mobile platform stairs still received a generic aluminium stair in both arms; one conflicting cabinet description was unresolved and its exact quality is accordingly unscored."
+        ],
+        "next_experiment": "Replay one conservative catalog-resolved sold-configuration policy across the same development and native comparisons, allowing a same-family set or equipped role only on agreement between independent article fields."
+      }
+    },
+    {
+      "round": 39,
+      "hypothesis": "A structured sold-configuration check recovers distinct catalog roles for supported bundles and equipped items, avoids direct choices on conflicting item roles, and preserves other exact variant gains.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:52:11.550667+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "panels": {
+        "bar_structured_variant": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "9bbc2bc85871b5e95cbe5c8d27a6ff3cacedd03a07df5f3782cc219a2f90b668",
+          "groups": 28,
+          "families": 14,
+          "label": "Bär DirtyInput · masked Teacher provisional variant sample",
+          "evidence_kind": "native provisional",
+          "unresolved": 3
+        },
+        "english_structured_variant": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "e6362564dc5a516c84cb44226cae482a8a7a090b74e05fdf0f3846f3f5f2f6cf",
+          "groups": 17,
+          "families": 14,
+          "label": "English DirtyInput · masked Teacher provisional variant sample",
+          "evidence_kind": "native provisional",
+          "unresolved": 1
+        },
+        "variant_roles_development": {
+          "target": 109,
+          "paired": 109,
+          "dataset_sha256": "a6ec6b2ae9ec969df8abaab972855bb0f52382fd0b8529706f2bf59c952e1b04",
+          "groups": 76,
+          "families": 76,
+          "label": "Structured variant Golden Synthetic development",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0
+        }
+      },
+      "panel_scores": {
+        "bar_structured_variant": {
+          "reference": {
+            "cases": 29,
+            "needs_review": 16,
+            "eligible": 29,
+            "eligible_classified": 13,
+            "correct": 8,
+            "shortlist_hits": 16,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 11,
+            "classified": 13,
+            "group_weighted_exact": 0.26
+          },
+          "challenger": {
+            "cases": 29,
+            "classified": 23,
+            "eligible": 29,
+            "eligible_classified": 23,
+            "correct": 18,
+            "shortlist_hits": 20,
+            "level1_correct": 21,
+            "level2_correct": 21,
+            "level3_correct": 21,
+            "needs_review": 6,
+            "group_weighted_exact": 0.6
+          }
+        },
+        "english_structured_variant": {
+          "reference": {
+            "cases": 16,
+            "needs_review": 6,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 7,
+            "level1_correct": 10,
+            "level2_correct": 9,
+            "level3_correct": 5,
+            "classified": 10,
+            "group_weighted_exact": 0.1875
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 4,
+            "shortlist_hits": 7,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 6,
+            "needs_review": 5,
+            "group_weighted_exact": 0.25
+          }
+        },
+        "variant_roles_development": {
+          "reference": {
+            "cases": 109,
+            "classified": 69,
+            "eligible": 76,
+            "eligible_classified": 51,
+            "correct": 41,
+            "shortlist_hits": 74,
+            "level1_correct": 51,
+            "level2_correct": 51,
+            "level3_correct": 51,
+            "needs_review": 40,
+            "ambiguous": 33,
+            "appropriate_abstentions": 15,
+            "group_weighted_exact": 0.5394736842105263
+          },
+          "challenger": {
+            "cases": 109,
+            "classified": 84,
+            "eligible": 76,
+            "eligible_classified": 66,
+            "correct": 62,
+            "shortlist_hits": 75,
+            "level1_correct": 66,
+            "level2_correct": 66,
+            "level3_correct": 66,
+            "needs_review": 25,
+            "ambiguous": 33,
+            "appropriate_abstentions": 15,
+            "group_weighted_exact": 0.8157894736842105
+          }
+        }
+      },
+      "resolver_replay": {
+        "bar_structured_variant": {
+          "resolved": 15,
+          "recorded_fallback": 17,
+          "recorded_round": 38
+        },
+        "english_structured_variant": {
+          "resolved": 1,
+          "recorded_fallback": 16,
+          "recorded_round": 38
+        },
+        "variant_roles_development": {
+          "resolved": 50,
+          "recorded_fallback": 59,
+          "recorded_round": 38
+        }
+      },
+      "comparison_mode": "recorded_semantic_fallback_with_deterministic_resolver",
+      "phase": "Saved deterministic resolver comparisons using recorded semantic outcomes",
+      "updated_at": "2026-11-20T02:52:12.780901+00:00",
+      "peak_process_rss_bytes": 215810048,
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "finished_at": "2026-11-20T02:52:12.780893+00:00",
+      "reference": {
+        "recorded_round": 38,
+        "arm": "reference"
+      },
+      "challenger": {
+        "policy": "Declared material variant checked against corroborated sold configuration"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1.551,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-39.jsonl",
+        "sha256": "fa07ff1c152275746e12db073c616397d5b6f91141f73bc0cd82ee19ebe11f38"
+      },
+      "decision": "Freeze fresh complete-set and single-quantity contrasts",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:54:46.943827+00:00",
+        "assessment": "158 exact-identity matched CPU replays in 1.551 seconds, 6,112 verification replays/min without model latency. Same existing native and synthetic groups, no newly covered family this run. The new configuration recovered all three newly wrong issues: native provisional exact 11/45 to 22/45, and wrong issued eligible 12 in each arm. Synthetic 41/76 to 62/76, with 15/33 appropriate reviews in both arms. Native labels are provisional and the corrections were developed from those cases; no acceptance or generalization claim.",
+        "examples": [
+          "An explicitly described two-lifter case now maps to the exact suction lifter set.",
+          "A supplied assortment in a cart maps to the equipped tool cart.",
+          "A title naming a tool cart with technical specifications headed as a cabinet falls back to the standard path. Its exact label is unresolved."
+        ],
+        "next_experiment": "Generate disjoint, catalog-supported multilingual contrasts across new families, drawing one complete set example and a comparable individually sold article per product group. Include quantity controls and a smaller set of ambiguous illustration cases."
+      }
+    },
+    {
+      "round": 40,
+      "hypothesis": "Fresh catalog groups with verified set and individual article counterparts expose where independent package evidence generalizes beyond the three adjusted supplier items.",
+      "status": "measured",
+      "started_at": "2026-11-20T02:54:47.378857+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "synthetic_inventory": {
+        "development": {
+          "records": 23,
+          "positives": 18,
+          "groups": 9,
+          "families": 11,
+          "branches": 8,
+          "formats": {
+            "json": 12,
+            "xml": 8,
+            "xlsx": 3
+          },
+          "languages": {
+            "nl-NL": 9,
+            "en": 4,
+            "fr": 6,
+            "de": 4
+          },
+          "verified_parsing": 23,
+          "path": ".artifacts/teacher-broad-20261119/variant-corpus-40/catalog-supplied-roles-v1-development.jsonl",
+          "sha256": "88597bf6407b0c41c1d3a26aaf6c1d8b8416b341aa59626733f3fc32d4ca78c4",
+          "manifest_sha256": "7429808060a819ecfca225db00399e7b1c2de78949529e90d9d26c81c9ec2da1"
+        },
+        "confirmation": {
+          "records": 10,
+          "positives": 8,
+          "groups": 4,
+          "families": 5,
+          "branches": 2,
+          "formats": {
+            "json": 6,
+            "xml": 4
+          },
+          "languages": {
+            "nl-NL": 3,
+            "en": 2,
+            "fr": 3,
+            "de": 2
+          },
+          "verified_parsing": 10,
+          "path": ".artifacts/teacher-broad-20261119/variant-corpus-40/catalog-supplied-roles-v1-confirmation.jsonl",
+          "sha256": "26446d7f7e839222281e0bd1a08cc6c78987aba987259db709e3c4142145a0ae",
+          "manifest_sha256": "8221ff094185803515e4051ee2b0a53eb1e36472c230d2f31dd093df9d9702a3"
+        }
+      },
+      "phase": "Saved synthetic coverage and parser checks for Teacher review",
+      "updated_at": "2026-11-20T02:54:47.993271+00:00",
+      "peak_process_rss_bytes": 94126080,
+      "finished_at": "2026-11-20T02:54:47.993266+00:00",
+      "reference": {
+        "data": "Prior structured variant development did not contrast set versus sales quantity explicitly"
+      },
+      "challenger": {
+        "data": "Complete-set, individually sold and conflicting-evidence examples in new catalog families"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.803,
+      "journal_status": "completed",
+      "decision": "Reject ambiguous generated role pairs and compare an audited broader development panel",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T02:58:13.707195+00:00",
+        "assessment": "Run 40 generated and parsed all 33 draft examples (13 independent groups, 16 distinct catalog families before audit). No model inference was performed. I reviewed every group: five role or qualifier pairs were too imprecise and were discarded. Retained 20 draft records and authored 26 additional multilingual examples with explicit sale roles; 46 records and 22 catalog families in the final disjoint panels (27 development/19 confirmation). No protected or prior registered family was reused.",
+        "examples": [
+          "A drawer block is not an order of two loose drawers.",
+          "The purported single round punch was already a centring point set.",
+          "The quarter-inch ring spanner set lacked its decisive connection size in the generated input.",
+          "The authored examples distinguish mobile cabinets from their accessories, replacement cartridges from complete floor tools, and cultivator heads from assemblies with shafts."
+        ],
+        "next_experiment": "Use the unmodified experimental sold-configuration resolver on the fresh audited development panel, together with a matched natural Golden Synthetic regression panel. Reserve the newly frozen confirmation subset."
       }
     }
   ],

@@ -18,6 +18,7 @@ from adapter_trials import load_adapter
 from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
+from declared_variant import DeclaredVariant
 from direct_title import DirectTitle
 from explicit_review import ExplicitReview
 from framework.datasets.registry import read_jsonl
@@ -34,6 +35,7 @@ from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
+from sold_configuration import SoldConfiguration
 from standard_conflict_evidence import StandardConflictEvidence
 from standard_evidence import StandardEvidence
 from title_retrieval import TITLE_MODES, search_view
@@ -44,7 +46,8 @@ from workwear_corroboration import ConfirmedWorkwear
 RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
                   "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
                   "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear,
-                  "confirmed_workwear": ConfirmedWorkwear}
+                  "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
+                  "sold_configuration": SoldConfiguration}
 
 
 class FuzzyReserve:
@@ -235,6 +238,11 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/explicit_review.py", "tools/breadth_trial.py", "tools/product_names.py"))
     if policy.get("localized_workwear"):
         required.update(("tools/localized_workwear.py", "tools/textile_search.py", "tools/breadth_trial.py"))
+    if policy.get("declared_variant") or policy.get("sold_configuration"):
+        required.update(("tools/declared_variant.py", "tools/explicit_review.py", "tools/product_names.py",
+                         "tools/role_retrieval.py", "tools/standard_evidence.py", "tools/breadth_trial.py"))
+    if policy.get("sold_configuration"):
+        required.add("tools/sold_configuration.py")
     if policy.get("confirmed_workwear"):
         required.update(("tools/workwear_corroboration.py", "tools/localized_workwear.py",
                          "tools/explicit_review.py", "tools/textile_search.py", "tools/breadth_trial.py"))

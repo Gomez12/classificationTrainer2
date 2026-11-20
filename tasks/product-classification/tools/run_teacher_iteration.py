@@ -51,7 +51,9 @@ def main():
                       "machine_bundle_trial.py", "resolver_profile_trial.py", "archive_group_trial.py",
                       "embedding_trial.py", "supplier_annotation_trial.py", "review_replay_trial.py",
                       "cross_source_sample_trial.py", "stratified_supplier_trial.py",
-                      "materialize_stratified_sample.py", "variant_synthesis_trial.py"}:
+                      "materialize_stratified_sample.py", "variant_synthesis_trial.py",
+                      "gated_adapter_replay_trial.py", "deterministic_replay_trial.py",
+                      "sample_variant_eligibility.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]
