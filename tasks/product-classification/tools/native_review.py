@@ -21,12 +21,15 @@ def cached_source(review, descriptor):
     ):
         raise ValueError("Native review snapshot does not match the reviewed source and parser")
     articles = {}
+    source_name = review["source_name"]
+    archive = Path(source_name).suffix.casefold() == ".zip"
     for row in snapshot["articles"]:
         candidate = Product(**row["normalized"])
         if candidate.location not in review["records"]:
             continue
         record = review["records"][candidate.location]
-        if (candidate.location in articles or not candidate.source.startswith(review["source_name"] + "!")
+        same_source = candidate.source.startswith(source_name + "!") if archive else candidate.source == source_name
+        if (candidate.location in articles or not same_source
                 or record["group_sha256"] != row["group_sha256"]
                 or record["stratum"] != row["stratum"]
                 or record["evidence_sha256"] != sha256(candidate.evidence.encode()).hexdigest()):

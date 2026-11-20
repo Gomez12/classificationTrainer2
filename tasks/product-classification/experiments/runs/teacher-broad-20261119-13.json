@@ -1,0 +1,70 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-13",
+  "round": 13,
+  "python_hash_seed": 0,
+  "worker": "review_replay_trial.py",
+  "hypothesis": "A bounded learned fallback for reviewed products can retain known baseline exact decisions and add useful classifications without too many incorrect rescues.",
+  "reference": {
+    "policy": "preserve the measured baseline result"
+  },
+  "challenger": {
+    "policies": [
+      "accept all classified rescues",
+      "require shared shortlist",
+      "require shared shortlist with margin of at least two",
+      "require raw base-model choice agreement"
+    ]
+  },
+  "recorded_pairs": [
+    {
+      "round": 7,
+      "sha256": "bcfc06506acef9c2691f11dff78a1d3ae7bf644998c18ad0963337fb6037f82d"
+    },
+    {
+      "round": 9,
+      "sha256": "2df862e35591cb4f6478db27178bae6fea94a685bd2bc2b6b4b4f3ec8fe213a3"
+    }
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "13b6ed99cc6a1e898a7c17da6feeba3c2fd4f2cd4f70f58d9a7f8fb38dc14b5e",
+    "tools/review_replay_trial.py": "c2695392e5c9f9f2ec2488fbe19bb31b1583b268db40757736fffab9958fd41a",
+    "tools/long_trial.py": "76a834c6bd2fb4bc8e1665daad3d736bc471cb2f888dc9d96177548223add850",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/review_replay_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-13.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1333696.755698625"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T00:01:49.985294+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.21,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T00:16:44.982655+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T00:01:50.200823+00:00"
+}

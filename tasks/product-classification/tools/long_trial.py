@@ -190,6 +190,25 @@ def page(report, session, active=None):
             ("Groups overlapping the English export", f"{sampling['overlapping_groups']:,}"),
             ("Groups selected for Teacher review", f"{sampling['usable_sample']:,}"),
         ]) + "<p>Sample selection precedes manual labeling and classification.</p>"))
+    cross_source = next((item["cross_source_sampling"] for item in reversed(rounds)
+                         if item.get("cross_source_sampling")), None)
+    if cross_source:
+        sections.append(("Cross-format DirtyInput sample", table(
+            ("Source", "Format", "Articles read", "Groups read", "Excluded known groups", "New groups sampled"), [
+                (name, item["format"], item["counts"].get("articles", 0), item["counts"].get("groups", 0),
+                 item["counts"].get("excluded_groups", 0), item["counts"].get("selected_groups", 0))
+                for name, item in cross_source.items()
+            ])))
+    annotations = next((item["supplier_annotations"] for item in reversed(rounds)
+                        if item.get("supplier_annotations")), None)
+    if annotations:
+        sections.append(("Supplier category annotation audit", table(
+            ("Source", "Group annotations linked to one leaf", "Groups read", "Agreement with provisional exact references"), [
+                (name, item["counts"].get("one_valid_leaf_groups", 0), item["counts"].get("groups", 0),
+                 f"{item['review_matches'].get('provisional_exact/exact', 0)} / "
+                 f"{sum(count for key, count in item['review_matches'].items() if key.startswith('provisional_exact/'))}")
+                for name, item in annotations.items()
+            ]) + "<p>Agreement between supplier annotations and provisional references is measured separately from AgentTrained accuracy.</p>"))
     breadth = next((item for item in reversed(rounds) if item.get("panels")), None)
     if breadth:
         sections.append(("Exploratory classification breadth", breadth_evidence(breadth)))

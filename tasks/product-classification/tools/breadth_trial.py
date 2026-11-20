@@ -249,7 +249,8 @@ def load_panel(panel, seed, parse_file, classifier, manifest, folder):
     if descriptor := panel.get("native_review"):
         review, products, _ = read_native_review(TASK, descriptor, classifier.catalog,
                                                 manifest["catalog"]["sha256"], parse_file)
-        rows = [{"id": name, "expected": row["expected"], "group": row["group_sha256"],
+        rows = [{"id": name, "expected": row["expected"],
+                 "group": row.get("evaluation_group", row["group_sha256"]),
                  "segment": review["source_name"], "validation_status": row["validation_status"],
                  "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
                 for name, row in review["records"].items()]
@@ -281,6 +282,7 @@ def main():
     latencies = defaultdict(list)
     calls = Counter()
     resolutions = defaultdict(lambda: defaultdict(Counter))
+    staged = defaultdict(Counter)
     groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     breakdowns = defaultdict(lambda: defaultdict(list))
     last = 0.0
@@ -313,6 +315,8 @@ def main():
             } for method in ("reference", "challenger")
         })
         current.update({f"{kind}_resolutions": values for kind, values in resolutions.items()})
+        if staged:
+            current["review_rescue"] = staged
         current["peak_process_rss_bytes"] = getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
         write_json(folder / f"result-{number:02}.json", current)
         page(report, session, current)
@@ -371,6 +375,10 @@ def main():
     if not adapter and any(arm[3] for arm in methods.values()):
         raise ValueError("An adapted arm requires a verified adapter")
     cached = recorded_predictions(spec, current["standalone_bundle"]["manifest_sha256"], classifier.model.device)
+    rescue_margin = spec.get("shared_review_rescue_margin")
+    if rescue_margin is not None and (cached or not adapter or type(rescue_margin) not in (int, float)
+                                      or not 0 < rescue_margin < 100):
+        raise ValueError("Review rescue requires fresh, paired base and adapted calls with a positive margin")
     if cached:
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
@@ -398,9 +406,15 @@ def main():
                 expected = row["expected"]
                 if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
                     raise ValueError("An expected label falls outside the pinned catalog")
+                original = None
                 for method, (search, config, instructions, adapted, direct) in methods.items():
                     saved = cached.get(suite, {}).get(row["id"]) if method == "reference" else None
-                    if saved:
+                    rescue = rescue_margin is not None and method == "challenger"
+                    if rescue and (original[0] != "needs_review" or not original[2]["candidates"]):
+                        status, leaf, recorded_info = original
+                        info = {**recorded_info, "review_rescue": "not_attempted"}
+                        staged[suite]["preserved_without_second_stage"] += 1
+                    elif saved:
                         if (saved["expected"], saved["group"]) != (expected, row["group"]):
                             raise ValueError("Recorded label or group differs from the selected example")
                         status, leaf = saved["status"], saved["prediction"]
@@ -432,8 +446,26 @@ def main():
                             product.product_id, product.location, engine.manifest["release_id"]
                         ):
                             raise ValueError("The classifier changed the product identity, locator or release")
+                        if rescue:
+                            original_status, original_leaf, before = original
+                            accepted = (status == "classified" and leaf in before["candidates"]
+                                        and info["margin"] is not None and info["margin"] >= rescue_margin)
+                            staged[suite]["second_stage_attempts"] += 1
+                            staged[suite]["second_stage_model_calls"] += info["model_seconds"] is not None
+                            staged[suite]["accepted"] += accepted
+                            elapsed = before["seconds"] + info["seconds"]
+                            model_times = [part["model_seconds"] for part in (before, info)
+                                           if part["model_seconds"] is not None]
+                            detail = {"status": status, "prediction": leaf, "margin": info["margin"]}
+                            if not accepted:
+                                status, leaf, info = original_status, original_leaf, before.copy()
+                            info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
+                                        review_rescue="accepted" if accepted else "declined", second_stage=detail)
+                    if not saved:
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
+                    if method == "reference":
+                        original = status, leaf, info
                     if resolver := info.get("resolver"):
                         resolutions[resolver][suite][method] += 1
                     if leaf and leaf not in classifier.catalog.nodes:
@@ -455,6 +487,8 @@ def main():
                         "score_trace": info.get("score_trace"),
                         "family_search": info.get("family_search"),
                         "review_recovered": info.get("review_recovered", False),
+                        "review_rescue": info.get("review_rescue"),
+                        "second_stage": info.get("second_stage"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},

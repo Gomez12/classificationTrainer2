@@ -49,7 +49,8 @@ def main():
                       "native_coverage_trial.py", "archive_trial.py", "breadth_trial.py",
                       "native_ingestion_trial.py", "integrated_trial.py", "retrieval_trial.py", "batch_trial.py",
                       "machine_bundle_trial.py", "resolver_profile_trial.py", "archive_group_trial.py",
-                      "embedding_trial.py"}:
+                      "embedding_trial.py", "supplier_annotation_trial.py", "review_replay_trial.py",
+                      "cross_source_sample_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
                "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]

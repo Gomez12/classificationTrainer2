@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 8",
+  "phase": "Teacher reviewed run 16",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-19T23:39:20.744531+00:00",
+  "updated_at": "2026-11-20T00:12:35.605676+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -1056,6 +1056,1176 @@
           "All guard activations were in documented ambiguous controls; no positive reference was intercepted."
         ],
         "next_experiment": "Freeze the extended adapter, role-aware shortlist, explicit evidence gate, and default scores now. Compare the combined policy with the existing sealed base release behavior on 96 independently selected French DirtyInput groups and 75 untouched Golden Synthetic records. Record novelty, exact coverage, appropriate review and representative errors before any further changes."
+      }
+    },
+    {
+      "round": 9,
+      "hypothesis": "On new independently frozen product groups, the combined adapted policy improves exact decisions and baseline review reliability without invalid class data.",
+      "status": "measured",
+      "started_at": "2026-11-19T23:39:21.181744+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.856574040837586,
+          "semantic_inferences": 167
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.9137618329841644,
+          "semantic_inferences": 163
+        }
+      },
+      "panels": {
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        },
+        "golden_confirmation": {
+          "target": 75,
+          "paired": 75,
+          "dataset_sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43",
+          "label": "Untouched multilingual Golden Synthetic role panel v4.1",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 60,
+          "families": 60,
+          "branches": 20
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-19T23:50:19.812203+00:00",
+      "panel_scores": {
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "classified": 29,
+            "eligible": 73,
+            "eligible_classified": 29,
+            "correct": 14,
+            "shortlist_hits": 49,
+            "level1_correct": 24,
+            "level2_correct": 22,
+            "level3_correct": 20,
+            "needs_review": 48,
+            "ambiguous": 4,
+            "appropriate_abstentions": 4,
+            "group_weighted_exact": 0.1917808219178082
+          }
+        },
+        "golden_confirmation": {
+          "reference": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 75,
+            "needs_review": 59,
+            "ambiguous": 15,
+            "appropriate_abstentions": 13,
+            "eligible": 60,
+            "eligible_classified": 14,
+            "correct": 8,
+            "shortlist_hits": 31,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "classified": 16,
+            "group_weighted_exact": 0.13333333333333333
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2209742848,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-broad-20261119/adapter-05/step-384",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "9977dc283629593bd2d770b4271ae0209b356a896820f301ed7e19d6be39a2b4"
+        },
+        "dataset_sha256": "716ac09a6010914b2223db32494df2751f32257ed3ad841fec8c383878525fca",
+        "steps": 384
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "explicit_review_resolutions": {
+        "golden_confirmation": {
+          "challenger": 4
+        }
+      },
+      "finished_at": "2026-11-19T23:50:19.812122+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "runtime": "current sealed base model and lexical shortlist"
+      },
+      "challenger": {
+        "release": "v0.4.7-standard-rc.1",
+        "checkpoint": "catalog-natural-roles-v3-step-384",
+        "retrieval": "role_keep4",
+        "rule": "explicit missing or contradictory sold-item evidence",
+        "runtime": "extended adaptation and role-aware shortlist with explicit review gate"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 661.203,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-09.jsonl",
+        "sha256": "2df862e35591cb4f6478db27178bae6fea94a685bd2bc2b6b4b4f3ec8fe213a3"
+      },
+      "decision": "retain_sealed_baseline_and_audit_large_source_signal",
+      "teacher_review": {
+        "reviewed_at": "2026-11-19T23:51:25.999424+00:00",
+        "assessment": "All 171 frozen pairs completed in 661.203 s (15.5 pairs/min). The candidate raised shortlist containment on French from 38/73 to 49/73 and synthetic 25/60 to 31/60. Exact declined from 19/73 to 14/73 and 10/60 to 8/60. Review moved from 3/4 to 4/4 provisionally and 14/15 to 13/15 synthetically. Newly registered French families regressed 11/36 to 6/36 exact even with shortlist containment 21/36 to 27/36. Four native and six synthetic families gained, outweighed by nine native and eight synthetic losses. The measured baseline remains the recommended experimental release. Both fresh cohorts are now exposed in part of the experiment record.",
+        "examples": [
+          "Adaptation correctly recovered a DIN 985 locknut, bib overalls and a drum dolly. It reverted to review on a correctly identified valve-equipped FFP2 mask, a hand cleaner and an engine support hanger.",
+          "The evidence gate recognized four of the new synthetic review controls, but the overall adapted policy issued an exact frame material or washing-machine label on two uncertain records."
+        ],
+        "next_experiment": "Audit original English and French export group annotations against the selected catalog and independently annotated native references. Quantify how much catalog-supported coverage and label agreement they offer for future source-shaped data design. Keep the active runtime and all evaluation labels separate from supplier annotations."
+      }
+    },
+    {
+      "round": 10,
+      "hypothesis": "The large supplier archives provide enough explicitly valid and manually corroborated catalog annotations to guide broad synthetic data creation.",
+      "status": "measured",
+      "started_at": "2026-11-19T23:51:26.422695+00:00",
+      "metrics": {},
+      "supplier_annotations": {
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "source": "Dump-English-webshopxml3.1.xml.zip",
+          "counts": {
+            "groups": 13055,
+            "articles": 88294,
+            "one_valid_leaf_groups": 13055,
+            "one_valid_leaf_articles": 88294
+          },
+          "review_matches": {
+            "provisional_exact/different": 4,
+            "unresolved/annotation_on_unsupported_case": 14,
+            "insufficient/annotation_on_unsupported_case": 2,
+            "provisional_exact/exact": 3
+          },
+          "annotated_branches": {
+            "1": 402,
+            "1790": 101,
+            "7819": 1030,
+            "2203": 3,
+            "2508": 264,
+            "4141": 20,
+            "4632": 213,
+            "54152": 25,
+            "6129": 270,
+            "6751": 12,
+            "6952": 373,
+            "7685": 186,
+            "9065": 1032,
+            "10478": 53,
+            "10838": 1680,
+            "14938": 3353,
+            "16219": 3,
+            "17148": 3904,
+            "18438": 33,
+            "20225": 3,
+            "20323": 51,
+            "20876": 3,
+            "47598": 2,
+            "50641": 1,
+            "53940": 16,
+            "54236": 5,
+            "54145": 12,
+            "54887": 5
+          },
+          "references": 23,
+          "hash_matches": 23,
+          "language": "en",
+          "by_review": {
+            "english-archive-review-v1": {
+              "provisional_exact/different": 4,
+              "unresolved/annotation_on_unsupported_case": 14,
+              "insufficient/annotation_on_unsupported_case": 2,
+              "provisional_exact/exact": 3
+            }
+          },
+          "complete": true
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "source": "dump-french-webshopxml.xml.zip",
+          "counts": {
+            "groups": 308315,
+            "articles": 1420264,
+            "one_valid_leaf_groups": 308315,
+            "one_valid_leaf_articles": 1420264
+          },
+          "review_matches": {
+            "provisional_exact/exact": 83,
+            "unresolved/annotation_on_unsupported_case": 55,
+            "provisional_exact/different": 39,
+            "insufficient/annotation_on_unsupported_case": 15
+          },
+          "annotated_branches": {
+            "1": 12947,
+            "1790": 1749,
+            "7819": 29431,
+            "2203": 1727,
+            "2508": 9989,
+            "4141": 947,
+            "4632": 6082,
+            "54152": 526,
+            "6129": 2351,
+            "6751": 414,
+            "6952": 10702,
+            "7685": 799,
+            "9065": 38638,
+            "10478": 4490,
+            "10838": 60234,
+            "14938": 34053,
+            "16219": 3808,
+            "17148": 54119,
+            "18438": 7420,
+            "20225": 1037,
+            "20323": 12048,
+            "20876": 1438,
+            "47461": 1747,
+            "47598": 1466,
+            "50641": 850,
+            "53940": 6813,
+            "54236": 642,
+            "54145": 33,
+            "54887": 559,
+            "57171": 949,
+            "64662": 191,
+            "332995": 116
+          },
+          "references": 192,
+          "hash_matches": 192,
+          "language": "fr",
+          "by_review": {
+            "french-archive-review-v2": {
+              "provisional_exact/exact": 48,
+              "provisional_exact/different": 25,
+              "unresolved/annotation_on_unsupported_case": 19,
+              "insufficient/annotation_on_unsupported_case": 4
+            },
+            "french-archive-review-v1": {
+              "unresolved/annotation_on_unsupported_case": 36,
+              "provisional_exact/exact": 35,
+              "insufficient/annotation_on_unsupported_case": 11,
+              "provisional_exact/different": 14
+            }
+          },
+          "complete": true
+        }
+      },
+      "phase": "Saved supplier annotation provenance and comparison counts",
+      "updated_at": "2026-11-19T23:59:14.204729+00:00",
+      "peak_process_rss_bytes": 101974016,
+      "device": "cpu",
+      "finished_at": "2026-11-19T23:59:14.204717+00:00",
+      "reference": {
+        "model": "none for this data audit",
+        "label_basis": "Earlier independently reviewed native references"
+      },
+      "challenger": {
+        "source": "Original supplier group annotation",
+        "catalog": "Pinned official four-language EZ-base catalog"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 468.001,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-10.jsonl",
+        "sha256": "a0b3ae62545f7aae3ae79e3b55ac9ab837a449f03a4360b33fc79c5f97452862"
+      },
+      "decision": "use_supplier_labels_for_sampling_only_and_test_selective_recovery",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:00:34.765361+00:00",
+        "assessment": "Completed both supplied archives in 468.001 seconds. Read 1,508,558 articles and 321,370 groups with valid single EZ-base leaf annotations. Matched all 215 frozen locators and group identities. French exact agreement was 83/122 against independently provisional references, with 98/122 level-3 and 115/122 level-1 agreement; English exact agreement was 3/7. Valid source metadata can guide branch-stratified coverage but cannot establish protected leaf truth. No classifier inference ran in this audit.",
+        "examples": [
+          "A mask's export and provisional reference differed on its valve variant, and a safe's metadata used burglary protection where the reference used the electronic lock.",
+          "Both exports also contain acknowledged insufficient or unresolved records with preassigned valid leaves."
+        ],
+        "next_experiment": "Use the reviewed run 7 and run 9 outcome pairs to assess whether preserving existing issued predictions while selectively consulting the fitted model can improve coverage. The replay is exploratory and precedes fresh validation. Use no source annotation in model choice."
+      }
+    },
+    {
+      "round": 11,
+      "hypothesis": "A bounded learned fallback for reviewed products can retain known baseline exact decisions and add useful classifications without too many incorrect rescues.",
+      "metrics": {},
+      "status": "unmeasured",
+      "reference": {
+        "policy": "preserve the measured baseline result"
+      },
+      "challenger": {
+        "policies": [
+          "accept all classified rescues",
+          "require shared shortlist",
+          "require shared shortlist with margin of at least two",
+          "require raw base-model choice agreement"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.024,
+      "journal_status": "failed",
+      "decision": "rerun_after_worker_import_fix",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:01:07.019393+00:00",
+        "assessment": "The run 11 replay worker exited after 0.024 seconds before scoring any pair. The Python import path was set after the framework modules were imported, which fails with the normal task-directory entry point. Corrected the import order and checked worker startup from the task directory.",
+        "examples": [
+          "The worker log contains ModuleNotFoundError for framework. All recorded comparison inputs and checksums are unchanged."
+        ],
+        "next_experiment": "Repeat the predeclared replay with the verified worker entry point. No inference or new labels enter this diagnostic."
+      }
+    },
+    {
+      "round": 12,
+      "hypothesis": "A bounded learned fallback for reviewed products can retain known baseline exact decisions and add useful classifications without too many incorrect rescues.",
+      "metrics": {},
+      "status": "unmeasured",
+      "reference": {
+        "policy": "preserve the measured baseline result"
+      },
+      "challenger": {
+        "policies": [
+          "accept all classified rescues",
+          "require shared shortlist",
+          "require shared shortlist with margin of at least two",
+          "require raw base-model choice agreement"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.211,
+      "journal_status": "failed",
+      "decision": "rerun_after_report_timestamp_fix",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:01:49.747393+00:00",
+        "assessment": "The worker entered its code path but failed during the initial dashboard render after 0.211s. No recorded pairs were scored because the live result omitted the updated_at contract field. Added the required active and completed timestamps. Verified the live renderer from the task entry point against an isolated temporary HTML output.",
+        "examples": [
+          "The run 12 log retains KeyError for updated_at. The recorded data, hypothesis and rescue policies have unchanged fingerprints."
+        ],
+        "next_experiment": "Repeat the same controlled no-inference replay now that the entry point and actual report projections have been tested."
+      }
+    },
+    {
+      "round": 13,
+      "hypothesis": "A bounded learned fallback for reviewed products can retain known baseline exact decisions and add useful classifications without too many incorrect rescues.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:01:50.133751+00:00",
+      "updated_at": "2026-11-20T00:01:50.145253+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "phase": "Saved replay of recorded choices. No new inference was run.",
+      "finished_at": "2026-11-20T00:01:50.145253+00:00",
+      "pairs": 341,
+      "rescues": {
+        "run-07/french": {
+          "all_review_rescues": {
+            "exact_new": 2,
+            "incorrect_new": 5
+          },
+          "shared_shortlist": {
+            "exact_new": 2,
+            "incorrect_new": 5
+          },
+          "strong_shared_shortlist": {
+            "incorrect_new": 2,
+            "exact_new": 1
+          },
+          "raw_agreement": {
+            "exact_new": 1,
+            "incorrect_new": 1
+          }
+        },
+        "run-07/natural_regression": {
+          "all_review_rescues": {
+            "incorrect_new": 9,
+            "exact_new": 7
+          },
+          "shared_shortlist": {
+            "incorrect_new": 9,
+            "exact_new": 7
+          },
+          "strong_shared_shortlist": {
+            "incorrect_new": 6,
+            "exact_new": 4
+          }
+        },
+        "run-09/french_confirmation": {
+          "all_review_rescues": {
+            "incorrect_new": 10,
+            "exact_new": 4
+          },
+          "shared_shortlist": {
+            "incorrect_new": 9,
+            "exact_new": 3
+          },
+          "raw_agreement": {
+            "incorrect_new": 2
+          },
+          "strong_shared_shortlist": {
+            "exact_new": 1,
+            "incorrect_new": 1
+          }
+        },
+        "run-09/golden_confirmation": {
+          "all_review_rescues": {
+            "incorrect_new": 7,
+            "exact_new": 5
+          },
+          "shared_shortlist": {
+            "exact_new": 3,
+            "incorrect_new": 3
+          },
+          "strong_shared_shortlist": {
+            "exact_new": 2
+          }
+        }
+      },
+      "replay_metrics": {
+        "run-07/french": {
+          "reference": {
+            "cases": 60,
+            "needs_review": 39,
+            "eligible": 49,
+            "eligible_classified": 19,
+            "correct": 7,
+            "shortlist_hits": 32,
+            "level1_correct": 14,
+            "level2_correct": 12,
+            "level3_correct": 10,
+            "classified": 21,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9
+          },
+          "all_review_rescues": {
+            "cases": 60,
+            "needs_review": 32,
+            "eligible": 49,
+            "eligible_classified": 26,
+            "correct": 9,
+            "shortlist_hits": 32,
+            "level1_correct": 18,
+            "level2_correct": 15,
+            "level3_correct": 12,
+            "classified": 28,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9
+          },
+          "shared_shortlist": {
+            "cases": 60,
+            "needs_review": 32,
+            "eligible": 49,
+            "eligible_classified": 26,
+            "correct": 9,
+            "shortlist_hits": 32,
+            "level1_correct": 18,
+            "level2_correct": 15,
+            "level3_correct": 12,
+            "classified": 28,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9
+          },
+          "strong_shared_shortlist": {
+            "cases": 60,
+            "needs_review": 36,
+            "eligible": 49,
+            "eligible_classified": 22,
+            "correct": 8,
+            "shortlist_hits": 32,
+            "level1_correct": 16,
+            "level2_correct": 13,
+            "level3_correct": 11,
+            "classified": 24,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9
+          },
+          "raw_agreement": {
+            "cases": 60,
+            "needs_review": 37,
+            "eligible": 49,
+            "eligible_classified": 21,
+            "correct": 8,
+            "shortlist_hits": 32,
+            "level1_correct": 15,
+            "level2_correct": 13,
+            "level3_correct": 11,
+            "classified": 23,
+            "ambiguous": 11,
+            "appropriate_abstentions": 9
+          }
+        },
+        "run-07/natural_regression": {
+          "reference": {
+            "cases": 74,
+            "needs_review": 40,
+            "eligible": 62,
+            "eligible_classified": 30,
+            "correct": 11,
+            "shortlist_hits": 43,
+            "level1_correct": 23,
+            "level2_correct": 21,
+            "level3_correct": 16,
+            "classified": 34,
+            "ambiguous": 12,
+            "appropriate_abstentions": 8
+          },
+          "all_review_rescues": {
+            "cases": 74,
+            "needs_review": 24,
+            "eligible": 62,
+            "eligible_classified": 43,
+            "correct": 18,
+            "shortlist_hits": 43,
+            "level1_correct": 35,
+            "level2_correct": 33,
+            "level3_correct": 23,
+            "classified": 50,
+            "ambiguous": 12,
+            "appropriate_abstentions": 5
+          },
+          "shared_shortlist": {
+            "cases": 74,
+            "needs_review": 24,
+            "eligible": 62,
+            "eligible_classified": 43,
+            "correct": 18,
+            "shortlist_hits": 43,
+            "level1_correct": 35,
+            "level2_correct": 33,
+            "level3_correct": 23,
+            "classified": 50,
+            "ambiguous": 12,
+            "appropriate_abstentions": 5
+          },
+          "strong_shared_shortlist": {
+            "cases": 74,
+            "needs_review": 30,
+            "eligible": 62,
+            "eligible_classified": 38,
+            "correct": 15,
+            "shortlist_hits": 43,
+            "level1_correct": 31,
+            "level2_correct": 29,
+            "level3_correct": 20,
+            "classified": 44,
+            "ambiguous": 12,
+            "appropriate_abstentions": 6
+          },
+          "raw_agreement": {
+            "cases": 74,
+            "needs_review": 40,
+            "eligible": 62,
+            "eligible_classified": 30,
+            "correct": 11,
+            "shortlist_hits": 43,
+            "level1_correct": 23,
+            "level2_correct": 21,
+            "level3_correct": 16,
+            "classified": 34,
+            "ambiguous": 12,
+            "appropriate_abstentions": 8
+          }
+        },
+        "run-09/french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3
+          },
+          "all_review_rescues": {
+            "cases": 77,
+            "classified": 51,
+            "eligible": 73,
+            "eligible_classified": 50,
+            "correct": 23,
+            "shortlist_hits": 39,
+            "level1_correct": 38,
+            "level2_correct": 36,
+            "level3_correct": 31,
+            "needs_review": 26,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3
+          },
+          "shared_shortlist": {
+            "cases": 77,
+            "needs_review": 28,
+            "eligible": 73,
+            "eligible_classified": 48,
+            "correct": 22,
+            "shortlist_hits": 38,
+            "level1_correct": 37,
+            "level2_correct": 35,
+            "level3_correct": 30,
+            "classified": 49,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3
+          },
+          "strong_shared_shortlist": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 20,
+            "shortlist_hits": 38,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3
+          },
+          "raw_agreement": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 28,
+            "level2_correct": 27,
+            "level3_correct": 23,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3
+          }
+        },
+        "run-09/golden_confirmation": {
+          "reference": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12
+          },
+          "all_review_rescues": {
+            "cases": 75,
+            "needs_review": 43,
+            "ambiguous": 15,
+            "appropriate_abstentions": 12,
+            "classified": 32,
+            "eligible": 60,
+            "eligible_classified": 29,
+            "correct": 15,
+            "shortlist_hits": 27,
+            "level1_correct": 19,
+            "level2_correct": 19,
+            "level3_correct": 18
+          },
+          "shared_shortlist": {
+            "cases": 75,
+            "needs_review": 49,
+            "ambiguous": 15,
+            "appropriate_abstentions": 13,
+            "classified": 26,
+            "eligible": 60,
+            "eligible_classified": 24,
+            "correct": 13,
+            "shortlist_hits": 25,
+            "level1_correct": 16,
+            "level2_correct": 16,
+            "level3_correct": 15
+          },
+          "strong_shared_shortlist": {
+            "cases": 75,
+            "needs_review": 53,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 22,
+            "eligible": 60,
+            "eligible_classified": 21,
+            "correct": 12,
+            "shortlist_hits": 25,
+            "level1_correct": 14,
+            "level2_correct": 14,
+            "level3_correct": 14
+          },
+          "raw_agreement": {
+            "cases": 75,
+            "needs_review": 55,
+            "ambiguous": 15,
+            "appropriate_abstentions": 14,
+            "classified": 20,
+            "eligible": 60,
+            "eligible_classified": 19,
+            "correct": 10,
+            "shortlist_hits": 25,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12
+          }
+        }
+      },
+      "peak_process_rss_bytes": 57311232,
+      "reference": {
+        "policy": "preserve the measured baseline result"
+      },
+      "challenger": {
+        "policies": [
+          "accept all classified rescues",
+          "require shared shortlist",
+          "require shared shortlist with margin of at least two",
+          "require raw base-model choice agreement"
+        ]
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.21,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-13.jsonl",
+        "sha256": "847cb94b9c4f985dadac93725a04b9a800bbfed1145806538806ba53b632c53b"
+      },
+      "decision": "freeze_strict_rescue_and_expand_real_source_coverage",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:03:44.390628+00:00",
+        "assessment": "Replay evaluated 341 recorded pairs with no additional model calls in 0.210s. The strict shared-shortlist/margin-two policy added three correct and one incorrect classification to the 171 former confirmation pairs, without losing existing exact or appropriate review results. Unrestricted recovery added nine correct and 17 incorrect outcomes. Agreement of raw base-model choice added no correct outcomes on these pairs. The bounded strict policy is a hypothesis, not a release result.",
+        "examples": [
+          "The strict mode recovered a DIN 985 locknut, a double-profile V-belt and a kit of heat-shrink cable terminals. The failure confused a generic cover plate with a USB-specific cover plate."
+        ],
+        "next_experiment": "Freeze the strict fallback formulation and draw new grouped real evidence from the other seven supplied files. Extend comparison coverage beyond the dominant French archive. Exclude all prior reviewed source groups, known locators and duplicate archive identities. Label the newly drawn records before applying any candidate."
+      }
+    },
+    {
+      "round": 14,
+      "hypothesis": "A reproducible group sample from the other supplied file formats can extend independent real supplier evidence beyond the large French archive.",
+      "status": "interrupted",
+      "started_at": "2026-11-20T00:03:44.804288+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "cross_source_sampling": {},
+      "private_source_snapshots": {},
+      "phase": "Verifying sealed readers and previous source identities",
+      "updated_at": "2026-11-20T00:03:44.804393+00:00",
+      "peak_process_rss_bytes": 53100544,
+      "reference": {
+        "artifacts": "prior reviewed native groups and source locators"
+      },
+      "challenger": {
+        "protocol": "deterministic novel group sampling with 16 groups per source before annotation, where available",
+        "predeclared_rescue": {
+          "shortlist": "shared candidate",
+          "minimum_model_margin": 2,
+          "requires": "base needs_review and challenger classified",
+          "artifact": "catalog-natural-roles-v3-step-384"
+        }
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.199,
+      "journal_status": "failed",
+      "decision": "resume_sampling_with_legacy_locator_exclusions",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:04:15.956973+00:00",
+        "assessment": "Run 14 stopped before reading any article. Several archived provisional manifests predate group fingerprints. Those reviewed locators remain valid and are used to exclude the complete source group during sampling. Verified the read-only exclusion logic against all registered manifests, including legacy only-locator WD40 and the two archive sample identity sets.",
+        "examples": [
+          "The 36 prior WD40 article locators are retained as exclusions even though their review format has no group SHA-256."
+        ],
+        "next_experiment": "Repeat the same predeclared seed and source quotas with locator-based older group exclusions. Draw the exact same planned sample scope and make no classification calls."
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "A reproducible group sample from the other supplied file formats can extend independent real supplier evidence beyond the large French archive.",
+      "status": "partial",
+      "started_at": "2026-11-20T00:04:16.385676+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "cross_source_sampling": {
+        "247jeans.xlsx": {
+          "counts": {
+            "articles": 1739,
+            "groups": 72,
+            "excluded_groups": 25,
+            "eligible_groups": 47,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 794,
+            "nl": 945
+          },
+          "format": "xlsx",
+          "complete": true
+        },
+        "mascot.xml": {
+          "counts": {
+            "articles": 47511,
+            "groups": 2634,
+            "excluded_groups": 79,
+            "eligible_groups": 1280,
+            "selected_groups": 16
+          },
+          "languages": {
+            "nl": 27359,
+            "und": 20152
+          },
+          "format": "WebshopXML",
+          "complete": false
+        },
+        "wd40.xml": {
+          "counts": {
+            "articles": 36,
+            "groups": 17,
+            "excluded_groups": 17,
+            "eligible_groups": 0,
+            "selected_groups": 0
+          },
+          "languages": {
+            "und": 23,
+            "nl": 13
+          },
+          "format": "WebshopXML",
+          "complete": true
+        },
+        "asf-fischer.xml": {
+          "counts": {
+            "articles": 37414,
+            "groups": 7906,
+            "excluded_groups": 22,
+            "eligible_groups": 4113,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 26669,
+            "nl": 10745
+          },
+          "format": "WebshopXML",
+          "complete": false
+        },
+        "Makita.xml": {
+          "counts": {
+            "articles": 57822,
+            "groups": 108396,
+            "excluded_groups": 15,
+            "eligible_groups": 54593,
+            "selected_groups": 16
+          },
+          "languages": {
+            "nl": 57822
+          },
+          "format": "legacy-WebShopXML",
+          "complete": false
+        },
+        "Bär.txt": {
+          "counts": {
+            "articles": 34705,
+            "groups": 23382,
+            "excluded_groups": 85,
+            "eligible_groups": 12042,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "format": "TSV",
+          "complete": false
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "counts": {
+            "articles": 88294,
+            "groups": 25205,
+            "excluded_groups": 23,
+            "eligible_groups": 13032,
+            "selected_groups": 16
+          },
+          "languages": {
+            "en": 88294
+          },
+          "format": "ZIP-WebshopXML",
+          "complete": false
+        }
+      },
+      "private_source_snapshots": {
+        "247jeans.xlsx": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-01.json",
+          "sha256": "ba07523522db24164172f02ea4bf8ec4a48638614896ed2188850e0275f26c53"
+        },
+        "mascot.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-02.json",
+          "sha256": "26e288d7423d543b5e85171fa78006f31822369f6ddd724a1481015b5b3fa232"
+        },
+        "wd40.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-03.json",
+          "sha256": "139bffd67e754276ddf93aa55cf6643d52929ae30511efd3e5708d7dfee61ebb"
+        },
+        "asf-fischer.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-04.json",
+          "sha256": "7920dac5526cd8c15c381402309c3b746e6dedd4085509f0f835a2b9386260cf"
+        },
+        "Makita.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-05.json",
+          "sha256": "cd132d62bcbbd0daefc433f0c8aa80e37f8372e013e760cc47deee4f67f3654a"
+        },
+        "Bär.txt": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-06.json",
+          "sha256": "88247b21d0396b66714d85cf549a37d37e806efcd34799284515c32c6de29a93"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-15-07.json",
+          "sha256": "a1188efd59699555dd147d4cf20b866ef18201d686cb8aa9421b9f74bc831e8d"
+        }
+      },
+      "phase": "Saved sampled supplier groups for independent annotation",
+      "updated_at": "2026-11-20T00:05:59.185911+00:00",
+      "peak_process_rss_bytes": 126451712,
+      "finished_at": "2026-11-20T00:05:59.185904+00:00",
+      "reference": {
+        "artifacts": "prior reviewed native groups and source locators"
+      },
+      "challenger": {
+        "protocol": "deterministic novel group sampling with 16 groups per source before annotation, where available",
+        "predeclared_rescue": {
+          "shortlist": "shared candidate",
+          "minimum_model_margin": 2,
+          "requires": "base needs_review and challenger classified",
+          "artifact": "catalog-natural-roles-v3-step-384"
+        }
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 102.99,
+      "journal_status": "completed",
+      "decision": "verify_identical_selection_with_correct_total_counts",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:06:32.484539+00:00",
+        "assessment": "Run 15 read all 267,521 expected articles from the seven sources and selected 96 groups across six sources. WD40 had all 17 groups previously reviewed and no independent groups left. The sampler's final Counter update added the last displayed group count to the true distinct total, so five complete sources were incorrectly flagged partial. The sampling and exclusions themselves used the distinct group sets. The previous receipts stay unchanged.",
+        "examples": [
+          "The Makita source emitted all 57,822 articles. Its preview group counter was erroneously added to its true distinct count. XLSX and the small WD40 export did not hit a preview checkpoint and had correct totals."
+        ],
+        "next_experiment": "Repeat the same sample after assigning final counters rather than incrementing them. Verify complete counts and confirm every selected article and group is identical to run 15 before freezing references."
+      }
+    },
+    {
+      "round": 16,
+      "hypothesis": "A reproducible group sample from the other supplied file formats can extend independent real supplier evidence beyond the large French archive.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:06:32.914714+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "cross_source_sampling": {
+        "247jeans.xlsx": {
+          "counts": {
+            "articles": 1739,
+            "groups": 72,
+            "excluded_groups": 25,
+            "eligible_groups": 47,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 794,
+            "nl": 945
+          },
+          "format": "xlsx",
+          "complete": true
+        },
+        "mascot.xml": {
+          "counts": {
+            "articles": 47511,
+            "groups": 1359,
+            "excluded_groups": 79,
+            "eligible_groups": 1280,
+            "selected_groups": 16
+          },
+          "languages": {
+            "nl": 27359,
+            "und": 20152
+          },
+          "format": "WebshopXML",
+          "complete": true
+        },
+        "wd40.xml": {
+          "counts": {
+            "articles": 36,
+            "groups": 17,
+            "excluded_groups": 17,
+            "eligible_groups": 0,
+            "selected_groups": 0
+          },
+          "languages": {
+            "und": 23,
+            "nl": 13
+          },
+          "format": "WebshopXML",
+          "complete": true
+        },
+        "asf-fischer.xml": {
+          "counts": {
+            "articles": 37414,
+            "groups": 4135,
+            "excluded_groups": 22,
+            "eligible_groups": 4113,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 26669,
+            "nl": 10745
+          },
+          "format": "WebshopXML",
+          "complete": true
+        },
+        "Makita.xml": {
+          "counts": {
+            "articles": 57822,
+            "groups": 54608,
+            "excluded_groups": 15,
+            "eligible_groups": 54593,
+            "selected_groups": 16
+          },
+          "languages": {
+            "nl": 57822
+          },
+          "format": "legacy-WebShopXML",
+          "complete": true
+        },
+        "Bär.txt": {
+          "counts": {
+            "articles": 34705,
+            "groups": 12127,
+            "excluded_groups": 85,
+            "eligible_groups": 12042,
+            "selected_groups": 16
+          },
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "format": "TSV",
+          "complete": true
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "counts": {
+            "articles": 88294,
+            "groups": 13055,
+            "excluded_groups": 23,
+            "eligible_groups": 13032,
+            "selected_groups": 16
+          },
+          "languages": {
+            "en": 88294
+          },
+          "format": "ZIP-WebshopXML",
+          "complete": true
+        }
+      },
+      "private_source_snapshots": {
+        "247jeans.xlsx": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-01.json",
+          "sha256": "ba07523522db24164172f02ea4bf8ec4a48638614896ed2188850e0275f26c53"
+        },
+        "mascot.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-02.json",
+          "sha256": "1df7554bffacf41ebd83844a45fea5cc3a64d0be0e4f0dd93ca695754f2362cc"
+        },
+        "wd40.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-03.json",
+          "sha256": "139bffd67e754276ddf93aa55cf6643d52929ae30511efd3e5708d7dfee61ebb"
+        },
+        "asf-fischer.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-04.json",
+          "sha256": "9e640b621f34e51ae53a72a759ffc29fecd27811cac4a0abac57683c69f04076"
+        },
+        "Makita.xml": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-05.json",
+          "sha256": "154fef6af2b344f544e57ef948831931787424ba5ba6ccaa56f506078f61ccb2"
+        },
+        "Bär.txt": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-06.json",
+          "sha256": "0948ad62091e38741e5feef190ac22a020c6ba45d02c7543c858d8273ca9ce5d"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "path": ".artifacts/teacher-broad-20261119/cross-source-16-07.json",
+          "sha256": "a37a343406d5f6e25fae171317754ab0e09522289f07624adf479ce1fe75e621"
+        }
+      },
+      "phase": "Saved sampled supplier groups for independent annotation",
+      "updated_at": "2026-11-20T00:08:15.217174+00:00",
+      "peak_process_rss_bytes": 126681088,
+      "finished_at": "2026-11-20T00:08:15.217168+00:00",
+      "reference": {
+        "artifacts": "prior reviewed native groups and source locators"
+      },
+      "challenger": {
+        "protocol": "deterministic novel group sampling with 16 groups per source before annotation, where available",
+        "predeclared_rescue": {
+          "shortlist": "shared candidate",
+          "minimum_model_margin": 2,
+          "requires": "base needs_review and challenger classified",
+          "artifact": "catalog-natural-roles-v3-step-384"
+        }
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 102.486,
+      "journal_status": "completed",
+      "decision": "freeze_cross_format_real_reference_before_strict_rescue",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T00:08:47.827343+00:00",
+        "assessment": "The corrected sampling worker read all 267,521 expected articles and all source group counts match the prepared inventory. It selected the same 96 normalized articles and physical group hashes as run 15 across six source formats and providers. All 17 WD40 groups were previously reviewed. No classification inference ran. Some jeans model names recur across physical source groups; logical model grouping is required for group-weighted metrics.",
+        "examples": [
+          "Exact article, evidence, group fingerprint and locator attributes matched between the two sampling attempts.",
+          "Two different workbook groups named the same Palm S07 model and must share an evaluation cluster."
+        ],
+        "next_experiment": "Complete provisional exact or uncertain references on every sampled article, then freeze and test the predeclared shared-shortlist, margin-two rescue on these supplier sources."
       }
     }
   ],

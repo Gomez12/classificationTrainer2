@@ -1,0 +1,122 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-09",
+  "round": 9,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "hypothesis": "On new independently frozen product groups, the combined adapted policy improves exact decisions and baseline review reliability without invalid class data.",
+  "reference": {
+    "release": "v0.4.7-standard-rc.1",
+    "runtime": "current sealed base model and lexical shortlist"
+  },
+  "challenger": {
+    "release": "v0.4.7-standard-rc.1",
+    "checkpoint": "catalog-natural-roles-v3-step-384",
+    "retrieval": "role_keep4",
+    "rule": "explicit missing or contradictory sold-item evidence",
+    "runtime": "extended adaptation and role-aware shortlist with explicit review gate"
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "adapter": {
+    "path": ".artifacts/teacher-broad-20261119/adapter-05/step-384",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "9977dc283629593bd2d770b4271ae0209b356a896820f301ed7e19d6be39a2b4"
+    },
+    "dataset_sha256": "716ac09a6010914b2223db32494df2751f32257ed3ad841fec8c383878525fca",
+    "steps": 384
+  },
+  "sample_seed": 2026111923,
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline",
+      "trace_scores": true
+    },
+    "challenger": {
+      "retrieval_mode": "role_keep4",
+      "trace_scores": true,
+      "adapted": true,
+      "explicit_review": true
+    }
+  },
+  "panels": {
+    "french_confirmation": {
+      "count": 96,
+      "label": "Independent French DirtyInput provisional Teacher review v2",
+      "native_review": {
+        "file": "french-archive-review-v2.json",
+        "sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2"
+      }
+    },
+    "golden_confirmation": {
+      "count": 75,
+      "file": "natural-role-confirmation-v4.1.jsonl",
+      "sha256": "fa495ad44ba01e41a976689e18029a65c481adf79614e86d6bbed21fb9067e43",
+      "label": "Untouched multilingual Golden Synthetic role panel v4.1",
+      "split": "synthetic confirmation"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "388ad55525ccb0a626892e2793a0520b4cfd11e3ee878c02e84e98d96f25267e",
+    "tools/retrieval_trial.py": "e07d23244f65a4ab9345473cad8e9c19d4637e89b7fe705be069c68417837beb",
+    "tools/breadth_trial.py": "e57c28e937a1b635d180050ba3fdc063c22e492afd9ce910833cf78bf49bde13",
+    "tools/title_retrieval.py": "9be45759a2de13157d4140d2fd1005bd285887a75b88ec15ca6af57438487628",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/query_reformulation.py": "d748c4eda6f404f448fb31103af71e6258fe57edd5ccde7c9f36c50849e55f4b",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "2ce4862063a0ab0f10083985de22b1299865e6da5c1f2b366444734914805e21",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "e90cb2c917f7a785ed94b34c74341deb1176d0830888d50f9838fdddbd8fd502",
+    "tools/scoring_trace.py": "ebba8fae1a3bf74643c4f2563c23e77e44b286f8c7cd8c001f5a996a95d8df2d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/direct_title.py": "478d560a51ff3d60ec622059ccf987613b983aea45c15fbe8b66ecfe054fba30",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/build_standard_candidate.py": "02f98d3382173ca51d2737b63f37f97e9acf9324dab8df94e734f05b7552695d",
+    "experiments/candidates/standard-evidence/test_standard_evidence.py": "85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+    "tools/family_search.py": "7c183015ab018513d508101dfca5fccdc0ba236240f6ff765e072764bd3ff162",
+    "tools/adapter_trials.py": "db85ba7b26a5516c65adcb2d3af04ecad1dc30b3a9e0ececfe5f0465363f1fc5",
+    "tools/explicit_review.py": "25114157b86aa81833cc804b658a7603f9cad8fee6eaf1aad90fa7ed980b9f4a",
+    "tools/golden_roles_review_variants.py": "bd1e17ec8b2ef68af7703e03c626cb775657e8ead801b7b748f3f8569f81b152"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-09.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1332347.762516583"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T23:39:21.020138+00:00",
+  "status": "completed",
+  "elapsed_seconds": 661.203,
+  "reviews": [],
+  "wall_deadline": "2026-11-19T23:54:16.017361+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T23:50:22.215086+00:00"
+}

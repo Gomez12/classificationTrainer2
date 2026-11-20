@@ -1,0 +1,84 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-10",
+  "round": 10,
+  "python_hash_seed": 0,
+  "worker": "supplier_annotation_trial.py",
+  "hypothesis": "The large supplier archives provide enough explicitly valid and manually corroborated catalog annotations to guide broad synthetic data creation.",
+  "reference": {
+    "model": "none for this data audit",
+    "label_basis": "Earlier independently reviewed native references"
+  },
+  "challenger": {
+    "source": "Original supplier group annotation",
+    "catalog": "Pinned official four-language EZ-base catalog"
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "sources": [
+    {
+      "source": "Dump-English-webshopxml3.1.xml.zip",
+      "reviews": [
+        {
+          "file": "english-archive-review-v1.json",
+          "sha256": "934297b823c446d43a2d6efa1484de54a86559a6637436bd870513bbea5141e7"
+        }
+      ]
+    },
+    {
+      "source": "dump-french-webshopxml.xml.zip",
+      "reviews": [
+        {
+          "file": "french-archive-review-v1.json",
+          "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+        },
+        {
+          "file": "french-archive-review-v2.json",
+          "sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2"
+        }
+      ]
+    }
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "c4d2dd0a321d3d5712240eafb8fdcaec4d74154ec1e2194807980a53d71dd76f",
+    "tools/supplier_annotation_trial.py": "4d41610cd70c1cbf97a833a922e71b26332635d62ca872ca25991671421423ba",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "2ce4862063a0ab0f10083985de22b1299865e6da5c1f2b366444734914805e21",
+    "tools/long_trial.py": "76a834c6bd2fb4bc8e1665daad3d736bc471cb2f888dc9d96177548223add850",
+    "tools/dashboard.py": "f2d1532ccc1f863fd4eeef312cb2bafe622b227512419020f3c554ed7b5cbe6f"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/supplier_annotation_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-10.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1333073.028129291"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-19T23:51:26.270580+00:00",
+  "status": "completed",
+  "elapsed_seconds": 468.001,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T00:06:21.267983+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-19T23:59:14.267352+00:00"
+}
