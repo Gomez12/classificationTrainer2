@@ -1,0 +1,270 @@
+{
+  "session": "teacher-four-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-four-hour-20261120-35",
+  "round": 35,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 780,
+  "sample_seed": 2026112125,
+  "hypothesis": "A minimum semantic winning margin of 1.25 reduces wrong classifications on independent family groups while preserving exact outcomes.",
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": {
+    "policy": "Pinned model and original eight candidates with minimum_model_margin 1.25"
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "overrides": {
+        "minimum_model_margin": 1.25
+      }
+    }
+  },
+  "panels": {
+    "dutch_breadth_confirmation": {
+      "count": 74,
+      "label": "First blinded Dutch tabular native panel",
+      "native_review": {
+        "file": "dutch-table-breadth-review-v1.json",
+        "sha256": "f5f2750812346ea35515bfdda1e308046e7d342f52a121bca4560e76dffc4418"
+      }
+    },
+    "french_volume_confirmation": {
+      "count": 72,
+      "label": "Independent high-volume French archive groups",
+      "native_review": {
+        "file": "french-volume-review-v1.json",
+        "sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776"
+      }
+    },
+    "natural_unseen_confirmation": {
+      "file": "natural-product-evidence-v1-confirmation.jsonl",
+      "count": 27,
+      "sha256": "bbc7cd723e9504549cb0720d6698f2f35dc791d174548cc5644cfb57afb189e4",
+      "label": "Frozen natural product confirmation from unused families",
+      "split": "Golden Synthetic confirmation"
+    },
+    "jeans_new_native": {
+      "count": 6,
+      "label": "New blinded groups from 247jeans.xlsx",
+      "native_review": {
+        "file": "four-hour-jeans-native-v1.json",
+        "sha256": "407bdfafa509fbcfaff5553a03891d89229a338f38d50f1667e12f4bd00c9f48"
+      }
+    },
+    "workwear_new_native": {
+      "count": 6,
+      "label": "New blinded groups from mascot.xml",
+      "native_review": {
+        "file": "four-hour-workwear-native-v1.json",
+        "sha256": "c2cd3e1663dd161e759cfa51656713a5396e7d5254ea524a783c3803e829acd2"
+      }
+    },
+    "fasteners_new_native": {
+      "count": 6,
+      "label": "New blinded groups from asf-fischer.xml",
+      "native_review": {
+        "file": "four-hour-fasteners-native-v1.json",
+        "sha256": "4e2d308acb7bc9f1dd84e5e28fcc00a817ab4c637244a7d4c851f37bde87febd"
+      }
+    },
+    "makita_new_native": {
+      "count": 6,
+      "label": "New blinded groups from Makita.xml",
+      "native_review": {
+        "file": "four-hour-makita-native-v1.json",
+        "sha256": "c03933ec3c43aef22827ad437ac3a8f0fc29968852c2f27a07b0179d6fab0eb3"
+      }
+    },
+    "bar_new_native": {
+      "count": 6,
+      "label": "New blinded groups from Bär.txt",
+      "native_review": {
+        "file": "four-hour-bar-native-v1.json",
+        "sha256": "cc383eba5c8bb4bbe892acefb2a783d09156baf33824d413cbde2d478c601c0b"
+      }
+    },
+    "english_new_native": {
+      "count": 6,
+      "label": "New blinded groups from Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "four-hour-english-native-v1.json",
+        "sha256": "a5b0322a1822904d9775ca7a27ce13663c8080be7e1afa9052d0c8622229eede"
+      }
+    },
+    "natural_product_v2_confirmation": {
+      "file": "natural-product-evidence-v2-confirmation.jsonl",
+      "count": 25,
+      "sha256": "cc232d87f869620b550b944b8b7472b1f476b7bc61526a90724f8895475884fc",
+      "label": "New fixed unseen families, natural evidence in four locales and formats",
+      "split": "Golden Synthetic confirmation"
+    }
+  },
+  "recorded_reference": {
+    "round": 25,
+    "arm": "reference"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "bc3c166af53ffa69d5b930c6eb0cf54cd4e831f2cb44027a370a2d60ec0f7bd1",
+    "datasets/checkdata/goldensynthetic/catalog-article-role-v2-confirmation.jsonl": "ad57e0e8a406aa50116529023247570b277e1b06bf6ce68708ab8082238d2895",
+    "datasets/checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json": "4e82804a3c50f4f144dc3abddbc88d91b8005f340e84247a5dc738096b869692",
+    "datasets/checkdata/goldensynthetic/natural-product-evidence-v1-confirmation.jsonl": "bbc7cd723e9504549cb0720d6698f2f35dc791d174548cc5644cfb57afb189e4",
+    "datasets/checkdata/goldensynthetic/natural-product-evidence-v2-confirmation.jsonl": "cc232d87f869620b550b944b8b7472b1f476b7bc61526a90724f8895475884fc",
+    "datasets/checkdata/goldensynthetic/natural-product-evidence-v2-development.jsonl": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+    "datasets/checkdata/goldensynthetic/natural-product-evidence-v2-development.manifest.json": "b569472059b03cc790d1434d6a2b40f0a501ee93e521a2ef85a66093bd5ccbff",
+    "datasets/syntheticdata/candidate-entailment-v1-train-audit1.jsonl": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+    "datasets/syntheticdata/candidate-entailment-v1-train-audit1.manifest.json": "fc2a830d7a5cff9f3763a2cc13725a22b4d708efdf73bd1388fb4e6d13759178",
+    "experiments/candidates/dutch-table/article-variant-priority.md": "e8d1f44793d5f9e3d45e285eb610af8e1c53a65bdcdf31470f4dd8fe9d736816",
+    "experiments/candidates/dutch-table/test_article_context_options.py": "0963551deb507b95ea61bc7ee6977120b3340812abe5fcfa81588c0649c942d3",
+    "experiments/candidates/dutch-table/test_article_series_policy.py": "34bf93d7baa2ab3e041455040b7c9421c50602b8b074a1478603a2657389bebb",
+    "experiments/candidates/dutch-table/test_xml_context_search.py": "1da1f7d1068a5e6f9fb79fc9de572e5b63f0d9b927e68e3d8c8384443894d6d4",
+    "experiments/candidates/label-coverage/test_field_rank_fusion.py": "3182979feb7e1ebd00a2ad0c2b928837350d985b96714167550226853e52b8c5",
+    "experiments/candidates/label-coverage/test_field_score_spacing.py": "1dfeba53fd3292a02da36dc00086533ba77e524c380d1308ef6b72a18b7f91cb",
+    "experiments/candidates/native/cross-format-bar-review-v1.json": "78bb2404006bb11bdded40fb660fb0116bb9c901a409824c369dd21dfee1099d",
+    "experiments/candidates/native/cross-format-fasteners-review-v1.json": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+    "experiments/candidates/native/cross-format-jeans-review-v1.json": "85db8ccf5cbcde1863c5c264a51efb68e0fe255864bef5d270af3dd263ab4d9b",
+    "experiments/candidates/native/cross-format-makita-review-v1.json": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43",
+    "experiments/candidates/native/cross-format-workwear-review-v1.json": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+    "experiments/candidates/native/dutch-table-breadth-confirmation-v1.json": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5",
+    "experiments/candidates/native/dutch-table-breadth-review-v1.json": "f5f2750812346ea35515bfdda1e308046e7d342f52a121bca4560e76dffc4418",
+    "experiments/candidates/native/dutch-table-underrepresented-review-v1.json": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+    "experiments/candidates/native/english-numbered-context-review-v1.json": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+    "experiments/candidates/native/four-hour-bar-native-v1.json": "cc383eba5c8bb4bbe892acefb2a783d09156baf33824d413cbde2d478c601c0b",
+    "experiments/candidates/native/four-hour-english-native-v1.json": "a5b0322a1822904d9775ca7a27ce13663c8080be7e1afa9052d0c8622229eede",
+    "experiments/candidates/native/four-hour-fasteners-native-v1.json": "4e2d308acb7bc9f1dd84e5e28fcc00a817ab4c637244a7d4c851f37bde87febd",
+    "experiments/candidates/native/four-hour-jeans-native-v1.json": "407bdfafa509fbcfaff5553a03891d89229a338f38d50f1667e12f4bd00c9f48",
+    "experiments/candidates/native/four-hour-makita-native-v1.json": "c03933ec3c43aef22827ad437ac3a8f0fc29968852c2f27a07b0179d6fab0eb3",
+    "experiments/candidates/native/four-hour-workwear-native-v1.json": "c2cd3e1663dd161e759cfa51656713a5396e7d5254ea524a783c3803e829acd2",
+    "experiments/candidates/native/french-numbered-context-review-v1.json": "7ee7bc86dc877abd394f29fe6ad79a6c6a290508bba81deeccee44bd11c7aa74",
+    "experiments/candidates/native/french-stratified-review-v1.json": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+    "experiments/candidates/native/french-volume-review-v1.json": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776",
+    "experiments/candidates/native/maintenance-group-review-v2.json": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+    "experiments/candidates/sold-role-expansion-v1.tsv": "e4dd2c8972e9e1ebce86fe826b69c360ff7006b7c43762e8f7cbd4388072cb36",
+    "experiments/candidates/standard-evidence/test_article_standard_review.py": "9949ae4754511f49435d3e1fc141ae7f7e67cb586f8dbdf427e7cc03a2ddb3d8",
+    "experiments/candidates/standard-evidence/test_standard_evidence.py": "85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+    "experiments/candidates/standard-evidence/test_structured_cutting_tool.py": "ebea145483a0ea606405d6e9addb1e1c8e395cb7ff122b01378d0e946d08e726",
+    "experiments/candidates/standard-evidence/test_structured_standard.py": "f25beaa94e30406dfaa60827c5264ac2f3bbc265cfb3a66b99f1033478ad3b79",
+    "experiments/candidates/standard-evidence/test_structured_tool_drive.py": "6c1a2bbad27350802257dfa2d5ba779ffd07ddf6164d5d7c491cdb990c16ae0d",
+    "experiments/candidates/standard-evidence/test_typed_machine_tap.py": "5db88227cabd16e2b18287f35be3149be3959de1d54945fe45f34aa4cfc38047",
+    "experiments/candidates/supplied-role/compare-v1.md": "3e4b0191bad0646d0dfe398d5c87fae4d726ef47838419c83278c71ec9387d3e",
+    "tools/adapter_trials.py": "db85ba7b26a5516c65adcb2d3af04ecad1dc30b3a9e0ececfe5f0465363f1fc5",
+    "tools/archive_group_trial.py": "935a155f3bedd37a8c8bab80635bc6c817db5ffaaff19f389a548e4c4711d1f2",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/article_context_options.py": "0322d8b4f022bb5e57cccf62c6665162231e736bb7403c4ad4811479c196238d",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/article_series_data.py": "34a201b573ca4c714f3f89cb16647e7bbc3a0297b114ad1ba72ca146d25b1d4c",
+    "tools/article_series_policy.py": "cd64f16ab239fb43c53a9d5901dd723b6f8beeed6c1c1d8e239f73fc48e371fd",
+    "tools/article_standard_review.py": "6d83fb39ddcf21c107eee8489bb6ebc5124e3a4b2a2d49de4dc6c2d7608c16b7",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/binary_support_replay.py": "0238e02363f618a10101f7bdb73b6606b8e48483203c2c823083e43c4da30184",
+    "tools/binary_support_trial.py": "75d222d7dec961339101464a38093063fe569d56f79a494a45287524d2a81190",
+    "tools/breadth_trial.py": "aeb48f4d6cc70d114892ce33be0da89741c45d90d829241bf9ea54d4a87f45d4",
+    "tools/build_archive_tabular_candidate.py": "f10721b7b288af0cd9ab2384a69ae52baed631952b9599f06c30fae0c0f369ff",
+    "tools/build_article_context_candidate.py": "603fc85a7701794422ef9e4a76e18f42771a6690f384ec506bfe61453e3282c0",
+    "tools/build_article_series_candidate.py": "39e28d5db14d94389b0fcab0d3ddc64b959b388e6de182c9c50a8b37955c6285",
+    "tools/build_cutting_tool_candidate.py": "ccd78f7f60eb6832b3af64a81bbba8d70ee10078b87a9260f78232576ba9029a",
+    "tools/build_field_rank_candidate.py": "d5cda440aaae63abc132aefdcdc58b35758384fed89003b75b9ebac79fe23d93",
+    "tools/build_field_score_candidate.py": "a52115f5300bb3e69a9bcac15af742466da36c763cde4c75b22b9d0bae3bb2d4",
+    "tools/build_reproducible_retrieval_candidate.py": "7cc693f82042492b4bdee2c002be91b321ad1b59a967ba2d46487f4d7de3a168",
+    "tools/build_role_character_candidate.py": "2d562fd9456ed8f086dd2621ca6454da976162dc7a9eaa32874e655df05e488a",
+    "tools/build_standard_candidate.py": "02f98d3382173ca51d2737b63f37f97e9acf9324dab8df94e734f05b7552695d",
+    "tools/build_tool_drive_candidate.py": "55b238e66ad5f59c4876be6b86694e886188a8d2b75f2dd372bc9dd8fdb04b97",
+    "tools/build_typed_machine_tap_candidate.py": "1e1918f1e0c6b93fd5c8bab9e308346ae0e8ee14a9b5d44e764715fec6941ca5",
+    "tools/build_typed_standard_candidate.py": "fe04ecb151ad2f7c4f10ba3e52ddbadbc32c084203575298170500c6ed1b7a96",
+    "tools/build_workwear_candidate.py": "c3bde03abd74759f44c4a21b156d25833e16ec610ba54dfe713ecb0377583ef7",
+    "tools/build_xml_rank_candidate.py": "c599c34950229efa86f591b7092c5902491f0b600a53b902e2c7c0fc39cb6baa",
+    "tools/build_xml_standard_review_candidate.py": "06e71ce154bf462ed129dcbf01acf21322bc4e3b8d40852d21322926a407f08a",
+    "tools/catalog_article_role_data.py": "818b898bc1847c5cae34fa987e177605f1ab47d879e87eda9dec2ea89e0ed0ef",
+    "tools/catalog_breadth_data.py": "384a7c8f8e5ffa1c86281f3a0e1515222e98746ea1b5a44c4e74cbd5f9fb688f",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/contrastive_retrieval_trial.py": "811d47701fe5ed873dd3b6fa94e544235eea25bb6cfe406d6bdb9986b43d5929",
+    "tools/cross_field_catalog.py": "885e6406198b17ae4da9c61a3e49232aaf22ae0d1f912e0738c720ab4dd4d823",
+    "tools/cross_source_sample_trial.py": "b288cb2bf22e20f2cf388b23f2e180f84c7ebc69e068892afeb1ea7bcdb968a1",
+    "tools/declared_variant.py": "1033ff307154c6d5ec83e3c8b5f675af9286c3a95a9c1d765be4ff8bff2300d9",
+    "tools/deterministic_replay_trial.py": "9a73bdb3b8a6d48f38472e565e874350eb0bca9434494969756123f5cf659536",
+    "tools/direct_title.py": "478d560a51ff3d60ec622059ccf987613b983aea45c15fbe8b66ecfe054fba30",
+    "tools/embedding_trial.py": "36c2f9354b1354c6b501e30473236197cab2897085cb4517be65504f055652f1",
+    "tools/entailment_data_trial.py": "c1409f8dbe8a9eec08169b1d5aec4586ef29aecd4c9569a03898796ab4ce6621",
+    "tools/explicit_review.py": "dbb725355dd26a9f9d555096baffa3090f49dd9a9a993ee6a252889fe9adb99d",
+    "tools/family_search.py": "7c183015ab018513d508101dfca5fccdc0ba236240f6ff765e072764bd3ff162",
+    "tools/field_rank_fusion.py": "f94a05ae3e6ca186445f85f0d3880df20b7853a76c9920ab35682403c4473396",
+    "tools/field_reserve_retrieval.py": "0e24b07e46eb029b1b501d18149a7ecc5fbb49189046df5c4dc6a0293ab5faf4",
+    "tools/field_score_spacing.py": "0c874281269ca459fb1fd43985c2384e4e244a979627b30ae091ad49792e3b99",
+    "tools/freeze_sold_role_data.py": "f43c52f335f7bf7596620ed5746ef7e069b7bf8e191bceab123297fca2853dbc",
+    "tools/freeze_stratified_review.py": "f06adadbafc73e2faae2f64b6eda5bdb685d44d079509c200e71b4c389497555",
+    "tools/gated_adapter_replay_trial.py": "ec017d6223ee73399bcb56bdb903f91dcf6bb8003d424d1129b4e9e1b6a69afd",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/golden_roles_review_variants.py": "bd1e17ec8b2ef68af7703e03c626cb775657e8ead801b7b748f3f8569f81b152",
+    "tools/label_coverage_search.py": "2e084b5111e52d0cc4c057aed05b31723730c82cd268018f043a63bb19f3050e",
+    "tools/localized_catalog_options.py": "732d81d71489ec455e73dd3c1991f99d8a214c3f65e172b2b1a54556dcb9bda7",
+    "tools/localized_workwear.py": "0d9d30c37429b94deb9258debbca96e930652e5354ab448877f4e382a67f11f8",
+    "tools/long_trial.py": "d24e189429b9e02e4554ffe0ec218cd77674de954cdc74b6e295fb161dac3e08",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/materialize_stratified_sample.py": "2eb8e2abdc0c773a7e82c5d2ac334a2f34ae2556e49d17970bc7e5dd5fa10a87",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/normalized_source_cache.py": "3d231a6f7ebc844a58bbca3256f219a33e042676b1d3645e9aaaa0da5c883c09",
+    "tools/numeric_options.py": "aa5ce5a42f107bf450c1bec3f78b6591832c6f0e97bc2184bd3bbdfefdfe2d40",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/powered_catalog.py": "54023541338d1920c101e740e3f857607981bf3bb2f0fdccfcff7e8645351aeb",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/product_role_search.py": "55b670531c7c860929aa49f675956cc6f04db40b9a3723e690c798692eb701c7",
+    "tools/query_reformulation.py": "eb9dda642fe6cd1a8d998e65b6d1d1fc9d483e214ae30142cd860f6073fd0a11",
+    "tools/repeated_leaf_options.py": "978b5718fe789a1cb47a439aa8beccaba54cd1ee18702ad299cb9cb9d7f76dfa",
+    "tools/retrieval_stability_trial.py": "55b45436e148b564c02c49451be7aecc9f591bcdab09a394426d94564ac3fd05",
+    "tools/retrieval_trial.py": "8c15f7b530b234fa0df880731cfcde39676224f496243f2db2273bcc38071b6e",
+    "tools/review_shortlist.py": "ad684e8fd01e716f7f797115d87f868d95eb9b667eb185effe1d811949525c92",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/sample_variant_eligibility.py": "6120ea856e2ff8b97ece6db4b51eb660b6e414c0f955fc985bc22ce5866f23d9",
+    "tools/scoped_evidence_options.py": "37336fe5fc78f8635d3d322a054fac6a7d1e43f602b9dbe0f167d9799105b2a1",
+    "tools/scoring_trace.py": "ebba8fae1a3bf74643c4f2563c23e77e44b286f8c7cd8c001f5a996a95d8df2d",
+    "tools/sold_configuration.py": "f114a14e2e802c72a3352503602ee1adf4f8f0bf4b86cb6c2f69f094e22d5a9a",
+    "tools/sold_configuration_data.py": "c186d050e510fcec8a3a4d03d85cea07166c6cebbddb54128a9a04a649ee51ac",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/stratified_supplier_trial.py": "37a66ff5930379011fc73d02690c3c44bcfe4a39cf69f2e16e454ca6cff0dfa4",
+    "tools/structured_cutting_tool.py": "0a6227b5e9df0ad105a6e8d28fb2506e89b8147bfdaed6f3cb4e2a5c73f9fc16",
+    "tools/structured_evidence_options.py": "4e92908b0696354065a5ac78d2ab58913848adc20cc8ce0195c5a6293d6f8adb",
+    "tools/structured_standard.py": "383d8576c6556fc3a5c86835a1d41b84b83a9ddd0e13355a514dac5874e9ac1b",
+    "tools/structured_tool_drive.py": "bfeb2c734c6ceb3beed2b7cce75dee1234b4ee8cd51ec317845f58bd36d41614",
+    "tools/supplier_annotation_trial.py": "4d41610cd70c1cbf97a833a922e71b26332635d62ca872ca25991671421423ba",
+    "tools/tabular_archive_sampling_trial.py": "1f632bd4a879b60e132a8fbe83aa09fdba12462cb773245bee29cbbea50338a3",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/textile_search.py": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+    "tools/title_retrieval.py": "eea370ecc28d9c68de60ed96d0b80a7f2dd5c701e6dfc656176be3a28f77111d",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/train.py": "93b9aa7dc20c7cb5821bbc2ea902f7170277055005e506e95cfb0c9a730eb1e9",
+    "tools/train_adapter_trial.py": "12e12d71ccf9d25b9376417437ab557606577cc625ac43ad3db9d8421f1d23f8",
+    "tools/train_retrieval_adapter.py": "dcda7c0327ef2256937964880526aca4f300884f13e7883e361dabbbbdd7181c",
+    "tools/typed_machine_tap.py": "e80b52f2aa352fbb313b22661097662f0b0a5fd2161c19566a1204f4eccd0e53",
+    "tools/typed_standard_gate.py": "b673ad16f4454556868d59a450e52861274b87d04e025acc2cec6e30564c9ac0",
+    "tools/unresolved_supply_review.py": "4db60b3e17b99540903b12391740c5882bdd93962c878f1dda77c5be55b665e5",
+    "tools/unresolved_variant_review.py": "05cf0dd812c60587d4b2fee8deadf6a1825cd4206576bd334b945b573ddc4c3e",
+    "tools/variant_role_data.py": "3667f722fd57b12046ebc3c25513e02e460cd066f80a88e02c9e810bbee9e656",
+    "tools/variant_synthesis_trial.py": "03f455a4c829ce381db218fa1363584e470e57047851b55b1dcfc722507049f1",
+    "tools/workwear_confirmation_data.py": "1160bde21577be917a1e5a61bee579826c262b5478e937f21c46b45da70e8d6d",
+    "tools/workwear_corroboration.py": "d32f865915822bb1ab0ca06afdbde301627c34e5e7df03f4cc6208cab0cfc9f6",
+    "tools/xml_article_properties.py": "2875eda36f52bf52261789a411f697c52a16975f8b3f0a45920abec2fbf5ffc5",
+    "tools/xml_context_evidence.py": "e90be9b7fd2c054a15fcd3b283c649524c3c6e0595dcb44b2fa344d07bb4bfc9",
+    "tools/xml_context_inventory_trial.py": "1b5b57905991214ab0a27e953ea478d5cfaf25bb10779c17b427c231acdb2e96",
+    "tools/xml_context_options.py": "d1518ca0c8f6087ab076c9ea8fc47e1fe0fdf59996c1fa50db0f6941ba833674",
+    "tools/xml_context_search.py": "9756689ffae0684b23b11f44b967c5ecd2a38205f3462cdec245a0515d02a139",
+    "tools/xml_corroborated_search.py": "5a835cbc00755beb6a892aeaed40667dfda34d038248415f10c39249f2591a3c"
+  }
+}

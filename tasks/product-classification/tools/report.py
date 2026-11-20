@@ -73,6 +73,9 @@ def training_inventory(state):
     if curriculum := dataset_manifest(state, "article_role_curriculum"):
         rows.append(("Article-role adaptation curriculum", curriculum["records"],
                      f"Training split · {curriculum['groups']} groups after the overlap audit"))
+    if shortlisted := dataset_manifest(state, "shortlisted_choice_training"):
+        rows.append(("Shortlisted product choices", shortlisted["records"],
+                     f"Training split · {shortlisted['groups']} groups after the overlap audit"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],
@@ -97,6 +100,10 @@ def training_inventory(state):
         ("article_role_v2_confirmation", "Article and adjacent roles", "Frozen confirmation split"),
         ("xml_provenance_development", "Numbered WebshopXML evidence", "Golden Synthetic development split"),
         ("xml_provenance_confirmation", "Numbered WebshopXML evidence", "Golden Synthetic frozen confirmation split"),
+        ("natural_product_evidence_development", "Natural product evidence v1", "Golden Synthetic development split"),
+        ("natural_product_evidence_confirmation", "Natural product evidence v1", "Golden Synthetic frozen confirmation split"),
+        ("natural_product_evidence_v2_development", "Natural product evidence v2", "Golden Synthetic development split"),
+        ("natural_product_evidence_v2_confirmation", "Natural product evidence v2", "Golden Synthetic frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:

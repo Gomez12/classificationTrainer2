@@ -270,7 +270,9 @@
     "xml_provenance_confirmation": "datasets/checkdata/goldensynthetic/catalog-xml-provenance-v1-confirmation.manifest.json",
     "natural_product_evidence_development": "datasets/checkdata/goldensynthetic/natural-product-evidence-v1-development.manifest.json",
     "natural_product_evidence_confirmation": "datasets/checkdata/goldensynthetic/natural-product-evidence-v1-confirmation.manifest.json",
-    "shortlisted_choice_training": "datasets/syntheticdata/shortlisted-choice-v1-train.manifest.json"
+    "shortlisted_choice_training": "datasets/syntheticdata/shortlisted-choice-v1-train.manifest.json",
+    "natural_product_evidence_v2_development": "datasets/checkdata/goldensynthetic/natural-product-evidence-v2-development.manifest.json",
+    "natural_product_evidence_v2_confirmation": "datasets/checkdata/goldensynthetic/natural-product-evidence-v2-confirmation.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -318,21 +320,21 @@
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json"
   ],
   "known_problems": [
-    "The current nine-source exact performance is 102/260 among provisional native labels. A further 110 references are unresolved and eight assess review behavior.",
-    "The selected package misses 90 eligible products without an exact shortlist candidate and 68 where the exact candidate is present. Accessory and variant distinctions remain weak in some families.",
-    "The frozen numbered XML evidence is synthetic. Independent real population quality and confidence calibration remain pending.",
-    "Pi TUI verification of the selected bundle remains open in this environment."
+    "On the current matched nine-source receipt, recommended v0.4.25 is exactly correct on 55 of 173 provisional native labels. There are separately 79 unresolved records and 12 review controls.",
+    "Among the 118 missed provisional native labels, 67 had no exact candidate and 51 had the exact candidate presented.",
+    "Real population accuracy and trustworthy confidence calibration have no verified result. The approximately 90% group-weighted development expansion guide was not reached on broad evaluated scope.",
+    "Source and semantic diagnostic replays require the original private DirtyInput files and recorded local artifacts. Metadata and hashes are versioned.",
+    "The Pi TUI is unavailable in the current execution environment. CLI inference was verified offline."
   ],
   "unfinished_work": [
-    "Increase exact coverage on independent supplier groups and improve the choice among offered valid classes.",
-    "Verify abstention on ambiguous article role, typed variants and compatibility cases.",
-    "Extend protected verified real evaluations as labels become available.",
-    "Complete task production gates before a promotion."
+    "Expand group-disjoint natural training and validation across weak source and language combinations.",
+    "Confirm any quality improvement on a fresh frozen scope and satisfy the stable release gates.",
+    "Test the packaged Pi integration in a Pi TUI environment when available."
   ],
   "next_steps": [
-    "Profile current misses for article identity, independently stated variants and referenced hosts.",
-    "Build grouped development and frozen confirmation around the weakest measured families and incoming exports.",
-    "Keep the immutable bundles and checkpoints available for rollback and reuse."
+    "Inspect distinct unseen families with both shallow and deep candidate ranks and signed diagnostic rates.",
+    "Build focused training examples from independently authored evidence for confused catalog leaves and ambiguous products.",
+    "Measure native and synthetic results separately. Prefer further scope expansion and reusable evidence over optimizing one narrow category."
   ],
   "sessions": [
     {
@@ -500,6 +502,20 @@
       "finished_rounds": 56,
       "complete_comparisons": 50,
       "status": "completed"
+    },
+    {
+      "id": "teacher-four-hour-20261120",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-four-hour-20261120.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-four-hour-20261120.json",
+      "experimental_seconds": 10414.408,
+      "elapsed_seconds": 14408.712,
+      "budget_seconds": 14400,
+      "prepared_at": "2026-11-20T17:49:20.190762+00:00",
+      "finished_at": "2026-11-20T21:49:28.902763+00:00",
+      "finished_rounds": 35,
+      "complete_comparisons": 33,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -583,90 +599,123 @@
     "checkdata/goldensynthetic/catalog-xml-provenance-v1-confirmation.manifest.json": "cec20c7555ae17445a4567777e7e5cd4ada82decb54f1a7e8943efa26182bb36",
     "checkdata/goldensynthetic/natural-product-evidence-v1-development.manifest.json": "bb32a0a92dffc53fd7abd1f1ee207e29f7914ca9fca30aab18f038922c7dbc19",
     "checkdata/goldensynthetic/natural-product-evidence-v1-confirmation.manifest.json": "14ca1939c24867a399f323523e2c1eb230c75276ae1923e2e5f54fc8b743e17e",
-    "syntheticdata/shortlisted-choice-v1-train.manifest.json": "7ef608484ebf117e652de39bf61cfdad853be90b70cee77280eb729cc4a86dc7"
+    "syntheticdata/shortlisted-choice-v1-train.manifest.json": "7ef608484ebf117e652de39bf61cfdad853be90b70cee77280eb729cc4a86dc7",
+    "checkdata/goldensynthetic/natural-product-evidence-v2-development.manifest.json": "b569472059b03cc790d1434d6a2b40f0a501ee93e521a2ef85a66093bd5ccbff",
+    "checkdata/goldensynthetic/natural-product-evidence-v2-confirmation.manifest.json": "510063a5c3193518523ec26de3e0ed84e1e25878073838dc321b624c6b642cb6"
   },
   "task_history": [],
   "session_summary": {
-    "latest_teacher_review": "teacher-six-hour-20261120",
-    "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
-    "paired_cutting_package_records": 274,
-    "reference_candidate": "v0.4.7-standard-rc.1",
-    "recommended_experimental_candidate": "v0.4.19-xml-standard-review-rc.1",
+    "latest_teacher_review": "teacher-four-hour-20261120",
+    "reference_candidate": "v0.4.19-xml-standard-review-rc.1",
+    "recommended_experimental_candidate": "v0.4.25-reproducible-retrieval-rc.1",
     "source_files": 9,
     "source_articles": 3129680,
-    "synthetic_variant_training_records": 387,
-    "synthetic_variant_development_records": 109,
-    "synthetic_variant_confirmation_records": 103,
-    "trained_variant_checkpoint": "experiments/artifacts/lora-catalog-variant-roles-v1-step384/manifest.json",
-    "trained_candidate_support_checkpoint": "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
-    "trained_contrastive_retrieval_checkpoint": "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
+    "new_native_reviewed_records": 72,
+    "new_natural_synthetic_records": 105,
+    "new_natural_synthetic_families": 84,
+    "shortlisted_choice_training_records": 240,
+    "shortlisted_choice_optimizer_steps": 120,
+    "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-four-hour-20261120-matched-reproducible-retrieval.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-six-hour-20261120/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-four-hour-20261120/manifest.json",
     "broad_exact": {
-      "reference_correct": 22,
-      "candidate_correct": 35,
-      "count": 147,
-      "records": 205,
-      "unresolved": 52
+      "reference_correct": 55,
+      "candidate_correct": 55,
+      "count": 173,
+      "records": 264,
+      "unresolved": 79
     },
-    "environment": "Apple arm64, eight logical processors, 16 GiB unified memory, Python 3.11.13. MPS inference and training, CPU source normalization and recall checks.",
-    "final_retrieval_probe": {
-      "run": 91,
-      "eligible": 129,
-      "shortlist_before": 65,
-      "shortlist_after": 78,
-      "exact_before": 24,
-      "exact_after": 23,
-      "selected": false
+    "environment": "Apple arm64, 16 GiB unified memory, Python 3.11. CPU ingestion and local MPS inference and training.",
+    "native_misses": {
+      "exact_candidate_unoffered": 67,
+      "exact_candidate_offered": 51
     },
-    "tested_cutting_tool_manifest_sha256": "fce37d5b9974411fe3abed4e3208382dfcc183910037cd85de39431d15b37acd",
-    "verified_native_continuity": {
-      "records": 297,
-      "earlier_challenger": "v0.4.14-article-series-rc.1",
-      "new_reference": "v0.4.15-table-provenance-rc.1",
-      "source_runs": [
-        13,
-        14,
-        27,
-        28
-      ]
+    "wide_shortlist_confirmation": {
+      "run": 32,
+      "pairs": 171,
+      "eligible": 126,
+      "exact_before": 42,
+      "exact_after": 28,
+      "shortlist_before": 76,
+      "shortlist_after": 80,
+      "wrong_before": 25,
+      "wrong_after": 72,
+      "review_correct_before": 9,
+      "review_correct_after": 1,
+      "review_controls": 11
     },
-    "latest_native_candidate": "v0.4.19-xml-standard-review-rc.1",
-    "xml_group_variant_applicability": {
-      "release": "v0.4.21-xml-group-lead-rc.1",
-      "source_records": 1651341,
-      "xml_sources": 6,
-      "ranking_changes": 0,
-      "source_run": "teacher-six-hour-20261120-52"
+    "shortlist_width_development": {
+      "run": 33,
+      "pairs": 232,
+      "eligible": 173,
+      "exact_before": 26,
+      "exact_after": 26,
+      "shortlist_before": 77,
+      "shortlist_after": 66,
+      "wrong_before": 35,
+      "wrong_after": 55,
+      "review_correct_before": 17,
+      "review_correct_after": 13,
+      "review_controls": 24
     },
-    "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
-    "article_role_training_records": 436,
-    "article_role_optimizer_steps": 192,
-    "xml_provenance_records": 294,
-    "xml_provenance_groups": 110,
-    "frozen_xml_exact": {
-      "earlier": 32,
-      "native_candidate": 92,
-      "group_candidate": 98,
-      "eligible": 129
+    "minimum_margin_native_replay": {
+      "run": 34,
+      "margin": 1.25,
+      "records": 264,
+      "eligible": 173,
+      "exact_before": 55,
+      "exact_after": 55,
+      "wrong_before": 34,
+      "wrong_after": 29,
+      "review_correct_before": 12,
+      "review_correct_after": 12,
+      "review_controls": 12
     },
-    "native_risk_review_run": "teacher-six-hour-20261120-55",
-    "run_status_counts": {
-      "measured": 50,
-      "interrupted": 5,
-      "partial": 1
+    "platform_verification": {
+      "framework_tests": 5,
+      "task_tests": 3,
+      "experimental_bundle_tests": 53,
+      "pi_available": false
     },
-    "final_broad_regression": {
-      "run": "teacher-six-hour-20261120-56",
-      "pairs": 172,
-      "individual_outcomes_equal": 172,
-      "natural_exact": {
-        "correct": 11,
-        "eligible": 62
+    "minimum_margin_confirmation": {
+      "run": 35,
+      "margin": 1.25,
+      "native_records": 182,
+      "native_eligible": 133,
+      "native_exact_before": 48,
+      "native_exact_after": 42,
+      "native_wrong_before": 24,
+      "native_wrong_after": 22,
+      "native_review_correct": 11,
+      "native_review_controls": 11,
+      "frozen_synthetic_records": 52,
+      "frozen_synthetic_eligible": 41,
+      "frozen_synthetic_exact_before": 4,
+      "frozen_synthetic_exact_after": 4,
+      "frozen_synthetic_wrong_before": 9,
+      "frozen_synthetic_wrong_after": 6,
+      "frozen_synthetic_review_correct": 8,
+      "frozen_synthetic_review_controls": 11
+    },
+    "standalone_confirmation": {
+      "release": "v0.4.25-reproducible-retrieval-rc.1",
+      "interpreter_hash_seed": 7,
+      "records": 5,
+      "status_counts": {
+        "needs_review": 2,
+        "classified": 2,
+        "invalid_input": 1
       },
-      "article_roles_exact": {
-        "correct": 64,
-        "eligible": 84
+      "output_json_schema_valid": 5,
+      "catalog_hierarchies_valid": 2,
+      "teacher_dependencies": false,
+      "fixture": {
+        "path": ".artifacts/teacher-four-hour-20261120/final-cli-fixture.json",
+        "sha256": "6429c4d1926ccb30900ad008ca69cc4c262633459ce1fad789b7d2b11046d31b"
+      },
+      "output": {
+        "path": ".artifacts/teacher-four-hour-20261120/final-cli-output.json",
+        "sha256": "a94b0a7471f35aefeabb57c8fae6452868f527f12d8bc7c7a1116ef64008a6cc"
       }
     }
   },
@@ -1501,11 +1550,11 @@
     "status": "development_confirmation_pending"
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
-  "source_profile_session": "experiments/sessions/teacher-six-hour-20261120-start.json",
+  "source_profile_session": "experiments/sessions/teacher-four-hour-20261120-start.json",
   "latest_native_candidate": "v0.4.25-reproducible-retrieval-rc.1",
   "latest_machine_candidate": "v0.4.5-machine-rc.1",
   "latest_title_candidate": "v0.4.6-title-rc.1",
-  "latest_experimental_comparison": "teacher-six-hour-20261120-56",
+  "latest_experimental_comparison": "teacher-four-hour-20261120-35",
   "latest_standard_candidate": "v0.4.7-standard-rc.1",
   "dataset_revision_notes": {
     "natural-role-confirmation-v4": {
@@ -1535,15 +1584,5 @@
   "latest_tool_drive_candidate": "v0.4.11-tool-drive-rc.1",
   "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
-  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
-  "active_session": {
-    "id": "teacher-four-hour-20261120",
-    "mode": "teacher_review",
-    "progress": ".artifacts/teacher-four-hour-20261120/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-four-hour-20261120.html",
-    "evaluation": "experiments/evaluations/teacher-four-hour-20261120.json",
-    "budget_seconds": 14400,
-    "scheduled_end": "2026-11-20T21:49:20.190762+00:00",
-    "reviewed_runs": 27
-  }
+  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1"
 }

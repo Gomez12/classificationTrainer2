@@ -1,0 +1,70 @@
+{
+  "session": "teacher-four-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-four-hour-20261120-34",
+  "round": 34,
+  "python_hash_seed": 0,
+  "worker": "native_risk_review_trial.py",
+  "max_run_seconds": 150,
+  "sample_seed": 2026112134,
+  "hypothesis": "Stricter decision margins on matched nine-source v0.4.25 outcomes reduce wrong classifications with a limited loss in exact outcomes.",
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": {
+    "policy": "Verified native diagnostic replay at predeclared winning-score margins"
+  },
+  "comparison": {
+    "path": "experiments/evaluations/teacher-four-hour-20261120-matched-reproducible-retrieval.json",
+    "sha256": "4e988224d47de98c3719dfb1f91fdbe62d57eecee72fc3515ceb6d283799c2dc"
+  },
+  "cutoffs": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "bc3c166af53ffa69d5b930c6eb0cf54cd4e831f2cb44027a370a2d60ec0f7bd1",
+    "tools/native_risk_review_trial.py": "1cecfdfe03d233dad2b689c9a33c4bf163ed8319a3107633ea54808529487592",
+    "tools/long_trial.py": "d24e189429b9e02e4554ffe0ec218cd77674de954cdc74b6e295fb161dac3e08",
+    "experiments/evaluations/teacher-four-hour-20261120-matched-reproducible-retrieval.json": "4e988224d47de98c3719dfb1f91fdbe62d57eecee72fc3515ceb6d283799c2dc"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/native_risk_review_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-four-hour-20261120/spec-34.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1405775.92364175"
+  ],
+  "session_id": "teacher-four-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 150,
+  "started_at": "2026-11-20T21:34:23.848642+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.292,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T21:36:53.831330+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T21:34:24.155436+00:00"
+}
