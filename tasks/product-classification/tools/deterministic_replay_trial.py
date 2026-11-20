@@ -12,6 +12,7 @@ import sys
 from time import monotonic
 
 from archive_trial import reader
+from article_field_retrieval import ARTICLE_FIELD_MODES
 from breadth_trial import RESOLVER_TYPES, load_panel, recorded_predictions
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
@@ -53,8 +54,8 @@ def main():
     file_reader = reader(bundle, package)
     classifier = import_module(f"{package}.classifier").Classifier(bundle)
     resolver_name = spec["resolver"]
-    if resolver_name in {"standard_conflict_evidence", "explicit_review"}:
-        raise ValueError("Use an identifier-returning resolver")
+    if resolver_name == "standard_conflict_evidence":
+        raise ValueError("Use a catalog resolver or the explicit review guard")
     resolver = RESOLVER_TYPES[resolver_name](classifier.catalog)
     current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
                                     "manifest_sha256": bundle_hash}
@@ -66,8 +67,9 @@ def main():
             config = read_json(TASK / "experiments/configs" / f"{spec['session']}-{source['round']:02}.json")
             source_arm = source.get("arm", "reference")
             policy = config["arm_policies"][source_arm]
-            if policy.get("retrieval_mode") != "baseline" or policy.keys() - {"retrieval_mode", "trace_scores"}:
-                raise ValueError("Expected a previously reviewed unadapted standard baseline")
+            if (policy.get("retrieval_mode") not in {"baseline", *ARTICLE_FIELD_MODES}
+                    or policy.keys() - {"retrieval_mode", "trace_scores"}):
+                raise ValueError("Expected a previously reviewed unadapted baseline")
             method = {**spec, "recorded_reference": {"round": source["round"], "arm": source_arm},
                       "sample_seed": config["sample_seed"], "adapter": config.get("adapter"),
                       "panels": {suite: panel}, "arm_policies": {"reference": policy}}
@@ -91,15 +93,18 @@ def main():
                 baseline = saved[suite][row["id"]]
                 if (row["expected"], row["group"]) != (baseline["expected"], baseline["group"]):
                     raise ValueError("Recorded reference differs from the expected article")
-                leaf = resolver.choose(item) if not item.reason else None
-                if leaf:
-                    language = classifier.catalog.language("nl-NL", leaf)
-                    if not language:
-                        raise ValueError("Resolver chose a leaf without a valid description language")
-                    structured = classifier.finish(item, "classified", None, classifier.catalog.result(leaf, language), "nl-NL")
+                decision = resolver.choose(item) if not item.reason else None
+                if decision:
+                    if resolver_name == "explicit_review":
+                        structured = classifier.finish(item, "needs_review", decision)
+                    else:
+                        language = classifier.catalog.language("nl-NL", decision)
+                        if not language:
+                            raise ValueError("Resolver chose a leaf without a valid description language")
+                        structured = classifier.finish(item, "classified", None, classifier.catalog.result(decision, language), "nl-NL")
                     status, label = predicted(structured)
                     challenger = {**baseline, "status": status, "prediction": label,
-                                  "candidates": [label], "method": "challenger", "recorded_reference": False,
+                                  "candidates": [label] if label else [], "method": "challenger", "recorded_reference": False,
                                   "resolver": resolver_name, "latency_seconds": None, "model_seconds": None}
                     counts["resolved"] += 1
                 else:

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from importlib import import_module
 import json
 from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
@@ -9,10 +10,14 @@ from string import ascii_uppercase
 import sys
 from time import monotonic
 
+from archive_trial import reader
+from article_field_retrieval import series_scope
+from breadth_trial import load_panel
 from long_trial import ROOT, TASK, page
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
-from framework.methodology.state import digest, read_json, write_json
+from framework.methodology.state import digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
 from title_trial import quality
 
 
@@ -39,6 +44,27 @@ def decision(reference, challenger, mode):
     return reference
 
 
+def recorded_scope(spec, prior_config, archive, folder):
+    for name in ("tools/golden_inputs.py", "tools/native_review.py"):
+        if (prior_config["implementations"].get(name) != spec["implementations"].get(name)
+                or digest(TASK / name) != spec["implementations"].get(name)):
+            raise ValueError("The scope replay input preparation differs from the recorded comparison")
+    descriptor = archive["standalone_bundle"]
+    bundle = ROOT / ".artifacts/releases/product-classification" / identifier(descriptor["release_id"])
+    manifest = verify(bundle)
+    if digest(bundle / "manifest.json") != descriptor["manifest_sha256"]:
+        raise ValueError("The scope evaluation must use the original verified parser")
+    package = "scope_replay_runtime"
+    read = reader(bundle, package)
+    classifier = import_module(f"{package}.classifier").Classifier(bundle)
+    result = {}
+    for name, panel in prior_config["panels"].items():
+        rows, products = load_panel(panel, prior_config["sample_seed"], read, classifier, manifest, folder)
+        for row in rows:
+            result[(prior_config["round"], name, row["id"])] = series_scope(products[row["id"]].evidence)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -55,7 +81,8 @@ def main():
               "started_at": started, "updated_at": started, "metrics": {}, "device": "cpu",
               "phase": "Validating matched, recorded model outcomes"}
     page(report, session, result)
-    pairs = {}
+    pairs, contexts = {}, {}
+    scope = spec.get("article_field_scope", False)
     for prior in spec["recorded_pairs"]:
         run = next(entry for entry in session["rounds"] if entry["round"] == prior["round"])
         if run["status"] != "measured" or not run.get("teacher_review"):
@@ -76,6 +103,9 @@ def main():
             found = sum(key[:2] == (prior["round"], suite) for key in pairs)
             if found != panel["target"] or panel["target"] != panel["paired"]:
                 raise ValueError("Replay does not match the complete confirmed panel")
+        if scope:
+            prior_config = read_json(TASK / "experiments/configs" / f"{spec['session']}-{prior['round']:02}.json")
+            contexts.update(recorded_scope(spec, prior_config, run, folder))
     scenarios = defaultdict(lambda: defaultdict(list))
     reasons = defaultdict(lambda: defaultdict(Counter))
     measured = 0
@@ -92,8 +122,13 @@ def main():
             if reference["validation_status"] == "unresolved":
                 continue
             panel = f"run-{original:02d}/{suite}"
-            for mode in MODES:
-                selected = decision(reference, challenger, mode)
+            if scope:
+                modes = {"reference": reference, "all_article_fields": challenger}
+                modes.update({name: challenger if supported else reference
+                              for name, supported in contexts[(original, suite, key)].items()})
+            else:
+                modes = {mode: decision(reference, challenger, mode) for mode in MODES}
+            for mode, selected in modes.items():
                 leaf = selected["prediction"]
                 scenarios[panel][mode].append((expected, leaf == expected, selected["status"], leaf,
                                                selected["candidates"]))

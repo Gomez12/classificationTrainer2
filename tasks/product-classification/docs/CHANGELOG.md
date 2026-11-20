@@ -39,3 +39,5 @@
 - Made the matched DirtyInput comparison the dashboard overview. The earlier frozen synthetic benchmark remains available in the evaluation history.
 - Added an experimental streamed ZIP reader for the new Dutch supplier table. The paired reader check recovered 1,441,895 article identifiers and original physical locators while preserving the prior ordinary TSV count.
 - Registered a masked Dutch native panel across 74 independent groups after excluding exact group matches in the French and English archives. The Teacher recorded 48 provisional exact references, three insufficient articles, and 23 unresolved labels before model evaluation.
+- Registered 194 family-disjoint article-versus-series examples across four languages and four serialized input formats, including the new ZIP supplier table. Preserved separate training, development and confirmation splits.
+- Compared field-aware catalog search, explicit uncertainty and evidence-based applicability on matched Dutch native and Golden Synthetic development panels. Preserved the selected candidate for fresh confirmation.

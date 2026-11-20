@@ -15,6 +15,7 @@ from time import monotonic
 
 from archive_trial import reader
 from adapter_trials import load_adapter
+from article_field_retrieval import ARTICLE_FIELD_MODES
 from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
@@ -211,6 +212,8 @@ def recorded_predictions(spec, bundle_sha256, device):
         raise ValueError("The recorded arm differs from the current reference configuration")
     required = {"tools/catalog_retrieval.py", "tools/golden_inputs.py"}
     policy = spec["arm_policies"]["reference"]
+    if policy.get("retrieval_mode") in ARTICLE_FIELD_MODES:
+        required.update(("tools/article_field_retrieval.py", "tools/title_retrieval.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") in TITLE_MODES:
         required.add("tools/title_retrieval.py")
     if policy.get("retrieval_mode") in ROLE_MODES | PROTECTED_COUNTS.keys():

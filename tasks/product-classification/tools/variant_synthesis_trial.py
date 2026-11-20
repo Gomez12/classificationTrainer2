@@ -18,11 +18,13 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import page
+import article_series_data
 import sold_configuration_data
 import variant_role_data
 
 
 CORPORA = {
+    article_series_data.STEM: article_series_data,
     variant_role_data.STEM: variant_role_data,
     sold_configuration_data.STEM: sold_configuration_data,
 }

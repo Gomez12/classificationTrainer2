@@ -41,6 +41,7 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
     counters = Counter()
     groups, overlap, samples = set(), defaultdict(set), {}
     seed = str(spec["sample_seed"]).encode()
+    excluded_families = set(spec.get("exclude_hint_families", ()))
     with archives.supplier_member(source, {".txt", ".tsv"}) as member:
         if member is None:
             raise ValueError("The supplier table must have one bounded archive member")
@@ -90,11 +91,12 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
                     continue
                 counters["mapped_hint_articles"] += 1
                 branch = leaf.split("/", 1)[0]
-                if branch not in spec["quotas"] or not product:
+                family = leaf.rsplit("/", 1)[0]
+                if branch not in spec["quotas"] or family in excluded_families or not product:
                     continue
                 rank = sha256(seed + group_hash.encode() + loc.encode()).digest()
                 if group_hash not in samples or rank < samples[group_hash][0]:
-                    samples[group_hash] = (rank, loc, leaf.rsplit("/", 1)[0], branch)
+                    samples[group_hash] = (rank, loc, family, branch)
     counters["groups"] = len(groups)
     overlapping = set().union(*overlap.values())
     counters["groups_in_counterpart_archives"] = len(overlapping)
@@ -221,6 +223,7 @@ def main():
             "selection": {"seed": spec["sample_seed"], "quotas": spec["quotas"], "candidate_codes_masked": True,
                           "source_annotations": "Used exclusively as broad catalog stratum hints",
                           "counterpart_policy": "Exact source-group IDs and earlier review groups excluded",
+                          "excluded_hint_families": len(spec.get("exclude_hint_families", ())),
                           "prior_reviews": spec["prior_reviews"]},
             "articles": articles,
         })

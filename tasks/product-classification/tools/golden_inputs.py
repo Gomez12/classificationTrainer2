@@ -3,6 +3,7 @@
 from collections import defaultdict
 import json
 from xml.etree import ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from openpyxl import Workbook
 
@@ -48,6 +49,29 @@ def workbook_export(path, rows):
     workbook.save(path)
 
 
+def table_archive(path, rows):
+    context_fields = {"SpecificationHeader", "SpecificationFooter", "Kind", "Type"}
+    columns = ["ArticleGroupID", "SupplierArticleNumber", "ArticleID", "SupplierGLN",
+               "ArticleName", "Description", "Kind", "Type", "SpecificationHeader", "SpecificationFooter"]
+    entries = []
+    largest = 0
+    for row in rows:
+        fields = row["input"]
+        attributes = fields["attributes"]
+        fixed = [row["group"], row["id"], f"internal-{row['id']}", "SYNTHETIC-ZIP-TSV",
+                 fields["name"], fields["description"], *(attributes.get(key, "") for key in columns[6:])]
+        dynamic = [value for name, item in attributes.items() if name not in context_fields for value in (name, item)]
+        entries.append(fixed + dynamic)
+        largest = max(largest, len(dynamic) // 2)
+    columns += [column for number in range(1, largest + 1) for column in (f"Header{number}", f"Value{number}")]
+    lines = ["\t".join(columns)]
+    for entry in entries:
+        safe = [str(value).replace("\t", " ").replace("\r", " ").replace("\n", " ").strip() for value in entry]
+        lines.append("\t".join(safe + [""] * (len(columns) - len(safe))))
+    with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
+        archive.writestr("articles.txt", "\n".join(lines) + "\n")
+
+
 def supplier_products(rows, folder, file_reader=None):
     by_format = defaultdict(list)
     for row in rows:
@@ -64,6 +88,8 @@ def supplier_products(rows, folder, file_reader=None):
                 xml_export(path, synthetic, language)
             elif file_format == "xlsx":
                 workbook_export(path, synthetic)
+            elif file_format == "zip" and file_reader:
+                table_archive(path, synthetic)
             else:
                 raise ValueError(f"Unsupported synthetic input format: {file_format}")
         if file_reader:
