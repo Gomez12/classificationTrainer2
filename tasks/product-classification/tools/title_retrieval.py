@@ -6,6 +6,7 @@ from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
+from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from technical_retrieval import TechnicalRetrieval
@@ -77,6 +78,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return ArticleFieldSearch(lexical, mode)
     if mode == SEARCH_MODE:
         return ArticleSeriesSearch(lexical)
+    if mode in FIELD_RESERVE_MODES:
+        return FieldReserveSearch(lexical, mode)
     if mode in PROTECTED_COUNTS:
         indexed = role_search if role_search is not None else RoleRetrieval(catalog, lexical, "role_chars")
         return ProtectedRoleSearch(indexed, PROTECTED_COUNTS[mode])

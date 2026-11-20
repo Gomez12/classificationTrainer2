@@ -2,10 +2,10 @@
   "session": "teacher-six-hour-20261120",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed the saved adapter and selected a matched weight-only evaluation",
+  "phase": "Teacher reviewed the recovered candidate paths and selected a sealed end-to-end comparison",
   "started_at": "2026-11-20T08:33:09.084087+00:00",
   "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-  "updated_at": "2026-11-20T10:34:44.016650+00:00",
+  "updated_at": "2026-11-20T10:51:06.351106+00:00",
   "budget_seconds": 21600,
   "preparation": {
     "Input changes": "Added one 121-column Dutch supplier TSV in ZIP. Eight existing source fingerprints match.",
@@ -2964,6 +2964,463 @@
           "All model weight choices for R19 are separate from the R17 evidence masking."
         ],
         "next_experiment": "Run the same 216 development and provisional native comparisons with fresh full-text calls under the unadapted and 192-step model variants. Hold the same classifier path and shortlists to isolate the LoRA effect."
+      }
+    },
+    {
+      "round": 19,
+      "hypothesis": "Supervised weights improve supplied-role choice and preserve appropriate review under unchanged evidence, search, shortlists and output policy.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:34:58.906244+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5489378541242331,
+          "semantic_inferences": 197
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5374293749919161,
+          "semantic_inferences": 197
+        }
+      },
+      "panels": {
+        "article_role_development": {
+          "target": 70,
+          "paired": 70,
+          "dataset_sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+          "label": "Previously unscored article/adjacent-role development over 16 catalog branches",
+          "evidence_kind": "synthetic development",
+          "unresolved": 0,
+          "groups": 30,
+          "families": 60,
+          "branches": 16
+        },
+        "dutch_native_first": {
+          "target": 74,
+          "paired": 74,
+          "dataset_sha256": "f5f2750812346ea35515bfdda1e308046e7d342f52a121bca4560e76dffc4418",
+          "label": "Blinded Dutch supplier table across ten catalog branches",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 74,
+          "families": 47,
+          "branches": 10
+        },
+        "french_volume_native": {
+          "target": 72,
+          "paired": 72,
+          "dataset_sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776",
+          "label": "High-volume French DirtyInput families · independently authored provisional references",
+          "evidence_kind": "native provisional",
+          "unresolved": 11,
+          "groups": 72,
+          "families": 56,
+          "branches": 9
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T10:46:09.290773+00:00",
+      "panel_scores": {
+        "article_role_development": {
+          "reference": {
+            "cases": 70,
+            "classified": 48,
+            "eligible": 60,
+            "eligible_classified": 44,
+            "correct": 40,
+            "shortlist_hits": 52,
+            "level1_correct": 43,
+            "level2_correct": 43,
+            "level3_correct": 40,
+            "ambiguous": 10,
+            "appropriate_abstentions": 6,
+            "needs_review": 22,
+            "group_weighted_exact": 0.6666666666666666
+          },
+          "challenger": {
+            "cases": 70,
+            "needs_review": 64,
+            "eligible": 60,
+            "eligible_classified": 4,
+            "correct": 4,
+            "shortlist_hits": 52,
+            "level1_correct": 4,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "ambiguous": 10,
+            "appropriate_abstentions": 8,
+            "classified": 6,
+            "group_weighted_exact": 0.06666666666666667
+          }
+        },
+        "dutch_native_first": {
+          "reference": {
+            "cases": 51,
+            "classified": 22,
+            "eligible": 48,
+            "eligible_classified": 22,
+            "correct": 14,
+            "shortlist_hits": 30,
+            "level1_correct": 18,
+            "level2_correct": 18,
+            "level3_correct": 17,
+            "needs_review": 29,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2916666666666667
+          },
+          "challenger": {
+            "cases": 51,
+            "needs_review": 40,
+            "eligible": 48,
+            "eligible_classified": 10,
+            "correct": 6,
+            "shortlist_hits": 30,
+            "level1_correct": 10,
+            "level2_correct": 9,
+            "level3_correct": 8,
+            "classified": 11,
+            "ambiguous": 3,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.125
+          }
+        },
+        "french_volume_native": {
+          "reference": {
+            "cases": 61,
+            "classified": 25,
+            "eligible": 58,
+            "eligible_classified": 25,
+            "correct": 17,
+            "shortlist_hits": 31,
+            "level1_correct": 22,
+            "level2_correct": 22,
+            "level3_correct": 21,
+            "needs_review": 36,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.29310344827586204
+          },
+          "challenger": {
+            "cases": 61,
+            "needs_review": 47,
+            "eligible": 58,
+            "eligible_classified": 14,
+            "correct": 11,
+            "shortlist_hits": 31,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 12,
+            "classified": 14,
+            "ambiguous": 3,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.1896551724137931
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2030960640,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-six-hour-20261120/adapter-18/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "631c919dfa11b689914f3d79ea7f02e86637d11224d4553cfa302dea78b32ed9"
+        },
+        "dataset_sha256": "836361df835ac82a08af5d7291a0c344d9de8136f27ff060d036c0c9198135e6",
+        "steps": 192
+      },
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.15-table-provenance-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "finished_at": "2026-11-20T10:46:09.290756+00:00",
+      "reference": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "challenger": {
+        "adaptation": "rank-8 LoRA step 192",
+        "model": "Pinned LFM3-1.7B plus measured adapter"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 671.862,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-19.jsonl",
+        "sha256": "24cd7ce0f1752345ccb32b96661d50d035e079ce4d57e71952157954ba1444b9"
+      },
+      "decision": "Reject the trained adapter for deployment and measure broader candidate retrieval",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:47:00.893568+00:00",
+        "assessment": "R19 finished 216 fresh pairs at 19.29/min (671.862s MPS, 2.03 GB peak RSS) with identical per-row shortlists. The adapter changed exact 40→4/60 development, 14→6/48 Dutch and 17→11/58 French with appropriate review 6→8/10, 3→2/3 and 3/3. Scope had two exact gains and 52 exact losses. Median choice margin fell 1.562→0.409 on development, 0.601→0.398 on Dutch, 0.714→0.368 on French; increased review accounts for most changes. No new measured groups. Baseline reproduced the earlier whole-prompt scores. A prior matched native comparison found 86/199 exact leaves unavailable, with only 20 of those cases ranking a sibling in the same catalog family. Broader retrieval is the largest validated bottleneck.",
+        "examples": [
+          "The adapter sends a previously correctly classified PP packing tape and an aluminum louver to review.",
+          "The adapted weights recover one Dutch 3/4-inch socket, but exact rates decline on all three evaluated panels.",
+          "The shortlisted paths do not change, which isolates the effect from preprocessing and retrieval."
+        ],
+        "next_experiment": "Measure deterministic source-field candidate reserves against the exact scoped runtime retrieval. Compare a fixed protected prefix with a family-diversified tail on article-role development and five paired provisional native panels."
+      }
+    },
+    {
+      "round": 20,
+      "hypothesis": "The fixed leading catalog matches can be preserved while independent title, description and attribute search recovers more correct leaves in remaining shortlist positions.",
+      "status": "measured",
+      "started_at": "2026-11-20T10:47:39.341228+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "article_role_development": {
+          "article_series_scope": {
+            "eligible": 60,
+            "leaf_at_8": 52,
+            "leaf_at_12": 53,
+            "leaf_at_24": 54,
+            "family_at_8": 52,
+            "median_seconds": 0.002113729598931968
+          },
+          "field_rank_reserve": {
+            "eligible": 60,
+            "leaf_at_8": 59,
+            "leaf_at_12": 60,
+            "leaf_at_24": 60,
+            "family_at_8": 59,
+            "median_seconds": 0.003066500066779554
+          },
+          "field_family_reserve": {
+            "eligible": 60,
+            "leaf_at_8": 59,
+            "leaf_at_12": 60,
+            "leaf_at_24": 60,
+            "family_at_8": 59,
+            "median_seconds": 0.0031449164962396026
+          }
+        },
+        "french_volume_native": {
+          "article_series_scope": {
+            "eligible": 58,
+            "leaf_at_8": 25,
+            "leaf_at_12": 30,
+            "leaf_at_24": 32,
+            "family_at_8": 38,
+            "median_seconds": 0.02895110403187573
+          },
+          "field_rank_reserve": {
+            "eligible": 58,
+            "leaf_at_8": 36,
+            "leaf_at_12": 38,
+            "leaf_at_24": 43,
+            "family_at_8": 47,
+            "median_seconds": 0.03562683297786862
+          },
+          "field_family_reserve": {
+            "eligible": 58,
+            "leaf_at_8": 28,
+            "leaf_at_12": 31,
+            "leaf_at_24": 36,
+            "family_at_8": 47,
+            "median_seconds": 0.03348029206972569
+          }
+        },
+        "french_stratified_native": {
+          "article_series_scope": {
+            "eligible": 71,
+            "leaf_at_8": 35,
+            "leaf_at_12": 38,
+            "leaf_at_24": 44,
+            "family_at_8": 43,
+            "median_seconds": 0.022910292027518153
+          },
+          "field_rank_reserve": {
+            "eligible": 71,
+            "leaf_at_8": 38,
+            "leaf_at_12": 45,
+            "leaf_at_24": 52,
+            "family_at_8": 49,
+            "median_seconds": 0.029025458032265306
+          },
+          "field_family_reserve": {
+            "eligible": 71,
+            "leaf_at_8": 37,
+            "leaf_at_12": 43,
+            "leaf_at_24": 48,
+            "family_at_8": 50,
+            "median_seconds": 0.026524540968239307
+          }
+        },
+        "english_archive_native": {
+          "article_series_scope": {
+            "eligible": 7,
+            "leaf_at_8": 2,
+            "leaf_at_12": 2,
+            "leaf_at_24": 3,
+            "family_at_8": 3,
+            "median_seconds": 0.031909999903291464
+          },
+          "field_rank_reserve": {
+            "eligible": 7,
+            "leaf_at_8": 3,
+            "leaf_at_12": 4,
+            "leaf_at_24": 5,
+            "family_at_8": 3,
+            "median_seconds": 0.03568900004029274
+          },
+          "field_family_reserve": {
+            "eligible": 7,
+            "leaf_at_8": 3,
+            "leaf_at_12": 3,
+            "leaf_at_24": 3,
+            "family_at_8": 4,
+            "median_seconds": 0.03660054202191532
+          }
+        },
+        "makita_wide_native": {
+          "article_series_scope": {
+            "eligible": 11,
+            "leaf_at_8": 0,
+            "leaf_at_12": 1,
+            "leaf_at_24": 2,
+            "family_at_8": 1,
+            "median_seconds": 0.013612499926239252
+          },
+          "field_rank_reserve": {
+            "eligible": 11,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "family_at_8": 6,
+            "median_seconds": 0.009503083070740104
+          },
+          "field_family_reserve": {
+            "eligible": 11,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.00971970777027309
+          }
+        },
+        "dutch_table_frozen_native": {
+          "article_series_scope": {
+            "eligible": 52,
+            "leaf_at_8": 37,
+            "leaf_at_12": 39,
+            "leaf_at_24": 41,
+            "family_at_8": 37,
+            "median_seconds": 0.0030886454042047262
+          },
+          "field_rank_reserve": {
+            "eligible": 52,
+            "leaf_at_8": 38,
+            "leaf_at_12": 40,
+            "leaf_at_24": 40,
+            "family_at_8": 39,
+            "median_seconds": 0.006449854001402855
+          },
+          "field_family_reserve": {
+            "eligible": 52,
+            "leaf_at_8": 36,
+            "leaf_at_12": 38,
+            "leaf_at_24": 40,
+            "family_at_8": 39,
+            "median_seconds": 0.005841728881932795
+          }
+        }
+      },
+      "retrieval_panels": {
+        "article_role_development": {
+          "target": 60,
+          "paired": 60,
+          "groups": 30,
+          "families": 60,
+          "branches": 16,
+          "evidence_kind": "synthetic development",
+          "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853"
+        },
+        "french_volume_native": {
+          "target": 58,
+          "paired": 58,
+          "groups": 58,
+          "families": 56,
+          "branches": 9,
+          "evidence_kind": "native provisional",
+          "sha256": "39aea192bd1dea39a7cade9fe316ebadaad886354e85cdafe544aaa1e0810776"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "english_archive_native": {
+          "target": 7,
+          "paired": 7,
+          "groups": 7,
+          "families": 7,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "934297b823c446d43a2d6efa1484de54a86559a6637436bd870513bbea5141e7"
+        },
+        "makita_wide_native": {
+          "target": 11,
+          "paired": 11,
+          "groups": 11,
+          "families": 9,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+        },
+        "dutch_table_frozen_native": {
+          "target": 52,
+          "paired": 52,
+          "groups": 52,
+          "families": 51,
+          "branches": 16,
+          "evidence_kind": "native provisional",
+          "sha256": "4ed799d16c7761a525fabc7a0566fae252d06ff012b535075a6d8aacac5da1f5"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-20T10:48:55.478719+00:00",
+      "peak_process_rss_bytes": 319930368,
+      "finished_at": "2026-11-20T10:48:55.478702+00:00",
+      "reference": {
+        "release": "v0.4.15-table-provenance-rc.1",
+        "manifest_sha256": "71e43716759c8d4f736660f139b88dbfba9014a1a470057500e2bd66aef79abf"
+      },
+      "challenger": {
+        "policy": "field_rank_reserve and field_family_reserve",
+        "model": "Pinned weights unchanged"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 76.97,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-six-hour-20261120/diagnostics-20.jsonl",
+        "sha256": "f189311186c00a0de03727ba350785d42db8f0b221f72e5dc0d16ade30f2b70e"
+      },
+      "decision": "Evaluate the stronger rank reserve with the original LFM3 and unchanged review thresholds",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T10:50:10.966006+00:00",
+        "assessment": "The CPU probe measured 259 eligible shortlist groups in 76.970 seconds (201.9 eligible articles/min, 320 MB RSS). The native raw shortlist hit rate improves 99→120/199 at eight ranks (28 gains, seven losses) and 110→132/199 at twelve; synthetic 52→59/60 at eight with seven gains and no losses. Diversity-only reserve reached 109/199 native and 59/60 synthetic. French volume 25→36/58, stratified French 35→38/71, native Dutch 37→38/52, English 2→3/7 and Makita 0→5/11. Makita uses a direct validated route before retrieval in normal inference. These are raw retrieval observations, so final outcomes and review behavior need a paired seal check. No new evaluation groups. Approximate median relative ranking cost depends on source; French volume goes from 29.0 to 35.6 ms for a collection of three shortlist calls.",
+        "examples": [
+          "The proposed list recovers coated outerwear, French Bermuda, French metal drawer cabinet and an English machine tap set.",
+          "Some raw paths are lost, including a steel stationary drawer cabinet and exact A4 screws. Earlier direct technical paths remain part of the full next test.",
+          "One new Dutch raw shortlist hit is the key-cutting machine accessory family."
+        ],
+        "next_experiment": "Seal the tested protected rank reserve behind the normal runtime. Compare v0.4.15 and the new package with identical frozen model, schema, source inputs and decisions on 234 synthetic and native articles. Measure coverage and appropriate abstention in addition to exactness."
       }
     }
   ]

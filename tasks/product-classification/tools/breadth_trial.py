@@ -171,6 +171,10 @@ def sealed_challenger(spec, bundle, reference, model_dir):
         raise ValueError("A sealed package comparison needs fresh, unadapted inference")
     candidate = bundle.parent / identifier(name)
     manifest = verify(candidate)
+    candidate_hash = digest(candidate / "manifest.json")
+    expected_hash = spec.get("challenger", {}).get("manifest_sha256")
+    if expected_hash and candidate_hash != expected_hash:
+        raise ValueError("The sealed challenger differs from its reviewed manifest")
     shared = (
         "resources/policy.json", "model/reference.json", "runtime/retrieval.py", "runtime/semantic.py",
         "runtime/catalog.py", "runtime/archives.py", "schemas/product-result.schema.json", "instructions/classify.md",
@@ -186,7 +190,7 @@ def sealed_challenger(spec, bundle, reference, model_dir):
     engine.model, engine.search = reference.model, reference.search
     return engine, {
         "release_id": manifest["release_id"], "path": candidate.relative_to(ROOT).as_posix(),
-        "manifest_sha256": digest(candidate / "manifest.json"),
+        "manifest_sha256": candidate_hash,
     }
 
 
