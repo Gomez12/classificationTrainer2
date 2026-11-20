@@ -1,0 +1,103 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-25",
+  "round": 25,
+  "python_hash_seed": 0,
+  "worker": "stratified_supplier_trial.py",
+  "hypothesis": "A pinned group-stratified archive draw supplies 96 new real article groups across seven undermeasured catalog branches without reusing prior reviewed or counterpart English source groups.",
+  "reference": {
+    "source": "French dirty archive",
+    "selection": "Prior source profiles and native review v1/v2 exclusion fingerprints"
+  },
+  "challenger": {
+    "source": "French dirty archive",
+    "selection": "Category-balanced group draw using supplier annotation for selection only"
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "source": "dump-french-webshopxml.xml.zip",
+  "exclude_translations_of": "Dump-English-webshopxml3.1.xml.zip",
+  "sample_seed": 2026111925,
+  "prior_reviews": [
+    {
+      "file": "french-archive-review-v1.json",
+      "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+    },
+    {
+      "file": "french-archive-review-v2.json",
+      "sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2"
+    }
+  ],
+  "strata": {
+    "workwear": {
+      "prefix": "7819/7830/",
+      "quota": 16
+    },
+    "fasteners": {
+      "prefix": "1/",
+      "quota": 16
+    },
+    "logistics": {
+      "prefix": "9065/",
+      "quota": 12
+    },
+    "handtools": {
+      "prefix": "10838/",
+      "quota": 16
+    },
+    "cutting_tools": {
+      "prefix": "14938/",
+      "quota": 12
+    },
+    "machines": {
+      "prefix": "17148/",
+      "quota": 16
+    },
+    "chemicals": {
+      "prefix": "6952/",
+      "quota": 8
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "8b9c07aff104b126a8b27eec4d55c9227d310b2f7f55fc1b53c2d12163e47c78",
+    "tools/stratified_supplier_trial.py": "7e0df13a56c4a06168978aae2799a63d1af03c5cc14e1f36c7281d362917fbb0",
+    "tools/supplier_annotation_trial.py": "4d41610cd70c1cbf97a833a922e71b26332635d62ca872ca25991671421423ba",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "44ff8493fb462ca0b0a504e2e7f5c2f7cbfda3af8e349df77389c224a000df68",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/stratified_supplier_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-25.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1337743.100413625"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T01:09:16.897802+00:00",
+  "status": "completed",
+  "elapsed_seconds": 418.315,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T01:24:11.892937+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T01:16:15.231164+00:00"
+}

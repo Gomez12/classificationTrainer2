@@ -2,10 +2,10 @@
   "session": "teacher-broad-20261119",
   "mode": "teacher_review",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 22",
+  "phase": "Teacher reviewed run 25",
   "started_at": "2026-11-19T22:26:03.636843+00:00",
   "scheduled_end": "2026-11-20T07:26:03.636843+00:00",
-  "updated_at": "2026-11-20T00:52:08.200336+00:00",
+  "updated_at": "2026-11-20T01:17:15.270663+00:00",
   "budget_seconds": 32400,
   "rounds": [
     {
@@ -3309,6 +3309,461 @@
           "The thermal polyester jacket and polycotton polo continued to receive the supported exact labels."
         ],
         "next_experiment": "Seal precisely this version over the current baseline and compare the two packages on a newly frozen 56-record targeted multilingual workwear panel, plus the real French regression panel. The artifacts remain experimental until acceptance is demonstrated."
+      }
+    },
+    {
+      "round": 23,
+      "hypothesis": "The sealed localized workwear package improves exact workwear decisions on new cases while preserving appropriate review and the existing real-source quality.",
+      "status": "measured",
+      "started_at": "2026-11-20T00:52:08.685591+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.366597020532936,
+          "semantic_inferences": 133
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.1944337704917416,
+          "semantic_inferences": 100
+        }
+      },
+      "panels": {
+        "workwear_confirmation_v2": {
+          "target": 56,
+          "paired": 56,
+          "dataset_sha256": "2a10c284c1d2b7e2c6bc5a78174396d238e6e1504bd593d1ced561c6b95f8412",
+          "label": "Untouched multilingual workwear v2",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 56,
+          "families": 9,
+          "branches": 1
+        },
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T01:02:04.560552+00:00",
+      "panel_scores": {
+        "workwear_confirmation_v2": {
+          "reference": {
+            "cases": 56,
+            "classified": 32,
+            "ambiguous": 16,
+            "appropriate_abstentions": 9,
+            "needs_review": 24,
+            "eligible": 40,
+            "eligible_classified": 25,
+            "correct": 22,
+            "shortlist_hits": 35,
+            "level1_correct": 25,
+            "level2_correct": 25,
+            "level3_correct": 22,
+            "group_weighted_exact": 0.55
+          },
+          "challenger": {
+            "cases": 56,
+            "classified": 49,
+            "ambiguous": 16,
+            "appropriate_abstentions": 6,
+            "eligible": 40,
+            "eligible_classified": 39,
+            "correct": 39,
+            "shortlist_hits": 39,
+            "level1_correct": 39,
+            "level2_correct": 39,
+            "level3_correct": 39,
+            "needs_review": 7,
+            "group_weighted_exact": 0.975
+          }
+        },
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 21,
+            "shortlist_hits": 40,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2876712328767123
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2452045824,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.8-workwear-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.8-workwear-rc.1",
+        "manifest_sha256": "0b04ab0e1cceff65323468ce059a1a3b2ceecd6dace3a3e8d202074bf08c38c3"
+      },
+      "localized_workwear_resolutions": {
+        "workwear_confirmation_v2": {
+          "challenger": 46
+        },
+        "french_confirmation": {
+          "challenger": 2
+        }
+      },
+      "finished_at": "2026-11-20T01:02:04.560524+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1"
+      },
+      "challenger": {
+        "release": "v0.4.8-workwear-rc.1"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 597.234,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-23.jsonl",
+        "sha256": "b14ca6a96e8150e75941bf7ea1e89dd5e703fddb8af0d7797cc117e9cccec653"
+      },
+      "decision": "test-independent-sold-garment-corroboration",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:02:57.394828+00:00",
+        "assessment": "Run 23 completed 152 matched groups in 597.234 seconds (15.3 pairs/minute). The frozen workwear v2 added 56 evaluation groups from nine targeted families and improved exact outcomes from 22/40 to 39/40, but appropriate review fell from 9/16 to 6/16. The two previously observed native improvements reproduced, 19/73 to 21/73 exact, with appropriate review unchanged at 3/4. Do not recommend the sealed challenger because the direct route issued extra clothing classifications without establishing what was delivered.",
+        "examples": [
+          "The named jacket could be the detachable lining, and the polo appeared in the description of a replacement strip.",
+          "The provisional exact matches for a thermal jacket and a polycotton polo remained supported, with the sold garment described independently."
+        ],
+        "next_experiment": "Require a second article field whose primary clause identifies the sold garment. Compare with the original runtime over both exposed workwear panels and the French provisional regression. Keep the same catalog, LFM weights and fallback; candidate quality and costs are measured and previously recorded baseline decisions are reused only when pinned inputs match."
+      }
+    },
+    {
+      "round": 24,
+      "hypothesis": "Corroborating the sold garment in an independent primary clause restores appropriate review without losing most exact workwear gains.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:02:57.863366+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6010841254610568,
+          "semantic_inferences": 32
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6608805625000969,
+          "semantic_inferences": 123
+        }
+      },
+      "panels": {
+        "workwear_confirmation_v2": {
+          "target": 56,
+          "paired": 56,
+          "dataset_sha256": "2a10c284c1d2b7e2c6bc5a78174396d238e6e1504bd593d1ced561c6b95f8412",
+          "label": "Untouched multilingual workwear v2",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 56,
+          "families": 9,
+          "branches": 1
+        },
+        "workwear_confirmation": {
+          "target": 42,
+          "paired": 42,
+          "dataset_sha256": "d616f2ad3aee5f0f6318f851ab74ce52fdc87e5acff9e9aa53a4bfa0503511ed",
+          "label": "Untouched four-language workwear and review controls",
+          "evidence_kind": "synthetic confirmation",
+          "unresolved": 0,
+          "groups": 42,
+          "families": 9,
+          "branches": 1
+        },
+        "french_confirmation": {
+          "target": 96,
+          "paired": 96,
+          "dataset_sha256": "79a4f51aa34cf7fbd54f5170497f3d86cf8634e5c7eee20d2fd4cf8ae4aec7c2",
+          "label": "Independent French DirtyInput provisional Teacher review v2",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 96,
+          "families": 69,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-20T01:08:14.211570+00:00",
+      "panel_scores": {
+        "workwear_confirmation_v2": {
+          "reference": {
+            "cases": 56,
+            "classified": 32,
+            "ambiguous": 16,
+            "appropriate_abstentions": 9,
+            "needs_review": 24,
+            "eligible": 40,
+            "eligible_classified": 25,
+            "correct": 22,
+            "shortlist_hits": 35,
+            "level1_correct": 25,
+            "level2_correct": 25,
+            "level3_correct": 22,
+            "group_weighted_exact": 0.55
+          },
+          "challenger": {
+            "cases": 56,
+            "classified": 45,
+            "ambiguous": 16,
+            "appropriate_abstentions": 9,
+            "eligible": 40,
+            "eligible_classified": 38,
+            "correct": 38,
+            "shortlist_hits": 39,
+            "level1_correct": 38,
+            "level2_correct": 38,
+            "level3_correct": 38,
+            "needs_review": 11,
+            "group_weighted_exact": 0.95
+          }
+        },
+        "workwear_confirmation": {
+          "reference": {
+            "cases": 42,
+            "needs_review": 24,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 18,
+            "eligible": 32,
+            "eligible_classified": 17,
+            "correct": 16,
+            "shortlist_hits": 26,
+            "level1_correct": 17,
+            "level2_correct": 17,
+            "level3_correct": 16,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 42,
+            "needs_review": 15,
+            "ambiguous": 10,
+            "appropriate_abstentions": 9,
+            "classified": 27,
+            "eligible": 32,
+            "eligible_classified": 26,
+            "correct": 26,
+            "shortlist_hits": 29,
+            "level1_correct": 26,
+            "level2_correct": 26,
+            "level3_correct": 26,
+            "group_weighted_exact": 0.8125
+          }
+        },
+        "french_confirmation": {
+          "reference": {
+            "cases": 77,
+            "needs_review": 40,
+            "eligible": 73,
+            "eligible_classified": 36,
+            "correct": 19,
+            "shortlist_hits": 38,
+            "level1_correct": 27,
+            "level2_correct": 26,
+            "level3_correct": 22,
+            "classified": 37,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2602739726027397
+          },
+          "challenger": {
+            "cases": 77,
+            "needs_review": 38,
+            "eligible": 73,
+            "eligible_classified": 38,
+            "correct": 21,
+            "shortlist_hits": 40,
+            "level1_correct": 29,
+            "level2_correct": 28,
+            "level3_correct": 24,
+            "classified": 39,
+            "ambiguous": 4,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.2876712328767123
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2266644480,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.7-standard-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.7-standard-rc.1",
+        "manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72"
+      },
+      "recorded_reference": {
+        "round": 23,
+        "arm": "reference",
+        "panels": [
+          "french_confirmation",
+          "workwear_confirmation_v2"
+        ]
+      },
+      "confirmed_workwear_resolutions": {
+        "workwear_confirmation_v2": {
+          "challenger": 34
+        },
+        "workwear_confirmation": {
+          "challenger": 19
+        },
+        "french_confirmation": {
+          "challenger": 2
+        }
+      },
+      "finished_at": "2026-11-20T01:08:14.211535+00:00",
+      "reference": {
+        "release": "v0.4.7-standard-rc.1",
+        "configuration": "Checksum-matched recorded baseline for workwear v2 and French v2; fresh for workwear v1"
+      },
+      "challenger": {
+        "configuration": "Localized exact workwear with primary sold-item corroboration"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 317.614,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-broad-20261119/diagnostics-24.jsonl",
+        "sha256": "cb45363aab2ae5aab61200079c60c31af1b8c37a935e40693040c3521d72ad3a"
+      },
+      "decision": "draw-a-broader-real-source-confirmation-cohort",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:09:16.598779+00:00",
+        "assessment": "Run 24 completed 194 matched comparisons in 317.614s (36.6 pairs/minute with 152 checksum-matched recorded baseline decisions). The sellable garment corroboration added 16 exact outcomes in nine families on workwear v2 (22/40 to 38/40), and ten exact outcomes in eight families on workwear v1 (16/32 to 26/32), with unchanged appropriate review of 9/16 and 9/10. It retained the two provisional French gains (19/73 to 21/73; review 3/4 for both) and made no adverse paired outcome change. These are previously exposed groups. They justify new measurements, with the reference release unchanged.",
+        "examples": [
+          "Requiring primary article evidence removed the newly issued jacket-versus-detachable-lining and replacement-strip-versus-polo errors.",
+          "Branded and coded article descriptions still corroborated the polyester thermal jacket and polycotton polo."
+        ],
+        "next_experiment": "Draw a new candidate-blind French DirtyInput sample stratified across catalog branches, excluding previously reviewed groups and matching English groups. Supplier categories diversify the draw and are excluded from the released label references and model inputs. The next Teacher checkpoint will inspect quotas, novelty and execution cost."
+      }
+    },
+    {
+      "round": 25,
+      "hypothesis": "A pinned group-stratified archive draw supplies 96 new real article groups across seven undermeasured catalog branches without reusing prior reviewed or counterpart English source groups.",
+      "status": "measured",
+      "started_at": "2026-11-20T01:09:17.050138+00:00",
+      "updated_at": "2026-11-20T01:16:15.157886+00:00",
+      "metrics": {},
+      "stratified_sampling": {
+        "counts": {
+          "translation_groups_read": 13055,
+          "translation_articles_read": 88294,
+          "source_groups_read": 308315,
+          "source_articles_read": 1420264,
+          "fasteners_eligible": 12534,
+          "workwear_eligible": 13043,
+          "chemicals_eligible": 10322,
+          "logistics_eligible": 37583,
+          "handtools_eligible": 58513,
+          "cutting_tools_eligible": 30681,
+          "machines_eligible": 50177
+        },
+        "selected": {
+          "workwear": {
+            "groups": 16,
+            "supplier_hint_families": 16
+          },
+          "fasteners": {
+            "groups": 16,
+            "supplier_hint_families": 16
+          },
+          "logistics": {
+            "groups": 12,
+            "supplier_hint_families": 12
+          },
+          "handtools": {
+            "groups": 16,
+            "supplier_hint_families": 16
+          },
+          "cutting_tools": {
+            "groups": 12,
+            "supplier_hint_families": 12
+          },
+          "machines": {
+            "groups": 16,
+            "supplier_hint_families": 16
+          },
+          "chemicals": {
+            "groups": 8,
+            "supplier_hint_families": 8
+          }
+        }
+      },
+      "device": "cpu",
+      "phase": "Saved the group-stratified source draw",
+      "peak_process_rss_bytes": 183549952,
+      "private_source_draw": {
+        "path": ".artifacts/teacher-broad-20261119/stratified-source-draw-25.json",
+        "sha256": "8bfd3683c0cfbcd5a0eb103a89b326c93300b7bd5b16bd2e833011bb3439cc15"
+      },
+      "finished_at": "2026-11-20T01:16:15.157867+00:00",
+      "reference": {
+        "source": "French dirty archive",
+        "selection": "Prior source profiles and native review v1/v2 exclusion fingerprints"
+      },
+      "challenger": {
+        "source": "French dirty archive",
+        "selection": "Category-balanced group draw using supplier annotation for selection only"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 418.315,
+      "journal_status": "completed",
+      "decision": "materialize-the-frozen-real-source-sample",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T01:17:15.270453+00:00",
+        "assessment": "Run 25 fully traversed the 308,315-group and 1,420,264-article French source, plus 13,055 English groups and 88,294 English articles, in 418.315s. It selected 96 unique physical groups, distinct from both previous French reviews, at 13.8 groups/minute. Each of the seven quotas is fulfilled with one selected group per distinct supplier hint family. The frozen draw contains only strata, locators and group hashes. It provides diversity without supplying candidate labels. Source decompression dominated the budget.",
+        "examples": [
+          "All 16 workwear groups came from different hint families, extending beyond the common fabric variants.",
+          "The same one-per-family rule selected 16 hand-tool and 16 machine groups from distinct broad source families."
+        ],
+        "next_experiment": "Verify every frozen locator and group hash through the sealed source parser, mask possible English counterparts by product identity, and snapshot only normalized product evidence. Do not run classification or infer expected labels in this run. Review the resulting cohorts before assigning provisional references."
       }
     }
   ],
