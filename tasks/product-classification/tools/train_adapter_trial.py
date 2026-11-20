@@ -51,13 +51,19 @@ def main():
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
+    objectives = {"candidate_choice": "tools/train.py", "sold_item_query": "tools/train_query.py"}
+    objective = controls.get("objective", "candidate_choice")
+    if objective not in objectives:
+        raise ValueError("Unknown experimental training objective")
     command = [
-        sys.executable, "-B", "tools/train.py", "--model-dir", str(args.model_dir), "--dataset", str(dataset),
+        sys.executable, "-B", objectives[objective], "--model-dir", str(args.model_dir), "--dataset", str(dataset),
         "--output", str(output), "--steps", str(controls["steps"]), "--seed", str(controls["seed"]),
         "--learning-rate", str(controls["learning_rate"]), "--retrieval", controls["retrieval"],
         "--deadline", str(args.deadline), "--wall-deadline", spec["wall_deadline"],
     ]
-    if controls.get("deployment_search"):
+    if objective == "sold_item_query":
+        command.extend(("--natural-every", str(controls.get("natural_every", 2))))
+    elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))
     checkpoint("Loading the verified LFM3 checkpoint for training")

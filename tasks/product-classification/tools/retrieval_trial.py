@@ -12,6 +12,7 @@ import sys
 from time import monotonic, perf_counter
 
 from archive_trial import reader
+from adapter_trials import load_adapter
 from breadth_trial import load_panel
 from build_native_candidate import ROOT, TASK
 from build_tabular_candidate import build
@@ -60,16 +61,28 @@ def main():
     manifest = verify(bundle)
     parse = reader(bundle, "retrieval_trial_runtime")
     modes = spec["retrieval_modes"]
-    use_query = bool(QUERY_MODES.intersection(modes))
+    query_modes = {name: ("adapted", name.removeprefix("adapted_"))
+                   if name.startswith("adapted_") else ("base", name)
+                   for name in modes if name.removeprefix("adapted_") in QUERY_MODES}
+    use_query = bool(query_modes)
     factory = import_module("retrieval_trial_runtime.classifier").Classifier
     engine = factory(bundle, args.model_dir, method="semantic-fusion") if use_query else factory(bundle, method="lexical-v2")
     engine.warm()
-    reformulation = QueryReformulation(engine.model, engine.search) if use_query else None
-    if reformulation:
+    reformulations = {}
+    if use_query:
         current["device"] = engine.model.device
+        if adapter := spec.get("query_adapter"):
+            engine.model.model = load_adapter(ROOT, engine.model.model, adapter)
+            reformulations["base"] = QueryReformulation(engine.model, engine.search,
+                                                      engine.model.model.disable_adapter)
+            reformulations["adapted"] = QueryReformulation(engine.model, engine.search)
+            current["learned_query_adapter"] = adapter
+        else:
+            reformulations["base"] = QueryReformulation(engine.model, engine.search)
     role_search = (RoleRetrieval(engine.catalog, engine.search, "role_chars")
                    if PROTECTED_COUNTS.keys() & set(modes) else None)
-    methods = {mode: (ReformulatedSearch(reformulation, mode) if mode in QUERY_MODES
+    methods = {mode: (ReformulatedSearch(reformulations[query_modes[mode][0]], query_modes[mode][1])
+                      if mode in query_modes
                       else search_view(engine.catalog, engine.search, mode, role_search)) for mode in modes}
     complete = True
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
@@ -87,7 +100,7 @@ def main():
             current["retrieval_panels"][name] = panel
             counters = {mode: Counter() for mode in modes}
             times = {mode: [] for mode in modes}
-            generation_times = []
+            generation_times = {name: [] for name in reformulations}
             for row in eligible:
                 if not available():
                     complete = False
@@ -105,23 +118,41 @@ def main():
                     for limit, ranked in lists.items():
                         counts[f"leaf_at_{limit}"] += any(leaf == expected for leaf, _ in ranked)
                     counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])
-                    query = reformulation.query(product.evidence)[0] if mode in QUERY_MODES else None
+                    query = (reformulations[query_modes[mode][0]].query(product.evidence)[0]
+                             if mode in query_modes else None)
                     output.write(json.dumps({"suite": name, "method": mode, "id": row["id"],
                                              "expected": expected, "candidates": candidates,
                                              "query": query,
                                              "candidate_counts": {limit: len(ranked) for limit, ranked in lists.items()}}) + "\n")
-                if reformulation:
-                    query, seconds = reformulation.query(product.evidence)
-                    generation_times.append(seconds)
-                    panel["nonempty_reformulations"] = panel.get("nonempty_reformulations", 0) + bool(query)
+                for variant, generator in reformulations.items():
+                    query, seconds = generator.query(product.evidence)
+                    generation_times[variant].append(seconds)
+                    item = panel.setdefault("query_generation", {}).setdefault(variant, Counter())
+                    item["positive_queries"] += 1
+                    item["usable_positive_queries"] += bool(query)
                 panel["paired"] += 1
                 checkpoint(f"Measuring shortlist recall · {name} {panel['paired']}/{panel['target']}")
             current["retrieval_metrics"][name] = {
                 mode: {**counts, "median_seconds": median(times[mode]) if times[mode] else None}
                 for mode, counts in counters.items()
             }
-            if generation_times:
-                panel["median_generation_seconds"] = median(generation_times)
+            for variant, values in generation_times.items():
+                if values:
+                    panel["query_generation"][variant]["positive_median_seconds"] = median(values)
+            if complete and spec.get("measure_query_review"):
+                for row in rows:
+                    if row["expected"] or row.get("validation_status") == "unresolved":
+                        continue
+                    if not available():
+                        complete = False
+                        break
+                    for variant, generator in reformulations.items():
+                        query, seconds = generator.query(products[row["id"]].evidence)
+                        entry = panel["query_generation"][variant]
+                        entry["insufficient_queries"] += 1
+                        entry["usable_insufficient_queries"] += bool(query)
+                        output.write(json.dumps({"suite": name, "method": variant + "_review", "id": row["id"],
+                                                 "expected": None, "query": query, "query_seconds": seconds}) + "\n")
             output.flush()
             checkpoint(f"Saved shortlist results for {name}", True)
             if not complete:

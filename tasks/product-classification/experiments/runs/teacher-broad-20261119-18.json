@@ -1,0 +1,70 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-18",
+  "round": 18,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "hypothesis": "Supervised sold-item query generation can improve semantic retrieval coverage on disjoint products without adding trained model components beyond the permitted LFM3.",
+  "reference": {
+    "model": "unadapted pinned LFM3-1.7B query prompt"
+  },
+  "challenger": {
+    "adapter": "rank-8 LoRA across attention projections of layers 6, 14 and 22",
+    "objective": "catalog-compatible English sold-item phrase or UNKNOWN",
+    "steps": 288
+  },
+  "training": {
+    "dataset": "natural-role-query-v1-train.jsonl",
+    "sha256": "6b12b3ee1290102e2b55fb4c398a3bed29d22e37386d9b37a16ed377d1039e8c",
+    "steps": 288,
+    "seed": 2026112009,
+    "learning_rate": 0.00018,
+    "retrieval": "semantic-fusion",
+    "objective": "sold_item_query",
+    "natural_every": 2
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "ea792dcfc20e3ece8c8c55ffe99f980ae8f63b49a3fd270fdf7b07e18c380794",
+    "tools/train.py": "ef3b0438954f09190cbc4f5db0afcc287775c269b8ef49d083e8e6317c2b9cdb",
+    "tools/train_query.py": "7b05d290e8065e1bee131491c3de341b824bd9f0a6343634b39eaadd34cb49ae",
+    "tools/train_adapter_trial.py": "a50a8dde90a1d9ef7097e6880f3415b0e7ea54e9921f21686914e5befff6cfff",
+    "tools/query_reformulation.py": "27db360490226b522ad1c7208f77852abaf2ea19ed9729829c8716d6a2d66746",
+    "tools/query_training_data.py": "f2a834190603b7530fe349386d201b6e00b97d324c37abdb145d4c044216dfac",
+    "tools/long_trial.py": "44ff8493fb462ca0b0a504e2e7f5c2f7cbfda3af8e349df77389c224a000df68"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-18.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1334704.012052958"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-20T00:18:37.634735+00:00",
+  "status": "completed",
+  "elapsed_seconds": 214.67,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T00:33:32.630898+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T00:22:12.305789+00:00"
+}

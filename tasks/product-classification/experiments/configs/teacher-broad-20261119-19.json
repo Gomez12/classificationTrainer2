@@ -1,0 +1,98 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-19",
+  "round": 19,
+  "python_hash_seed": 0,
+  "worker": "retrieval_trial.py",
+  "hypothesis": "Supervised sold-item search phrasing increases useful shortlist recall over prompt-only query generation and yields fewer usable queries for unsupported items.",
+  "reference": {
+    "release": "v0.4.7-standard-rc.1",
+    "retrieval": [
+      "lexical baseline",
+      "role-aware shortlist",
+      "unmodified LFM3 query"
+    ]
+  },
+  "challenger": {
+    "objective": "sold-item catalogue query",
+    "checkpoint": "sold-item-query-288",
+    "retrieval": [
+      "adapted LFM3 query",
+      "adapted query in shortlist reserve"
+    ]
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "sample_seed": 2026111923,
+  "query_adapter": {
+    "path": ".artifacts/teacher-broad-20261119/adapter-18/step-288",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "37aef83265b02e68082a3b9f2551c29bca0ab312ee4d168b0e1e06666bb039a3",
+      "adapter_model.safetensors": "bbdd437442cc43fe5a15cb957c8e32d64efd2e7e22182fd73dca513cd4acfba5"
+    },
+    "dataset_sha256": "6b12b3ee1290102e2b55fb4c398a3bed29d22e37386d9b37a16ed377d1039e8c",
+    "steps": 288
+  },
+  "retrieval_modes": [
+    "baseline",
+    "role_keep4",
+    "generated_query",
+    "adapted_generated_query",
+    "adapted_query_reserve"
+  ],
+  "measure_query_review": true,
+  "panels": {
+    "french": {
+      "count": 96,
+      "label": "French DirtyInput provisional Teacher review",
+      "native_review": {
+        "file": "french-archive-review-v1.json",
+        "sha256": "9bc28c3c3fd1ab28dd073e972adf4d2de125cf871204586f68ae352072888928"
+      }
+    },
+    "natural_regression": {
+      "file": "natural-breadth-confirmation-v3.jsonl",
+      "count": 74,
+      "sha256": "e32637c559e1df1539c23823427dd7f0d42979b988bf4560b304bd17bdc98b3f",
+      "label": "Natural multilingual family confirmation v3",
+      "split": "synthetic regression"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "ea792dcfc20e3ece8c8c55ffe99f980ae8f63b49a3fd270fdf7b07e18c380794",
+    "tools/retrieval_trial.py": "7a9a8da968b369aab1a4927388ad261b751c3e03377dd9f98279fbefbc684e75",
+    "tools/breadth_trial.py": "0eb57e2aa3edc4a5d33af653a06dc0aff8b274cdfa73da54c7517bef61a4204b",
+    "tools/title_retrieval.py": "9be45759a2de13157d4140d2fd1005bd285887a75b88ec15ca6af57438487628",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/query_reformulation.py": "eb9dda642fe6cd1a8d998e65b6d1d1fc9d483e214ae30142cd860f6073fd0a11",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "44ff8493fb462ca0b0a504e2e7f5c2f7cbfda3af8e349df77389c224a000df68",
+    "tools/scoring_trace.py": "ebba8fae1a3bf74643c4f2563c23e77e44b286f8c7cd8c001f5a996a95d8df2d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/direct_title.py": "478d560a51ff3d60ec622059ccf987613b983aea45c15fbe8b66ecfe054fba30",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/build_standard_candidate.py": "02f98d3382173ca51d2737b63f37f97e9acf9324dab8df94e734f05b7552695d",
+    "experiments/candidates/standard-evidence/test_standard_evidence.py": "85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+    "tools/family_search.py": "7c183015ab018513d508101dfca5fccdc0ba236240f6ff765e072764bd3ff162",
+    "tools/adapter_trials.py": "db85ba7b26a5516c65adcb2d3af04ecad1dc30b3a9e0ececfe5f0465363f1fc5",
+    "tools/train_query.py": "7b05d290e8065e1bee131491c3de341b824bd9f0a6343634b39eaadd34cb49ae",
+    "tools/query_training_data.py": "f2a834190603b7530fe349386d201b6e00b97d324c37abdb145d4c044216dfac"
+  }
+}

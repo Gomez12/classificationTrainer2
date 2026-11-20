@@ -1,5 +1,6 @@
 """Use the permitted LFM3 checkpoint to suggest a short search query."""
 
+from contextlib import nullcontext
 from functools import lru_cache
 from itertools import zip_longest
 import json
@@ -16,18 +17,24 @@ INSTRUCTIONS = (
 QUERY_MODES = {"generated_query", "query_reserve"}
 
 
+def query_messages(evidence):
+    body = json.dumps({"product_record": evidence}, ensure_ascii=False)
+    content = body.replace("<", "\\u003c").replace(">", "\\u003e")
+    conversation = [{"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": content}]
+    return conversation
+
+
 class QueryReformulation:
-    def __init__(self, model, lexical):
+    def __init__(self, model, lexical, inference_context=nullcontext):
         self.model, self.lexical = model, lexical
+        self.inference_context = inference_context
 
     @lru_cache(maxsize=1024)
     def query(self, evidence):
-        body = json.dumps({"product_record": evidence}, ensure_ascii=False)
-        content = body.replace("<", "\\u003c").replace(">", "\\u003e")
-        conversation = [{"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": content}]
+        conversation = query_messages(evidence)
         inputs = self.model.encode(conversation)
         started = perf_counter()
-        with self.model.torch.inference_mode():
+        with self.inference_context(), self.model.torch.inference_mode():
             tokens = self.model.model.generate(
                 **inputs, use_cache=True, do_sample=False, max_new_tokens=18, temperature=None, top_k=None,
             )[0, inputs["input_ids"].shape[1]:]

@@ -21,6 +21,35 @@ from runtime.semantic import ABSTAIN, CHOICES, messages
 from title_retrieval import search_view
 
 
+def training_inventory(dataset):
+    metadata = read_json(dataset.with_suffix(".manifest.json"))
+    if metadata["split"] != "train" or metadata["sha256"] != digest(dataset):
+        raise ValueError("Training data differ from the registered training split")
+    rows = read_jsonl(dataset)
+    validation = read_jsonl(TASK / "datasets/checkdata/goldensynthetic/v1.jsonl")
+    protected_path = TASK / "datasets/checkdata/golden/verified.jsonl"
+    protected = read_jsonl(protected_path) if protected_path.exists() else []
+    validate_split_groups({"train": rows, "development": validation, "protected": protected},
+                          lambda row: (row["group"], row["evidence_key"]))
+    if dataset.resolve() != TRAINING.resolve():
+        synthetic = TASK / "datasets/checkdata/goldensynthetic"
+        evaluation = [row for file in synthetic.glob("*.jsonl") if "replay" not in file.stem
+                      for row in read_jsonl(file)]
+        validate_split_groups({"train": rows, "evaluation": evaluation + protected},
+                              lambda row: (row.get("group"), row.get("evidence_key")))
+        native = TASK / "experiments/candidates/native"
+        native_labels = [row for file in native.glob("*.json") for row in read_json(file)["records"].values()]
+
+        def families(examples):
+            return {row["expected"].rsplit("/", 1)[0] for row in examples if row.get("expected")}
+
+        if families(rows) & families(evaluation + protected + native_labels):
+            raise ValueError("Alternate training examples overlap reserved evaluation families")
+    if any(row["label_status"] != "synthetic" for row in rows):
+        raise ValueError("This training recipe accepts reviewed synthetic training records")
+    return rows, metadata
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", required=True, type=Path)
@@ -48,31 +77,7 @@ def main():
         parser.error("--natural-every requires deployment search and an interval of at least two")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
-    metadata = read_json(args.dataset.with_suffix(".manifest.json"))
-    if metadata["split"] != "train" or metadata["sha256"] != digest(args.dataset):
-        raise ValueError("Training data differ from the registered training split")
-    rows = read_jsonl(args.dataset)
-    validation = read_jsonl(TASK / "datasets/checkdata/goldensynthetic/v1.jsonl")
-    protected_path = TASK / "datasets/checkdata/golden/verified.jsonl"
-    protected = read_jsonl(protected_path) if protected_path.exists() else []
-    validate_split_groups({"train": rows, "development": validation, "protected": protected},
-                          lambda row: (row["group"], row["evidence_key"]))
-    if args.dataset.resolve() != TRAINING.resolve():
-        synthetic = TASK / "datasets/checkdata/goldensynthetic"
-        evaluation = [row for file in synthetic.glob("*.jsonl") if "replay" not in file.stem
-                      for row in read_jsonl(file)]
-        validate_split_groups({"train": rows, "evaluation": evaluation + protected},
-                              lambda row: (row.get("group"), row.get("evidence_key")))
-        native = TASK / "experiments/candidates/native"
-        native_labels = [row for file in native.glob("*.json") for row in read_json(file)["records"].values()]
-
-        def families(examples):
-            return {row["expected"].rsplit("/", 1)[0] for row in examples if row.get("expected")}
-
-        if families(rows) & families(evaluation + protected + native_labels):
-            raise ValueError("Alternate training examples overlap reserved evaluation families")
-    if any(row["label_status"] != "synthetic" for row in rows):
-        raise ValueError("This training recipe accepts reviewed synthetic training records")
+    rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
     classifier = Classifier(BUNDLE, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
