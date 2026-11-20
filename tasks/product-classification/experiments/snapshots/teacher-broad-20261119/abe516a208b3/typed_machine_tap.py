@@ -1,0 +1,124 @@
+"""Identify a catalog machine-tap variant from declared hole and thread features."""
+
+from collections import defaultdict
+import re
+
+from explicit_review import ExplicitReview
+from product_names import DESCRIPTION_FIELDS, TITLE_FIELDS, normalized_name
+
+
+ROLE = re.compile(r"\b(?:machinetap(?:pen|s)?|machine[- ]taps?|maschinengewindebohrer\w*|"
+                  r"tarauds?\s+(?:(?:à|pour)\s+)?machines?|tarauds?\s+mécaniques?)\b", re.I)
+OTHER_ARTICLE = re.compile(
+    r"\b(?:combi[ -]?(?:tap|drill)|boortap|tarauds?[- ]forets?|forets?[- ]tarauds?|"
+    r"(?:tap|taraud)\s+(?:holder|chuck|adapter|set|kit|guide)|set of|jeu de tarauds|"
+    r"machinetapset|tappenset|gewindebohrersatz|handtap\w*|hand[- ]taps?|handgewindebohrer|"
+    r"tarauds?\s+(?:manuel\w*|à main)|compatible|compatibel|kompatibel|spare part|pièce de rechange|"
+    r"porte[- ]tarauds?|taphouder|gewindebohrerhalter)\b", re.I,
+)
+HOLES = {
+    "blind": re.compile(r"\b(?:blind(?:e)?(?: gaten| holes?)|trous? aveugles?|sackloch\w*)\b", re.I),
+    "through": re.compile(r"\b(?:doorlopende(?: gaten)?|through[- ]holes?|trous? (?:débouchants?|traversants?)|"
+                          r"durchgangs(?:loch|löcher)\w*)\b", re.I),
+}
+NEGATED_HOLE = re.compile(r"\b(?:not|sans|geen|ohne|nicht|unsuitable|inadapté)\b", re.I)
+UNCERTAIN_HOLE = re.compile(r"\b(?:or|ou|of|oder|unknown|onbekend|unbekannt|inconnu)\b", re.I)
+SUITABILITY = re.compile(r"\b(?:for|pour|voor|für|suitable|geschikt|convient|geeignet)\b", re.I)
+HOLE_FIELDS = {"hole type", "hole style", "type de trou", "type de trous", "gattype", "type gat", "lochtyp",
+               "bohrungsart"}
+THREAD_FIELDS = {"thread type", "thread standard", "type de filetage", "zvm_type de filetage", "draadsoort",
+                 "type schroefdraad", "schroefdraadtype", "gewindeart", "gewindetyp"}
+DIRECTION_FIELDS = {"cutting direction", "thread direction", "sens du filetage", "sens de coupe", "draadrichting",
+                    "schroefdraadrichting", "schneidrichtung", "gewinderichtung"}
+ROLE_FIELDS = {"kind", "type", "type de produit", "product type", "artikeltype", "artikelsoort", "produktart"}
+YES = {"yes", "ja", "oui", "true", "1"}
+NO = {"no", "nee", "nein", "non", "false", "0"}
+LEFT = re.compile(r"\b(?:left(?:[- ]hand(?:ed)?)?|links(?:gewinde)?|gauche)\b", re.I)
+RIGHT = re.compile(r"\b(?:right(?:[- ]hand(?:ed)?)?|rechts(?:gewinde)?|droite)\b", re.I)
+METRIC = re.compile(r"\bmetri(?:sch\w*|que\w*|c\w*)\b", re.I)
+FINE = re.compile(r"\b(?:mf|metri(?:sch\w*|que\w*|c\w*)\s+(?:fijn|fin\w*|fein\w*)|"
+                  r"metrisches feingewinde)\b", re.I)
+ACRONYMS = {
+    "ba": "ba", "bsc": "bsc (rijwieldraad)", "bsf": "bsf", "bsp": "bsp (gasdraad)",
+    "bspp": "rp (bspp)", "bspt": "bspt (conische gasdraad)", "bsw": "bsw (whitworth)",
+    "npt": "npt", "nptf": "nptf", "nps": "nps", "npsf": "npsf", "npsm": "npsm",
+    "pg": "pg", "unc": "unc", "unef": "unef", "unf": "unf", "vg": "vg (ventielschroefdraad)",
+    "rd": "rd (knokkeldraad)",
+}
+ACRONYM_PATTERN = re.compile(r"\b(?:" + "|".join(ACRONYMS) + r")\b", re.I)
+
+
+def hole_types(value):
+    return {kind for kind, pattern in HOLES.items() if pattern.search(value)}
+
+
+def typed_holes(fields):
+    yes, no = set(), set()
+    for name, value in fields:
+        if name in HOLE_FIELDS:
+            if NEGATED_HOLE.search(value) or UNCERTAIN_HOLE.search(value):
+                return set()
+            yes.update(hole_types(value))
+        elif value in YES | NO and SUITABILITY.search(name):
+            (yes if value in YES else no).update(hole_types(name))
+    return yes if yes.isdisjoint(no) else set()
+
+
+def thread_types(value):
+    found = {ACRONYMS[match.group().lower()] for match in ACRONYM_PATTERN.finditer(value)}
+    if FINE.search(value):
+        found.add("metrisch fijn")
+    elif value == "m" or METRIC.search(value):
+        found.add("metrisch")
+    return found
+
+
+class TypedMachineTap:
+    def __init__(self, catalog):
+        self.guard = ExplicitReview()
+        self.index = defaultdict(set)
+        for leaf in catalog.leaves:
+            label = catalog.nodes[leaf]["nl-NL"]
+            if label.startswith("Machinetap voor "):
+                usage, _, thread = label.partition(", ")
+                if usage.startswith("Machinetap voor blinde en doorlopende "):
+                    holes = frozenset({"blind", "through"})
+                else:
+                    holes = frozenset(hole_types(usage))
+                if holes and thread:
+                    self.index[holes, thread.casefold()].add(leaf)
+
+    def choose(self, product):
+        if product.reason:
+            return None
+        fields = [(normalized_name(name), normalized_name(value))
+                  for name, separator, value in (part.partition(": ") for part in product.evidence.split(" | "))
+                  if separator]
+        sold = [value for name, value in fields if name in TITLE_FIELDS | DESCRIPTION_FIELDS]
+        role_evidence = [*sold, *(value for name, value in fields if name in ROLE_FIELDS)]
+        if (not any(ROLE.search(value) for value in sold)
+                or any(OTHER_ARTICLE.search(value) for value in role_evidence)
+                or self.guard.choose(product)):
+            return None
+        holes = typed_holes(fields)
+        if not holes:
+            return None
+        stated_holes = set().union(*(hole_types(value) for value in sold if not NEGATED_HOLE.search(value)))
+        if stated_holes and stated_holes != holes:
+            return None
+        direction = [value for name, value in fields if name in DIRECTION_FIELDS | THREAD_FIELDS] + sold
+        left, right = (any(pattern.search(value) for value in direction) for pattern in (LEFT, RIGHT))
+        if left and right:
+            return None
+        declared_thread = set().union(*(thread_types(value) for name, value in fields if name in THREAD_FIELDS))
+        sold_thread = set().union(*(thread_types(value) for value in sold))
+        if left:
+            declared_thread = {family + " links" for family in declared_thread}
+            sold_thread = {family + " links" for family in sold_thread}
+        if declared_thread and sold_thread and declared_thread != sold_thread:
+            return None
+        thread = declared_thread or sold_thread
+        if len(thread) != 1:
+            return None
+        options = self.index.get((frozenset(holes), next(iter(thread))), ())
+        return next(iter(options)) if len(options) == 1 else None

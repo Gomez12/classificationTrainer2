@@ -1,0 +1,142 @@
+{
+  "session": "teacher-broad-20261119",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-broad-20261119-67",
+  "round": 67,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 460,
+  "hypothesis": "The catalog tap resolver improves unseen native machine taps while preserving manual sets, combinations and missing-trait review.",
+  "reference": {
+    "release": "v0.4.7-standard-rc.1",
+    "weights": "Pinned LFM3 standard"
+  },
+  "challenger": {
+    "weights": "Unchanged LFM3 fallback",
+    "policy": "Typed machine tap applicability, specified thread family and unique catalog leaf"
+  },
+  "bundle": "v0.4.7-standard-rc.1",
+  "sample_seed": 2026112067,
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline",
+      "trace_scores": true
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "trace_scores": true,
+      "typed_machine_tap": true
+    }
+  },
+  "panels": {
+    "english_tap_native": {
+      "count": 30,
+      "label": "English archive · blinded tap variants and related controls",
+      "native_review": {
+        "file": "english-typed-machine-taps-v1.json",
+        "sha256": "58533c4cc36bf655b59ffbfd82ebe5fca2c652933918a310513e111935ae88a7"
+      }
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d9011850773cc130d4b8e96c5be1491844f1dbb0daf42537172d7ae21d889656",
+    "tools/materialize_stratified_sample.py": "2eb8e2abdc0c773a7e82c5d2ac334a2f34ae2556e49d17970bc7e5dd5fa10a87",
+    "tools/stratified_supplier_trial.py": "37a66ff5930379011fc73d02690c3c44bcfe4a39cf69f2e16e454ca6cff0dfa4",
+    "tools/archive_group_trial.py": "935a155f3bedd37a8c8bab80635bc6c817db5ffaaff19f389a548e4c4711d1f2",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/supplier_annotation_trial.py": "4d41610cd70c1cbf97a833a922e71b26332635d62ca872ca25991671421423ba",
+    "tools/long_trial.py": "2e1eb8ccba5c4e00ea06dab402cfb2c0636547aa574e9e9fd789d49465add6e2",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/retrieval_trial.py": "7e2cb56ea98f878289b56c8f2223254c2a8673575dee46d444e8f123f543c20b",
+    "tools/breadth_trial.py": "17417db9e43dddae29b69f354b2004e019304711b32862d72e1fb47173660eb2",
+    "tools/title_retrieval.py": "362d17b81674d7bab401c7594874a1947367608754176eb16e4669409cfc2d53",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/query_reformulation.py": "eb9dda642fe6cd1a8d998e65b6d1d1fc9d483e214ae30142cd860f6073fd0a11",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44",
+    "tools/permutation_options.py": "cb3d2914dfd71cb5962fff70441925c0efbdd1ffacf54beab2b18fe2fb1bbb50",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/golden_inputs.py": "166992a7e100a1e1694fa9a8d165e42da2339c8e515203b2f0d64b1d3008aa6e",
+    "tools/scoring_trace.py": "ebba8fae1a3bf74643c4f2563c23e77e44b286f8c7cd8c001f5a996a95d8df2d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/direct_title.py": "478d560a51ff3d60ec622059ccf987613b983aea45c15fbe8b66ecfe054fba30",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/build_standard_candidate.py": "02f98d3382173ca51d2737b63f37f97e9acf9324dab8df94e734f05b7552695d",
+    "experiments/candidates/standard-evidence/test_standard_evidence.py": "85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+    "tools/family_search.py": "7c183015ab018513d508101dfca5fccdc0ba236240f6ff765e072764bd3ff162",
+    "tools/adapter_trials.py": "db85ba7b26a5516c65adcb2d3af04ecad1dc30b3a9e0ececfe5f0465363f1fc5",
+    "tools/explicit_review.py": "dbb725355dd26a9f9d555096baffa3090f49dd9a9a993ee6a252889fe9adb99d",
+    "tools/golden_roles_review_variants.py": "bd1e17ec8b2ef68af7703e03c626cb775657e8ead801b7b748f3f8569f81b152",
+    "tools/localized_workwear.py": "0d9d30c37429b94deb9258debbca96e930652e5354ab448877f4e382a67f11f8",
+    "tools/textile_search.py": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+    "tools/build_workwear_candidate.py": "c3bde03abd74759f44c4a21b156d25833e16ec610ba54dfe713ecb0377583ef7",
+    "tools/workwear_confirmation_data.py": "1160bde21577be917a1e5a61bee579826c262b5478e937f21c46b45da70e8d6d",
+    "tools/workwear_corroboration.py": "d32f865915822bb1ab0ca06afdbde301627c34e5e7df03f4cc6208cab0cfc9f6",
+    "tools/cross_field_catalog.py": "885e6406198b17ae4da9c61a3e49232aaf22ae0d1f912e0738c720ab4dd4d823",
+    "tools/freeze_stratified_review.py": "f6798177cb2409387e6284806a2ee746b88300045815f2dcd8fda3d2a16bbba3",
+    "tools/scoped_evidence_options.py": "37336fe5fc78f8635d3d322a054fac6a7d1e43f602b9dbe0f167d9799105b2a1",
+    "tools/variant_role_data.py": "3667f722fd57b12046ebc3c25513e02e460cd066f80a88e02c9e810bbee9e656",
+    "tools/train.py": "a4f665bcd84f8c083f4659789d8832ec453056e32952c1c06d4bf1470b3b48c1",
+    "tools/train_adapter_trial.py": "c18f412866df9b190d92346abc22e17f803d535eca6b7ab86248f23d69270ecf",
+    "tools/gated_adapter_replay_trial.py": "ec017d6223ee73399bcb56bdb903f91dcf6bb8003d424d1129b4e9e1b6a69afd",
+    "tools/typed_standard_gate.py": "b673ad16f4454556868d59a450e52861274b87d04e025acc2cec6e30564c9ac0",
+    "tools/declared_variant.py": "1033ff307154c6d5ec83e3c8b5f675af9286c3a95a9c1d765be4ff8bff2300d9",
+    "tools/deterministic_replay_trial.py": "62ec8c63593c8453636b9d1a22cddfefbb1e4b8d6aea2211ecb5e79b104561c0",
+    "tools/sold_configuration.py": "f114a14e2e802c72a3352503602ee1adf4f8f0bf4b86cb6c2f69f094e22d5a9a",
+    "tools/variant_synthesis_trial.py": "4331e8f4c793fb88a0c80299cdfd5026c4664f512e7e1d45c062ef0172cee8dd",
+    "tools/sold_configuration_data.py": "c186d050e510fcec8a3a4d03d85cea07166c6cebbddb54128a9a04a649ee51ac",
+    "tools/catalog_breadth_data.py": "384a7c8f8e5ffa1c86281f3a0e1515222e98746ea1b5a44c4e74cbd5f9fb688f",
+    "tools/freeze_sold_role_data.py": "f43c52f335f7bf7596620ed5746ef7e069b7bf8e191bceab123297fca2853dbc",
+    "experiments/candidates/sold-role-expansion-v1.tsv": "e4dd2c8972e9e1ebce86fe826b69c360ff7006b7c43762e8f7cbd4388072cb36",
+    "experiments/candidates/supplied-role/compare-v1.md": "3e4b0191bad0646d0dfe398d5c87fae4d726ef47838419c83278c71ec9387d3e",
+    "tools/entailment_data_trial.py": "c1409f8dbe8a9eec08169b1d5aec4586ef29aecd4c9569a03898796ab4ce6621",
+    "datasets/syntheticdata/candidate-entailment-v1-train-audit1.jsonl": "7cd2ea3205e87661084f0837bf764c530cf43cd8c4161cca15a094e8edea0113",
+    "datasets/syntheticdata/candidate-entailment-v1-train-audit1.manifest.json": "fc2a830d7a5cff9f3763a2cc13725a22b4d708efdf73bd1388fb4e6d13759178",
+    "tools/binary_support_trial.py": "75d222d7dec961339101464a38093063fe569d56f79a494a45287524d2a81190",
+    "tools/binary_support_replay.py": "0238e02363f618a10101f7bdb73b6606b8e48483203c2c823083e43c4da30184",
+    "tools/powered_catalog.py": "54023541338d1920c101e740e3f857607981bf3bb2f0fdccfcff7e8645351aeb",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/train_retrieval_adapter.py": "dcda7c0327ef2256937964880526aca4f300884f13e7883e361dabbbbdd7181c",
+    "tools/embedding_trial.py": "36c2f9354b1354c6b501e30473236197cab2897085cb4517be65504f055652f1",
+    "tools/contrastive_retrieval_trial.py": "811d47701fe5ed873dd3b6fa94e544235eea25bb6cfe406d6bdb9986b43d5929",
+    "tools/structured_standard.py": "383d8576c6556fc3a5c86835a1d41b84b83a9ddd0e13355a514dac5874e9ac1b",
+    "tools/sample_variant_eligibility.py": "a7692397a1cf5d7cd095ef42acb60f9a0db44e151efb0ccd3f19b724248ae989",
+    "tools/cross_source_sample_trial.py": "e959a72dbb3494250f95279a6646de27115d75f9dae934cc74408451654881e2",
+    "tools/typed_machine_tap.py": "b5b7339c1b224c519a4ca8379d69a16fdacc5a23275ba8a6438ff9f5b20a7ff7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-broad-20261119/spec-67.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1351137.629145"
+  ],
+  "session_id": "teacher-broad-20261119",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "run_limit_seconds": 460,
+  "started_at": "2026-11-20T04:59:46.914318+00:00",
+  "status": "completed",
+  "elapsed_seconds": 90.833,
+  "reviews": [],
+  "wall_deadline": "2026-11-20T05:07:26.904273+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-20T05:01:17.758364+00:00"
+}

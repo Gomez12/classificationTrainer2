@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from importlib import import_module
 from pathlib import Path
+import re
 from resource import RUSAGE_SELF, getrusage
 import sys
 from time import monotonic
@@ -19,7 +20,14 @@ from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+from product_names import named_fields
 from structured_standard import DRIVE_FIELDS, HEAD_FIELDS, MATERIAL_FIELDS, NORM_FIELDS, StructuredStandard, field_key
+from typed_machine_tap import TypedMachineTap
+
+
+TAP_FAMILY = re.compile(r"\b(?:machinetap\w*|boortap\w*|handtap\w*|machine[- ]taps?|"
+                        r"hand[- ]taps?|combi[- ]taps?|tap (?:set|holder)|gewindebohrer\w*|"
+                        r"tarauds?)\b", re.I)
 
 
 def choose_examples(buckets, quota):
@@ -41,9 +49,15 @@ def standard_fields_present(evidence):
     return bool(keys & NORM_FIELDS and keys & (MATERIAL_FIELDS | DRIVE_FIELDS | HEAD_FIELDS))
 
 
+def tap_title_present(evidence):
+    titles, descriptions = named_fields(evidence)
+    return any(TAP_FAMILY.search(value) for value in titles | descriptions)
+
+
 SAMPLERS = {
     "declared_variant": (DeclaredVariant, variant_fields_present),
     "structured_standard": (StructuredStandard, standard_fields_present),
+    "typed_machine_tap": (TypedMachineTap, tap_title_present),
 }
 
 

@@ -1,0 +1,251 @@
+{
+  "id": "v0.4.9-typed-standard-rc.1",
+  "status": "experimental_typed_fastener_scope_verified",
+  "production_approved": false,
+  "decision": "Retain the sealed package for scoped DIN and ISO fastener experiments. The recorded experimental default remains in service.",
+  "manifest_sha256": "54e9eff34b9bf265b82e2263ff162f0623999685059e957abb11fbf0418376f1",
+  "artifact_path": ".artifacts/releases/product-classification/v0.4.9-typed-standard-rc.1",
+  "builder": "tools/build_typed_standard_candidate.py",
+  "builder_commit": "8f3a0dd",
+  "base_release": "v0.4.7-standard-rc.1",
+  "base_manifest_sha256": "af1488416a08b4a7daed63768906f832b9967f0a750fde8034925dd9056c2f72",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "evaluation": "experiments/evaluations/teacher-broad-20261119.json",
+  "runs": [
+    "teacher-broad-20261119-59",
+    "teacher-broad-20261119-60",
+    "teacher-broad-20261119-61",
+    "teacher-broad-20261119-62",
+    "teacher-broad-20261119-63",
+    "teacher-broad-20261119-64"
+  ],
+  "portable_tests": {
+    "passed": 27
+  },
+  "independent_cli_smoke": {
+    "verified_at": "2026-11-20T04:54:17.611860+00:00",
+    "passed": true,
+    "device": "mps",
+    "release_id": "v0.4.9-typed-standard-rc.1",
+    "input_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+    "output_sha256": "6d481710981a95b4145a02fdafc5b180b8dabc719517bac7dfdae8af9a7f1679",
+    "schemas_validated": 4,
+    "outcomes": [
+      "needs_review",
+      "classified",
+      "needs_review",
+      "invalid_input"
+    ],
+    "source_location_preserved": true
+  },
+  "paired_package_records": 207,
+  "paired_runtime_seconds": 518.525,
+  "paired_quality": {
+    "french_typed_standard": {
+      "reference": {
+        "cases": 27,
+        "classified": 18,
+        "eligible": 27,
+        "eligible_classified": 18,
+        "correct": 2,
+        "shortlist_hits": 14,
+        "level1_correct": 17,
+        "level2_correct": 15,
+        "level3_correct": 10,
+        "needs_review": 9,
+        "group_weighted_exact": 0.06349206349206349
+      },
+      "challenger": {
+        "cases": 27,
+        "classified": 23,
+        "eligible": 27,
+        "eligible_classified": 23,
+        "correct": 17,
+        "shortlist_hits": 22,
+        "level1_correct": 22,
+        "level2_correct": 21,
+        "level3_correct": 20,
+        "needs_review": 4,
+        "group_weighted_exact": 0.5238095238095238
+      }
+    },
+    "asf_typed_standard": {
+      "reference": {
+        "cases": 22,
+        "needs_review": 16,
+        "eligible": 22,
+        "eligible_classified": 6,
+        "correct": 4,
+        "shortlist_hits": 16,
+        "level1_correct": 6,
+        "level2_correct": 6,
+        "level3_correct": 5,
+        "classified": 6,
+        "group_weighted_exact": 0.18181818181818182
+      },
+      "challenger": {
+        "cases": 22,
+        "classified": 17,
+        "eligible": 22,
+        "eligible_classified": 17,
+        "correct": 17,
+        "shortlist_hits": 19,
+        "level1_correct": 17,
+        "level2_correct": 17,
+        "level3_correct": 17,
+        "needs_review": 5,
+        "group_weighted_exact": 0.7727272727272727
+      }
+    },
+    "bar_standard_controls": {
+      "reference": {
+        "cases": 8,
+        "needs_review": 3,
+        "eligible": 8,
+        "eligible_classified": 5,
+        "correct": 5,
+        "shortlist_hits": 5,
+        "level1_correct": 5,
+        "level2_correct": 5,
+        "level3_correct": 5,
+        "classified": 5,
+        "group_weighted_exact": 0.5714285714285714
+      },
+      "challenger": {
+        "cases": 8,
+        "needs_review": 3,
+        "eligible": 8,
+        "eligible_classified": 5,
+        "correct": 5,
+        "shortlist_hits": 5,
+        "level1_correct": 5,
+        "level2_correct": 5,
+        "level3_correct": 5,
+        "classified": 5,
+        "group_weighted_exact": 0.5714285714285714
+      }
+    },
+    "english_standard_controls": {
+      "reference": {
+        "cases": 8,
+        "classified": 5,
+        "eligible": 8,
+        "eligible_classified": 5,
+        "correct": 0,
+        "shortlist_hits": 5,
+        "level1_correct": 5,
+        "level2_correct": 5,
+        "level3_correct": 4,
+        "needs_review": 3,
+        "group_weighted_exact": 0.0
+      },
+      "challenger": {
+        "cases": 8,
+        "classified": 5,
+        "eligible": 8,
+        "eligible_classified": 5,
+        "correct": 0,
+        "shortlist_hits": 5,
+        "level1_correct": 5,
+        "level2_correct": 5,
+        "level3_correct": 4,
+        "needs_review": 3,
+        "group_weighted_exact": 0.0
+      }
+    },
+    "standard_synthetic_regression": {
+      "reference": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "needs_review": 4,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.9583333333333334
+      },
+      "challenger": {
+        "cases": 36,
+        "classified": 32,
+        "eligible": 24,
+        "eligible_classified": 23,
+        "correct": 23,
+        "shortlist_hits": 24,
+        "level1_correct": 23,
+        "level2_correct": 23,
+        "level3_correct": 23,
+        "needs_review": 4,
+        "ambiguous": 12,
+        "appropriate_abstentions": 3,
+        "group_weighted_exact": 0.9583333333333334
+      }
+    },
+    "variant_roles_confirmation": {
+      "reference": {
+        "cases": 103,
+        "classified": 60,
+        "eligible": 72,
+        "eligible_classified": 50,
+        "correct": 44,
+        "shortlist_hits": 69,
+        "level1_correct": 49,
+        "level2_correct": 49,
+        "level3_correct": 49,
+        "needs_review": 43,
+        "ambiguous": 31,
+        "appropriate_abstentions": 21,
+        "group_weighted_exact": 0.6111111111111112
+      },
+      "challenger": {
+        "cases": 103,
+        "classified": 60,
+        "eligible": 72,
+        "eligible_classified": 50,
+        "correct": 44,
+        "shortlist_hits": 69,
+        "level1_correct": 49,
+        "level2_correct": 49,
+        "level3_correct": 49,
+        "needs_review": 43,
+        "ambiguous": 31,
+        "appropriate_abstentions": 21,
+        "group_weighted_exact": 0.6111111111111112
+      }
+    }
+  },
+  "limitations": [
+    "Source samples were targeted and provisional. Results do not estimate export-wide accuracy.",
+    "The reported 1.15% French applicability estimate used the earlier R59 resolver.",
+    "The base fallback still misses the reviewed English cutting tools and appropriately rejects only three of twelve synthetic standard conflicts.",
+    "The broad release gate, protected real-world evaluation, and host TUI testing were not executed for this release."
+  ]
+}

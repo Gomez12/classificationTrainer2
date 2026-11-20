@@ -41,6 +41,7 @@ from standard_evidence import StandardEvidence
 from structured_standard import StructuredStandard
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
+from typed_machine_tap import TypedMachineTap
 from workwear_corroboration import ConfirmedWorkwear
 
 
@@ -48,7 +49,8 @@ RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEviden
                   "standard_evidence": StandardEvidence, "standard_conflict_evidence": StandardConflictEvidence,
                   "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear,
                   "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
-                  "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard}
+                  "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard,
+                  "typed_machine_tap": TypedMachineTap}
 
 
 class FuzzyReserve:
@@ -226,6 +228,9 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("structured_standard"):
         required.update(("tools/structured_standard.py", "tools/standard_evidence.py", "tools/technical_retrieval.py",
                          "tools/typed_standard_gate.py", "tools/explicit_review.py", "tools/breadth_trial.py"))
+    if policy.get("typed_machine_tap"):
+        required.update(("tools/typed_machine_tap.py", "tools/explicit_review.py", "tools/product_names.py",
+                         "tools/breadth_trial.py"))
     if policy.get("standard_conflict_evidence"):
         required.update(("tools/standard_evidence.py", "tools/standard_conflict_evidence.py",
                          "tools/technical_retrieval.py", "tools/breadth_trial.py"))
