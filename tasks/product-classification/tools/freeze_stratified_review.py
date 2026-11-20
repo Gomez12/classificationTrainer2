@@ -33,10 +33,11 @@ def main():
     snapshot = read_json(snapshot_path)
     if args.source and snapshot["source"] != args.source:
         raise ValueError("The selected snapshot belongs to another source")
-    release = identifier(snapshot["normalized_with_release"])
+    release = identifier(snapshot.get("normalized_with_release") or run["reference"]["release"])
     bundle = ROOT / ".artifacts/releases/product-classification" / release
     manifest = verify(bundle)
-    if digest(bundle / "manifest.json") != snapshot["manifest_sha256"]:
+    snapshot_manifest = snapshot.get("manifest_sha256") or snapshot["parser_manifest_sha256"]
+    if digest(bundle / "manifest.json") != snapshot_manifest:
         raise ValueError("The sealed source runtime has changed")
     catalog_file = bundle / manifest["catalog"]["path"]
     catalog = Catalog(catalog_file)
@@ -68,15 +69,27 @@ def main():
             "evaluation_group": sha256(f"{snapshot['source']}/{cluster}".encode()).hexdigest(),
             "family_seen_in_prior_data": family in prior if family else None,
         }
+    selection = snapshot.get("selection") or {
+        "candidate_codes_masked": all(row.get("source_label") == "masked" for row in snapshot["articles"]),
+        "method": "Source group sample stratified by normalized article descriptions and properties",
+        "seed": snapshot["retrieval_seed"],
+    }
+    source_records = snapshot.get("source_counts") or progress["source_profile"][snapshot["source"]]
+    if "normalized_with_release" not in snapshot:
+        derived = snapshot_path.with_name(f"{review_id}-native-snapshot.json")
+        write_json(derived, {**snapshot, "normalized_with_release": release, "manifest_sha256": snapshot_manifest,
+                             "source_counts": source_records, "selection": selection,
+                             "derived_from": {"path": descriptor["path"], "sha256": descriptor["sha256"]}})
+        descriptor = {**descriptor, "path": derived.relative_to(ROOT).as_posix(), "sha256": digest(derived)}
     sampling_basis = ("Predicted catalog codes were masked during reference labeling."
-                      if snapshot["selection"].get("candidate_codes_masked")
+                      if selection.get("candidate_codes_masked")
                       else "Supplier annotations were used only for sampling strata.")
     review = {
         "id": review_id, "split": "teacher_native_review", "status": "provisional",
         "source_name": snapshot["source"], "source_sha256": snapshot["source_sha256"],
-        "source_records": snapshot["source_counts"]["articles"], "normalized_with_release": snapshot["normalized_with_release"],
+        "source_records": source_records["articles"], "normalized_with_release": release,
         "catalog_version": catalog.version, "catalog_sha256": digest(catalog_file), "snapshot": descriptor,
-        "selection": snapshot["selection"], "origin_session": session, "origin_round": args.round,
+        "selection": selection, "origin_session": session, "origin_round": args.round,
         "label_basis": "Teacher review of the article evidence and official multilingual catalog, before model evaluation. "
                        + sampling_basis,
         "records": records,

@@ -50,6 +50,7 @@ from title_trial import predicted, quality
 from typed_machine_tap import TypedMachineTap
 from unresolved_supply_review import UnresolvedSupplyReview
 from workwear_corroboration import ConfirmedWorkwear
+from xml_context_options import XMLContextOptions
 
 
 RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEvidence,
@@ -270,6 +271,9 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("unresolved_supply_review"):
         required.update(("tools/unresolved_supply_review.py", "tools/article_field_retrieval.py",
                          "tools/product_names.py", "tools/explicit_review.py", "tools/breadth_trial.py"))
+    if policy.get("xml_context_options"):
+        required.update(("tools/xml_context_options.py", "tools/xml_context_evidence.py",
+                         "tools/product_names.py", "tools/breadth_trial.py"))
     if policy.get("compact_options"):
         required.update(("tools/semantic_options.py", "tools/breadth_trial.py"))
     if policy.get("permutation_options"):
@@ -424,6 +428,10 @@ def main():
             if name in model_views:
                 raise ValueError("Numeric identifiers require the original shortlist presentation")
             model_views[name] = NumericOptions(base_model)
+        if arm.get("xml_context_options"):
+            if name in model_views:
+                raise ValueError("XML context filtering requires the original shortlist presentation")
+            model_views[name] = XMLContextOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -510,6 +518,8 @@ def main():
                         engine = engines[method]
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
+                        if isinstance(engine.model, XMLContextOptions):
+                            engine.model.prepare(product)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
@@ -529,6 +539,8 @@ def main():
                             info["article_context_filtered"] = engine.model.applied
                         if isinstance(engine.model, NumericOptions) and info["model_seconds"] is not None:
                             info["numeric_scores"] = engine.model.last
+                        if isinstance(engine.model, XMLContextOptions) and info["model_seconds"] is not None:
+                            info["xml_context_filtered"] = engine.model.applied
                         if isinstance(engine.search, FamilySearch):
                             info["family_search"] = engine.search.last
                         if (result["ProductId"], result["Source"]["Locator"], result["ReleaseVersion"]) != (
@@ -580,6 +592,7 @@ def main():
                         "second_stage": info.get("second_stage"),
                         "article_context_filtered": info.get("article_context_filtered"),
                         "numeric_scores": info.get("numeric_scores"),
+                        "xml_context_filtered": info.get("xml_context_filtered"),
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
                         "recorded_reference": saved is not None,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},

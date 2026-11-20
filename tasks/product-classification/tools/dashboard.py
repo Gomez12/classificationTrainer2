@@ -458,6 +458,13 @@ def matched_native_evidence(comparison):
         + scroll_table(("Panel", "Articles", *labels), breakdown) + "</details>"
         if breakdown else ""
     )
+    groups = ""
+    if "group_weighted_exact" in comparison:
+        rates = comparison["group_weighted_exact"]
+        groups = (f"<p class='scope'>{comparison['sources']:,} exports and "
+                  f"{comparison['evaluation_groups']:,} evaluation groups. Group-weighted exact level-4 "
+                  f"matched {rates['reference']:.1%} and {rates['challenger']:.1%} across "
+                  f"{comparison['eligible_evaluation_groups']:,} provisionally labeled groups.</p>")
     return (
         chart
         + scroll_table(("Measure", *labels), [
@@ -472,7 +479,7 @@ def matched_native_evidence(comparison):
         f"Exact results use {eligible:,} provisional Teacher references and exclude "
         f"{candidate['unresolved']:,} unresolved references. "
         "The sample measures these releases on the reviewed articles.</p>"
-        + details
+        + groups + details
     )
 
 
