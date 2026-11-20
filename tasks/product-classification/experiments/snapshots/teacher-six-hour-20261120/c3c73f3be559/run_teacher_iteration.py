@@ -1,0 +1,98 @@
+"""Run the one experiment specified by the active Teacher and stop at its review checkpoint."""
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from time import monotonic
+
+from long_trial import BUNDLE, ROOT, TASK, page
+from framework.experiments.runner import now, run
+from framework.methodology.state import digest, identifier, read_json, write_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("configuration", type=Path)
+    args = parser.parse_args()
+    config = read_json(args.configuration)
+    session_id = identifier(config["session"])
+    index = config["round"]
+    folder = ROOT / ".artifacts" / session_id
+    progress_path = folder / "progress.json"
+    progress = read_json(progress_path)
+    if progress.get("mode") != "teacher_review":
+        raise ValueError("Expected a Teacher-reviewed session")
+    if index != len(progress["rounds"]) + 1:
+        raise ValueError("Configuration is out of sequence")
+    if progress["rounds"] and not progress["rounds"][-1].get("teacher_review"):
+        raise ValueError("Complete the previous Teacher review before starting this run")
+    budget = progress["budget_seconds"]
+    session_end = datetime.fromisoformat(progress["scheduled_end"])
+    run_limit = config.get("max_run_seconds", 895)
+    if type(run_limit) is not int or not 60 <= run_limit <= 895:
+        raise ValueError("A bounded experiment must allow between 60 and 895 seconds")
+    available = (session_end - datetime.now(timezone.utc)).total_seconds()
+    if available < run_limit + 5:
+        raise TimeoutError("The requested interval exceeds the remaining session time")
+    archive = TASK / "experiments/sessions" / f"{session_id}-start.json"
+    prepared = read_json(archive)
+    for name, checksum in prepared["frozen_inputs"].items():
+        if digest(ROOT / name) != checksum:
+            raise ValueError(f"Frozen comparison input changed: {name}")
+
+    reference = read_json(BUNDLE / "model/reference.json")
+    spec_path = folder / f"spec-{index:02}.json"
+    wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=run_limit))
+    write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
+    worker = config.get("worker", "long_trial.py")
+    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py",
+                      "native_coverage_trial.py", "archive_trial.py", "breadth_trial.py",
+                      "native_ingestion_trial.py", "integrated_trial.py", "retrieval_trial.py", "batch_trial.py",
+                      "machine_bundle_trial.py", "resolver_profile_trial.py", "archive_group_trial.py",
+                      "embedding_trial.py", "supplier_annotation_trial.py", "review_replay_trial.py",
+                      "cross_source_sample_trial.py", "stratified_supplier_trial.py",
+                      "materialize_stratified_sample.py", "variant_synthesis_trial.py",
+                      "gated_adapter_replay_trial.py", "deterministic_replay_trial.py",
+                      "sample_variant_eligibility.py", "entailment_data_trial.py", "binary_support_trial.py",
+                      "binary_support_replay.py", "contrastive_retrieval_trial.py", "archive_normalization_trial.py",
+                      "tabular_archive_sampling_trial.py", "score_diagnostics_trial.py", "choice_prior_trial.py",
+                      "xml_context_inventory_trial.py"}:
+        raise ValueError(f"Unknown Teacher experiment worker: {worker}")
+    command = ["{python}", "-B", f"tools/{worker}", "--spec", str(spec_path),
+               "--model-dir", "{root}/" + reference["download_path"], "--deadline", str(monotonic() + run_limit)]
+    report_path = TASK / "deliverables/CurrentState" / f"session-{session_id}.html"
+    progress.update(status="running", phase=f"Run {index} · {config['hypothesis']}", updated_at=now())
+    write_json(progress_path, progress)
+    page(report_path, progress)
+    result = None
+    try:
+        result = run(TASK, {**config, "command": command}, session_id, budget_seconds=budget,
+                     authorized_budget_seconds=prepared["authorized_budget_seconds"], run_limit_seconds=run_limit,
+                     wall_deadline=wall_deadline)
+    finally:
+        snapshot = folder / f"result-{index:02}.json"
+        measured = read_json(snapshot) if snapshot.exists() else {
+            "round": index, "hypothesis": config["hypothesis"], "metrics": {}, "status": "unmeasured",
+        }
+        if result is None:
+            journal = TASK / "experiments/runs" / f"{config['id']}.json"
+            result = read_json(journal) if journal.exists() else {}
+        if measured["status"] == "running" and result.get("status") != "completed":
+            measured["status"] = "interrupted"
+        measured.update(
+            reference=config["reference"], challenger=config["challenger"], synthetic=config["synthetic"],
+            audit=config["audit"], runtime_seconds=result.get("elapsed_seconds", 0),
+            journal_status=result.get("status", "unmeasured"),
+        )
+        diagnostics = folder / f"diagnostics-{index:02}.jsonl"
+        if diagnostics.exists():
+            measured["diagnostics"] = {"path": diagnostics.relative_to(ROOT).as_posix(), "sha256": digest(diagnostics)}
+        progress["rounds"].append(measured)
+        progress.update(status="awaiting_teacher_review", phase=f"Run {index} is ready for Teacher review", updated_at=now())
+        write_json(progress_path, progress)
+        page(report_path, progress)
+    print(f"Run {index} finished. Teacher review required.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

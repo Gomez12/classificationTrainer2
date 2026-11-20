@@ -509,7 +509,7 @@
     "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
     "paired_cutting_package_records": 274,
     "reference_candidate": "v0.4.7-standard-rc.1",
-    "recommended_experimental_candidate": "v0.4.2-supplier-rc.1",
+    "recommended_experimental_candidate": "v0.4.19-xml-standard-review-rc.1",
     "source_files": 9,
     "source_articles": 3129680,
     "synthetic_variant_training_records": 387,
@@ -519,7 +519,7 @@
     "trained_candidate_support_checkpoint": "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
     "trained_contrastive_retrieval_checkpoint": "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-broad-20261119/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-six-hour-20261120/manifest.json",
     "broad_exact": {
       "reference_correct": 22,
       "candidate_correct": 35,
@@ -549,7 +549,14 @@
         28
       ]
     },
-    "latest_native_candidate": "v0.4.19-xml-standard-review-rc.1"
+    "latest_native_candidate": "v0.4.19-xml-standard-review-rc.1",
+    "xml_group_variant_applicability": {
+      "release": "v0.4.21-xml-group-lead-rc.1",
+      "source_records": 1651341,
+      "xml_sources": 6,
+      "ranking_changes": 0,
+      "source_run": "teacher-six-hour-20261120-52"
+    }
   },
   "pareto_confirmation": [
     {
@@ -884,6 +891,30 @@
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_xml_standard_review_candidate.py",
       "builder_commit": "15bc790"
+    },
+    "v0.4.20-xml-group-variant-rc.1": {
+      "release_id": "v0.4.20-xml-group-variant-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.20-xml-group-variant-rc.1",
+      "manifest_sha256": "4ab1cdb578615b42e200a527182b3d25a92fb3e1a90c1e677810fb6ebda495d1",
+      "release_decision": "experiments/release-decisions/v0.4.20-xml-group-variant-rc.1.json",
+      "status": "experimental_superseded_in_group_scope",
+      "production_approved": false,
+      "portable_tests": "57 passed",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_xml_group_variant_candidate.py",
+      "builder_commit": "74a0e21"
+    },
+    "v0.4.21-xml-group-lead-rc.1": {
+      "release_id": "v0.4.21-xml-group-lead-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.21-xml-group-lead-rc.1",
+      "manifest_sha256": "c1a9a12e383f2d2245e3a1c6c1f40625019bd9bbac00ef14822bee108e6fcb19",
+      "release_decision": "experiments/release-decisions/v0.4.21-xml-group-lead-rc.1.json",
+      "status": "experimental_frozen_synthetic_gain",
+      "production_approved": false,
+      "portable_tests": "58 passed",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_xml_group_lead_candidate.py",
+      "builder_commit": "74a0e21"
     }
   },
   "retained_experiment": {
@@ -906,7 +937,7 @@
     "confirmation_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "bundle": "v0.4.0-catalog-rc.1"
   },
-  "recommended_experimental_candidate": "v0.4.2-supplier-rc.1",
+  "recommended_experimental_candidate": "v0.4.19-xml-standard-review-rc.1",
   "native_teacher_review": {
     "id": "maintenance-native-review-v1",
     "reference": "experiments/candidates/native/maintenance-review-v1.json",
@@ -1353,7 +1384,8 @@
     "evaluation": "experiments/evaluations/teacher-six-hour-20261120.json",
     "budget_seconds": 21600,
     "scheduled_end": "2026-11-20T14:33:09.084087+00:00",
-    "reviewed_runs": 49
+    "reviewed_runs": 55
   },
-  "latest_article_context_candidate": "v0.4.17-article-context-rc.1"
+  "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
+  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1"
 }
