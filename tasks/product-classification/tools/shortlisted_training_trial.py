@@ -42,14 +42,15 @@ def with_format(row):
             "input": {**product, "name": product["Name"], "description": product["Description"], "attributes": {}}}
 
 
-def select_groups(rows, quotas):
+def select_groups(rows, quotas, *, stratify_languages=False):
     chosen, consumed, keys = [], set(), set()
     for kind, quota in quotas.items():
         per_branch = defaultdict(list)
         for row in rows:
             if row["selection_scope"] == kind:
                 branch = (family(row) or "unclassified").split("/", 1)[0]
-                per_branch[branch].append(row)
+                locale = row["language"].split("-", 1)[0] if stratify_languages else ""
+                per_branch[branch, locale].append(row)
         counts = Counter()
         while sum(counts.values()) < quota and per_branch:
             for branch in list(per_branch):
@@ -69,6 +70,22 @@ def select_groups(rows, quotas):
                 if sum(counts.values()) == quota:
                     break
     return chosen
+
+
+def checked_parents(controls):
+    supplied = controls.get("parents") or {controls["parent"]: controls["parent_sha256"]}
+    sources, rows = {}, {}
+    for name, fingerprint in supplied.items():
+        source = TASK / "datasets/syntheticdata" / (identifier(name) + ".jsonl")
+        if digest(source) != fingerprint:
+            raise ValueError("A source corpus fingerprint changed")
+        sources[source.relative_to(TASK).as_posix()] = fingerprint
+        for row in read_jsonl(source):
+            earlier = rows.get(row["id"])
+            if earlier and (earlier["expected"], earlier["input"]) != (row["expected"], row["input"]):
+                raise ValueError("Training corpora reuse an article ID with different evidence")
+            rows.setdefault(row["id"], row)
+    return sources, list(rows.values())
 
 
 def main():
@@ -101,9 +118,7 @@ def main():
 
     publish("Checking the sealed parser and evaluation exclusions", True)
     controls = spec["training_selection"]
-    source = TASK / "datasets/syntheticdata" / (identifier(controls["parent"]) + ".jsonl")
-    if digest(source) != controls["parent_sha256"]:
-        raise ValueError("The source corpus fingerprint changed")
+    sources, parent = checked_parents(controls)
     held = []
     for relative, fingerprint in controls["evaluations"].items():
         path = (TASK / relative).resolve()
@@ -112,7 +127,6 @@ def main():
         held.extend(read_json(path)["records"].values() if path.suffix == ".json" else read_jsonl(path))
     reserved_families = {entry for row in held if (entry := family(row))}
     reserved_keys = {key for row in held for key in row_keys(row)}
-    parent = read_jsonl(source)
     usable = [with_format(row) for row in parent
               if row["label_status"] == "synthetic" and family(row) not in reserved_families
               and not reserved_keys.intersection(row_keys(row))]
@@ -147,18 +161,26 @@ def main():
         if len(ranked) >= 2 and (expected is None or expected in ranked):
             positive = "authored_positive" if row.get("source_profile") == AUTHOR else "catalog_positive"
             scope = positive if expected else "insufficient"
+            if expected and "hard_positive" in controls["quotas"]:
+                practical_competitors = sum(leaf.rsplit("/", 1)[0] == expected.rsplit("/", 1)[0] for leaf in ranked)
+                if ranked.index(expected) >= 2 or practical_competitors >= 3:
+                    scope = "hard_positive"
             supported.append({**row, "selection_scope": scope})
             counts[scope] += 1
             if expected and ranked.index(expected) >= 4:
                 counts["positive_in_tail"] += 1
         publish(f"Auditing original candidate availability · {counts['parsed']}/{len(usable)}")
-    chosen = select_groups(supported, controls["quotas"])
+    chosen = select_groups(supported, controls["quotas"], stratify_languages=controls.get("stratify_languages", False))
     validate_split_groups({"train": chosen, "evaluation": held}, row_keys)
     families = {entry for row in chosen if (entry := family(row))}
     if families & reserved_families:
         raise ValueError("Selected training cases overlap an evaluation family")
     selected = Counter(row["selection_scope"] for row in chosen)
-    complete = all(selected[kind] == target for kind, target in controls["quotas"].items())
+    quotas_reached = all(selected[kind] == target for kind, target in controls["quotas"].items())
+    minimums = controls.get("minimums")
+    complete = (quotas_reached if minimums is None else
+                len(chosen) >= minimums["records"] and
+                all(selected[kind] >= count for kind, count in minimums["scopes"].items()))
     inventory = {
         "records": len(chosen), "positives": sum(row["expected"] is not None for row in chosen),
         "groups": len({row["group"] for row in chosen}), "families": len(families),
@@ -167,6 +189,8 @@ def main():
         "formats": dict(Counter(row["format"] for row in chosen)),
         "languages": dict(Counter(row["language"] for row in chosen)),
         "selected": dict(selected), "source_audit": dict(counts),
+        "quota_targets_reached": quotas_reached,
+        "authored_records": sum(row.get("source_profile") == AUTHOR for row in chosen),
         "excluded_evaluation_families": len(reserved_families), "excluded_parent_records": len(parent) - len(usable),
     }
     if complete:
@@ -176,10 +200,14 @@ def main():
             for row in chosen:
                 output.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
         metadata = path.with_suffix(".manifest.json")
+        origins = {"parents": sources}
+        if len(sources) == 1:
+            (name, fingerprint), = sources.items()
+            origins.update(parent=name, parent_sha256=fingerprint)
         write_json(metadata, {
             **inventory, "dataset_id": name, "split": "train", "version": "1.0.0", "sha256": digest(path),
             "catalog_version": classifier.catalog.version, "catalog_sha256": manifest["catalog"]["sha256"],
-            "parent": source.relative_to(TASK).as_posix(), "parent_sha256": controls["parent_sha256"],
+            **origins,
             "origin_session": spec["session"], "origin_round": number, "seed": spec["sample_seed"],
             "parser_manifest_sha256": spec["reference"]["manifest_sha256"],
             "description": "Audited synthetic records with supported or genuinely insufficient option sets.",

@@ -1,0 +1,54 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-08",
+  "round": 8,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 1795,
+  "sample_seed": 2026112208,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "hypothesis": "A wider curriculum with near-neighbor negatives and additional training exposure improves exact candidate discrimination over the previous 120-update adaptation.",
+  "challenger": {
+    "adaptation": "LoRA rank 8 on the final-layer q/v projections, with more independent hard groups and authored-text weighting."
+  },
+  "training": {
+    "dataset": "shortlisted-choice-v2-train.jsonl",
+    "sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_xml",
+    "steps": 960,
+    "seed": 2026112208,
+    "learning_rate": 5e-05,
+    "natural_every": 4
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f2979d92a5bbddcfe2982d051f96d427e36debdb7001139ce2a20513ff0b15b2",
+    "tools/train_adapter_trial.py": "12e12d71ccf9d25b9376417437ab557606577cc625ac43ad3db9d8421f1d23f8",
+    "tools/train.py": "93b9aa7dc20c7cb5821bbc2ea902f7170277055005e506e95cfb0c9a730eb1e9",
+    "tools/shortlisted_training_trial.py": "2310f9694f3f35b5eecdfde3eb6f42c6d8e69584f4feabdd17415186d1f75282",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/long_trial.py": "b048efe58a03091a0b8ee0fc4fc851739e479011a1a4a78b12075ed2b0b96b02",
+    "tools/title_retrieval.py": "dc04a97033106161f0e421c1988c44bb290ce512bfe15f6ac80e5094038cbf86",
+    "tools/catalog_language.py": "0341c6d265e6ae23ef2eafcf83cba62bc65dc79e070c00d376aff23e7a945bd1",
+    "tools/xml_intro_phrase_search.py": "6af31239cce1c22905b56e7a10f51e723824dd8fae39018125840b149970c6b8",
+    "datasets/syntheticdata/shortlisted-choice-v2-train.jsonl": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
+    "datasets/syntheticdata/shortlisted-choice-v2-train.manifest.json": "d54bf460e66d800ee2c5279fb036f129ece6ab4c0d6e53884f9fe58bea3e0584"
+  }
+}
