@@ -19,6 +19,7 @@ from framework.methodology.state import ROOT, digest, identifier, read_json, wri
 from framework.release_management.releases import verify
 from long_trial import TASK, page
 from title_trial import predicted, quality
+from unresolved_variant_review import UnresolvedVariantReview
 
 
 def main():
@@ -50,13 +51,18 @@ def main():
     bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(bundle)
     bundle_hash = digest(bundle / "manifest.json")
+    expected_bundle = spec.get("reference", {}).get("manifest_sha256")
+    if expected_bundle and bundle_hash != expected_bundle:
+        raise ValueError("The deterministic replay package changed")
     package = "deterministic_replay_runtime"
     file_reader = reader(bundle, package)
     classifier = import_module(f"{package}.classifier").Classifier(bundle)
     resolver_name = spec["resolver"]
     if resolver_name == "standard_conflict_evidence":
         raise ValueError("Use a catalog resolver or the explicit review guard")
-    resolver = RESOLVER_TYPES[resolver_name](classifier.catalog)
+    resolver_types = {**RESOLVER_TYPES, "unresolved_variant_review": lambda _: UnresolvedVariantReview()}
+    resolver = resolver_types[resolver_name](classifier.catalog)
+    review_resolver = resolver_name in {"explicit_review", "unresolved_variant_review"}
     current["standalone_bundle"] = {"release_id": manifest["release_id"], "path": bundle.relative_to(ROOT).as_posix(),
                                     "manifest_sha256": bundle_hash}
     complete = True
@@ -67,8 +73,11 @@ def main():
             config = read_json(TASK / "experiments/configs" / f"{spec['session']}-{source['round']:02}.json")
             source_arm = source.get("arm", "reference")
             policy = config["arm_policies"][source_arm]
+            supported_controls = {"retrieval_mode", "trace_scores"}
+            if resolver_name == "unresolved_variant_review":
+                supported_controls |= {"article_context_options", "unresolved_supply_review"}
             if (policy.get("retrieval_mode") not in {"baseline", *ARTICLE_FIELD_MODES}
-                    or policy.keys() - {"retrieval_mode", "trace_scores"}):
+                    or policy.keys() - supported_controls):
                 raise ValueError("Expected a previously reviewed unadapted baseline")
             method = {**spec, "recorded_reference": {"round": source["round"], "arm": source_arm},
                       "sample_seed": config["sample_seed"], "adapter": config.get("adapter"),
@@ -95,7 +104,7 @@ def main():
                     raise ValueError("Recorded reference differs from the expected article")
                 decision = resolver.choose(item) if not item.reason else None
                 if decision:
-                    if resolver_name == "explicit_review":
+                    if review_resolver:
                         structured = classifier.finish(item, "needs_review", decision)
                     else:
                         language = classifier.catalog.language("nl-NL", decision)
