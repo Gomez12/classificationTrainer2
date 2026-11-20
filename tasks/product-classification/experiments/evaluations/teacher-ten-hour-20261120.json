@@ -6,8 +6,8 @@
   "started_at": "2026-11-20T22:00:03.322308+00:00",
   "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher rejected the sparse sibling reserve and selected independent DirtyInput group expansion",
-  "updated_at": "2026-11-20T22:23:13.318710+00:00",
+  "phase": "Teacher reviewed the four blind cohorts and selected a catalog-supported language fallback",
+  "updated_at": "2026-11-20T22:41:47.507213+00:00",
   "rounds": [
     {
       "round": 1,
@@ -428,6 +428,122 @@
           "The correctly classified metric open-end wrench kept its decision after the reserve added a display accessory."
         ],
         "next_experiment": "Use the sealed reader to draw 24 previously unreviewed groups each from the Dutch table, French and English WebshopXML exports, and Bär TSV. Exclude known group and article identities, mask supplier outcome labels, record source format and language, and review product evidence against the official hierarchy before any new classification benchmark."
+      }
+    },
+    {
+      "round": 2,
+      "hypothesis": "An independent draw across the dominant archives and the mixed-language supplier table expands representative classification evidence beyond the existing provisional Dutch and French panels.",
+      "status": "measured",
+      "started_at": "2026-11-20T22:23:13.848442+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "cross_source_sampling": {
+        "Dump-dutch-webshop.txt.zip": {
+          "counts": {
+            "articles": 1441895,
+            "groups": 338529,
+            "excluded_groups": 1044,
+            "eligible_groups": 337485,
+            "selected_groups": 24
+          },
+          "languages": {
+            "und": 795034,
+            "nl": 646518,
+            "en": 293,
+            "de": 43,
+            "fr": 7
+          },
+          "format": "ZIP-supplier-TSV",
+          "complete": true
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "counts": {
+            "articles": 88294,
+            "groups": 13055,
+            "excluded_groups": 190,
+            "eligible_groups": 12865,
+            "selected_groups": 24
+          },
+          "languages": {
+            "en": 88294
+          },
+          "format": "ZIP-WebshopXML",
+          "complete": true
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "counts": {
+            "articles": 1420264,
+            "groups": 308315,
+            "excluded_groups": 983,
+            "eligible_groups": 307332,
+            "selected_groups": 24
+          },
+          "languages": {
+            "fr": 1420264
+          },
+          "format": "ZIP-WebshopXML",
+          "complete": true
+        },
+        "Bär.txt": {
+          "counts": {
+            "articles": 34705,
+            "groups": 12127,
+            "excluded_groups": 161,
+            "eligible_groups": 11966,
+            "selected_groups": 24
+          },
+          "languages": {
+            "und": 9409,
+            "nl": 25296
+          },
+          "format": "TSV",
+          "complete": true
+        }
+      },
+      "private_source_snapshots": {
+        "Dump-dutch-webshop.txt.zip": {
+          "path": ".artifacts/teacher-ten-hour-20261120/cross-source-02-01.json",
+          "sha256": "f2f4f07fe90d5ff797a9eed5f9750a0ba2c5406d78970c300c0ec7f638e88dff"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "path": ".artifacts/teacher-ten-hour-20261120/cross-source-02-02.json",
+          "sha256": "7dec9a790f8afc0b555617fe2bc6651333c743449876ebb19a26f32d0a63d019"
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "path": ".artifacts/teacher-ten-hour-20261120/cross-source-02-03.json",
+          "sha256": "abaf34de00c49ae90832dac296e058533e512a16fea6caa64e23ea29ff9e4893"
+        },
+        "Bär.txt": {
+          "path": ".artifacts/teacher-ten-hour-20261120/cross-source-02-04.json",
+          "sha256": "1124c1c084d107c3ae696d6cc59a8a3a3c0883bd5e967e81c82bb6902e3f0f3e"
+        }
+      },
+      "phase": "Saved sampled supplier groups for independent annotation",
+      "updated_at": "2026-11-20T22:36:10.828638+00:00",
+      "peak_process_rss_bytes": 624377856,
+      "finished_at": "2026-11-20T22:36:10.828632+00:00",
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "method": "Masked stratified-by-source group sampling with checked exclusions"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 777.138,
+      "journal_status": "completed",
+      "decision": "Freeze the new provisional article labels and test a conservative fallback for inconclusive input language.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-20T22:39:46.097897+00:00",
+        "assessment": "Run 2 scanned 2,985,158 articles in 672,026 source groups across four unchanged exports in 777.138 seconds CPU (624.4 MB process RSS). It completed within the old 15-minute cap. It yielded 96 masked new source groups with no exact article-description collision against 1,057 earlier signatures. Manual catalog review provisionally resolves 69 level-4 classes with 27 explicitly unresolved. Related variants are grouped into 89 evaluation groups. The Dutch ZIP reader returns und for 795,034 of 1,441,895 articles and the Bär TSV for 9,409 of 34,705. The French and English exports already carry reliable declared tags. Certain clear multilingual product descriptions fall outside the sealed reader's short built-in vocabulary. An imputed direction must leave declared and already detected languages intact and be measured for both language mistakes and downstream classification.",
+        "examples": [
+          "A Dutch lacquered cylinder escutcheon, a flat multifunction tyre trolley and a Dutch first-aid telephone sign are recognizable from their supplied words even when the parser returns und.",
+          "A machine pulley and guarding brackets are recognizable as spares, but matching general names in branches for concrete mixers or drainage equipment do not establish a precise leaf.",
+          "Six related locker configurations from one catalog range are one evaluation group. Article count is not independent family breadth."
+        ],
+        "next_experiment": "Measure whether official catalog words found in article titles or descriptions can safely resolve a subset of und inputs and improve downstream exact results. Compare using the same model, retrieval and decision policy on the independently labeled real data and known-language synthetic controls with declaration removed. Preserve unresolved exact labels independently from language assignment."
       }
     }
   ],

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import nullcontext
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
 import json
@@ -21,6 +22,7 @@ from article_series_policy import SEARCH_MODE, ArticleSeriesReview
 from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
+from catalog_language import CatalogLanguage, article_language_text
 from declared_variant import DeclaredVariant
 from direct_title import DirectTitle
 from explicit_review import ExplicitReview
@@ -531,6 +533,16 @@ def main():
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    language_fallback = spec.get("catalog_language_fallback", False)
+    if language_fallback:
+        if (reference_policy != {"retrieval_mode": "baseline"} or scope_policy != reference_policy
+                or adapter or alternate or rescue_margin or spec.get("review_shortlist")):
+            raise ValueError("Language experiments require two otherwise identical unadapted runtime policies")
+        locale_evidence = CatalogLanguage(classifier.catalog)
+        language_of = import_module("breadth_trial_runtime.ingest").language_of
+        current["catalog_language_fallback"] = {}
+    elif any(panel.get("hide_declared_language") for panel in spec["panels"].values()):
+        raise ValueError("Only the controlled language experiment can mask language declarations")
     reuse_original_context = (isinstance(model_views.get("challenger"), RepeatedLeafOptions)
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
     review_shortlist = None
@@ -559,16 +571,35 @@ def main():
                 "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
                 "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
             }
+            language_stats = Counter()
+            if language_fallback:
+                current["catalog_language_fallback"][suite] = language_stats
             for row in rows:
                 if not available():
                     all_paired = False
                     break
                 product = products[row["id"]]
+                amended_product = product
+                if language_fallback:
+                    if panel.get("hide_declared_language"):
+                        product = replace(product, language=language_of(article_language_text(product.evidence)))
+                    amended_product = locale_evidence.assign(product)
+                    language_stats["cases"] += 1
+                    language_stats["initially_und"] += product.language == "und"
+                    language_stats["inferred"] += amended_product.language != product.language
+                    if panel.get("hide_declared_language"):
+                        expected_language = row["language"].split("-", 1)[0]
+                        for side, item in (("reference", product), ("challenger", amended_product)):
+                            tag = item.language.split("-", 1)[0]
+                            language_stats[f"{side}_correct"] += tag == expected_language
+                            language_stats[f"{side}_wrong"] += tag not in {"und", expected_language}
                 expected = row["expected"]
                 if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
                     raise ValueError("An expected label falls outside the pinned catalog")
                 original = reference_result = None
                 for method, (search, config, instructions, adapted, direct) in methods.items():
+                    evaluated = product if method == "reference" else amended_product
+                    unchanged_language = (method == "challenger" and language_fallback and evaluated is product)
                     recorded = cached.get(suite, {}).get(row["id"])
                     unchanged_context = (method == "challenger" and reuse_original_context and recorded
                                          and not affects_candidates(classifier.catalog, recorded["candidates"]))
@@ -577,7 +608,11 @@ def main():
                         current["unchanged_candidate_context_replays"] = current.get(
                             "unchanged_candidate_context_replays", 0) + 1
                     rescue = rescue_margin is not None and method == "challenger"
-                    if rescue and (original[0] != "needs_review" or not original[2]["candidates"]):
+                    if unchanged_language:
+                        status, leaf, original_info = original
+                        info = {**original_info, "seconds": None, "model_seconds": None}
+                        language_stats["unchanged_replays"] += 1
+                    elif rescue and (original[0] != "needs_review" or not original[2]["candidates"]):
                         status, leaf, recorded_info = original
                         info = {**recorded_info, "review_rescue": "not_attempted"}
                         staged[suite]["preserved_without_second_stage"] += 1
@@ -602,17 +637,17 @@ def main():
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
                         if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions)):
-                            engine.model.prepare(product)
+                            engine.model.prepare(evaluated)
                         if isinstance(engine.model, (LocalizedCatalogOptions, RepeatedLeafOptions)):
-                            engine.model.prepare(engine, product)
+                            engine.model.prepare(engine, evaluated)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None
                         context = base_model.model.disable_adapter() if adapter and not adapted else nullcontext()
                         with context:
                             if method in recovery_arms:
-                                result, info = predict_with_review_recovery(engine, product, direct, model_views[method], base_model)
+                                result, info = predict_with_review_recovery(engine, evaluated, direct, model_views[method], base_model)
                             else:
-                                result, info = predict(engine, product, direct)
+                                result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
                         if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
                             info["option_order"] = engine.model.last
@@ -653,7 +688,7 @@ def main():
                                 status, leaf, info = original_status, original_leaf, before.copy()
                             info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
                                         review_rescue="accepted" if accepted else "declined", second_stage=detail)
-                    if not saved:
+                    if not saved and not unchanged_language:
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
                     if method == "reference":
@@ -690,8 +725,10 @@ def main():
                         "structured_evidence": info.get("structured_evidence"),
                         "repeated_leaf_context": info.get("repeated_leaf_context"),
                         "sibling_evidence_reserve": info.get("sibling_evidence_reserve"),
+                        "evaluated_input_language": evaluated.language,
+                        "language_unchanged_replay": unchanged_language,
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
-                        "recorded_reference": saved is not None,
+                        "recorded_reference": saved is not None or unchanged_language,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
                         "validation_status": row.get("validation_status"),
                     }, ensure_ascii=False) + "\n")
