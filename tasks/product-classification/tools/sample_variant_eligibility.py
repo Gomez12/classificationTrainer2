@@ -22,6 +22,7 @@ from framework.release_management.releases import verify
 from long_trial import TASK, page
 from normalized_source_cache import stream_cache
 from product_names import named_fields
+from structured_cutting_tool import StructuredCuttingTool, cutting_tool_title
 from structured_standard import DRIVE_FIELDS, HEAD_FIELDS, MATERIAL_FIELDS, NORM_FIELDS, StructuredStandard, field_key
 from structured_tool_drive import StructuredToolDrive, looks_like_drive_tool
 from typed_machine_tap import TypedMachineTap
@@ -61,6 +62,7 @@ SAMPLERS = {
     "structured_standard": (StructuredStandard, standard_fields_present),
     "typed_machine_tap": (TypedMachineTap, tap_title_present),
     "structured_tool_drive": (StructuredToolDrive, looks_like_drive_tool),
+    "structured_cutting_tool": (StructuredCuttingTool, cutting_tool_title),
 }
 
 
