@@ -31,3 +31,5 @@
 - Trained a runtime-aligned LoRA adapter on the separate 1,093-record corpus. Retained the 96- and 192-update checkpoints and recorded their exact-match and review trade-offs.
 - Sealed experimental v0.4.7-standard-rc.1 after the independent standard confirmation, 206-record paired package comparison, and standalone CLI checks.
 - Sealed experimental v0.4.9-typed-standard-rc.1 for corroborated fastener standards, finishes and drives. Verified the paired standalone comparison on 207 cases and exercised the independent CLI on four schema-validated outcomes.
+- Verified experimental v0.4.10-typed-tap-rc.1 on 251 paired cases. It adds catalog-checked thread and hole applicability decisions for single machine taps while preserving the measured fastener results. The standalone package passed 30 tests and four independent CLI contract checks.
+- Verified lossless local normalization caches for 1,508,558 archived French and English articles. Measured complete warm scans separately from initial parsing and used the cached streams to draw independent tool groups while preserving source identity, locators and evidence.

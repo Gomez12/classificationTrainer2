@@ -64,10 +64,11 @@ def main():
             source = spec["recorded_sources"][suite]
             old_run = next(item for item in progress["rounds"] if item["round"] == source["round"])
             config = read_json(TASK / "experiments/configs" / f"{spec['session']}-{source['round']:02}.json")
-            policy = config["arm_policies"]["reference"]
+            source_arm = source.get("arm", "reference")
+            policy = config["arm_policies"][source_arm]
             if policy.get("retrieval_mode") != "baseline" or policy.keys() - {"retrieval_mode", "trace_scores"}:
                 raise ValueError("Expected a previously reviewed unadapted standard baseline")
-            method = {**spec, "recorded_reference": {"round": source["round"], "arm": "reference"},
+            method = {**spec, "recorded_reference": {"round": source["round"], "arm": source_arm},
                       "sample_seed": config["sample_seed"], "adapter": config.get("adapter"),
                       "panels": {suite: panel}, "arm_policies": {"reference": policy}}
             saved = recorded_predictions(method, bundle_hash, old_run["device"])
@@ -105,7 +106,8 @@ def main():
                     challenger = {**baseline, "method": "challenger", "recorded_reference": True,
                                   "resolver": None, "latency_seconds": None, "model_seconds": None}
                     counts["recorded_fallback"] += 1
-                reference = {**baseline, "recorded_reference": True, "latency_seconds": None, "model_seconds": None}
+                reference = {**baseline, "method": "reference", "recorded_reference": True,
+                             "latency_seconds": None, "model_seconds": None}
                 for outcome in (reference, challenger):
                     arm, expected, prediction = outcome["method"], row["expected"], outcome["prediction"]
                     if row.get("validation_status") != "unresolved":
