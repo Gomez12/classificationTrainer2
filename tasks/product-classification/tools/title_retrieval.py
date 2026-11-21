@@ -6,6 +6,7 @@ from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
+from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
 from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieval
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
@@ -112,6 +113,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return GroupCorroborationSearch(lexical, mode)
     if mode in TABULAR_FOCUS_MODES:
         return TabularArticleFocus(lexical, mode)
+    if mode in COMPOUND_MODES:
+        return DutchCompoundSearch(catalog, lexical, mode)
     if mode == XML_GROUP_VARIANT_MODE:
         return XMLGroupVariantSearch(catalog, lexical)
     if mode in XML_INTRO_MODES:

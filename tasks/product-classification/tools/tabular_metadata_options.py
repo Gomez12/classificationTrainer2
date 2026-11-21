@@ -1,6 +1,7 @@
 """Remove explicitly commercial fields from the tabular semantic request."""
 
 import json
+import re
 
 from tabular_article_focus import is_tabular_article
 
@@ -11,6 +12,8 @@ COMMERCIAL_FIELDS = {
     "minimum order", "minimale afname", "mindestbestellmenge", "quantité minimale de commande",
     "netto gewicht(he)", "hoogte (he)", "breedte (he)", "lengte (he)",
 }
+PRODUCT_PREFIX = re.compile(r'\A\s*\{\s*"product"\s*:\s*')
+DECODER = json.JSONDecoder()
 
 
 def omit_commercial_fields(evidence):
@@ -28,6 +31,18 @@ def omit_commercial_fields(evidence):
 
 def applies_to(product):
     return is_tabular_article(product) and bool(omit_commercial_fields(product.evidence)[1])
+
+
+def replace_original_product(message, original, revised):
+    prefix = PRODUCT_PREFIX.match(message)
+    if not prefix:
+        raise ValueError("Expected the original product field at the start of the model prompt")
+    start = prefix.end()
+    observed, end = DECODER.raw_decode(message, start)
+    if observed != original:
+        raise ValueError("The parsed product field does not match its serialized value")
+    encoded = json.dumps(revised, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+    return message[:start] + encoded + message[end:]
 
 
 class TabularMetadataOptions:
@@ -51,8 +66,7 @@ class TabularMetadataOptions:
         content, removed = omit_commercial_fields(payload["product"])
         if not removed:
             return self.model.choose(conversation, count)
-        payload["product"] = content
-        encoded = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+        encoded = replace_original_product(message["content"], payload["product"], content)
         focused = [*conversation[:-1], {**message, "content": encoded}]
         self.last = {
             "reference_tokens": self.model.encode(conversation)["input_ids"].shape[-1],

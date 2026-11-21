@@ -13,15 +13,13 @@ from time import monotonic
 from archive_trial import reader
 from breadth_trial import load_panel
 from catalog_qualifier_guard import CatalogQualifierGuard
+from certified_hardware import CertifiedHardware
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import ROOT, TASK, page
 from title_trial import quality
-
-
-ARMS = ("reference", "challenger", "compatible_sibling")
 
 
 def paired_source(spec, source, runs, folder, checksum, catalog_digest):
@@ -91,7 +89,14 @@ def main():
     catalog_digest = manifest["catalog"]["sha256"]
     parse = reader(bundle, "qualifier_replay_runtime")
     engine = import_module("qualifier_replay_runtime.classifier").Classifier(bundle, method="lexical-v2")
-    guard = CatalogQualifierGuard(engine.catalog)
+    policy = spec.get("replay_policy", "qualifiers")
+    if policy not in {"qualifiers", "certification"}:
+        raise ValueError("Unknown catalog replay policy")
+    certification = policy == "certification"
+    guard = CertifiedHardware(engine.catalog) if certification else CatalogQualifierGuard(engine.catalog)
+    alternate = "unique_catalog_path" if certification else "compatible_sibling"
+    arms = ("reference", "challenger", alternate)
+    current["replay_policy"] = policy
     runs = {run["round"]: run for run in progress["rounds"]}
     complete = True
     seen = set()
@@ -110,7 +115,7 @@ def main():
                          "unresolved": sum(row.get("validation_status") == "unresolved" for row in rows)}
                 current["panels"][name] = cases
                 audit = Counter()
-                outcomes = {arm: [] for arm in ARMS}
+                outcomes = {arm: [] for arm in arms}
                 for row in rows:
                     if monotonic() >= args.deadline - 12 or datetime.now(timezone.utc) >= deadline:
                         complete = False
@@ -125,36 +130,48 @@ def main():
                     seen.add(identity)
                     issued = verified["prediction"]
                     candidates = verified["candidates"]
-                    explicit, conflicts, sibling = guard.compare(product.evidence, issued, candidates)
-                    if sibling and (sibling not in candidates or sibling not in engine.catalog.leaves):
+                    proposed = None
+                    if certification:
+                        if verified["status"] == "needs_review" and len(candidates) >= 2:
+                            proposed = guard.choose(product)
+                        explicit, conflicts, sibling = {}, {}, None
+                        audit["certified_paths"] += proposed is not None
+                        audit["certified_paths_already_offered"] += bool(proposed and proposed in candidates)
+                    else:
+                        explicit, conflicts, sibling = guard.compare(product.evidence, issued, candidates)
+                    if ((sibling and (sibling not in candidates or sibling not in engine.catalog.leaves))
+                            or (proposed and proposed not in engine.catalog.leaves)):
                         raise ValueError("The proposed correction would introduce an invalid option")
                     audit["declared_articles"] += bool(explicit)
                     audit["declared_issues"] += bool(explicit and issued)
                     audit["conflicts"] += bool(conflicts)
                     audit["supported_sibling"] += sibling is not None
                     audit.update(f"conflict_{key}" for key in conflicts)
-                    for arm in ARMS:
+                    for arm in arms:
                         leaf, status = issued, verified["status"]
-                        if conflicts and arm != "reference":
-                            leaf = sibling if arm == "compatible_sibling" else None
+                        if proposed and (arm == alternate or (arm == "challenger" and proposed in candidates)):
+                            leaf, status = proposed, "classified"
+                        elif conflicts and arm != "reference":
+                            leaf = sibling if arm == alternate else None
                             status = "classified" if leaf else "needs_review"
                         if row.get("validation_status") != "unresolved":
                             outcomes[arm].append((row["expected"], leaf == row["expected"], status, leaf, candidates))
                     output.write(json.dumps({"suite": name, "id": row["id"], "group": row["group"],
                                              "expected": row["expected"], "issued": issued, "status": verified["status"],
                                              "validation_status": verified["validation_status"], "explicit": explicit,
-                                             "conflicts": conflicts, "compatible_sibling": sibling, "candidates": candidates}) + "\n")
+                                             "conflicts": conflicts, "compatible_sibling": sibling,
+                                             "certified_path": proposed, "candidates": candidates}) + "\n")
                     cases["paired"] += 1
                 current["panel_scores"][name] = {arm: quality(values) for arm, values in outcomes.items()}
                 current["qualifier_audit"][name] = audit
                 output.flush()
-                publish(f"Replayed explicit catalog qualifiers · {name} {cases['paired']}/{cases['target']}")
+                publish(f"Replayed catalog {policy} · {name} {cases['paired']}/{cases['target']}")
                 if not complete:
                     break
             if not complete:
                 break
     current.update(status="measured" if complete else "partial", finished_at=now())
-    publish("Saved unchanged, conflict-review and compatible-sibling measurements")
+    publish(f"Saved matched catalog {policy} measurements")
 
 
 if __name__ == "__main__":
