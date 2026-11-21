@@ -658,11 +658,20 @@ def main():
         review_shortlist = policies[review_mode](classifier)
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
     all_paired = True
+    case_ranges = spec.get("native_case_ranges", {})
+    if case_ranges and (not prefix_package or set(case_ranges) - set(spec["panels"])):
+        raise ValueError("Native case ranges require a sealed prefix equivalence comparison")
     with diagnostics.open("x", encoding="utf-8") as output:
         for suite, panel in spec["panels"].items():
             rows, products = load_panel(panel, spec["sample_seed"], parse_file, classifier, manifest, folder)
             if len(rows) != panel["count"]:
                 raise ValueError("The evaluation panel is smaller than predeclared")
+            if suite in case_ranges:
+                bounds = case_ranges[suite]
+                if (not panel.get("native_review") or not isinstance(bounds, list) or len(bounds) != 2
+                        or any(type(value) is not int for value in bounds) or not 0 <= bounds[0] < bounds[1] <= len(rows)):
+                    raise ValueError("A native case range must select a nonempty interval in the original panel")
+                rows = rows[bounds[0]:bounds[1]]
             current["panels"][suite] = {
                 "target": len(rows), "paired": 0,
                 "dataset_sha256": panel["native_review"]["sha256"] if panel.get("native_review") else panel["sha256"],
@@ -672,6 +681,7 @@ def main():
                 "groups": len({row["group"] for row in rows}),
                 "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
                 "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
+                **({"case_range": case_ranges[suite], "full_panel_count": panel["count"]} if suite in case_ranges else {}),
             }
             language_stats = Counter()
             legacy_stats = Counter()

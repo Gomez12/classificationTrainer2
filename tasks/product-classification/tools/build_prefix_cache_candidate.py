@@ -14,11 +14,12 @@ TASK = ROOT / "tasks/product-classification"
 SESSION = "teacher-five-minute-20261121"
 RELEASE = "v0.4.34-prompt-prefix-cache-rc.1"
 GUARDED_RELEASE = "v0.4.35-guarded-prompt-prefix-rc.1"
+DECISION_RELEASE = "v0.4.36-decision-aware-prefix-rc.1"
 SOURCE = TASK / "tools/prefix_cache_options.py"
 TEST = TASK / "experiments/candidates/prompt-prefix/test_prefix_cache.py"
 
 
-def guard_decisions(text):
+def guard_decisions(text, decision_aware):
     start = text.index("                if self.article_series_review and self.series_search.query(product) is not None:\n"
                        "                    active_model = LegacyArticleOptions(active_model,")
     adjustment = text.index("                if not all(isfinite(score) for score in scores.values()):", start)
@@ -45,12 +46,28 @@ def guard_decisions(text):
         "                    else:\n"
         '                        diagnostics["prefix_cache"] = prefix_options.last\n'
     )
+    if decision_aware:
+        guarded = change_once(guarded, "return choice, margin, seconds",
+                               "return choice, margin, scores[choice] - scores[ABSTAIN], seconds")
+        guarded = change_once(guarded, "choice, margin, seconds = choose(active_model)",
+                               "choice, margin, abstain_gap, seconds = choose(active_model)")
+        guarded = change_once(guarded, "choice, margin, extra = choose(self.model)",
+                               "choice, margin, _, extra = choose(self.model)")
+        guarded = change_once(guarded,
+                              '                    if route in {"hit", "filled"} and (margin < 0.125 or abs(margin - threshold) < 0.125):\n',
+                              '                    band = 0.125\n'
+                              '                    if choice == ABSTAIN:\n'
+                              '                        near_decision = margin < band\n'
+                              '                    else:\n'
+                              '                        near_decision = (abstain_gap < band or abs(margin - threshold) < band\n'
+                              '                                         or threshold <= margin < band)\n'
+                              '                    if route in {"hit", "filled"} and near_decision:\n')
     return text[:start] + guarded + text[end:]
 
 
-def build(guarded=False):
+def build(guarded=False, decision_aware=False):
     archive = read_json(TASK / f"experiments/evaluations/{SESSION}.json")
-    number = 11 if guarded else 10
+    number = 12 if decision_aware else 11 if guarded else 10
     run = next(row for row in archive["rounds"] if row["round"] == number)
     if run["status"] != "measured" or not run.get("teacher_review"):
         raise ValueError("Verify the preceding measured Teacher checkpoint")
@@ -60,7 +77,7 @@ def build(guarded=False):
     fingerprint = digest(base / "manifest.json")
     if fingerprint != reference["manifest_sha256"]:
         raise ValueError("The pinned comparison bundle changed")
-    release = GUARDED_RELEASE if guarded else RELEASE
+    release = DECISION_RELEASE if decision_aware else GUARDED_RELEASE if guarded else RELEASE
     with TemporaryDirectory(dir=ROOT / ".artifacts") as temporary:
         bundle = Path(temporary) / release
         shutil.copytree(base, bundle, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -87,13 +104,14 @@ def build(guarded=False):
                            "                scores, seconds = chooser.choose(conversation, len(ranked))\n"
                            "                if prefix_options:\n"
                            '                    diagnostics["prefix_cache"] = prefix_options.last\n')
-        classifier.write_text(guard_decisions(text) if guarded else text)
+        classifier.write_text(guard_decisions(text, decision_aware) if guarded or decision_aware else text)
         shutil.copyfile(TEST, bundle / "tests" / TEST.name)
         seal(bundle, {**manifest, "release_id": release, "status": "experimental",
                       "base_release": manifest["release_id"], "base_manifest_sha256": fingerprint,
                       "experiment": f"{SESSION}-{number + 1:02}",
                       "evaluation": {"session": SESSION, "scope": "Exact pinned system tokens on an unadapted Apple MPS model",
-                                     **({"decision_margin_fallback_band": 0.125} if guarded else {})},
+                                     **({"decision_margin_fallback_band": 0.125} if guarded or decision_aware else {}),
+                                     **({"decision_aware": True} if decision_aware else {})},
                       "artifact_origins": {**manifest.get("artifact_origins", {}),
                                            f"runtime/{SOURCE.name}": SOURCE.relative_to(TASK).as_posix(),
                                            "runtime/classifier.py": "Use per-model system prefix on compatible MPS inference",
@@ -103,5 +121,8 @@ def build(guarded=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--guarded", action="store_true")
-    print(build(parser.parse_args().guarded))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--guarded", action="store_true")
+    mode.add_argument("--decision-aware", action="store_true")
+    args = parser.parse_args()
+    print(build(args.guarded, args.decision_aware))

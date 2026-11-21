@@ -472,6 +472,17 @@ def matched_native_evidence(comparison):
         trend = (f"<details><summary>Release trend on the same {continuity['records']:,} articles</summary>"
                  + release_milestones(releases, None, None, reference_caption="100% of labeled articles")
                  + "</details>")
+    runtime = ""
+    if timing := comparison.get("timing", {}).get("native"):
+        elapsed = timing["article_total_seconds"]
+        gain = 1 - elapsed["challenger"] / elapsed["reference"]
+        runtime = (
+            f"<p class='scope'>On Apple MPS, summed article processing time across the "
+            f"{timing['records']:,} matched articles changed from {elapsed['reference']:.1f} s to "
+            f"{elapsed['challenger']:.1f} s ({gain:.1%} less time). The measurement excludes "
+            f"model startup. The complete classification output matched on "
+            f"{comparison['structured_output_matches']['native']:,} articles.</p>"
+        )
     return (
         chart
         + scroll_table(("Measure", *labels), [
@@ -486,7 +497,7 @@ def matched_native_evidence(comparison):
         f"Exact results use {eligible:,} provisional Teacher references and exclude "
         f"{candidate['unresolved']:,} unresolved references. "
         "The sample measures these releases on the reviewed articles.</p>"
-        + groups + trend + details
+        + groups + runtime + trend + details
     )
 
 

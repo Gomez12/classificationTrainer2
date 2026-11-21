@@ -1,0 +1,123 @@
+{
+  "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+  "status": "verified_experimental",
+  "approved": true,
+  "production_approved": false,
+  "recommended_experimental": true,
+  "session": "teacher-five-minute-20261121",
+  "runs": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "compared_to": "v0.4.29-confirmed-legacy-evidence-rc.1",
+  "manifest": "experiments/candidates/prompt-prefix/v0.4.36-decision-aware-prefix-rc.1.manifest.json",
+  "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c",
+  "evaluation": "experiments/evaluations/teacher-five-minute-20261121.json",
+  "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-prefix.json",
+  "targeted_native_comparison": "experiments/evaluations/teacher-ten-hour-20261120-targeted-confirmed-legacy.json",
+  "fresh_pairs": 296,
+  "structured_parity_excluding_release_identifier": {
+    "native": 264,
+    "frozen_synthetic": 32
+  },
+  "native_classification": {
+    "reference": {
+      "records": 264,
+      "unresolved": 79,
+      "eligible": 173,
+      "eligible_classified": 89,
+      "correct": 55,
+      "review_controls": 12,
+      "appropriate_reviews": 12
+    },
+    "challenger": {
+      "records": 264,
+      "unresolved": 79,
+      "eligible": 173,
+      "eligible_classified": 89,
+      "correct": 55,
+      "review_controls": 12,
+      "appropriate_reviews": 12
+    }
+  },
+  "native_mps_timing": {
+    "records": 264,
+    "article_total_seconds": {
+      "reference": 510.84173093060963,
+      "challenger": 451.24894021009095
+    },
+    "article_median_seconds": {
+      "reference": 2.121293646050617,
+      "challenger": 1.747184208012186
+    },
+    "semantic_calls": {
+      "reference": 224,
+      "challenger": 224
+    },
+    "cache_routes": {
+      "hit": 209,
+      "decision_fallback": 12,
+      "filled": 3
+    }
+  },
+  "portable_tests": {
+    "passed": 59
+  },
+  "cli_evidence": {
+    "python_hash_seed": 7,
+    "offline": true,
+    "reference_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+    },
+    "portable_tests_passed": 59,
+    "challenger_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+    },
+    "challenger_cpu": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+    },
+    "mps_full_output_matches": 4,
+    "cpu_full_output_matches_mps": 4
+  },
+  "gates": {
+    "pinned_model_catalog_schema": "passed",
+    "independent_cli": "passed",
+    "frozen_scope_output_parity": "passed",
+    "aggregate_mps_inference_latency": "improved",
+    "production_release": "pending"
+  },
+  "decision": "Recommend the experimental bundle for the measured MPS inference speed gain. Preserve its unchanged classification quality and the prior release for rollback.",
+  "limitations": [
+    "The numerical guard is empirical. Near-decision retries can lengthen individual inference calls.",
+    "Cache reuse is limited to the unadapted Apple MPS model. CPU evidence covers four portable fixture records.",
+    "Timing excludes model startup and applies to this paired sample and machine.",
+    "The DirtyInput references are provisional Teacher assessments. No real independently verified Golden accuracy estimate is available."
+  ],
+  "recovery": {
+    "builder": "tools/build_prefix_cache_candidate.py --decision-aware",
+    "base_manifest": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2",
+    "independent_command": "python classify.py --model-dir /path/to/pinned-model --input /path/to/products.xml"
+  }
+}

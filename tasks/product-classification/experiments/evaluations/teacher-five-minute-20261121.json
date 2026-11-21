@@ -6,8 +6,8 @@
   "started_at": "2026-11-21T08:17:52.295194+00:00",
   "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher found a numerical decision-boundary regression and selected a guarded speed comparison",
-  "updated_at": "2026-11-21T09:02:09.221978+00:00",
+  "phase": "Teacher verified offline portability and selected a diagnostic of French classification misses",
+  "updated_at": "2026-11-21T09:32:15.255930+00:00",
   "rounds": [
     {
       "round": 1,
@@ -3176,6 +3176,1187 @@
           "Because cached numerical operations differ slightly under float16, timing alone cannot justify deployment."
         ],
         "next_experiment": "Seal v0.4.35 with a 0.125 decision band around small winning margins and the original issuance cutoff. Retest all 64 cases, count slow-path calls, full JSON and shortlist equivalence, and total as well as median latency."
+      }
+    },
+    {
+      "round": 12,
+      "hypothesis": "Recomputing full scores near observed numerical decision boundaries preserves every deployed result while retaining useful speed on clear cases.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:02:09.821553+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.7814779790351167,
+          "semantic_inferences": 64
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.470421499456279,
+          "semantic_inferences": 64
+        }
+      },
+      "panels": {
+        "new_family_confirmation": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "7ef52d809efbee911e14b55d201cbd865b328c85242aefc2eb3354648a3bffcb",
+          "label": "Frozen independently authored cross-format families",
+          "evidence_kind": "Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 26,
+          "families": 26,
+          "branches": 14
+        },
+        "fasteners_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+          "label": "Dutch fastener and general trade XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 16,
+          "families": 12,
+          "branches": 8
+        },
+        "makita_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43",
+          "label": "Legacy Makita WebshopXML",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 3,
+          "branches": 2
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:06:16.482334+00:00",
+      "panel_scores": {
+        "new_family_confirmation": {
+          "reference": {
+            "cases": 32,
+            "needs_review": 19,
+            "eligible": 26,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 13,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.11538461538461539
+          },
+          "challenger": {
+            "cases": 32,
+            "needs_review": 19,
+            "eligible": 26,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 13,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.11538461538461539
+          }
+        },
+        "fasteners_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        },
+        "makita_native": {
+          "reference": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2479947776,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.35-guarded-prompt-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.35-guarded-prompt-prefix-rc.1",
+        "manifest_sha256": "4cfc3d821581ee63da2f41047790bae8853b883279837499a868967bd53c9a66"
+      },
+      "prefix_cache_package": {
+        "new_family_confirmation": {
+          "compared": 32,
+          "same_result": 32,
+          "same_shortlist": 32,
+          "decision_fallback": 8,
+          "hit": 24
+        },
+        "fasteners_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 13,
+          "decision_fallback": 3
+        },
+        "makita_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 14,
+          "decision_fallback": 2
+        }
+      },
+      "finished_at": "2026-11-21T09:06:16.482315+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.35-guarded-prompt-prefix-rc.1",
+        "manifest_sha256": "4cfc3d821581ee63da2f41047790bae8853b883279837499a868967bd53c9a66"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 248.456,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-12.jsonl",
+        "sha256": "4d0bc91b82b2058e7574ba80410dc4ec91ef15c90ce32e789d69e84819fc66c3"
+      },
+      "decision": "Keep v0.4.35 experimental because its total runtime did not improve. Measure a guard limited to decision boundaries.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:07:16.410023+00:00",
+        "assessment": "Run 12 completed all 64 fresh pairs in 248.456 s MPS (15.46/min), peak 2.48 GB. Each JSON output and ordered list matches. There were 64 full reference requests and 64 cache requests including 13 original-path recalculations. Median elapsed drops 1.781 to 1.470 seconds, but aggregate increases from 115.922 to 117.753 seconds. No new groups. The single changed screw outcome in the previous version is repaired.",
+        "examples": [
+          "ASF article:22581 again returns the identical inherited screw decision at margin 1.0195.",
+          "Near-issue fallback from a strongly winning abstention is unnecessary because the decision cannot cross the issuance cutoff while abstention stays the winner.",
+          "A narrow gap between non-abstaining options below the issue threshold matters only if it changes abstention reason or can cross the issue boundary."
+        ],
+        "next_experiment": "Seal the decision-aware v0.4.36 guard using the same numerical band. Recompute only when the alternative could change the issued threshold, winning label or top abstention reason. Check the same cases to quantify the fallback and aggregate runtime change."
+      }
+    },
+    {
+      "round": 13,
+      "hypothesis": "A guard restricted to the boundaries that can change the output improves total processing time while guaranteeing the measured output equivalence.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:07:17.525061+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.2028677709167823,
+          "semantic_inferences": 64
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.7591811249731109,
+          "semantic_inferences": 64
+        }
+      },
+      "panels": {
+        "new_family_confirmation": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "7ef52d809efbee911e14b55d201cbd865b328c85242aefc2eb3354648a3bffcb",
+          "label": "Frozen independently authored cross-format families",
+          "evidence_kind": "Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 26,
+          "families": 26,
+          "branches": 14
+        },
+        "fasteners_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+          "label": "Dutch fastener and general trade XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 16,
+          "families": 12,
+          "branches": 8
+        },
+        "makita_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43",
+          "label": "Legacy Makita WebshopXML",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 3,
+          "branches": 2
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:11:54.972936+00:00",
+      "panel_scores": {
+        "new_family_confirmation": {
+          "reference": {
+            "cases": 32,
+            "needs_review": 19,
+            "eligible": 26,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 13,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.11538461538461539
+          },
+          "challenger": {
+            "cases": 32,
+            "needs_review": 19,
+            "eligible": 26,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 13,
+            "ambiguous": 6,
+            "appropriate_abstentions": 3,
+            "group_weighted_exact": 0.11538461538461539
+          }
+        },
+        "fasteners_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        },
+        "makita_native": {
+          "reference": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2250276864,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "prefix_cache_package": {
+        "new_family_confirmation": {
+          "compared": 32,
+          "same_result": 32,
+          "same_shortlist": 32,
+          "filled": 1,
+          "hit": 28,
+          "decision_fallback": 3
+        },
+        "fasteners_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 15,
+          "decision_fallback": 1
+        },
+        "makita_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 16
+        }
+      },
+      "finished_at": "2026-11-21T09:11:54.972913+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 279.349,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-13.jsonl",
+        "sha256": "e32d0db68153d4e6dfacc405ddff1fa57f9fde98f0f6f651897ea71a6ab37d0f"
+      },
+      "decision": "Retain v0.4.36 as the leading performance candidate and validate the packaged decision logic on distinct real groups.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:12:42.189880+00:00",
+        "assessment": "Run 13 measured 64 fresh pairs in 279.349 s MPS (13.75/min), all complete JSON and ordered options unchanged. It recalculates four rather than thirteen marginal cases. Sum of paired article durations falls from 141.219 to 123.337 s (12.7%), and median falls 2.203 to 1.759 s. This comparison has the same 64 retest cases used to investigate the decision issue; no new groups and no quality gain.",
+        "examples": [
+          "The exact old screw result and all fixed synthetic decisions are preserved.",
+          "A winner of X need not be near the classification threshold to escape re-evaluation; the relevant risk is its gap to a different winner.",
+          "Previously classified native Makita and native fastener outputs remained identical, including schema fields."
+        ],
+        "next_experiment": "Run fresh complete comparisons of the sealed v0.4.36 against v0.4.29 on the 36 Dutch table and 36 numbered English XML cases outside the margin-tuning cohort. Verify peak memory, total time, complete structured outcomes and candidate order."
+      }
+    },
+    {
+      "round": 14,
+      "hypothesis": "The decision-aware standalone package preserves classified and review output on different real article formats and improves total processing time.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:12:42.846682+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.065108562586829,
+          "semantic_inferences": 68
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6243965000612661,
+          "semantic_inferences": 68
+        }
+      },
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12,
+          "groups": 32,
+          "families": 21,
+          "branches": 6
+        },
+        "english_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+          "label": "English archive with article-level and group-level XML evidence",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 35,
+          "families": 15,
+          "branches": 7
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:17:18.399794+00:00",
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          }
+        },
+        "english_numbered_context_native": {
+          "reference": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          },
+          "challenger": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2024456192,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "prefix_cache_package": {
+        "dutch_underrepresented_native": {
+          "compared": 36,
+          "same_result": 36,
+          "same_shortlist": 36,
+          "decision_fallback": 2,
+          "hit": 32
+        },
+        "english_numbered_context_native": {
+          "compared": 36,
+          "same_result": 36,
+          "same_shortlist": 36,
+          "hit": 34
+        }
+      },
+      "finished_at": "2026-11-21T09:17:18.399773+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 277.458,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-14.jsonl",
+        "sha256": "2c66e493029dad954b4f3ae315993faf615a2d6f47cd9b229bddc72c8dbb5be9"
+      },
+      "decision": "Keep the standalone performance candidate under verification and begin the larger French panel in bounded slices.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:17:59.421565+00:00",
+        "assessment": "Run 14 measured all 72 native cases across 67 existing groups in 277.458 s MPS (15.57/min), peak 2.02 GB. All complete output and shortlist pairs match. Two of 68 semantic calls use the fallback; the other 66 use the cache. Total matched article time falls 144.455 to 118.851 seconds (17.7%). Median falls 2.065 to 1.624. The exact and invalid counts remain unchanged. No new groups.",
+        "examples": [
+          "The independently selected Dutch text archive and numbered English XML both preserve results.",
+          "Long XML context retains the same appliance, clothing and catalog review output format.",
+          "The prior French set has 95 articles. A sliced pairing can reveal a real review checkpoint without counting any unfinished case."
+        ],
+        "next_experiment": "Run sealed package verification on the frozen first 48 records of the 95-case French native panel. Persist the original dataset fingerprint and exact index range. Verify complete structured equality, changed candidates, fallbacks and total matched durations."
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "The cache candidate preserves results on a bounded slice of the real large French supplier export while reducing matched aggregate latency.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:18:00.160473+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.452863645972684,
+          "semantic_inferences": 43
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.1201656045159325,
+          "semantic_inferences": 43
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 48,
+          "paired": 48,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 15,
+          "groups": 48,
+          "families": 33,
+          "branches": 6,
+          "case_range": [
+            0,
+            48
+          ],
+          "full_panel_count": 95
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:21:50.971856+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 33,
+            "needs_review": 21,
+            "eligible": 33,
+            "eligible_classified": 12,
+            "correct": 5,
+            "shortlist_hits": 20,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 6,
+            "classified": 12,
+            "group_weighted_exact": 0.15151515151515152
+          },
+          "challenger": {
+            "cases": 33,
+            "needs_review": 21,
+            "eligible": 33,
+            "eligible_classified": 12,
+            "correct": 5,
+            "shortlist_hits": 20,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 6,
+            "classified": 12,
+            "group_weighted_exact": 0.15151515151515152
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2402238464,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "prefix_cache_package": {
+        "french_stratified_native": {
+          "compared": 48,
+          "same_result": 48,
+          "same_shortlist": 48,
+          "filled": 1,
+          "hit": 36,
+          "decision_fallback": 6
+        }
+      },
+      "finished_at": "2026-11-21T09:21:50.971803+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 232.344,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-15.jsonl",
+        "sha256": "13cfc023d6b18cff45b43925e563d13cd900078d8064c02ba0739c3d8781b5c8"
+      },
+      "decision": "Keep the optimized bundle experimental and measure the French complement; aggregate speed was positive but narrowly so.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:22:22.336406+00:00",
+        "assessment": "Run 15 paired 48 articles from 48 existing groups and 33 existing families in 232.344 seconds (12.40 pairs/min). No new groups. All 48 complete outputs and ordered shortlists match. Both arms returned 5 correct and 7 wrong labels on 33 provisionally eligible records. Total article latency fell from 110.544 to 107.666 seconds (2.60%), median 2.453 to 2.120. One fill, 36 cache hits and 6 near-decision repeats across 43 calls. Full repeats dominate the speed cost on near-margin records; peak RSS 2.40 GB.",
+        "examples": [
+          "French article 261869 remained in review at the full-prompt margin 0.9247; its cache fallback took 6.76 seconds.",
+          "Article 515383 was already issued by the baseline with margin 1.0047 and unresolved provisional reference. The optimized bundle preserves the issuance.",
+          "Among eligible French cases, the expected leaf was offered for 20 of 33, but only 5 were issued correctly."
+        ],
+        "next_experiment": "Run a fresh standalone comparison on the remaining 47 French records. Fix the source order, release and review hashes. Do not reuse predictions for a timing or equivalence result."
+      }
+    },
+    {
+      "round": 16,
+      "hypothesis": "The sealed prefix candidate preserves complete output on the complementary French native cases and reduces their matched aggregate inference time.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:22:22.950243+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.2020588328596205,
+          "semantic_inferences": 46
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.8593431247863919,
+          "semantic_inferences": 46
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 47,
+          "paired": 47,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 8,
+          "groups": 47,
+          "families": 38,
+          "branches": 4,
+          "case_range": [
+            48,
+            95
+          ],
+          "full_panel_count": 95
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:25:50.003251+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 39,
+            "classified": 16,
+            "eligible": 38,
+            "eligible_classified": 16,
+            "correct": 6,
+            "shortlist_hits": 19,
+            "level1_correct": 10,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 23,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15789473684210525
+          },
+          "challenger": {
+            "cases": 39,
+            "classified": 16,
+            "eligible": 38,
+            "eligible_classified": 16,
+            "correct": 6,
+            "shortlist_hits": 19,
+            "level1_correct": 10,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 23,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15789473684210525
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2196078592,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "prefix_cache_package": {
+        "french_stratified_native": {
+          "compared": 47,
+          "same_result": 47,
+          "same_shortlist": 47,
+          "filled": 1,
+          "decision_fallback": 3,
+          "hit": 42
+        }
+      },
+      "finished_at": "2026-11-21T09:25:50.003226+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 208.509,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-16.jsonl",
+        "sha256": "fd64ab8a2c01935ad0f3af4a2cc6e0d9010b9d2400c278358599b6642a7b16f2"
+      },
+      "decision": "Continue the parity check on the remaining four fixed native sources. Keep French classification shortcomings separate from inference performance.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:26:19.193908+00:00",
+        "assessment": "Run 16 paired 47 existing articles and groups in 38 existing families in 208.509 seconds (13.52 pairs/min). No new groups. All 47 complete outputs and ordered shortlists match. Both arms returned 6 correct and 10 wrong labels on 38 provisionally eligible records. Summed article processing time fell from 102.397 to 94.157 seconds (8.05%), median 2.202 to 1.859. Three of 46 model calls required a full fallback. Across both slices the aggregate French time fell from 212.941 to 201.822 seconds (5.22%). Peak RSS 2.20 GB.",
+        "examples": [
+          "Article 597300 retained review at margin 0.9614; the fallback had 4.82 seconds latency.",
+          "Article 1105094 retained an incorrect baseline classification after full-prompt fallback. This speed candidate does not change selection quality.",
+          "The full French panel gives 11 exact among 71 eligible. Only 39 of those 71 saw the expected leaf."
+        ],
+        "next_experiment": "Measure the four untouched matched sources with 65 total articles, fixing the release manifests, references and order. Separate full-output continuity from source-specific throughput."
+      }
+    },
+    {
+      "round": 17,
+      "hypothesis": "The standalone prefix package preserves complete output for the remaining maintenance, Bär, workwear and denim native sources and reduces paired aggregate latency.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:26:19.836070+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4720719170290977,
+          "semantic_inferences": 35
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.145781375002116,
+          "semantic_inferences": 35
+        }
+      },
+      "panels": {
+        "maintenance_native": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+          "label": "Grouped maintenance export census",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 5,
+          "branches": 1
+        },
+        "bar_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "78bb2404006bb11bdded40fb660fb0116bb9c901a409824c369dd21dfee1099d",
+          "label": "Ordinary Bär supplier TSV",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 11,
+          "branches": 5
+        },
+        "workwear_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+          "label": "Mascot workwear XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 16,
+          "families": 9,
+          "branches": 1
+        },
+        "denim_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "85db8ccf5cbcde1863c5c264a51efb68e0fe255864bef5d270af3dd263ab4d9b",
+          "label": "247jeans XLSX",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 12,
+          "families": 1,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T09:28:38.750510+00:00",
+      "panel_scores": {
+        "maintenance_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          }
+        },
+        "bar_native": {
+          "reference": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          },
+          "challenger": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          }
+        },
+        "workwear_native": {
+          "reference": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          },
+          "challenger": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          }
+        },
+        "denim_native": {
+          "reference": {
+            "cases": 12,
+            "needs_review": 3,
+            "eligible": 12,
+            "eligible_classified": 9,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 9,
+            "classified": 9,
+            "group_weighted_exact": 0.6666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "needs_review": 3,
+            "eligible": 12,
+            "eligible_classified": 9,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 9,
+            "classified": 9,
+            "group_weighted_exact": 0.6666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1440530432,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "prefix_cache_package": {
+        "maintenance_native": {
+          "compared": 17,
+          "same_result": 17,
+          "same_shortlist": 17,
+          "filled": 1,
+          "hit": 5
+        },
+        "bar_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 10
+        },
+        "workwear_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 9
+        },
+        "denim_native": {
+          "compared": 16,
+          "same_result": 16,
+          "same_shortlist": 16,
+          "hit": 10
+        }
+      },
+      "finished_at": "2026-11-21T09:28:38.750481+00:00",
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 140.277,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-17.jsonl",
+        "sha256": "aca557e98d0c07660527493cb1a217ad1e0c68aa608c5d75b998ac2e6afbb76f"
+      },
+      "decision": "Verify the portable package and normal offline CLI before choosing whether to recommend the speed candidate.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:30:10.609497+00:00",
+        "assessment": "Run 17 paired all 65 articles across 60 existing groups in 140.277 seconds (27.80 pairs/min). No new groups. Complex maintenance used 16 groups and five families, Bär 16 groups and 11 families, workwear 16 groups and nine families, denim 12 groups and one family. All 65 structured outputs and ordered shortlists matched. The 35 model calls had one fill and 34 hits, no repeats. Summed article latency fell from 69.121 to 57.887 seconds (16.25%), with medians 1.472 and 1.146. Limited model use on these sources is the main throughput driver. Peak RSS 1.44 GB.",
+        "examples": [
+          "Maintenance retained ten exact of twelve provisional labels and no wrong issuance.",
+          "Bär and workwear retained the same wrong classifications and abstentions.",
+          "Across runs 13 to 17 the frozen nine-source scope and separate synthetic panel can now be reconciled article by article."
+        ],
+        "next_experiment": "Verify both manifests and invoke standalone CLI on offline reference and challenger MPS processes with a different fixed Python hash seed. Verify challenger CPU and complete package tests. Validate every result against JSON Schema and official catalog descriptions."
+      }
+    },
+    {
+      "round": 18,
+      "hypothesis": "The standalone prefix package passes its full portable test suite and preserves the MPS CLI contract, with CPU inference independently validated.",
+      "status": "measured",
+      "started_at": "2026-11-21T09:30:11.246651+00:00",
+      "metrics": {},
+      "device": "MPS and CPU",
+      "portable_verification": {
+        "python_hash_seed": 7,
+        "offline": true,
+        "reference_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "portable_tests_passed": 59,
+        "challenger_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "challenger_cpu": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "mps_full_output_matches": 4,
+        "cpu_full_output_matches_mps": 4
+      },
+      "phase": "Passed the independent offline CLI and portable unit tests",
+      "updated_at": "2026-11-21T09:31:07.866550+00:00",
+      "elapsed_seconds": 56.61848362511955,
+      "peak_process_rss_bytes": 7449018368,
+      "reference": {
+        "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+        "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+      },
+      "challenger": {
+        "release": "v0.4.36-decision-aware-prefix-rc.1",
+        "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 56.849,
+      "journal_status": "completed",
+      "decision": "Recommend the recoverable speed package for experimental use on the measured scope and investigate French classification quality separately.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T09:32:15.255759+00:00",
+        "assessment": "Run 18 validated four published synthetic CLI cases in independent offline processes. Four MPS output pairs match excluding the release identifier in 56.849 total verification seconds (4.22 pairs/min including full package tests and additional CPU run). No new product groups or families. The challenger CPU outputs match its MPS outputs for these four cases. All 59 unit tests pass. Peak child RSS 7.45 GB. Startup and the more memory-intensive CPU subprocess dominate this smoke check. Native results across 264 matched records remain identical; aggregate matched MPS article time fell 510.842 to 451.249 seconds (11.67%).",
+        "examples": [
+          "The fixture retains one classified, two review and one invalid input result after catalog-description and schema validation.",
+          "The complete comparison includes 224 real small-model calls per native arm, 12 near-decision redos and 209 cached hits.",
+          "The French provisional panel has 32 misses lacking the expected leaf and 28 misses that already contain it."
+        ],
+        "next_experiment": "Use known provisional labels only in an outcome-aware French diagnostic. Replace one alternate option with the expected leaf, holding its lexical weight fixed across two positions. Measure how often the unchanged small model selects it, with prior outputs pinned by digest. Do not use these predictions for release promotion or training."
       }
     }
   ],

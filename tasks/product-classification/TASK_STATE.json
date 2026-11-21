@@ -639,8 +639,8 @@
   "task_history": [],
   "session_summary": {
     "latest_teacher_review": "teacher-ten-hour-20261120",
-    "reference_candidate": "v0.4.25-reproducible-retrieval-rc.1",
-    "recommended_experimental_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
+    "reference_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
+    "recommended_experimental_candidate": "v0.4.36-decision-aware-prefix-rc.1",
     "source_files": 9,
     "source_articles": 3129680,
     "new_native_reviewed_records": 72,
@@ -649,7 +649,7 @@
     "shortlisted_choice_training_records": 240,
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
-    "matched_native_comparison": "experiments/evaluations/teacher-ten-hour-20261120-matched-confirmed-legacy.json",
+    "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-prefix.json",
     "source_snapshot_manifest": "experiments/snapshots/teacher-ten-hour-20261120/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
@@ -1194,6 +1194,20 @@
       "classification_unchanged_outside_scope": 435,
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_confirmed_legacy_candidate.py"
+    },
+    "v0.4.36-decision-aware-prefix-rc.1": {
+      "release_id": "v0.4.36-decision-aware-prefix-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.36-decision-aware-prefix-rc.1",
+      "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c",
+      "status": "verified_experimental",
+      "production_approved": false,
+      "release_decision": "experiments/release-decisions/v0.4.36-decision-aware-prefix-rc.1.json",
+      "portable_tests": "59 passed",
+      "independent_cli_smoke": "Four validated MPS pairs and four CPU validations at hash seed seven.",
+      "paired_package_records": 296,
+      "classification_unchanged": 296,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_prefix_cache_candidate.py --decision-aware"
     }
   },
   "retained_experiment": {
@@ -1216,7 +1230,7 @@
     "confirmation_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "bundle": "v0.4.0-catalog-rc.1"
   },
-  "recommended_experimental_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
+  "recommended_experimental_candidate": "v0.4.36-decision-aware-prefix-rc.1",
   "native_teacher_review": {
     "id": "maintenance-native-review-v1",
     "reference": "experiments/candidates/native/maintenance-review-v1.json",
@@ -1787,7 +1801,7 @@
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
   "source_profile_session": "experiments/sessions/teacher-four-hour-20261120-start.json",
-  "latest_native_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
+  "latest_native_candidate": "v0.4.36-decision-aware-prefix-rc.1",
   "latest_machine_candidate": "v0.4.5-machine-rc.1",
   "latest_title_candidate": "v0.4.6-title-rc.1",
   "latest_experimental_comparison": "teacher-four-hour-20261120-35",
@@ -1820,5 +1834,16 @@
   "latest_tool_drive_candidate": "v0.4.11-tool-drive-rc.1",
   "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
-  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1"
+  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
+  "active_session": {
+    "id": "teacher-five-minute-20261121",
+    "mode": "teacher_review",
+    "progress": ".artifacts/teacher-five-minute-20261121/progress.json",
+    "report": "deliverables/CurrentState/session-teacher-five-minute-20261121.html",
+    "evaluation": "experiments/evaluations/teacher-five-minute-20261121.json",
+    "budget_seconds": 14400,
+    "review_interval_seconds": 300,
+    "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
+    "reviewed_runs": 18
+  }
 }

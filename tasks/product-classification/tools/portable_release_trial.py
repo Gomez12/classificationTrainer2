@@ -1,0 +1,119 @@
+"""Compare sealed packages through their independent offline CLI."""
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+from resource import RUSAGE_CHILDREN, getrusage
+import subprocess
+import sys
+from time import monotonic
+
+from jsonschema import Draft202012Validator
+
+from framework.experiments.runner import now
+from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
+from long_trial import TASK, page
+
+
+def invoke(bundle, arguments, deadline, environment):
+    return subprocess.run(
+        [sys.executable, "-B", *arguments], cwd=bundle, env=environment,
+        capture_output=True, text=True, check=True, timeout=max(1, deadline - monotonic() - 5),
+    )
+
+
+def inspect_outputs(output, manifest, catalog, schema):
+    results = json.loads(output)
+    if not isinstance(results, list) or len(results) != 4:
+        raise ValueError("The published fixture must yield four validated results")
+    statuses = Counter()
+    for result in results:
+        schema.validate(result)
+        if result.pop("ReleaseVersion") != manifest["release_id"]:
+            raise ValueError("The runtime did not report the selected release")
+        for entry in result["Classification"]:
+            statuses[entry["Status"]] += 1
+            if detail := entry["EzBaseClassification"]:
+                path = "/".join(detail[f"Classification{depth}Id"] for depth in range(1, 5))
+                if (path not in catalog or entry["ClassificationVersion"] != manifest["catalog"]["version"]
+                        or any(catalog["/".join(path.split("/")[:depth])][detail["DescriptionLanguage"]]
+                               != detail[f"Classification{depth}Description"] for depth in range(1, 5))):
+                    raise ValueError("The CLI result does not match the pinned official taxonomy")
+    if not statuses["classified"] or not statuses["needs_review"] or not statuses["invalid_input"] or statuses["error"]:
+        raise ValueError("The fixture must exercise successful, review and invalid input outcomes")
+    return results, statuses
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    folder = args.spec.parent
+    archive = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    started = monotonic()
+    wall_remaining = (datetime.fromisoformat(spec["wall_deadline"]) - datetime.now(timezone.utc)).total_seconds()
+    deadline = min(args.deadline, started + wall_remaining)
+    result_path = folder / f"result-{spec['round']:02}.json"
+    result = {"round": spec["round"], "hypothesis": spec["hypothesis"], "status": "running",
+              "started_at": now(), "metrics": {}, "device": "MPS and CPU", "portable_verification": {}}
+
+    def publish(phase):
+        result.update(phase=phase, updated_at=now(), elapsed_seconds=monotonic() - started,
+                      peak_process_rss_bytes=getrusage(RUSAGE_CHILDREN).ru_maxrss
+                      * (1 if sys.platform == "darwin" else 1024))
+        write_json(result_path, result)
+        page(report, archive, result)
+
+    environment = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    environment.update(PYTHONHASHSEED="7", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    store = ROOT / ".artifacts/releases/product-classification"
+    result["portable_verification"]["python_hash_seed"] = 7
+    result["portable_verification"]["offline"] = True
+    outputs = {}
+    for side, devices in (("reference", ("mps",)), ("challenger", ("mps", "cpu"))):
+        requested = spec[side]
+        bundle = store / identifier(requested["release"])
+        publish(f"Verifying the independent {side} bundle and its pinned file inventory")
+        manifest = verify(bundle)
+        if digest(bundle / "manifest.json") != requested["manifest_sha256"]:
+            raise ValueError("The package manifest differs from the sealed comparison")
+        fixture = bundle / "examples/synthetic-products.json"
+        with gzip.open(bundle / manifest["catalog"]["path"], "rt", encoding="utf-8") as stream:
+            catalog = json.load(stream)["nodes"]
+        schema = Draft202012Validator(read_json(bundle / "schemas/product-result.schema.json"))
+        if side == "challenger":
+            publish("Running the complete portable unittest suite")
+            completed = invoke(bundle, ["-m", "unittest", "discover", "-s", "tests"], deadline, environment)
+            match = re.search(r"Ran (\d+) tests?", completed.stderr)
+            if match is None or "skipped=" in completed.stderr:
+                raise ValueError("The standalone test suite did not run completely")
+            result["portable_verification"]["portable_tests_passed"] = int(match.group(1))
+        for device in devices:
+            label = f"{side}_{device}"
+            publish(f"Validating the standalone {side} CLI on {device.upper()}")
+            completed = invoke(bundle, ["classify.py", "--input", str(fixture), "--model-dir", str(args.model_dir),
+                                        "--device", device], deadline, environment)
+            outputs[label], counts = inspect_outputs(completed.stdout, manifest, catalog, schema)
+            result["portable_verification"][label] = {"statuses": dict(counts), "records": len(outputs[label]),
+                                                      "fixture_sha256": digest(fixture)}
+    if outputs["reference_mps"] != outputs["challenger_mps"]:
+        raise ValueError("The independent MPS CLI changed structured results")
+    result["portable_verification"]["mps_full_output_matches"] = len(outputs["reference_mps"])
+    result["portable_verification"]["cpu_full_output_matches_mps"] = sum(
+        cpu == mps for cpu, mps in zip(outputs["challenger_cpu"], outputs["challenger_mps"], strict=True))
+    result["status"] = "measured"
+    publish("Passed the independent offline CLI and portable unit tests")
+
+
+if __name__ == "__main__":
+    main()
