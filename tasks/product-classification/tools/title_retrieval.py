@@ -6,7 +6,9 @@ from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
 from article_kind_reserve import ARTICLE_KIND_MODES, ArticleKindReserve
 from article_role_fusion import ARTICLE_ROLE_RESERVES, ArticleRoleFusion
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
+from catalog_ancestor_search import CATALOG_ANCESTOR_MODE, CatalogAncestorSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
+from component_scoped_search import COMPONENT_SCOPE_MODE, ComponentScopedSearch
 from cross_field_catalog import CrossFieldCatalog
 from declared_material_search import MATERIAL_ROLE_MODES, DeclaredMaterialSearch
 from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
@@ -26,6 +28,7 @@ from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from tabular_article_focus import TABULAR_FOCUS_MODES, TabularArticleFocus
 from technical_retrieval import TechnicalRetrieval
+from weighted_article_search import WEIGHTED_ARTICLE_MODES, WeightedArticleSearch
 from xml_context_search import XMLContextSearch, XML_SEARCH_MODES
 from xml_article_properties import XMLArticleProperties, XML_PROPERTY_MODES
 from xml_corroborated_search import XML_CORROBORATED_MODE, XMLCorroboratedSearch
@@ -158,6 +161,12 @@ def search_view(catalog, lexical, mode, role_search=None):
         return TitleRetrieval(lexical, mode)
     if mode == "cross_field_catalog":
         return CrossFieldCatalog(catalog, lexical)
+    if mode == CATALOG_ANCESTOR_MODE:
+        return CatalogAncestorSearch(catalog, lexical)
+    if mode == COMPONENT_SCOPE_MODE:
+        return ComponentScopedSearch(catalog, lexical)
+    if mode in WEIGHTED_ARTICLE_MODES:
+        return WeightedArticleSearch(catalog, lexical, mode)
     if mode == MACHINE_FUNCTION_MODE:
         return MachineFunctionSearch(catalog, lexical)
     if mode in {"powered_catalog", "powered_catalog_aliases"}:

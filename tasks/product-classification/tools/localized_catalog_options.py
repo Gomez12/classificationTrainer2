@@ -50,3 +50,24 @@ class LocalizedCatalogOptions:
             return self.model.choose(conversation, count)
         content = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
         return self.model.choose([*conversation[:-1], {**message, "content": content}], count)
+
+
+class FullCatalogOptions(LocalizedCatalogOptions):
+    """Show complete available category paths in the article's locale."""
+
+    def choose(self, conversation, count):
+        message = conversation[-1]
+        payload = json.loads(message["content"])
+        options = payload["options"]
+        engine, product = self.classifier, self.product
+        paths = original_paths(engine, product, options, count)
+        language = self.language if self.language in {"nl", "en", "fr", "de"} else "en"
+        tag = "nl-NL" if language == "nl" else language
+        name = {"nl": "dutch", "en": "english", **DISPLAY_LANGUAGES}[language]
+        for option, leaf in zip(options, paths, strict=True):
+            labels = engine.catalog.labels(leaf, tag)
+            if all(labels):
+                option[name] = labels
+        self.applied = language
+        content = json.dumps(payload, ensure_ascii=False).replace("<", "\u003c").replace(">", "\u003e")
+        return self.model.choose([*conversation[:-1], {**message, "content": content}], count)

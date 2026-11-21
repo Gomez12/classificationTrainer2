@@ -1,0 +1,124 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-33",
+  "round": 33,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 115,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "challenger": {
+    "id": "article_role_lora_84",
+    "changes": "Continued task-adapted candidate selection from 84 actual weight updates."
+  },
+  "sample_seed": 2026112231,
+  "panels": {
+    "kind_development": {
+      "count": 15,
+      "file": "article-kind-natural-v1-development.jsonl",
+      "sha256": "0c0a35831c273c6e87cf08082e76e136b9b6a7e2e3524f3de9970e60e78c87f1",
+      "label": "Family-disjoint Golden Synthetic with independent title and article kind",
+      "split": "development"
+    },
+    "french_stratified_native": {
+      "count": 9,
+      "label": "Reachable retry cases and controls from the fixed supplier benchmark",
+      "native_review": {
+        "file": "two-minute-kind-broad-french-stratified-native-v1.json",
+        "sha256": "43154e7c9faa2aead53f39d8b62051c4ab9f92b981dd67c6d410adb5ecd5f476"
+      }
+    },
+    "english_numbered_context_native": {
+      "count": 6,
+      "label": "Reachable retry cases and controls from the fixed supplier benchmark",
+      "native_review": {
+        "file": "two-minute-kind-broad-english-numbered-context-native-v1.json",
+        "sha256": "0d1446944a0258232e5cbd5571eddb54e28322de8f2dae5ce77b03d3f3c8ec65"
+      }
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "adapted": true
+    }
+  },
+  "hypothesis": "The longer genuine adaptation has measurable quality effects on the exact held-out pilot.",
+  "adapter": {
+    "path": ".artifacts/teacher-two-minute-20261121/adapter-32/step-042",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "81847cd7788a28c3b420256c58eb31b59bdf18db0414d66e5c10862caadba324"
+    },
+    "dataset_sha256": "516c1100632e93cbbbca8ba71588fa9c009f1f8e536d4e828c23855f64808693",
+    "steps": 42
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "2674b1f123c9cc480a31aaa1278af15e0bb3a707b3d0ebbf01bcef3b45abc1fa",
+    "tools/retrieval_trial.py": "eb8f1215f998af30afbcc354ad274fc458cdda41f7a822aacfcd2fa79c933cc6",
+    "tools/title_retrieval.py": "0542103725e624abc877f681de0c43d021b14cf2713e13911d76abc890c8aa24",
+    "tools/family_diversity_search.py": "5121fc220b001905297ac8f79e700d9c5846dfdb1bcdb325a067cffb86c3b71b",
+    "tools/machine_function_search.py": "e821f37420492979386ec7bc19ca058e54997f166b2761e2600b73107827f505",
+    "tools/machine_article_fields.py": "e5c2fa27c05876c4e2d766d623ba941f83f1296e5a176feb514fd1aed3acacf4",
+    "tools/breadth_trial.py": "5e8433a3e4d01b31c27be32c5eacda09ea9a175f86f1dfbf912460b0beedd98c",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/article_kind_reserve.py": "a95b34aac986a5c8f21ec304c984cc8a5ace9df4b0718d9db92b11395688f832",
+    "tools/declared_material_search.py": "ef5c5c9cdd4ea74cccb0b396cd3a23ca904f95e4b697e233f41fc5b4cabbb286",
+    "tools/article_material_guard.py": "43b42f82c9bdd964852e9040040611d2db8a0e60952ae8e295c6502bd62a89fe",
+    "tools/catalog_qualifier_guard.py": "cfb452306a311ac1d9a4c887bb9e007eefddc9d46f730b1499909601d226ca1d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "experiments/candidates/article-scope-prompt-v1.md": "39068a2c5c4b64fe9312f112fb14152de8b35a7876b30063130e506dbe7fbddf",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-33.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1471654.045789416"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T15:52:59.002051+00:00",
+  "status": "completed",
+  "elapsed_seconds": 80.718,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T15:54:53.995520+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T15:54:19.742228+00:00"
+}

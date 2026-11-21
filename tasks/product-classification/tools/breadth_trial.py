@@ -15,6 +15,8 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from article_kind_reserve import ArticleKindReserve
+from component_scoped_search import ComponentScopedSearch
+from weighted_article_search import WeightedArticleSearch
 from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
@@ -42,7 +44,7 @@ from label_coverage_search import LabelCoverageSearch
 from legacy_article_options import LegacyArticleOptions, focused_article_evidence
 from legacy_article_search import LegacyArticleSearch
 from localized_workwear import LocalizedWorkwear
-from localized_catalog_options import LocalizedCatalogOptions
+from localized_catalog_options import FullCatalogOptions, LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
@@ -173,7 +175,7 @@ def predict(classifier, product, direct):
     if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         deployed_search = search
-        if isinstance(search, (ArticleKindReserve, DeclaredMaterialSearch, FamilyDiversitySearch)):
+        if isinstance(search, (ArticleKindReserve, ComponentScopedSearch, DeclaredMaterialSearch, FamilyDiversitySearch, WeightedArticleSearch)):
             # Preserve the sealed classifier's native recovery type and evidence checks.
             sealed_classifier = import_module(type(classifier).__module__)
             deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
@@ -585,7 +587,8 @@ def main():
         if arm.get("localized_catalog_options"):
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
-            model_views[name] = LocalizedCatalogOptions(base_model)
+            view = FullCatalogOptions if arm["localized_catalog_options"] == "full" else LocalizedCatalogOptions
+            model_views[name] = view(base_model)
         if arm.get("structured_evidence_options"):
             if name in model_views:
                 raise ValueError("Structured evidence requires the original candidates")
