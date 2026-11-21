@@ -1,0 +1,104 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-36",
+  "round": 36,
+  "python_hash_seed": 0,
+  "worker": "qualifier_replay_trial.py",
+  "max_run_seconds": 1795,
+  "bundle": "v0.4.29-confirmed-legacy-evidence-rc.1",
+  "reference": {
+    "release": "v0.4.29-confirmed-legacy-evidence-rc.1",
+    "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2"
+  },
+  "challenger": "Explicit qualifier review or corroborated sibling",
+  "hypothesis": "A conflict between a specific sold-article field and independently stated catalog qualifiers identifies wrong issued leaves without reducing valid broad coverage.",
+  "qualifier_sources": [
+    {
+      "round": 25,
+      "arm": "challenger",
+      "panels": [
+        "dutch_underrepresented_native",
+        "french_stratified_native",
+        "english_numbered_context_native",
+        "fasteners_native",
+        "maintenance_native",
+        "bar_native",
+        "makita_native",
+        "workwear_native",
+        "denim_native"
+      ],
+      "diagnostics_sha256": "df4debf5a17ab1826987071849a451ad99aa7e214d8e0ec4b73b0f9008be6bd5"
+    },
+    {
+      "round": 24,
+      "arm": "challenger",
+      "panels": [
+        "legacy_alias_confirmation",
+        "new_dutch_native",
+        "new_english_native",
+        "new_french_native",
+        "new_bar_native"
+      ],
+      "diagnostics_sha256": "d14deb8496c8141a63f195a9cec7b96d862ad611b53e18064189a99ef1caa75e"
+    },
+    {
+      "round": 31,
+      "arm": "reference",
+      "panels": [
+        "new_family_development"
+      ],
+      "diagnostics_sha256": "dba441001cfdac4b04395754b41c3b45564353ad73503d3fbc32269217be2e28"
+    }
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "931535692ac27b5fc46d4ad721e9ab610708e9f4ad2fc439f120f18d7b4d90e9",
+    "tools/qualifier_replay_trial.py": "6693cdae5d169cf6d983614f688d5dfbe706083ef5ea4634725713b622b7391e",
+    "tools/catalog_qualifier_guard.py": "cfb452306a311ac1d9a4c887bb9e007eefddc9d46f730b1499909601d226ca1d",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/breadth_trial.py": "0e7f623f1d7925e7ad0806b1183a5988719cacc3603523b942044449f2b3a4da",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/long_trial.py": "431b3dcc14f24df6e6e817bf4157be99b3542e75c8b5ccf0e681624ac8c5b5f9",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/structured_standard.py": "383d8576c6556fc3a5c86835a1d41b84b83a9ddd0e13355a514dac5874e9ac1b",
+    "tools/typed_machine_tap.py": "e80b52f2aa352fbb313b22661097662f0b0a5fd2161c19566a1204f4eccd0e53",
+    "tools/typed_standard_gate.py": "b673ad16f4454556868d59a450e52861274b87d04e025acc2cec6e30564c9ac0",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/qualifier_replay_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-ten-hour-20261120/spec-36.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1433060.371642666"
+  ],
+  "session_id": "teacher-ten-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 36000,
+  "authorized_budget_seconds": 36000,
+  "run_limit_seconds": 1795,
+  "started_at": "2026-11-21T04:41:44.347564+00:00",
+  "status": "completed",
+  "elapsed_seconds": 2.118,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T05:11:39.333447+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T04:41:46.482008+00:00"
+}

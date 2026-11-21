@@ -57,6 +57,7 @@ from structured_cutting_tool import StructuredCuttingTool
 from structured_evidence_options import StructuredEvidenceOptions
 from structured_standard import StructuredStandard
 from structured_tool_drive import StructuredToolDrive
+from tabular_metadata_options import TabularMetadataOptions, applies_to as uses_tabular_metadata
 from title_retrieval import TITLE_MODES, search_view
 from title_trial import predicted, quality
 from typed_machine_tap import TypedMachineTap
@@ -520,6 +521,10 @@ def main():
             if name in model_views or name != "challenger" or spec.get("challenger_bundle"):
                 raise ValueError("Conditional choice scoring requires the original standalone comparison")
             model_views[name] = ConditionalChoicePrior(base_model, arm["conditional_choice_prior"])
+        if arm.get("tabular_metadata_options"):
+            if name in model_views or name != "challenger" or spec.get("challenger_bundle"):
+                raise ValueError("Tabular metadata comparison requires original standalone options")
+            model_views[name] = TabularMetadataOptions(base_model)
         if "binary_review_score" in arm:
             if name in model_views:
                 raise ValueError("Binary scoring requires the original option data")
@@ -591,6 +596,9 @@ def main():
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
     sparse_review_only = (scope_policy == {**reference_policy, "sparse_part_review": True}
                           and reference_policy == {"retrieval_mode": "baseline"})
+    tabular_metadata_only = scope_policy == {**reference_policy, "tabular_metadata_options": True}
+    if isinstance(model_views.get("challenger"), TabularMetadataOptions) and not tabular_metadata_only:
+        raise ValueError("Tabular metadata removal must be the only arm difference")
     legacy_search = {"retrieval_mode": "legacy_article_normalized"}
     scoped_legacy_search = {**legacy_search, "legacy_article_options": "confirmed_alias"}
     confirmed_legacy_search = {"retrieval_mode": "legacy_article_confirmed", "legacy_article_options": "confirmed_article"}
@@ -667,7 +675,9 @@ def main():
                     unchanged_legacy = (method == "challenger" and legacy_search_only and search.query(evaluated) is None)
                     unchanged_legacy_evidence = (method == "challenger" and legacy_evidence_only
                                                  and focused_article_evidence(evaluated.evidence) is None)
-                    unchanged_policy = unchanged_sparse or unchanged_legacy or unchanged_legacy_evidence
+                    unchanged_tabular = (method == "challenger" and tabular_metadata_only
+                                         and not uses_tabular_metadata(evaluated))
+                    unchanged_policy = unchanged_sparse or unchanged_legacy or unchanged_legacy_evidence or unchanged_tabular
                     saved = recorded if method == "reference" or unchanged_context else None
                     if unchanged_context:
                         current["unchanged_candidate_context_replays"] = current.get(
@@ -678,6 +688,7 @@ def main():
                         info = {**original_info, "seconds": None, "model_seconds": None}
                         counter = ("unchanged_sparse_review_replays" if unchanged_sparse else
                                    "unchanged_legacy_evidence_replays" if unchanged_legacy_evidence else
+                                   "unchanged_tabular_metadata_replays" if unchanged_tabular else
                                    "unchanged_legacy_article_replays")
                         current[counter] = current.get(counter, 0) + 1
                     elif unchanged_language:
@@ -708,7 +719,8 @@ def main():
                         engine = engines[method]
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
-                        if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions)):
+                        if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions,
+                                                     TabularMetadataOptions)):
                             engine.model.prepare(evaluated)
                         if isinstance(engine.model, (LocalizedCatalogOptions, RepeatedLeafOptions)):
                             engine.model.prepare(engine, evaluated)
@@ -763,6 +775,11 @@ def main():
                                 raise ValueError("A score correction changed the shortlist")
                             if info["model_seconds"] is not None:
                                 info["conditional_choice_prior"] = engine.model.last
+                        if isinstance(engine.model, TabularMetadataOptions):
+                            if info["candidates"] != original[2]["candidates"]:
+                                raise ValueError("Removing commercial metadata changed the shortlist")
+                            if info["model_seconds"] is not None:
+                                info["tabular_metadata"] = engine.model.last
                         if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
                             info["binary_scores"] = engine.model.last
                         if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
@@ -825,6 +842,7 @@ def main():
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "option_order": info.get("option_order"),
                         "conditional_choice_prior": info.get("conditional_choice_prior"),
+                        "tabular_metadata": info.get("tabular_metadata"),
                         "binary_scores": info.get("binary_scores"),
                         "score_trace": info.get("score_trace"),
                         "family_search": info.get("family_search"),

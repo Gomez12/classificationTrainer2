@@ -70,7 +70,7 @@ def main():
                       "native_risk_review_trial.py", "shortlisted_training_trial.py",
                       "catalog_alias_inventory_trial.py", "retrieval_stability_trial.py", "decision_route_trial.py",
                       "route_fallback_trial.py", "legacy_confirmation_trial.py", "catalog_family_embedding_trial.py",
-                      "natural_evidence_audit_trial.py"}:
+                      "natural_evidence_audit_trial.py", "qualifier_replay_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:

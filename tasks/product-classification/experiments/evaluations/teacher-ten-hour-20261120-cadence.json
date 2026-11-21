@@ -504,6 +504,13 @@
       "worker_seconds": 72.573,
       "reason": "Per-record verification was not wired to the normal inference path.",
       "included_in_completed_comparisons": false
+    },
+    {
+      "run": 34,
+      "task": "Rejected native and synthetic replay attempt",
+      "worker_seconds": 13.432,
+      "reason": "Fixture generator version mismatch before classification.",
+      "included_in_completed_comparisons": false
     }
   ],
   "training_continuation": {
@@ -646,5 +653,63 @@
     "worker_seconds": 1698.92,
     "note": "The exact number of published pairs available at 900 seconds was not captured. These are measured bounds.",
     "comparison_receipt": "experiments/evaluations/teacher-ten-hour-20261120-matched-abstention-checkpoints.json"
+  },
+  "equal_step_recipe_evaluation": {
+    "run": 35,
+    "mode": "last_published_by_900",
+    "started_at": "2026-11-21T04:18:04.253109+00:00",
+    "source_checkpoint_timestamp": "2026-11-21T04:32:18.394859+00:00",
+    "worker_seconds": 1238.39,
+    "matched_cases": 168,
+    "panels": {
+      "new_dutch_native": {
+        "matched_cases": 21,
+        "target": 24
+      },
+      "new_english_native": {
+        "matched_cases": 21,
+        "target": 24
+      },
+      "new_french_native": {
+        "matched_cases": 21,
+        "target": 24
+      },
+      "new_bar_native": {
+        "matched_cases": 21,
+        "target": 24
+      },
+      "dutch_underrepresented_native": {
+        "matched_cases": 21,
+        "target": 36
+      },
+      "natural_product_new_development": {
+        "matched_cases": 21,
+        "target": 28
+      },
+      "natural_product_v2_development": {
+        "matched_cases": 21,
+        "target": 25
+      },
+      "natural_development": {
+        "matched_cases": 21,
+        "target": 48
+      }
+    },
+    "model_calls": {
+      "original_recipe": 153,
+      "reference": 153,
+      "withheld_recipe": 153
+    },
+    "first_published_after_900": {
+      "timestamp": "2026-11-21T04:33:09.167410+00:00",
+      "matched_cases": 176,
+      "worker_seconds": 904.914301
+    },
+    "final_matched_cases": 233,
+    "additional_paired_after_15_minute_bounds": [
+      57,
+      65
+    ],
+    "comparison_receipt": "experiments/evaluations/teacher-ten-hour-20261120-matched-582-step-recipes.json"
   }
 }
