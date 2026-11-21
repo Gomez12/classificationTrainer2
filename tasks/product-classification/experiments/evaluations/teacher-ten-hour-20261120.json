@@ -6,8 +6,8 @@
   "started_at": "2026-11-20T22:00:03.322308+00:00",
   "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher rejected neutral option-score correction and selected counterfactual shortlist training",
-  "updated_at": "2026-11-21T03:13:39.752636+00:00",
+  "phase": "Teacher saved the counterfactual training checkpoints and selected fixed-list evaluation",
+  "updated_at": "2026-11-21T03:45:42.948225+00:00",
   "rounds": [
     {
       "round": 1,
@@ -13163,6 +13163,68 @@
           "Run 8's supported-shortlist LoRA used the exact leaf in all positive training calls. The separate insufficient examples do not teach refusal among credible nearby candidates when the exact article is evident but its leaf is absent."
         ],
         "next_experiment": "Retrain from original LFM3 with the same versioned 641-example training corpus, rank, seed, retrieval and learning rate. At every fifth optimizer update replay a previously supported fictional article with the exact leaf withheld and a legitimate lower-ranked distractor added to preserve shortlist width. Guard identical official leaf text. Retain the original base and prior equal-step comparison checkpoint. Measure true held-out correct outcomes, wrong issues when the correct candidate is absent and review behavior after training."
+      }
+    },
+    {
+      "round": 32,
+      "hypothesis": "A fixed-width supervised missing-correct-option contrast teaches abstention on insufficient candidate support without abolishing useful exact leaf selections.",
+      "status": "partial",
+      "started_at": "2026-11-21T03:13:50.210532+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-21T03:43:37.817417+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 960,
+        "completed": 862,
+        "first_loss": 0.07477539777755737,
+        "last_loss": 0.151790589094162,
+        "records": 640,
+        "parameters": 53248,
+        "targets": {
+          "supported": 557,
+          "authored": 296,
+          "withholding_attempts": 172,
+          "insufficient": 138,
+          "missing_expected": 167
+        },
+        "withhold_expected_every": 5,
+        "unique_examples": 585,
+        "unique_groups": 585
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-ten-hour-20261120/adapter-32/step-862",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "07f91f5d254608a7cd87154b161fcda1ebad937c0777add98a6ea391cf82f1fa"
+        },
+        "dataset_sha256": "a4ae36d52c953910c1dc83dc12e06e398a7c00e43d0283d74b3e4adf0a64db6a",
+        "steps": 862
+      },
+      "finished_at": "2026-11-21T03:43:37.817388+00:00",
+      "peak_process_rss_bytes": 2102591488,
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": "Rank-8 LFM3 supervised fixed-width shortlist contrasts",
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1787.722,
+      "journal_status": "completed",
+      "decision": "Retain three research checkpoints. Compare the 15-minute and final checkpoints with unchanged LFM3 in a matched held-out comparison.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T03:45:42.947808+00:00",
+        "assessment": "Run 32 finished safely at 862/960 optimizer updates in 1,787.722 s MPS, with 2.103 GB peak host process RSS. Step456 was fully saved at 896.806 seconds, with 341 unique examples. The remaining interval added 406 updates and 244 unique examples, reaching 585 of 640. Targets were 557 supported, 167 withheld and 138 insufficient. Five of 172 attempted counterfactuals retained the original target. Checkpoints 456, 582 and 862 contain the same 53,248 trainable rank-8 parameters. One row from the previous inventory was excluded because later confirmation protects its family.",
+        "examples": [
+          "Median observed supported loss changed from 0.276 to 0.132 before versus after step456, while withheld-target loss changed from 2.526 to 3.081 and insufficient-target loss from 2.601 to 3.025. These are per-update training diagnostics on different examples.",
+          "Difficult late withheld examples include a galvanized angle bracket and a rack eye fitting. The supplied part is identifiable, yet plausible unrelated choices remain after the exact option is removed.",
+          "Difficult supported cases include soft galvanized tie wire and a spade with a curved neck. The evaluated policy needs to preserve exact results and distinguish missing-option review from insufficient descriptions."
+        ],
+        "next_experiment": "Compare the same sealed classifier with original LFM3 and both retained trajectory checkpoints. Freeze all lists across 393 cases: the current nine-source native cohort, four further reviewed native panels, and the new Golden Synthetic development set. Reuse only checksummed v0.4.25 native predictions and measure exact, wrong, missing-exact wrong, review and latency."
       }
     }
   ],

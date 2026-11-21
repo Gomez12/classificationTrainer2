@@ -453,6 +453,31 @@
         "reference": 179,
         "challenger": 179
       }
+    },
+    {
+      "run": 32,
+      "started_at": "2026-11-21T03:13:50.048776+00:00",
+      "source_checkpoint_timestamp": "2026-11-21T03:28:53.892323+00:00",
+      "worker_seconds": 903.843547,
+      "matched_cases": 0,
+      "panels": {},
+      "model_calls": {},
+      "optimizer_updates": 459,
+      "target_optimizer_updates": 960,
+      "optimizer_targets": {
+        "supported": 289,
+        "authored": 156,
+        "withholding_attempts": 91,
+        "insufficient": 81,
+        "missing_expected": 89
+      },
+      "checkpoint_at_cutoff": {
+        "step": 456,
+        "saved_utc": "2026-11-21T03:28:46.854950+00:00",
+        "seconds_after_worker_start": 896.806174,
+        "unique_examples": 341,
+        "unique_groups": 341
+      }
     }
   ],
   "scope": "The earlier nominal cadence and this live trial use different workloads and cache coverage. Within-run observations show additional work with a single loaded model and do not estimate the independent causal effect of changing the review deadline.",
@@ -563,5 +588,38 @@
       "eligible": 173
     },
     "outcome": "Rejected after losing four native exact outcomes and adding one wrong issue."
+  },
+  "shortlist_abstention_training": {
+    "run": 32,
+    "worker_seconds": 1787.722,
+    "checkpoint_by_15_minutes": 456,
+    "final_updates": 862,
+    "additional_updates": 406,
+    "unique_at_15_minutes": 341,
+    "unique_final": 585,
+    "additional_unique": 244,
+    "steps_attempted": 960,
+    "within_session_limit": true,
+    "final_targets": {
+      "supported": 557,
+      "authored": 296,
+      "withholding_attempts": 172,
+      "insufficient": 138,
+      "missing_expected": 167
+    },
+    "loss_medians": {
+      "supported": {
+        "first_456": 0.2760861814022064,
+        "after_456": 0.1324233040213585
+      },
+      "missing_expected": {
+        "first_456": 2.5256106853485107,
+        "after_456": 3.081083297729492
+      },
+      "insufficient": {
+        "first_456": 2.6012988090515137,
+        "after_456": 3.024861693382263
+      }
+    }
   }
 }

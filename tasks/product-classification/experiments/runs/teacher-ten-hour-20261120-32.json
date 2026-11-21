@@ -1,0 +1,77 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-32",
+  "round": 32,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 1795,
+  "hypothesis": "A fixed-width supervised missing-correct-option contrast teaches abstention on insufficient candidate support without abolishing useful exact leaf selections.",
+  "challenger": "Rank-8 LFM3 supervised fixed-width shortlist contrasts",
+  "training": {
+    "dataset": "shortlisted-choice-v3-train.jsonl",
+    "sha256": "a4ae36d52c953910c1dc83dc12e06e398a7c00e43d0283d74b3e4adf0a64db6a",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_xml",
+    "steps": 960,
+    "seed": 2026112208,
+    "learning_rate": 5e-05,
+    "natural_every": 4,
+    "withhold_expected_every": 5
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f12c6b06a5a86a2b93b11440c34705270209fede2af35348015145a7d7704fd2",
+    "tools/train_adapter_trial.py": "e5db6e92e5f633b4d11eba2ee8728d0e4bb5f8842aebacbd66d9003a512ce448",
+    "tools/train.py": "9a2cf96edbf823dd1edb5a516d905f0aa98322bbfc3c35d547f7321f5cd02c2f",
+    "tools/shortlisted_training_trial.py": "2310f9694f3f35b5eecdfde3eb6f42c6d8e69584f4feabdd17415186d1f75282",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/long_trial.py": "431b3dcc14f24df6e6e817bf4157be99b3542e75c8b5ccf0e681624ac8c5b5f9",
+    "tools/title_retrieval.py": "d0f1f828159bba73996bde758b24625532145a4b81506d8837711e4ca67b2204",
+    "tools/catalog_language.py": "0341c6d265e6ae23ef2eafcf83cba62bc65dc79e070c00d376aff23e7a945bd1",
+    "tools/xml_intro_phrase_search.py": "6af31239cce1c22905b56e7a10f51e723824dd8fae39018125840b149970c6b8",
+    "datasets/syntheticdata/shortlisted-choice-v3-train.jsonl": "a4ae36d52c953910c1dc83dc12e06e398a7c00e43d0283d74b3e4adf0a64db6a",
+    "datasets/syntheticdata/shortlisted-choice-v3-train.manifest.json": "d7e3f944cd680699ebb504cdf88c148810092da23cdc51ffcdce43053ac15f24"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-ten-hour-20261120/spec-32.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1427786.280732333"
+  ],
+  "session_id": "teacher-ten-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 36000,
+  "authorized_budget_seconds": 36000,
+  "run_limit_seconds": 1795,
+  "started_at": "2026-11-21T03:13:50.048776+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1787.722,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T03:43:45.036250+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T03:43:37.860931+00:00"
+}
