@@ -7,7 +7,7 @@ from product_names import DESCRIPTION_FIELDS, TITLE_FIELDS, normalized_name
 from role_retrieval import words
 
 
-PART_CODE = re.compile(r"[a-z0-9]{2,}(?:[-/][a-z0-9]+){0,2}\Z", re.I)
+PART_CODE = re.compile(r"(?=.{3,80}\Z)[a-z0-9]+(?:[-/][a-z0-9]+){0,2}\Z", re.I)
 GENERIC_HEAD = re.compile(r"([^\W\d_]{2,})(?:\s+\d+(?:[,.]\d+)?\s*(?:mm|cm|v|w)?)?\Z", re.I)
 FIELD_ROLES = {**dict.fromkeys(TITLE_FIELDS, "title"), **dict.fromkeys(DESCRIPTION_FIELDS, "description"),
                "brand": "brand", "merk": "brand", "type": "code"}

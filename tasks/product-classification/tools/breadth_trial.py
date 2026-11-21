@@ -32,6 +32,8 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from label_coverage_search import LabelCoverageSearch
+from legacy_article_options import LegacyArticleOptions, focused_article_evidence
+from legacy_article_search import LegacyArticleSearch
 from localized_workwear import LocalizedWorkwear
 from localized_catalog_options import LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
@@ -153,7 +155,7 @@ def predict(classifier, product, direct):
                 "margin": None, "resolver": direct[0],
             }
     search = classifier.search
-    if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch)):
+    if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         classifier.search, classifier.series_search = search.baseline.lexical, search
         try:
@@ -483,6 +485,10 @@ def main():
             if name in model_views:
                 raise ValueError("XML context filtering requires the original shortlist presentation")
             model_views[name] = XMLContextOptions(base_model)
+        if arm.get("legacy_article_options"):
+            if name in model_views or arm.get("retrieval_mode") != "legacy_article_normalized":
+                raise ValueError("Focused legacy evidence requires the same normalized shortlist")
+            model_views[name] = LegacyArticleOptions(base_model)
         if arm.get("localized_catalog_options"):
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
@@ -565,6 +571,11 @@ def main():
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
     sparse_review_only = (scope_policy == {**reference_policy, "sparse_part_review": True}
                           and reference_policy == {"retrieval_mode": "baseline"})
+    legacy_search_only = (scope_policy == {"retrieval_mode": "legacy_article_normalized"}
+                          and reference_policy == {"retrieval_mode": "baseline"} and alternate is None)
+    legacy_evidence_only = (scope_policy == {**reference_policy, "legacy_article_options": True}
+                            and reference_policy == {"retrieval_mode": "legacy_article_normalized"}
+                            and alternate is None)
     review_shortlist = None
     if review_mode := spec.get("review_shortlist"):
         baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
@@ -627,15 +638,22 @@ def main():
                                          and not affects_candidates(classifier.catalog, recorded["candidates"]))
                     unchanged_sparse = (method == "challenger" and sparse_review_only and alternate is None
                                         and not direct[1].choose(evaluated))
+                    unchanged_legacy = (method == "challenger" and legacy_search_only and search.query(evaluated) is None)
+                    unchanged_legacy_evidence = (method == "challenger" and legacy_evidence_only
+                                                 and focused_article_evidence(evaluated.evidence) is None)
+                    unchanged_policy = unchanged_sparse or unchanged_legacy or unchanged_legacy_evidence
                     saved = recorded if method == "reference" or unchanged_context else None
                     if unchanged_context:
                         current["unchanged_candidate_context_replays"] = current.get(
                             "unchanged_candidate_context_replays", 0) + 1
                     rescue = rescue_margin is not None and method == "challenger"
-                    if unchanged_sparse:
+                    if unchanged_policy:
                         status, leaf, original_info = original
                         info = {**original_info, "seconds": None, "model_seconds": None}
-                        current["unchanged_sparse_review_replays"] = current.get("unchanged_sparse_review_replays", 0) + 1
+                        counter = ("unchanged_sparse_review_replays" if unchanged_sparse else
+                                   "unchanged_legacy_evidence_replays" if unchanged_legacy_evidence else
+                                   "unchanged_legacy_article_replays")
+                        current[counter] = current.get(counter, 0) + 1
                     elif unchanged_language:
                         status, leaf, original_info = original
                         info = {**original_info, "seconds": None, "model_seconds": None}
@@ -664,7 +682,7 @@ def main():
                         engine = engines[method]
                         engine.search, engine.config, engine.instructions = search, config, instructions
                         engine.model = model_views.get(method, base_model)
-                        if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions)):
+                        if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions)):
                             engine.model.prepare(evaluated)
                         if isinstance(engine.model, (LocalizedCatalogOptions, RepeatedLeafOptions)):
                             engine.model.prepare(engine, evaluated)
@@ -677,6 +695,10 @@ def main():
                             else:
                                 result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
+                        if legacy_evidence_only and method == "challenger" and info["candidates"] != original[2]["candidates"]:
+                            raise ValueError("Focused evidence changed the ordered ranked options")
+                        if isinstance(engine.model, LegacyArticleOptions) and info["model_seconds"] is not None:
+                            info["legacy_article_options_applied"] = engine.model.article is not None
                         if language_metadata:
                             observed_language = result["InputLanguage"]
                             if method == "reference":
@@ -735,7 +757,7 @@ def main():
                                 status, leaf, info = original_status, original_leaf, before.copy()
                             info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
                                         review_rescue="accepted" if accepted else "declined", second_stage=detail)
-                    if not saved and not unchanged_language and not unchanged_sparse:
+                    if not saved and not unchanged_language and not unchanged_policy:
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
                     if method == "reference":
@@ -768,6 +790,7 @@ def main():
                         "article_context_filtered": info.get("article_context_filtered"),
                         "numeric_scores": info.get("numeric_scores"),
                         "xml_context_filtered": info.get("xml_context_filtered"),
+                        "legacy_article_options_applied": info.get("legacy_article_options_applied"),
                         "localized_option_language": info.get("localized_option_language"),
                         "structured_evidence": info.get("structured_evidence"),
                         "repeated_leaf_context": info.get("repeated_leaf_context"),
@@ -775,7 +798,7 @@ def main():
                         "evaluated_input_language": observed_language,
                         "language_unchanged_replay": unchanged_language,
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
-                        "recorded_reference": saved is not None or unchanged_language or unchanged_sparse,
+                        "recorded_reference": saved is not None or unchanged_language or unchanged_policy,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
                         "validation_status": row.get("validation_status"),
                     }, ensure_ascii=False) + "\n")

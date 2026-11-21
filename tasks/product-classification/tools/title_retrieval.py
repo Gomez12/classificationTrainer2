@@ -10,6 +10,7 @@ from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieval
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
+from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
 from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from technical_retrieval import TechnicalRetrieval
@@ -94,6 +95,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return CatalogFamilyRetrieval(catalog, lexical, mode)
     if mode in LABEL_COVERAGE_MODES:
         return LabelCoverageSearch(catalog, lexical, mode)
+    if mode in LEGACY_ARTICLE_MODES:
+        return LegacyArticleSearch(lexical, mode)
     if mode in XML_SEARCH_MODES:
         return XMLContextSearch(lexical, mode)
     if mode in XML_PROPERTY_MODES:
