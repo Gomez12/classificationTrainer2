@@ -6,8 +6,8 @@
   "started_at": "2026-11-21T08:17:52.295194+00:00",
   "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher restored split isolation and selected equal-budget control training",
-  "updated_at": "2026-11-21T10:05:24.393405+00:00",
+  "phase": "Teacher confirmed equal-update training and selected a matched three-arm evaluation",
+  "updated_at": "2026-11-21T10:12:44.419948+00:00",
   "rounds": [
     {
       "round": 1,
@@ -7633,6 +7633,135 @@
           "The old 120-update checkpoint cannot isolate an objective change on the revised corpus."
         ],
         "next_experiment": "Fit 120 updates of the unchanged cross-entropy recipe on the new 637-case split. Retain that checkpoint as a same-corpus comparison."
+      }
+    },
+    {
+      "round": 31,
+      "hypothesis": "A clean 637-record training split yields a reproducible 120-update cross-entropy control with verified holdout isolation.",
+      "status": "measured",
+      "started_at": "2026-11-21T10:05:24.829050+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-21T10:08:20.714560+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 120,
+        "completed": 120,
+        "first_loss": 0.13289202749729156,
+        "last_loss": 2.2404801845550537,
+        "records": 637,
+        "parameters": 53248,
+        "targets": {
+          "supported": 68,
+          "authored": 38,
+          "withholding_attempts": 24,
+          "insufficient": 28,
+          "missing_expected": 24
+        },
+        "withhold_expected_every": 5,
+        "unique_examples": 96,
+        "unique_groups": 96
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-five-minute-20261121/adapter-31/step-120",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "1aef007d0433981229fdcada73f1f47716b7be89ad2a5500c39910c3daece1e3"
+        },
+        "dataset_sha256": "98f3d20e5606943019f946f4646ec324749563045a7280c2c54886e0fd27bebc",
+        "steps": 120
+      },
+      "finished_at": "2026-11-21T10:08:20.714542+00:00",
+      "peak_process_rss_bytes": 2713419776,
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": "New disjoint rank-eight cross-entropy control adapter",
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 176.057,
+      "journal_status": "completed",
+      "decision": "Keep the measured equal-budget control checkpoint and train only the target-gap objective on the same sequence.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T10:09:04.589441+00:00",
+        "assessment": "Run 31 completed 120 real MPS updates in 176.057 seconds (40.90 updates/min, 2.71 GB peak RSS). There are no fresh inference pairs or new evaluation groups. The sample reached 96 distinct independent training groups, with 68 supported, 28 insufficient and 24 withheld-target objectives. There were 53,248 trainable parameters and the final adapter exists with verified hashes. Mean recorded loss for the first and last 20 objectives was 1.661 and 0.969 on different samples. Training loss alone does not establish a quality change.",
+        "examples": [
+          "The disjoint 637-row split passed the full current training inventory checks.",
+          "The 120-update adapter has the expected LoRA rank and fixed base-model revision.",
+          "Retain the control with its exact training dataset, seed and checkpoint weight checksum."
+        ],
+        "next_experiment": "Train the 120-update target-gap objective using the exact same base model, 637-row training corpus, order, candidate policy, learning rate and withholding. Combine the existing cross-entropy with a 0.5 penalty for margins below 1.5 on established choices and 2.0 on unsupported choices."
+      }
+    },
+    {
+      "round": 32,
+      "hypothesis": "The supervised score-gap objective improves selective classification and review relative to cross-entropy with identical data and measured updates.",
+      "status": "measured",
+      "started_at": "2026-11-21T10:09:05.186179+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-21T10:12:06.892725+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 120,
+        "completed": 120,
+        "first_loss": 0.13289202749729156,
+        "last_loss": 3.82242488861084,
+        "records": 637,
+        "parameters": 53248,
+        "targets": {
+          "supported": 68,
+          "authored": 38,
+          "withholding_attempts": 24,
+          "insufficient": 28,
+          "missing_expected": 24
+        },
+        "withhold_expected_every": 5,
+        "unique_examples": 96,
+        "unique_groups": 96,
+        "target_gap": {
+          "weight": 0.5,
+          "supported": 1.5,
+          "abstain": 2.0
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-five-minute-20261121/adapter-32/step-120",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "4c4780f0c6505c1ae1594d985e83c47c6840358791866c02b7fd405d60b62275"
+        },
+        "dataset_sha256": "98f3d20e5606943019f946f4646ec324749563045a7280c2c54886e0fd27bebc",
+        "steps": 120
+      },
+      "finished_at": "2026-11-21T10:12:06.892710+00:00",
+      "peak_process_rss_bytes": 2533490688,
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": "Rank-eight target-gap LoRA treatment",
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 181.913,
+      "journal_status": "completed",
+      "decision": "Retain both learned checkpoints and compare them against original LFM3 on identical unseen article groups.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T10:12:44.419526+00:00",
+        "assessment": "Run 32 completed 120 real updates in 181.913 seconds MPS (39.58/min, 2.53 GB RSS). Both train runs use 53,248 trainable parameters. They have matching per-update objective type and withholding counters and reach 96 unique groups, with 68 supported, 28 insufficient and 24 held-out-option objectives. No new evaluation groups or inference pairs yet. The changed loss is on a different scale, and its 1.646 last-20 mean does not compare predictive quality.",
+        "examples": [
+          "Both final checkpoints use the same immutable 637-example training digest and base model.",
+          "Their learned weight fingerprints differ, as expected for the different training objectives.",
+          "The pilot uses disjoint v3 synthetic development plus two prior native source panels."
+        ],
+        "next_experiment": "Run the sealed original runtime and both 120-update adapters on 54 matched cases. Reuse just the 24 checksum-identical native base predictions. Inspect eligible exact and wrong issues, appropriate review, and shortlist equality before deciding whether continuation is justified."
       }
     }
   ],

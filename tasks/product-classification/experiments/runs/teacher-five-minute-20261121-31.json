@@ -1,0 +1,73 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-31",
+  "round": 31,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": "New disjoint rank-eight cross-entropy control adapter",
+  "sample_seed": 2026112208,
+  "training": {
+    "dataset": "shortlisted-choice-v4-train.jsonl",
+    "sha256": "98f3d20e5606943019f946f4646ec324749563045a7280c2c54886e0fd27bebc",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_xml",
+    "steps": 120,
+    "seed": 2026112208,
+    "learning_rate": 5e-05,
+    "natural_every": 4,
+    "withhold_expected_every": 5
+  },
+  "hypothesis": "A clean 637-record training split yields a reproducible 120-update cross-entropy control with verified holdout isolation.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f27b5a9fab5151f5ad6f84f6b103320097748ebc3bf40c99422d9e99e6650ddf",
+    "tools/train_adapter_trial.py": "8589b0c505b5d8e917d2faea2cb7e7bc521233b9a25e7509d1b1413fab28f5de",
+    "tools/train.py": "d67b3342100e54df7deee5b47430f633f8b0c42a77f80e0202372d5afa077d91",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/title_retrieval.py": "e2850e2c272a36be485fa7e3831d86dbc20adaf22b0a7564dd873c8351e44448",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-five-minute-20261121/spec-31.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1450979.949903416"
+  ],
+  "session_id": "teacher-five-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 295,
+  "started_at": "2026-11-21T10:05:24.682362+00:00",
+  "status": "completed",
+  "elapsed_seconds": 176.057,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T10:10:19.674512+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T10:08:20.762976+00:00"
+}

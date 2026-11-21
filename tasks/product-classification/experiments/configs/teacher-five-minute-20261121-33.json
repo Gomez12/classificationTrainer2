@@ -1,0 +1,101 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-33",
+  "round": 33,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "worker": "adapter_checkpoint_trial.py",
+  "max_run_seconds": 295,
+  "sample_seed": 2026112118,
+  "challenger": "Equal-step cross-entropy and target-gap adaptation",
+  "hypothesis": "On disjoint native and Golden Synthetic development cases, the target-gap adapter improves selective behavior over an equal-update cross-entropy control and the original model.",
+  "panels": {
+    "breadth": {
+      "count": 30,
+      "file": "supplier-shaped-novel-families-v3-development.jsonl",
+      "sha256": "d613d49728d9abcee8f1e29f2fc617177cf8b7ea45688c9b9e7e0dfe49c93200",
+      "label": "New supplier-shaped development across 24 independent catalog families",
+      "split": "development"
+    },
+    "late_english_native": {
+      "count": 12,
+      "label": "New native holdout: Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "ten-hour-late-english-native-v1.json",
+        "sha256": "88feb9a1024ec5fbfb4ba5e3ce0225a62c53885e5525f79887317212f98b492a"
+      }
+    },
+    "late_asf_native": {
+      "count": 12,
+      "label": "New native holdout: asf-fischer.xml",
+      "native_review": {
+        "file": "ten-hour-late-asf-native-v1.json",
+        "sha256": "c8ca25011d48a170619d148771da663ba7e6b9804151d3c3f65048867e64fadc"
+      }
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "recorded_reference": {
+    "round": 1,
+    "arm": "reference"
+  },
+  "recipe_training_runs": {
+    "original_recipe": 31,
+    "withheld_recipe": 32
+  },
+  "checkpoints": {
+    "original_recipe": {
+      "path": ".artifacts/teacher-five-minute-20261121/adapter-31/step-120",
+      "files": {
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "adapter_model.safetensors": "1aef007d0433981229fdcada73f1f47716b7be89ad2a5500c39910c3daece1e3"
+      },
+      "dataset_sha256": "98f3d20e5606943019f946f4646ec324749563045a7280c2c54886e0fd27bebc",
+      "steps": 120
+    },
+    "withheld_recipe": {
+      "path": ".artifacts/teacher-five-minute-20261121/adapter-32/step-120",
+      "files": {
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "adapter_model.safetensors": "4c4780f0c6505c1ae1594d985e83c47c6840358791866c02b7fd405d60b62275"
+      },
+      "dataset_sha256": "98f3d20e5606943019f946f4646ec324749563045a7280c2c54886e0fd27bebc",
+      "steps": 120
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f27b5a9fab5151f5ad6f84f6b103320097748ebc3bf40c99422d9e99e6650ddf",
+    "tools/adapter_checkpoint_trial.py": "a995d1dd426dc653acbb5f96272450a2530fcb360bfee6323ac9149c486b42dc",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/breadth_trial.py": "0468093f29e7d4b577f6dccdbcd2d1b5c7c072237478b7d7ea5dd5b13fbf15f5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  }
+}
