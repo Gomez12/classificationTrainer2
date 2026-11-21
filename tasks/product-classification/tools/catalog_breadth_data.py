@@ -63,8 +63,18 @@ def registered_families(paths):
     records = [row for base in ("syntheticdata", "checkdata/goldensynthetic", "checkdata/golden")
                for file in (datasets / base).glob("*.jsonl") if file not in exclusions
                for row in read_jsonl(file)]
-    records.extend(row for file in (TASK / "experiments/candidates/native").glob("*.json")
-                   for row in read_json(file)["records"].values())
+    native = {file.name: read_json(file) for file in (TASK / "experiments/candidates/native").glob("*.json")}
+    for filename, document in native.items():
+        if isinstance(annotations := document.get("records"), dict):
+            records.extend(annotations.values())
+            continue
+        # Language annotations reuse existing record locators and contain no new class labels.
+        source = native.get(document.get("source_review", ""), {})
+        language_annotations = document.get("previously_und")
+        if (set(document) != {"basis", "source_review", "reference_run", "previously_und"}
+                or not isinstance(language_annotations, dict) or not isinstance(source.get("records"), dict)
+                or not language_annotations.keys() <= source["records"].keys()):
+            raise ValueError(f"Unrecognized native reference artifact: {filename}")
     return {row["expected"].rsplit("/", 1)[0] for row in records
             if isinstance(row.get("expected"), str) and row["expected"].count("/") == 3}
 

@@ -7,7 +7,7 @@ from product_names import named_fields
 from role_retrieval import RoleRetrieval, words
 
 
-ARTICLE_KIND_MODES = {"article_kind_first": 1, "article_kind_front": 3}
+ARTICLE_KIND_MODES = {"article_kind_first": 1, "article_kind_front": 3, "article_kind_extra": 1}
 KIND_FIELDS = {"kind", "product kind", "artikelsoort", "productsoort", "warentyp", "type de produit"}
 
 
@@ -28,6 +28,7 @@ class ArticleKindReserve(MachineFunctionSearch):
         self.catalog = catalog
         self.roles = RoleRetrieval(catalog, lexical, "role_chars")
         self.maximum_rank = ARTICLE_KIND_MODES[mode]
+        self.extra = mode == 'article_kind_extra'
 
     @lru_cache(maxsize=512)
     def supported(self, path, title, kind):
@@ -38,8 +39,9 @@ class ArticleKindReserve(MachineFunctionSearch):
         return False
 
     def retrieve_product(self, product, limit):
-        original = super().retrieve_product(product, limit)
-        if len(original) != limit or limit < 8 or self.query(product) or self.supported_leaf(product):
+        width = min(limit, 8) if self.extra else limit
+        original = super().retrieve_product(product, width)
+        if len(original) != width or width < 8 or self.query(product) or self.supported_leaf(product):
             return original
         titles, descriptions = named_fields(product.evidence)
         kinds = {value for field, separator, value in
@@ -56,4 +58,7 @@ class ArticleKindReserve(MachineFunctionSearch):
         leaf = next((leaf for leaf, _ in ranked if leaf not in known and self.supported(leaf, title, kind)), None)
         if leaf is None:
             return original
-        return original[:-1] + [(leaf, original[-1][1])]
+        addition = (leaf, original[-1][1])
+        if self.extra:
+            return [*original, addition] if limit > width else original
+        return [*original[:-1], addition]

@@ -14,6 +14,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from article_kind_reserve import ArticleKindReserve
+from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
 from adapter_trials import load_adapter
 from article_context_options import ArticleContextOptions
@@ -47,7 +49,7 @@ from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import (AmbiguousReviewPair, IndependentFieldChoice, OfferedMachineFunction,
+from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedMachineFunction,
                               OfferedMaterialChoice, ReviewShortlist)
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
@@ -169,7 +171,13 @@ def predict(classifier, product, direct):
     search = classifier.search
     if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
-        classifier.search, classifier.series_search = search.baseline.lexical, search
+        deployed_search = search
+        if isinstance(search, (ArticleKindReserve, FamilyDiversitySearch)):
+            # Preserve the sealed classifier's native recovery type and evidence checks.
+            sealed_classifier = import_module(type(classifier).__module__)
+            deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
+            deployed_search.retrieve_product = search.retrieve_product
+        classifier.search, classifier.series_search = search.baseline.lexical, deployed_search
         try:
             if isinstance(search, SiblingEvidenceSearch):
                 search.applied = False
@@ -693,7 +701,7 @@ def main():
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
                     "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
-                    "offered_machine_function": OfferedMachineFunction}
+                    "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
         review_shortlist = policies[review_mode](classifier)

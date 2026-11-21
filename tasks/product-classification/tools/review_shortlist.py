@@ -1,8 +1,10 @@
 """Probe one independent candidate shortlist after semantic abstention."""
 
+from copy import copy
 from string import ascii_uppercase
 from time import perf_counter
 
+from article_kind_reserve import ArticleKindReserve
 from article_material_guard import ArticleMaterialGuard
 from field_reserve_retrieval import selected_fields
 from machine_function_search import MachineFunctionSearch
@@ -22,14 +24,21 @@ class AlternateCandidates:
         return self.options[:limit]
 
 
-def repeated_choice(engine, product, outcome, original, shortlist, allowed, started):
-    original_search = engine.series_search
+def repeated_choice(engine, product, outcome, original, shortlist, allowed, started, *, expanded_limit=None):
+    original_search, original_config = engine.series_search, engine.config
     requested = outcome["Classification"][0]["RequestedDescriptionLanguage"]
-    engine.series_search = AlternateCandidates(original_search, shortlist)
+    if expanded_limit is not None:
+        # Keep the sealed search type and its query and recovery behavior.
+        expanded = copy(original_search)
+        expanded.retrieve_product = lambda _product, limit: shortlist[:limit]
+        engine.series_search = expanded
+        engine.config = {**original_config, "hybrid_limit": expanded_limit}
+    else:
+        engine.series_search = AlternateCandidates(original_search, shortlist)
     try:
         retry, diagnostics = engine.classify(product, requested)
     finally:
-        engine.series_search = original_search
+        engine.series_search, engine.config = original_search, original_config
 
     status, leaf = predicted(retry)
     accepted = status == "classified" and leaf in allowed
@@ -195,3 +204,27 @@ class OfferedMachineFunction:
                         "review_rescue": "accepted",
                         "second_stage": {"model_called": False, "candidates": original["candidates"],
                                          "status": "classified", "prediction": leaf}}
+
+
+class ArticleKindReview:
+    """Offer one corroborated role only after the original semantic abstention."""
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.search = ArticleKindReserve(classifier.catalog, classifier.search, "article_kind_extra")
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        paths = original["candidates"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None or len(paths) != 8
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        shortlist = self.search.retrieve_product(product, 9)
+        if len(shortlist) != 9:
+            return outcome, {**original, "review_rescue": "no_distinct_options"}
+        if [leaf for leaf, _ in shortlist[:-1]] != paths:
+            raise ValueError("The proposed extra option changed the original shortlist")
+        allowed, _ = shortlist[-1]
+        return repeated_choice(self.classifier, product, outcome, original, shortlist, {allowed}, started,
+                               expanded_limit=9)
