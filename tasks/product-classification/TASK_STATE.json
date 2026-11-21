@@ -294,7 +294,8 @@
     "article_kind_confirmation": "datasets/checkdata/goldensynthetic/article-kind-natural-v1-confirmation.manifest.json",
     "shortlisted_choice_v5_train": "datasets/syntheticdata/shortlisted-choice-v5-train.manifest.json",
     "corroborated_role_confirmation": "datasets/checkdata/goldensynthetic/corroborated-role-confirmation-v1.manifest.json",
-    "corroborated_role_boundaries": "datasets/checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json"
+    "corroborated_role_boundaries": "datasets/checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json",
+    "declared_interface_boundaries": "datasets/checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -681,7 +682,8 @@
     "checkdata/goldensynthetic/article-kind-natural-v1-confirmation.manifest.json": "8467d20b30f4ee3d3a4868c702a4f5ce3aaf701607ff960170d6726a6f5ea670",
     "syntheticdata/shortlisted-choice-v5-train.manifest.json": "c21f360ac1a10f25dfea15b03f9c8e18f07b0b1d88c6c68d4909ef9b5dd560d4",
     "checkdata/goldensynthetic/corroborated-role-confirmation-v1.manifest.json": "c95f0b037e25e31ec7259e7ccc149e54f748657fb7b94f992c3d56c0667f8fcc",
-    "checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json": "1eca4699c70c8ece1b01d51bfedc2d7775905ed3f45a2d341d7cb161318e4b10"
+    "checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json": "1eca4699c70c8ece1b01d51bfedc2d7775905ed3f45a2d341d7cb161318e4b10",
+    "checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json": "8192bfc58326300e885b439965a2e4a9359ff4a07ccf0c3198778e3fc4818a6e"
   },
   "task_history": [],
   "session_summary": {
@@ -917,7 +919,8 @@
     "native_scope_extensions": [
       "experiments/evaluations/teacher-five-minute-20261121-bearing-native-v1.json",
       "experiments/evaluations/teacher-five-minute-20261121-dutch-and-french-package-v1.json",
-      "experiments/evaluations/teacher-five-minute-20261121-powered-tool-native.json"
+      "experiments/evaluations/teacher-five-minute-20261121-powered-tool-native.json",
+      "experiments/evaluations/teacher-two-minute-20261121-dutch-native-v1.json"
     ],
     "rated_bearing_hinge": {
       "release": "v0.4.43-portable-bearing-hinge-rc.1",
@@ -1605,6 +1608,21 @@
       "release_decision": "experiments/release-decisions/v0.4.45-article-kind-retry-rc.1.json",
       "builder": "tools/build_article_kind_candidate.py",
       "reason": "Four additional wrong provisional native issues and no exact gain on the fixed nine-source scope."
+    },
+    "v0.4.46-declared-interface-rc.1": {
+      "release_id": "v0.4.46-declared-interface-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.46-declared-interface-rc.1",
+      "manifest_sha256": "6c36b7cdc5e9b5d4173a2345b6c1550d7bc19f499b5ea0d6c2ebb5b13f57e283",
+      "status": "verified_scoped_experimental",
+      "production_approved": false,
+      "recommended_experimental": false,
+      "release_decision": "experiments/release-decisions/v0.4.46-declared-interface-rc.1.json",
+      "portable_tests": "84 passed",
+      "paired_package_records": 23,
+      "native_guard_scope_records": 264,
+      "pi_tui_offline": "Pi 1.5.2 verified file classification and inline review.",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_declared_interface_candidate.py"
     }
   },
   "retained_experiment": {
@@ -2190,6 +2208,28 @@
       "insufficient": 2,
       "new_catalog_families": 2,
       "purpose": "Blind group-disjoint independent French supplier sample, labeled provisionally before inference"
+    },
+    "two_minute_dutch_v1": {
+      "path": "experiments/candidates/native/two-minute-dutch-native-v1.json",
+      "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+      "records": 46,
+      "groups": 42,
+      "provisional_exact": 33,
+      "unresolved": 11,
+      "insufficient": 2,
+      "new_catalog_families": 22,
+      "purpose": "Blind Dutch supplier groups in thirteen sampling strata, with exact translated counterpart groups excluded"
+    },
+    "two_minute_dutch_interface_v1": {
+      "path": "experiments/candidates/native/two-minute-interface-native-v1.json",
+      "sha256": "982830ae659f640c73c039ab7492890794ef34730dde2d885c9198a7825fcd6c",
+      "records": 22,
+      "groups": 12,
+      "provisional_exact": 13,
+      "unresolved": 8,
+      "insufficient": 1,
+      "new_catalog_families": 1,
+      "purpose": "Title-scoped real near-variant evidence for reference and thread-interface boundaries"
     }
   },
   "common_cohort_benchmarks": {
@@ -2282,6 +2322,6 @@
     "budget_seconds": 14400,
     "review_interval_seconds": 120,
     "scheduled_end": "2026-11-21T18:51:06.570383+00:00",
-    "reviewed_runs": 68
+    "reviewed_runs": 81
   }
 }

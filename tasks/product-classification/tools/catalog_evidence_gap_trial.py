@@ -14,6 +14,7 @@ from archive_trial import reader
 from breadth_trial import load_panel
 from catalog_full_label import FullLabelSupport
 from compatibility_package_scope_trial import checked_receipt, original_reference_receipt, recorded_cases
+from declared_interface_guard import DeclaredInterfaceGuard
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
@@ -59,6 +60,31 @@ def stage(past, expected):
     return "missing_family"
 
 
+def audit_interface_boundaries(engine, panel, manifest, settings, parse, folder, output):
+    rows, products = load_panel(panel, settings["sample_seed"], parse, engine, manifest, folder)
+    policies = settings["directed_options"]
+    if set(policies) != {row["id"] for row in rows}:
+        raise ValueError("The directed test must cover each registered boundary fixture")
+    guard = DeclaredInterfaceGuard(engine.catalog)
+    evidence = Counter()
+    for row in rows:
+        options = policies[row["id"]]
+        prior, *alternatives = options["paths"]
+        expected = options["corrected_leaf"]
+        if (not set(options["paths"]) <= set(engine.catalog.leaves)
+                or (expected and expected != row["expected"])):
+            raise ValueError("Directed test options or correction differ from the official confirmation record")
+        product = products[row["id"]]
+        explicit, conflicts, found = guard.compare(product.evidence, prior, [prior, *alternatives])
+        evidence.update(("cases", "correct" if found == expected else "failure"))
+        evidence["required_changes"] += expected is not None
+        evidence["protected_boundaries"] += expected is None
+        output.write(json.dumps({"suite": "interface_directed", "id": row["id"], "artificial_incumbent": prior,
+                                 "corrected": found, "expected_correction": expected, "explicit": explicit,
+                                 "conflicts": conflicts}) + "\n")
+    return evidence, guard
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -102,6 +128,11 @@ def main():
     totals = Counter()
     result["standalone_bundle"] = receipt["challenger"]
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
+        interface = None
+        if settings := spec.get("probe_interface"):
+            result["interface_directed"], interface = audit_interface_boundaries(
+                classifier, settings["panel"], manifest, {**settings, "sample_seed": spec["sample_seed"]},
+                read_file, folder, output)
         for name, panel in spec["panels"].items():
             if monotonic() >= args.deadline - 10 or datetime.now(timezone.utc) >= deadline:
                 break
@@ -119,6 +150,14 @@ def main():
                 visited.add(key)
                 counters["articles"] += 1
                 expected = row["expected"]
+                if interface and old["status"] == "classified" and old["model_seconds"] is not None:
+                    _, _, correction = interface.compare(product.evidence, old["prediction"], old["candidates"])
+                    counters["interface_prior_issues_examined"] += 1
+                    counters["interface_interventions"] += correction is not None
+                    if correction:
+                        output.write(json.dumps({"suite": name, "id": row["id"], "stage": "interface_scope",
+                                                 "expected": expected, "reference": old["prediction"],
+                                                 "correction": correction}) + "\n")
                 if full_label and (candidate := full_label.choose(product.evidence)):
                     offered = old["candidates"]
                     proposed = offered if candidate in offered or len(offered) != 8 else [*offered[:-1], candidate]

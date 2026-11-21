@@ -109,8 +109,12 @@ def main():
     parser.add_argument("round", type=int, nargs="+")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--previous")
+    parser.add_argument("--title", help="Display title in the task's native evaluation overview")
     args = parser.parse_args()
-    write_json(args.output, report(args.session, args.round, args.previous))
+    result = report(args.session, args.round, args.previous)
+    if args.title:
+        result["title"] = args.title
+    write_json(args.output, result)
 
 
 if __name__ == "__main__":

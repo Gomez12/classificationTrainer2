@@ -7,6 +7,7 @@ from time import perf_counter
 from article_kind_reserve import ArticleKindReserve
 from corroborated_article_role import CorroboratedArticleRole
 from article_material_guard import ArticleMaterialGuard
+from declared_interface_guard import DeclaredInterfaceGuard
 from field_reserve_retrieval import selected_fields
 from machine_function_search import MachineFunctionSearch
 from role_retrieval import RoleRetrieval, words
@@ -151,9 +152,12 @@ class IndependentFieldChoice:
 
 
 class OfferedMaterialChoice:
+    guard_type = ArticleMaterialGuard
+    recovery_reason = "material_variant_corrected"
+
     def __init__(self, classifier):
         self.classifier = classifier
-        self.guard = ArticleMaterialGuard(classifier.catalog)
+        self.guard = self.guard_type(classifier.catalog)
 
     def retry(self, product, outcome, original):
         started = perf_counter()
@@ -173,9 +177,14 @@ class OfferedMaterialChoice:
         result = engine.finish(product, "classified", detail=engine.catalog.result(candidate, language),
                                requested=requested)
         return result, {**original, "seconds": original["seconds"] + perf_counter() - started,
-                        "review_rescue": "material_variant_corrected",
+                        "review_rescue": self.recovery_reason,
                         "second_stage": {"model_called": False, "candidates": paths,
                                          "status": "classified", "prediction": candidate}}
+
+
+class OfferedInterfaceChoice(OfferedMaterialChoice):
+    guard_type = DeclaredInterfaceGuard
+    recovery_reason = "interface_variant_corrected"
 
 
 class OfferedMachineFunction:

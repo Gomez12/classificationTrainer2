@@ -55,8 +55,8 @@ from option_evidence_terms import OptionEvidenceTerms
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedCorroboratedRole, OfferedMachineFunction,
-                              OfferedMaterialChoice, ReviewShortlist)
+from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedCorroboratedRole,
+                              OfferedInterfaceChoice, OfferedMachineFunction, OfferedMaterialChoice, ReviewShortlist)
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
@@ -308,6 +308,14 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                     "tests/test_article_kind_retry.py"}
         if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
             raise ValueError("The article-kind package contains unrelated changes")
+    if spec.get("verify_article_interface_package"):
+        before, after = reference.manifest["artifacts"], manifest["artifacts"]
+        changes = {path for path in before.keys() | after.keys()
+                   if before.get(path, {}).get("sha256") != after.get(path, {}).get("sha256")}
+        expected = {"runtime/classifier.py", "runtime/catalog_qualifier_guard.py",
+                    "runtime/declared_interface_guard.py", "tests/test_declared_interface.py"}
+        if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
+            raise ValueError("The declared-interface package contains unrelated changes")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -467,6 +475,17 @@ def recorded_predictions(spec, bundle_sha256, device):
     return predictions
 
 
+def select_record_ids(rows, panel):
+    identifiers = panel["record_ids"]
+    by_id = {row["id"]: row for row in rows}
+    if (not isinstance(identifiers, list) or len(identifiers) != panel["count"]
+            or any(not isinstance(identity, str) for identity in identifiers)
+            or len(set(identifiers)) != len(identifiers)
+            or len(by_id) != len(rows) or not set(identifiers) <= by_id.keys()):
+        raise ValueError("Panel records must name distinct cases in the same registered dataset")
+    return [by_id[identity] for identity in identifiers]
+
+
 def load_panel(panel, seed, parse_file, classifier, manifest, folder):
     if descriptor := panel.get("native_review"):
         review, products, _ = read_native_review(TASK, descriptor, classifier.catalog,
@@ -476,20 +495,19 @@ def load_panel(panel, seed, parse_file, classifier, manifest, folder):
                  "segment": review["source_name"], "validation_status": row["validation_status"],
                  "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
                 for name, row in review["records"].items()]
+        if "record_ids" in panel:
+            selected = select_record_ids(rows, panel)
+            groups = {row["group"] for row in selected}
+            if {row["id"] for row in rows if row["group"] in groups} != set(panel["record_ids"]):
+                raise ValueError("A native panel subset must preserve complete evaluation groups")
+            return selected, products
         return rows, products
     dataset = TASK / "datasets/checkdata/goldensynthetic" / panel["file"]
     if digest(dataset) != panel["sha256"]:
         raise ValueError("The predeclared dataset differs from its fingerprint")
     authored = read_jsonl(dataset)
     if "record_ids" in panel:
-        identifiers = panel["record_ids"]
-        by_id = {row["id"]: row for row in authored}
-        if (not isinstance(identifiers, list) or len(identifiers) != panel["count"]
-                or any(not isinstance(identity, str) for identity in identifiers)
-                or len(set(identifiers)) != len(identifiers)
-                or len(by_id) != len(authored) or not set(identifiers) <= by_id.keys()):
-            raise ValueError("Resumed synthetic records must name distinct cases in the same registered dataset")
-        rows = [by_id[identity] for identity in identifiers]
+        rows = select_record_ids(authored, panel)
     else:
         rows = select_synthetic_rows(authored, panel["count"], seed)
     with TemporaryDirectory(dir=folder) as fixtures:
@@ -695,6 +713,11 @@ def main():
         if not alternate or cached or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
             raise ValueError("The article-kind comparison requires the unmodified policies of both packages")
         current["article_kind_package"] = {}
+    interface_package = spec.get("verify_article_interface_package", False)
+    if interface_package:
+        if not alternate or cached or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
+            raise ValueError("Article interface checks require identical original standalone policies")
+        current["article_interface_package"] = {}
     legacy_package = spec.get("verify_confirmed_legacy_package", False)
     certified_package = spec.get("verify_certified_hardware_package", False)
     if certified_package:
@@ -757,6 +780,7 @@ def main():
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
                     "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
+                    "offered_interface_choice": OfferedInterfaceChoice,
                     "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview,
                     "corroborated_article_role": OfferedCorroboratedRole,
                     "article_kind_identity_review": lambda engine: ArticleKindReview(engine, "article_kind_identity")}
@@ -795,6 +819,7 @@ def main():
             certified_stats = Counter()
             tool_stats = Counter()
             kind_stats = Counter()
+            interface_stats = Counter()
             agreement_stats = Counter()
             prefix_stats = Counter()
             compatibility_stats = Counter()
@@ -810,6 +835,8 @@ def main():
                 current["tool_function_package"][suite] = tool_stats
             if kind_package:
                 current["article_kind_package"][suite] = kind_stats
+            if interface_package:
+                current["article_interface_package"][suite] = interface_stats
             if legacy_package:
                 current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
@@ -1006,6 +1033,30 @@ def main():
                                         raise ValueError("The retry changed something beyond its approved output")
                                     kind_stats["changed_payload"] += 1
                                     kind_stats["correct_changed"] += leaf == expected
+                        if interface_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                prior = original[2]["candidates"]
+                                if prior != info["candidates"]:
+                                    raise ValueError("Article interface validation changed the shortlist")
+                                if supported := info.get("declared_interface_correction"):
+                                    before, = matching["Classification"]
+                                    after, = result["Classification"]
+                                    revised = {**before, "EzBaseClassification": after["EzBaseClassification"]}
+                                    if (before["Status"] != "classified" or original[2]["model_seconds"] is None
+                                            or (info["model_choice"], info["margin"]) != (
+                                                original[2]["model_choice"], original[2]["margin"])
+                                            or supported != leaf or leaf not in prior or leaf == original[1]
+                                            or result != {**matching, "Classification": [revised]}):
+                                        raise ValueError("The declared interface changed an unrelated result field")
+                                    interface_stats["corrected"] += 1
+                                    interface_stats["correct_corrections"] += leaf == expected
+                                elif result != matching:
+                                    raise ValueError("An article interface decision changed without the guard")
+                                else:
+                                    interface_stats["unchanged_payload"] += 1
                         if certified_package:
                             if method == "reference":
                                 reference_result = result
@@ -1159,6 +1210,8 @@ def main():
                         "review_recovered": info.get("review_recovered", False),
                         **({"certified_hardware": info.get("certified_hardware")} if certified_package else {}),
                         **({"tool_function_recovery": info.get("tool_function_recovery")} if tool_package else {}),
+                        **({"declared_interface_correction": info.get("declared_interface_correction")}
+                           if interface_package else {}),
                         "review_rescue": info.get("review_rescue"),
                         "second_stage": info.get("second_stage"),
                         "article_context_filtered": info.get("article_context_filtered"),

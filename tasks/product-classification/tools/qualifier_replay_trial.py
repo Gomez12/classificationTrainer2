@@ -16,6 +16,7 @@ from breadth_trial import load_panel
 from catalog_qualifier_guard import CatalogQualifierGuard
 from certified_hardware import CertifiedHardware
 from compatibility_only_review import CompatibilityOnlyReview
+from declared_interface_guard import DeclaredInterfaceGuard
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -92,11 +93,12 @@ def main():
     parse = reader(bundle, "qualifier_replay_runtime")
     engine = import_module("qualifier_replay_runtime.classifier").Classifier(bundle, method="lexical-v2")
     policy = spec.get("replay_policy", "qualifiers")
-    if policy not in {"qualifiers", "article_material", "certification", "compatibility_only"}:
+    if policy not in {"qualifiers", "article_material", "article_interface", "certification", "compatibility_only"}:
         raise ValueError("Unknown catalog replay policy")
     certification = policy == "certification"
     compatibility = policy == "compatibility_only"
     guards = {"qualifiers": CatalogQualifierGuard, "article_material": ArticleMaterialGuard,
+              "article_interface": DeclaredInterfaceGuard,
               "certification": CertifiedHardware,
               "compatibility_only": CompatibilityOnlyReview}
     guard = guards[policy](engine.catalog)
@@ -118,6 +120,7 @@ def main():
                          "evidence_kind": "native provisional" if panel.get("native_review") else "Golden Synthetic development",
                          "groups": len({row["group"] for row in rows}),
                          "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
+                         "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
                          "unresolved": sum(row.get("validation_status") == "unresolved" for row in rows)}
                 current["panels"][name] = cases
                 audit = Counter()

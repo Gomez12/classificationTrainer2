@@ -42,6 +42,7 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
     groups, overlap, samples = set(), defaultdict(set), {}
     seed = str(spec["sample_seed"]).encode()
     excluded_families = set(spec.get("exclude_hint_families", ()))
+    role_terms = {term.casefold(): role for role, terms in spec.get("article_forms", {}).items() for term in terms}
     with archives.supplier_member(source, {".txt", ".tsv"}) as member:
         if member is None:
             raise ValueError("The supplier table must have one bounded archive member")
@@ -53,6 +54,7 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
             hints_columns = [columns[f"ClassificationLevel{i}"] for i in range(1, 5)]
             group_column = columns["ArticleGroupID"]
             supplier_column = columns["SupplierGLN"]
+            title_column = columns["ArticleName"] if role_terms else None
             product_columns = [columns[name] for name in ("SupplierArticleNumber", "ArticleID", "OwnArticleNumber")]
             for sequence in range(2, spec["article_count"] + 3):
                 if not available():
@@ -91,6 +93,9 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
                     continue
                 counters["mapped_hint_articles"] += 1
                 branch = leaf.split("/", 1)[0]
+                if title_column is not None:
+                    leading = cells[title_column].casefold().strip().split(maxsplit=1)
+                    branch = role_terms.get(leading[0].rstrip(",;:/") if leading else "", "")
                 family = leaf.rsplit("/", 1)[0]
                 if branch not in spec["quotas"] or family in excluded_families or not product:
                     continue
@@ -124,6 +129,35 @@ def choose_groups(samples, quotas):
             "requested": quota,
         }
     return selected, summaries
+
+
+class SelectedTableRows:
+    """Keep physical row positions while only exposing selected cells to the parser."""
+
+    def __init__(self, stream, locations):
+        self.stream = stream
+        self.rows = {int(location.removeprefix("row:")) for location in locations}
+        self.number = 1
+
+    def readline(self, maximum):
+        line = self.stream.readline(maximum)
+        if not line:
+            return line
+        self.number += 1
+        if len(line) == maximum:
+            raise ValueError("Supplier row exceeds the supported length")
+        return line if self.number in self.rows else "\n"
+
+
+def selected_records(source, archives, table, selected):
+    with archives.supplier_member(source, {".txt", ".tsv"}) as member:
+        if member is None:
+            raise ValueError("The selected supplier archive is no longer readable")
+        with TextIOWrapper(member.open("rb"), encoding="utf-8-sig", newline="") as stream:
+            headers = table.recognized_columns(stream)
+            if not headers:
+                raise ValueError("The supplier table header changed after selection")
+            yield from table.stream_records(SelectedTableRows(stream, selected), headers, member.name)
 
 
 def main():
@@ -173,7 +207,12 @@ def main():
     ]
     catalog = catalog_module.Catalog(bundle / manifest["catalog"]["path"])
     hints = catalog_hints(catalog, spec["hint_language"])
-    if not set(spec["quotas"]) <= set(catalog.nodes):
+    if (forms := spec.get("article_forms")) is not None:
+        if (forms.keys() != spec["quotas"].keys() or any(not terms for terms in forms.values())
+                or len({term.casefold() for terms in forms.values() for term in terms})
+                != sum(map(len, forms.values()))):
+            raise ValueError("A scoped sample requires unique title terms for each quota")
+    elif not set(spec["quotas"]) <= set(catalog.nodes):
         raise ValueError("A requested stratum is outside the catalog")
     history, identities, _ = exclusions(spec)
     previous_groups = set().union(*(groups for groups, _ in history.values()))
@@ -202,7 +241,9 @@ def main():
     articles = []
     if (counts["articles"], counts["groups"]) == (known["articles"], known["groups"]) and selected:
         publish(f"Materializing {len(selected)} blinded groups with the sealed parser", True)
-        with closing(table.archived_tabular_records(source)) as products:
+        materialize = (selected_records(source, archives, table, selected) if spec.get("selective_materialization")
+                       else table.archived_tabular_records(source))
+        with closing(materialize) as products:
             for index, item in enumerate(products, 1):
                 if not available() or len(articles) == len(selected):
                     break
@@ -216,11 +257,22 @@ def main():
                     publish(f"Reading selected articles · {len(articles)} of {len(selected)}")
     complete = len(articles) == len(selected) and bool(articles)
     if complete:
+        if reference := spec.get("reference_sample"):
+            path = (ROOT / reference["path"]).resolve()
+            if not path.is_relative_to(ROOT / ".artifacts") or digest(path) != reference["sha256"]:
+                raise ValueError("The prior exact reference sample changed")
+            prior = read_json(path)
+            if (prior["source"], prior["source_sha256"], prior["normalized_with_release"],
+                    prior["manifest_sha256"], prior["articles"], prior["source_counts"]) != (
+                    source.name, known["sha256"], manifest["release_id"], bundle_sha256, articles, dict(counts)):
+                raise ValueError("Selective materialization changed evidence, group or source identity")
+            stats["identical_to_prior_normalization"] = len(articles)
         snapshot_path = folder / f"dutch-source-sample-{number:02}.json"
         write_json(snapshot_path, {
             "source": source.name, "source_sha256": known["sha256"], "source_counts": dict(counts),
             "normalized_with_release": manifest["release_id"], "manifest_sha256": bundle_sha256,
             "selection": {"seed": spec["sample_seed"], "quotas": spec["quotas"], "candidate_codes_masked": True,
+                          **({"article_forms": forms} if forms else {}),
                           "source_annotations": "Used exclusively as broad catalog stratum hints",
                           "counterpart_policy": "Exact source-group IDs and earlier review groups excluded",
                           "excluded_hint_families": len(spec.get("exclude_hint_families", ())),
