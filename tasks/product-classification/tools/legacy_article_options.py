@@ -3,29 +3,31 @@
 from functools import lru_cache
 import json
 
-from legacy_article_search import confirmed_sentences, exact_alias, normalized_legacy_fields
+from legacy_article_search import confirmed_article_alias, confirmed_sentences, exact_alias, normalized_legacy_fields
 
 
 @lru_cache(maxsize=512)
-def focused_article_evidence(evidence, aliases_only=False):
+def focused_article_evidence(evidence, condition="all"):
     fields = normalized_legacy_fields(evidence)
     if not fields:
         return None
     title = fields["title"][:160]
     details = confirmed_sentences(title, fields["specification"])
-    if aliases_only and not exact_alias(title, details):
+    if condition == "confirmed_alias" and not exact_alias(title, details):
+        return None
+    if condition == "confirmed_article" and not confirmed_article_alias(title, fields["specification"], details):
         return None
     return " | ".join([f"Name: {title}", *(f"Specification: {text}" for text in details)])
 
 
 class LegacyArticleOptions:
-    def __init__(self, model, aliases_only=False):
+    def __init__(self, model, condition="all"):
         self.model = model
-        self.aliases_only = aliases_only
+        self.condition = condition
         self.article = None
 
     def prepare(self, product):
-        self.article = focused_article_evidence(product.evidence, self.aliases_only)
+        self.article = focused_article_evidence(product.evidence, self.condition)
 
     def choose(self, conversation, count):
         if self.article is None:

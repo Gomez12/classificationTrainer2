@@ -10,7 +10,7 @@ from structured_tool_drive import BIT_LABELS, working_profiles
 from xml_context_search import XMLContextSearch
 
 
-MODES = {"legacy_article_title", "legacy_article_detail", "legacy_article_normalized"}
+MODES = {"legacy_article_title", "legacy_article_detail", "legacy_article_normalized", "legacy_article_confirmed"}
 SPECIFICATION = {"specification", "specificatie", "spezifikation", "spécification"}
 CONTEXT = re.compile(r"\b(?:passend op|passend für|compatible|compatibel|fits|suitable for|for every|"
                      r"voor elke|te gebruiken in combinatie|geschikt voor)\b", re.I)
@@ -20,6 +20,9 @@ DIMENSION_JOIN = re.compile(r"(?<=\d)\s*[x×]\s*(?=\d)", re.I)
 DRILL_DRIVER = re.compile(r"\bboor\s*[-/]\s*/?\s*schroefmachine\b", re.I)
 FLUORESCENT = re.compile(r"\btl[ -]buis\b", re.I)
 LED = re.compile(r"\bled\b", re.I)
+MAINS = re.compile(r"\b(?:(?:110|115|120|127|220|230|240)\s*v\b|netspanning|mains powered)", re.I)
+ACCESSORY = re.compile(r"\b(?:holster|adapter|koffer|houder|oplader|accessoire|toebehoren|holder|case|charger)\b", re.I)
+BATTERY = re.compile(r"\b(?:accu(?:s)?|batterij\w*|cordless|rechargeable batter\w*|akku\w*)\b", re.I)
 
 
 def normalized_legacy_fields(evidence):
@@ -68,6 +71,14 @@ def exact_alias(title, details):
     return ""
 
 
+def confirmed_article_alias(title, specification, details):
+    alias = exact_alias(title, details)
+    if DRILL_DRIVER.search(title) and (MAINS.search(title) or ACCESSORY.search(title)
+                                      or not BATTERY.search(f"{title} {specification}")):
+        return ""
+    return alias
+
+
 class LegacyArticleSearch(XMLContextSearch):
     def __init__(self, lexical, mode):
         super().__init__(lexical, "xml_rank_article_fields")
@@ -82,7 +93,13 @@ class LegacyArticleSearch(XMLContextSearch):
         if self.mode == "legacy_article_title":
             return title
         details = confirmed_sentences(title, fields["specification"])
-        alias = exact_alias(title, details) if self.mode == "legacy_article_normalized" else ""
+        alias = ""
+        if self.mode == "legacy_article_confirmed":
+            alias = confirmed_article_alias(title, fields["specification"], details)
+            if not alias:
+                return None
+        elif self.mode == "legacy_article_normalized":
+            alias = exact_alias(title, details)
         return " ".join(part for part in (alias, title, *details) if part)
 
     def retrieve_product(self, product, limit):

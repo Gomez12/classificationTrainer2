@@ -42,6 +42,32 @@ def xml_export(path, rows, language):
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
+def legacy_xml_export(path, rows, language):
+    root = ET.Element("WebShopXML", {"language": language})
+    reserved = {"Brand", "Specification", "Type"}
+    for number, row in enumerate(rows, 1):
+        fields = row["input"]
+        attributes = fields["attributes"]
+        group = ET.SubElement(root, "ProductGroup", {"ID": f"fixture-{number}"})
+        ET.SubElement(group, "ProductName").text = fields["name"]
+        ET.SubElement(group, "Supplier", {"ID": "SYNTHETIC-LEGACY-XML"})
+        for key, tag in (("Brand", "Brand"), ("Specification", "Spec")):
+            if value := attributes.get(key):
+                ET.SubElement(group, tag).text = value
+        headers = ET.SubElement(group, "ProductGroupHeaders")
+        detail = ET.SubElement(ET.SubElement(ET.SubElement(group, "ProductGroupDetails"), "SubSpec"), "ProductDetail")
+        ET.SubElement(detail, "ProductNumber").text = row["id"]
+        ET.SubElement(detail, "ProductDescription").text = fields["description"]
+        if value := attributes.get("Type"):
+            ET.SubElement(detail, "Type").text = value
+        properties = ET.SubElement(detail, "ProductDetailValues")
+        for index, (key, value) in enumerate(attributes.items(), 1):
+            if key not in reserved:
+                ET.SubElement(headers, "Header", {"ID": str(index), "Description": key})
+                ET.SubElement(properties, "Value", {"ID": str(index)}).text = value
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
 def workbook_export(path, rows):
     workbook = Workbook()
     sheet = workbook.active
@@ -81,10 +107,11 @@ def table_archive(path, rows):
 def supplier_products(rows, folder, file_reader=None):
     by_format = defaultdict(list)
     for row in rows:
-        by_format[row["format"], row["language"] if row["format"] == "xml" else None].append(row)
+        by_format[row["format"], row["language"] if row["format"] in {"xml", "legacy-xml"} else None].append(row)
     products = {}
     for number, ((file_format, language), synthetic) in enumerate(by_format.items()):
-        path = folder / f"synthetic-export-{number}.{file_format}"
+        extension = "xml" if file_format == "legacy-xml" else file_format
+        path = folder / f"synthetic-export-{number}.{extension}"
         if file_format == "json":
             payload = [{"sku": row["id"], "Name": row["input"]["name"], "Description": row["input"]["description"],
                         "Language": row["language"], **row["input"]["attributes"]} for row in synthetic]
@@ -92,6 +119,8 @@ def supplier_products(rows, folder, file_reader=None):
         else:
             if file_format == "xml":
                 xml_export(path, synthetic, language)
+            elif file_format == "legacy-xml" and file_reader:
+                legacy_xml_export(path, synthetic, language)
             elif file_format == "xlsx":
                 workbook_export(path, synthetic)
             elif file_format == "zip" and file_reader:
@@ -99,7 +128,7 @@ def supplier_products(rows, folder, file_reader=None):
             else:
                 raise ValueError(f"Unsupported synthetic input format: {file_format}")
         if file_reader:
-            parsed = file_reader(path, "." + file_format)
+            parsed = file_reader(path, "." + extension)
         elif file_format == "json":
             parsed = safe_parse(path.read_bytes(), path.name, ".json")
         else:

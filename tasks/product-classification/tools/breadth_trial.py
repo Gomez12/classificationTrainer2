@@ -228,6 +228,14 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                                         "challenger_sha256": test_files.get(retrieval_source)}):
             raise ValueError("Expected exactly the registered retrieval source change")
         shared = tuple(path for path in shared if path != retrieval_source)
+    if spec.get("verify_confirmed_legacy_package"):
+        original = reference.manifest["artifacts"]
+        revised = manifest["artifacts"]
+        changes = {path for path in original.keys() | revised.keys()
+                   if original.get(path, {}).get("sha256") != revised.get(path, {}).get("sha256")}
+        if changes != {"runtime/classifier.py", "runtime/legacy_field_roles.py", "runtime/legacy_article_search.py",
+                       "runtime/legacy_article_options.py", "tests/test_confirmed_legacy_scope.py"}:
+            raise ValueError("The sealed package changed something outside the confirmed legacy scope")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -486,10 +494,11 @@ def main():
                 raise ValueError("XML context filtering requires the original shortlist presentation")
             model_views[name] = XMLContextOptions(base_model)
         if legacy_options := arm.get("legacy_article_options"):
-            if (name in model_views or arm.get("retrieval_mode") != "legacy_article_normalized"
-                    or legacy_options not in (True, "confirmed_alias")):
+            expected_mode = ("legacy_article_confirmed" if legacy_options == "confirmed_article" else "legacy_article_normalized")
+            if (name in model_views or arm.get("retrieval_mode") != expected_mode
+                    or legacy_options not in (True, "confirmed_alias", "confirmed_article")):
                 raise ValueError("Focused legacy evidence requires the same normalized shortlist")
-            model_views[name] = LegacyArticleOptions(base_model, aliases_only=legacy_options == "confirmed_alias")
+            model_views[name] = LegacyArticleOptions(base_model, "all" if legacy_options is True else legacy_options)
         if arm.get("localized_catalog_options"):
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
@@ -546,6 +555,11 @@ def main():
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    legacy_package = spec.get("verify_confirmed_legacy_package", False)
+    if legacy_package:
+        if not alternate or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
+            raise ValueError("Legacy package checks require identical standalone policies")
+        current["confirmed_legacy_package"] = {}
     language_fallback = spec.get("catalog_language_fallback", False)
     language_metadata = spec.get("verify_catalog_language_metadata", False)
     language_trial = language_fallback or language_metadata
@@ -574,7 +588,8 @@ def main():
                           and reference_policy == {"retrieval_mode": "baseline"})
     legacy_search = {"retrieval_mode": "legacy_article_normalized"}
     scoped_legacy_search = {**legacy_search, "legacy_article_options": "confirmed_alias"}
-    legacy_search_only = (scope_policy in (legacy_search, scoped_legacy_search)
+    confirmed_legacy_search = {"retrieval_mode": "legacy_article_confirmed", "legacy_article_options": "confirmed_article"}
+    legacy_search_only = (scope_policy in (legacy_search, scoped_legacy_search, confirmed_legacy_search)
                           and reference_policy == {"retrieval_mode": "baseline"} and alternate is None)
     legacy_evidence_only = (scope_policy == {**reference_policy, "legacy_article_options": True}
                             and reference_policy == {"retrieval_mode": "legacy_article_normalized"}
@@ -606,6 +621,9 @@ def main():
                 "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
             }
             language_stats = Counter()
+            legacy_stats = Counter()
+            if legacy_package:
+                current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
                 current["catalog_language_fallback"][suite] = language_stats
             for row in rows:
@@ -698,6 +716,18 @@ def main():
                             else:
                                 result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
+                        if legacy_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                focused = focused_article_evidence(product.evidence, "confirmed_article")
+                                if focused is None:
+                                    matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                    if result != matching or info["candidates"] != original[2]["candidates"]:
+                                        raise ValueError("A record outside the confirmed legacy scope changed")
+                                    legacy_stats["unchanged_outside_scope"] += 1
+                                else:
+                                    legacy_stats["inside_scope"] += 1
                         if legacy_evidence_only and method == "challenger" and info["candidates"] != original[2]["candidates"]:
                             raise ValueError("Focused evidence changed the ordered ranked options")
                         if isinstance(engine.model, LegacyArticleOptions) and info["model_seconds"] is not None:
@@ -809,6 +839,8 @@ def main():
                 publish(f"Paired {suite} evaluation · {current['panels'][suite]['paired']}/{len(rows)}")
             if language_metadata and language_stats["classification_unchanged"] != current["panels"][suite]["paired"]:
                 raise ValueError("The metadata comparison did not validate every completed pair")
+            if legacy_package and sum(legacy_stats.values()) != current["panels"][suite]["paired"]:
+                raise ValueError("The package comparison did not validate every completed pair")
             output.flush()
             if not all_paired:
                 break
