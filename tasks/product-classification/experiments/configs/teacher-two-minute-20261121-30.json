@@ -1,0 +1,49 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-30",
+  "round": 30,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "max_run_seconds": 115,
+  "worker": "train_adapter_trial.py",
+  "sample_seed": 2026112230,
+  "challenger": {
+    "id": "lfm3-article-role-v5-lora",
+    "changes": "Task-adapt the option scorer using harder live-supplied candidate choices."
+  },
+  "training": {
+    "dataset": "shortlisted-choice-v5-train.jsonl",
+    "sha256": "516c1100632e93cbbbca8ba71588fa9c009f1f8e536d4e828c23855f64808693",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_machine",
+    "steps": 42,
+    "seed": 2026112230,
+    "learning_rate": 2e-05,
+    "natural_every": 3
+  },
+  "hypothesis": "A conservative step size with live-retrieval hard choices improves exact variants and role disambiguation while preserving review behavior.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "2674b1f123c9cc480a31aaa1278af15e0bb3a707b3d0ebbf01bcef3b45abc1fa",
+    "tools/train_adapter_trial.py": "3715943c4f5a8202e8887eb10df25c973f926e66f0aab957c984aa894f180d74",
+    "tools/train.py": "5784e2064a14b81b875206458bb2173d2386d9a9157c7f1153ab57f275b7ef5f",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74"
+  }
+}

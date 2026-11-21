@@ -18,7 +18,7 @@ from article_kind_reserve import ArticleKindReserve
 from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
-from adapter_trials import load_adapter
+from adapter_trials import load_adapter, verified_adapter_directory
 from article_context_options import ArticleContextOptions
 from article_role_fusion import ARTICLE_ROLE_FUSION_MODE, ArticleRoleFusion
 from article_field_retrieval import ARTICLE_FIELD_MODES
@@ -547,7 +547,9 @@ def main():
     adapter = spec.get("adapter")
     if adapter:
         classifier.model.model = load_adapter(ROOT, classifier.model.model, adapter)
-        current["learned_adapter"] = adapter
+        # The standalone MPS prefix cache must never span different active weights.
+        classifier.adapter = verified_adapter_directory(ROOT, adapter)
+        current.update(learned_adapter=adapter, shared_prefix_cache=False)
     base_model = classifier.model
     model_views = {
         name: CompactOptions(base_model, arm.get("explicit_abstention", False))
@@ -630,6 +632,8 @@ def main():
     engines = {"reference": classifier, "challenger": classifier}
     alternate, alternate_bundle = sealed_challenger(spec, bundle, classifier, args.model_dir)
     if alternate:
+        if adapter:
+            alternate.adapter = classifier.adapter
         engines["challenger"] = alternate
         methods["challenger"] = configured_arms(alternate, spec.get("arm_policies"))["challenger"]
         current["challenger_bundle"] = alternate_bundle

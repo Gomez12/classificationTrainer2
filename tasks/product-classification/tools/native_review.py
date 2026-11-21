@@ -98,3 +98,19 @@ def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
         if article.reason or not article.product_id:
             raise ValueError(f"Native article is missing a usable identifier at {key}")
     return review, source_records, independent
+
+
+def registered_native_annotations(task):
+    """Read classification records while validating metadata-only language overlays."""
+    documents = {file.name: read_json(file) for file in (task / "experiments/candidates/native").glob("*.json")}
+    for filename, document in documents.items():
+        if isinstance(annotations := document.get("records"), dict):
+            yield from annotations.values()
+            continue
+        source_name = document.get("source_review")
+        source = documents.get(source_name, {}) if isinstance(source_name, str) else {}
+        language_annotations = document.get("previously_und")
+        if (set(document) != {"basis", "source_review", "reference_run", "previously_und"}
+                or not isinstance(language_annotations, dict) or not isinstance(source.get("records"), dict)
+                or not language_annotations.keys() <= source["records"].keys()):
+            raise ValueError(f"Unrecognized native reference artifact: {filename}")

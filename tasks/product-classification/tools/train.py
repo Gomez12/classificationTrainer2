@@ -19,6 +19,7 @@ sys.path[:0] = [str(ROOT), str(BUNDLE)]
 from framework.datasets.registry import read_jsonl, validate_split_groups
 from framework.methodology.state import digest, read_json, write_json
 from binary_options import binary_messages, token_ids
+from native_review import registered_native_annotations
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
 from runtime.semantic import ABSTAIN, CHOICES, messages
@@ -41,11 +42,13 @@ def training_inventory(dataset):
                       for row in read_jsonl(file)]
         validate_split_groups({"train": rows, "evaluation": evaluation + protected},
                               lambda row: (row.get("group"), row.get("evidence_key")))
-        native = TASK / "experiments/candidates/native"
-        native_labels = [row for file in native.glob("*.json") for row in read_json(file)["records"].values()]
+        native_labels = list(registered_native_annotations(TASK))
 
         def families(examples):
-            return {row["expected"].rsplit("/", 1)[0] for row in examples if row.get("expected")}
+            names = {family for row in examples for family in row.get("catalog_families", [])}
+            names.update(row["catalog_family"] for row in examples if row.get("catalog_family"))
+            names.update(row["expected"].rsplit("/", 1)[0] for row in examples if row.get("expected"))
+            return names
 
         if families(rows) & families(evaluation + protected + native_labels):
             raise ValueError("Alternate training examples overlap reserved evaluation families")
@@ -144,7 +147,10 @@ def sealed_runtime(args, rows):
     with TemporaryDirectory(dir=args.output.parent) as folder:
         products = supplier_products(rows, Path(folder), parse_file)
     formatter = import_module(f"{package}.semantic").messages
-    if args.deployment_search == "sealed_xml":
+    if args.deployment_search == "sealed_machine":
+        machine_search = import_module(f"{package}.machine_function_search").MachineFunctionSearch
+        search_type = lambda lexical: machine_search(classifier.catalog, lexical)
+    elif args.deployment_search == "sealed_xml":
         xml_search = import_module(f"{package}.xml_context_search").XMLContextSearch
         search_type = lambda lexical: xml_search(lexical, "xml_rank_article_fields")
     else:
@@ -162,12 +168,13 @@ def main():
     parser.add_argument("--bundle-sha256")
     parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
     parser.add_argument("--adapter-path", type=Path, help="Resume from a saved adapter with a fresh optimizer")
+    parser.add_argument("--training-offset", type=int, default=0)
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--steps", type=int, default=24)
     parser.add_argument("--seed", type=int, default=14027)
     parser.add_argument("--learning-rate", type=float, default=0.00035)
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
-    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml"))
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--withhold-expected-every", type=int, default=0)
     parser.add_argument("--target-gap-weight", type=float, default=0.0)
@@ -195,13 +202,15 @@ def main():
     if args.withhold_expected_every and (args.withhold_expected_every < 2 or args.deployment_search != "sealed_xml"
                                          or binary):
         parser.error("Withholding verified options requires the sealed XML choice recipe and an interval of at least two")
+    if args.training_offset < 0 or (args.training_offset and (not args.adapter_path or args.withhold_expected_every)):
+        parser.error("A positive training offset requires a resumed adapter without withheld repeats")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
     withheld_rng = random.Random(args.seed + 1)
     torch.manual_seed(args.seed)
-    packaged = args.deployment_search in {"sealed_series", "sealed_xml"}
+    packaged = args.deployment_search in {"sealed_series", "sealed_xml", "sealed_machine"}
     products = None
     formatter = messages
     if packaged:
@@ -243,7 +252,7 @@ def main():
     if args.natural_every and (not natural or not ordinary):
         parser.error("The training inventory needs both authored and catalog-derived examples")
     targets = Counter()
-    training_index = 0
+    training_index = args.training_offset
     last_supported = None
     encountered = set()
     encountered_groups = set()
@@ -274,7 +283,7 @@ def main():
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
                 classifier, product, row, deployment_search, withheld_rng if withheld else rng, formatter,
-                require_supported=args.deployment_search == "sealed_xml", withhold_expected=withheld,
+                require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"}, withhold_expected=withheld,
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
@@ -314,7 +323,7 @@ def main():
             "training_records": len(rows), "retrieval": args.retrieval, "learning_rate": args.learning_rate,
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
-            "bundle_sha256": args.bundle_sha256,
+            "bundle_sha256": args.bundle_sha256, "training_offset": args.training_offset,
             **({"target_gap": {"weight": args.target_gap_weight, "supported": args.positive_target_gap,
                                "abstain": args.abstain_target_gap}} if args.target_gap_weight else {}),
             **({"withhold_expected_every": args.withhold_expected_every,

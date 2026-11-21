@@ -289,7 +289,10 @@
     "certified_hardware_operator_independent_confirmation": "datasets/checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json",
     "certified_hardware_operator_follow_up_confirmation": "datasets/checkdata/goldensynthetic/certified-hardware-operator-independent-v2.manifest.json",
     "golden_synthetic_powered_tool_function_confirmation": "datasets/checkdata/goldensynthetic/supplier-powered-tool-function-decision-v1.manifest.json",
-    "golden_synthetic_powered_tool_supply_confirmation": "datasets/checkdata/goldensynthetic/supplier-powered-tool-supply-confirmation-v1.manifest.json"
+    "golden_synthetic_powered_tool_supply_confirmation": "datasets/checkdata/goldensynthetic/supplier-powered-tool-supply-confirmation-v1.manifest.json",
+    "article_kind_development": "datasets/checkdata/goldensynthetic/article-kind-natural-v1-development.manifest.json",
+    "article_kind_confirmation": "datasets/checkdata/goldensynthetic/article-kind-natural-v1-confirmation.manifest.json",
+    "shortlisted_choice_v5_train": "datasets/syntheticdata/shortlisted-choice-v5-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -312,7 +315,9 @@
     "experiments/artifacts/lora-shortlist-abstention-v1-step582/manifest.json",
     "experiments/artifacts/lora-shortlist-abstention-v1-step862/manifest.json",
     "experiments/artifacts/lora-shortlisted-choice-v4-cross-entropy-step120/manifest.json",
-    "experiments/artifacts/lora-shortlisted-choice-v4-target-gap-step120/manifest.json"
+    "experiments/artifacts/lora-shortlisted-choice-v4-target-gap-step120/manifest.json",
+    "experiments/artifacts/v5-role-lora-step-042/manifest.json",
+    "experiments/artifacts/v5-role-lora-step-084/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -669,7 +674,10 @@
     "checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json": "9752252f528d493e41b23851adf24831526f4b90b524d7d66cb09e4685dcd1e4",
     "checkdata/goldensynthetic/certified-hardware-operator-independent-v2.manifest.json": "bc541f3f8b9d7f5f6effc5befa013a500891bc932f6e7ccc2919b8c149cb19dd",
     "checkdata/goldensynthetic/supplier-powered-tool-function-decision-v1.manifest.json": "5fe0f0b8c55cab73b32804182b01444c2a43ab226e3f5ab136e1747082306847",
-    "checkdata/goldensynthetic/supplier-powered-tool-supply-confirmation-v1.manifest.json": "7e13679aa8469aaf87c99b483c662a2369206880cf0afd801b97978653c98734"
+    "checkdata/goldensynthetic/supplier-powered-tool-supply-confirmation-v1.manifest.json": "7e13679aa8469aaf87c99b483c662a2369206880cf0afd801b97978653c98734",
+    "checkdata/goldensynthetic/article-kind-natural-v1-development.manifest.json": "ef94838cb4cf1f372623f9c3a68a3155d44b97a27d95d9f25647274e3ceeb207",
+    "checkdata/goldensynthetic/article-kind-natural-v1-confirmation.manifest.json": "8467d20b30f4ee3d3a4868c702a4f5ce3aaf701607ff960170d6726a6f5ea670",
+    "syntheticdata/shortlisted-choice-v5-train.manifest.json": "c21f360ac1a10f25dfea15b03f9c8e18f07b0b1d88c6c68d4909ef9b5dd560d4"
   },
   "task_history": [],
   "session_summary": {
@@ -1583,6 +1591,16 @@
       "native_guard_scope_records": 264,
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_tool_function_candidate.py"
+    },
+    "v0.4.45-article-kind-retry-rc.1": {
+      "release_id": "v0.4.45-article-kind-retry-rc.1",
+      "status": "rejected",
+      "production_approved": false,
+      "path": ".artifacts/releases/product-classification/v0.4.45-article-kind-retry-rc.1",
+      "manifest_sha256": "faa2d5255602de36f3a983537e897a1cac3d3b0fe57c3ba964319f5d00ef2754",
+      "release_decision": "experiments/release-decisions/v0.4.45-article-kind-retry-rc.1.json",
+      "builder": "tools/build_article_kind_candidate.py",
+      "reason": "Four additional wrong provisional native issues and no exact gain on the fixed nine-source scope."
     }
   },
   "retained_experiment": {
@@ -2228,5 +2246,16 @@
   "latest_tool_drive_candidate": "v0.4.11-tool-drive-rc.1",
   "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
-  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1"
+  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
+  "active_session": {
+    "id": "teacher-two-minute-20261121",
+    "mode": "teacher_review",
+    "progress": ".artifacts/teacher-two-minute-20261121/progress.json",
+    "report": "deliverables/CurrentState/session-teacher-two-minute-20261121.html",
+    "evaluation": "experiments/evaluations/teacher-two-minute-20261121.json",
+    "budget_seconds": 14400,
+    "review_interval_seconds": 120,
+    "scheduled_end": "2026-11-21T18:51:06.570383+00:00",
+    "reviewed_runs": 32
+  }
 }

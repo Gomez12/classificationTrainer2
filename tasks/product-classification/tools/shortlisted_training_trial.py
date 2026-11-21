@@ -19,6 +19,7 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import ROOT, TASK, page
+from native_review import registered_native_annotations
 
 
 AUTHOR = "teacher-authored-natural-training"
@@ -26,6 +27,13 @@ AUTHOR = "teacher-authored-natural-training"
 
 def family(row):
     return row.get("catalog_family") or (row["expected"].rsplit("/", 1)[0] if row.get("expected") else None)
+
+
+def referenced_families(row):
+    branches = set(row.get("catalog_families", []))
+    if branch := family(row):
+        branches.add(branch)
+    return branches
 
 
 def row_keys(row):
@@ -125,10 +133,11 @@ def main():
         if not path.is_relative_to(TASK) or digest(path) != fingerprint:
             raise ValueError("An evaluation partition differs from its fingerprint")
         held.extend(read_json(path)["records"].values() if path.suffix == ".json" else read_jsonl(path))
-    reserved_families = {entry for row in held if (entry := family(row))}
+    held.extend(registered_native_annotations(TASK))
+    reserved_families = {branch for row in held for branch in referenced_families(row)}
     reserved_keys = {key for row in held for key in row_keys(row)}
     usable = [with_format(row) for row in parent
-              if row["label_status"] == "synthetic" and family(row) not in reserved_families
+              if row["label_status"] == "synthetic" and not referenced_families(row) & reserved_families
               and not reserved_keys.intersection(row_keys(row))]
     random.Random(spec["sample_seed"]).shuffle(usable)
 
@@ -142,8 +151,15 @@ def main():
     classifier.warm()
     if classifier.catalog.version != spec["catalog_version"]:
         raise ValueError("Training must use the pinned official catalog")
-    search_type = import_module(f"{package}.xml_context_search").XMLContextSearch
-    search = search_type(classifier.search, "xml_rank_article_fields")
+    ranking = controls.get("ranking", "sealed_xml")
+    if ranking == "sealed_machine":
+        search_type = import_module(f"{package}.machine_function_search").MachineFunctionSearch
+        search = search_type(classifier.catalog, classifier.search)
+    elif ranking == "sealed_xml":
+        search_type = import_module(f"{package}.xml_context_search").XMLContextSearch
+        search = search_type(classifier.search, "xml_rank_article_fields")
+    else:
+        raise ValueError("Unrecognized audited shortlist ranking")
     with TemporaryDirectory(dir=folder) as temporary:
         products = supplier_products(usable, Path(temporary), parse)
     counts, supported = Counter(), []
@@ -173,7 +189,7 @@ def main():
     chosen = select_groups(supported, controls["quotas"], stratify_languages=controls.get("stratify_languages", False))
     validate_split_groups({"train": chosen, "evaluation": held}, row_keys)
     families = {entry for row in chosen if (entry := family(row))}
-    if families & reserved_families:
+    if {branch for row in chosen for branch in referenced_families(row)} & reserved_families:
         raise ValueError("Selected training cases overlap an evaluation family")
     selected = Counter(row["selection_scope"] for row in chosen)
     quotas_reached = all(selected[kind] == target for kind, target in controls["quotas"].items())
@@ -209,7 +225,7 @@ def main():
             "catalog_version": classifier.catalog.version, "catalog_sha256": manifest["catalog"]["sha256"],
             **origins,
             "origin_session": spec["session"], "origin_round": number, "seed": spec["sample_seed"],
-            "parser_manifest_sha256": spec["reference"]["manifest_sha256"],
+            "parser_manifest_sha256": spec["reference"]["manifest_sha256"], "ranking": ranking,
             "description": "Audited synthetic records with supported or genuinely insufficient option sets.",
             "source_policy": "Fictional synthetic data. Evaluation group, evidence and catalog families excluded.",
         })

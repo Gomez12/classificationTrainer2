@@ -6,6 +6,7 @@ from resource import RUSAGE_CHILDREN, getrusage
 import subprocess
 import sys
 
+from adapter_trials import verified_adapter_directory
 from long_trial import ROOT, TASK, page
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -46,7 +47,7 @@ def main():
                 "steps": stats["steps"], "completed": len(stats["history"]),
                 "first_loss": stats["history"][0]["loss"], "last_loss": stats["history"][-1]["loss"],
                 "records": stats["training_records"], "parameters": stats["trainable_parameters"],
-                "targets": stats.get("targets", {}),
+                "targets": stats.get("targets", {}), "training_offset": stats.get("training_offset", 0),
             }
             if stats.get("withhold_expected_every"):
                 result["training_progress"].update(withhold_expected_every=stats["withhold_expected_every"],
@@ -81,9 +82,18 @@ def main():
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))
-        if controls["deployment_search"] in {"sealed_series", "sealed_xml"}:
+        if controls["deployment_search"] in {"sealed_series", "sealed_xml", "sealed_machine"}:
             bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
             command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
+    if resume := controls.get("resume"):
+        previous = resume["adapter"]
+        offset = resume["training_offset"]
+        if (objective != "candidate_choice" or previous["dataset_sha256"] != controls["sha256"]
+                or offset < previous["steps"] or controls.get("withhold_expected_every")):
+            raise ValueError("A continued choice-training segment requires the same dataset and a distinct sample range")
+        source = verified_adapter_directory(ROOT, previous)
+        command.extend(("--adapter-path", str(source), "--training-offset", str(offset)))
+        result["resumed_from"] = {**resume, "optimizer": "fresh"}
     if controls.get("withhold_expected_every"):
         if objective != "candidate_choice":
             raise ValueError("Option withholding requires supervised choice training")
