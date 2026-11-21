@@ -51,6 +51,7 @@ from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
 from native_review import read_native_review
 from numeric_options import NumericOptions
+from option_evidence_terms import OptionEvidenceTerms
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
@@ -423,6 +424,9 @@ def recorded_predictions(spec, bundle_sha256, device):
         required.update(("tools/structured_evidence_options.py", "tools/breadth_trial.py"))
     if policy.get("repeated_leaf_options"):
         required.update(("tools/repeated_leaf_options.py", "tools/localized_catalog_options.py", "tools/breadth_trial.py"))
+    if "option_evidence_terms" in policy:
+        required.update(("tools/option_evidence_terms.py", "tools/localized_catalog_options.py",
+                         "tools/role_retrieval.py", "tools/breadth_trial.py"))
     if policy.get("trace_scores"):
         required.add("tools/scoring_trace.py")
     if policy.get("family_search"):
@@ -613,6 +617,10 @@ def main():
             if name in model_views:
                 raise ValueError("Repeated-leaf context requires the original candidate presentation")
             model_views[name] = RepeatedLeafOptions(base_model)
+        if "option_evidence_terms" in arm:
+            if name in model_views or type(arm["option_evidence_terms"]) is not bool:
+                raise ValueError("Option evidence requires original labels and a Boolean control")
+            model_views[name] = OptionEvidenceTerms(base_model, arm["option_evidence_terms"])
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -889,7 +897,8 @@ def main():
                         if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions,
                                                      TabularMetadataOptions)):
                             engine.model.prepare(evaluated)
-                        if isinstance(engine.model, (CatalogAliasOptions, LocalizedCatalogOptions, RepeatedLeafOptions)):
+                        if isinstance(engine.model, (CatalogAliasOptions, LocalizedCatalogOptions, RepeatedLeafOptions,
+                                                     OptionEvidenceTerms)):
                             engine.model.prepare(engine, evaluated)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None
@@ -1075,6 +1084,10 @@ def main():
                                 raise ValueError("Removing commercial metadata changed the shortlist")
                             if info["model_seconds"] is not None:
                                 info["tabular_metadata"] = engine.model.last
+                        if isinstance(engine.model, OptionEvidenceTerms):
+                            if method == "challenger" and info["candidates"] != original[2]["candidates"]:
+                                raise ValueError("Literal option evidence changed the ordered shortlist")
+                            info["option_evidence_terms"] = engine.model.applied
                         if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
                             info["binary_scores"] = engine.model.last
                         if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
@@ -1155,6 +1168,7 @@ def main():
                         "localized_option_language": info.get("localized_option_language"),
                         "structured_evidence": info.get("structured_evidence"),
                         "repeated_leaf_context": info.get("repeated_leaf_context"),
+                        "option_evidence_terms": info.get("option_evidence_terms"),
                         "sibling_evidence_reserve": info.get("sibling_evidence_reserve"),
                         "evaluated_input_language": observed_language,
                         "language_unchanged_replay": unchanged_language,

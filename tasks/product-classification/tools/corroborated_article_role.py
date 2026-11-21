@@ -11,8 +11,12 @@ DISPLAY_USE = re.compile(r"\b(?:brochures?|d[ée]pliants?|porte[- ]d[ée]pliants
 WALL = re.compile(r"\b(?:mural|wall[- ]mounted|wandmontage|wandhouder|murale|wandbevestiging)\b", re.I)
 PAVER = re.compile(r"\b(?:marteau de (?:paveur|pavage)|stratenmakershamer|pavers?[’']? hammer)\b", re.I)
 PAVER_USE = re.compile(r"\b(?:pavage|paving|straatstenen|pav[ée]s|fendre les pierres)\b", re.I)
-PAVER_VARIANT = re.compile(r"\b(?:rh[ée]nan|berlinois|rhein|berlin|glasvezel|fibre de verre|fibreglass|"
-                           r"fiberglass|caoutchouc|rubber|ash handle|manche en fr[êe]ne|essen steel)\b", re.I)
+PAVER_VARIANT = re.compile(
+    r"\b(?:rh[ée]nan\w*|berlinois\w*|rhein\w*|rhine|berlin\w*|glasvezel\w*|fibre de verre|fibreglass|"
+    r"fiberglass|caoutchouc|rubber|[ée]lastom[èe]re|gummiblock|eschenstiel|"
+    r"ash(?:[ -]wood)?[ -](?:handle|shaft)|(?:handle|shaft) (?:of |made of )?(?:ash|ashwood)|"
+    r"manche(?: [\w-]+){0,4} (?:en |de )(?:bois de )?fr[êe]ne|(?:essen|essenhouten)[ -]steel)\b", re.I
+)
 BIT_BOX = re.compile(r"\b(?:bo[îi]te [àa] embouts|bit[- ]?box|coffret d[’']embouts|"
                      r"schroefbitset|screwdriver bit set|bitsets?)\b", re.I)
 BIT_CONTENT = re.compile(r"\b(?:contenu|contains|contents|set includes|kit contents|inhoud|set bevat)\b", re.I)
