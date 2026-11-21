@@ -19,6 +19,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+from normalized_source_cache import stream_cache
 from product_names import named_fields
 
 
@@ -130,6 +131,16 @@ def main():
     reader(bundle, package)
     modules = [import_module(f"{package}.{name}") for name in
                ("supplier_archive", "supplier_adapters", "legacy_supplier", "tabular_supplier")]
+    product_type = import_module(f"{package}.ingest").Product
+    cached = None
+    if cache := spec.get("normalized_source_cache"):
+        location = (TASK / cache["manifest_path"]).resolve()
+        if (not location.is_relative_to(TASK / "experiments/artifacts")
+                or digest(location) != cache["manifest_sha256"]):
+            raise ValueError("The previous normalized source inventory changed")
+        cached = read_json(location)["artifacts"]
+        if set(spec["sources"]) - cached.keys():
+            raise ValueError("The normalized cache does not cover all selected sources")
     blocked, identities, prior_samples = exclusions(spec)
     scope_quotas = spec.get("legacy_scope_quotas")
     if scope_quotas and (len(spec["sources"]) != 1 or scope_quotas.keys() != LEGACY_SCOPE
@@ -157,7 +168,13 @@ def main():
         row = {"counts": counts, "languages": languages, "format": known["format"], "complete": False}
         result["cross_source_sampling"][name] = row
         prefix = f"{spec['sample_seed']}:{name}:"
-        with closing(source_records(path, known["format"], modules)) as records:
+        if cached is not None:
+            descriptor = cached[name]
+            records = stream_cache(descriptor, name, known["sha256"], fingerprint, product_type)
+            row["verified_cache_sha256"] = descriptor["sha256"]
+        else:
+            records = source_records(path, known["format"], modules)
+        with closing(records):
             for group_id, product in records:
                 if not available():
                     break

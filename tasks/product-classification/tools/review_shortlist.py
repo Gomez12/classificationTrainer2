@@ -3,6 +3,7 @@
 from string import ascii_uppercase
 from time import perf_counter
 
+from article_material_guard import ArticleMaterialGuard
 from field_reserve_retrieval import selected_fields
 from role_retrieval import RoleRetrieval, words
 from title_trial import predicted
@@ -136,3 +137,31 @@ class IndependentFieldChoice:
                         "review_rescue": "field_agreement_accepted",
                         "second_stage": {"model_called": False, "candidates": paths,
                                          "status": "classified", "prediction": lead}}
+
+
+class OfferedMaterialChoice:
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.guard = ArticleMaterialGuard(classifier.catalog)
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        status, leaf = predicted(outcome)
+        paths = original["candidates"]
+        if status != "classified":
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        _, _, candidate = self.guard.compare(product.evidence, leaf, paths)
+        if not candidate:
+            return outcome, {**original, "review_rescue": "no_supported_material_change"}
+        entry, = outcome["Classification"]
+        requested = entry["RequestedDescriptionLanguage"]
+        engine = self.classifier
+        language = engine.catalog.language(requested, candidate)
+        if language is None:
+            return outcome, {**original, "review_rescue": "description_unavailable"}
+        result = engine.finish(product, "classified", detail=engine.catalog.result(candidate, language),
+                               requested=requested)
+        return result, {**original, "seconds": original["seconds"] + perf_counter() - started,
+                        "review_rescue": "material_variant_corrected",
+                        "second_stage": {"model_called": False, "candidates": paths,
+                                         "status": "classified", "prediction": candidate}}

@@ -20,6 +20,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import page
+from packed_article_search import PACKED_ARTICLE_MODE, supported_pack
 from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSearch
 from role_retrieval import PROTECTED_COUNTS, RoleRetrieval
 from title_retrieval import search_view
@@ -162,6 +163,8 @@ def main():
                     times[mode].append(perf_counter() - started)
                     counts = counters[mode]
                     counts["eligible"] += 1
+                    if mode == PACKED_ARTICLE_MODE:
+                        counts["corroborated_packs"] += supported_pack(product.evidence)
                     for limit, ranked in lists.items():
                         counts[f"leaf_at_{limit}"] += any(leaf == expected for leaf, _ in ranked)
                     counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])

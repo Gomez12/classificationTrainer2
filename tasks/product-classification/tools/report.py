@@ -183,6 +183,9 @@ def report(session_id=None):
             comparison = read_json(TASK / targeted)
             scope = "<p class='scope'>This separate sample concentrates on recent Makita legacy cases.</p>"
             overview.append(("targeted-native", "Targeted legacy evaluation", scope + matched_native_evidence(comparison)))
+        for location in metadata.get("native_scope_extensions", []):
+            comparison = read_json(TASK / location)
+            overview.append((Path(location).stem, comparison["title"], matched_native_evidence(comparison)))
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:

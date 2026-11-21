@@ -1,0 +1,72 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-34",
+  "round": 34,
+  "python_hash_seed": 0,
+  "worker": "evidence_reuse_trial.py",
+  "max_run_seconds": 180,
+  "bundle": "v0.4.37-explicit-compatibility-rc.1",
+  "reference": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "challenger": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "sample_seed": 2026112135,
+  "hypothesis": "Exact normalized evidence repeats often enough in current XML exports to justify bounded prompt reuse.",
+  "sources": [
+    "dump-french-webshopxml.xml.zip",
+    "Dump-English-webshopxml3.1.xml.zip"
+  ],
+  "lru_capacities": [
+    8,
+    128,
+    1024
+  ],
+  "cache_reference": {
+    "path": "experiments/artifacts/normalized-source-cache-v1.json",
+    "sha256": "f01a21acb014753b369c216154ef9785148b9dd90bcd6df8278d611b55d7e47a"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "ddac6d07a690289f0ae7d506e63b8f2a3fa028347ea35c8d1e8f88f0545a380a",
+    "tools/evidence_reuse_trial.py": "7ff0ce0799992278e6dc2c02a009956ac739c6cf3e95f74712561558839becb3",
+    "tools/normalized_source_cache.py": "3d231a6f7ebc844a58bbca3256f219a33e042676b1d3645e9aaaa0da5c883c09"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/evidence_reuse_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-five-minute-20261121/spec-34.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1451615.222913791"
+  ],
+  "session_id": "teacher-five-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 180,
+  "started_at": "2026-11-21T10:17:54.979331+00:00",
+  "status": "completed",
+  "elapsed_seconds": 10.009,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T10:20:54.970017+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T10:18:05.007759+00:00"
+}

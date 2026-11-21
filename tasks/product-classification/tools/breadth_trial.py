@@ -47,7 +47,7 @@ from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import AmbiguousReviewPair, IndependentFieldChoice, ReviewShortlist
+from review_shortlist import AmbiguousReviewPair, IndependentFieldChoice, OfferedMaterialChoice, ReviewShortlist
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
@@ -670,7 +670,7 @@ def main():
         if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
-                    "independent_field_choice": IndependentFieldChoice}
+                    "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
         review_shortlist = policies[review_mode](classifier)

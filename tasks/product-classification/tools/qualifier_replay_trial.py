@@ -11,6 +11,7 @@ import sys
 from time import monotonic
 
 from archive_trial import reader
+from article_material_guard import ArticleMaterialGuard
 from breadth_trial import load_panel
 from catalog_qualifier_guard import CatalogQualifierGuard
 from certified_hardware import CertifiedHardware
@@ -91,11 +92,12 @@ def main():
     parse = reader(bundle, "qualifier_replay_runtime")
     engine = import_module("qualifier_replay_runtime.classifier").Classifier(bundle, method="lexical-v2")
     policy = spec.get("replay_policy", "qualifiers")
-    if policy not in {"qualifiers", "certification", "compatibility_only"}:
+    if policy not in {"qualifiers", "article_material", "certification", "compatibility_only"}:
         raise ValueError("Unknown catalog replay policy")
     certification = policy == "certification"
     compatibility = policy == "compatibility_only"
-    guards = {"qualifiers": CatalogQualifierGuard, "certification": CertifiedHardware,
+    guards = {"qualifiers": CatalogQualifierGuard, "article_material": ArticleMaterialGuard,
+              "certification": CertifiedHardware,
               "compatibility_only": CompatibilityOnlyReview}
     guard = guards[policy](engine.catalog)
     alternate = "unique_catalog_path" if certification else "compatible_sibling"

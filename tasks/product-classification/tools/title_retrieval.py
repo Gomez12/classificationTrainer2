@@ -14,6 +14,7 @@ from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieva
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
+from packed_article_search import PACKED_ARTICLE_MODE, PackedArticleSearch
 from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from tabular_article_focus import TABULAR_FOCUS_MODES, TabularArticleFocus
@@ -89,6 +90,8 @@ class TitleRetrieval:
 
 
 def search_view(catalog, lexical, mode, role_search=None):
+    if mode == PACKED_ARTICLE_MODE:
+        return PackedArticleSearch(catalog, lexical)
     if mode in ARTICLE_ROLE_RESERVES:
         return ArticleRoleFusion(catalog, lexical, *ARTICLE_ROLE_RESERVES[mode])
     if mode == FIELD_AGREEMENT_MODE:
