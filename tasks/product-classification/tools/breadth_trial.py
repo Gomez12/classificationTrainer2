@@ -15,8 +15,10 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from article_kind_reserve import ArticleKindReserve
+from catalog_alias_options import CatalogAliasOptions
+from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
 from component_scoped_search import ComponentScopedSearch
-from weighted_article_search import WeightedArticleSearch
+from weighted_article_search import WEIGHTED_ARTICLE_MODES, WeightedArticleSearch
 from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
@@ -52,7 +54,7 @@ from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedMachineFunction,
+from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedCorroboratedRole, OfferedMachineFunction,
                               OfferedMaterialChoice, ReviewShortlist)
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
@@ -175,7 +177,8 @@ def predict(classifier, product, direct):
     if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         deployed_search = search
-        if isinstance(search, (ArticleKindReserve, ComponentScopedSearch, DeclaredMaterialSearch, FamilyDiversitySearch, WeightedArticleSearch)):
+        if isinstance(search, (ArticleKindReserve, CatalogAliasSearch, ComponentScopedSearch, DeclaredMaterialSearch,
+                               FamilyDiversitySearch, WeightedArticleSearch)):
             # Preserve the sealed classifier's native recovery type and evidence checks.
             sealed_classifier = import_module(type(classifier).__module__)
             deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
@@ -347,6 +350,15 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("retrieval_mode") == SIBLING_EVIDENCE_MODE:
         required.update(("tools/breadth_trial.py", "tools/sibling_evidence_search.py", "tools/xml_context_search.py",
                          "tools/role_retrieval.py"))
+    if policy.get("retrieval_mode") in ALIAS_SEARCH_MODES:
+        required.update(("tools/catalog_alias_search.py", "tools/machine_function_search.py", "tools/product_names.py",
+                         "tools/role_retrieval.py", "experiments/candidates/catalog-aliases/multilingual-role-aliases-v1.tsv"))
+    if policy.get("retrieval_mode") in WEIGHTED_ARTICLE_MODES:
+        required.update(("tools/weighted_article_search.py", "tools/article_field_retrieval.py",
+                         "tools/machine_function_search.py", "tools/product_names.py"))
+    if policy.get("retrieval_mode") == "weighted_included_components":
+        required.update(("tools/component_scoped_search.py", "tools/weighted_article_search.py",
+                         "tools/article_field_retrieval.py", "tools/machine_function_search.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") in ARTICLE_FIELD_MODES:
         required.update(("tools/article_field_retrieval.py", "tools/title_retrieval.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") == SEARCH_MODE or policy.get("article_series_review"):
@@ -566,6 +578,10 @@ def main():
             if name in model_views:
                 raise ValueError("Grouped evidence requires the original shortlist presentation")
             model_views[name] = ScopedEvidenceOptions(base_model)
+        if "catalog_alias_hints" in arm:
+            if name in model_views or type(arm["catalog_alias_hints"]) is not bool:
+                raise ValueError("Catalog alias hints require the original representation and a Boolean control")
+            model_views[name] = CatalogAliasOptions(base_model, arm["catalog_alias_hints"])
         if arm.get("article_context_options"):
             if name in model_views:
                 raise ValueError("Article context filtering requires the original shortlist presentation")
@@ -734,6 +750,7 @@ def main():
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
                     "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
                     "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview,
+                    "corroborated_article_role": OfferedCorroboratedRole,
                     "article_kind_identity_review": lambda engine: ArticleKindReview(engine, "article_kind_identity")}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
@@ -872,7 +889,7 @@ def main():
                         if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions,
                                                      TabularMetadataOptions)):
                             engine.model.prepare(evaluated)
-                        if isinstance(engine.model, (LocalizedCatalogOptions, RepeatedLeafOptions)):
+                        if isinstance(engine.model, (CatalogAliasOptions, LocalizedCatalogOptions, RepeatedLeafOptions)):
                             engine.model.prepare(engine, evaluated)
                         if isinstance(engine.search, FamilySearch):
                             engine.search.last = None

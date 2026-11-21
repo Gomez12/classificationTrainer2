@@ -6,6 +6,7 @@ from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
 from article_kind_reserve import ARTICLE_KIND_MODES, ArticleKindReserve
 from article_role_fusion import ARTICLE_ROLE_RESERVES, ArticleRoleFusion
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
+from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
 from catalog_ancestor_search import CATALOG_ANCESTOR_MODE, CatalogAncestorSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from component_scoped_search import COMPONENT_SCOPE_MODE, ComponentScopedSearch
@@ -161,6 +162,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return TitleRetrieval(lexical, mode)
     if mode == "cross_field_catalog":
         return CrossFieldCatalog(catalog, lexical)
+    if mode in ALIAS_SEARCH_MODES:
+        return CatalogAliasSearch(catalog, lexical, mode)
     if mode == CATALOG_ANCESTOR_MODE:
         return CatalogAncestorSearch(catalog, lexical)
     if mode == COMPONENT_SCOPE_MODE:

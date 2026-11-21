@@ -5,6 +5,7 @@ from string import ascii_uppercase
 from time import perf_counter
 
 from article_kind_reserve import ArticleKindReserve
+from corroborated_article_role import CorroboratedArticleRole
 from article_material_guard import ArticleMaterialGuard
 from field_reserve_retrieval import selected_fields
 from machine_function_search import MachineFunctionSearch
@@ -228,3 +229,31 @@ class ArticleKindReview:
         allowed, _ = shortlist[-1]
         return repeated_choice(self.classifier, product, outcome, original, shortlist, {allowed}, started,
                                expanded_limit=9)
+
+
+class OfferedCorroboratedRole:
+    """Recycle the tested abstention-only recovery with different article evidence."""
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.search = CorroboratedArticleRole(classifier.catalog)
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        leaf = self.search.choose(product)
+        if leaf is None:
+            return outcome, {**original, "review_rescue": "no_independently_supported_role"}
+        engine = self.classifier
+        requested = entry["RequestedDescriptionLanguage"]
+        language = engine.catalog.language(requested, leaf)
+        if language is None:
+            return outcome, {**original, "review_rescue": "description_unavailable"}
+        result = engine.finish(product, "classified", detail=engine.catalog.result(leaf, language), requested=requested)
+        return result, {**original, "seconds": original["seconds"] + perf_counter() - started,
+                        "review_rescue": "corroborated_role_accepted",
+                        "second_stage": {"model_called": False, "candidates": [*original["candidates"], leaf],
+                                         "status": "classified", "prediction": leaf}}

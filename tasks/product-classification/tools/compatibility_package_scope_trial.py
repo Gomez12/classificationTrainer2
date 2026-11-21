@@ -10,6 +10,7 @@ from resource import RUSAGE_SELF, getrusage
 import sys
 from time import monotonic
 
+from corroborated_article_role import CorroboratedArticleRole
 from archive_trial import reader
 from breadth_trial import load_panel, sealed_challenger
 from framework.experiments.runner import now
@@ -88,11 +89,12 @@ def main():
     hardware = bool(spec.get("verify_certified_hardware_package"))
     tool = bool(spec.get("verify_tool_function_package"))
     article_kind = bool(spec.get("verify_article_kind_package"))
+    role_scope = bool(spec.get("research_corroborated_role_scope"))
     publish("Reconstructing the verified native cohort and both sealed runtime paths")
     receipt = checked_receipt(spec["matched_receipt"])
     if set(spec["panels"]) != set(receipt["panels"]):
         raise ValueError("Expected exactly the published native panels")
-    original = original_reference_receipt(spec, receipt) if hardware or tool or article_kind else receipt
+    original = original_reference_receipt(spec, receipt) if hardware or tool or article_kind or role_scope else receipt
     observed = recorded_cases(original)
     base = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(base)
@@ -102,13 +104,19 @@ def main():
     runtime = "compatibility_scope_runtime"
     read_file = reader(base, runtime)
     classifier = import_module(f"{runtime}.classifier").Classifier(base, args.model_dir)
-    candidate, descriptor = sealed_challenger(spec, base, classifier, args.model_dir)
-    if candidate.model is not None or (not hardware and candidate.manifest["base_manifest_sha256"] != fingerprint):
-        raise ValueError("Expected a non-inference applicability check of the reviewed derivative")
+    if role_scope:
+        if spec.get("challenger_bundle") or hardware or tool or article_kind:
+            raise ValueError("Research role scope requires a single .44 classifier and no other control")
+        candidate = classifier
+        role_evidence = CorroboratedArticleRole(classifier.catalog)
+    else:
+        candidate, descriptor = sealed_challenger(spec, base, classifier, args.model_dir)
+        if candidate.model is not None or (not hardware and candidate.manifest["base_manifest_sha256"] != fingerprint):
+            raise ValueError("Expected a non-inference applicability check of the reviewed derivative")
+        outcome["challenger_bundle"] = descriptor
     outcome["standalone_bundle"] = receipt["challenger"]
-    outcome["challenger_bundle"] = descriptor
     visited = set()
-    if hardware or tool or article_kind:
+    if hardware or tool or article_kind or role_scope:
         outcome["potential_recoveries"] = []
         outcome["method"] = "Applicability of offered physical evidence on earlier fingerprinted semantic results."
     if tool:
@@ -162,6 +170,15 @@ def main():
                             "panel": name, "record": row["id"], "expected": row["expected"],
                             "validation_status": row["validation_status"], "offered_path": nominee,
                         })
+            elif role_scope:
+                nominee = role_evidence.choose(product)
+                visit = bool(nominee and past["status"] == "needs_review" and past["model_seconds"] is not None)
+                measures["qualified_article"] += nominee is not None
+                if visit:
+                    outcome["potential_recoveries"].append({
+                        "panel": name, "record": row["id"], "expected": row["expected"],
+                        "validation_status": row["validation_status"], "offered_path": nominee,
+                    })
             elif article_kind:
                 prior = past["candidates"]
                 ready = (past["status"] == "needs_review" and past["model_seconds"] is not None

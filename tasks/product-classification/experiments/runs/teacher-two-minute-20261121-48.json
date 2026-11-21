@@ -1,0 +1,73 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-48",
+  "round": 48,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "panels": {
+    "english_two_minute_native": {
+      "count": 24,
+      "label": "Previously unseen English groups, independent provisional Teacher labels",
+      "native_review": {
+        "file": "two-minute-english-native-v1.json",
+        "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+      }
+    }
+  },
+  "max_run_seconds": 115,
+  "worker": "model_startup_trial.py",
+  "sample_seed": 2026112248,
+  "challenger": {
+    "id": "reuse_verified_model_weights",
+    "changes": "Retain the exact local LFM3 weights across independent classifier instances."
+  },
+  "hypothesis": "Reusing verified resident weights reduces per-run startup time while preserving complete output and candidate order.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "44d78bfc9caa4b066d91d5839e5fa07f412a9555d519883045d361979106bbb3",
+    "tools/model_startup_trial.py": "a749b5f586191ade0349954a055a585eb2543fb0f83e2473b9db119b95728a9a",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74",
+    "tools/breadth_trial.py": "61568e786685656f7da5f3333c589fd10df67341a1398901266d00435f592e9a",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/model_startup_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-48.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1473466.464517416"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T16:23:11.542918+00:00",
+  "status": "completed",
+  "elapsed_seconds": 80.312,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T16:25:06.533647+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T16:24:31.880002+00:00"
+}

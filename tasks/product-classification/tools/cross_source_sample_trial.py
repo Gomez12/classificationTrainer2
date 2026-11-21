@@ -12,6 +12,7 @@ from resource import RUSAGE_SELF, getrusage
 import sys
 from time import monotonic
 
+from corroborated_article_role import CorroboratedArticleRole
 from archive_group_trial import stream as archive_stream
 from archive_trial import reader
 from legacy_article_search import confirmed_sentences, exact_alias, normalized_legacy_fields
@@ -146,6 +147,16 @@ def main():
     if scope_quotas and (len(spec["sources"]) != 1 or scope_quotas.keys() != LEGACY_SCOPE
                          or any(type(value) is not int or value < 1 for value in scope_quotas.values())):
         raise ValueError("A legacy confirmation draw requires positive quotas for all five distinct strata")
+    role_quotas = spec.get("corroborated_role_quotas")
+    if role_quotas and (scope_quotas or len(spec["sources"]) != 1):
+        raise ValueError("A role confirmation draw requires one distinct matching source")
+    if role_quotas:
+        catalog = import_module(f"{package}.catalog").Catalog(bundle / manifest["catalog"]["path"])
+        evidence = CorroboratedArticleRole(catalog)
+        role_paths = {leaf: name for name, leaf in evidence.options.items()}
+        if role_quotas.keys() != evidence.options.keys() or any(
+                type(value) is not int or value < 1 for value in role_quotas.values()):
+            raise ValueError("Role confirmation requires valid quotas for all available positive scope roles")
     shared_groups = (set().union(*(groups for groups, _ in blocked.values()))
                      if spec.get("disjoint_across_sources") else set())
     selected_groups = set()
@@ -201,8 +212,12 @@ def main():
         group_strata = {}
         offered, selected = Counter(), Counter()
         seen_titles = set(previous_titles)
+        scope_finished = True
         for group in candidates:
-            if not scope_quotas and len(groups) >= spec["quota"]:
+            if not scope_quotas and not role_quotas and len(groups) >= spec["quota"]:
+                break
+            if role_quotas and not available():
+                scope_finished = False
                 break
             product = buckets[group][1]
             identity = product.supplier_id, product.product_id
@@ -216,6 +231,17 @@ def main():
                     continue
                 seen_titles.add(title)
                 selected[stratum] += 1
+            elif role_quotas:
+                role = role_paths.get(evidence.choose(product))
+                if role is None:
+                    continue
+                offered[role] += 1
+                title = title_key(product)
+                if not title or title in seen_titles or selected[role] >= role_quotas[role]:
+                    continue
+                seen_titles.add(title)
+                selected[role] += 1
+                stratum = "corroborated-role-source"
             else:
                 stratum = name
             groups.append(group)
@@ -226,7 +252,11 @@ def main():
         counts["excluded_groups"] = len(excluded)
         counts["eligible_groups"] = len(eligible)
         counts["selected_groups"] = len(groups)
-        row["complete"] = counts["articles"] == known["articles"] and counts["groups"] == known["groups"]
+        row["complete"] = (counts["articles"] == known["articles"] and counts["groups"] == known["groups"]
+                           and scope_finished)
+        if role_quotas:
+            row["strata"] = {name: {"eligible_groups": offered[name], "selected_groups": selected[name], "quota": quota}
+                             for name, quota in role_quotas.items()}
         if scope_quotas:
             row["strata"] = {stratum: {"eligible_groups": offered[stratum], "selected_groups": selected[stratum], "quota": quota}
                              for stratum, quota in scope_quotas.items()}
@@ -237,6 +267,8 @@ def main():
             "selection": {"seed": spec["sample_seed"], "quota": spec["quota"], "complete": row["complete"],
                           "prior_sample": prior_samples.get(name), "prior_review_fingerprints": spec["prior_reviews"],
                           "candidate_codes_masked": True,
+                          **({"corroborated_role_quotas": role_quotas, "matched_groups_scanned": scope_finished}
+                             if role_quotas else {}),
                           **({"legacy_scope_quotas": scope_quotas, "identical_prior_titles_excluded": True}
                              if scope_quotas else {}),
                           "disjoint_across_sources": bool(spec.get("disjoint_across_sources"))},

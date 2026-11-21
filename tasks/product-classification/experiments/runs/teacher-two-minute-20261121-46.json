@@ -1,0 +1,111 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-46",
+  "round": 46,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 115,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "challenger": {
+    "id": "weighted_article_half_lexical",
+    "changes": "Provenance-weighted retrieval plus a 0.5 lexical contribution to the semantic scorer."
+  },
+  "sample_seed": 2026112237,
+  "panels": {
+    "english_two_minute_native": {
+      "count": 24,
+      "label": "Previously unseen English groups, independent provisional Teacher labels",
+      "native_review": {
+        "file": "two-minute-english-native-v1.json",
+        "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+      }
+    },
+    "kind_confirmation": {
+      "count": 15,
+      "file": "article-kind-natural-v1-confirmation.jsonl",
+      "sha256": "ba0b9bb5c20db951df0086f6044e484773e6f6094203551ccd940163553d8496",
+      "label": "Independently authored versioned frozen Golden Synthetic confirmation",
+      "split": "confirmation"
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "weighted_article_sealed",
+      "overrides": {
+        "fusion_lexical_weight": 0.5
+      }
+    }
+  },
+  "hypothesis": "The weighted shortlist and reduced lexical preference improve actual exact decisions and wrong-issue risk on unseen source and frozen synthetic data.",
+  "recorded_reference": {
+    "round": 37,
+    "arm": "reference"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "2674b1f123c9cc480a31aaa1278af15e0bb3a707b3d0ebbf01bcef3b45abc1fa",
+    "tools/retrieval_trial.py": "eb8f1215f998af30afbcc354ad274fc458cdda41f7a822aacfcd2fa79c933cc6",
+    "tools/title_retrieval.py": "08391a3b432ee9722d47a93a0b6b485e1b9991d9e3c06f182961519b4e767295",
+    "tools/family_diversity_search.py": "5121fc220b001905297ac8f79e700d9c5846dfdb1bcdb325a067cffb86c3b71b",
+    "tools/machine_function_search.py": "e821f37420492979386ec7bc19ca058e54997f166b2761e2600b73107827f505",
+    "tools/machine_article_fields.py": "e5c2fa27c05876c4e2d766d623ba941f83f1296e5a176feb514fd1aed3acacf4",
+    "tools/breadth_trial.py": "61568e786685656f7da5f3333c589fd10df67341a1398901266d00435f592e9a",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/article_kind_reserve.py": "a95b34aac986a5c8f21ec304c984cc8a5ace9df4b0718d9db92b11395688f832",
+    "tools/declared_material_search.py": "ef5c5c9cdd4ea74cccb0b396cd3a23ca904f95e4b697e233f41fc5b4cabbb286",
+    "tools/article_material_guard.py": "43b42f82c9bdd964852e9040040611d2db8a0e60952ae8e295c6502bd62a89fe",
+    "tools/catalog_qualifier_guard.py": "cfb452306a311ac1d9a4c887bb9e007eefddc9d46f730b1499909601d226ca1d",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/weighted_article_search.py": "527f84150fa48f9a9c75c1cea4154da87d0012dffbeea956c0a6e436b361231a"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-46.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1473170.502833"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T16:18:15.572073+00:00",
+  "status": "completed",
+  "elapsed_seconds": 68.571,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T16:20:10.563268+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T16:19:24.167348+00:00"
+}
