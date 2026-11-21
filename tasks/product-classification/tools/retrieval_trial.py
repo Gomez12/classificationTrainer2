@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from copy import copy
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
 import json
@@ -24,7 +25,21 @@ from packed_article_search import PACKED_ARTICLE_MODE, supported_pack
 from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSearch
 from role_retrieval import PROTECTED_COUNTS, RoleRetrieval
 from title_retrieval import search_view
+from verbatim_evidence_retrieval import VERBATIM_EVIDENCE_MODE, VerbatimEvidenceSearch
 from xml_context_search import XMLContextSearch
+
+
+FUZZY_CONTROLS = {"exact_token_sealed", "unmatched_fuzzy_sealed"}
+
+
+def controlled_fuzzy_search(engine, mode):
+    lexical = copy(engine.search)
+    original_variants = engine.search.variants
+    if mode == "exact_token_sealed":
+        lexical.variants = lambda token: ()
+    else:
+        lexical.variants = lambda token: () if token in lexical.index else original_variants(token)
+    return search_view(engine.catalog, lexical, "structured_machine_function")
 
 
 def record_decision_gap(counts, expected, group, original, ranked):
@@ -98,12 +113,14 @@ def main():
                    if name.startswith("adapted_") else ("base", name)
                    for name in modes if name.removeprefix("adapted_") in QUERY_MODES}
     use_query = bool(query_modes)
+    use_model = use_query or VERBATIM_EVIDENCE_MODE in modes
     factory = import_module("retrieval_trial_runtime.classifier").Classifier
-    engine = factory(bundle, args.model_dir, method="semantic-fusion") if use_query else factory(bundle, method="lexical-v2")
+    engine = factory(bundle, args.model_dir, method="semantic-fusion") if use_model else factory(bundle, method="lexical-v2")
     engine.warm()
     reformulations = {}
-    if use_query:
+    if use_model:
         current["device"] = engine.model.device
+    if use_query:
         if adapter := spec.get("query_adapter"):
             engine.model.model = load_adapter(ROOT, engine.model.model, adapter)
             reformulations["base"] = QueryReformulation(engine.model, engine.search,
@@ -114,12 +131,20 @@ def main():
             reformulations["base"] = QueryReformulation(engine.model, engine.search)
     role_search = (RoleRetrieval(engine.catalog, engine.search, "role_chars")
                    if PROTECTED_COUNTS.keys() & set(modes) else None)
-    methods = {mode: (ReformulatedSearch(reformulations[query_modes[mode][0]], query_modes[mode][1])
-                      if mode in query_modes
-                      else search_view(engine.catalog, engine.search, mode, role_search)) for mode in modes}
+    methods = {}
+    for mode in modes:
+        if mode in query_modes:
+            variant, query = query_modes[mode]
+            methods[mode] = ReformulatedSearch(reformulations[variant], query)
+        elif mode == VERBATIM_EVIDENCE_MODE:
+            methods[mode] = VerbatimEvidenceSearch(engine.catalog, engine.search, engine.model)
+        elif mode in FUZZY_CONTROLS:
+            methods[mode] = controlled_fuzzy_search(engine, mode)
+        else:
+            methods[mode] = search_view(engine.catalog, engine.search, mode, role_search)
     recorded = {}
     if "recorded_reference" in spec:
-        if use_query or depths != (8, 12, 24, 48) or "xml_rank_article_fields" not in methods:
+        if use_model or depths != (8, 12, 24, 48) or "xml_rank_article_fields" not in methods:
             raise ValueError("Decision-gap replay requires the unchanged four-depth CPU retrieval baseline")
         recorded = recorded_predictions(spec, manifest_sha256, spec["recorded_reference"]["device"])
         if set(recorded) != set(spec["panels"]):
@@ -175,6 +200,7 @@ def main():
                     output.write(json.dumps({"suite": name, "method": mode, "id": row["id"],
                                              "expected": expected, "candidates": candidates,
                                              "query": query,
+                                             **({"verbatim_selection": method.last} if mode == VERBATIM_EVIDENCE_MODE else {}),
                                              **({"decision_gap": gap} if gap else {}),
                                              "candidate_counts": {limit: len(ranked) for limit, ranked in lists.items()}}) + "\n")
                 for variant, generator in reformulations.items():

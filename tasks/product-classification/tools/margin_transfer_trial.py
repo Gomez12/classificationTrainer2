@@ -21,6 +21,23 @@ def outcomes(row, status, prediction):
             "appropriate_review": row["validation_status"] == "insufficient" and status == "needs_review"}
 
 
+def failure_stage(row):
+    expected = row["expected"]
+    if not expected:
+        return row["validation_status"]
+    if row["prediction"] == expected:
+        return "exact"
+    if row["model_seconds"] is None:
+        return "before_model_choice"
+    candidates = row["candidates"]
+    if expected in candidates:
+        return "exact_candidate_not_selected"
+    family = expected.rsplit("/", 1)[0]
+    if any(path.rsplit("/", 1)[0] == family for path in candidates):
+        return "same_family_without_expected_leaf"
+    return "missing_expected_family"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -52,6 +69,8 @@ def main():
     runs = {run["round"]: run for run in archive["rounds"]}
     observed = set()
     groups = set()
+    stages = result["failure_stages"] = Counter()
+    by_suite = result["failure_stages_by_suite"] = {}
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
         for source in spec["source_traces"]:
             run = runs[source["round"]]
@@ -85,10 +104,16 @@ def main():
                 scope["baseline"].update(outcomes(row, row["status"], row["prediction"]))
                 scope["margin_review"].update(outcomes(row, "needs_review", None) if cutoff else
                                               outcomes(row, row["status"], row["prediction"]))
+                stage = failure_stage(row)
+                stages[stage] += 1
+                by_suite.setdefault(row["suite"], Counter())[stage] += 1
                 if cutoff:
                     output.write(json.dumps({"suite": row["suite"], "id": row["id"], "expected": row["expected"],
                                              "prediction": row["prediction"], "margin": row["margin"],
                                              "validation_status": row["validation_status"]}) + "\n")
+                elif spec.get("record_failure_stages"):
+                    output.write(json.dumps({"suite": row["suite"], "id": row["id"], "expected": row["expected"],
+                                             "prediction": row["prediction"], "stage": stage}) + "\n")
     result.update(status="measured", finished_at=now(), groups=len(groups), source_records=len(observed),
                   proposed_margin=threshold)
     publish("Saved retrospective selective-issuance transfer counts")

@@ -21,6 +21,32 @@ from framework.release_management.releases import verify
 from long_trial import TASK, page
 
 
+def rebuild_packages(spec, store, deadline):
+    from build_declared_interface_candidate import build as build_interface
+    from build_rated_mortise_candidate import build as build_mortise
+    from build_tool_function_candidate import build as build_tool
+
+    builders = {"v0.4.44-verified-tool-function-rc.1": build_tool,
+                "v0.4.46-declared-interface-rc.1": build_interface,
+                "v0.4.47-rated-mortise-rc.1": build_mortise}
+    results = {}
+    for request in spec:
+        name = identifier(request["release"])
+        if name in results or monotonic() >= deadline - 10:
+            raise ValueError("Expected distinct package recipes within the authorized interval")
+        installed = store / name
+        verify(installed)
+        fingerprint = digest(installed / "manifest.json")
+        if fingerprint != request["manifest_sha256"]:
+            raise ValueError("The previously verified package changed before reconstruction")
+        rebuilt = builders[name]()
+        manifest = verify(rebuilt)
+        if rebuilt != installed or digest(rebuilt / "manifest.json") != fingerprint:
+            raise ValueError("The reconstructed package differs from the sealed reference")
+        results[name] = {"manifest_sha256": fingerprint, "artifacts_verified": len(manifest["artifacts"])}
+    return results
+
+
 def invoke(bundle, arguments, deadline, environment):
     try:
         return subprocess.run(
@@ -81,6 +107,13 @@ def main():
     environment = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
     environment.update(PYTHONHASHSEED="7", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     store = ROOT / ".artifacts/releases/product-classification"
+    if builds := spec.get("rebuild_from_source"):
+        result["device"] = "CPU"
+        publish("Reconstructing the reviewed runtime packages from versioned local sources")
+        result["portable_verification"]["reconstructed_packages"] = rebuild_packages(builds, store, deadline)
+        result.update(status="measured", finished_at=now())
+        publish("Reconstructed the three sealed packages and verified their exact manifests")
+        return
     result["portable_verification"]["python_hash_seed"] = 7
     result["portable_verification"]["offline"] = True
     outputs = {}

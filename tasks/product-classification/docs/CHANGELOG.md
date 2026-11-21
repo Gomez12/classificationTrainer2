@@ -1,5 +1,14 @@
 # Task history
 
+## Teacher session on 2026-11-21
+
+- Tested a four-hour session with a one-time two-minute review interval. Two repetitions of the same 72 paired native cases reproduced every classification and candidate order. The first checkpoint returned earlier. Full worker-to-review time was longer than with the recorded five-minute interval.
+- Registered native provisional labels and independent Golden Synthetic boundaries across supplier groups. The fixed nine-source dashboard benchmark remains the basis for comparing broad quality.
+- Verified scoped experimental packages for declared tooling interfaces and rated mortise mechanisms. Both use the pinned permitted LFM3 revision and pass independent offline runtime checks.
+- Trained and retained four small LoRA checkpoints. Held-out evaluation supported keeping the recommended model unadapted.
+- Reduced repeat work by selecting rows before normalization, reusing fingerprint-matched inference and validating evaluation groups before loading the model.
+- Measured the cost and quality trade-offs of field weighting, explicit evidence recovery, score thresholds and fuzzy matching. Preserved the measured variants and failure analyses with their source fingerprints.
+
 ## Task definition 1.0.0
 
 - Bootstrapped the product task and four-language EZ-base source snapshot.

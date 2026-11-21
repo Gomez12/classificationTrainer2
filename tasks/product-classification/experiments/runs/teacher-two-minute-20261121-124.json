@@ -1,0 +1,105 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-124",
+  "round": 124,
+  "python_hash_seed": 0,
+  "worker": "retrieval_trial.py",
+  "max_run_seconds": 115,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "challenger": {
+    "id": "verbatim_evidence_reserve",
+    "changes": "One learned field choice, retaining the full existing field language and protecting six candidates."
+  },
+  "sample_seed": 2026112324,
+  "rank_depths": [
+    8
+  ],
+  "retrieval_modes": [
+    "structured_machine_function",
+    "weighted_article_sealed",
+    "verbatim_evidence_reserve"
+  ],
+  "panels": {
+    "french_new_native_v2": {
+      "count": 24,
+      "label": "New blinded 24-article French native panel; provisional Teacher expectations.",
+      "native_review": {
+        "file": "two-minute-french-native-v2.json",
+        "sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961"
+      }
+    },
+    "english_two_minute_native": {
+      "count": 24,
+      "label": "Previously unseen English groups, independent provisional Teacher labels",
+      "native_review": {
+        "file": "two-minute-english-native-v1.json",
+        "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+      }
+    }
+  },
+  "hypothesis": "Source-grounded field selection exposes exact catalog paths without generating aliases or overriding the strongest original candidates.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "c0532d2a377c9a69d32a85316382cbfa365bcd086325d243b947e36d65d17ec8",
+    "tools/retrieval_trial.py": "9a607da03d43790d084daecaa56c74b4aa279a3d6cf8e162a9bb67e3797c2c4d",
+    "tools/title_retrieval.py": "b437dbc69a88d4d0597ff65b0aeb27a6426a84156fb2bb2f7d45e591689cb229",
+    "tools/machine_function_search.py": "e821f37420492979386ec7bc19ca058e54997f166b2761e2600b73107827f505",
+    "tools/machine_article_fields.py": "e5c2fa27c05876c4e2d766d623ba941f83f1296e5a176feb514fd1aed3acacf4",
+    "tools/breadth_trial.py": "ffb77181e18930b7566143fa2ffff7c0d4a44d4a64d91fb5af1931d329fd1a38",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "afe68cdee6185870cf4e235bf294a5939ab9623e143e70a8349682b413a2d6bf",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/weighted_article_search.py": "527f84150fa48f9a9c75c1cea4154da87d0012dffbeea956c0a6e436b361231a",
+    "tools/component_scoped_search.py": "869dd3cd67c8a1c47285ac2104ee19472206fac92d717fc03216752093be2681",
+    "tools/catalog_ancestor_search.py": "c81c5fc6cad55e30e405e199236499644e5c756a1d28b8b6d8aeb3bb782e5de6",
+    "tools/field_reserve_retrieval.py": "0e24b07e46eb029b1b501d18149a7ecc5fbb49189046df5c4dc6a0293ab5faf4",
+    "tools/mortise_lock_search.py": "7bbdb523d7b96fa7b7dfb3649030a2947339436853279c20baa7992a30c295cb",
+    "tools/certified_hardware.py": "d07672e358412ed19b03547fa236b031be73233cfd9200de89d4f32bc3fd11dd",
+    "tools/corroborated_article_search.py": "36f6a525bea7e450b760448d07678b93a41e0d8165762ae37b4ff5df2b93e8b5",
+    "tools/explicit_variant_search.py": "9ef225a1c9166b72b10dc75fecb649c7e7268227619107c10c91855df0d08cb0",
+    "tools/verbatim_evidence_retrieval.py": "5b8ef75c0beb8d9c50dba1abfe7a4209ea3f2d5e684a041739fb5e8fa2e10e7d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/retrieval_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-124.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1481757.646109458"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T18:41:23.003292+00:00",
+  "status": "completed",
+  "elapsed_seconds": 26.283,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T18:43:17.981044+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T18:41:49.314627+00:00"
+}
