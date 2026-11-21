@@ -40,14 +40,18 @@ def cached_source(review, descriptor):
     return articles
 
 
-def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
+def read_review_manifest(task, descriptor):
     filename = descriptor["file"]
     if Path(filename).name != filename or Path(filename).suffix != ".json":
         raise ValueError("Invalid native review manifest filename")
     manifest = task / "experiments/candidates/native" / filename
     if digest(manifest) != descriptor["sha256"]:
         raise ValueError("Native Teacher review fingerprint changed")
-    review = read_json(manifest)
+    return read_json(manifest)
+
+
+def read_native_review(task, descriptor, catalog, catalog_sha256, file_reader):
+    review = read_review_manifest(task, descriptor)
     if review["catalog_version"] != catalog.version or review["catalog_sha256"] != catalog_sha256:
         raise ValueError("Native Teacher review belongs to a different catalog")
     source_name = review["source_name"]

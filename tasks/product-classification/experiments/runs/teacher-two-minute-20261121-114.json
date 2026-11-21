@@ -1,0 +1,97 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-114",
+  "round": 114,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 115,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "challenger": {
+    "id": "explicit_variant_review",
+    "changes": "Require real model review and exact physical role support; replay one absent variant through the model."
+  },
+  "sample_seed": 2026112314,
+  "panels": {
+    "variant_confirmation": {
+      "count": 24,
+      "file": "physical-variant-boundaries-v1.jsonl",
+      "sha256": "2147751aa398e0e5ad933688b0beed886e4efe6c3ff65a478ecb303d262f8541",
+      "label": "Independent four-language Golden Synthetic physical variant boundaries",
+      "split": "confirmation"
+    }
+  },
+  "hypothesis": "Explicit narrow recovery works across changed product configurations and preserves abstention on incomplete or conflicting evidence.",
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "review_shortlist": "explicit_variant",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "611a9506e70f7ec4723435e7e53a10be7271009cce729b3eeb4a3f9564761906",
+    "tools/retrieval_trial.py": "eb8f1215f998af30afbcc354ad274fc458cdda41f7a822aacfcd2fa79c933cc6",
+    "tools/title_retrieval.py": "b437dbc69a88d4d0597ff65b0aeb27a6426a84156fb2bb2f7d45e591689cb229",
+    "tools/machine_function_search.py": "e821f37420492979386ec7bc19ca058e54997f166b2761e2600b73107827f505",
+    "tools/machine_article_fields.py": "e5c2fa27c05876c4e2d766d623ba941f83f1296e5a176feb514fd1aed3acacf4",
+    "tools/breadth_trial.py": "d6b3addb66a3a7f58d8006e68a87b38adbfeeecc4e5a876a56eb292ee30d6ce4",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/weighted_article_search.py": "527f84150fa48f9a9c75c1cea4154da87d0012dffbeea956c0a6e436b361231a",
+    "tools/component_scoped_search.py": "869dd3cd67c8a1c47285ac2104ee19472206fac92d717fc03216752093be2681",
+    "tools/catalog_ancestor_search.py": "c81c5fc6cad55e30e405e199236499644e5c756a1d28b8b6d8aeb3bb782e5de6",
+    "tools/field_reserve_retrieval.py": "0e24b07e46eb029b1b501d18149a7ecc5fbb49189046df5c4dc6a0293ab5faf4",
+    "tools/mortise_lock_search.py": "7bbdb523d7b96fa7b7dfb3649030a2947339436853279c20baa7992a30c295cb",
+    "tools/certified_hardware.py": "d07672e358412ed19b03547fa236b031be73233cfd9200de89d4f32bc3fd11dd",
+    "tools/corroborated_article_search.py": "36f6a525bea7e450b760448d07678b93a41e0d8165762ae37b4ff5df2b93e8b5",
+    "tools/review_shortlist.py": "763b4b048366f28c1e2b8c52b4f05f71975d58d0418a2245bad8ffeeba837670",
+    "tools/explicit_variant_search.py": "cfc0e540d7ec4ea5f2d3351025ea9cde0addcf14ba68db8bb70c2052fe8f95d3"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-114.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1480839.618876291"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T18:26:04.944732+00:00",
+  "status": "completed",
+  "elapsed_seconds": 37.95,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T18:27:59.925515+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T18:26:42.920682+00:00"
+}

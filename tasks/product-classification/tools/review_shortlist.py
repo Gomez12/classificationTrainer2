@@ -5,9 +5,11 @@ from string import ascii_uppercase
 from time import perf_counter
 
 from article_kind_reserve import ArticleKindReserve
+from corroborated_article_search import CorroboratedArticleSearch
 from corroborated_article_role import CorroboratedArticleRole
 from article_material_guard import ArticleMaterialGuard
 from declared_interface_guard import DeclaredInterfaceGuard
+from explicit_variant_search import ExplicitVariant
 from field_reserve_retrieval import selected_fields
 from machine_function_search import MachineFunctionSearch
 from role_retrieval import RoleRetrieval, words
@@ -107,6 +109,70 @@ class AmbiguousReviewPair:
         competitor = 1 if leading == 0 else 0
         shortlist = [ranked[index] for index in sorted((leading, competitor))]
         return repeated_choice(engine, product, outcome, original, shortlist, {options[leading]}, started)
+
+
+class CorroboratedReviewPair:
+    """Compare one corroborated new path against the prior leading choice."""
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.search = CorroboratedArticleSearch(classifier.catalog, classifier.search)
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        paths = original["candidates"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None or len(paths) != 8
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        engine = self.classifier
+        ranked = engine.series_search.retrieve_product(product, 8)
+        alternate = self.search.retrieve_product(product, 8)
+        if [path for path, _ in ranked] != paths or len(alternate) != 8 or alternate[-1][0] in paths:
+            return outcome, {**original, "review_rescue": "no_distinct_options"}
+        choice = original.get("model_choice")
+        leading = ascii_uppercase.index(choice) if choice and choice in ascii_uppercase[:8] else 0
+        new = alternate[-1][0]
+        score = ranked[0][1]
+        return repeated_choice(engine, product, outcome, original, [(paths[leading], score), (new, score)],
+                               {new}, started, expanded_limit=2)
+
+
+class ExplicitVariantReview:
+    """Use independently typed evidence at the original semantic review boundary."""
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.variants = ExplicitVariant(classifier.catalog)
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        paths = original["candidates"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None or len(paths) != 8
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        leaf = self.variants.choose(product)
+        if not leaf or leaf in paths[1:]:
+            return outcome, {**original, "review_rescue": "not_top_supported_variant"}
+        engine = self.classifier
+        if leaf not in paths:
+            ranked = engine.series_search.retrieve_product(product, len(paths))
+            if [path for path, _ in ranked] != paths or engine.series_search.query(product):
+                return outcome, {**original, "review_rescue": "no_independent_semantic_route"}
+            shortlist = [(leaf, ranked[0][1]), *ranked[:-1]]
+            return repeated_choice(engine, product, outcome, original, shortlist, {leaf}, started,
+                                   expanded_limit=len(paths))
+        requested = entry["RequestedDescriptionLanguage"]
+        language = engine.catalog.language(requested, leaf)
+        if language is None:
+            return outcome, {**original, "review_rescue": "description_unavailable"}
+        chosen = engine.finish(product, "classified", detail=engine.catalog.result(leaf, language),
+                               requested=requested)
+        return chosen, {**original, "seconds": original["seconds"] + perf_counter() - started,
+                        "review_rescue": "explicit_offered_variant",
+                        "second_stage": {"model_called": False, "candidates": paths,
+                                         "status": "classified", "prediction": leaf}}
 
 
 class IndependentFieldChoice:

@@ -16,6 +16,7 @@ from corroborated_article_role import CorroboratedArticleRole
 from archive_group_trial import stream as archive_stream
 from archive_trial import reader
 from legacy_article_search import confirmed_sentences, exact_alias, normalized_legacy_fields
+from explicit_variant_search import EXACT_LEAVES, ExplicitVariant
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
@@ -147,14 +148,18 @@ def main():
     if scope_quotas and (len(spec["sources"]) != 1 or scope_quotas.keys() != LEGACY_SCOPE
                          or any(type(value) is not int or value < 1 for value in scope_quotas.values())):
         raise ValueError("A legacy confirmation draw requires positive quotas for all five distinct strata")
-    role_quotas = spec.get("corroborated_role_quotas")
+    variant_quotas = spec.get("explicit_variant_quotas")
+    if variant_quotas and spec.get("corroborated_role_quotas"):
+        raise ValueError("Choose one article role selection policy")
+    role_quotas = variant_quotas or spec.get("corroborated_role_quotas")
     if role_quotas and (scope_quotas or len(spec["sources"]) != 1):
         raise ValueError("A role confirmation draw requires one distinct matching source")
     if role_quotas:
         catalog = import_module(f"{package}.catalog").Catalog(bundle / manifest["catalog"]["path"])
-        evidence = CorroboratedArticleRole(catalog)
-        role_paths = {leaf: name for name, leaf in evidence.options.items()}
-        if role_quotas.keys() != evidence.options.keys() or any(
+        evidence = ExplicitVariant(catalog) if variant_quotas else CorroboratedArticleRole(catalog)
+        options = EXACT_LEAVES if variant_quotas else evidence.options
+        role_paths = {leaf: name for name, leaf in options.items()}
+        if role_quotas.keys() != options.keys() or any(
                 type(value) is not int or value < 1 for value in role_quotas.values()):
             raise ValueError("Role confirmation requires valid quotas for all available positive scope roles")
     shared_groups = (set().union(*(groups for groups, _ in blocked.values()))
@@ -174,6 +179,7 @@ def main():
         counts = Counter()
         languages = Counter()
         buckets = {}
+        qualifications = {}
         visited, excluded = set(), set()
         previous_titles = set()
         row = {"counts": counts, "languages": languages, "format": known["format"], "complete": False}
@@ -198,10 +204,17 @@ def main():
                     excluded.add(group)
                 if scope_quotas and group in excluded:
                     previous_titles.add(title_key(product))
-                if (group not in excluded and not product.reason and product.product_id and product.evidence):
+                if group not in excluded and not product.reason and product.product_id and product.evidence:
+                    role = None
+                    if variant_quotas and evidence.might_apply(product.evidence):
+                        role = role_paths.get(evidence.choose(product))
+                        if role:
+                            counts["qualified_articles"] += 1
                     rank = sha256((prefix + product.location).encode()).digest()
-                    if group not in buckets or rank < buckets[group][0]:
+                    if (not variant_quotas or role) and (group not in buckets or rank < buckets[group][0]):
                         buckets[group] = (rank, product)
+                        if role:
+                            qualifications[group] = role
                 languages[product.language] += 1
                 if counts["articles"] % 3000 == 0:
                     counts["groups"] = len(visited)
@@ -232,7 +245,7 @@ def main():
                 seen_titles.add(title)
                 selected[stratum] += 1
             elif role_quotas:
-                role = role_paths.get(evidence.choose(product))
+                role = qualifications[group] if variant_quotas else role_paths.get(evidence.choose(product))
                 if role is None:
                     continue
                 offered[role] += 1
@@ -241,7 +254,7 @@ def main():
                     continue
                 seen_titles.add(title)
                 selected[role] += 1
-                stratum = "corroborated-role-source"
+                stratum = role if variant_quotas else "corroborated-role-source"
             else:
                 stratum = name
             groups.append(group)
@@ -267,7 +280,8 @@ def main():
             "selection": {"seed": spec["sample_seed"], "quota": spec["quota"], "complete": row["complete"],
                           "prior_sample": prior_samples.get(name), "prior_review_fingerprints": spec["prior_reviews"],
                           "candidate_codes_masked": True,
-                          **({"corroborated_role_quotas": role_quotas, "matched_groups_scanned": scope_finished}
+                          **({("explicit_variant_quotas" if variant_quotas else "corroborated_role_quotas"): role_quotas,
+                              "matched_groups_scanned": scope_finished}
                              if role_quotas else {}),
                           **({"legacy_scope_quotas": scope_quotas, "identical_prior_titles_excluded": True}
                              if scope_quotas else {}),

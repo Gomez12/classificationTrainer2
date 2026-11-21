@@ -1,0 +1,87 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-119",
+  "round": 119,
+  "python_hash_seed": 0,
+  "worker": "margin_transfer_trial.py",
+  "max_run_seconds": 115,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "challenger": {
+    "id": "previous_margin_threshold_transfer",
+    "changes": "Check previously chosen cutoff on separately sampled records without refitting."
+  },
+  "sample_seed": 2026112319,
+  "hypothesis": "The previously studied 1.25 score threshold removes incorrect issues on entirely separate native panels while preserving exact classifications.",
+  "source_traces": [
+    {
+      "round": 35,
+      "arm": "challenger",
+      "sha256": "1cec8f4a096205523b0cb383085033248b28ed8fc53f2149832200549bc1d670"
+    },
+    {
+      "round": 50,
+      "arm": "challenger",
+      "sha256": "064ab08f333794b73dd938740fbc2a4db739cbae687c409169dd53cf6c592574"
+    },
+    {
+      "round": 72,
+      "arm": "challenger",
+      "sha256": "b99604a4861f24b096ac6ab8e8a2d04f8690c77daea35335c85174299612e3aa"
+    },
+    {
+      "round": 73,
+      "arm": "challenger",
+      "sha256": "46b75ea58f2dcc28fd472afc172705c0438702fc0dedafcfcf1d225f2272119b"
+    },
+    {
+      "round": 110,
+      "arm": "reference",
+      "sha256": "f3bb0809e173d107ba59446a4af8070e5b12c308c7218ddfdbfafc80ba26bd45"
+    }
+  ],
+  "proposed_margin": 1.25,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "c0532d2a377c9a69d32a85316382cbfa365bcd086325d243b947e36d65d17ec8",
+    "tools/margin_transfer_trial.py": "23506a435401cee7093701669ac9d60189500d4ea9e773d32764ae01b80f6010"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/margin_transfer_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-two-minute-20261121/spec-119.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1481285.431126875"
+  ],
+  "session_id": "teacher-two-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 115,
+  "started_at": "2026-11-21T18:33:30.771208+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.204,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T18:35:25.751943+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T18:33:31.002126+00:00"
+}

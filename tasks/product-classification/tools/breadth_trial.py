@@ -51,14 +51,15 @@ from localized_workwear import LocalizedWorkwear
 from localized_catalog_options import FullCatalogOptions, LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
-from native_review import read_native_review
+from native_review import read_native_review, read_review_manifest
 from numeric_options import NumericOptions
 from option_evidence_terms import OptionEvidenceTerms
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, IndependentFieldChoice, OfferedCorroboratedRole,
-                              OfferedInterfaceChoice, OfferedMachineFunction, OfferedMaterialChoice, ReviewShortlist)
+from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, CorroboratedReviewPair, ExplicitVariantReview,
+                              IndependentFieldChoice, OfferedCorroboratedRole, OfferedInterfaceChoice, OfferedMachineFunction,
+                              OfferedMaterialChoice, ReviewShortlist)
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
@@ -498,22 +499,34 @@ def select_record_ids(rows, panel):
     return [by_id[identity] for identity in identifiers]
 
 
+def native_panel_rows(panel, review):
+    rows = [{"id": name, "expected": row["expected"],
+             "group": row.get("evaluation_group", row["group_sha256"]),
+             "segment": review["source_name"], "validation_status": row["validation_status"],
+             "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
+            for name, row in review["records"].items()]
+    if "record_ids" in panel:
+        selected = select_record_ids(rows, panel)
+        groups = {row["group"] for row in selected}
+        if {row["id"] for row in rows if row["group"] in groups} != set(panel["record_ids"]):
+            raise ValueError("A native panel subset must preserve complete evaluation groups")
+        rows = selected
+    if len(rows) != panel["count"]:
+        raise ValueError("The native evaluation panel does not match its predeclared count")
+    return rows
+
+
+def validate_native_panels(panels):
+    for panel in panels.values():
+        if descriptor := panel.get("native_review"):
+            native_panel_rows(panel, read_review_manifest(TASK, descriptor))
+
+
 def load_panel(panel, seed, parse_file, classifier, manifest, folder):
     if descriptor := panel.get("native_review"):
         review, products, _ = read_native_review(TASK, descriptor, classifier.catalog,
                                                 manifest["catalog"]["sha256"], parse_file)
-        rows = [{"id": name, "expected": row["expected"],
-                 "group": row.get("evaluation_group", row["group_sha256"]),
-                 "segment": review["source_name"], "validation_status": row["validation_status"],
-                 "family_seen_in_prior_data": row.get("family_seen_in_prior_data")}
-                for name, row in review["records"].items()]
-        if "record_ids" in panel:
-            selected = select_record_ids(rows, panel)
-            groups = {row["group"] for row in selected}
-            if {row["id"] for row in rows if row["group"] in groups} != set(panel["record_ids"]):
-                raise ValueError("A native panel subset must preserve complete evaluation groups")
-            return selected, products
-        return rows, products
+        return native_panel_rows(panel, review), products
     dataset = TASK / "datasets/checkdata/goldensynthetic" / panel["file"]
     if digest(dataset) != panel["sha256"]:
         raise ValueError("The predeclared dataset differs from its fingerprint")
@@ -584,6 +597,8 @@ def main():
         write_json(folder / f"result-{number:02}.json", current)
         page(report, session, current)
 
+    publish("Checking native evaluation group selections", True)
+    validate_native_panels(spec["panels"])
     publish("Loading the verified model and the two retrieval policies", True)
     bundle = (ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
               if spec.get("bundle") else build())
@@ -796,6 +811,8 @@ def main():
         if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
+                    "corroborated_pair": CorroboratedReviewPair,
+                    "explicit_variant": ExplicitVariantReview,
                     "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
                     "offered_interface_choice": OfferedInterfaceChoice,
                     "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview,

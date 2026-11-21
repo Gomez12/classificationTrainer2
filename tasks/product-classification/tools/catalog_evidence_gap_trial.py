@@ -15,6 +15,7 @@ from breadth_trial import load_panel
 from catalog_full_label import FullLabelSupport
 from compatibility_package_scope_trial import checked_receipt, original_reference_receipt, recorded_cases
 from declared_interface_guard import DeclaredInterfaceGuard
+from explicit_variant_search import ExplicitVariant
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
@@ -129,6 +130,19 @@ def main():
     totals = Counter()
     result["standalone_bundle"] = receipt["challenger"]
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
+        explicit_variant = None
+        if fixture := spec.get("probe_explicit_variant"):
+            explicit_variant = ExplicitVariant(catalog)
+            rows, products = load_panel(fixture, spec["sample_seed"], read_file, classifier, manifest, folder)
+            scope = result["explicit_variant_fixture_scope"] = Counter()
+            for row in rows:
+                scope["records"] += 1
+                if path := explicit_variant.choose(products[row["id"]]):
+                    scope["nominated"] += 1
+                    scope["supported"] += row["expected"] == path
+                    scope["unsupported"] += row["expected"] != path
+                    output.write(json.dumps({"suite": "explicit_variant_fixture", "id": row["id"],
+                                             "expected": row["expected"], "nominated": path}) + "\n")
         interface = None
         if settings := spec.get("probe_interface"):
             result["interface_directed"], interface = audit_interface_boundaries(
@@ -166,6 +180,16 @@ def main():
                 visited.add(key)
                 counters["articles"] += 1
                 expected = row["expected"]
+                if explicit_variant and (path := explicit_variant.choose(product)):
+                    counters["explicit_variant_nominations"] += 1
+                    offered = old["candidates"]
+                    admissible = (old["status"] == "needs_review" and old["model_seconds"] is not None
+                                  and len(offered) == 8 and path not in offered[1:])
+                    counters["explicit_variant_applies"] += admissible
+                    counters["explicit_variant_matching"] += path == expected
+                    output.write(json.dumps({"suite": name, "id": row["id"], "stage": "explicit_variant_scope",
+                                             "expected": expected, "nominated": path, "prior_status": old["status"],
+                                             "eligible_review_path": admissible, "prior_shortlist": offered}) + "\n")
                 if mortise and (path := mortise.choose(product)):
                     counters["rated_mortise_admissible"] += 1
                     if (old["model_seconds"] is not None and len(old["candidates"]) == 8

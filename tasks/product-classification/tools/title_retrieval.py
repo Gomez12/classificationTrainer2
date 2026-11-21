@@ -15,6 +15,7 @@ from cross_field_catalog import CrossFieldCatalog
 from declared_material_search import MATERIAL_ROLE_MODES, DeclaredMaterialSearch
 from department_reserve_search import DEPARTMENT_RESERVE_MODE, DepartmentReserveSearch
 from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
+from explicit_variant_search import EXPLICIT_VARIANT_MODE, ExplicitVariantSearch
 from field_agreement_reserve import FIELD_AGREEMENT_MODE, FieldAgreementReserve
 from family_diversity_search import FAMILY_DIVERSITY_SLOTS, FamilyDiversitySearch
 from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
@@ -114,6 +115,8 @@ class ArticleViewSearch:
 
 
 def search_view(catalog, lexical, mode, role_search=None):
+    if mode == EXPLICIT_VARIANT_MODE:
+        return ExplicitVariantSearch(catalog, lexical)
     if mode == CORROBORATED_ARTICLE_MODE:
         return CorroboratedArticleSearch(catalog, lexical, role_search)
     if mode == PACKED_ARTICLE_MODE:
