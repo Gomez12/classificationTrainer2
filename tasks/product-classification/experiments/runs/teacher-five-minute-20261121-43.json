@@ -1,0 +1,82 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-43",
+  "round": 43,
+  "python_hash_seed": 0,
+  "worker": "family_choice_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.37-explicit-compatibility-rc.1",
+  "reference": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "challenger": "Constrained early family choice in two fixed orders",
+  "sample_seed": 2026112137,
+  "panels": {
+    "french_five_minute_native": {
+      "count": 40,
+      "label": "New French blind group draw with provisional Teacher paths",
+      "native_review": {
+        "file": "five-minute-french-native-v1.json",
+        "sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22"
+      }
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "recorded_reference": {
+    "round": 36,
+    "arm": "challenger"
+  },
+  "hypothesis": "Collapsing official options into product families improves the semantic role signal across independent orderings.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "74971eaaf536983c0641a68e1004eba3d59eb43b0d2391514679522e663b65ce",
+    "tools/family_choice_trial.py": "c6f034f80c1bcede615845fe24045bd8d62ace7c12afaba5b682f68195861817",
+    "tools/breadth_trial.py": "ff32325b0821a28415af9f512c920032c892484a31c0d8e0b7646438e5aa0183",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/family_choice_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-five-minute-20261121/spec-43.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1453142.357127791"
+  ],
+  "session_id": "teacher-five-minute-20261121",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "run_limit_seconds": 295,
+  "started_at": "2026-11-21T10:41:27.178062+00:00",
+  "status": "completed",
+  "elapsed_seconds": 80.422,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T10:46:22.167468+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T10:42:47.626602+00:00"
+}

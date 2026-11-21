@@ -248,10 +248,13 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                     "runtime/legacy_article_options.py", "tests/test_confirmed_legacy_scope.py"}
         if spec.get("verify_certified_hardware_package"):
             expected = {"runtime/classifier.py", "runtime/certified_hardware.py", "tests/test_certified_hardware.py"}
-            if spec["verify_certified_hardware_package"] in {"claim_scope", "local_claim_scope"}:
+            scope = spec["verify_certified_hardware_package"]
+            if scope in {"claim_scope", "local_claim_scope", "operator_scope"}:
                 expected.update({"runtime/hardware_claim_scope.py", "tests/test_hardware_claim_scope.py"})
-            if spec["verify_certified_hardware_package"] == "local_claim_scope":
+            if scope in {"local_claim_scope", "operator_scope"}:
                 expected.update({"runtime/hardware_claim_context.py", "tests/test_hardware_claim_context.py"})
+            if scope == "operator_scope":
+                expected.update({"runtime/hardware_operator_choice.py", "tests/test_hardware_operator_choice.py"})
         if changes != expected:
             raise ValueError("The sealed package changed something outside its declared scope")
     if spec.get("verify_prefix_cache_package"):

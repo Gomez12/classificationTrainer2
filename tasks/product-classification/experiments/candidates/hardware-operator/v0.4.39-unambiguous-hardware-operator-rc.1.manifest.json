@@ -1,0 +1,864 @@
+{
+  "release_id": "v0.4.39-unambiguous-hardware-operator-rc.1",
+  "task_id": "product-classification",
+  "task_version": "1.0.0",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "path": "resources/ezbase-2c326a7942e50dfe69df.json.gz",
+    "sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "command": [
+    "python",
+    "classify.py"
+  ],
+  "status": "experimental",
+  "framework_contract": "1.0",
+  "dependencies": {
+    "python": "3.11",
+    "lock": "requirements.lock.txt"
+  },
+  "contracts": {
+    "input": "README.md#data-contracts",
+    "result_schema": "schemas/product-result.schema.json"
+  },
+  "runtime": {
+    "entrypoint": "classify.py",
+    "policy": "resources/policy.json",
+    "instructions": "instructions/classify.md"
+  },
+  "evaluation": {
+    "session": "teacher-five-minute-20261121",
+    "scope": "Offered rated hardware with definite actuation"
+  },
+  "artifact_origins": {
+    "resources/ezbase-2c326a7942e50dfe69df.json.gz": "Normalized from the four recorded EZ-base workbooks",
+    "runtime/supplier_adapters.py": "tasks/product-classification/tools/dirty_adapters.py",
+    "runtime/supplier_input.py": "Sealed cutting-tool supplier router with the streamed TSV ZIP route",
+    "runtime/cli.py": "base execution contract with supplier file dispatch",
+    "runtime/footwear_search.py": "tasks/product-classification/tools/footwear_search.py",
+    "runtime/textile_search.py": "tasks/product-classification/tools/textile_search.py",
+    "runtime/maintenance_search.py": "tasks/product-classification/tools/maintenance_search.py",
+    "runtime/classifier.py": "Retain v0.4.33-local-hardware-claims-rc.1 hardware resolution only for unambiguous offered variants",
+    "runtime/catalog_textile.py": "tasks/product-classification/tools/catalog_textile.py",
+    "runtime/footwear_aliases.py": "tasks/product-classification/tools/footwear_aliases.py",
+    "runtime/footwear_grade_spacing.py": "tasks/product-classification/tools/footwear_grade_spacing.py",
+    "runtime/maintenance_title.py": "tasks/product-classification/tools/maintenance_title.py",
+    "runtime/maintenance_compounds.py": "tasks/product-classification/tools/maintenance_compounds.py",
+    "runtime/garment_primary.py": "tasks/product-classification/tools/garment_primary.py",
+    "runtime/denim_identity.py": "tasks/product-classification/tools/denim_identity.py",
+    "runtime/workwear_names.py": "tasks/product-classification/tools/workwear_names.py",
+    "runtime/supplier_archive.py": "experiments/candidates/archive-tabular/supplier_archive.py",
+    "tests/test_archive_recovery.py": "tasks/product-classification/experiments/candidates/archive-streaming/test_archive_recovery.py",
+    "runtime/legacy_supplier.py": "tasks/product-classification/experiments/candidates/native-streaming/legacy_supplier.py",
+    "runtime/tabular_supplier.py": "tools/build_table_provenance_candidate.py",
+    "runtime/product_names.py": "tools/product_names.py",
+    "runtime/machine_evidence.py": "tools/machine_evidence.py",
+    "tests/test_machine_evidence.py": "experiments/candidates/machine-evidence/test_machine_evidence.py",
+    "runtime/direct_title.py": "tools/direct_title.py",
+    "tests/test_guarded_title.py": "experiments/candidates/guarded-title/test_guarded_title.py",
+    "runtime/standard_evidence.py": "tools/standard_evidence.py",
+    "runtime/technical_retrieval.py": "tools/technical_retrieval.py",
+    "tests/test_standard_evidence.py": "experiments/candidates/standard-evidence/test_standard_evidence.py",
+    "runtime/structured_standard.py": "tools/structured_standard.py",
+    "runtime/explicit_review.py": "tools/explicit_review.py",
+    "runtime/typed_standard_gate.py": "tools/typed_standard_gate.py",
+    "runtime/role_retrieval.py": "tools/role_retrieval.py",
+    "runtime/catalog_retrieval.py": "tools/catalog_retrieval.py",
+    "tests/test_structured_standard.py": "experiments/candidates/standard-evidence/test_structured_standard.py",
+    "runtime/typed_machine_tap.py": "tools/typed_machine_tap.py",
+    "tests/test_typed_machine_tap.py": "experiments/candidates/standard-evidence/test_typed_machine_tap.py",
+    "runtime/structured_tool_drive.py": "tools/structured_tool_drive.py",
+    "tests/test_structured_tool_drive.py": "experiments/candidates/standard-evidence/test_structured_tool_drive.py",
+    "runtime/structured_cutting_tool.py": "tools/structured_cutting_tool.py",
+    "tests/test_structured_cutting_tool.py": "experiments/candidates/standard-evidence/test_structured_cutting_tool.py",
+    "tests/test_archived_table.py": "experiments/candidates/archive-tabular/test_archived_table.py",
+    "runtime/article_field_retrieval.py": "tools/article_field_retrieval.py",
+    "runtime/article_series_policy.py": "tools/article_series_policy.py",
+    "tests/test_article_series_policy.py": "experiments/candidates/dutch-table/test_article_series_policy.py",
+    "tests/test_table_provenance.py": "experiments/candidates/archive-tabular/test_table_provenance.py",
+    "runtime/article_context_options.py": "tools/article_context_options.py",
+    "runtime/unresolved_supply_review.py": "tools/unresolved_supply_review.py",
+    "runtime/unresolved_variant_review.py": "tools/unresolved_variant_review.py",
+    "tests/test_article_context_options.py": "experiments/candidates/dutch-table/test_article_context_options.py",
+    "runtime/xml_context_evidence.py": "tools/xml_context_evidence.py",
+    "runtime/xml_context_search.py": "tools/xml_context_search.py",
+    "tests/test_xml_context_search.py": "experiments/candidates/dutch-table/test_xml_context_search.py",
+    "runtime/article_standard_review.py": "tools/article_standard_review.py",
+    "tests/test_article_standard_review.py": "experiments/candidates/standard-evidence/test_article_standard_review.py",
+    "runtime/retrieval.py": "Sealed reference with lexical tie ordering",
+    "runtime/legacy_field_roles.py": "Measured normalized field role definitions",
+    "runtime/legacy_article_search.py": "tools/legacy_article_search.py",
+    "runtime/legacy_article_options.py": "tools/legacy_article_options.py",
+    "tests/test_confirmed_legacy_scope.py": "experiments/candidates/legacy-scope/test_confirmed_legacy_scope.py",
+    "runtime/prefix_cache_options.py": "tools/prefix_cache_options.py",
+    "tests/test_prefix_cache.py": "experiments/candidates/prompt-prefix/test_prefix_cache.py",
+    "runtime/explicit_compatibility_review.py": "tools/explicit_compatibility_review.py",
+    "tests/test_explicit_compatibility_review.py": "experiments/candidates/explicit-compatibility/test_explicit_compatibility_review.py",
+    "runtime/certified_hardware.py": "v0.4.33-local-hardware-claims-rc.1/runtime/certified_hardware.py",
+    "tests/test_certified_hardware.py": "v0.4.33-local-hardware-claims-rc.1/tests/test_certified_hardware.py",
+    "runtime/hardware_claim_scope.py": "v0.4.33-local-hardware-claims-rc.1 extended by tools/hardware_operator_choice.py",
+    "tests/test_hardware_claim_scope.py": "v0.4.33-local-hardware-claims-rc.1/tests/test_hardware_claim_scope.py",
+    "runtime/hardware_claim_context.py": "v0.4.33-local-hardware-claims-rc.1/runtime/hardware_claim_context.py",
+    "tests/test_hardware_claim_context.py": "v0.4.33-local-hardware-claims-rc.1/tests/test_hardware_claim_context.py",
+    "runtime/hardware_operator_choice.py": "tools/hardware_operator_choice.py",
+    "tests/test_hardware_operator_choice.py": "experiments/candidates/hardware-operator/test_hardware_operator_choice.py"
+  },
+  "framework_version": "2.0.1",
+  "artifacts": {
+    "README.md": {
+      "sha256": "08e41c2bd3139fccd7600c7e1318e8ea01dff1579293651aa97cce3cdba819bc",
+      "id": "sha256:08e41c2bd3139fccd7600c7e1318e8ea01dff1579293651aa97cce3cdba819bc",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "README.md"
+    },
+    "classify.py": {
+      "sha256": "c6d40296ffaf0bd90a4f8bafcb56b0fde398cf4e3c32e6848ffd3de2130f25b6",
+      "id": "sha256:c6d40296ffaf0bd90a4f8bafcb56b0fde398cf4e3c32e6848ffd3de2130f25b6",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "classify.py"
+    },
+    "examples/synthetic-products.json": {
+      "sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "id": "sha256:b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "examples/synthetic-products.json"
+    },
+    "instructions/classify.md": {
+      "sha256": "b0ecc2a6b89a5089674961f61ef0124be12ac9628cc3ae5532bc532c5d876599",
+      "id": "sha256:b0ecc2a6b89a5089674961f61ef0124be12ac9628cc3ae5532bc532c5d876599",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "instructions/classify.md"
+    },
+    "instructions/compare.md": {
+      "sha256": "018e91a60a56361dd806bbaf88654d27cdd671d952e8a26bf1feee51b2e707aa",
+      "id": "sha256:018e91a60a56361dd806bbaf88654d27cdd671d952e8a26bf1feee51b2e707aa",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "instructions/compare.md"
+    },
+    "model/fetch.py": {
+      "sha256": "9a4be6fb6cf157a0b103c06dc4973a653ee066eedfc6e46a0fff5bd62e4e057b",
+      "id": "sha256:9a4be6fb6cf157a0b103c06dc4973a653ee066eedfc6e46a0fff5bd62e4e057b",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "model/fetch.py"
+    },
+    "model/reference.json": {
+      "sha256": "a5920a184d96e712b8928668ee27c81ef89a4cfdb96f69710c1d48023558957c",
+      "id": "sha256:a5920a184d96e712b8928668ee27c81ef89a4cfdb96f69710c1d48023558957c",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "model/reference.json"
+    },
+    "requirements.lock.txt": {
+      "sha256": "6f33faebc1576546dae0041e4ce43b55147452763238cc6c5db4a6de743015b4",
+      "id": "sha256:6f33faebc1576546dae0041e4ce43b55147452763238cc6c5db4a6de743015b4",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "requirements.lock.txt"
+    },
+    "resources/ezbase-2c326a7942e50dfe69df.json.gz": {
+      "sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "id": "sha256:6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "Normalized from the four recorded EZ-base workbooks",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "resources/ezbase-2c326a7942e50dfe69df.json.gz"
+    },
+    "resources/ezbase-2c326a7942e50dfe69df.source.json": {
+      "sha256": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "id": "sha256:68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "resources/ezbase-2c326a7942e50dfe69df.source.json"
+    },
+    "resources/policy.json": {
+      "sha256": "a564202e4e086f56eaf705f81ff2e92aebd4bc2ecba3e369ceedbb334a8c8c4a",
+      "id": "sha256:a564202e4e086f56eaf705f81ff2e92aebd4bc2ecba3e369ceedbb334a8c8c4a",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "resources/policy.json"
+    },
+    "runtime/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/__init__.py"
+    },
+    "runtime/archives.py": {
+      "sha256": "7e9d81eb1a616eaa10a48bcec5d755df4ecdfdfa9286af38214931d78d8f2366",
+      "id": "sha256:7e9d81eb1a616eaa10a48bcec5d755df4ecdfdfa9286af38214931d78d8f2366",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/archives.py"
+    },
+    "runtime/article_context_options.py": {
+      "sha256": "1ee671967b517317a018dd3743cdc21df5031bc2bdc1e2e6a53aeedff30b6fd4",
+      "id": "sha256:1ee671967b517317a018dd3743cdc21df5031bc2bdc1e2e6a53aeedff30b6fd4",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/article_context_options.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/article_context_options.py"
+    },
+    "runtime/article_field_retrieval.py": {
+      "sha256": "4b5d831d79c364b49c187f62545def767870cd618bc4f31da5d814f1eec1866a",
+      "id": "sha256:4b5d831d79c364b49c187f62545def767870cd618bc4f31da5d814f1eec1866a",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/article_field_retrieval.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/article_field_retrieval.py"
+    },
+    "runtime/article_series_policy.py": {
+      "sha256": "a7a22d5d7d45eb0b82027d4beaa93c7a3cd41569c35f1631b4be50dc687f4cbe",
+      "id": "sha256:a7a22d5d7d45eb0b82027d4beaa93c7a3cd41569c35f1631b4be50dc687f4cbe",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/article_series_policy.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/article_series_policy.py"
+    },
+    "runtime/article_standard_review.py": {
+      "sha256": "182922d2d1b3f968dc851354427ccc21e9eb7aacd205b7f07f7c678b0d76fb1b",
+      "id": "sha256:182922d2d1b3f968dc851354427ccc21e9eb7aacd205b7f07f7c678b0d76fb1b",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/article_standard_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/article_standard_review.py"
+    },
+    "runtime/catalog.py": {
+      "sha256": "9d58572587f646f80c7dc6ad2c579945f060d662291e0dea1136a45248cc07b6",
+      "id": "sha256:9d58572587f646f80c7dc6ad2c579945f060d662291e0dea1136a45248cc07b6",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/catalog.py"
+    },
+    "runtime/catalog_retrieval.py": {
+      "sha256": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+      "id": "sha256:4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/catalog_retrieval.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/catalog_retrieval.py"
+    },
+    "runtime/catalog_textile.py": {
+      "sha256": "250b5a9864fae86cc88cf6d613eca023527d589f71c440d0d4f9e68da3b6096a",
+      "id": "sha256:250b5a9864fae86cc88cf6d613eca023527d589f71c440d0d4f9e68da3b6096a",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/catalog_textile.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/catalog_textile.py"
+    },
+    "runtime/certified_hardware.py": {
+      "sha256": "a2e5003015662c1831e0ad229ca1abc8dc3688b5e16b2d8733f313eb12396053",
+      "id": "sha256:a2e5003015662c1831e0ad229ca1abc8dc3688b5e16b2d8733f313eb12396053",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1/runtime/certified_hardware.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/certified_hardware.py"
+    },
+    "runtime/classifier.py": {
+      "sha256": "0dbfe354a52a7dd874de1371425d45b1b3d4cbdaef54e6db2eaec072408cab2f",
+      "id": "sha256:0dbfe354a52a7dd874de1371425d45b1b3d4cbdaef54e6db2eaec072408cab2f",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "Retain v0.4.33-local-hardware-claims-rc.1 hardware resolution only for unambiguous offered variants",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/classifier.py"
+    },
+    "runtime/cli.py": {
+      "sha256": "fff8d9edc3dae3f1563e81dea9c9a5c8d5d58540baaad38b49be18bad1feb750",
+      "id": "sha256:fff8d9edc3dae3f1563e81dea9c9a5c8d5d58540baaad38b49be18bad1feb750",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "base execution contract with supplier file dispatch",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/cli.py"
+    },
+    "runtime/denim_identity.py": {
+      "sha256": "fe3c438611ac3d1f6f2c13cfe2705a55f81738303b7656872408f660e8f1b62e",
+      "id": "sha256:fe3c438611ac3d1f6f2c13cfe2705a55f81738303b7656872408f660e8f1b62e",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/denim_identity.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/denim_identity.py"
+    },
+    "runtime/direct_title.py": {
+      "sha256": "3bb931d5271f2428adf7db6786b8b482dff3e1a7217c530dc5989df75d3b8671",
+      "id": "sha256:3bb931d5271f2428adf7db6786b8b482dff3e1a7217c530dc5989df75d3b8671",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/direct_title.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/direct_title.py"
+    },
+    "runtime/explicit_compatibility_review.py": {
+      "sha256": "1719da024e10a8ab6e5094def6709957dddfc4f605461ee92ddc6f33f40172fa",
+      "id": "sha256:1719da024e10a8ab6e5094def6709957dddfc4f605461ee92ddc6f33f40172fa",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/explicit_compatibility_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/explicit_compatibility_review.py"
+    },
+    "runtime/explicit_review.py": {
+      "sha256": "9f49dd397b5cd15eff86d681cad52ada26aa3abdd9a11d83b54eac5fd6dd4eee",
+      "id": "sha256:9f49dd397b5cd15eff86d681cad52ada26aa3abdd9a11d83b54eac5fd6dd4eee",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/explicit_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/explicit_review.py"
+    },
+    "runtime/footwear_aliases.py": {
+      "sha256": "4ff3e970af1f507a936657eff607a7a53c1b0d5244ccb10dd9ffdbdfdbe11162",
+      "id": "sha256:4ff3e970af1f507a936657eff607a7a53c1b0d5244ccb10dd9ffdbdfdbe11162",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/footwear_aliases.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/footwear_aliases.py"
+    },
+    "runtime/footwear_grade_spacing.py": {
+      "sha256": "e7a7a919b8a6ab99e829dd777440448ccf0388b921a08c71916baad1d7d5f225",
+      "id": "sha256:e7a7a919b8a6ab99e829dd777440448ccf0388b921a08c71916baad1d7d5f225",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/footwear_grade_spacing.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/footwear_grade_spacing.py"
+    },
+    "runtime/footwear_search.py": {
+      "sha256": "b853ee1c7634b8771ee86734198b156198909dc5015e0ce8ef4e5fd1ddc92b75",
+      "id": "sha256:b853ee1c7634b8771ee86734198b156198909dc5015e0ce8ef4e5fd1ddc92b75",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/footwear_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/footwear_search.py"
+    },
+    "runtime/garment_primary.py": {
+      "sha256": "6c703dc618153334a540a758d0a316727b5a9aa158b964c4bbef5da070e4e5eb",
+      "id": "sha256:6c703dc618153334a540a758d0a316727b5a9aa158b964c4bbef5da070e4e5eb",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/garment_primary.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/garment_primary.py"
+    },
+    "runtime/hardware_claim_context.py": {
+      "sha256": "b7bcf06e8de0435bab30043f90dabef2de5b654bfa7a5dbb461b698c5b653899",
+      "id": "sha256:b7bcf06e8de0435bab30043f90dabef2de5b654bfa7a5dbb461b698c5b653899",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1/runtime/hardware_claim_context.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/hardware_claim_context.py"
+    },
+    "runtime/hardware_claim_scope.py": {
+      "sha256": "9e156a5b5b64d167f0ad62ec3520612e68aee3bc67618c4a97ab0f4d2929803c",
+      "id": "sha256:9e156a5b5b64d167f0ad62ec3520612e68aee3bc67618c4a97ab0f4d2929803c",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1 extended by tools/hardware_operator_choice.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/hardware_claim_scope.py"
+    },
+    "runtime/hardware_operator_choice.py": {
+      "sha256": "8a6593fe93f301e6f2d6f214b4a6d535558083ee4b30be845d444a8f8e44382c",
+      "id": "sha256:8a6593fe93f301e6f2d6f214b4a6d535558083ee4b30be845d444a8f8e44382c",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/hardware_operator_choice.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/hardware_operator_choice.py"
+    },
+    "runtime/ingest.py": {
+      "sha256": "75a3284022a149344207039127b14d1dd99fcb8d4cc40bc71eac56c7cdf970d7",
+      "id": "sha256:75a3284022a149344207039127b14d1dd99fcb8d4cc40bc71eac56c7cdf970d7",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/ingest.py"
+    },
+    "runtime/legacy_article_options.py": {
+      "sha256": "bb61f47d85f3f380107db26df24e1a7ec796ea2c565a63acdd6e9c8336d15d5d",
+      "id": "sha256:bb61f47d85f3f380107db26df24e1a7ec796ea2c565a63acdd6e9c8336d15d5d",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/legacy_article_options.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/legacy_article_options.py"
+    },
+    "runtime/legacy_article_search.py": {
+      "sha256": "d675886e4ec40e339d3ff51cabb0b98f46b3cbaaa845f6a19ed93f15b2e302b4",
+      "id": "sha256:d675886e4ec40e339d3ff51cabb0b98f46b3cbaaa845f6a19ed93f15b2e302b4",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/legacy_article_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/legacy_article_search.py"
+    },
+    "runtime/legacy_field_roles.py": {
+      "sha256": "10311bbbec253fea7b688b9065aae38251322588260377c385dae89a3016f053",
+      "id": "sha256:10311bbbec253fea7b688b9065aae38251322588260377c385dae89a3016f053",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "Measured normalized field role definitions",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/legacy_field_roles.py"
+    },
+    "runtime/legacy_supplier.py": {
+      "sha256": "8ed237f6b9e5cf2cb599cec16c4d0ef266e7f47327807acb7f416d247929ac01",
+      "id": "sha256:8ed237f6b9e5cf2cb599cec16c4d0ef266e7f47327807acb7f416d247929ac01",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/experiments/candidates/native-streaming/legacy_supplier.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/legacy_supplier.py"
+    },
+    "runtime/machine_evidence.py": {
+      "sha256": "ce5fdb61a7d615ccf5008f2bab2e02fd479498a265c68afbf91aaa7bb79706b6",
+      "id": "sha256:ce5fdb61a7d615ccf5008f2bab2e02fd479498a265c68afbf91aaa7bb79706b6",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/machine_evidence.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/machine_evidence.py"
+    },
+    "runtime/maintenance_compounds.py": {
+      "sha256": "c34ed4989930ca56a05e545075246190ec4396da5da95a018ff6716bf35fa71f",
+      "id": "sha256:c34ed4989930ca56a05e545075246190ec4396da5da95a018ff6716bf35fa71f",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/maintenance_compounds.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/maintenance_compounds.py"
+    },
+    "runtime/maintenance_search.py": {
+      "sha256": "dd8751cb9bccf6f3c4457c6d1c79a5dbdaa1d7520c77bdbc529e58ccb13b46a2",
+      "id": "sha256:dd8751cb9bccf6f3c4457c6d1c79a5dbdaa1d7520c77bdbc529e58ccb13b46a2",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/maintenance_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/maintenance_search.py"
+    },
+    "runtime/maintenance_title.py": {
+      "sha256": "5e3ff62eb1e2235cf93f9c85c68bc3730fbf0dfc6751e36ef83b7e8ed14b13a8",
+      "id": "sha256:5e3ff62eb1e2235cf93f9c85c68bc3730fbf0dfc6751e36ef83b7e8ed14b13a8",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/maintenance_title.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/maintenance_title.py"
+    },
+    "runtime/prefix_cache_options.py": {
+      "sha256": "c2fd5872a193b3cc2c60bec5a2e2502595f0f1f2dc37343fc2f7b0d4816551f9",
+      "id": "sha256:c2fd5872a193b3cc2c60bec5a2e2502595f0f1f2dc37343fc2f7b0d4816551f9",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/prefix_cache_options.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/prefix_cache_options.py"
+    },
+    "runtime/product_names.py": {
+      "sha256": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+      "id": "sha256:a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/product_names.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/product_names.py"
+    },
+    "runtime/retrieval.py": {
+      "sha256": "8ebb2cf82728eb6db2ea34b6fe7b79ee47c3edcd47dc77419c95252818bbbfdd",
+      "id": "sha256:8ebb2cf82728eb6db2ea34b6fe7b79ee47c3edcd47dc77419c95252818bbbfdd",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "Sealed reference with lexical tie ordering",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/retrieval.py"
+    },
+    "runtime/role_retrieval.py": {
+      "sha256": "152cb20c0f8fd78ab39b5af26aad7a12b2472bcd4cce1f8bfb538a615d7087bd",
+      "id": "sha256:152cb20c0f8fd78ab39b5af26aad7a12b2472bcd4cce1f8bfb538a615d7087bd",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/role_retrieval.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/role_retrieval.py"
+    },
+    "runtime/semantic.py": {
+      "sha256": "29b31827bff9530f55d2e5550b1689968f849b808226ac9b6cae60af67f7f078",
+      "id": "sha256:29b31827bff9530f55d2e5550b1689968f849b808226ac9b6cae60af67f7f078",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/semantic.py"
+    },
+    "runtime/standard_evidence.py": {
+      "sha256": "3dfe8c086c8315ed781dd286b178e865a73e564cb008ea8b990546255a19e7b0",
+      "id": "sha256:3dfe8c086c8315ed781dd286b178e865a73e564cb008ea8b990546255a19e7b0",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/standard_evidence.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/standard_evidence.py"
+    },
+    "runtime/structured_cutting_tool.py": {
+      "sha256": "287586efe680bd3a823951a1bb3cfe313d5129c9b71cd5104683c53931b25307",
+      "id": "sha256:287586efe680bd3a823951a1bb3cfe313d5129c9b71cd5104683c53931b25307",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/structured_cutting_tool.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/structured_cutting_tool.py"
+    },
+    "runtime/structured_standard.py": {
+      "sha256": "7235de7c78cf064a10056d87af4b4c7dba914841714f9f5b2a743ee449dcaea0",
+      "id": "sha256:7235de7c78cf064a10056d87af4b4c7dba914841714f9f5b2a743ee449dcaea0",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/structured_standard.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/structured_standard.py"
+    },
+    "runtime/structured_tool_drive.py": {
+      "sha256": "2b12abd1cf743238b8775ef09a7e0080448eb898d0f2a47707e17baa4d9ae283",
+      "id": "sha256:2b12abd1cf743238b8775ef09a7e0080448eb898d0f2a47707e17baa4d9ae283",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/structured_tool_drive.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/structured_tool_drive.py"
+    },
+    "runtime/supplier_adapters.py": {
+      "sha256": "4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a",
+      "id": "sha256:4505f5f1f5f6bed35005a11c8e51cb6469ecc7702eb497c9581da6d25ac99d0a",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/dirty_adapters.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/supplier_adapters.py"
+    },
+    "runtime/supplier_archive.py": {
+      "sha256": "e06cf13f933ce43e4fb169fd7fc3fd68f57591f18224b91c67b48caaf5aa39b5",
+      "id": "sha256:e06cf13f933ce43e4fb169fd7fc3fd68f57591f18224b91c67b48caaf5aa39b5",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/archive-tabular/supplier_archive.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/supplier_archive.py"
+    },
+    "runtime/supplier_input.py": {
+      "sha256": "103fa76a7a66896a692997fb46369209c97fda1c5ac55a09330293d1499c1323",
+      "id": "sha256:103fa76a7a66896a692997fb46369209c97fda1c5ac55a09330293d1499c1323",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "Sealed cutting-tool supplier router with the streamed TSV ZIP route",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/supplier_input.py"
+    },
+    "runtime/tabular_supplier.py": {
+      "sha256": "69136a65f705df815ae5ab765c2b21238a6f9ef7514be4f39d96a5348b31857d",
+      "id": "sha256:69136a65f705df815ae5ab765c2b21238a6f9ef7514be4f39d96a5348b31857d",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/build_table_provenance_candidate.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/tabular_supplier.py"
+    },
+    "runtime/technical_retrieval.py": {
+      "sha256": "47753d3cb25b70cacea7045015f3c192f74a7b42ab191a1369bd58b21c9851f8",
+      "id": "sha256:47753d3cb25b70cacea7045015f3c192f74a7b42ab191a1369bd58b21c9851f8",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/technical_retrieval.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/technical_retrieval.py"
+    },
+    "runtime/textile_search.py": {
+      "sha256": "e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+      "id": "sha256:e9efc680e4971c8d6a072ce561322f220f4e3924cd461e780ad48735f47599e7",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/textile_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/textile_search.py"
+    },
+    "runtime/typed_machine_tap.py": {
+      "sha256": "11792b1dc26a246ccacb931c24b6f0c68f1ebf38eb21bf99e6612b1ea431c315",
+      "id": "sha256:11792b1dc26a246ccacb931c24b6f0c68f1ebf38eb21bf99e6612b1ea431c315",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/typed_machine_tap.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/typed_machine_tap.py"
+    },
+    "runtime/typed_standard_gate.py": {
+      "sha256": "2cad656dfae198c41c864c3bb92b8b441376754c9e63376c237467c7d569f371",
+      "id": "sha256:2cad656dfae198c41c864c3bb92b8b441376754c9e63376c237467c7d569f371",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/typed_standard_gate.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/typed_standard_gate.py"
+    },
+    "runtime/unresolved_supply_review.py": {
+      "sha256": "cf643ff9348c3a0de09d356ebe27574a28c5de9c4b699ce18a31bd8da28837fc",
+      "id": "sha256:cf643ff9348c3a0de09d356ebe27574a28c5de9c4b699ce18a31bd8da28837fc",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/unresolved_supply_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/unresolved_supply_review.py"
+    },
+    "runtime/unresolved_variant_review.py": {
+      "sha256": "fab01e45782360f089ab46bc47bb7bd632c8e62b1ea859053b8905ff02fc4201",
+      "id": "sha256:fab01e45782360f089ab46bc47bb7bd632c8e62b1ea859053b8905ff02fc4201",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/unresolved_variant_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/unresolved_variant_review.py"
+    },
+    "runtime/workwear_names.py": {
+      "sha256": "0ff8c1c08d7e955697a9dddb3cc9112ed7d0ce0ca104f8799290ffddbe85fd2b",
+      "id": "sha256:0ff8c1c08d7e955697a9dddb3cc9112ed7d0ce0ca104f8799290ffddbe85fd2b",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/tools/workwear_names.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/workwear_names.py"
+    },
+    "runtime/xml_context_evidence.py": {
+      "sha256": "744f34f1c050567208d878750779fecdb7d59b7cfa61ecfedf65da0c88a76f38",
+      "id": "sha256:744f34f1c050567208d878750779fecdb7d59b7cfa61ecfedf65da0c88a76f38",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/xml_context_evidence.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/xml_context_evidence.py"
+    },
+    "runtime/xml_context_search.py": {
+      "sha256": "44982d81c346ec8ecb10e03b6a1cc1e6ee30a225d768dcfbbb207fee22fda308",
+      "id": "sha256:44982d81c346ec8ecb10e03b6a1cc1e6ee30a225d768dcfbbb207fee22fda308",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tools/xml_context_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "runtime/xml_context_search.py"
+    },
+    "schemas/product-result.schema.json": {
+      "sha256": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+      "id": "sha256:5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "schemas/product-result.schema.json"
+    },
+    "tests/test_archive_recovery.py": {
+      "sha256": "01a87ab52b2670e83c49e5ef4a85ea32b7cd2b231d5ea017ec7299332254ed0c",
+      "id": "sha256:01a87ab52b2670e83c49e5ef4a85ea32b7cd2b231d5ea017ec7299332254ed0c",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "tasks/product-classification/experiments/candidates/archive-streaming/test_archive_recovery.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_archive_recovery.py"
+    },
+    "tests/test_archived_table.py": {
+      "sha256": "eb56e5d3e0b4bd47faadfa2953e039ddd5b7164469ede89623f5ebc3e12c7b91",
+      "id": "sha256:eb56e5d3e0b4bd47faadfa2953e039ddd5b7164469ede89623f5ebc3e12c7b91",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/archive-tabular/test_archived_table.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_archived_table.py"
+    },
+    "tests/test_article_context_options.py": {
+      "sha256": "0963551deb507b95ea61bc7ee6977120b3340812abe5fcfa81588c0649c942d3",
+      "id": "sha256:0963551deb507b95ea61bc7ee6977120b3340812abe5fcfa81588c0649c942d3",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/dutch-table/test_article_context_options.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_article_context_options.py"
+    },
+    "tests/test_article_series_policy.py": {
+      "sha256": "34bf93d7baa2ab3e041455040b7c9421c50602b8b074a1478603a2657389bebb",
+      "id": "sha256:34bf93d7baa2ab3e041455040b7c9421c50602b8b074a1478603a2657389bebb",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/dutch-table/test_article_series_policy.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_article_series_policy.py"
+    },
+    "tests/test_article_standard_review.py": {
+      "sha256": "9949ae4754511f49435d3e1fc141ae7f7e67cb586f8dbdf427e7cc03a2ddb3d8",
+      "id": "sha256:9949ae4754511f49435d3e1fc141ae7f7e67cb586f8dbdf427e7cc03a2ddb3d8",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_article_standard_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_article_standard_review.py"
+    },
+    "tests/test_bundle.py": {
+      "sha256": "953e262b0eb37bf137fccfe2cd43077dee49d8bf4ecc073e98b365dcd692131b",
+      "id": "sha256:953e262b0eb37bf137fccfe2cd43077dee49d8bf4ecc073e98b365dcd692131b",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_bundle.py"
+    },
+    "tests/test_certified_hardware.py": {
+      "sha256": "14f0c96c8368500d5443b046047a3e142f656674f3d78605b4cb02fb41cc07fb",
+      "id": "sha256:14f0c96c8368500d5443b046047a3e142f656674f3d78605b4cb02fb41cc07fb",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1/tests/test_certified_hardware.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_certified_hardware.py"
+    },
+    "tests/test_confirmed_legacy_scope.py": {
+      "sha256": "7b9ea25e41a5cfcc8544cd44e639fbcdcbb12d287b58fbbc13f5692de260579d",
+      "id": "sha256:7b9ea25e41a5cfcc8544cd44e639fbcdcbb12d287b58fbbc13f5692de260579d",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/legacy-scope/test_confirmed_legacy_scope.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_confirmed_legacy_scope.py"
+    },
+    "tests/test_explicit_compatibility_review.py": {
+      "sha256": "5cae4f9811523def2a2540844613b616606767cf1059549cfc0242635f539b12",
+      "id": "sha256:5cae4f9811523def2a2540844613b616606767cf1059549cfc0242635f539b12",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/explicit-compatibility/test_explicit_compatibility_review.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_explicit_compatibility_review.py"
+    },
+    "tests/test_guarded_title.py": {
+      "sha256": "1cd3138e6b47cc930b46b8d33f86496f89fcb9a16668326e427892a094b1cd26",
+      "id": "sha256:1cd3138e6b47cc930b46b8d33f86496f89fcb9a16668326e427892a094b1cd26",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/guarded-title/test_guarded_title.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_guarded_title.py"
+    },
+    "tests/test_hardware_claim_context.py": {
+      "sha256": "d4b0b5dc589f0f378cf9bff6c49769fead62981ba5110d0085c6b095e7b18394",
+      "id": "sha256:d4b0b5dc589f0f378cf9bff6c49769fead62981ba5110d0085c6b095e7b18394",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1/tests/test_hardware_claim_context.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_hardware_claim_context.py"
+    },
+    "tests/test_hardware_claim_scope.py": {
+      "sha256": "601c9b96335018b5805b0ec7bc387ca45fa66c5f2c73049b62d42442b66637e8",
+      "id": "sha256:601c9b96335018b5805b0ec7bc387ca45fa66c5f2c73049b62d42442b66637e8",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "v0.4.33-local-hardware-claims-rc.1/tests/test_hardware_claim_scope.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_hardware_claim_scope.py"
+    },
+    "tests/test_hardware_operator_choice.py": {
+      "sha256": "e421a96cf1258fad62dd025f9a5625003fbe53eac92d0ffe95d945d46455d7e3",
+      "id": "sha256:e421a96cf1258fad62dd025f9a5625003fbe53eac92d0ffe95d945d46455d7e3",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/hardware-operator/test_hardware_operator_choice.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_hardware_operator_choice.py"
+    },
+    "tests/test_legacy_supplier.py": {
+      "sha256": "09e6d4d462efe2cadb14b5001a144be1fb1e7dd7eebc51f6d6b9b4b18454079e",
+      "id": "sha256:09e6d4d462efe2cadb14b5001a144be1fb1e7dd7eebc51f6d6b9b4b18454079e",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_legacy_supplier.py"
+    },
+    "tests/test_machine_evidence.py": {
+      "sha256": "d07458f08a98eec8a3a8b59683cc8c832d92b2ef0c3acd36b0ac370aca4d7c72",
+      "id": "sha256:d07458f08a98eec8a3a8b59683cc8c832d92b2ef0c3acd36b0ac370aca4d7c72",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/machine-evidence/test_machine_evidence.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_machine_evidence.py"
+    },
+    "tests/test_prefix_cache.py": {
+      "sha256": "c33babacb44512a107ff937e2af1a59993e3ba1ace1f99587491ce4de29372a0",
+      "id": "sha256:c33babacb44512a107ff937e2af1a59993e3ba1ace1f99587491ce4de29372a0",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/prompt-prefix/test_prefix_cache.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_prefix_cache.py"
+    },
+    "tests/test_standard_evidence.py": {
+      "sha256": "85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+      "id": "sha256:85ce5db9a60497503a43bb7e3893c17bfffa38bd1200b4b827cf67f1c5db66b6",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_standard_evidence.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_standard_evidence.py"
+    },
+    "tests/test_structured_cutting_tool.py": {
+      "sha256": "ebea145483a0ea606405d6e9addb1e1c8e395cb7ff122b01378d0e946d08e726",
+      "id": "sha256:ebea145483a0ea606405d6e9addb1e1c8e395cb7ff122b01378d0e946d08e726",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_structured_cutting_tool.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_structured_cutting_tool.py"
+    },
+    "tests/test_structured_standard.py": {
+      "sha256": "f25beaa94e30406dfaa60827c5264ac2f3bbc265cfb3a66b99f1033478ad3b79",
+      "id": "sha256:f25beaa94e30406dfaa60827c5264ac2f3bbc265cfb3a66b99f1033478ad3b79",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_structured_standard.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_structured_standard.py"
+    },
+    "tests/test_structured_tool_drive.py": {
+      "sha256": "6c1a2bbad27350802257dfa2d5ba779ffd07ddf6164d5d7c491cdb990c16ae0d",
+      "id": "sha256:6c1a2bbad27350802257dfa2d5ba779ffd07ddf6164d5d7c491cdb990c16ae0d",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_structured_tool_drive.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_structured_tool_drive.py"
+    },
+    "tests/test_supplier_archive.py": {
+      "sha256": "465db84049c0b606519aa36e41880ec9dc8063179062ea718c2dd7bb1bc8c39f",
+      "id": "sha256:465db84049c0b606519aa36e41880ec9dc8063179062ea718c2dd7bb1bc8c39f",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_supplier_archive.py"
+    },
+    "tests/test_table_provenance.py": {
+      "sha256": "b58415d6cae1abcc4de611906c63804da384645ca5ca68441097826d72015a4b",
+      "id": "sha256:b58415d6cae1abcc4de611906c63804da384645ca5ca68441097826d72015a4b",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/archive-tabular/test_table_provenance.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_table_provenance.py"
+    },
+    "tests/test_tabular_supplier.py": {
+      "sha256": "b643a191593621eb77b7bd35223170a29f7c1c293a50a7eddaff33c132d9447c",
+      "id": "sha256:b643a191593621eb77b7bd35223170a29f7c1c293a50a7eddaff33c132d9447c",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "release bundle",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_tabular_supplier.py"
+    },
+    "tests/test_typed_machine_tap.py": {
+      "sha256": "5db88227cabd16e2b18287f35be3149be3959de1d54945fe45f34aa4cfc38047",
+      "id": "sha256:5db88227cabd16e2b18287f35be3149be3959de1d54945fe45f34aa4cfc38047",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/standard-evidence/test_typed_machine_tap.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_typed_machine_tap.py"
+    },
+    "tests/test_xml_context_search.py": {
+      "sha256": "1da1f7d1068a5e6f9fb79fc9de572e5b63f0d9b927e68e3d8c8384443894d6d4",
+      "id": "sha256:1da1f7d1068a5e6f9fb79fc9de572e5b63f0d9b927e68e3d8c8384443894d6d4",
+      "version": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "origin": "experiments/candidates/dutch-table/test_xml_context_search.py",
+      "release": "v0.4.39-unambiguous-hardware-operator-rc.1",
+      "location": "tests/test_xml_context_search.py"
+    }
+  },
+  "base_release": "v0.4.37-explicit-compatibility-rc.1",
+  "base_manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19",
+  "experiment": "teacher-five-minute-20261121-48"
+}

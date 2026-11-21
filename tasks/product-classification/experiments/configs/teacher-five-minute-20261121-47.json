@@ -1,0 +1,78 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-47",
+  "round": 47,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.37-explicit-compatibility-rc.1",
+  "reference": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "challenger": {
+    "release": "v0.4.38-catalog-input-language-rc.1",
+    "manifest_sha256": "9044439ebe06fc2a811a1efdc1e6a05722adad6cc6de630cc0c3e757b43877b3",
+    "changes": "Previously tested catalog vocabulary enriches unknown output language only"
+  },
+  "challenger_bundle": "v0.4.38-catalog-input-language-rc.1",
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "sample_seed": 2026112148,
+  "panels": {
+    "dutch_five_minute_native": {
+      "count": 32,
+      "label": "New Dutch table group sample with independent provisional references",
+      "native_review": {
+        "file": "five-minute-dutch-native-v1.json",
+        "sha256": "0e39b392c100f8a2a059ca467791cf8dcb0238285d6560cc0b976e9d3e2896a0"
+      }
+    },
+    "natural_unseen_confirmation": {
+      "file": "natural-product-evidence-v1-confirmation.jsonl",
+      "count": 27,
+      "sha256": "bbc7cd723e9504549cb0720d6698f2f35dc791d174548cc5644cfb57afb189e4",
+      "label": "Frozen natural product confirmation from unused families",
+      "split": "Golden Synthetic confirmation",
+      "hide_declared_language": true
+    },
+    "natural_v2_confirmation": {
+      "count": 25,
+      "file": "natural-product-evidence-v2-confirmation.jsonl",
+      "sha256": "cc232d87f869620b550b944b8b7472b1f476b7bc61526a90724f8895475884fc",
+      "label": "Natural v2 confirmation",
+      "split": "Golden Synthetic confirmation",
+      "hide_declared_language": true
+    }
+  },
+  "hypothesis": "Output-only language detection can recover correct Dutch and other product-language tags without changing classification, shortlist or known input tags.",
+  "verify_catalog_language_metadata": true,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "74971eaaf536983c0641a68e1004eba3d59eb43b0d2391514679522e663b65ce",
+    "tools/breadth_trial.py": "ff32325b0821a28415af9f512c920032c892484a31c0d8e0b7646438e5aa0183",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/build_catalog_language_candidate.py": "cf689d26cc82bad5943697b2adc3ef4396c5be006aeeb77cad455e82c48e80ca",
+    "tools/catalog_language.py": "0341c6d265e6ae23ef2eafcf83cba62bc65dc79e070c00d376aff23e7a945bd1"
+  }
+}

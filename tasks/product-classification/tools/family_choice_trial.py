@@ -28,12 +28,17 @@ INSTRUCTIONS = (
 )
 
 
-def family_choice(engine, product, choices, letters, abstain):
+def family_choice(engine, product, choices, letters, abstain, examples):
     catalog = engine.catalog
     options = []
     for letter, path in zip(letters, choices):
         locale = catalog.language(product.language, path)
-        options.append({"option": letter, "category": catalog.labels(path, locale), "english": catalog.labels(path, "en")})
+        item = {"option": letter, "category": catalog.labels(path, locale), "english": catalog.labels(path, "en")}
+        if examples:
+            item["offered_categories"] = [
+                catalog.labels(leaf, locale)[-1] for leaf in examples if leaf.rsplit("/", 1)[0] == path
+            ]
+        options.append(item)
     body = json.dumps({"article": product.evidence, "families": options}, ensure_ascii=False)
     body = body.replace("<", "\\u003c").replace(">", "\\u003e")
     messages = [{"role":"system","content":INSTRUCTIONS},{"role":"user","content":body}]
@@ -41,9 +46,11 @@ def family_choice(engine, product, choices, letters, abstain):
     order = sorted(scores, key=scores.get, reverse=True)
     winner, second = order[:2]
     top = None if winner == abstain else choices[letters.index(winner)]
+    first_family = next(letter for letter in order if letter != abstain)
     margin = scores[winner] - scores[second]
     accepted = top if margin >= engine.config["minimum_model_margin"] else None
-    return {"top":top,"accepted":accepted,"margin":margin,"seconds":seconds,"choice":winner}
+    return {"top": top, "accepted": accepted, "margin": margin, "seconds": seconds, "choice": winner,
+            "best_non_abstention_family": choices[letters.index(first_family)]}
 
 
 def main():
@@ -78,6 +85,8 @@ def main():
     engine=import_module(f"{module}.classifier").Classifier(bundle,args.model_dir)
     engine.warm()
     result["device"]=engine.model.device
+    show_examples = spec.get("show_family_leaf_examples", False)
+    result["leaf_examples_included"] = show_examples
     semantic=import_module(f"{module}.semantic")
     (suite,panel),=spec["panels"].items()
     rows,products=load_panel(panel,spec["sample_seed"],read_file,engine,manifest,folder)
@@ -108,9 +117,10 @@ def main():
                 break
             product=products[row["id"]]
             lead=saved["prediction"].rsplit("/",1)[0] if saved["prediction"] else None
-            answers={
-                "original":family_choice(engine,product,families,semantic.CHOICES,semantic.ABSTAIN),
-                "shifted":family_choice(engine,product,families[1:]+families[:1],semantic.CHOICES,semantic.ABSTAIN),
+            examples = saved["candidates"] if show_examples else ()
+            answers = {
+                method: family_choice(engine, product, options, semantic.CHOICES, semantic.ABSTAIN, examples)
+                for method, options in (("original", families), ("shifted", families[1:] + families[:1]))
             }
             counts["paired"]+=1
             counts["lexical_family_correct"]+=families[0]==expected
@@ -120,6 +130,7 @@ def main():
                 counts[f"{method}_top_correct"]+=answer["top"]==expected
                 counts[f"{method}_accepted_correct"]+=answer["accepted"]==expected
                 counts[f"{method}_accepted_wrong"]+=bool(answer["accepted"] and answer["accepted"]!=expected)
+                counts[f"{method}_best_non_abstention_correct"] += answer["best_non_abstention_family"] == expected
             first,shifted=answers["original"],answers["shifted"]
             counts["raw_order_agreement"]+=first["top"]==shifted["top"] and first["top"] is not None
             counts["agreed_accepted_correct"]+=first["accepted"]==shifted["accepted"]==expected

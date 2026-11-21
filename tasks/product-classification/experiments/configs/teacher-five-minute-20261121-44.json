@@ -1,0 +1,58 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-44",
+  "round": 44,
+  "python_hash_seed": 0,
+  "worker": "family_choice_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.37-explicit-compatibility-rc.1",
+  "reference": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "challenger": "Constrained early family choice in two fixed orders",
+  "sample_seed": 2026112137,
+  "panels": {
+    "french_five_minute_native": {
+      "count": 40,
+      "label": "New French blind group draw with provisional Teacher paths",
+      "native_review": {
+        "file": "five-minute-french-native-v1.json",
+        "sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22"
+      }
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "recorded_reference": {
+    "round": 36,
+    "arm": "challenger"
+  },
+  "hypothesis": "The model can distinguish the offered families when their original leaf descriptions supply consistent role evidence.",
+  "show_family_leaf_examples": true,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "74971eaaf536983c0641a68e1004eba3d59eb43b0d2391514679522e663b65ce",
+    "tools/family_choice_trial.py": "21cf8f353e0a62acbff8a480a6dd54e925224b36fcfe59ea834471c9d98245da",
+    "tools/breadth_trial.py": "ff32325b0821a28415af9f512c920032c892484a31c0d8e0b7646438e5aa0183",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  }
+}
