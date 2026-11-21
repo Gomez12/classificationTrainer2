@@ -70,6 +70,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pi", default="pi")
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--expect-release")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="teacher-pi-") as scratch:
         folder = Path(scratch)
@@ -83,11 +84,14 @@ def main():
             "HF_HOME": str(folder / "hf"), "TERM": "xterm-256color", "PYTORCH_ENABLE_MPS_FALLBACK": "1",
         }
         version = subprocess.check_output([args.pi, "--version"], text=True, env=environment).strip()
-        run_case(args.pi, str(sample), ['"PI-METAL-001"', '"Classification4Id": "55009"', '"Status": "classified"'], environment)
+        markers = [f'"ReleaseVersion": {json.dumps(args.expect_release)}'] if args.expect_release else []
+        run_case(args.pi, str(sample),
+                 ['"PI-METAL-001"', '"Classification4Id": "55009"', '"Status": "classified"', *markers], environment)
         run_case(args.pi, '{"sku":"PI-INLINE-002"}',
-                 ['"PI-INLINE-002"', '"Status": "needs_review"', '"insufficient_information"'], environment)
+                 ['"PI-INLINE-002"', '"Status": "needs_review"', '"insufficient_information"', *markers], environment)
     print(json.dumps({"pi_version": version, "file_classified": True, "inline_abstention": True,
-                      "execution": "Offline Pi TUI in a local pseudo-terminal", "host_model_required": False}))
+                      "execution": "Offline Pi TUI in a local pseudo-terminal", "host_model_required": False,
+                      **({"validated_release": args.expect_release} if args.expect_release else {})}))
 
 
 if __name__ == "__main__":

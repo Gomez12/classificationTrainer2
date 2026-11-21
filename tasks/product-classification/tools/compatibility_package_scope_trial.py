@@ -37,6 +37,25 @@ def recorded_cases(receipt):
     return observed
 
 
+def checked_receipt(source):
+    path = (TASK / source["path"]).resolve()
+    if not path.is_relative_to(TASK / "experiments/evaluations") or digest(path) != source["sha256"]:
+        raise ValueError("The specified broad comparison changed")
+    return read_json(path)
+
+
+def original_hardware_receipt(spec, current):
+    original = checked_receipt(spec["original_matched_receipt"])
+    scope = current["scope_audit"]
+    if (current["previous_comparison"] != spec["original_matched_receipt"]["path"]
+            or original["diagnostics_by_run"] != current["original_diagnostics"]
+            or original["challenger"] != current["reference"]
+            or original["panels"] != current["panels"]
+            or scope["guard_applies"] != 0 or scope["articles"] != original["totals"]["challenger"]["records"]):
+        raise ValueError("The original outcomes cannot be transferred through the reviewed compatibility gate")
+    return original
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -60,15 +79,13 @@ def main():
         write_json(folder / f"result-{spec['round']:02}.json", outcome)
         page(report, archive, outcome)
 
+    hardware = bool(spec.get("verify_certified_hardware_package"))
     publish("Reconstructing the verified native cohort and both sealed runtime paths")
-    source = spec["matched_receipt"]
-    path = (TASK / source["path"]).resolve()
-    if not path.is_relative_to(TASK / "experiments/evaluations") or digest(path) != source["sha256"]:
-        raise ValueError("The specified broad comparison changed")
-    receipt = read_json(path)
+    receipt = checked_receipt(spec["matched_receipt"])
     if set(spec["panels"]) != set(receipt["panels"]):
         raise ValueError("Expected exactly the published native panels")
-    observed = recorded_cases(receipt)
+    original = original_hardware_receipt(spec, receipt) if hardware else receipt
+    observed = recorded_cases(original)
     base = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(base)
     fingerprint = digest(base / "manifest.json")
@@ -78,11 +95,14 @@ def main():
     read_file = reader(base, runtime)
     classifier = import_module(f"{runtime}.classifier").Classifier(base, args.model_dir)
     candidate, descriptor = sealed_challenger(spec, base, classifier, args.model_dir)
-    if candidate.model is not None or candidate.manifest["base_manifest_sha256"] != fingerprint:
+    if candidate.model is not None or (not hardware and candidate.manifest["base_manifest_sha256"] != fingerprint):
         raise ValueError("Expected a non-inference applicability check of the reviewed derivative")
     outcome["standalone_bundle"] = receipt["challenger"]
     outcome["challenger_bundle"] = descriptor
     visited = set()
+    if hardware:
+        outcome["potential_recoveries"] = []
+        outcome["method"] = "Applicability of an offered hardware recovery on earlier fingerprinted semantic reviews."
 
     for name, panel in spec["panels"].items():
         if monotonic() >= args.deadline - 12 or datetime.now(timezone.utc) >= deadline:
@@ -100,7 +120,18 @@ def main():
                     (past["group"], past["expected"], past["validation_status"], past["evaluated_input_language"])
                     or key in visited):
                 raise ValueError("The package no longer sees the matched article evidence")
-            visit = bool(candidate.explicit_compatibility.choose(product))
+            if hardware:
+                nominee = candidate.certified_hardware.choose(product)
+                visit = bool(nominee and nominee in past["candidates"] and past["status"] == "needs_review"
+                             and past["model_seconds"] is not None)
+                measures["qualified_article"] += bool(nominee)
+                if visit:
+                    outcome["potential_recoveries"].append({
+                        "panel": name, "record": row["id"], "expected": row["expected"],
+                        "validation_status": row["validation_status"], "offered_path": nominee,
+                    })
+            else:
+                visit = bool(candidate.explicit_compatibility.choose(product))
             measures["articles"] += 1
             measures["guard_applies"] += visit
             measures["expected_label_guarded"] += visit and row["expected"] is not None
@@ -110,7 +141,7 @@ def main():
             visited.add(key)
         outcome["native_panels"][name] = measures
         summary.update(measures)
-        publish(f"Checked explicit review applicability on {summary['articles']} native articles")
+        publish(f"Checked sealed decision applicability on {summary['articles']} native articles")
     outcome["status"] = "measured" if visited == observed.keys() else "partial"
     publish("Saved the immutable package applicability and source-match audit")
 

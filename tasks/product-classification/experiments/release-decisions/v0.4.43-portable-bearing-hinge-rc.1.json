@@ -1,0 +1,100 @@
+{
+  "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+  "status": "verified_experimental",
+  "approved": true,
+  "production_approved": false,
+  "recommended_experimental": true,
+  "session": "teacher-five-minute-20261121",
+  "runs": [
+    54,
+    55,
+    56,
+    57,
+    58
+  ],
+  "compared_to": "v0.4.37-explicit-compatibility-rc.1",
+  "manifest": "experiments/candidates/hardware-operator/v0.4.43-portable-bearing-hinge-rc.1.manifest.json",
+  "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+  "paired_runtime_manifest_sha256": "be8171534f248c432949c4316ff54e004a30e24f23d82e0069c9ff3dd3f7498f",
+  "evaluation": "experiments/evaluations/teacher-five-minute-20261121.json",
+  "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-rated-bearing-hinge.json",
+  "expanded_dutch_comparison": "experiments/evaluations/teacher-five-minute-20261121-bearing-native-v1.json",
+  "standalone_checks": {
+    "python_hash_seed": 7,
+    "offline": true,
+    "reference_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+    },
+    "portable_tests_passed": 76,
+    "challenger_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "independent_compatibility_review": {
+        "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+        "status": "needs_review",
+        "reason": "insufficient_information"
+      }
+    },
+    "challenger_cpu": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "independent_compatibility_review": {
+        "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+        "status": "needs_review",
+        "reason": "insufficient_information"
+      }
+    },
+    "pi_tui": {
+      "pi_version": "1.5.2",
+      "file_classified": true,
+      "inline_abstention": true,
+      "execution": "Offline Pi TUI in a local pseudo-terminal",
+      "host_model_required": false,
+      "validated_release": "v0.4.43-portable-bearing-hinge-rc.1"
+    },
+    "mps_full_output_matches": 4,
+    "cpu_full_output_matches_mps": 4
+  },
+  "nine_source_scope": {
+    "qualified_article": 0,
+    "articles": 264,
+    "guard_applies": 0,
+    "expected_label_guarded": 0,
+    "prior_classified_guarded": 0,
+    "prior_exact": 55,
+    "prior_eligible": 173
+  },
+  "scope": "Offer only the specifically rated ball-bearing hinge after an original semantic review.",
+  "limitations": [
+    "A single additional provisional exact label on the expanded real Dutch panel.",
+    "The normal model still misses some bearing classes and many other product families.",
+    "The fixed broad benchmark remains 55 of 173 provisionally eligible articles.",
+    "The complete cylinder scope remains rejected after an unresolved actuation regression."
+  ],
+  "rollback": {
+    "release_id": "v0.4.37-explicit-compatibility-rc.1",
+    "path": ".artifacts/releases/product-classification/v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "recovery": {
+    "builder": "tools/build_portable_hardware_bearing_candidate.py",
+    "prerequisite_builder": "tools/build_hardware_bearing_candidate.py",
+    "base_manifest_sha256": "be8171534f248c432949c4316ff54e004a30e24f23d82e0069c9ff3dd3f7498f"
+  }
+}

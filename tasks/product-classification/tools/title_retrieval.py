@@ -11,6 +11,7 @@ from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
 from field_agreement_reserve import FIELD_AGREEMENT_MODE, FieldAgreementReserve
 from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieval
+from catalog_identity_reserve import CATALOG_IDENTITY_MODES, CatalogIdentityReserve
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
@@ -104,6 +105,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return FieldReserveSearch(lexical, mode)
     if mode in FIELD_FUSION_MODES:
         return FieldRankFusion(lexical, mode)
+    if mode in CATALOG_IDENTITY_MODES:
+        return CatalogIdentityReserve(catalog, lexical, mode)
     if mode in CATALOG_FAMILY_MODES:
         return CatalogFamilyRetrieval(catalog, lexical, mode)
     if mode in LABEL_COVERAGE_MODES:

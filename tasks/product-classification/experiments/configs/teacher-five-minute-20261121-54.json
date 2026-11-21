@@ -1,0 +1,73 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-54",
+  "round": 54,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.37-explicit-compatibility-rc.1",
+  "reference": {
+    "release": "v0.4.37-explicit-compatibility-rc.1",
+    "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19"
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "challenger": {
+    "release": "v0.4.42-rated-bearing-hinge-rc.1",
+    "manifest_sha256": "be8171534f248c432949c4316ff54e004a30e24f23d82e0069c9ff3dd3f7498f",
+    "changes": "Restrict offered mechanical recovery to specifically rated ball-bearing hinges"
+  },
+  "challenger_bundle": "v0.4.42-rated-bearing-hinge-rc.1",
+  "verify_certified_hardware_package": "bearing_scope",
+  "sample_seed": 2026112154,
+  "panels": {
+    "hardware_operator_follow_up": {
+      "file": "certified-hardware-operator-independent-v2.jsonl",
+      "count": 24,
+      "sha256": "62faa4a06ccc2c0d5e5d1ee62ebe797806b768f8471d1adf529dd444889ee9bd",
+      "label": "Unseen mechanical and electronic part variants and open actuation options",
+      "split": "Golden Synthetic confirmation"
+    },
+    "expanded_dutch_native": {
+      "count": 84,
+      "label": "Blinded Dutch table panel across ten sampling strata and eleven catalog branches",
+      "native_review": {
+        "file": "ten-hour-dutch-expanded-group-review-v2.json",
+        "sha256": "86bf90e619a795f05683da5e6c2c9d93c4252620943789e7ac5dae192d79a9dc"
+      }
+    }
+  },
+  "hypothesis": "Restricting the fallback to the established hinge role preserves the native exact gain and the independent unresolved cylinder outcomes.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "74971eaaf536983c0641a68e1004eba3d59eb43b0d2391514679522e663b65ce",
+    "tools/breadth_trial.py": "988944e11313ee2039ced407239ea0500d4713a066cd4e91c68646dafe163401",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/build_hardware_operator_candidate.py": "9ea759ef6e912d98dee4143768739ce6e1def788659a2548c2185909bc9d3a3a",
+    "tools/hardware_operator_choice.py": "037ed73a87e184de35fce35ee5a5771fdfb75f57f528757d3dfc9e1548e32dd8",
+    "tools/hardware_operator_confirmation_data.py": "ae82d5e2d00b8e27c4692cd34f8247dc30ed5054e67c0fa23a6c7aa6f92f253e",
+    "tools/build_hardware_operator_fields_candidate.py": "9560e6dcafac7029081f99af325d85b6d22eb951156ef86d7512a6d087a97421",
+    "tools/hardware_operator_fields.py": "02b2e6d1fd707e414c73f668eab92447b656e7d78df9921ee8b0da740692e7dc",
+    "tools/build_hardware_bearing_candidate.py": "15df6926401be1d979724891eafb77115ac1f9df9b262379c4e249bdc80d39bb"
+  }
+}

@@ -1,5 +1,6 @@
 """Freeze independently authored fictional articles before running inference."""
 
+import argparse
 from collections import Counter
 import gzip
 from hashlib import sha256
@@ -75,12 +76,70 @@ CASES = (
 )
 
 
+CONFIRMATION = (
+    ("2508/2514/2531/2535", "Profielcilinder dubbel SKG1", "De sleutelloper bedient aan beide kanten dezelfde vaste meenemer. Zie lengte op de messing behuizing.",
+     "Stiftkernen, mechanische bediening aan beide zijden.", {"Keurmerk": "SKG1", "Lengte zijde A": "55 mm", "Lengte zijde B": "33 mm"}, "Grade one with mechanical keyed cylinders at both ends."),
+    ("2508/2514/2540/2545", TITLE, "Beide sluitkernen zijn getand en onafhankelijk bereikbaar. Afzonderlijke sleutelkaarten horen erbij.",
+     "De hier geleverde stiftcilinder is SKG 2.", {"Normering": "SKG 2", "Bediening": "twee getande sleutels", ROLE: "Dubbele profielcilinder"}, "Conventional grade-two double cylinder in the supplied article."),
+    ("2508/2514/2559/2562", "Profielcilinder dubbel SKG 3", "Twee profielopeningen met gewone uitsparingssleutels. Afzonderlijke meenemerpen in het cilindermidden.",
+     "Deze uitgevoerde cilinder is geschikt voor buitenmontage.", {"SKG": "SKG 3", "Lengte zijde A": "56 mm", "Lengte zijde B": "81 mm"}, "The article is a grade-three ordinary keyed cylinder."),
+    ("2508/2514/2531/2534", "Profielcilinder dubbel knop", "Vaste gegoten draaigreep met afgevlakte rand aan interieurzijde. Geslepen sleutel aan de andere zijde.",
+     "Het uitgevoerde knopmodel heeft SKG *.", {"Keurmerk": "SKG *", "Bediening binnenzijde": "duimknop", ROLE: "Dubbele profielcilinder met knop"}, "The integral knob and stated first grade identify the leaf."),
+    ("2508/2514/2540/2557", "Profielcilinder dubbel met knop", "Appelvormige greep vastgezet aan de interne as, op het buitenvlak past een symmetrische insteeksleutel.",
+     "De uitgevoerde knopcilinder draagt SKG2.", {"Certificaat": "SKG2", "Sleuteltype": "keersleutelsysteem", "Knopmodel": "appeldraai", **A_B}, "A physically fixed knob and reversible keyed external operation at grade two."),
+    ("2508/2514/2559/65265", TITLE, "Bij montage draait een mechanische nok vanuit beide sluitzijden. Cilinderlichaam met keersleutelprofiel.",
+     "Duidelijke markering op het geleverde profielhuis is SKG 3.", {CERTIFICATE: "SKG 3", "Sleuteltype": "keersleutel", **A_B}, "A rated reversible-key double profile with neither integral knob nor electronics."),
+    ("2508/2861/3109/3114", HINGE, "Schuine montagevleugels en twee kogellagerringen op de opneempin. Bladmaat 76 x 38 mm.",
+     "Teststempel op het scharnierblad: SKG 1.", {"Lagering": "twee kogellagers", "Certificaat": "SKG1"}, "Distinct grade-one article with steel ball bearings."),
+    ("2508/2861/3115/3116", "Veiligheidsscharnier kogellager", "Montagevleugel met zes vastgezette boutgaten. De pen draait in stalen lagerkogels.",
+     "Geleverd kogellagerscharnier is getest als SKG**.", {"Lagering": "afgedicht kogellager", "SKG": "SKG**"}, "Grade two and explicit steel bearing mechanism."),
+    ("2508/2861/3125/3128", HINGE, "Twee lagerbussen met stalen kogelkring en mechanisch geborgde scharnierpen. Openingshoek 165 graden.",
+     "Het opgebouwde scharnier draagt op beide platen SKG3.", {"Lagering": "groefkogellager", "Certificaat": "SKG3"}, "The third security grade applies to the completed ball-bearing hinge."),
+    ("2508/2514/2540/2546", "Profielcilinder enkel met stiftmechanisme", "Een sleutelfront tegenover een blinde kop voor de deurplaat. Los verkocht.",
+     "De halve cilinder is SKG ** gekeurd.", {"Keurmerk": "SKG **", ROLE: "Profielcilinder enkel", "Type bediening": "eenzijdig met stiftsleutel"}, "The commercial article has exactly one active key end."),
+    ("2508/2514/2571/353444", "Profielcilinder dubbel SKG2", "Twee werkende afsluitmodules lezen toegangspasjes. Elektrisch bekrachtigingssignaal naar de meenemer.",
+     "Certificering SKG2 voor de dubbele profielcilinder.", {"Normering": "SKG2", "Sluitmechanisme": "RFID-lezer met badge", **A_B}, "Electronic grade-two leaf with actuation only in a structured role field."),
+    ("2508/2514/2571/353445", "Profielcilinder dubbel met digitale bediening", "Transponders aan weerszijden. Ciphouder met zijn spoel zit fabrieksmatig in het profiel.",
+     "Grade op de geleverde digitale cilinder: SKG 3.", {CERTIFICATE: "SKG 3", "Type bediening": "contactloos", **A_B}, "Electronic double cylinder rated three stars."),
+    ("2508/2514/2515/2520", "Profielcilinder dubbel met gevaarfunctie", "Overbrengingskoppeling voor bediening terwijl de sleutel van de andere kant blijft zitten.",
+     "De uitvoering heeft geen aparte veiligheidswaardering.", {ROLE: "Dubbele profielcilinder", "Gebruik": "nood- en gevarenfunctie", **A_B}, "The actual emergency function differentiates the unrated cylinder."),
+    ("2508/2861/3075/3078", "Nylon lagerscharnier SKG 2", "De glijringen van hard polyamide liggen tussen de scharnierogen. Geen rollende delen aanwezig.",
+     "Het tweebladige nylon scharnier draagt SKG 2.", {"Keurmerk": "SKG 2", "Lagering": "nylon ring"}, "A separately listed grade-two nylon bearing."),
+    ("2508/2861/3081/3084", "Nylon lagerscharnier met lange vleugel", "Eendelige langplaat, verchroomde scharnierpen, draagbussen uit nylon.",
+     "Scharnier getest als SKG3, met nylon glijvlak.", {"Certificaat": "SKG3", "Lagering": "nylon glijlager"}, "Third-rated nylon hinge with no special catalog finish."),
+    ("2508/3293/3407/3410", "Garagedeurslot profielcilinder", "Complete garagedeurvergrendeling met grendelas. Profieluitsparing biedt ruimte voor de externe cilinder.",
+     "De cilinder zelf wordt los besteld.", {"Leveringsregel": "volledig garagedeurslot", "Type bediening": "met apart profielcilindermechanisme"}, "The sold article is the whole garage door lock."),
+    (None, "Profielcilinder dubbel", "De leverbon geeft de bedieningskeuze alleen als aanvullende tabel. De bestelling heeft geen optiecode.",
+     "Voor beide modellen staat SKG 2 geregistreerd.", {"Bediening binnenzijde": "stiftsleutel dan wel duimknop", "Keurmerk": "SKG 2", **A_B}, "The explicit alternative in a different dedicated field remains undecided."),
+    (None, TITLE, "De staalafmetingen zijn bevestigd. De klant moet de binnenbediening nog uit de keuzelijst selecteren.",
+     "Kwalificatie van beide typen: SKG 3.", {"Type bediening": "draaiknop / sleutelopening", "Keurmerk": "SKG 3", **A_B}, "The slash denotes alternatives and the actual request is unresolved."),
+    (None, "Profielcilinder dubbel met binnenoptie", "Bestelblad zonder gekozen bedieningswijze. De cilindertekening gaat uit van hetzelfde huis bij beide opties.",
+     "Deze maat wordt zowel met sleutelbediening als met draaiknop geleverd.", {"Certificaat": "SKG 2", "Specificatie": "variantbekend na bestelling", **A_B}, "A choice between two operating mechanisms is still open."),
+    (None, "Profielcilinder dubbel", "Onderzocht als voorbeeld voor een nieuwe deur. Werkelijke uitvoering ontbreekt op de leverbon.",
+     "Dit model noemt SKG 2 uitsluitend voor het bijbehorende aluminium schild.", {"Keurmerk": "SKG 2", **A_B}, "Only the surrounding plate has the quoted certificate."),
+    (None, "Dubbel profielonderdeel", "Artikelregel verwijst naar modulair cilinderhuis. Accessoirelijst is nog incompleet en er is geen geselecteerde inhoud.",
+     "Passend bij bestaande profielcilinders SKG **.", {"Keurmerk": "SKG 2", "Leveringsregel": "onbekend onderdeel"}, "Host information does not identify the supplied part."),
+    (None, HINGE, "Totale schets voor goedkeuring. Op de bevestiging staat alleen dat levering met een alternatief lager kan volgen.",
+     "Montage is opgegeven als SKG 3.", {"Normering": "SKG 3", "Lagering": "nylon of kogellager", "Afwerking": "gecoat"}, "The article could use either of two catalog bearing types."),
+    (None, TITLE, "Orderregel zonder gekozen sleuteltype. Het kwaliteitsdocument noemt de serie en twee afmetingen.",
+     "Op aanvraag als SKG1 of als SKG2 leverbaar.", {"Keurmerk": "SKG1 / SKG2", "Bediening": "conventionele stiften", **A_B}, "The certification level of the sold article is not assigned."),
+    (None, "Opbouwslot serviceonderdeel", "Betreft technische vervanging voor meerdere slotseries. Op de lijst staat geen onderdeelbenaming.",
+     "Compatibel met verschillende cilinders en kastsloten.", {"Leveringsregel": "niet vastgesteld", "Materiaal": "staal"}, "The offered host roles cannot resolve the sold component."),
+)
+
+
 def content_signature(row):
     fields = row["input"]
     return sha256("\n".join((fields["name"], fields["description"])).casefold().encode()).hexdigest()
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--follow-up", action="store_true")
+    follow_up = parser.parse_args().follow_up
+    name = "certified-hardware-operator-independent-v2" if follow_up else NAME
+    case_set = CONFIRMATION if follow_up else CASES
+    revision = 2 if follow_up else 1
     task = ROOT / "tasks/product-classification"
     directory = task / "datasets/checkdata/goldensynthetic"
     bundle = ROOT / ".artifacts/releases/product-classification" / BASE
@@ -91,11 +150,12 @@ def main():
     with gzip.open(bundle / manifest["catalog"]["path"], "rt", encoding="utf-8") as stream:
         nodes = json.load(stream)["nodes"]
     rows = []
-    for index, (leaf, title, description, header, attributes, rationale) in enumerate(CASES, 1):
+    for index, (leaf, title, description, header, attributes, rationale) in enumerate(case_set, 1):
         if leaf is not None and (leaf.count("/") != 3 or not nodes.get(leaf, {}).get("nl-NL")):
             raise ValueError(f"Missing official Dutch leaf for case {index}")
         rows.append({
-            "id": f"SYN-HARDWARE-OP-C1-{index:03}", "group": f"hardware-operator-independent-{index:03}",
+            "id": f"SYN-HARDWARE-OP-C{revision}-{index:03}",
+            "group": f"hardware-operator-independent-{index:03}" if revision == 1 else f"hardware-operator-follow-up-{index:03}",
             "catalog_family": leaf.rsplit("/", 1)[0] if leaf else None,
             "format": "zip", "language": "nl-NL", "segment": "Hang- en Sluitwerk",
             "expected": leaf, "label_status": "teacher_verified_synthetic",
@@ -108,7 +168,7 @@ def main():
     checks = 0
     for folder in (directory, task / "datasets/checkdata/golden", task / "datasets/syntheticdata"):
         for path in folder.glob("*.jsonl"):
-            if path.name == f"{NAME}.jsonl":
+            if path.name == f"{name}.jsonl":
                 continue
             for prior in read_jsonl(path):
                 if isinstance(prior.get("input"), dict) and {"name", "description"} <= prior["input"].keys():
@@ -117,10 +177,10 @@ def main():
                         raise ValueError(f"Prior input overlap in {path.name}")
     with TemporaryDirectory(dir=ROOT / ".artifacts") as scratch:
         parsed = supplier_products(rows, Path(scratch), parse)
-    file = directory / f"{NAME}.jsonl"
+    file = directory / f"{name}.jsonl"
     file.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
     receipt = {
-        "id": NAME, "version": 1, "split": "goldensynthetic", "evaluation_split": "confirmation",
+        "id": name, "version": 1, "split": "goldensynthetic", "evaluation_split": "confirmation",
         "origin": "Fictional Dutch table records and adjacent controls written without challenger outputs.",
         "intended_use": "Frozen confirmation of already offered rated hardware. Never used for training.",
         "license": "Repository-authored fictional evaluation data", "session": SESSION,
@@ -133,7 +193,7 @@ def main():
         "detected_input_languages": dict(Counter(product.language for product in parsed.values())),
         "prior_records_checked_for_exact_name_and_description_overlap": checks,
     }
-    write_json(directory / f"{NAME}.manifest.json", receipt)
+    write_json(directory / f"{name}.manifest.json", receipt)
     print(receipt)
 
 

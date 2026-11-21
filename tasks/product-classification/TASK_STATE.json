@@ -286,7 +286,8 @@
     "shortlisted_choice_v4_training": "datasets/syntheticdata/shortlisted-choice-v4-train.manifest.json",
     "article_material_variants_development": "datasets/checkdata/goldensynthetic/article-material-variants-v1-development.manifest.json",
     "article_material_variants_confirmation": "datasets/checkdata/goldensynthetic/article-material-variants-v1-confirmation.manifest.json",
-    "certified_hardware_operator_independent_confirmation": "datasets/checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json"
+    "certified_hardware_operator_independent_confirmation": "datasets/checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json",
+    "certified_hardware_operator_follow_up_confirmation": "datasets/checkdata/goldensynthetic/certified-hardware-operator-independent-v2.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -650,7 +651,8 @@
     "syntheticdata/shortlisted-choice-v4-train.manifest.json": "b49b84c81340dcf529dae5e632691dffedeadeb1d9d0e98e3fa21c4945e87025",
     "checkdata/goldensynthetic/article-material-variants-v1-development.manifest.json": "9059488573f574189410918fbdf6164512f5b6a58d6c8ec30a47fff142c43532",
     "checkdata/goldensynthetic/article-material-variants-v1-confirmation.manifest.json": "a7436209f89fd85ee00c613db34c9aa73f0d56cb999cec384140a59b8315b7bd",
-    "checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json": "9752252f528d493e41b23851adf24831526f4b90b524d7d66cb09e4685dcd1e4"
+    "checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json": "9752252f528d493e41b23851adf24831526f4b90b524d7d66cb09e4685dcd1e4",
+    "checkdata/goldensynthetic/certified-hardware-operator-independent-v2.manifest.json": "bc541f3f8b9d7f5f6effc5befa013a500891bc932f6e7ccc2919b8c149cb19dd"
   },
   "task_history": [],
   "session_summary": {
@@ -665,7 +667,7 @@
     "shortlisted_choice_training_records": 240,
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
-    "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-explicit-compatibility.json",
+    "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-rated-bearing-hinge.json",
     "source_snapshot_manifest": "experiments/snapshots/teacher-ten-hour-20261120/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
@@ -848,8 +850,81 @@
     },
     "native_scope_extensions": [
       "experiments/evaluations/teacher-five-minute-20261121-french-native-v1.json",
-      "experiments/evaluations/teacher-five-minute-20261121-dutch-native-v1.json"
-    ]
+      "experiments/evaluations/teacher-five-minute-20261121-dutch-native-v1.json",
+      "experiments/evaluations/teacher-five-minute-20261121-bearing-native-v1.json"
+    ],
+    "rated_bearing_hinge": {
+      "release": "v0.4.43-portable-bearing-hinge-rc.1",
+      "paired_native_articles": 84,
+      "native_exact": [
+        14,
+        15
+      ],
+      "native_eligible": 49,
+      "native_wrong": 9,
+      "native_unresolved": 34,
+      "synthetic_exact": [
+        1,
+        3
+      ],
+      "synthetic_eligible": 17,
+      "synthetic_appropriate_reviews": [
+        7,
+        7
+      ],
+      "portability": {
+        "python_hash_seed": 7,
+        "offline": true,
+        "reference_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "portable_tests_passed": 76,
+        "challenger_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+          "independent_compatibility_review": {
+            "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+            "status": "needs_review",
+            "reason": "insufficient_information"
+          }
+        },
+        "challenger_cpu": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+          "independent_compatibility_review": {
+            "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+            "status": "needs_review",
+            "reason": "insufficient_information"
+          }
+        },
+        "pi_tui": {
+          "pi_version": "1.5.2",
+          "file_classified": true,
+          "inline_abstention": true,
+          "execution": "Offline Pi TUI in a local pseudo-terminal",
+          "host_model_required": false,
+          "validated_release": "v0.4.43-portable-bearing-hinge-rc.1"
+        },
+        "mps_full_output_matches": 4,
+        "cpu_full_output_matches_mps": 4
+      }
+    }
   },
   "pareto_confirmation": [
     {
@@ -1278,6 +1353,21 @@
       "native_guard_scope_records": 264,
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_explicit_compatibility_candidate.py"
+    },
+    "v0.4.43-portable-bearing-hinge-rc.1": {
+      "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+      "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+      "status": "verified_experimental",
+      "production_approved": false,
+      "release_decision": "experiments/release-decisions/v0.4.43-portable-bearing-hinge-rc.1.json",
+      "portable_tests": "76 passed",
+      "independent_cli_smoke": "Four matching structured results on MPS and CPU plus explicit compatibility controls.",
+      "pi_tui_offline": "1.5.2 verified file classification and inline review.",
+      "paired_package_records": 132,
+      "native_guard_scope_records": 264,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_portable_hardware_bearing_candidate.py"
     }
   },
   "retained_experiment": {
@@ -1300,7 +1390,7 @@
     "confirmation_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "bundle": "v0.4.0-catalog-rc.1"
   },
-  "recommended_experimental_candidate": "v0.4.37-explicit-compatibility-rc.1",
+  "recommended_experimental_candidate": "v0.4.43-portable-bearing-hinge-rc.1",
   "native_teacher_review": {
     "id": "maintenance-native-review-v1",
     "reference": "experiments/candidates/native/maintenance-review-v1.json",
@@ -1890,7 +1980,7 @@
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
   "source_profile_session": "experiments/sessions/teacher-four-hour-20261120-start.json",
-  "latest_native_candidate": "v0.4.37-explicit-compatibility-rc.1",
+  "latest_native_candidate": "v0.4.43-portable-bearing-hinge-rc.1",
   "latest_machine_candidate": "v0.4.5-machine-rc.1",
   "latest_title_candidate": "v0.4.6-title-rc.1",
   "latest_experimental_comparison": "teacher-four-hour-20261120-35",
@@ -1933,6 +2023,6 @@
     "budget_seconds": 14400,
     "review_interval_seconds": 300,
     "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
-    "reviewed_runs": 49
+    "reviewed_runs": 59
   }
 }

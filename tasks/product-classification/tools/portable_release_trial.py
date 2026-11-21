@@ -22,10 +22,13 @@ from long_trial import TASK, page
 
 
 def invoke(bundle, arguments, deadline, environment):
-    return subprocess.run(
-        [sys.executable, "-B", *arguments], cwd=bundle, env=environment,
-        capture_output=True, text=True, check=True, timeout=max(1, deadline - monotonic() - 5),
-    )
+    try:
+        return subprocess.run(
+            [sys.executable, "-B", *arguments], cwd=bundle, env=environment,
+            capture_output=True, text=True, check=True, timeout=max(1, deadline - monotonic() - 5),
+        )
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"Standalone verification exited with {error.returncode}\n{error.stderr[-3000:]}") from error
 
 
 def inspect_outputs(output, manifest, catalog, schema, length=4,
@@ -121,6 +124,15 @@ def main():
                 result["portable_verification"][label]["independent_compatibility_review"] = {
                     "fixture_sha256": probe["sha256"], "status": item["Status"], "reason": item["Reason"]["Code"],
                 }
+    if pi := spec.get("pi_tui"):
+        executable = (ROOT / pi["path"]).resolve()
+        if not executable.is_relative_to(ROOT / ".artifacts/pi") or digest(executable) != pi["sha256"]:
+            raise ValueError("The selected local Pi executable changed")
+        publish("Testing the installed Pi extension in an isolated offline terminal")
+        checked = invoke(bundle, [str(TASK / "tools/test_pi.py"), "--pi", str(executable),
+                                 "--model-dir", str(args.model_dir), "--expect-release", manifest["release_id"]],
+                         deadline, {**environment, "AGENTTRAINED_BUNDLE": str(bundle)})
+        result["portable_verification"]["pi_tui"] = json.loads(checked.stdout)
     if outputs["reference_mps"] != outputs["challenger_mps"]:
         raise ValueError("The independent MPS CLI changed structured results")
     result["portable_verification"]["mps_full_output_matches"] = len(outputs["reference_mps"])
