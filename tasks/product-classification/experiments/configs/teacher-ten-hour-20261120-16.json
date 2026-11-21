@@ -1,0 +1,151 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-16",
+  "round": 16,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "sample_seed": 2026112118,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 1795,
+  "panels": {
+    "new_dutch_native": {
+      "count": 24,
+      "label": "New blind Dutch source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-dutch-group-review-v1.json",
+        "sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed"
+      }
+    },
+    "new_english_native": {
+      "count": 24,
+      "label": "New blind English source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-english-group-review-v1.json",
+        "sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664"
+      }
+    },
+    "new_french_native": {
+      "count": 24,
+      "label": "New blind French source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-french-group-review-v1.json",
+        "sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8"
+      }
+    },
+    "new_bar_native": {
+      "count": 24,
+      "label": "New blind Bar source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-bar-group-review-v1.json",
+        "sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d"
+      }
+    },
+    "natural_development": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Existing natural product development evidence",
+      "split": "Golden Synthetic development"
+    },
+    "article_role_development": {
+      "file": "catalog-article-role-v2-development.jsonl",
+      "count": 70,
+      "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+      "label": "Article role and nearby catalog alternatives",
+      "split": "Golden Synthetic development"
+    },
+    "new_jeans_native": {
+      "label": "Fresh masked draw from 247jeans.xlsx",
+      "count": 20,
+      "native_review": {
+        "file": "ten-hour-jeans-group-review-v1.json",
+        "sha256": "5fa19122d95b3d7a6455980c96c9ffe0429c6778783885b3009feaf102fcce51"
+      }
+    },
+    "new_mascot_native": {
+      "label": "Fresh masked draw from mascot.xml",
+      "count": 20,
+      "native_review": {
+        "file": "ten-hour-mascot-group-review-v1.json",
+        "sha256": "c7e534226e9e2279c64afd590efad06fd155be9f601def0669450aac375e9f47"
+      }
+    },
+    "new_fastener_native": {
+      "label": "Fresh masked draw from asf-fischer.xml",
+      "count": 20,
+      "native_review": {
+        "file": "ten-hour-fastener-group-review-v1.json",
+        "sha256": "9ae8f6dd151552ef8f1c40a55d7736fb8e7a8cfdab5983b5a5216f3f037a5c96"
+      }
+    },
+    "new_legacy_native": {
+      "label": "Fresh masked draw from Makita.xml",
+      "count": 20,
+      "native_review": {
+        "file": "ten-hour-legacy-group-review-v1.json",
+        "sha256": "61ea120bcbeb3145616fb38685158db58c4a10bcc5243d471a4537723ea9c024"
+      }
+    },
+    "wd40_native": {
+      "label": "Existing native validation for wd40.xml",
+      "count": 17,
+      "native_review": {
+        "file": "maintenance-group-review-v2.json",
+        "sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2"
+      }
+    },
+    "legacy_earlier_controls": {
+      "label": "Existing native validation for Makita.xml",
+      "count": 16,
+      "native_review": {
+        "file": "cross-format-makita-review-v1.json",
+        "sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43"
+      }
+    }
+  },
+  "hypothesis": "A repeated generic part name and opaque SKU alone justify structured review when the published catalog puts the head in multiple families, while complete articles retain their current classifications.",
+  "challenger": {
+    "change": "Add only a four-field SKU-shaped generic-part review at the top of the existing decision sequence."
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "sparse_part_review": true
+    }
+  },
+  "recorded_reference": {
+    "round": 12,
+    "arm": "reference"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "1d21728e0e6aae5c6f877f8d6358253055740a8d1b0803d5f62cbe3f6a7801c5",
+    "tools/breadth_trial.py": "6c33eaf5fe66f2e5f23c2effa545e8082c530b3994a6ec90e97ead2e3e9dfce1",
+    "tools/sparse_part_review.py": "de8ec6b616ac7408ca7aa49c9c41384052d0a7eb946ea43195c98e3d86cd8b8a",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/long_trial.py": "431b3dcc14f24df6e6e817bf4157be99b3542e75c8b5ccf0e681624ac8c5b5f9",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  }
+}

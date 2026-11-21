@@ -47,6 +47,7 @@ from scoped_evidence_options import ScopedEvidenceOptions
 from semantic_options import CompactOptions
 from sibling_evidence_search import SIBLING_EVIDENCE_MODE, SiblingEvidenceSearch
 from sold_configuration import SoldConfiguration
+from sparse_part_review import SparsePartReview
 from standard_conflict_evidence import StandardConflictEvidence
 from standard_evidence import StandardEvidence
 from structured_cutting_tool import StructuredCuttingTool
@@ -66,6 +67,7 @@ RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEviden
                   "explicit_review": lambda _: ExplicitReview(), "localized_workwear": LocalizedWorkwear,
                   "article_series_review": lambda _: ArticleSeriesReview(),
                   "unresolved_supply_review": lambda _: UnresolvedSupplyReview(),
+                  "sparse_part_review": SparsePartReview,
                   "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
                   "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard,
                   "typed_machine_tap": TypedMachineTap, "structured_tool_drive": StructuredToolDrive,
@@ -136,7 +138,8 @@ def configured_arms(classifier, controls):
 def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
-        if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review", "unresolved_supply_review"}:
+        if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review", "unresolved_supply_review",
+                         "sparse_part_review"}:
             reason = "ambiguous_product" if direct[0] == "standard_conflict_evidence" else leaf
             return classifier.finish(product, "needs_review", reason), {
                 "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
@@ -560,6 +563,8 @@ def main():
         raise ValueError("Only the controlled language experiment can mask language declarations")
     reuse_original_context = (isinstance(model_views.get("challenger"), RepeatedLeafOptions)
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
+    sparse_review_only = (scope_policy == {**reference_policy, "sparse_part_review": True}
+                          and reference_policy == {"retrieval_mode": "baseline"})
     review_shortlist = None
     if review_mode := spec.get("review_shortlist"):
         baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
@@ -620,12 +625,18 @@ def main():
                     recorded = cached.get(suite, {}).get(row["id"])
                     unchanged_context = (method == "challenger" and reuse_original_context and recorded
                                          and not affects_candidates(classifier.catalog, recorded["candidates"]))
+                    unchanged_sparse = (method == "challenger" and sparse_review_only and alternate is None
+                                        and not direct[1].choose(evaluated))
                     saved = recorded if method == "reference" or unchanged_context else None
                     if unchanged_context:
                         current["unchanged_candidate_context_replays"] = current.get(
                             "unchanged_candidate_context_replays", 0) + 1
                     rescue = rescue_margin is not None and method == "challenger"
-                    if unchanged_language:
+                    if unchanged_sparse:
+                        status, leaf, original_info = original
+                        info = {**original_info, "seconds": None, "model_seconds": None}
+                        current["unchanged_sparse_review_replays"] = current.get("unchanged_sparse_review_replays", 0) + 1
+                    elif unchanged_language:
                         status, leaf, original_info = original
                         info = {**original_info, "seconds": None, "model_seconds": None}
                         language_stats["unchanged_replays"] += 1
@@ -724,7 +735,7 @@ def main():
                                 status, leaf, info = original_status, original_leaf, before.copy()
                             info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
                                         review_rescue="accepted" if accepted else "declined", second_stage=detail)
-                    if not saved and not unchanged_language:
+                    if not saved and not unchanged_language and not unchanged_sparse:
                         latencies[method].append(info["seconds"])
                         calls[method] += info["model_seconds"] is not None
                     if method == "reference":
@@ -764,7 +775,7 @@ def main():
                         "evaluated_input_language": observed_language,
                         "language_unchanged_replay": unchanged_language,
                         "family_seen_in_prior_data": row.get("family_seen_in_prior_data"),
-                        "recorded_reference": saved is not None or unchanged_language,
+                        "recorded_reference": saved is not None or unchanged_language or unchanged_sparse,
                         **{key: info.get("resolver") == key for key in RESOLVER_TYPES},
                         "validation_status": row.get("validation_status"),
                     }, ensure_ascii=False) + "\n")
