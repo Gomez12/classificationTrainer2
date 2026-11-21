@@ -7,6 +7,7 @@ from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
 from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
+from field_agreement_reserve import FIELD_AGREEMENT_MODE, FieldAgreementReserve
 from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieval
 from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
@@ -87,6 +88,8 @@ class TitleRetrieval:
 
 
 def search_view(catalog, lexical, mode, role_search=None):
+    if mode == FIELD_AGREEMENT_MODE:
+        return FieldAgreementReserve(lexical)
     if mode in ARTICLE_FIELD_MODES:
         return ArticleFieldSearch(lexical, mode)
     if mode == SEARCH_MODE:

@@ -31,6 +31,7 @@ from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
+from field_agreement_reserve import FIELD_AGREEMENT_MODE
 from golden_inputs import supplier_products
 from label_coverage_search import LabelCoverageSearch
 from legacy_article_options import LegacyArticleOptions, focused_article_evidence
@@ -230,14 +231,21 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                                         "challenger_sha256": test_files.get(retrieval_source)}):
             raise ValueError("Expected exactly the registered retrieval source change")
         shared = tuple(path for path in shared if path != retrieval_source)
-    if spec.get("verify_confirmed_legacy_package"):
+    if spec.get("verify_confirmed_legacy_package") or spec.get("verify_certified_hardware_package"):
         original = reference.manifest["artifacts"]
         revised = manifest["artifacts"]
         changes = {path for path in original.keys() | revised.keys()
                    if original.get(path, {}).get("sha256") != revised.get(path, {}).get("sha256")}
-        if changes != {"runtime/classifier.py", "runtime/legacy_field_roles.py", "runtime/legacy_article_search.py",
-                       "runtime/legacy_article_options.py", "tests/test_confirmed_legacy_scope.py"}:
-            raise ValueError("The sealed package changed something outside the confirmed legacy scope")
+        expected = {"runtime/classifier.py", "runtime/legacy_field_roles.py", "runtime/legacy_article_search.py",
+                    "runtime/legacy_article_options.py", "tests/test_confirmed_legacy_scope.py"}
+        if spec.get("verify_certified_hardware_package"):
+            expected = {"runtime/classifier.py", "runtime/certified_hardware.py", "tests/test_certified_hardware.py"}
+            if spec["verify_certified_hardware_package"] in {"claim_scope", "local_claim_scope"}:
+                expected.update({"runtime/hardware_claim_scope.py", "tests/test_hardware_claim_scope.py"})
+            if spec["verify_certified_hardware_package"] == "local_claim_scope":
+                expected.update({"runtime/hardware_claim_context.py", "tests/test_hardware_claim_context.py"})
+        if changes != expected:
+            raise ValueError("The sealed package changed something outside its declared scope")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -565,7 +573,17 @@ def main():
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    field_agreement = scope_policy == {"retrieval_mode": FIELD_AGREEMENT_MODE}
+    if field_agreement:
+        if reference_policy != {"retrieval_mode": "baseline"} or alternate or adapter:
+            raise ValueError("Field agreement requires the unmodified semantic reference")
+        current["field_agreement_changes"] = {}
     legacy_package = spec.get("verify_confirmed_legacy_package", False)
+    certified_package = spec.get("verify_certified_hardware_package", False)
+    if certified_package:
+        if not alternate or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
+            raise ValueError("The certified hardware comparison requires identical standalone policies")
+        current["certified_hardware_package"] = {}
     if legacy_package:
         if not alternate or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
             raise ValueError("Legacy package checks require identical standalone policies")
@@ -635,6 +653,12 @@ def main():
             }
             language_stats = Counter()
             legacy_stats = Counter()
+            certified_stats = Counter()
+            agreement_stats = Counter()
+            if field_agreement:
+                current["field_agreement_changes"][suite] = agreement_stats
+            if certified_package:
+                current["certified_hardware_package"][suite] = certified_stats
             if legacy_package:
                 current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
@@ -733,6 +757,45 @@ def main():
                             else:
                                 result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
+                        if field_agreement and method == "challenger":
+                            before, after = original[2]["candidates"], info["candidates"]
+                            if before != after:
+                                if (len(before) != classifier.config["hybrid_limit"] or len(after) != len(before)
+                                        or before[:-1] != after[:-1]):
+                                    raise ValueError("Field agreement changed protected candidate positions")
+                                agreement_stats["changed_shortlist"] += 1
+                                agreement_stats["extra_exact_option"] += bool(expected and expected in after and expected not in before)
+                                agreement_stats["lost_exact_option"] += bool(expected and expected in before and expected not in after)
+                            agreement_stats["changed_outcome"] += (status, leaf) != original[:2]
+                        if certified_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                if info["candidates"] != original[2]["candidates"]:
+                                    raise ValueError("The certified hardware candidate changed the shortlist")
+                                if result == matching:
+                                    certified_stats["unchanged"] += 1
+                                else:
+                                    before, = matching["Classification"]
+                                    after, = result["Classification"]
+                                    recovered = info.get("certified_hardware")
+                                    recovered_fields = {**before, "Status": "classified", "Reason": None,
+                                                        "EzBaseClassification": after["EzBaseClassification"]}
+                                    allowed_reason = before["Reason"] in ({"Code": "ambiguous_product"},
+                                                                          {"Code": "no_supported_candidate"})
+                                    if (before["Status"] != "needs_review" or not allowed_reason
+                                            or original[2]["model_seconds"] is None or leaf != recovered
+                                            or recovered not in info["candidates"]
+                                            or recovered != alternate.certified_hardware.choose(product)
+                                            or result != {**matching, "Classification": [recovered_fields]}):
+                                        raise ValueError("Certified hardware changed output outside an offered semantic review")
+                                    certified_stats["recovered"] += 1
+                                    certified_stats["correct_recoveries"] += expected == leaf
+                                    certified_stats["incorrect_recoveries"] += bool(expected and expected != leaf)
+                                    certified_stats["unresolved_recoveries"] += row.get("validation_status") == "unresolved"
+                                    certified_stats["insufficient_recoveries"] += (
+                                        expected is None and row.get("validation_status") != "unresolved")
                         if legacy_package:
                             if method == "reference":
                                 reference_result = result
@@ -847,6 +910,7 @@ def main():
                         "score_trace": info.get("score_trace"),
                         "family_search": info.get("family_search"),
                         "review_recovered": info.get("review_recovered", False),
+                        **({"certified_hardware": info.get("certified_hardware")} if certified_package else {}),
                         "review_rescue": info.get("review_rescue"),
                         "second_stage": info.get("second_stage"),
                         "article_context_filtered": info.get("article_context_filtered"),
@@ -870,6 +934,8 @@ def main():
                 raise ValueError("The metadata comparison did not validate every completed pair")
             if legacy_package and sum(legacy_stats.values()) != current["panels"][suite]["paired"]:
                 raise ValueError("The package comparison did not validate every completed pair")
+            if certified_package and certified_stats["unchanged"] + certified_stats["recovered"] != current["panels"][suite]["paired"]:
+                raise ValueError("The certified hardware comparison did not validate every completed pair")
             output.flush()
             if not all_paired:
                 break

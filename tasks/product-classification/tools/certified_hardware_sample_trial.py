@@ -14,14 +14,14 @@ import sys
 from time import monotonic
 
 from archive_trial import reader
-from certified_hardware import CertifiedHardware, ratings
+from certified_hardware import CertifiedHardware, ratings, source_fields
 from cross_source_sample_trial import exclusions
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import ROOT, TASK, page
 from normalized_source_cache import stream_cache
-from product_names import DESCRIPTION_FIELDS, TITLE_FIELDS
+from product_names import DESCRIPTION_FIELDS, TITLE_FIELDS, normalized_name
 from stratified_supplier_trial import source_path
 
 
@@ -40,6 +40,11 @@ def article_role(evidence):
     named = " ".join(parts)
     matching = [role for role, pattern in (("cylinder", CYLINDER), ("hinge", HINGE)) if pattern.search(named)]
     return matching[0] if len(matching) == 1 else None
+
+
+def article_brands(evidence):
+    fields = source_fields(evidence)
+    return {value for name in ("brand", "merk", "manufacturer", "fabrikant") for value in fields.get(name, ()) if value}
 
 
 def main():
@@ -101,6 +106,7 @@ def main():
         counterparts.update(group_keys)
 
     groups, qualifying_groups, samples = set(), set(), {}
+    other_brands = {normalized_name(brand) for brand in spec.get("excluded_development_brands", ())}
     seed = str(spec["sample_seed"]).encode()
     with closing(table.archived_tabular_records(source)) as stream:
         for record in stream:
@@ -124,6 +130,11 @@ def main():
             else:
                 stratum = f"{role}_nearby"
             counts[stratum] += 1
+            if other_brands:
+                brands = article_brands(product.evidence)
+                if not brands or brands & other_brands:
+                    counts["excluded_unknown_or_development_brand"] += 1
+                    continue
             group_hash = sha256(record.group.encode()).hexdigest()
             if (group_hash in blocked or product.location in old_locations or record.group in counterparts
                     or (product.supplier_id, product.product_id) in identities):
@@ -154,7 +165,8 @@ def main():
             "normalized_with_release": manifest["release_id"], "manifest_sha256": checksum,
             "selection": {"seed": spec["sample_seed"], "quotas": spec["quotas"], "candidate_codes_masked": True,
                           "method": "Deterministic sampling by declared article role and qualification evidence",
-                          "earlier_teacher_reference_manifests": spec["prior_reviews"]},
+                          "earlier_teacher_reference_manifests": spec["prior_reviews"],
+                          **({"excluded_development_brands": sorted(other_brands)} if other_brands else {})},
             "articles": selected,
         })
         current["private_supplier_snapshot"] = {"path": destination.relative_to(ROOT).as_posix(), "sha256": digest(destination)}
