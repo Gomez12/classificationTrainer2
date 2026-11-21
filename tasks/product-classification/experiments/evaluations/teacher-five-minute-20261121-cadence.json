@@ -1,0 +1,86 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "review_interval_seconds": 300,
+  "prior_review_interval_seconds": 1800,
+  "initial_matched_benchmark": {
+    "old_source_run": 54,
+    "current_source_run": 1,
+    "scope_same_dataset_seed_and_original_order": true,
+    "current_first_window": {
+      "worker_seconds": 279.502,
+      "pairs": 113,
+      "measured_article_seconds": 263.70209212228656,
+      "model_calls": 202,
+      "median_model_seconds": 1.2386128124780953
+    },
+    "previous_same_prefix": {
+      "pairs": 113,
+      "measured_article_seconds": 325.3983084473293,
+      "model_calls": 202,
+      "median_model_seconds": 1.5956672709435225
+    },
+    "previous_complete_benchmark": {
+      "worker_seconds": 1216.96,
+      "pairs": 344,
+      "measured_article_seconds": 1198.1728460732847,
+      "model_calls": 588,
+      "median_model_seconds": 1.9215837705414742
+    },
+    "complete_outputs_reproduce_on_prefix": true,
+    "current_diagnostics_sha256": "46b422e16443c7d46c87a370e034798fb52fcb46f6559cbd327e9cb86b33e5f3",
+    "prior_diagnostics_sha256": "d72febde93f6b2d6064ce90653b56ed29769564d523d800b44aee5bed94d0baa",
+    "interpretation": "The shorter window exposes a reviewed partial result sooner. Differences in identical-case latency across sessions do not identify a causal cadence effect; the interval does not change the model computation."
+  },
+  "runtime_optimization": [
+    {
+      "run": 9,
+      "cases": 48,
+      "cache_arm": "challenger",
+      "same_status_leaf_and_shortlist": 48,
+      "elapsed_medians": {
+        "reference": 2.0183586040511727,
+        "challenger": 1.6152496454305947
+      },
+      "elapsed_sums": {
+        "reference": 83.02157920482568,
+        "challenger": 68.6590524171479
+      }
+    },
+    {
+      "run": 10,
+      "cases": 72,
+      "cache_arm": "reference",
+      "same_status_leaf_and_shortlist": 72,
+      "elapsed_medians": {
+        "reference": 1.3812733750091866,
+        "challenger": 1.7196639380417764
+      },
+      "elapsed_sums": {
+        "reference": 98.03515800042078,
+        "challenger": 120.56867962097749
+      }
+    },
+    {
+      "run": 11,
+      "cases": 64,
+      "cache_arm": "challenger",
+      "same_status_leaf_and_shortlist": 63,
+      "elapsed_medians": {
+        "reference": 1.631358270533383,
+        "challenger": 1.2764450210379437
+      },
+      "elapsed_sums": {
+        "reference": 108.08158595417626,
+        "challenger": 87.63495250116102
+      }
+    }
+  ],
+  "first_measured_quality_hypothesis": {
+    "round": 3,
+    "native_exact_prior": 12,
+    "native_exact_with_full_fusion": 16,
+    "eligible": 40,
+    "reviewed_seconds_from_session_start": 685.485573,
+    "limitation": "Development signal. The larger French test added wrong issues and kept the challenger experimental."
+  }
+}

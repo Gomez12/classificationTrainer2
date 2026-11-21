@@ -17,6 +17,7 @@ from time import monotonic
 from archive_trial import reader
 from adapter_trials import load_adapter
 from article_context_options import ArticleContextOptions
+from article_role_fusion import ARTICLE_ROLE_FUSION_MODE, ArticleRoleFusion
 from article_field_retrieval import ARTICLE_FIELD_MODES
 from article_series_policy import SEARCH_MODE, ArticleSeriesReview
 from binary_options import BinaryOptions
@@ -43,6 +44,7 @@ from machine_evidence import MachineEvidence
 from native_review import read_native_review
 from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
+from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from review_shortlist import AmbiguousReviewPair, ReviewShortlist
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
@@ -129,6 +131,10 @@ def configured_arms(classifier, controls):
             if not classifier.article_series_review or item.get("family_search"):
                 raise ValueError("Sibling reserve requires the original article-scoped search")
             candidate_search = SiblingEvidenceSearch(classifier.catalog, search)
+        elif mode == ARTICLE_ROLE_FUSION_MODE:
+            if not classifier.article_series_review:
+                raise ValueError("Article role fusion requires the original article-scoped runtime")
+            candidate_search = ArticleRoleFusion(classifier.catalog, search)
         else:
             candidate_search = search if mode == "baseline" else search_view(classifier.catalog, search, mode)
         if item.get("family_search"):
@@ -246,6 +252,13 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                 expected.update({"runtime/hardware_claim_context.py", "tests/test_hardware_claim_context.py"})
         if changes != expected:
             raise ValueError("The sealed package changed something outside its declared scope")
+    if spec.get("verify_prefix_cache_package"):
+        original = reference.manifest["artifacts"]
+        revised = manifest["artifacts"]
+        changes = {path for path in original.keys() | revised.keys()
+                   if original.get(path, {}).get("sha256") != revised.get(path, {}).get("sha256")}
+        if changes != {"runtime/classifier.py", "runtime/prefix_cache_options.py", "tests/test_prefix_cache.py"}:
+            raise ValueError("The fixed-prefix package changed unrelated artifacts")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -487,6 +500,10 @@ def main():
         for name, arm in spec.get("arm_policies", {}).items() if arm.get("compact_options")
     }
     for name, arm in spec.get("arm_policies", {}).items():
+        if arm.get("prefix_cache"):
+            if name in model_views or adapter:
+                raise ValueError("The prefix-cache comparison requires the unchanged base-model prompt")
+            model_views[name] = PrefixCacheOptions(base_model)
         if arm.get("scoped_evidence_options"):
             if name in model_views:
                 raise ValueError("Grouped evidence requires the original shortlist presentation")
@@ -573,6 +590,11 @@ def main():
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    prefix_package = spec.get("verify_prefix_cache_package", False)
+    if prefix_package:
+        if not alternate or any(policy != {"retrieval_mode": "baseline"} for policy in (reference_policy, scope_policy)):
+            raise ValueError("The prefix package requires two otherwise identical sealed inference policies")
+        current["prefix_cache_package"] = {}
     field_agreement = scope_policy == {"retrieval_mode": FIELD_AGREEMENT_MODE}
     if field_agreement:
         if reference_policy != {"retrieval_mode": "baseline"} or alternate or adapter:
@@ -655,6 +677,9 @@ def main():
             legacy_stats = Counter()
             certified_stats = Counter()
             agreement_stats = Counter()
+            prefix_stats = Counter()
+            if prefix_package:
+                current["prefix_cache_package"][suite] = prefix_stats
             if field_agreement:
                 current["field_agreement_changes"][suite] = agreement_stats
             if certified_package:
@@ -757,6 +782,16 @@ def main():
                             else:
                                 result, info = predict(engine, evaluated, direct)
                         status, leaf = predicted(result)
+                        if prefix_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                prefix_stats["compared"] += 1
+                                prefix_stats["same_result"] += result == matching
+                                prefix_stats["same_shortlist"] += info["candidates"] == original[2]["candidates"]
+                                if cache := info.get("prefix_cache"):
+                                    prefix_stats[cache["route"]] += 1
                         if field_agreement and method == "challenger":
                             before, after = original[2]["candidates"], info["candidates"]
                             if before != after:
@@ -833,6 +868,8 @@ def main():
                                 language_stats[f"{method}_wrong"] += tag not in {"und", expected_tag}
                         if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
                             info["option_order"] = engine.model.last
+                        if isinstance(engine.model, PrefixCacheOptions) and info["model_seconds"] is not None:
+                            info["prefix_cache"] = engine.model.last
                         if isinstance(engine.model, ConditionalChoicePrior):
                             if info["candidates"] != original[2]["candidates"]:
                                 raise ValueError("A score correction changed the shortlist")
@@ -904,6 +941,7 @@ def main():
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "option_order": info.get("option_order"),
+                        **({"prefix_cache": info["prefix_cache"]} if "prefix_cache" in info else {}),
                         "conditional_choice_prior": info.get("conditional_choice_prior"),
                         "tabular_metadata": info.get("tabular_metadata"),
                         "binary_scores": info.get("binary_scores"),

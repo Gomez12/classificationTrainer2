@@ -3,6 +3,7 @@
 from itertools import zip_longest
 
 from article_field_retrieval import ARTICLE_FIELD_MODES, ArticleFieldSearch
+from article_role_fusion import ARTICLE_ROLE_RESERVES, ArticleRoleFusion
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
@@ -88,6 +89,8 @@ class TitleRetrieval:
 
 
 def search_view(catalog, lexical, mode, role_search=None):
+    if mode in ARTICLE_ROLE_RESERVES:
+        return ArticleRoleFusion(catalog, lexical, *ARTICLE_ROLE_RESERVES[mode])
     if mode == FIELD_AGREEMENT_MODE:
         return FieldAgreementReserve(lexical)
     if mode in ARTICLE_FIELD_MODES:
