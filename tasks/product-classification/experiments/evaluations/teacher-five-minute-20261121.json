@@ -5,9 +5,9 @@
   "review_interval_seconds": 300,
   "started_at": "2026-11-21T08:17:52.295194+00:00",
   "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher verified independent portability and selected broader real Dutch and French confirmation",
-  "updated_at": "2026-11-21T12:07:25.667583+00:00",
+  "status": "completed",
+  "phase": "Teacher reviewed all recorded intervals",
+  "updated_at": "2026-11-21T12:18:06.800766+00:00",
   "rounds": [
     {
       "round": 1,
@@ -14036,6 +14036,341 @@
         ],
         "next_experiment": "Run fresh Dutch and French source samples on the exact two standalone packages. Confirm the two expected tool gains in the broader Dutch panel and ensure that unrelated source outcomes are preserved."
       }
+    },
+    {
+      "round": 71,
+      "hypothesis": "The sealed tool package improves the independently reviewed primary Dutch source groups and preserves French outcomes.",
+      "status": "measured",
+      "started_at": "2026-11-21T12:07:26.361132+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.3733959790552035,
+          "semantic_inferences": 72
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4007337499642745,
+          "semantic_inferences": 72
+        }
+      },
+      "panels": {
+        "dutch_five_minute_native": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "0e39b392c100f8a2a059ca467791cf8dcb0238285d6560cc0b976e9d3e2896a0",
+          "label": "New Dutch table group sample with independent provisional references",
+          "evidence_kind": "native provisional",
+          "unresolved": 13,
+          "groups": 31,
+          "families": 18,
+          "branches": 7
+        },
+        "french_five_minute_native": {
+          "target": 40,
+          "paired": 40,
+          "dataset_sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22",
+          "label": "New French blind group draw with provisional Teacher paths",
+          "evidence_kind": "native provisional",
+          "unresolved": 10,
+          "groups": 40,
+          "families": 29,
+          "branches": 11
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T12:11:07.551147+00:00",
+      "panel_scores": {
+        "dutch_five_minute_native": {
+          "reference": {
+            "cases": 19,
+            "needs_review": 12,
+            "eligible": 18,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 8,
+            "level1_correct": 4,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.2222222222222222
+          },
+          "challenger": {
+            "cases": 19,
+            "needs_review": 10,
+            "eligible": 18,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 10,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 6,
+            "classified": 9,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        },
+        "french_five_minute_native": {
+          "reference": {
+            "cases": 30,
+            "classified": 17,
+            "eligible": 30,
+            "eligible_classified": 17,
+            "correct": 5,
+            "shortlist_hits": 17,
+            "level1_correct": 13,
+            "level2_correct": 12,
+            "level3_correct": 9,
+            "needs_review": 13,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 30,
+            "classified": 17,
+            "eligible": 30,
+            "eligible_classified": 17,
+            "correct": 5,
+            "shortlist_hits": 17,
+            "level1_correct": 13,
+            "level2_correct": 12,
+            "level3_correct": 9,
+            "needs_review": 13,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 4377165824,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "tool_function_package": {
+        "dutch_five_minute_native": {
+          "unchanged_outside_scope": 30,
+          "changed_outcome": 2,
+          "within_scope": 2,
+          "changed_shortlist": 2,
+          "recovered": 2,
+          "correct_recoveries": 2
+        },
+        "french_five_minute_native": {
+          "unchanged_outside_scope": 40,
+          "changed_outcome": 0
+        }
+      },
+      "finished_at": "2026-11-21T12:11:07.551100+00:00",
+      "reference": {
+        "release": "v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+        "changes": "Update the installed test expectations for the measured hinge-only runtime"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 222.567,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-71.jsonl",
+        "sha256": "87ae3cba1c748dd27545714797e77ddefeabb8f2ddca231f20f4715cecb230a9"
+      },
+      "decision": "Keep the two new primary-language exact outcomes with actual full-package evidence. Confirm the older independent scope before finishing.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T12:11:37.316464+00:00",
+        "assessment": "Run 71 completed all 72 fresh pairs covering 71 existing evaluation groups in 222.567 MPS seconds (19.41/min), 4.377 GB peak RSS and 72 actual calls per arm. Dutch exact 4 to 6/18, wrong three unchanged, one correct insufficient review, thirteen unresolved. French exact 5/30 and twelve wrong unchanged, ten unresolved, all 40 ordered lists and results preserved. No new groups in this verification.",
+        "examples": [
+          "The independent primary-language articulated screwdriver and the complete corded multi-function hammer recover exact rules after semantic review.",
+          "The older French aluminum scaffold remains an unrelated unresolved material-ranking problem."
+        ],
+        "next_experiment": "Check the earlier frozen power family panel and selected independent compatibility groups. Preserve earlier correct labels and appropriate review and document any unsupported new issue."
+      }
+    },
+    {
+      "round": 72,
+      "hypothesis": "The final package preserves the previous independent power and supplied-part confirmation behavior.",
+      "status": "measured",
+      "started_at": "2026-11-21T12:11:38.002532+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.1701472915010527,
+          "semantic_inferences": 31
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.167296750470996,
+          "semantic_inferences": 31
+        }
+      },
+      "panels": {
+        "machine_power_confirmation": {
+          "target": 22,
+          "paired": 22,
+          "dataset_sha256": "15faee88314f3664f65d125c891f958b60f4ff31c881dd1185328a879d5c816c",
+          "label": "Fixed multilingual power and sold-role cases",
+          "evidence_kind": "Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 22,
+          "families": 14,
+          "branches": 1
+        },
+        "compatibility_frozen_final": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "0f85ac157d0a598735fc6cba5261eacacfc51d305cb29c445033a4612256919a",
+          "label": "Frozen independent compatibility and supplied-part regression",
+          "evidence_kind": "Golden Synthetic confirmation",
+          "unresolved": 0,
+          "groups": 16,
+          "families": 9,
+          "branches": 8
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T12:13:23.186014+00:00",
+      "panel_scores": {
+        "machine_power_confirmation": {
+          "reference": {
+            "cases": 22,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "needs_review": 13,
+            "ambiguous": 8,
+            "appropriate_abstentions": 6,
+            "group_weighted_exact": 0.35714285714285715
+          },
+          "challenger": {
+            "cases": 22,
+            "classified": 9,
+            "eligible": 14,
+            "eligible_classified": 7,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "needs_review": 13,
+            "ambiguous": 8,
+            "appropriate_abstentions": 6,
+            "group_weighted_exact": 0.35714285714285715
+          }
+        },
+        "compatibility_frozen_final": {
+          "reference": {
+            "cases": 16,
+            "classified": 6,
+            "eligible": 9,
+            "eligible_classified": 4,
+            "correct": 3,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "needs_review": 10,
+            "ambiguous": 7,
+            "appropriate_abstentions": 5,
+            "group_weighted_exact": 0.3333333333333333
+          },
+          "challenger": {
+            "cases": 16,
+            "classified": 6,
+            "eligible": 9,
+            "eligible_classified": 4,
+            "correct": 3,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "needs_review": 10,
+            "ambiguous": 7,
+            "appropriate_abstentions": 5,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        }
+      },
+      "peak_process_rss_bytes": 3045326848,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "tool_function_package": {
+        "machine_power_confirmation": {
+          "unchanged_outside_scope": 22,
+          "changed_outcome": 0
+        },
+        "compatibility_frozen_final": {
+          "unchanged_outside_scope": 16,
+          "changed_outcome": 0
+        }
+      },
+      "finished_at": "2026-11-21T12:13:23.185985+00:00",
+      "reference": {
+        "release": "v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+        "changes": "Update the installed test expectations for the measured hinge-only runtime"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 106.409,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-five-minute-20261121/diagnostics-72.jsonl",
+        "sha256": "1aaa3b235d44f708bafd798706a8a676a5e778de0f39e2e6bb8db516e296b666"
+      },
+      "decision": "Recommend the verified scoped tool package for experimentation. Preserve historical releases and finish artifact and report verification.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T12:13:45.988141+00:00",
+        "assessment": "Run 72 completed 38 fresh paired records in 106.409 MPS seconds (21.43/min), 3.045 GB RSS and 31 model calls per arm. Every ordered candidate list and structured result is identical except for release identity. The power scope has 22 groups, five exact of fourteen eligible, two incorrect, and six appropriate of eight review controls. The compatibility scope covers sixteen sampled records, three exact of nine eligible, one wrong and five appropriate of seven reviews. Neither package added any wrong issue or lost an exact classification. No new groups were authored in this run.",
+        "examples": [
+          "The existing complete powered tools preserve their exact choices.",
+          "The unresolved compatible host remains an explicit review.",
+          "The scoped guard is inactive on all final confirmation cases."
+        ],
+        "next_experiment": "Verify sources, release reconstruction, rollback references and completed reports in this session. Future development should address missing candidate families on larger independent panels."
+      }
     }
   ],
   "source_profile": {
@@ -14154,5 +14489,39 @@
     "Baseline diagnosis": "67 of 118 provisional native misses have no exact candidate. 51 have the exact path available.",
     "First hypothesis": "A five-minute review checkpoint yields an earlier useful decision on the exact same ordered, fresh package comparison as the prior longer window.",
     "Cadence experiment": "A one-time five-minute review interval. Model calls, evaluated pairs and correctness are tracked separately."
+  },
+  "finished_at": "2026-11-21T12:18:06.800766+00:00",
+  "elapsed_seconds": 14414.506,
+  "experimental_seconds": 8392.748,
+  "complete_comparisons": 67,
+  "run_status_counts": {
+    "partial": 2,
+    "measured": 67,
+    "unmeasured": 1,
+    "interrupted": 2
+  },
+  "summary": {
+    "Starting state": "The recommended experiment was v0.4.29-confirmed-legacy-evidence-rc.1. LFM3-1.7B and the official four-language catalog were pinned. The authorized session was four hours with one-time five-minute Teacher review checkpoints.",
+    "Changes detected": "The nine DirtyInput sources still total 3,129,680 article rows. The original nine input fingerprints and catalog workbook contents matched stored versions. The preparation verified 71 unchanged dataset manifests.",
+    "Work performed": "Reviewed and sampled new native Dutch and French groups, authored 228 independent synthetic fixtures across broad roles and focused variants, and preserved disjoint training and check data. Created new run artifacts and source snapshots for exact reproduction. Reviewed the outputs and chose each subsequent hypothesis.",
+    "Experiments executed": "Recorded 72 Teacher decisions and 67 complete measured runs. 2 bounded comparisons retained partial measurements. The first matched prefix produced 113 of 344 pairs in 279.502 seconds. The older large comparison used 1,216.960 seconds. A separate capped comparison completed 78 of 108 pairs in its first interval, followed by the exact 30 remaining original articles.",
+    "Improvements": "Fixed prompt prefix reuse reduced matched native MPS time from 510.842 to 451.249 seconds over 264 cases with identical output and ranking. The scoped compatibility policy improved appropriate review from 6 to 12 of 16 independent controls and retained all positive outputs. One additional exact rating was verified on the 84-article Dutch scope, 14 to 15 of 49. 26 separate actual tool and near-neighbor articles, 23 provisional labels: exact 2 to 13 and wrong 4 to 3. The full five-panel comparison evaluated 90 fresh pairs. Its 24 unrelated family controls retain all outputs and ordered choices. The independent real Dutch and French recheck completed 72 paired articles. Dutch exact 4 to 6 of 18. French exact 5 to 5 of 30.",
+    "Regressions and failed approaches": "Comparative rank fusion and two real LFM3 training experiments did not improve overall exact outcomes on the independent pilot. Rejected broad hardware and tool variants after incorrect optional actuation and zero-measurement results. Preserved a failed source insertion and a bundle test conflict, and verified the corrected packages separately. Corrected the powered-tool grouping with a new manifest while retaining every provisional label and the original receipt.",
+    "Resource usage": "Recorded worker wall time was 8392.748 seconds across all CPU and MPS runs. The highest captured process RSS was 7.449 GB. Two rank-eight LFM3 adapters completed 120 actual optimization updates each on the same 637-record isolated revision. No paired worker exceeded the authorized five-minute window. Artifact verification reconciled all 72 run source sets, 31 package manifests, 9 supplier exports, 6 reference files and 81 dataset manifests.",
+    "Release changes": "Recommended experimental package v0.4.44-verified-tool-function-rc.1. It preserves the fixed nine-source evaluation, including 55 of 173 provisionally eligible exact results. The independently verified predecessor remains available for rollback. Production promotion remains pending. The package record lists 79 passed portable tests and independent offline MPS, CPU and Pi verification. Rebuilt the current and rollback versions with identical inventories and tested both after moving them outside the repository. The scoped relocated CPU check preserved the two exact power branches and the zero-capability review.",
+    "Remaining work": "The broad score and coverage remain below the quality guide. Use the wider remaining incorrect and missing-candidate examples to test improvements that generalize. Verified real Golden records are welcome and are not required for continued development.",
+    "Next steps": "Five-minute checkpoints accelerated narrow diagnostic feedback. Longer measured comparisons sometimes required several intervals. The session established software speed and scoped classification gains, with insufficient evidence that review cadence alone accelerates overall quality improvements."
+  },
+  "release_decision": {
+    "Recommendation": "Recommended experimental package v0.4.44-verified-tool-function-rc.1. It preserves the fixed nine-source evaluation, including 55 of 173 provisionally eligible exact results. The independently verified predecessor remains available for rollback. Production promotion remains pending.",
+    "Stable release": "Pending broad task quality acceptance"
+  },
+  "source_snapshot_manifest": {
+    "path": "experiments/snapshots/teacher-five-minute-20261121/manifest.json",
+    "sha256": "ba67103a398354090630a24948b557e2cb7f43d094671e4196376ddeb7f1faac"
+  },
+  "matched_native_comparison": {
+    "path": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
+    "sha256": "513cb284c9d9da082441cbc3542d6961605e602adeb2500ab2b1fcbae85f0e84"
   }
 }
