@@ -14,6 +14,7 @@ from archive_trial import reader
 from breadth_trial import load_panel
 from catalog_qualifier_guard import CatalogQualifierGuard
 from certified_hardware import CertifiedHardware
+from compatibility_only_review import CompatibilityOnlyReview
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -90,12 +91,15 @@ def main():
     parse = reader(bundle, "qualifier_replay_runtime")
     engine = import_module("qualifier_replay_runtime.classifier").Classifier(bundle, method="lexical-v2")
     policy = spec.get("replay_policy", "qualifiers")
-    if policy not in {"qualifiers", "certification"}:
+    if policy not in {"qualifiers", "certification", "compatibility_only"}:
         raise ValueError("Unknown catalog replay policy")
     certification = policy == "certification"
-    guard = CertifiedHardware(engine.catalog) if certification else CatalogQualifierGuard(engine.catalog)
+    compatibility = policy == "compatibility_only"
+    guards = {"qualifiers": CatalogQualifierGuard, "certification": CertifiedHardware,
+              "compatibility_only": CompatibilityOnlyReview}
+    guard = guards[policy](engine.catalog)
     alternate = "unique_catalog_path" if certification else "compatible_sibling"
-    arms = ("reference", "challenger", alternate)
+    arms = ("reference", "challenger") if compatibility else ("reference", "challenger", alternate)
     current["replay_policy"] = policy
     runs = {run["round"]: run for run in progress["rounds"]}
     complete = True
@@ -131,12 +135,18 @@ def main():
                     issued = verified["prediction"]
                     candidates = verified["candidates"]
                     proposed = None
+                    review_reason = None
                     if certification:
                         if verified["status"] == "needs_review" and len(candidates) >= 2:
                             proposed = guard.choose(product)
                         explicit, conflicts, sibling = {}, {}, None
                         audit["certified_paths"] += proposed is not None
                         audit["certified_paths_already_offered"] += bool(proposed and proposed in candidates)
+                    elif compatibility:
+                        explicit, conflicts, sibling = {}, {}, None
+                        review_reason = guard.choose(product)
+                        audit["compatibility_only"] += review_reason is not None
+                        audit["withheld_existing_issue"] += bool(review_reason and issued)
                     else:
                         explicit, conflicts, sibling = guard.compare(product.evidence, issued, candidates)
                     if ((sibling and (sibling not in candidates or sibling not in engine.catalog.leaves))
@@ -154,12 +164,15 @@ def main():
                         elif conflicts and arm != "reference":
                             leaf = sibling if arm == alternate else None
                             status = "classified" if leaf else "needs_review"
+                        elif compatibility and arm == "challenger" and review_reason and status == "classified":
+                            leaf, status = None, "needs_review"
                         if row.get("validation_status") != "unresolved":
                             outcomes[arm].append((row["expected"], leaf == row["expected"], status, leaf, candidates))
                     output.write(json.dumps({"suite": name, "id": row["id"], "group": row["group"],
                                              "expected": row["expected"], "issued": issued, "status": verified["status"],
                                              "validation_status": verified["validation_status"], "explicit": explicit,
                                              "conflicts": conflicts, "compatible_sibling": sibling,
+                                             **({"review_reason": review_reason} if compatibility else {}),
                                              "certified_path": proposed, "candidates": candidates}) + "\n")
                     cases["paired"] += 1
                 current["panel_scores"][name] = {arm: quality(values) for arm, values in outcomes.items()}

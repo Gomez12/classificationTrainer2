@@ -277,7 +277,9 @@
     "legacy_scope_confirmation": "datasets/checkdata/goldensynthetic/legacy-scope-v1-confirmation.manifest.json",
     "supplier_shaped_novel_families_v2_development": "datasets/checkdata/goldensynthetic/supplier-shaped-novel-families-v2-development.manifest.json",
     "supplier_shaped_novel_families_v2_confirmation": "datasets/checkdata/goldensynthetic/supplier-shaped-novel-families-v2-confirmation.manifest.json",
-    "shortlisted_choice_v3_training": "datasets/syntheticdata/shortlisted-choice-v3-train.manifest.json"
+    "shortlisted_choice_v3_training": "datasets/syntheticdata/shortlisted-choice-v3-train.manifest.json",
+    "certified_hardware_synthetic_confirmation": "datasets/checkdata/goldensynthetic/teacher-certified-hardware-confirmation-v1.manifest.json",
+    "certified_hardware_independent_confirmation": "datasets/checkdata/goldensynthetic/teacher-certified-hardware-independent-v2.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -330,11 +332,11 @@
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json"
   ],
   "known_problems": [
-    "On the current matched nine-source receipt, recommended v0.4.25 is exactly correct on 55 of 173 provisional native labels. There are separately 79 unresolved records and 12 review controls.",
-    "Among the 118 missed provisional native labels, 67 had no exact candidate and 51 had the exact candidate presented.",
-    "Real population accuracy and trustworthy confidence calibration have no verified result. The approximately 90% group-weighted development expansion guide was not reached on broad evaluated scope.",
-    "Source and semantic diagnostic replays require the original private DirtyInput files and recorded local artifacts. Metadata and hashes are versioned.",
-    "The Pi TUI is unavailable in the current execution environment. CLI inference was verified offline."
+    "The recommended v0.4.29-confirmed-legacy-evidence-rc.1 is exactly correct on 55 of 173 provisional wide native labels. This sample includes nine DirtyInput exports.",
+    "Among the newest 28 provisional native misses, 19 did not have the exact classification offered and 9 did.",
+    "Verified native population accuracy and reliable confidence calibration are unavailable. The development expansion guide was not reached on the broad scope.",
+    "Resuming native diagnostics requires original private DirtyInput and local archived normalized snapshots. Versioned metadata records their fingerprints and origins.",
+    "Pi-agent was unavailable for TUI verification in the observed environment."
   ],
   "unfinished_work": [
     "Expand group-disjoint natural training and validation across weak source and language combinations.",
@@ -342,9 +344,9 @@
     "Test the packaged Pi integration in a Pi TUI environment when available."
   ],
   "next_steps": [
-    "Inspect distinct unseen families with both shallow and deep candidate ranks and signed diagnostic rates.",
-    "Build focused training examples from independently authored evidence for confused catalog leaves and ambiguous products.",
-    "Measure native and synthetic results separately. Prefer further scope expansion and reusable evidence over optimizing one narrow category."
+    "Build wider independent training and Golden Synthetic coverage across native groups. Prioritize recurring missing candidates and wrong article roles.",
+    "Use stable fingerprints for exploratory baseline replays and full frozen matched evaluations before promotion.",
+    "Test the packaged Pi integration when a Pi TUI is available."
   ],
   "sessions": [
     {
@@ -526,6 +528,20 @@
       "finished_rounds": 35,
       "complete_comparisons": 33,
       "status": "completed"
+    },
+    {
+      "id": "teacher-ten-hour-20261120",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-ten-hour-20261120.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-ten-hour-20261120.json",
+      "experimental_seconds": 26611.393,
+      "elapsed_seconds": 36015.22,
+      "budget_seconds": 36000,
+      "prepared_at": "2026-11-20T22:00:03.322308+00:00",
+      "finished_at": "2026-11-21T08:00:18.542071+00:00",
+      "finished_rounds": 55,
+      "complete_comparisons": 49,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -616,11 +632,13 @@
     "checkdata/goldensynthetic/legacy-scope-v1-confirmation.manifest.json": "d9dffb2ee25b9239547a0356a2ec624ccecffe08b6f2bf36f5dab28e1583ecc5",
     "checkdata/goldensynthetic/supplier-shaped-novel-families-v2-development.manifest.json": "8e6d716a9788bfa64d37f3c2260d30467a30737c5fd8999afce1f256757971a2",
     "checkdata/goldensynthetic/supplier-shaped-novel-families-v2-confirmation.manifest.json": "9464e88cef8e4ff63c03b43c673d04dd185b59386f9f694c0f6573aeb495b91e",
-    "syntheticdata/shortlisted-choice-v3-train.manifest.json": "d7e3f944cd680699ebb504cdf88c148810092da23cdc51ffcdce43053ac15f24"
+    "syntheticdata/shortlisted-choice-v3-train.manifest.json": "d7e3f944cd680699ebb504cdf88c148810092da23cdc51ffcdce43053ac15f24",
+    "checkdata/goldensynthetic/teacher-certified-hardware-confirmation-v1.manifest.json": "bc60b33f4a8c90e36fef1eeeaf889b9758201f8cbfb3bc7174bd66deaaa13ded",
+    "checkdata/goldensynthetic/teacher-certified-hardware-independent-v2.manifest.json": "18371ccf59b1534c1a6d869addf0aba73a42b2015b398bb1dbe341628b2adcf2"
   },
   "task_history": [],
   "session_summary": {
-    "latest_teacher_review": "teacher-four-hour-20261120",
+    "latest_teacher_review": "teacher-ten-hour-20261120",
     "reference_candidate": "v0.4.25-reproducible-retrieval-rc.1",
     "recommended_experimental_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
     "source_files": 9,
@@ -632,7 +650,7 @@
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-ten-hour-20261120-matched-confirmed-legacy.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-four-hour-20261120/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-ten-hour-20261120/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
       "candidate_correct": 55,
@@ -689,8 +707,21 @@
     "platform_verification": {
       "framework_tests": 5,
       "task_tests": 3,
-      "experimental_bundle_tests": 53,
-      "pi_available": false
+      "experimental_bundle_tests": 57,
+      "pi_available": false,
+      "manifests_verified": {
+        "current_experimental": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2",
+        "previous_experimental": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09"
+      },
+      "standalone_cli_cases": 4,
+      "standalone_cli_statuses": {
+        "classified": 2,
+        "needs_review": 2
+      },
+      "standalone_cli_result_sha256": "85db56aead4f4f5d65c91d151d03991582e6618b404dd2c9ae67224918481bfd",
+      "standalone_cli_reproduced_all": true,
+      "schema_validated": true,
+      "official_paths_validated": true
     },
     "minimum_margin_confirmation": {
       "run": 35,
@@ -742,8 +773,27 @@
     ],
     "shortlist_abstention_comparison": "experiments/evaluations/teacher-ten-hour-20261120-matched-abstention-checkpoints.json",
     "shortlist_abstention_recipe_comparison": "experiments/evaluations/teacher-ten-hour-20261120-matched-582-step-recipes.json",
-    "expanded_dutch_native_review": "experiments/candidates/native/ten-hour-dutch-expanded-group-review-v1.json",
-    "expanded_dutch_native_baseline": "experiments/evaluations/teacher-ten-hour-20261120-expanded-dutch-baseline.json"
+    "expanded_dutch_native_review": "experiments/candidates/native/ten-hour-dutch-expanded-group-review-v2.json",
+    "expanded_dutch_native_baseline": "experiments/evaluations/teacher-ten-hour-20261120-expanded-dutch-baseline-v2.json",
+    "certified_hardware_adjacent_native": "experiments/candidates/native/ten-hour-certified-hardware-adjacent-confirmation-v1.json",
+    "late_native_breadth": {
+      "articles": 48,
+      "groups": 47,
+      "provisional_exact": 40,
+      "catalog_families": 35,
+      "insufficient": 1,
+      "unresolved": 7,
+      "panels": [
+        "experiments/candidates/native/ten-hour-late-english-native-v1.json",
+        "experiments/candidates/native/ten-hour-late-asf-native-v1.json",
+        "experiments/candidates/native/ten-hour-late-bar-native-v1.json",
+        "experiments/candidates/native/ten-hour-late-mascot-native-v1.json"
+      ]
+    },
+    "late_native_breadth_evaluation": "experiments/evaluations/teacher-ten-hour-20261120-late-native-receipt.json",
+    "cadence_comparison": "experiments/evaluations/teacher-ten-hour-20261120-cadence.json",
+    "session_review_interval_seconds": 1800,
+    "one_time_cadence_trial": true
   },
   "pareto_confirmation": [
     {
@@ -1627,7 +1677,67 @@
       "sha256": "0205c931db6b8ce59cff67dcc0b9d1b8c40ddad183aac7f514d63aab9d4e4b7c",
       "source_sampling_run": "teacher-ten-hour-20261120-37",
       "first_evaluation": "teacher-ten-hour-20261120-38",
-      "purpose": "Blinded broad Dutch native research references. Keep out of training."
+      "purpose": "Blinded broad Dutch native research references. Keep out of training.",
+      "superseded_by": "experiments/candidates/native/ten-hour-dutch-expanded-group-review-v2.json"
+    },
+    "ten_hour_dutch_expanded_group_v2": {
+      "reference": "experiments/candidates/native/ten-hour-dutch-expanded-group-review-v2.json",
+      "sha256": "86bf90e619a795f05683da5e6c2c9d93c4252620943789e7ac5dae192d79a9dc",
+      "source_sampling_run": "teacher-ten-hour-20261120-37",
+      "first_evaluation": "teacher-ten-hour-20261120-44",
+      "purpose": "Provisional source labels for development checks. Keep out of training."
+    },
+    "ten_hour_certified_hardware_development_v1": {
+      "reference": "experiments/candidates/native/ten-hour-certified-hardware-development-v1.json",
+      "sha256": "9ce32b3797a94f5f25e2b80bc4db06d63b8c62fdcefa3e2b2669445027ec86c2",
+      "source_sampling_run": "teacher-ten-hour-20261120-43",
+      "first_evaluation": "teacher-ten-hour-20261120-44",
+      "purpose": "Provisional source labels for development checks. Keep out of training."
+    },
+    "ten_hour_certified_hardware_adjacent_v1": {
+      "path": "experiments/candidates/native/ten-hour-certified-hardware-adjacent-confirmation-v1.json",
+      "sha256": "ffaed5b5df7e68757dc9e724da59ada026a87987e05340dc5fd2fdc527686c8b",
+      "purpose": "Provisional native out-of-scope hardware confirmation",
+      "records": 20,
+      "provisional_exact": 16,
+      "unresolved": 4,
+      "groups": 11
+    },
+    "ten_hour_late_english_v1": {
+      "path": "experiments/candidates/native/ten-hour-late-english-native-v1.json",
+      "sha256": "88feb9a1024ec5fbfb4ba5e3ce0225a62c53885e5525f79887317212f98b492a",
+      "purpose": "Frozen provisional real native release continuity",
+      "records": 12,
+      "provisional_exact": 8,
+      "groups": 12,
+      "unresolved": 3
+    },
+    "ten_hour_late_asf_v1": {
+      "path": "experiments/candidates/native/ten-hour-late-asf-native-v1.json",
+      "sha256": "c8ca25011d48a170619d148771da663ba7e6b9804151d3c3f65048867e64fadc",
+      "purpose": "Frozen provisional real native release continuity",
+      "records": 12,
+      "provisional_exact": 10,
+      "groups": 12,
+      "unresolved": 2
+    },
+    "ten_hour_late_bar_v1": {
+      "path": "experiments/candidates/native/ten-hour-late-bar-native-v1.json",
+      "sha256": "c5755e2689c27a364a378e599a6e8c3cfd7e8ebc8c6dc42280322268a77138d4",
+      "purpose": "Frozen provisional real native release continuity",
+      "records": 12,
+      "provisional_exact": 11,
+      "groups": 11,
+      "unresolved": 1
+    },
+    "ten_hour_late_mascot_v1": {
+      "path": "experiments/candidates/native/ten-hour-late-mascot-native-v1.json",
+      "sha256": "2947e7304babf30c28cafc28ffc55505d76a0b685ff4a4f861ecbc27ae4d328e",
+      "purpose": "Frozen provisional real native release continuity",
+      "records": 12,
+      "provisional_exact": 11,
+      "groups": 12,
+      "unresolved": 1
     }
   },
   "common_cohort_benchmarks": {
@@ -1710,16 +1820,5 @@
   "latest_tool_drive_candidate": "v0.4.11-tool-drive-rc.1",
   "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
-  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
-  "active_session": {
-    "id": "teacher-ten-hour-20261120",
-    "mode": "teacher_review",
-    "progress": ".artifacts/teacher-ten-hour-20261120/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-ten-hour-20261120.html",
-    "evaluation": "experiments/evaluations/teacher-ten-hour-20261120.json",
-    "budget_seconds": 36000,
-    "review_interval_seconds": 1800,
-    "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
-    "reviewed_runs": 42
-  }
+  "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1"
 }
