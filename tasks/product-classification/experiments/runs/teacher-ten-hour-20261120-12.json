@@ -1,0 +1,164 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-12",
+  "round": 12,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 1795,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "sample_seed": 2026112118,
+  "hypothesis": "Evidenced catalog label coverage can reserve low shortlist positions without increasing the working option count and can recover exact outcomes across supplier and synthetic records.",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": {
+    "retrieval_mode": "label_coverage_reserve",
+    "semantic_policy": "Unchanged .25 LFM3 prompts and decision thresholds, eight options."
+  },
+  "panels": {
+    "new_dutch_native": {
+      "count": 24,
+      "label": "New blind Dutch source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-dutch-group-review-v1.json",
+        "sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed"
+      }
+    },
+    "new_english_native": {
+      "count": 24,
+      "label": "New blind English source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-english-group-review-v1.json",
+        "sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664"
+      }
+    },
+    "new_french_native": {
+      "count": 24,
+      "label": "New blind French source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-french-group-review-v1.json",
+        "sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8"
+      }
+    },
+    "new_bar_native": {
+      "count": 24,
+      "label": "New blind Bar source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-bar-group-review-v1.json",
+        "sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d"
+      }
+    },
+    "dutch_underrepresented_native": {
+      "count": 36,
+      "label": "Third blinded Dutch table draw in eight underrepresented strata",
+      "native_review": {
+        "file": "dutch-table-underrepresented-review-v1.json",
+        "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+      }
+    },
+    "natural_product_new_development": {
+      "file": "natural-product-evidence-v1-development.jsonl",
+      "count": 28,
+      "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+      "label": "44-family natural product corpus · development split",
+      "split": "Golden Synthetic development"
+    },
+    "natural_product_v2_development": {
+      "file": "natural-product-evidence-v2-development.jsonl",
+      "count": 25,
+      "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+      "label": "New natural cases across 20 unused families and four formats",
+      "split": "Golden Synthetic development"
+    },
+    "natural_development": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Existing natural product development evidence",
+      "split": "Golden Synthetic development"
+    },
+    "french_stratified_native": {
+      "count": 95,
+      "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+      "native_review": {
+        "file": "french-stratified-review-v1.json",
+        "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+      }
+    },
+    "article_role_development": {
+      "file": "catalog-article-role-v2-development.jsonl",
+      "count": 70,
+      "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+      "label": "Article role and nearby catalog alternatives",
+      "split": "Golden Synthetic development"
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "label_coverage_reserve"
+    }
+  },
+  "recorded_reference": {
+    "round": 9,
+    "arm": "reference"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "97a80cfd6c359a90b4ebf9e39a06f2524ea3000faadeaf138af7031bb4f045f5",
+    "tools/breadth_trial.py": "a7b66eb1f6b9a9caae3996086cd3bc637e17e6b64c0ec332fa088889ffc3156c",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/long_trial.py": "7d08c235636b5cb8544acef463128d552561a25433d3e15bcdb9a3f48bd5896d",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/title_retrieval.py": "dc04a97033106161f0e421c1988c44bb290ce512bfe15f6ac80e5094038cbf86",
+    "tools/label_coverage_search.py": "2e084b5111e52d0cc4c057aed05b31723730c82cd268018f043a63bb19f3050e",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/article_series_policy.py": "cd64f16ab239fb43c53a9d5901dd723b6f8beeed6c1c1d8e239f73fc48e371fd",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/xml_context_search.py": "9756689ffae0684b23b11f44b967c5ecd2a38205f3462cdec245a0515d02a139",
+    "tools/xml_context_evidence.py": "e90be9b7fd2c054a15fcd3b283c649524c3c6e0595dcb44b2fa344d07bb4bfc9",
+    "tools/sibling_evidence_search.py": "f43392358cc0e19e5f94212cf2ed3005fb4b200d1a91b0c85694f3c82c4fac2c"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-ten-hour-20261120/spec-12.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1418330.671828333"
+  ],
+  "session_id": "teacher-ten-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 36000,
+  "authorized_budget_seconds": 36000,
+  "run_limit_seconds": 1795,
+  "started_at": "2026-11-21T00:36:14.061377+00:00",
+  "status": "completed",
+  "elapsed_seconds": 842.802,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T01:06:09.056173+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T00:50:16.929314+00:00"
+}

@@ -1,0 +1,154 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-13",
+  "round": 13,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "sample_seed": 2026112118,
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "panels": {
+    "new_dutch_native": {
+      "count": 24,
+      "label": "New blind Dutch source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-dutch-group-review-v1.json",
+        "sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed"
+      }
+    },
+    "new_english_native": {
+      "count": 24,
+      "label": "New blind English source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-english-group-review-v1.json",
+        "sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664"
+      }
+    },
+    "new_french_native": {
+      "count": 24,
+      "label": "New blind French source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-french-group-review-v1.json",
+        "sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8"
+      }
+    },
+    "new_bar_native": {
+      "count": 24,
+      "label": "New blind Bar source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-bar-group-review-v1.json",
+        "sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d"
+      }
+    },
+    "dutch_underrepresented_native": {
+      "count": 36,
+      "label": "Third blinded Dutch table draw in eight underrepresented strata",
+      "native_review": {
+        "file": "dutch-table-underrepresented-review-v1.json",
+        "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+      }
+    },
+    "natural_product_new_development": {
+      "file": "natural-product-evidence-v1-development.jsonl",
+      "count": 28,
+      "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+      "label": "44-family natural product corpus · development split",
+      "split": "Golden Synthetic development"
+    },
+    "natural_product_v2_development": {
+      "file": "natural-product-evidence-v2-development.jsonl",
+      "count": 25,
+      "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+      "label": "New natural cases across 20 unused families and four formats",
+      "split": "Golden Synthetic development"
+    },
+    "natural_development": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Existing natural product development evidence",
+      "split": "Golden Synthetic development"
+    },
+    "french_stratified_native": {
+      "count": 95,
+      "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+      "native_review": {
+        "file": "french-stratified-review-v1.json",
+        "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+      }
+    },
+    "article_role_development": {
+      "file": "catalog-article-role-v2-development.jsonl",
+      "count": 70,
+      "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+      "label": "Article role and nearby catalog alternatives",
+      "split": "Golden Synthetic development"
+    }
+  },
+  "worker": "decision_route_trial.py",
+  "max_run_seconds": 300,
+  "hypothesis": "Tracing the original pre-model decision routes identifies narrow deterministic labels that conflict with stronger article-specific evidence.",
+  "challenger": {
+    "change": "No model calls. Attribute direct labels and review guards, paired to existing predictions."
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "recorded_reference": {
+    "round": 12,
+    "arm": "reference",
+    "device": "mps"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "d0360c73866ca6f2ac0bc68b5cf5138fef5f43acc3d0f80797e5c26991be9077",
+    "tools/decision_route_trial.py": "a3d1de72bcb092c441c721cf07a8e0d2e8f211231df625229097f5aa7fffc9f9",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/breadth_trial.py": "a7b66eb1f6b9a9caae3996086cd3bc637e17e6b64c0ec332fa088889ffc3156c",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/long_trial.py": "431b3dcc14f24df6e6e817bf4157be99b3542e75c8b5ccf0e681624ac8c5b5f9",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7",
+    "tools/xml_context_search.py": "9756689ffae0684b23b11f44b967c5ecd2a38205f3462cdec245a0515d02a139"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/decision_route_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-ten-hour-20261120/spec-13.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1417829.8049265"
+  ],
+  "session_id": "teacher-ten-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 36000,
+  "authorized_budget_seconds": 36000,
+  "run_limit_seconds": 300,
+  "started_at": "2026-11-21T00:52:48.248361+00:00",
+  "status": "completed",
+  "elapsed_seconds": 5.694,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T00:57:48.242896+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T00:52:53.957887+00:00"
+}

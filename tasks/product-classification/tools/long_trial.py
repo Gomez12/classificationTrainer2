@@ -388,6 +388,14 @@ def page(report, session, active=None):
             [(panel, stage.replace("_", " "), *(depths.get(depth, 0) for depth in ("8", "12", "24", "48", "beyond_48")))
              for panel, paths in decision_gaps.items() for stage, depths in paths.items()],
         ) + "<p>Depth comes from the unchanged raw retrieval policy. The decision path comes from the recorded end-to-end output.</p>"))
+    routes = next((item["decision_routes"] for item in reversed(rounds) if item.get("decision_routes")), None)
+    if routes:
+        sections.append(("Deterministic decision route audit", table(
+            ("Panel", "Decision route", "Observed", "Exact / eligible", "Wrong labels", "True option in raw top eight on misses"),
+            [(panel, name.replace("_", " "), counts["cases"], f"{counts['correct']} / {counts['eligible']}",
+              counts["wrong_issued"], counts.get("miss_with_expected_in_raw_top8", "—"))
+             for panel, items in routes.items() for name, counts in items.items()],
+        ) + "<p>Outcome counts come from archived predictions. Route tracing uses no new semantic decisions.</p>"))
     support = next((item for item in reversed(rounds) if item.get("support_scores")), None)
     if support:
         rows = []
