@@ -1,0 +1,49 @@
+{
+  "session": "teacher-two-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-two-minute-20261121-84",
+  "round": 84,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "max_run_seconds": 115,
+  "worker": "train_adapter_trial.py",
+  "sample_seed": 2026112284,
+  "challenger": {
+    "id": "lfm3-v6-choice-lora-lower-rate",
+    "changes": "Train the 42-update v6 control with the pinned previous rate."
+  },
+  "training": {
+    "dataset": "shortlisted-choice-v6-train.jsonl",
+    "sha256": "5ef0db0e996c7a2dd00edcab9ef4bd7979414719263060e6b4188b5288260bb4",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_machine",
+    "steps": 42,
+    "seed": 2026112284,
+    "learning_rate": 2e-05,
+    "natural_every": 3
+  },
+  "hypothesis": "A newly trained low-rate control isolates a future learning-rate effect on the same disjoint corpus.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "611a9506e70f7ec4723435e7e53a10be7271009cce729b3eeb4a3f9564761906",
+    "tools/train_adapter_trial.py": "47183e998d57d3f0b603ad4bd1ac759a4ce474cf6803149fda39aab568e09ad6",
+    "tools/train.py": "6da2405c1d860b1045780f2f48e973e794db9495d985132f69a75a6dc91839e8",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "ec71e7990779fec44f5e279870fc65074a8daeb474b412a6400de64e6691aa74"
+  }
+}

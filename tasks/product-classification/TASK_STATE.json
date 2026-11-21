@@ -295,7 +295,8 @@
     "shortlisted_choice_v5_train": "datasets/syntheticdata/shortlisted-choice-v5-train.manifest.json",
     "corroborated_role_confirmation": "datasets/checkdata/goldensynthetic/corroborated-role-confirmation-v1.manifest.json",
     "corroborated_role_boundaries": "datasets/checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json",
-    "declared_interface_boundaries": "datasets/checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json"
+    "declared_interface_boundaries": "datasets/checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json",
+    "shortlisted_choice_v6_training": "datasets/syntheticdata/shortlisted-choice-v6-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -320,7 +321,9 @@
     "experiments/artifacts/lora-shortlisted-choice-v4-cross-entropy-step120/manifest.json",
     "experiments/artifacts/lora-shortlisted-choice-v4-target-gap-step120/manifest.json",
     "experiments/artifacts/v5-role-lora-step-042/manifest.json",
-    "experiments/artifacts/v5-role-lora-step-084/manifest.json"
+    "experiments/artifacts/v5-role-lora-step-084/manifest.json",
+    "experiments/artifacts/v6-choice-lora-lower-rate-step-042/manifest.json",
+    "experiments/artifacts/v6-choice-lora-higher-rate-step-042/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -683,7 +686,8 @@
     "syntheticdata/shortlisted-choice-v5-train.manifest.json": "c21f360ac1a10f25dfea15b03f9c8e18f07b0b1d88c6c68d4909ef9b5dd560d4",
     "checkdata/goldensynthetic/corroborated-role-confirmation-v1.manifest.json": "c95f0b037e25e31ec7259e7ccc149e54f748657fb7b94f992c3d56c0667f8fcc",
     "checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json": "1eca4699c70c8ece1b01d51bfedc2d7775905ed3f45a2d341d7cb161318e4b10",
-    "checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json": "8192bfc58326300e885b439965a2e4a9359ff4a07ccf0c3198778e3fc4818a6e"
+    "checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json": "8192bfc58326300e885b439965a2e4a9359ff4a07ccf0c3198778e3fc4818a6e",
+    "syntheticdata/shortlisted-choice-v6-train.manifest.json": "1f285cf7e436ea7e1ad055eda72a392e73d55089fcae9fb4df61b5153f30ec66"
   },
   "task_history": [],
   "session_summary": {
@@ -2230,6 +2234,17 @@
       "insufficient": 1,
       "new_catalog_families": 1,
       "purpose": "Title-scoped real near-variant evidence for reference and thread-interface boundaries"
+    },
+    "two_minute_dutch_lock_role_v1": {
+      "path": "experiments/candidates/native/two-minute-lock-role-native-v1.json",
+      "sha256": "df83ef2fa0c7eb7ec130612b8571b801fad71d5376e0fa502057f4d8880ddafb",
+      "records": 24,
+      "groups": 21,
+      "provisional_exact": 19,
+      "unresolved": 4,
+      "insufficient": 1,
+      "new_catalog_families": 1,
+      "purpose": "Blind actual lock and exterior surface roles, rating subtype and compatible parts"
     }
   },
   "common_cohort_benchmarks": {
@@ -2322,6 +2337,6 @@
     "budget_seconds": 14400,
     "review_interval_seconds": 120,
     "scheduled_end": "2026-11-21T18:51:06.570383+00:00",
-    "reviewed_runs": 81
+    "reviewed_runs": 91
   }
 }

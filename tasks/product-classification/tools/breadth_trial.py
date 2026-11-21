@@ -19,6 +19,7 @@ from catalog_alias_options import CatalogAliasOptions
 from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
 from component_scoped_search import ComponentScopedSearch
 from weighted_article_search import WEIGHTED_ARTICLE_MODES, WeightedArticleSearch
+from mortise_lock_search import MORTISE_LOCK_MODE, MortiseLockSearch
 from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
@@ -179,7 +180,7 @@ def predict(classifier, product, direct):
         original = classifier.series_search
         deployed_search = search
         if isinstance(search, (ArticleKindReserve, CatalogAliasSearch, ComponentScopedSearch, DeclaredMaterialSearch,
-                               FamilyDiversitySearch, WeightedArticleSearch)):
+                               FamilyDiversitySearch, MortiseLockSearch, WeightedArticleSearch)):
             # Preserve the sealed classifier's native recovery type and evidence checks.
             sealed_classifier = import_module(type(classifier).__module__)
             deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
@@ -365,6 +366,9 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("retrieval_mode") in WEIGHTED_ARTICLE_MODES:
         required.update(("tools/weighted_article_search.py", "tools/article_field_retrieval.py",
                          "tools/machine_function_search.py", "tools/product_names.py"))
+    if policy.get("retrieval_mode") == MORTISE_LOCK_MODE:
+        required.update(("tools/mortise_lock_search.py", "tools/machine_function_search.py",
+                         "tools/certified_hardware.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") == "weighted_included_components":
         required.update(("tools/component_scoped_search.py", "tools/weighted_article_search.py",
                          "tools/article_field_retrieval.py", "tools/machine_function_search.py", "tools/product_names.py"))

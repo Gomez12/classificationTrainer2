@@ -30,13 +30,24 @@ RECIPE_METHODS = ("reference", "original_recipe", "withheld_recipe")
 def matched_recipes(spec, session):
     requested = spec["recipe_training_runs"]
     checkpoints = spec["checkpoints"]
-    variants = RECIPE_METHODS[1:]
+    by_rate = spec.get("compare_learning_rate", False)
+    variants = ("lower_rate", "higher_rate") if by_rate else RECIPE_METHODS[1:]
     if set(requested) != set(variants) or set(checkpoints) != set(variants) or len(set(requested.values())) != 2:
         raise ValueError("Compare the two registered training recipes")
     if len({checkpoints[name]["steps"] for name in variants}) != 1:
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
+    if by_rate:
+        settings = []
+        for name in variants:
+            config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
+            settings.append(read_json(config)["training"])
+        lower, higher = settings
+        if (lower["learning_rate"] >= higher["learning_rate"]
+                or {**lower, "learning_rate": higher["learning_rate"]} != higher
+                or len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1):
+            raise ValueError("The learning-rate comparison requires otherwise identical training recipes")
     for method in variants:
         run = by_run[requested[method]]
         descriptor = checkpoints[method]
@@ -49,7 +60,7 @@ def matched_recipes(spec, session):
                 or directory.parent != (ROOT / final["path"]).resolve().parent):
             raise ValueError("An adapter does not belong to its reviewed source training run")
         directories[method] = directory
-    return RECIPE_METHODS, checkpoints, directories
+    return ("reference", *variants), checkpoints, directories
 
 
 def matched_checkpoints(spec, session):
@@ -129,6 +140,8 @@ def main():
     first, second = methods[1:]
     model.model = load_adapter(ROOT, model.model, checkpoints[first], first)
     model.model.load_adapter(directories[second], second, local_files_only=True, is_trainable=False)
+    # Model states must never reuse a prefix calculated with different adapter weights.
+    classifier.adapter = directories[first]
     current.update(device=model.device, standalone_bundle={"release_id": manifest["release_id"],
                    "path": bundle.relative_to(ROOT).as_posix(), "manifest_sha256": checksum})
 
@@ -143,6 +156,7 @@ def main():
             "evidence_kind": "native provisional" if "native_review" in panel else "Golden Synthetic development",
             "groups": len({row["group"] for row in rows}),
             "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
+            "branches": len({row["expected"].split("/", 1)[0] for row in rows if row["expected"]}),
             "unresolved": sum(row.get("validation_status") == "unresolved" for row in rows)}
         work.append([(name, row, products[row["id"]]) for row in rows])
 

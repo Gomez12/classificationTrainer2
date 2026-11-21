@@ -12,6 +12,7 @@ from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from component_scoped_search import COMPONENT_SCOPE_MODE, ComponentScopedSearch
 from cross_field_catalog import CrossFieldCatalog
 from declared_material_search import MATERIAL_ROLE_MODES, DeclaredMaterialSearch
+from department_reserve_search import DEPARTMENT_RESERVE_MODE, DepartmentReserveSearch
 from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
 from field_agreement_reserve import FIELD_AGREEMENT_MODE, FieldAgreementReserve
 from family_diversity_search import FAMILY_DIVERSITY_SLOTS, FamilyDiversitySearch
@@ -23,6 +24,7 @@ from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
 from packed_article_search import PACKED_ARTICLE_MODE, PackedArticleSearch
 from machine_function_search import MACHINE_FUNCTION_MODE, MachineFunctionSearch
+from mortise_lock_search import MORTISE_LOCK_MODE, MortiseLockSearch
 from localized_role_reserve import LOCALIZED_ROLE_MODES, LocalizedRoleReserve
 from multilingual_exact_search import MULTILINGUAL_EXACT_MODES, MultilingualExactSearch
 from powered_catalog import PoweredCatalogSearch
@@ -129,6 +131,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return CatalogIdentityReserve(catalog, lexical, mode)
     if mode in CATALOG_FAMILY_MODES:
         return CatalogFamilyRetrieval(catalog, lexical, mode)
+    if mode == DEPARTMENT_RESERVE_MODE:
+        return DepartmentReserveSearch(catalog, lexical)
     if mode in LABEL_COVERAGE_MODES:
         return LabelCoverageSearch(catalog, lexical, mode)
     if mode in LEGACY_ARTICLE_MODES:
@@ -172,6 +176,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return WeightedArticleSearch(catalog, lexical, mode)
     if mode == MACHINE_FUNCTION_MODE:
         return MachineFunctionSearch(catalog, lexical)
+    if mode == MORTISE_LOCK_MODE:
+        return MortiseLockSearch(catalog, lexical)
     if mode in {"powered_catalog", "powered_catalog_aliases"}:
         return PoweredCatalogSearch(catalog, lexical, include_aliases=mode == "powered_catalog_aliases")
     if mode == "technical":
