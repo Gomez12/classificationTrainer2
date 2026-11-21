@@ -55,7 +55,7 @@ def main():
     wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=run_limit))
     write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
     worker = config.get("worker", "long_trial.py")
-    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py",
+    if worker not in {"long_trial.py", "streaming_trial.py", "train_adapter_trial.py", "adapter_checkpoint_trial.py",
                       "native_coverage_trial.py", "archive_trial.py", "breadth_trial.py",
                       "native_ingestion_trial.py", "integrated_trial.py", "retrieval_trial.py", "batch_trial.py",
                       "machine_bundle_trial.py", "resolver_profile_trial.py", "archive_group_trial.py",

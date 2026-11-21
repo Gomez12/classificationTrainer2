@@ -6,8 +6,8 @@
   "started_at": "2026-11-20T22:00:03.322308+00:00",
   "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the disjoint larger curriculum and selected a 960-update training experiment",
-  "updated_at": "2026-11-20T23:39:54.191101+00:00",
+  "phase": "Teacher verified the quarter-hour and final training checkpoints",
+  "updated_at": "2026-11-21T00:12:32.241394+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2474,6 +2474,65 @@
           "The new versioned corpus contains original supplier-like formats in all four locales with known-label groups excluded."
         ],
         "next_experiment": "Train the same final attention layer with LoRA rank 8, the pinned unmodified starting model, the exact deployed shortlist recipe and the new audited data. Give natural prose one of every four optimizer updates. Record checkpoints throughout and compare an early and late checkpoint separately after inspecting observed training."
+      }
+    },
+    {
+      "round": 8,
+      "hypothesis": "A wider curriculum with near-neighbor negatives and additional training exposure improves exact candidate discrimination over the previous 120-update adaptation.",
+      "status": "partial",
+      "started_at": "2026-11-20T23:40:04.276031+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-21T00:09:50.666187+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 960,
+        "completed": 936,
+        "first_loss": 0.07477539777755737,
+        "last_loss": 2.4380640983581543,
+        "records": 641,
+        "parameters": 53248,
+        "targets": {
+          "supported": 750,
+          "authored": 234,
+          "insufficient": 186
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-ten-hour-20261120/adapter-08/step-936",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "a312e32c8681a0bdb6e6951fb77363cb00cfa879e0bc22f9ef2f24735cabcfe1"
+        },
+        "dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
+        "steps": 936
+      },
+      "finished_at": "2026-11-21T00:09:50.666165+00:00",
+      "peak_process_rss_bytes": 2351808512,
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "adaptation": "LoRA rank 8 on the final-layer q/v projections, with more independent hard groups and authored-text weighting."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1786.513,
+      "journal_status": "completed",
+      "decision": "Retain both checkpoints for a matched development comparison.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T00:10:35.563081+00:00",
+        "assessment": "The authorized worker saved step 936 of 960 in 1,786.513 seconds on MPS, with 2.352 GB peak process RSS. The observed previous interval had 585 updates in 898.731 seconds, with step 582 already saved and verified. Continuing added 351 actual updates and exposed 136 additional distinct training records (505 to 641). All four LoRA tensors are finite, have the expected dimensions and changed between the two checkpoints. Weight fit does not establish unseen classification quality.",
+        "examples": [
+          "During the first 582 updates, review-control loss averaged 4.289 on catalog-derived examples and 4.238 on authored examples. After that it averaged 5.311 and 5.593 respectively, on a different mix and with shuffled candidate order. Positive catalog-derived loss averaged 0.434 then 0.295.",
+          "The highest-loss examples include an unnamed replacement compatible with a ratcheting wrench, a broom handle with contradictory wood species and an incomplete hammer order row whose photograph depicts a different article. All three require abstention on the evidence supplied.",
+          "The two checkpoints are below the requested 960-step ceiling but represent the same immutable initial model, training dataset, seed, prompts, and retrieval policy. The last completed checkpoint is a technically valid evaluation target."
+        ],
+        "next_experiment": "Compare the unchanged base, the actual old-interval checkpoint and the final checkpoint within a single shared .25 runtime on identical unseen product groups. Count exact results, wrong issued labels and appropriate reviews separately. Reuse only fingerprint-identical previous base predictions. Keep the frozen final confirmation separate."
       }
     }
   ],

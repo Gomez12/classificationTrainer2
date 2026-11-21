@@ -1,0 +1,183 @@
+"""Compare two checkpoints from one training trajectory on identical unseen articles."""
+
+import argparse
+from collections import Counter, defaultdict
+from contextlib import nullcontext
+from datetime import datetime, timedelta, timezone
+from importlib import import_module
+from itertools import zip_longest
+import json
+from pathlib import Path
+from resource import RUSAGE_SELF, getrusage
+from statistics import fmean, median
+import sys
+from time import monotonic
+
+from adapter_trials import load_adapter, verified_adapter_directory
+from archive_trial import reader
+from breadth_trial import load_panel, recorded_predictions
+from framework.experiments.runner import now
+from framework.methodology.state import digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
+from long_trial import ROOT, TASK, page
+from title_trial import predicted, quality
+
+
+METHODS = ("reference", "quarter_hour", "final_checkpoint")
+
+
+def matched_checkpoints(spec, session):
+    checkpoints = spec["checkpoints"]
+    training = next(row for row in session["rounds"] if row["round"] == spec["training_run"])
+    early, final = (checkpoints[name] for name in METHODS[1:])
+    if (not training.get("teacher_review") or training["adapter"] != final
+            or training["reference"] != spec["reference"]
+            or early["dataset_sha256"] != final["dataset_sha256"]
+            or not 0 < early["steps"] < final["steps"]):
+        raise ValueError("Both measured checkpoints must belong to the reviewed training run")
+    early_path = verified_adapter_directory(ROOT, early)
+    final_path = verified_adapter_directory(ROOT, final)
+    if early_path.parent != final_path.parent or early_path.name != f"step-{early['steps']:03}":
+        raise ValueError("The earlier checkpoint must be a step on the final checkpoint trajectory")
+    return checkpoints, final_path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    folder = args.spec.parent
+    number = spec["round"]
+    session = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
+    checkpoints, final_path = matched_checkpoints(spec, session)
+    current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running", "started_at": now(),
+               "metrics": {}, "panels": {}, "checkpoints": checkpoints}
+    observations = defaultdict(lambda: defaultdict(list))
+    groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    durations = defaultdict(lambda: defaultdict(list))
+    calls = defaultdict(Counter)
+    replays = defaultdict(Counter)
+    last = 0.0
+
+    def publish(phase, force=False):
+        nonlocal last
+        if not force and monotonic() - last < 10:
+            return
+        last = monotonic()
+        scores = {}
+        for panel in current["panels"]:
+            scores[panel] = {}
+            for method in METHODS:
+                counts = quality(observations[panel][method])
+                measured_groups = groups[panel][method].values()
+                timings = durations[panel][method]
+                scores[panel][method] = {
+                    **counts,
+                    "wrong_eligible": counts.get("eligible_classified", 0) - counts.get("correct", 0),
+                    "group_weighted_exact": fmean(fmean(values) for values in measured_groups) if measured_groups else None,
+                    "median_latency_seconds": median(timings) if timings else None,
+                    "semantic_inferences": calls[panel][method], "reused_predictions": replays[panel][method],
+                }
+        current.update(phase=phase, updated_at=now(), checkpoint_scores=scores,
+                       peak_process_rss_bytes=getrusage(RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024))
+        write_json(folder / f"result-{number:02}.json", current)
+        page(report, session, current)
+
+    publish("Loading the original LFM3 model and both verified checkpoints", True)
+    bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+    manifest = verify(bundle)
+    checksum = digest(bundle / "manifest.json")
+    if checksum != spec["reference"]["manifest_sha256"]:
+        raise ValueError("The standalone classifier differs from the training and baseline runtime")
+    parse = reader(bundle, "checkpoint_trial_runtime")
+    classifier = import_module("checkpoint_trial_runtime.classifier").Classifier(bundle, args.model_dir)
+    classifier.warm()
+    model = classifier.model
+    model.model = load_adapter(ROOT, model.model, checkpoints["quarter_hour"], "quarter_hour")
+    model.model.load_adapter(final_path, "final_checkpoint", local_files_only=True, is_trainable=False)
+    current.update(device=model.device, standalone_bundle={"release_id": manifest["release_id"],
+                   "path": bundle.relative_to(ROOT).as_posix(), "manifest_sha256": checksum})
+
+    cached = recorded_predictions(spec, checksum, model.device)
+    work = []
+    for name, panel in spec["panels"].items():
+        rows, products = load_panel(panel, spec["sample_seed"], parse, classifier, manifest, folder)
+        if len(rows) != panel["count"]:
+            raise ValueError("The evaluation panel is smaller than predeclared")
+        current["panels"][name] = {"target": len(rows), "paired": 0, "label": panel["label"],
+            "dataset_sha256": panel.get("native_review", panel)["sha256"],
+            "evidence_kind": "native provisional" if "native_review" in panel else "Golden Synthetic development",
+            "groups": len({row["group"] for row in rows}),
+            "families": len({row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}),
+            "unresolved": sum(row.get("validation_status") == "unresolved" for row in rows)}
+        work.append([(name, row, products[row["id"]]) for row in rows])
+
+    complete = True
+    with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
+        for block in zip_longest(*work):
+            if not complete:
+                break
+            for item in filter(None, block):
+                if (monotonic() >= args.deadline - 17
+                        or datetime.now(timezone.utc) >= wall_deadline - timedelta(seconds=17)):
+                    complete = False
+                    break
+                panel, row, product = item
+                expected = row["expected"]
+                if expected and (expected not in classifier.catalog.nodes or expected.count("/") != 3):
+                    raise ValueError("An expected label falls outside the pinned catalog")
+                saved = cached.get(panel, {}).get(row["id"])
+                observed = []
+                for method in METHODS:
+                    if method == "reference" and saved:
+                        if (saved["expected"], saved["group"]) != (expected, row["group"]):
+                            raise ValueError("The recorded label or group differs from the selected example")
+                        status, leaf, candidates = saved["status"], saved["prediction"], saved["candidates"]
+                        seconds = model_seconds = reason = None
+                        margin = saved.get("margin")
+                        replays[panel][method] += 1
+                    else:
+                        context = model.model.disable_adapter() if method == "reference" else nullcontext()
+                        if method != "reference":
+                            model.model.set_adapter(method, inference_mode=True)
+                        with context:
+                            result, info = classifier.classify(product)
+                        if (result["ProductId"], result["Source"]["Locator"]) != (product.product_id, product.location):
+                            raise ValueError("The classifier changed the input product identity or locator")
+                        status, leaf = predicted(result)
+                        candidates, seconds = info["candidates"], info["seconds"]
+                        model_seconds, margin = info["model_seconds"], info["margin"]
+                        reason = result["Classification"][0]["Reason"]
+                        durations[panel][method].append(seconds)
+                        calls[panel][method] += model_seconds is not None
+                    if leaf and (leaf not in classifier.catalog.nodes or leaf not in candidates):
+                        raise ValueError("A model selected an invalid or unoffered classification")
+                    if observed and candidates != observed[0]["candidates"]:
+                        raise ValueError("A checkpoint changed the fixed candidate list")
+                    if row.get("validation_status") != "unresolved":
+                        observations[panel][method].append((expected, leaf == expected, status, leaf, candidates))
+                        if expected:
+                            groups[panel][method][row["group"]].append(leaf == expected)
+                    observed.append({"suite": panel, "id": row["id"], "group": row["group"], "method": method,
+                                     "expected": expected, "prediction": leaf, "status": status,
+                                     "candidates": candidates, "latency_seconds": seconds, "model_seconds": model_seconds,
+                                     "margin": margin, "reason": reason, "language": product.language,
+                                     "validation_status": row.get("validation_status"),
+                                     "recorded_reference": bool(method == "reference" and saved)})
+                for observation in observed:
+                    output.write(json.dumps(observation, ensure_ascii=False) + "\n")
+                current["panels"][panel]["paired"] += 1
+            output.flush()
+            completed = sum(panel["paired"] for panel in current["panels"].values())
+            publish(f"Comparing the same {completed}/{sum(map(len, work))} articles across three model states")
+    current.update(status="measured" if complete else "partial", finished_at=now())
+    publish("Saved matched base, quarter-hour, and final-checkpoint outputs", True)
+
+
+if __name__ == "__main__":
+    main()

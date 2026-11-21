@@ -289,7 +289,9 @@
     "experiments/artifacts/lora-candidate-entailment-v1-step384/manifest.json",
     "experiments/artifacts/lora-catalog-embedding-v1-step192/manifest.json",
     "experiments/artifacts/lora-article-role-curriculum-v1-step192/manifest.json",
-    "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json"
+    "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
+    "experiments/artifacts/lora-shortlisted-choice-v2-step582/manifest.json",
+    "experiments/artifacts/lora-shortlisted-choice-v2-step936/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -1573,19 +1575,21 @@
     }
   },
   "latest_training": {
-    "session": "teacher-four-hour-20261120",
-    "run": 14,
-    "status": "measured",
-    "checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
-    "checkpoint_sha256": "9a99202429136c280c5b6873a9bd9da8a4be06b84bf889fce0c009cf47853b3f",
-    "progress": "experiments/artifacts/lora-shortlisted-choice-v1-step120/progress.json",
+    "session": "teacher-ten-hour-20261120",
+    "run": 8,
+    "status": "partial",
+    "checkpoint": "experiments/artifacts/lora-shortlisted-choice-v2-step936/manifest.json",
+    "checkpoint_sha256": "2bbc718fb696e3d68aeea02ffa98e9c8bc220897f3aedb75e603fa35cde65c73",
+    "earlier_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v2-step582/manifest.json",
+    "earlier_checkpoint_sha256": "700610f6a6234b70d2ae2e02f23f295431bf402bdc165292f2d8a6656bf9f9df",
+    "progress": "experiments/artifacts/lora-shortlisted-choice-v2-step936/progress.json",
     "device": "mps",
-    "steps": 120,
-    "training_dataset_sha256": "df62d2912e13e0e8146b5b4ff801e484643f5df54d38297abfb47712af8a1513",
+    "steps": 936,
+    "training_dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
     "objective": "candidate_choice",
-    "runtime_seconds": 168.779,
-    "outcome": "Retained for research. The matched comparison added one correct and three incorrect classifications.",
-    "evaluation_run": "teacher-four-hour-20261120-15"
+    "runtime_seconds": 1786.513,
+    "outcome": "Saved both the actual quarter-hour and final checkpoints. Matched development comparison running.",
+    "evaluation_run": "teacher-ten-hour-20261120-09"
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -1638,6 +1642,6 @@
     "budget_seconds": 36000,
     "review_interval_seconds": 1800,
     "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
-    "reviewed_runs": 7
+    "reviewed_runs": 8
   }
 }

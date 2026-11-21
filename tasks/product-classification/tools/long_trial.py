@@ -365,6 +365,22 @@ def page(report, session, active=None):
             ("Trainable parameters", f"{values['parameters']:,}"),
             ("First and latest observed losses", f"{values['first_loss']:.3f} → {values['last_loss']:.3f}"),
         ]) + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
+    checkpoints = next((item for item in reversed(rounds) if item.get("checkpoint_scores")), None)
+    if checkpoints:
+        rows = []
+        for name, variants in checkpoints["checkpoint_scores"].items():
+            panel = checkpoints["panels"][name]
+            for variant, scores in variants.items():
+                rows.append((panel["label"], variant.replace("_", " "),
+                             f"{panel['paired']} / {panel['target']}",
+                             f"{scores.get('correct', 0)} / {scores.get('eligible', 0)}",
+                             scores.get("wrong_eligible", 0),
+                             f"{scores.get('appropriate_abstentions', 0)} / {scores.get('ambiguous', 0)}",
+                             scores["semantic_inferences"], scores["reused_predictions"]))
+        sections.append(("Matched training checkpoints", table(
+            ("Panel", "Model", "Matched records", "Exact / eligible", "Wrong eligible labels",
+             "Appropriate abstention", "New inferences", "Reused predictions"), rows,
+        ) + "<p>Unresolved native records contribute to throughput but are excluded from correctness measures.</p>"))
     support = next((item for item in reversed(rounds) if item.get("support_scores")), None)
     if support:
         rows = []
