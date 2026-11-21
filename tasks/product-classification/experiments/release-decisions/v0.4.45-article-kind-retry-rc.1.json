@@ -1,0 +1,50 @@
+{
+  "release_id": "v0.4.45-article-kind-retry-rc.1",
+  "status": "rejected",
+  "approved": false,
+  "production_approved": false,
+  "recommended_experimental": false,
+  "session": "teacher-two-minute-20261121",
+  "runs": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "compared_to": "v0.4.44-verified-tool-function-rc.1",
+  "manifest": "experiments/candidates/article-kind/v0.4.45-article-kind-retry-rc.1.manifest.json",
+  "manifest_sha256": "faa2d5255602de36f3a983537e897a1cac3d3b0fe57c3ba964319f5d00ef2754",
+  "evaluation": "experiments/evaluations/teacher-two-minute-20261121.json",
+  "recovery": "Rebuild with tools/build_article_kind_candidate.py from the verified parent and the reviewed session archive.",
+  "observations": {
+    "dutch_development": {
+      "records": 62,
+      "eligible": 39,
+      "exact_reference": 16,
+      "exact_challenger": 18,
+      "wrong_reference": 6,
+      "wrong_challenger": 6
+    },
+    "frozen_synthetic": {
+      "records": 15,
+      "eligible": 12,
+      "unchanged_payloads_excluding_release_id": 15,
+      "exact_each": 4,
+      "appropriate_reviews_each": 3
+    },
+    "fixed_native_scope": {
+      "records": 264,
+      "source_exports": 9,
+      "previous_eligible": 173,
+      "previous_exact": 55,
+      "reachable_retries": 7,
+      "fresh_mixed_replays_with_controls": 22,
+      "wrong_new_issues": 4,
+      "new_exact": 0,
+      "new_issues_without_ground_truth": 3
+    }
+  },
+  "assessment": "The Dutch development gains do not meet the release gate. Every reachable broad-cohort retry accepted its new nomination. Four contradicted provisional exact labels. Three lack a verified label. The prior recommended release remains v0.4.44."
+}

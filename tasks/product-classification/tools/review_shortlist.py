@@ -209,9 +209,9 @@ class OfferedMachineFunction:
 class ArticleKindReview:
     """Offer one corroborated role only after the original semantic abstention."""
 
-    def __init__(self, classifier):
+    def __init__(self, classifier, mode="article_kind_extra"):
         self.classifier = classifier
-        self.search = ArticleKindReserve(classifier.catalog, classifier.search, "article_kind_extra")
+        self.search = ArticleKindReserve(classifier.catalog, classifier.search, mode)
 
     def retry(self, product, outcome, original):
         started = perf_counter()

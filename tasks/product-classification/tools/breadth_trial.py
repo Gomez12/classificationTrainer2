@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from article_kind_reserve import ArticleKindReserve
+from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
 from adapter_trials import load_adapter
@@ -172,7 +173,7 @@ def predict(classifier, product, direct):
     if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         deployed_search = search
-        if isinstance(search, (ArticleKindReserve, FamilyDiversitySearch)):
+        if isinstance(search, (ArticleKindReserve, DeclaredMaterialSearch, FamilyDiversitySearch)):
             # Preserve the sealed classifier's native recovery type and evidence checks.
             sealed_classifier = import_module(type(classifier).__module__)
             deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
@@ -293,6 +294,14 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                     "runtime/machine_article_fields.py", "tests/test_machine_function_scope.py"}
         if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
             raise ValueError("The powered tool package changed something beyond the reviewed scope")
+    if spec.get("verify_article_kind_package"):
+        before, after = reference.manifest["artifacts"], manifest["artifacts"]
+        changes = {path for path in before.keys() | after.keys()
+                   if before.get(path, {}).get("sha256") != after.get(path, {}).get("sha256")}
+        expected = {"runtime/classifier.py", "runtime/article_kind_reserve.py", "runtime/article_kind_retry.py",
+                    "tests/test_article_kind_retry.py"}
+        if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
+            raise ValueError("The article-kind package contains unrelated changes")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -453,7 +462,18 @@ def load_panel(panel, seed, parse_file, classifier, manifest, folder):
     dataset = TASK / "datasets/checkdata/goldensynthetic" / panel["file"]
     if digest(dataset) != panel["sha256"]:
         raise ValueError("The predeclared dataset differs from its fingerprint")
-    rows = select_synthetic_rows(read_jsonl(dataset), panel["count"], seed)
+    authored = read_jsonl(dataset)
+    if "record_ids" in panel:
+        identifiers = panel["record_ids"]
+        by_id = {row["id"]: row for row in authored}
+        if (not isinstance(identifiers, list) or len(identifiers) != panel["count"]
+                or any(not isinstance(identity, str) for identity in identifiers)
+                or len(set(identifiers)) != len(identifiers)
+                or len(by_id) != len(authored) or not set(identifiers) <= by_id.keys()):
+            raise ValueError("Resumed synthetic records must name distinct cases in the same registered dataset")
+        rows = [by_id[identity] for identity in identifiers]
+    else:
+        rows = select_synthetic_rows(authored, panel["count"], seed)
     with TemporaryDirectory(dir=folder) as fixtures:
         products = supplier_products(rows, Path(fixtures), parse_file)
     return rows, products
@@ -639,6 +659,11 @@ def main():
         if reference_policy != {"retrieval_mode": "baseline"} or alternate or adapter:
             raise ValueError("Field agreement requires the unmodified semantic reference")
         current["field_agreement_changes"] = {}
+    kind_package = spec.get("verify_article_kind_package", False)
+    if kind_package:
+        if not alternate or cached or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
+            raise ValueError("The article-kind comparison requires the unmodified policies of both packages")
+        current["article_kind_package"] = {}
     legacy_package = spec.get("verify_confirmed_legacy_package", False)
     certified_package = spec.get("verify_certified_hardware_package", False)
     if certified_package:
@@ -701,7 +726,8 @@ def main():
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
                     "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
-                    "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview}
+                    "offered_machine_function": OfferedMachineFunction, "article_kind_review": ArticleKindReview,
+                    "article_kind_identity_review": lambda engine: ArticleKindReview(engine, "article_kind_identity")}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
         review_shortlist = policies[review_mode](classifier)
@@ -736,6 +762,7 @@ def main():
             legacy_stats = Counter()
             certified_stats = Counter()
             tool_stats = Counter()
+            kind_stats = Counter()
             agreement_stats = Counter()
             prefix_stats = Counter()
             compatibility_stats = Counter()
@@ -749,6 +776,8 @@ def main():
                 current["certified_hardware_package"][suite] = certified_stats
             if tool_package:
                 current["tool_function_package"][suite] = tool_stats
+            if kind_package:
+                current["article_kind_package"][suite] = kind_stats
             if legacy_package:
                 current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
@@ -913,6 +942,37 @@ def main():
                                     tool_stats["recovered"] += 1
                                     tool_stats["correct_recoveries"] += recovered == expected
                                 tool_stats["changed_outcome"] += matching != result
+                        if kind_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                before, = matching["Classification"]
+                                after, = result["Classification"]
+                                previous = original[2]["candidates"]
+                                second = info.get("second_stage")
+                                if second:
+                                    candidates = second["candidates"]
+                                    if (before["Status"] != "needs_review" or original[2]["model_seconds"] is None
+                                            or before["Reason"] not in ({"Code": "no_supported_candidate"},
+                                                                        {"Code": "ambiguous_product"})
+                                            or len(candidates) != len(previous) + 1
+                                            or candidates[:-1] != previous):
+                                        raise ValueError("The retry did not preserve the eligible original options")
+                                    calls[method] += second["model_called"]
+                                    kind_stats["second_stage_inferences"] += second["model_called"]
+                                if matching == result:
+                                    if info["candidates"] != previous:
+                                        raise ValueError("An unchanged article returned a different shortlist")
+                                    kind_stats["unchanged_payload"] += 1
+                                else:
+                                    revised = {**before, "Status": "classified", "Reason": None,
+                                               "EzBaseClassification": after["EzBaseClassification"]}
+                                    if (not second or not second["model_called"] or leaf != second["candidates"][-1]
+                                            or result != {**matching, "Classification": [revised]}):
+                                        raise ValueError("The retry changed something beyond its approved output")
+                                    kind_stats["changed_payload"] += 1
+                                    kind_stats["correct_changed"] += leaf == expected
                         if certified_package:
                             if method == "reference":
                                 reference_result = result

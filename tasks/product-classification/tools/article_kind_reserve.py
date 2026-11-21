@@ -7,7 +7,7 @@ from product_names import named_fields
 from role_retrieval import RoleRetrieval, words
 
 
-ARTICLE_KIND_MODES = {"article_kind_first": 1, "article_kind_front": 3, "article_kind_extra": 1}
+ARTICLE_KIND_MODES = {"article_kind_first": 1, "article_kind_front": 3, "article_kind_extra": 1, "article_kind_identity": 1}
 KIND_FIELDS = {"kind", "product kind", "artikelsoort", "productsoort", "warentyp", "type de produit"}
 
 
@@ -22,20 +22,34 @@ def strong_words(value):
     return {word for word in words(value) if len(word) >= 4 and word.isalpha()}
 
 
+def declared_kinds(evidence):
+    return {value for field, separator, value in
+            (segment.partition(": ") for segment in evidence.split(" | "))
+            if separator and field.casefold() in KIND_FIELDS}
+
+
 class ArticleKindReserve(MachineFunctionSearch):
     def __init__(self, catalog, lexical, mode):
         super().__init__(catalog, lexical)
         self.catalog = catalog
         self.roles = RoleRetrieval(catalog, lexical, "role_chars")
         self.maximum_rank = ARTICLE_KIND_MODES[mode]
-        self.extra = mode == 'article_kind_extra'
+        self.extra = mode in {"article_kind_extra", "article_kind_identity"}
+        self.complete_identity = mode == "article_kind_identity"
 
     @lru_cache(maxsize=512)
     def supported(self, path, title, kind):
         for description in self.catalog.nodes[path].values():
-            for label in strong_words(description):
-                if any(related(word, label) for word in title) and any(related(word, label) for word in kind):
+            if self.complete_identity:
+                labels = words(description)
+                if (labels and "," not in description
+                        and all(any(related(word, label) for word in title) for label in labels)
+                        and all(any(related(word, label) for word in kind) for label in labels)):
                     return True
+            else:
+                for label in strong_words(description):
+                    if any(related(word, label) for word in title) and any(related(word, label) for word in kind):
+                        return True
         return False
 
     def retrieve_product(self, product, limit):
@@ -44,9 +58,7 @@ class ArticleKindReserve(MachineFunctionSearch):
         if len(original) != width or width < 8 or self.query(product) or self.supported_leaf(product):
             return original
         titles, descriptions = named_fields(product.evidence)
-        kinds = {value for field, separator, value in
-                 (segment.partition(": ") for segment in product.evidence.split(" | "))
-                 if separator and field.casefold() in KIND_FIELDS}
+        kinds = declared_kinds(product.evidence)
         if len(titles) != 1 or not descriptions or len(kinds) != 1:
             return original
         title = frozenset(strong_words(next(iter(titles))))

@@ -8,6 +8,7 @@ from article_role_fusion import ARTICLE_ROLE_RESERVES, ArticleRoleFusion
 from article_series_policy import SEARCH_MODE, ArticleSeriesSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from cross_field_catalog import CrossFieldCatalog
+from declared_material_search import MATERIAL_ROLE_MODES, DeclaredMaterialSearch
 from dutch_compound_search import COMPOUND_MODES, DutchCompoundSearch
 from field_agreement_reserve import FIELD_AGREEMENT_MODE, FieldAgreementReserve
 from family_diversity_search import FAMILY_DIVERSITY_SLOTS, FamilyDiversitySearch
@@ -116,6 +117,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return LocalizedRoleReserve(catalog, lexical, mode)
     if mode in ARTICLE_KIND_MODES:
         return ArticleKindReserve(catalog, lexical, mode)
+    if mode in MATERIAL_ROLE_MODES:
+        return DeclaredMaterialSearch(catalog, lexical, mode)
     if mode in FIELD_FUSION_MODES:
         return FieldRankFusion(lexical, mode)
     if mode in CATALOG_IDENTITY_MODES:

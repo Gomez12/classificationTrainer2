@@ -87,11 +87,12 @@ def main():
 
     hardware = bool(spec.get("verify_certified_hardware_package"))
     tool = bool(spec.get("verify_tool_function_package"))
+    article_kind = bool(spec.get("verify_article_kind_package"))
     publish("Reconstructing the verified native cohort and both sealed runtime paths")
     receipt = checked_receipt(spec["matched_receipt"])
     if set(spec["panels"]) != set(receipt["panels"]):
         raise ValueError("Expected exactly the published native panels")
-    original = original_reference_receipt(spec, receipt) if hardware or tool else receipt
+    original = original_reference_receipt(spec, receipt) if hardware or tool or article_kind else receipt
     observed = recorded_cases(original)
     base = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(base)
@@ -107,13 +108,20 @@ def main():
     outcome["standalone_bundle"] = receipt["challenger"]
     outcome["challenger_bundle"] = descriptor
     visited = set()
-    if hardware or tool:
+    if hardware or tool or article_kind:
         outcome["potential_recoveries"] = []
         outcome["method"] = "Applicability of offered physical evidence on earlier fingerprinted semantic results."
     if tool:
         module = import_module("breadth_challenger_runtime.machine_function_search")
         retrieval = import_module("breadth_challenger_runtime.retrieval")
         search = module.MachineFunctionSearch(candidate.catalog, retrieval.ProductSearch(candidate.catalog))
+
+    if article_kind:
+        module = import_module("breadth_challenger_runtime.article_kind_reserve")
+        retrieval = import_module("breadth_challenger_runtime.retrieval")
+        kind_search = module.ArticleKindReserve(candidate.catalog, retrieval.ProductSearch(candidate.catalog),
+                                               "article_kind_identity")
+        outcome["method"] = "Upper-bound retry applicability using fingerprinted original semantic abstentions."
 
     for name, panel in spec["panels"].items():
         if monotonic() >= args.deadline - 12 or datetime.now(timezone.utc) >= deadline:
@@ -153,6 +161,20 @@ def main():
                         outcome["potential_recoveries"].append({
                             "panel": name, "record": row["id"], "expected": row["expected"],
                             "validation_status": row["validation_status"], "offered_path": nominee,
+                        })
+            elif article_kind:
+                prior = past["candidates"]
+                ready = (past["status"] == "needs_review" and past["model_seconds"] is not None
+                         and len(prior) == 8 and len(module.declared_kinds(product.evidence)) == 1)
+                measures["eligible_semantic_reviews"] += ready
+                visit = False
+                if ready:
+                    ranked = kind_search.retrieve_product(product, 9)
+                    visit = len(ranked) == 9 and [leaf for leaf, _ in ranked[:-1]] == prior
+                    if visit:
+                        outcome["potential_recoveries"].append({
+                            "panel": name, "record": row["id"], "expected": row["expected"],
+                            "validation_status": row["validation_status"], "offered_path": ranked[-1][0],
                         })
             else:
                 visit = bool(candidate.explicit_compatibility.choose(product))
