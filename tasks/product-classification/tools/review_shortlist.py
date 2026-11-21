@@ -3,7 +3,8 @@
 from string import ascii_uppercase
 from time import perf_counter
 
-from role_retrieval import RoleRetrieval
+from field_reserve_retrieval import selected_fields
+from role_retrieval import RoleRetrieval, words
 from title_trial import predicted
 
 
@@ -93,3 +94,45 @@ class AmbiguousReviewPair:
         competitor = 1 if leading == 0 else 0
         shortlist = [ranked[index] for index in sorted((leading, competitor))]
         return repeated_choice(engine, product, outcome, original, shortlist, {options[leading]}, started)
+
+
+class IndependentFieldChoice:
+    """Measure release-ineligible recovery from agreement on the ranked leaf."""
+
+    MINIMUM_SEPARATION = 0.08
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        paths = original["candidates"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None or len(paths) < 2
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        fields = selected_fields(product.evidence)
+        title, description = fields.get("title", ""), fields.get("description", "")
+        title_terms, description_terms = set(words(title)), set(words(description))
+        if (min(len(title_terms), len(description_terms)) < 2
+                or not title_terms - description_terms or not description_terms - title_terms):
+            return outcome, {**original, "review_rescue": "no_independent_fields"}
+        engine = self.classifier
+        lead = paths[0]
+        for text in (title, description):
+            ranked = engine.search.retrieve(text, 2, product.language)
+            if len(ranked) != 2 or ranked[0][0] != lead:
+                return outcome, {**original, "review_rescue": "field_choices_disagree"}
+            first, next_best = ranked[0][1], ranked[1][1]
+            if first <= 0 or first - next_best < self.MINIMUM_SEPARATION * first:
+                return outcome, {**original, "review_rescue": "field_rank_too_close"}
+        requested = entry["RequestedDescriptionLanguage"]
+        language = engine.catalog.language(requested, lead)
+        if language is None:
+            return outcome, {**original, "review_rescue": "description_unavailable"}
+        chosen = engine.finish(product, "classified", detail=engine.catalog.result(lead, language),
+                               requested=requested)
+        return chosen, {**original, "seconds": original["seconds"] + perf_counter() - started,
+                        "review_rescue": "field_agreement_accepted",
+                        "second_stage": {"model_called": False, "candidates": paths,
+                                         "status": "classified", "prediction": lead}}

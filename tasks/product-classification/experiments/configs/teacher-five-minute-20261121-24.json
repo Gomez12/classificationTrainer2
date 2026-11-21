@@ -1,0 +1,133 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-24",
+  "round": 24,
+  "python_hash_seed": 0,
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.36-decision-aware-prefix-rc.1",
+  "reference": {
+    "release": "v0.4.36-decision-aware-prefix-rc.1",
+    "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+  },
+  "challenger": {
+    "release": "v0.4.36-decision-aware-prefix-rc.1",
+    "manifest_sha256": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c"
+  },
+  "sample_seed": 2026112124,
+  "hypothesis": "A dedicated review for explicitly unspecified products with compatibility-only evidence avoids issuing host classifications without changing the fresh native regression cases.",
+  "panels": {
+    "breadth": {
+      "count": 30,
+      "file": "supplier-shaped-novel-families-v3-development.jsonl",
+      "sha256": "d613d49728d9abcee8f1e29f2fc617177cf8b7ea45688c9b9e7e0dfe49c93200",
+      "label": "New supplier-shaped development across 24 independent catalog families",
+      "split": "development"
+    },
+    "late_english_native": {
+      "count": 12,
+      "label": "New native holdout: Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "ten-hour-late-english-native-v1.json",
+        "sha256": "88feb9a1024ec5fbfb4ba5e3ce0225a62c53885e5525f79887317212f98b492a"
+      }
+    },
+    "late_asf_native": {
+      "count": 12,
+      "label": "New native holdout: asf-fischer.xml",
+      "native_review": {
+        "file": "ten-hour-late-asf-native-v1.json",
+        "sha256": "c8ca25011d48a170619d148771da663ba7e6b9804151d3c3f65048867e64fadc"
+      }
+    },
+    "late_bar_native": {
+      "count": 12,
+      "label": "New native holdout: Bär.txt",
+      "native_review": {
+        "file": "ten-hour-late-bar-native-v1.json",
+        "sha256": "c5755e2689c27a364a378e599a6e8c3cfd7e8ebc8c6dc42280322268a77138d4"
+      }
+    },
+    "late_mascot_native": {
+      "count": 12,
+      "label": "New native holdout: mascot.xml",
+      "native_review": {
+        "file": "ten-hour-late-mascot-native-v1.json",
+        "sha256": "2947e7304babf30c28cafc28ffc55505d76a0b685ff4a4f861ecbc27ae4d328e"
+      }
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "compatibility_only_review": true
+    }
+  },
+  "recorded_reference": {
+    "round": 23,
+    "arm": "reference"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "c19b1ab758f2c35e8b10e0bc0e2a283e68ec18017d57a8c8e08db55d91fd0398",
+    "experiments/candidates/certified-hardware/test_certified_hardware.py": "14f0c96c8368500d5443b046047a3e142f656674f3d78605b4cb02fb41cc07fb",
+    "experiments/candidates/certified-hardware/test_hardware_claim_context.py": "d4b0b5dc589f0f378cf9bff6c49769fead62981ba5110d0085c6b095e7b18394",
+    "experiments/candidates/certified-hardware/test_hardware_claim_scope.py": "601c9b96335018b5805b0ec7bc387ca45fa66c5f2c73049b62d42442b66637e8",
+    "experiments/candidates/prompt-prefix/test_prefix_cache.py": "c33babacb44512a107ff937e2af1a59993e3ba1ace1f99587491ce4de29372a0",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/article_role_fusion.py": "83a879074f2702b41f3894ecbdf14a6b604bef578418b60552edfffde51555d9",
+    "tools/article_series_policy.py": "cd64f16ab239fb43c53a9d5901dd723b6f8beeed6c1c1d8e239f73fc48e371fd",
+    "tools/breadth_trial.py": "e9521979deaa5e89ae1f39017730cc3f77875040b920b1bd4a9eb25cadd18977",
+    "tools/build_certified_hardware_candidate.py": "e11013883958d793a17d36b023fb4e3b3560e8d6730bbcf05fccd1a264eb1147",
+    "tools/build_confirmed_legacy_candidate.py": "83d3bb0007f67d4b7236947ae922330260ae587ff8176874bd8ebaaf4cd02575",
+    "tools/build_prefix_cache_candidate.py": "50bad9de5f83c120415c026545224eadb3cf7ea6d2bd3ff456bc40b447c4baf6",
+    "tools/build_scoped_hardware_candidate.py": "760da18e5dd8883f9e5dfa4d72a7f596b8878db943f53fdf1aa283f7cf5e993c",
+    "tools/catalog_qualifier_guard.py": "cfb452306a311ac1d9a4c887bb9e007eefddc9d46f730b1499909601d226ca1d",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/certified_hardware.py": "d07672e358412ed19b03547fa236b031be73233cfd9200de89d4f32bc3fd11dd",
+    "tools/conditional_choice_prior.py": "7116426383e1e2bf2e3c207a13c8fd605915d31ad86c82dd849e0cf0df146de3",
+    "tools/field_agreement_reserve.py": "af7c453f7c0b7238883ce375443e36943713294b18e523eada0b4c84f772f3cf",
+    "tools/field_reserve_retrieval.py": "0e24b07e46eb029b1b501d18149a7ecc5fbb49189046df5c4dc6a0293ab5faf4",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/hardware_claim_context.py": "b7bcf06e8de0435bab30043f90dabef2de5b654bfa7a5dbb461b698c5b653899",
+    "tools/hardware_claim_scope.py": "ce3d4530bd02ea2b9d8e6cf1b318f154c6ce6b06e041277df5148c2c61b023f0",
+    "tools/legacy_article_options.py": "fe8da6cd01ae82eb84f8678d257f517f9c873438dddaf53cc4b186e0bd8df6ee",
+    "tools/legacy_article_search.py": "f7d9d7501168c6ca8b7042ed82057f1740883733e36c11b8552709d6d8715ae5",
+    "tools/long_trial.py": "431b3dcc14f24df6e6e817bf4157be99b3542e75c8b5ccf0e681624ac8c5b5f9",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/prefix_cache_options.py": "c2fd5872a193b3cc2c60bec5a2e2502595f0f1f2dc37343fc2f7b0d4816551f9",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/retrieval_trial.py": "35b76702a813cc948bcd146e6419e93bd6c9ee7e086ac615d956d27382ed7e9b",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/sparse_part_review.py": "18807c1dceafddd0f6e186e5eed3b32804cd0039efac86c240d0e8f494727f3f",
+    "tools/standard_evidence.py": "ee4087cbcbc3854d135be73c1a39d8f3020750d2fdc6935746b316d4adf8bb6a",
+    "tools/structured_standard.py": "383d8576c6556fc3a5c86835a1d41b84b83a9ddd0e13355a514dac5874e9ac1b",
+    "tools/structured_tool_drive.py": "bfeb2c734c6ceb3beed2b7cce75dee1234b4ee8cd51ec317845f58bd36d41614",
+    "tools/tabular_article_focus.py": "f0614fa3178eda10a01c7bbf49a22c251f0a2530a0b820dff335c47d7cd1821c",
+    "tools/tabular_metadata_options.py": "83029625d8c1869961b720028fc2002483fe3f4c7a1961fbea3c73ac7ed609c8",
+    "tools/technical_retrieval.py": "499f5ab2064bb59d7e056ecb7f34fbb1f16c1d721c2d7fce543001da39145837",
+    "tools/title_retrieval.py": "e2850e2c272a36be485fa7e3831d86dbc20adaf22b0a7564dd873c8351e44448",
+    "tools/typed_machine_tap.py": "e80b52f2aa352fbb313b22661097662f0b0a5fd2161c19566a1204f4eccd0e53",
+    "tools/typed_standard_gate.py": "b673ad16f4454556868d59a450e52861274b87d04e025acc2cec6e30564c9ac0",
+    "tools/xml_context_evidence.py": "e90be9b7fd2c054a15fcd3b283c649524c3c6e0595dcb44b2fa344d07bb4bfc9",
+    "tools/xml_context_search.py": "9756689ffae0684b23b11f44b967c5ecd2a38205f3462cdec245a0515d02a139",
+    "tools/xml_french_phrase_search.py": "8635de2c8bddbf69348be8eb5653f10f9f498cfc862b0079491ca4886b27d324",
+    "tools/xml_group_corroboration_search.py": "bdc591c25955aeb408ff9f0b6aa8ec4e3df18490e1946860cc5c58132438fa6e",
+    "tools/compatibility_only_review.py": "6d46fab3c4278a2e66f234f21acb1b91fa4a894c7d2b7f59c43231fdfb845f69",
+    "tools/explicit_review.py": "dbb725355dd26a9f9d555096baffa3090f49dd9a9a993ee6a252889fe9adb99d"
+  }
+}

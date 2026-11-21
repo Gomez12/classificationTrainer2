@@ -27,6 +27,7 @@ from catalog_language import CatalogLanguage, article_language_text
 from conditional_choice_prior import ConditionalChoicePrior
 from declared_variant import DeclaredVariant
 from direct_title import DirectTitle
+from explicit_compatibility_review import ExplicitCompatibilityReview
 from explicit_review import ExplicitReview
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
@@ -46,7 +47,7 @@ from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import AmbiguousReviewPair, ReviewShortlist
+from review_shortlist import AmbiguousReviewPair, IndependentFieldChoice, ReviewShortlist
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
@@ -75,6 +76,7 @@ RESOLVER_TYPES = {"direct_title": DirectTitle, "machine_evidence": MachineEviden
                   "article_series_review": lambda _: ArticleSeriesReview(),
                   "unresolved_supply_review": lambda _: UnresolvedSupplyReview(),
                   "sparse_part_review": SparsePartReview,
+                  "compatibility_only_review": lambda _: ExplicitCompatibilityReview(),
                   "confirmed_workwear": ConfirmedWorkwear, "declared_variant": DeclaredVariant,
                   "sold_configuration": SoldConfiguration, "structured_standard": StructuredStandard,
                   "typed_machine_tap": TypedMachineTap, "structured_tool_drive": StructuredToolDrive,
@@ -150,7 +152,7 @@ def predict(classifier, product, direct):
     started = monotonic()
     if direct and (leaf := direct[1].choose(product)):
         if direct[0] in {"standard_conflict_evidence", "explicit_review", "article_series_review", "unresolved_supply_review",
-                         "sparse_part_review"}:
+                         "sparse_part_review", "compatibility_only_review"}:
             reason = "ambiguous_product" if direct[0] == "standard_conflict_evidence" else leaf
             return classifier.finish(product, "needs_review", reason), {
                 "candidates": [], "seconds": monotonic() - started, "model_seconds": None,
@@ -259,6 +261,14 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                    if original.get(path, {}).get("sha256") != revised.get(path, {}).get("sha256")}
         if changes != {"runtime/classifier.py", "runtime/prefix_cache_options.py", "tests/test_prefix_cache.py"}:
             raise ValueError("The fixed-prefix package changed unrelated artifacts")
+    if spec.get("verify_explicit_compatibility_package"):
+        before, after = reference.manifest["artifacts"], manifest["artifacts"]
+        changes = {path for path in before.keys() | after.keys()
+                   if before.get(path, {}).get("sha256") != after.get(path, {}).get("sha256")}
+        expected = {"runtime/classifier.py", "runtime/explicit_compatibility_review.py",
+                    "tests/test_explicit_compatibility_review.py"}
+        if changes != expected:
+            raise ValueError("The explicit compatibility package changed unrelated artifacts")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -595,6 +605,11 @@ def main():
         if not alternate or any(policy != {"retrieval_mode": "baseline"} for policy in (reference_policy, scope_policy)):
             raise ValueError("The prefix package requires two otherwise identical sealed inference policies")
         current["prefix_cache_package"] = {}
+    compatibility_package = spec.get("verify_explicit_compatibility_package", False)
+    if compatibility_package:
+        if not alternate or any(policy != {"retrieval_mode": "baseline"} for policy in (reference_policy, scope_policy)):
+            raise ValueError("The compatibility package requires identical sealed inference policies")
+        current["explicit_compatibility_package"] = {}
     field_agreement = scope_policy == {"retrieval_mode": FIELD_AGREEMENT_MODE}
     if field_agreement:
         if reference_policy != {"retrieval_mode": "baseline"} or alternate or adapter:
@@ -634,8 +649,10 @@ def main():
         raise ValueError("Only the controlled language experiment can mask language declarations")
     reuse_original_context = (isinstance(model_views.get("challenger"), RepeatedLeafOptions)
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
-    sparse_review_only = (scope_policy == {**reference_policy, "sparse_part_review": True}
-                          and reference_policy == {"retrieval_mode": "baseline"})
+    review_only = next((name for name in ("sparse_part_review", "compatibility_only_review")
+                        if scope_policy == {**reference_policy, name: True}), None)
+    if reference_policy != {"retrieval_mode": "baseline"}:
+        review_only = None
     tabular_metadata_only = scope_policy == {**reference_policy, "tabular_metadata_options": True}
     if isinstance(model_views.get("challenger"), TabularMetadataOptions) and not tabular_metadata_only:
         raise ValueError("Tabular metadata removal must be the only arm difference")
@@ -652,14 +669,15 @@ def main():
         baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
         if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
-        policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair}
+        policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
+                    "independent_field_choice": IndependentFieldChoice}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
         review_shortlist = policies[review_mode](classifier)
     diagnostics = folder / f"diagnostics-{number:02}.jsonl"
     all_paired = True
     case_ranges = spec.get("native_case_ranges", {})
-    if case_ranges and (not prefix_package or set(case_ranges) - set(spec["panels"])):
+    if case_ranges and (not (prefix_package or compatibility_package) or set(case_ranges) - set(spec["panels"])):
         raise ValueError("Native case ranges require a sealed prefix equivalence comparison")
     with diagnostics.open("x", encoding="utf-8") as output:
         for suite, panel in spec["panels"].items():
@@ -688,8 +706,11 @@ def main():
             certified_stats = Counter()
             agreement_stats = Counter()
             prefix_stats = Counter()
+            compatibility_stats = Counter()
             if prefix_package:
                 current["prefix_cache_package"][suite] = prefix_stats
+            if compatibility_package:
+                current["explicit_compatibility_package"][suite] = compatibility_stats
             if field_agreement:
                 current["field_agreement_changes"][suite] = agreement_stats
             if certified_package:
@@ -729,14 +750,14 @@ def main():
                     recorded = cached.get(suite, {}).get(row["id"])
                     unchanged_context = (method == "challenger" and reuse_original_context and recorded
                                          and not affects_candidates(classifier.catalog, recorded["candidates"]))
-                    unchanged_sparse = (method == "challenger" and sparse_review_only and alternate is None
+                    unchanged_review = (method == "challenger" and review_only and alternate is None
                                         and not direct[1].choose(evaluated))
                     unchanged_legacy = (method == "challenger" and legacy_search_only and search.query(evaluated) is None)
                     unchanged_legacy_evidence = (method == "challenger" and legacy_evidence_only
                                                  and focused_article_evidence(evaluated.evidence) is None)
                     unchanged_tabular = (method == "challenger" and tabular_metadata_only
                                          and not uses_tabular_metadata(evaluated))
-                    unchanged_policy = unchanged_sparse or unchanged_legacy or unchanged_legacy_evidence or unchanged_tabular
+                    unchanged_policy = unchanged_review or unchanged_legacy or unchanged_legacy_evidence or unchanged_tabular
                     saved = recorded if method == "reference" or unchanged_context else None
                     if unchanged_context:
                         current["unchanged_candidate_context_replays"] = current.get(
@@ -745,7 +766,7 @@ def main():
                     if unchanged_policy:
                         status, leaf, original_info = original
                         info = {**original_info, "seconds": None, "model_seconds": None}
-                        counter = ("unchanged_sparse_review_replays" if unchanged_sparse else
+                        counter = (f"unchanged_{review_only.removesuffix('_review')}_review_replays" if unchanged_review else
                                    "unchanged_legacy_evidence_replays" if unchanged_legacy_evidence else
                                    "unchanged_tabular_metadata_replays" if unchanged_tabular else
                                    "unchanged_legacy_article_replays")
@@ -802,6 +823,27 @@ def main():
                                 prefix_stats["same_shortlist"] += info["candidates"] == original[2]["candidates"]
                                 if cache := info.get("prefix_cache"):
                                     prefix_stats[cache["route"]] += 1
+                        if compatibility_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                compatibility_stats["compared"] += 1
+                                if not info.get("explicit_compatibility_review"):
+                                    if result != matching or info["candidates"] != original[2]["candidates"]:
+                                        raise ValueError("The package changed an unrelated output or shortlist")
+                                    compatibility_stats["unchanged_outside_scope"] += 1
+                                else:
+                                    before, = matching["Classification"]
+                                    corrected = {**before, "Status": "needs_review", "Confidence": None,
+                                                 "Reason": {"Code": "insufficient_information"},
+                                                 "EzBaseClassification": None}
+                                    if (result != {**matching, "Classification": [corrected]} or info["candidates"]
+                                            or before["Status"] not in {"classified", "needs_review"}):
+                                        raise ValueError("The explicit compatibility change violates the review contract")
+                                    compatibility_stats["guarded"] += 1
+                                    compatibility_stats["positive_interventions"] += expected is not None
+                                    compatibility_stats["converted_to_review"] += before["Status"] == "classified"
                         if field_agreement and method == "challenger":
                             before, after = original[2]["candidates"], info["candidates"]
                             if before != after:

@@ -20,6 +20,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+from score_diagnostics_trial import ChoiceRecorder, POLICIES, replay
 from title_trial import predicted
 
 
@@ -44,6 +45,37 @@ def score_probe(classifier, search, product, ranked):
     status, leaf = predicted(result)
     return {"status": status, "prediction": leaf, "margin": info["margin"],
             "semantic_seconds": info["model_seconds"], "candidates": info["candidates"]}
+
+
+def previous_probes(spec, archive, folder):
+    if not (recorded := spec.get("trace_previous_probe")):
+        return {}
+    run = next(item for item in archive["rounds"] if item["round"] == recorded["round"])
+    path = folder / f"diagnostics-{recorded['round']:02}.jsonl"
+    if (run["status"] != "measured" or not run.get("teacher_review")
+            or digest(path) != run["diagnostics"]["sha256"] or digest(path) != recorded["sha256"]):
+        raise ValueError("The preceding outcome-aware diagnostic differs from the configured fingerprint")
+    with path.open(encoding="utf-8") as stream:
+        return {row["id"]: row for row in map(json.loads, stream)}
+
+
+def capture_scores(classifier, ranked, expected, prior, measured, semantic, counts):
+    keys = ("status", "prediction", "candidates")
+    if any(measured[key] != prior["probes"]["early"][key] for key in keys):
+        raise ValueError("Scoring instrumentation changed the previous decision or candidate list")
+    raw = classifier.model.scores
+    expected_choice = semantic.CHOICES[1]
+    materialized = {}
+    for policy in POLICIES:
+        chosen, first, margin = replay(raw, ranked, classifier.config, semantic.CHOICES, semantic.ABSTAIN, policy)
+        materialized[policy] = {"prediction": chosen, "choice": first, "margin": margin}
+        counts[f"{policy}_expected_leads"] += first == expected_choice
+        counts[f"{policy}_exact_issued"] += chosen == expected
+    counts["reproduced_previous_early"] += 1
+    counts["raw_expected_leads_candidates"] += expected_choice == max(
+        semantic.CHOICES[:len(ranked)], key=raw.get)
+    return {"raw_scores": raw, "lexical_scores": [score for _, score in ranked],
+            "choices": materialized}
 
 
 def main():
@@ -82,6 +114,8 @@ def main():
     classifier = import_module(f"{package}.classifier").Classifier(bundle, args.model_dir)
     classifier.warm()
     result["device"] = classifier.model.device
+    semantic = import_module(f"{package}.semantic")
+    previous = previous_probes(spec, archive, folder)
     search = import_module(f"{package}.legacy_article_search").LegacyArticleSearch(
         classifier.search, "legacy_article_confirmed"
     )
@@ -106,11 +140,16 @@ def main():
         else:
             counts["missing_before_semantic_scoring"] += 1
     counts["missing_with_original_semantic_call"] = len(observations)
+    if previous:
+        if set(previous) != {row["id"] for row, _ in observations}:
+            raise ValueError("The preceding diagnostic sampled a different set of products")
+        classifier.model = ChoiceRecorder(classifier.model)
     result["scope"] = {"panel": suite, "groups": len({row["group"] for row, _ in observations}),
                        "families": len({row["expected"].rsplit("/", 1)[0] for row, _ in observations}),
                        "input_records": len(rows), "dataset_sha256": panel["native_review"]["sha256"]}
     diagnostic = folder / f"diagnostics-{spec['round']:02}.jsonl"
-    publish("Injecting the provisional exact candidate at two positions with the same lexical score")
+    publish("Tracing raw option scores at the previously measured position" if previous else
+            "Injecting the provisional exact candidate at two positions with the same lexical score")
     with diagnostic.open("x", encoding="utf-8") as output:
         for row, original in observations:
             if monotonic() >= args.deadline - 15 or datetime.now(timezone.utc) >= wall - timedelta(seconds=15):
@@ -123,7 +162,9 @@ def main():
             replacement = (expected, ranked[-1][1])
             variants = {"early": [ranked[0], replacement, *ranked[1:-1]],
                         "late": [*ranked[:-1], replacement]}
-            if counts["paired"] % 2:
+            if previous:
+                variants = {"early": variants["early"]}
+            elif counts["paired"] % 2:
                 variants = dict(reversed(list(variants.items())))
             probes = {slot: score_probe(classifier, search, product, options) for slot, options in variants.items()}
             if any(probe["status"] in {"invalid_input", "error"} for probe in probes.values()):
@@ -133,16 +174,21 @@ def main():
                 counts[f"{slot}_correct"] += successes[slot]
                 counts[f"{slot}_needs_review"] += probe["status"] == "needs_review"
                 counts[f"{slot}_wrong"] += probe["status"] == "classified" and not successes[slot]
-            counts["both_correct"] += all(successes.values())
-            counts["any_correct"] += any(successes.values())
-            counts["position_changed_outcome"] += (
-                (probes["early"]["status"], probes["early"]["prediction"]) !=
-                (probes["late"]["status"], probes["late"]["prediction"])
-            )
+            score_evidence = {}
+            if previous:
+                score_evidence = capture_scores(
+                    classifier, variants["early"], expected, previous[row["id"]], probes["early"], semantic, counts)
+            else:
+                counts["both_correct"] += all(successes.values())
+                counts["any_correct"] += any(successes.values())
+                counts["position_changed_outcome"] += (
+                    (probes["early"]["status"], probes["early"]["prediction"]) !=
+                    (probes["late"]["status"], probes["late"]["prediction"])
+                )
             counts["paired"] += 1
             output.write(json.dumps({"id": row["id"], "group": row["group"], "expected": expected,
                                      "original_prediction": original["prediction"], "original_status": original["status"],
-                                     "probes": probes}) + "\n")
+                                     "probes": probes, **score_evidence}) + "\n")
             output.flush()
             if counts["paired"] % 4 == 0:
                 publish(f"Matched provisional-label diagnostic · {counts['paired']}/{len(observations)}")
