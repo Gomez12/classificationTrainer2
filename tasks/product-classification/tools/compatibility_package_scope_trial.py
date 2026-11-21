@@ -44,17 +44,23 @@ def checked_receipt(source):
     return read_json(path)
 
 
-def original_hardware_receipt(spec, current):
-    original = checked_receipt(spec["original_matched_receipt"])
-    scope = current["scope_audit"]
-    if (current["previous_comparison"] != spec["original_matched_receipt"]["path"]
-            or original["diagnostics_by_run"] != current["original_diagnostics"]
-            or original["challenger"] != current["reference"]
-            or original["panels"] != current["panels"]
-            or scope["guard_applies"] != 0 or scope["articles"] != original["totals"]["challenger"]["records"]):
-        raise ValueError("The original outcomes cannot be transferred through the reviewed compatibility gate")
-    return original
-
+def original_reference_receipt(spec, current):
+    if "preceding_matched_receipts" in spec:
+        descriptors = spec["preceding_matched_receipts"]
+    else:
+        descriptors = [spec["original_matched_receipt"]]
+    for descriptor in descriptors:
+        original = checked_receipt(descriptor)
+        scope = current["scope_audit"]
+        diagnostics = original.get("diagnostics_by_run", original.get("original_diagnostics"))
+        if (current["previous_comparison"] != descriptor["path"]
+                or diagnostics != current["original_diagnostics"]
+                or original["challenger"] != current["reference"]
+                or original["panels"] != current["panels"]
+                or scope["guard_applies"] != 0 or scope["articles"] != original["totals"]["challenger"]["records"]):
+            raise ValueError("The original outcomes cannot be transferred through the reviewed scope checks")
+        current = original
+    return current
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -80,11 +86,12 @@ def main():
         page(report, archive, outcome)
 
     hardware = bool(spec.get("verify_certified_hardware_package"))
+    tool = bool(spec.get("verify_tool_function_package"))
     publish("Reconstructing the verified native cohort and both sealed runtime paths")
     receipt = checked_receipt(spec["matched_receipt"])
     if set(spec["panels"]) != set(receipt["panels"]):
         raise ValueError("Expected exactly the published native panels")
-    original = original_hardware_receipt(spec, receipt) if hardware else receipt
+    original = original_reference_receipt(spec, receipt) if hardware or tool else receipt
     observed = recorded_cases(original)
     base = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(base)
@@ -100,9 +107,13 @@ def main():
     outcome["standalone_bundle"] = receipt["challenger"]
     outcome["challenger_bundle"] = descriptor
     visited = set()
-    if hardware:
+    if hardware or tool:
         outcome["potential_recoveries"] = []
-        outcome["method"] = "Applicability of an offered hardware recovery on earlier fingerprinted semantic reviews."
+        outcome["method"] = "Applicability of offered physical evidence on earlier fingerprinted semantic results."
+    if tool:
+        module = import_module("breadth_challenger_runtime.machine_function_search")
+        retrieval = import_module("breadth_challenger_runtime.retrieval")
+        search = module.MachineFunctionSearch(candidate.catalog, retrieval.ProductSearch(candidate.catalog))
 
     for name, panel in spec["panels"].items():
         if monotonic() >= args.deadline - 12 or datetime.now(timezone.utc) >= deadline:
@@ -130,6 +141,19 @@ def main():
                         "panel": name, "record": row["id"], "expected": row["expected"],
                         "validation_status": row["validation_status"], "offered_path": nominee,
                     })
+            elif tool:
+                nominee = search.supported_leaf(product)
+                visit = False
+                measures["qualified_article"] += bool(nominee)
+                if nominee and past["model_seconds"] is not None:
+                    offered = [leaf for leaf, _ in search.retrieve_product(product, candidate.config["hybrid_limit"])]
+                    visit = (offered != past["candidates"]
+                             or (past["status"] == "needs_review" and nominee in offered))
+                    if visit:
+                        outcome["potential_recoveries"].append({
+                            "panel": name, "record": row["id"], "expected": row["expected"],
+                            "validation_status": row["validation_status"], "offered_path": nominee,
+                        })
             else:
                 visit = bool(candidate.explicit_compatibility.choose(product))
             measures["articles"] += 1

@@ -16,6 +16,7 @@ from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
 from packed_article_search import PACKED_ARTICLE_MODE, PackedArticleSearch
+from machine_function_search import MACHINE_FUNCTION_MODE, MachineFunctionSearch
 from powered_catalog import PoweredCatalogSearch
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES, ProtectedRoleSearch, RoleRetrieval
 from tabular_article_focus import TABULAR_FOCUS_MODES, TabularArticleFocus
@@ -142,6 +143,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return TitleRetrieval(lexical, mode)
     if mode == "cross_field_catalog":
         return CrossFieldCatalog(catalog, lexical)
+    if mode == MACHINE_FUNCTION_MODE:
+        return MachineFunctionSearch(catalog, lexical)
     if mode in {"powered_catalog", "powered_catalog_aliases"}:
         return PoweredCatalogSearch(catalog, lexical, include_aliases=mode == "powered_catalog_aliases")
     if mode == "technical":

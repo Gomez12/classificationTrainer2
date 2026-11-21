@@ -1,0 +1,94 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-61",
+  "round": 61,
+  "python_hash_seed": 0,
+  "worker": "retrieval_trial.py",
+  "max_run_seconds": 180,
+  "bundle": "v0.4.43-portable-bearing-hinge-rc.1",
+  "reference": {
+    "release": "v0.4.43-portable-bearing-hinge-rc.1",
+    "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+    "changes": "Update the installed test expectations for the measured hinge-only runtime"
+  },
+  "challenger": {
+    "id": "structured_machine_function_probe",
+    "changes": "Protect the first two ranks and offer a distinct supported power and function leaf"
+  },
+  "sample_seed": 2026112161,
+  "rank_depths": [
+    8,
+    24,
+    48
+  ],
+  "retrieval_modes": [
+    "legacy_article_confirmed",
+    "structured_machine_function"
+  ],
+  "panels": {
+    "dutch_five_minute_native": {
+      "count": 32,
+      "label": "New Dutch table group sample with independent provisional references",
+      "native_review": {
+        "file": "five-minute-dutch-native-v1.json",
+        "sha256": "0e39b392c100f8a2a059ca467791cf8dcb0238285d6560cc0b976e9d3e2896a0"
+      }
+    },
+    "legacy_alias_confirmation": {
+      "label": "New masked legacy scope with independently clarified sold article",
+      "count": 69,
+      "native_review": {
+        "file": "ten-hour-legacy-alias-confirmation-v1.json",
+        "sha256": "024e031436c0a00c06ef1b0d5f97c560aba40426df7b3ea4b8411acc7550438d"
+      }
+    },
+    "new_legacy_native": {
+      "label": "Fresh masked draw from Makita.xml",
+      "count": 20,
+      "native_review": {
+        "file": "ten-hour-legacy-group-review-v1.json",
+        "sha256": "61ea120bcbeb3145616fb38685158db58c4a10bcc5243d471a4537723ea9c024"
+      }
+    },
+    "legacy_wide_control": {
+      "label": "Independent legacy control from makita-wide-review-v1",
+      "count": 15,
+      "native_review": {
+        "file": "makita-wide-review-v1.json",
+        "sha256": "995862264a6629b138351a41c8114f8222045af74c5bc0309e9153aa76b8012c"
+      }
+    },
+    "machine_power_confirmation": {
+      "file": "machine-power-confirmation-v1.jsonl",
+      "count": 22,
+      "sha256": "15faee88314f3664f65d125c891f958b60f4ff31c881dd1185328a879d5c816c",
+      "label": "Fixed multilingual power and sold-role cases",
+      "split": "Golden Synthetic confirmation"
+    }
+  },
+  "hypothesis": "Declared tool function and power recover the missing whole-tool leaf while protecting existing correct options.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "74971eaaf536983c0641a68e1004eba3d59eb43b0d2391514679522e663b65ce",
+    "tools/retrieval_trial.py": "eb8f1215f998af30afbcc354ad274fc458cdda41f7a822aacfcd2fa79c933cc6",
+    "tools/title_retrieval.py": "e13ca09973390e06e0020dcb7b4dc36e4788aa9c489d3d6fd40e699d11272eff",
+    "tools/machine_function_search.py": "30a1d0be535fa1d147e85367fc59e8af817fbd64f80c1b7d41c23e811461d2a7",
+    "tools/powered_catalog.py": "54023541338d1920c101e740e3f857607981bf3bb2f0fdccfcff7e8645351aeb",
+    "tools/machine_evidence.py": "5c5c3d0d4223bf2c5c07575fff120f231b0c3f924f3df61167e59412b3dbd4a3",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/legacy_article_search.py": "f7d9d7501168c6ca8b7042ed82057f1740883733e36c11b8552709d6d8715ae5",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/breadth_trial.py": "988944e11313ee2039ced407239ea0500d4713a066cd4e91c68646dafe163401",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca"
+  }
+}

@@ -47,7 +47,8 @@ from numeric_options import NumericOptions
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
-from review_shortlist import AmbiguousReviewPair, IndependentFieldChoice, OfferedMaterialChoice, ReviewShortlist
+from review_shortlist import (AmbiguousReviewPair, IndependentFieldChoice, OfferedMachineFunction,
+                              OfferedMaterialChoice, ReviewShortlist)
 from repeated_leaf_options import RepeatedLeafOptions, affects_candidates
 from scoring_trace import ScoringTrace
 from scoped_evidence_options import ScopedEvidenceOptions
@@ -276,6 +277,14 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                     "tests/test_explicit_compatibility_review.py"}
         if changes != expected:
             raise ValueError("The explicit compatibility package changed unrelated artifacts")
+    if spec.get("verify_tool_function_package"):
+        before, after = reference.manifest["artifacts"], manifest["artifacts"]
+        changes = {path for path in before.keys() | after.keys()
+                   if before.get(path, {}).get("sha256") != after.get(path, {}).get("sha256")}
+        expected = {"runtime/classifier.py", "runtime/machine_function_search.py",
+                    "runtime/machine_article_fields.py", "tests/test_machine_function_scope.py"}
+        if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
+            raise ValueError("The powered tool package changed something beyond the reviewed scope")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -628,6 +637,11 @@ def main():
         if not alternate or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
             raise ValueError("The certified hardware comparison requires identical standalone policies")
         current["certified_hardware_package"] = {}
+    tool_package = spec.get("verify_tool_function_package", False)
+    if tool_package:
+        if not alternate or scope_policy != {"retrieval_mode": "baseline"} or scope_policy != reference_policy:
+            raise ValueError("The powered tool comparison requires the same standalone policy")
+        current["tool_function_package"] = {}
     if legacy_package:
         if not alternate or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
             raise ValueError("Legacy package checks require identical standalone policies")
@@ -673,11 +687,13 @@ def main():
                             and alternate is None)
     review_shortlist = None
     if review_mode := spec.get("review_shortlist"):
-        baseline_arms = {"reference": {"retrieval_mode": "baseline"}, "challenger": {"retrieval_mode": "baseline"}}
+        mode = "structured_machine_function" if review_mode == "offered_machine_function" else "baseline"
+        baseline_arms = {arm: {"retrieval_mode": mode} for arm in ("reference", "challenger")}
         if adapter or cached or alternate or spec["arm_policies"] != baseline_arms:
             raise ValueError("Alternate shortlists require one unchanged classifier and a fresh shared reference call")
         policies = {True: ReviewShortlist, "ambiguous_pair": AmbiguousReviewPair,
-                    "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice}
+                    "independent_field_choice": IndependentFieldChoice, "offered_material_choice": OfferedMaterialChoice,
+                    "offered_machine_function": OfferedMachineFunction}
         if review_mode not in policies:
             raise ValueError("Unknown shortlist review policy")
         review_shortlist = policies[review_mode](classifier)
@@ -711,6 +727,7 @@ def main():
             language_stats = Counter()
             legacy_stats = Counter()
             certified_stats = Counter()
+            tool_stats = Counter()
             agreement_stats = Counter()
             prefix_stats = Counter()
             compatibility_stats = Counter()
@@ -722,6 +739,8 @@ def main():
                 current["field_agreement_changes"][suite] = agreement_stats
             if certified_package:
                 current["certified_hardware_package"][suite] = certified_stats
+            if tool_package:
+                current["tool_function_package"][suite] = tool_stats
             if legacy_package:
                 current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
@@ -861,6 +880,31 @@ def main():
                                 agreement_stats["extra_exact_option"] += bool(expected and expected in after and expected not in before)
                                 agreement_stats["lost_exact_option"] += bool(expected and expected in before and expected not in after)
                             agreement_stats["changed_outcome"] += (status, leaf) != original[:2]
+                        if tool_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                prior, ranked = original[2]["candidates"], info["candidates"]
+                                supported = (alternate.series_search.supported_leaf(product)
+                                             if alternate.series_search is not None else None)
+                                if supported is None or original[2]["model_seconds"] is None:
+                                    if prior != ranked or matching != result:
+                                        raise ValueError("The powered tool rule changed a result outside its scope")
+                                    tool_stats["unchanged_outside_scope"] += 1
+                                else:
+                                    tool_stats["within_scope"] += 1
+                                if prior != ranked:
+                                    if len(prior) != len(ranked) or ranked != [*prior[:2], supported, *prior[2:-1]]:
+                                        raise ValueError("The powered tool rule changed protected shortlist ranks")
+                                    tool_stats["changed_shortlist"] += 1
+                                if recovered := info.get("tool_function_recovery"):
+                                    if (recovered != supported or recovered != leaf or recovered not in ranked
+                                            or info["model_seconds"] is None):
+                                        raise ValueError("The powered tool recovery was not uniquely supported and offered")
+                                    tool_stats["recovered"] += 1
+                                    tool_stats["correct_recoveries"] += recovered == expected
+                                tool_stats["changed_outcome"] += matching != result
                         if certified_package:
                             if method == "reference":
                                 reference_result = result
@@ -978,7 +1022,8 @@ def main():
                                         review_rescue="accepted" if accepted else "declined", second_stage=detail)
                     if not saved and not unchanged_language and not unchanged_policy:
                         latencies[method].append(info["seconds"])
-                        calls[method] += info["model_seconds"] is not None
+                        if not (review_shortlist and method == "challenger"):
+                            calls[method] += info["model_seconds"] is not None
                     if method == "reference":
                         original = status, leaf, info
                         if review_shortlist:
@@ -1008,6 +1053,7 @@ def main():
                         "family_search": info.get("family_search"),
                         "review_recovered": info.get("review_recovered", False),
                         **({"certified_hardware": info.get("certified_hardware")} if certified_package else {}),
+                        **({"tool_function_recovery": info.get("tool_function_recovery")} if tool_package else {}),
                         "review_rescue": info.get("review_rescue"),
                         "second_stage": info.get("second_stage"),
                         "article_context_filtered": info.get("article_context_filtered"),

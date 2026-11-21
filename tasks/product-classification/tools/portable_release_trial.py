@@ -133,6 +133,14 @@ def main():
                                  "--model-dir", str(args.model_dir), "--expect-release", manifest["release_id"]],
                          deadline, {**environment, "AGENTTRAINED_BUNDLE": str(bundle)})
         result["portable_verification"]["pi_tui"] = json.loads(checked.stdout)
+    if spec.get("repository_tests"):
+        publish("Checking the repository framework and task tests")
+        for name, location in (("framework", ROOT / "framework/tests"), ("task", TASK / "tests")):
+            completed = invoke(ROOT, ["-m", "unittest", "discover", "-s", str(location)], deadline, environment)
+            match = re.search(r"Ran (\d+) tests?", completed.stderr)
+            if match is None or "skipped=" in completed.stderr:
+                raise ValueError(f"The {name} repository test suite did not complete")
+            result["portable_verification"][f"{name}_tests_passed"] = int(match.group(1))
     if outputs["reference_mps"] != outputs["challenger_mps"]:
         raise ValueError("The independent MPS CLI changed structured results")
     result["portable_verification"]["mps_full_output_matches"] = len(outputs["reference_mps"])

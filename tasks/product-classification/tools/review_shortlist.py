@@ -5,6 +5,7 @@ from time import perf_counter
 
 from article_material_guard import ArticleMaterialGuard
 from field_reserve_retrieval import selected_fields
+from machine_function_search import MachineFunctionSearch
 from role_retrieval import RoleRetrieval, words
 from title_trial import predicted
 
@@ -165,3 +166,32 @@ class OfferedMaterialChoice:
                         "review_rescue": "material_variant_corrected",
                         "second_stage": {"model_called": False, "candidates": paths,
                                          "status": "classified", "prediction": candidate}}
+
+
+class OfferedMachineFunction:
+    """Resolve a fully evidenced offered tool only after the model abstains."""
+
+    def __init__(self, classifier):
+        self.classifier = classifier
+        self.search = MachineFunctionSearch(classifier.catalog, classifier.search)
+
+    def retry(self, product, outcome, original):
+        started = perf_counter()
+        entry, = outcome["Classification"]
+        if (entry["Status"] != "needs_review" or original["model_seconds"] is None
+                or (entry["Reason"] or {}).get("Code") not in SEMANTIC_REVIEW_REASONS):
+            return outcome, {**original, "review_rescue": "not_attempted"}
+        leaf = self.search.supported_leaf(product)
+        if not leaf or leaf not in original["candidates"]:
+            return outcome, {**original, "review_rescue": "no_offered_supported_tool"}
+        requested = entry["RequestedDescriptionLanguage"]
+        engine = self.classifier
+        language = engine.catalog.language(requested, leaf)
+        if language is None:
+            return outcome, {**original, "review_rescue": "description_unavailable"}
+        chosen = engine.finish(product, "classified", detail=engine.catalog.result(leaf, language),
+                               requested=requested)
+        return chosen, {**original, "seconds": original["seconds"] + perf_counter() - started,
+                        "review_rescue": "accepted",
+                        "second_stage": {"model_called": False, "candidates": original["candidates"],
+                                         "status": "classified", "prediction": leaf}}
