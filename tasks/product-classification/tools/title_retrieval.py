@@ -10,6 +10,7 @@ from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
 from catalog_ancestor_search import CATALOG_ANCESTOR_MODE, CatalogAncestorSearch
 from catalog_retrieval import CatalogRetrieval, TITLE_FIELDS
 from component_scoped_search import COMPONENT_SCOPE_MODE, ComponentScopedSearch
+from corroborated_article_search import CORROBORATED_ARTICLE_MODE, CorroboratedArticleSearch
 from cross_field_catalog import CrossFieldCatalog
 from declared_material_search import MATERIAL_ROLE_MODES, DeclaredMaterialSearch
 from department_reserve_search import DEPARTMENT_RESERVE_MODE, DepartmentReserveSearch
@@ -19,12 +20,12 @@ from family_diversity_search import FAMILY_DIVERSITY_SLOTS, FamilyDiversitySearc
 from field_rank_fusion import FIELD_FUSION_MODES, FieldRankFusion
 from catalog_family_retrieval import CATALOG_FAMILY_MODES, CatalogFamilyRetrieval
 from catalog_identity_reserve import CATALOG_IDENTITY_MODES, CatalogIdentityReserve
-from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch
+from field_reserve_retrieval import FIELD_RESERVE_MODES, FieldReserveSearch, selected_fields
 from label_coverage_search import LABEL_COVERAGE_MODES, LabelCoverageSearch
 from legacy_article_search import MODES as LEGACY_ARTICLE_MODES, LegacyArticleSearch
 from packed_article_search import PACKED_ARTICLE_MODE, PackedArticleSearch
 from machine_function_search import MACHINE_FUNCTION_MODE, MachineFunctionSearch
-from mortise_lock_search import MORTISE_LOCK_MODE, MortiseLockSearch
+from mortise_lock_search import MORTISE_LOCK_FIRST, MORTISE_LOCK_MODE, MORTISE_LOCK_RATED, MortiseLockSearch
 from localized_role_reserve import LOCALIZED_ROLE_MODES, LocalizedRoleReserve
 from multilingual_exact_search import MULTILINGUAL_EXACT_MODES, MultilingualExactSearch
 from powered_catalog import PoweredCatalogSearch
@@ -42,6 +43,7 @@ from xml_intro_phrase_search import XML_INTRO_MODES, XMLIntroPhraseSearch
 
 
 TITLE_MODES = {"title_only", "title_weighted", "title_reserve"}
+ARTICLE_VIEW_MODES = {"description_view": "description", "named_property_view": "property"}
 DESCRIPTIONS = {"description", "omschrijving", "beschreibung", "omschrijvingartikel"}
 ADDITIONAL_TITLES = {"bezeichnung", "article name", "articletext"}
 
@@ -102,7 +104,18 @@ class TitleRetrieval:
         return retained + tail
 
 
+class ArticleViewSearch:
+    def __init__(self, lexical, mode):
+        self.lexical, self.view = lexical, ARTICLE_VIEW_MODES[mode]
+
+    def retrieve(self, evidence, limit, language):
+        field = selected_fields(evidence).get(self.view, "")
+        return self.lexical.retrieve(field, limit, language) if field else []
+
+
 def search_view(catalog, lexical, mode, role_search=None):
+    if mode == CORROBORATED_ARTICLE_MODE:
+        return CorroboratedArticleSearch(catalog, lexical, role_search)
     if mode == PACKED_ARTICLE_MODE:
         return PackedArticleSearch(catalog, lexical)
     if mode in ARTICLE_ROLE_RESERVES:
@@ -164,6 +177,8 @@ def search_view(catalog, lexical, mode, role_search=None):
         return RoleRetrieval(catalog, lexical, mode)
     if mode in TITLE_MODES:
         return TitleRetrieval(lexical, mode)
+    if mode in ARTICLE_VIEW_MODES:
+        return ArticleViewSearch(lexical, mode)
     if mode == "cross_field_catalog":
         return CrossFieldCatalog(catalog, lexical)
     if mode in ALIAS_SEARCH_MODES:
@@ -176,8 +191,9 @@ def search_view(catalog, lexical, mode, role_search=None):
         return WeightedArticleSearch(catalog, lexical, mode)
     if mode == MACHINE_FUNCTION_MODE:
         return MachineFunctionSearch(catalog, lexical)
-    if mode == MORTISE_LOCK_MODE:
-        return MortiseLockSearch(catalog, lexical)
+    if mode in {MORTISE_LOCK_MODE, MORTISE_LOCK_FIRST, MORTISE_LOCK_RATED}:
+        return MortiseLockSearch(catalog, lexical, first=mode != MORTISE_LOCK_MODE,
+                                 require_rating=mode == MORTISE_LOCK_RATED)
     if mode in {"powered_catalog", "powered_catalog_aliases"}:
         return PoweredCatalogSearch(catalog, lexical, include_aliases=mode == "powered_catalog_aliases")
     if mode == "technical":

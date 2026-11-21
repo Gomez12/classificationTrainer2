@@ -42,7 +42,10 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
     groups, overlap, samples = set(), defaultdict(set), {}
     seed = str(spec["sample_seed"]).encode()
     excluded_families = set(spec.get("exclude_hint_families", ()))
-    role_terms = {term.casefold(): role for role, terms in spec.get("article_forms", {}).items() for term in terms}
+    role_terms = {tuple(term.casefold().split()): role
+                  for role, terms in spec.get("article_forms", {}).items() for term in terms}
+    role_depths = sorted({len(phrase) for phrase in role_terms}, reverse=True)
+    max_role_depth = max(role_depths, default=0)
     with archives.supplier_member(source, {".txt", ".tsv"}) as member:
         if member is None:
             raise ValueError("The supplier table must have one bounded archive member")
@@ -94,8 +97,10 @@ def draw_rows(source, archives, table, hints, spec, counterparts, blocked_groups
                 counters["mapped_hint_articles"] += 1
                 branch = leaf.split("/", 1)[0]
                 if title_column is not None:
-                    leading = cells[title_column].casefold().strip().split(maxsplit=1)
-                    branch = role_terms.get(leading[0].rstrip(",;:/") if leading else "", "")
+                    leading = tuple(term.rstrip(",;:/") for term in
+                                    cells[title_column].casefold().split(maxsplit=max_role_depth)[:max_role_depth])
+                    branch = next((role_terms[leading[:depth]] for depth in role_depths
+                                   if depth <= len(leading) and leading[:depth] in role_terms), "")
                 family = leaf.rsplit("/", 1)[0]
                 if branch not in spec["quotas"] or family in excluded_families or not product:
                     continue
@@ -208,9 +213,9 @@ def main():
     catalog = catalog_module.Catalog(bundle / manifest["catalog"]["path"])
     hints = catalog_hints(catalog, spec["hint_language"])
     if (forms := spec.get("article_forms")) is not None:
+        phrases = [tuple(term.casefold().split()) for terms in forms.values() for term in terms]
         if (forms.keys() != spec["quotas"].keys() or any(not terms for terms in forms.values())
-                or len({term.casefold() for terms in forms.values() for term in terms})
-                != sum(map(len, forms.values()))):
+                or len(set(phrases)) != len(phrases) or any(not 1 <= len(phrase) <= 3 for phrase in phrases)):
             raise ValueError("A scoped sample requires unique title terms for each quota")
     elif not set(spec["quotas"]) <= set(catalog.nodes):
         raise ValueError("A requested stratum is outside the catalog")

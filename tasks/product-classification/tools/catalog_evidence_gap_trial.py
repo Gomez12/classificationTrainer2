@@ -19,6 +19,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+from mortise_lock_search import MortiseLockEvidence
 from role_retrieval import product_fields, words
 
 
@@ -133,6 +134,21 @@ def main():
             result["interface_directed"], interface = audit_interface_boundaries(
                 classifier, settings["panel"], manifest, {**settings, "sample_seed": spec["sample_seed"]},
                 read_file, folder, output)
+        mortise = MortiseLockEvidence(catalog, require_rating=True) if spec.get("probe_rated_lock") else None
+        if mortise:
+            fixture = spec["probe_rated_lock"]
+            rows, products = load_panel(fixture, spec["sample_seed"], read_file, classifier, manifest, folder)
+            scope = Counter()
+            result["rated_mortise_fixture_scope"] = scope
+            for row in rows:
+                path = mortise.choose(products[row["id"]])
+                scope["records"] += 1
+                if path:
+                    scope["nominated"] += 1
+                    scope["supported"] += row["expected"] == path
+                    scope["unsupported"] += row["expected"] != path
+                    output.write(json.dumps({"suite": "rated_mortise_fixture", "id": row["id"],
+                                             "expected": row["expected"], "nominated": path}) + "\n")
         for name, panel in spec["panels"].items():
             if monotonic() >= args.deadline - 10 or datetime.now(timezone.utc) >= deadline:
                 break
@@ -150,6 +166,16 @@ def main():
                 visited.add(key)
                 counters["articles"] += 1
                 expected = row["expected"]
+                if mortise and (path := mortise.choose(product)):
+                    counters["rated_mortise_admissible"] += 1
+                    if (old["model_seconds"] is not None and len(old["candidates"]) == 8
+                            and not deployed_search.query(product) and not deployed_search.supported_leaf(product)
+                            and path not in old["candidates"]):
+                        counters["rated_mortise_possible_order_change"] += 1
+                        counters["rated_mortise_matching"] += expected == path
+                        output.write(json.dumps({"suite": name, "id": row["id"], "stage": "rated_mortise_scope",
+                                                 "expected": expected, "nominated": path,
+                                                 "prior_status": old["status"]}) + "\n")
                 if interface and old["status"] == "classified" and old["model_seconds"] is not None:
                     _, _, correction = interface.compare(product.evidence, old["prediction"], old["candidates"])
                     counters["interface_prior_issues_examined"] += 1

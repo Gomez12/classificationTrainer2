@@ -18,8 +18,9 @@ from article_kind_reserve import ArticleKindReserve
 from catalog_alias_options import CatalogAliasOptions
 from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
 from component_scoped_search import ComponentScopedSearch
+from corroborated_article_search import CorroboratedArticleSearch
 from weighted_article_search import WEIGHTED_ARTICLE_MODES, WeightedArticleSearch
-from mortise_lock_search import MORTISE_LOCK_MODE, MortiseLockSearch
+from mortise_lock_search import MORTISE_LOCK_FIRST, MORTISE_LOCK_MODE, MORTISE_LOCK_RATED, MortiseLockSearch
 from declared_material_search import DeclaredMaterialSearch
 from family_diversity_search import FamilyDiversitySearch
 from archive_trial import reader
@@ -179,8 +180,8 @@ def predict(classifier, product, direct):
     if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         deployed_search = search
-        if isinstance(search, (ArticleKindReserve, CatalogAliasSearch, ComponentScopedSearch, DeclaredMaterialSearch,
-                               FamilyDiversitySearch, MortiseLockSearch, WeightedArticleSearch)):
+        if isinstance(search, (ArticleKindReserve, CatalogAliasSearch, ComponentScopedSearch, CorroboratedArticleSearch,
+                               DeclaredMaterialSearch, FamilyDiversitySearch, MortiseLockSearch, WeightedArticleSearch)):
             # Preserve the sealed classifier's native recovery type and evidence checks.
             sealed_classifier = import_module(type(classifier).__module__)
             deployed_search = sealed_classifier.MachineFunctionSearch(classifier.catalog, search.baseline.lexical)
@@ -317,6 +318,13 @@ def sealed_challenger(spec, bundle, reference, model_dir):
                     "runtime/declared_interface_guard.py", "tests/test_declared_interface.py"}
         if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
             raise ValueError("The declared-interface package contains unrelated changes")
+    if spec.get("verify_rated_mortise_package"):
+        before, after = reference.manifest["artifacts"], manifest["artifacts"]
+        changes = {path for path in before.keys() | after.keys()
+                   if before.get(path, {}).get("sha256") != after.get(path, {}).get("sha256")}
+        expected = {"runtime/classifier.py", "runtime/mortise_lock_search.py", "tests/test_rated_mortise.py"}
+        if changes != expected or manifest["base_manifest_sha256"] != digest(bundle / "manifest.json"):
+            raise ValueError("The rated mortise package contains unrelated changes")
     if (manifest["catalog"] != reference.manifest["catalog"] or manifest["models"] != reference.manifest["models"]
             or any(digest(candidate / path) != digest(bundle / path) for path in shared)):
         raise ValueError("The compared releases differ in parsing, catalogue, policy or model")
@@ -366,7 +374,7 @@ def recorded_predictions(spec, bundle_sha256, device):
     if policy.get("retrieval_mode") in WEIGHTED_ARTICLE_MODES:
         required.update(("tools/weighted_article_search.py", "tools/article_field_retrieval.py",
                          "tools/machine_function_search.py", "tools/product_names.py"))
-    if policy.get("retrieval_mode") == MORTISE_LOCK_MODE:
+    if policy.get("retrieval_mode") in {MORTISE_LOCK_MODE, MORTISE_LOCK_FIRST, MORTISE_LOCK_RATED}:
         required.update(("tools/mortise_lock_search.py", "tools/machine_function_search.py",
                          "tools/certified_hardware.py", "tools/product_names.py"))
     if policy.get("retrieval_mode") == "weighted_included_components":
@@ -722,6 +730,11 @@ def main():
         if not alternate or cached or scope_policy != reference_policy or scope_policy != {"retrieval_mode": "baseline"}:
             raise ValueError("Article interface checks require identical original standalone policies")
         current["article_interface_package"] = {}
+    mortise_package = spec.get("verify_rated_mortise_package", False)
+    if mortise_package:
+        if not alternate or cached or reference_policy != scope_policy or scope_policy != {"retrieval_mode": "baseline"}:
+            raise ValueError("Rated mortise package comparison requires both original standalone policies")
+        current["rated_mortise_package"] = {}
     legacy_package = spec.get("verify_confirmed_legacy_package", False)
     certified_package = spec.get("verify_certified_hardware_package", False)
     if certified_package:
@@ -824,6 +837,7 @@ def main():
             tool_stats = Counter()
             kind_stats = Counter()
             interface_stats = Counter()
+            mortise_stats = Counter()
             agreement_stats = Counter()
             prefix_stats = Counter()
             compatibility_stats = Counter()
@@ -841,6 +855,8 @@ def main():
                 current["article_kind_package"][suite] = kind_stats
             if interface_package:
                 current["article_interface_package"][suite] = interface_stats
+            if mortise_package:
+                current["rated_mortise_package"][suite] = mortise_stats
             if legacy_package:
                 current["confirmed_legacy_package"][suite] = legacy_stats
             if language_trial:
@@ -1061,6 +1077,24 @@ def main():
                                     raise ValueError("An article interface decision changed without the guard")
                                 else:
                                     interface_stats["unchanged_payload"] += 1
+                        if mortise_package:
+                            if method == "reference":
+                                reference_result = result
+                            else:
+                                matching = {**reference_result, "ReleaseVersion": result["ReleaseVersion"]}
+                                prior, revised = original[2]["candidates"], info["candidates"]
+                                if prior == revised:
+                                    if matching != result:
+                                        raise ValueError("An unrelated rated mortise result changed")
+                                    mortise_stats["identical_payload"] += 1
+                                else:
+                                    supported = alternate.series_search.locks.choose(product)
+                                    if (not supported or not original[2]["model_seconds"] or supported in prior
+                                            or revised != [supported, *prior[:-1]]):
+                                        raise ValueError("The package changed protected rated mortise ranks")
+                                    mortise_stats["qualified_offer"] += 1
+                                    mortise_stats["classification_changed"] += matching != result
+                                    mortise_stats["changed_to_exact"] += matching != result and leaf == expected
                         if certified_package:
                             if method == "reference":
                                 reference_result = result
