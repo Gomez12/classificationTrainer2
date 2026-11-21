@@ -485,10 +485,11 @@ def main():
             if name in model_views:
                 raise ValueError("XML context filtering requires the original shortlist presentation")
             model_views[name] = XMLContextOptions(base_model)
-        if arm.get("legacy_article_options"):
-            if name in model_views or arm.get("retrieval_mode") != "legacy_article_normalized":
+        if legacy_options := arm.get("legacy_article_options"):
+            if (name in model_views or arm.get("retrieval_mode") != "legacy_article_normalized"
+                    or legacy_options not in (True, "confirmed_alias")):
                 raise ValueError("Focused legacy evidence requires the same normalized shortlist")
-            model_views[name] = LegacyArticleOptions(base_model)
+            model_views[name] = LegacyArticleOptions(base_model, aliases_only=legacy_options == "confirmed_alias")
         if arm.get("localized_catalog_options"):
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
@@ -571,7 +572,9 @@ def main():
                               and scope_policy == {**reference_policy, "repeated_leaf_options": True})
     sparse_review_only = (scope_policy == {**reference_policy, "sparse_part_review": True}
                           and reference_policy == {"retrieval_mode": "baseline"})
-    legacy_search_only = (scope_policy == {"retrieval_mode": "legacy_article_normalized"}
+    legacy_search = {"retrieval_mode": "legacy_article_normalized"}
+    scoped_legacy_search = {**legacy_search, "legacy_article_options": "confirmed_alias"}
+    legacy_search_only = (scope_policy in (legacy_search, scoped_legacy_search)
                           and reference_policy == {"retrieval_mode": "baseline"} and alternate is None)
     legacy_evidence_only = (scope_policy == {**reference_policy, "legacy_article_options": True}
                             and reference_policy == {"retrieval_mode": "legacy_article_normalized"}

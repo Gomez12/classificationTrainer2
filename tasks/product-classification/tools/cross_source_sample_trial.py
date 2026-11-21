@@ -14,10 +14,35 @@ from time import monotonic
 
 from archive_group_trial import stream as archive_stream
 from archive_trial import reader
+from legacy_article_search import confirmed_sentences, exact_alias, normalized_legacy_fields
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+from product_names import named_fields
+
+
+LEGACY_SCOPE = {"confirmed_bits", "confirmed_drill_drivers", "confirmed_fluorescent", "other_described", "other_shapes"}
+
+
+def legacy_confirmation_stratum(product):
+    fields = normalized_legacy_fields(product.evidence)
+    if not fields:
+        return "other_shapes"
+    title = fields["title"]
+    alias = exact_alias(title, confirmed_sentences(title, fields["specification"]))
+    if alias.startswith("bit "):
+        return "confirmed_bits"
+    if "boorschroefmachine" in alias:
+        return "confirmed_drill_drivers"
+    if alias == "fluorescentielamp tl":
+        return "confirmed_fluorescent"
+    return "other_described"
+
+
+def title_key(product):
+    titles, descriptions = named_fields(product.evidence)
+    return tuple(sorted(titles or descriptions))
 
 
 def source_records(path, kind, modules):
@@ -106,6 +131,10 @@ def main():
     modules = [import_module(f"{package}.{name}") for name in
                ("supplier_archive", "supplier_adapters", "legacy_supplier", "tabular_supplier")]
     blocked, identities, prior_samples = exclusions(spec)
+    scope_quotas = spec.get("legacy_scope_quotas")
+    if scope_quotas and (len(spec["sources"]) != 1 or scope_quotas.keys() != LEGACY_SCOPE
+                         or any(type(value) is not int or value < 1 for value in scope_quotas.values())):
+        raise ValueError("A legacy confirmation draw requires positive quotas for all five distinct strata")
     shared_groups = (set().union(*(groups for groups, _ in blocked.values()))
                      if spec.get("disjoint_across_sources") else set())
     selected_groups = set()
@@ -124,6 +153,7 @@ def main():
         languages = Counter()
         buckets = {}
         visited, excluded = set(), set()
+        previous_titles = set()
         row = {"counts": counts, "languages": languages, "format": known["format"], "complete": False}
         result["cross_source_sampling"][name] = row
         prefix = f"{spec['sample_seed']}:{name}:"
@@ -138,6 +168,8 @@ def main():
                     excluded.add(group)
                 if (product.supplier_id, product.product_id) in identities:
                     excluded.add(group)
+                if scope_quotas and group in excluded:
+                    previous_titles.add(title_key(product))
                 if (group not in excluded and not product.reason and product.product_id and product.evidence):
                     rank = sha256((prefix + product.location).encode()).digest()
                     if group not in buckets or rank < buckets[group][0]:
@@ -149,14 +181,28 @@ def main():
         eligible = set(buckets) - excluded
         candidates = sorted(eligible, key=lambda group: sha256((prefix + group).encode()).digest())
         groups = []
+        group_strata = {}
+        offered, selected = Counter(), Counter()
+        seen_titles = set(previous_titles)
         for group in candidates:
-            if len(groups) >= spec["quota"]:
+            if not scope_quotas and len(groups) >= spec["quota"]:
                 break
             product = buckets[group][1]
             identity = product.supplier_id, product.product_id
             if spec.get("disjoint_across_sources") and (group in selected_groups or identity in selected_identities):
                 continue
+            if scope_quotas:
+                stratum = legacy_confirmation_stratum(product)
+                offered[stratum] += 1
+                title = title_key(product)
+                if not title or title in seen_titles or selected[stratum] >= scope_quotas[stratum]:
+                    continue
+                seen_titles.add(title)
+                selected[stratum] += 1
+            else:
+                stratum = name
             groups.append(group)
+            group_strata[group] = stratum
             selected_groups.add(group)
             selected_identities.add(identity)
         counts["groups"] = len(visited)
@@ -164,6 +210,9 @@ def main():
         counts["eligible_groups"] = len(eligible)
         counts["selected_groups"] = len(groups)
         row["complete"] = counts["articles"] == known["articles"] and counts["groups"] == known["groups"]
+        if scope_quotas:
+            row["strata"] = {stratum: {"eligible_groups": offered[stratum], "selected_groups": selected[stratum], "quota": quota}
+                             for stratum, quota in scope_quotas.items()}
         destination = folder / f"cross-source-{number:02}-{index:02}.json"
         write_json(destination, {
             "source": name, "source_sha256": known["sha256"], "source_counts": counts,
@@ -171,8 +220,10 @@ def main():
             "selection": {"seed": spec["sample_seed"], "quota": spec["quota"], "complete": row["complete"],
                           "prior_sample": prior_samples.get(name), "prior_review_fingerprints": spec["prior_reviews"],
                           "candidate_codes_masked": True,
+                          **({"legacy_scope_quotas": scope_quotas, "identical_prior_titles_excluded": True}
+                             if scope_quotas else {}),
                           "disjoint_across_sources": bool(spec.get("disjoint_across_sources"))},
-            "articles": [{"stratum": name, "group_sha256": group, "normalized": asdict(buckets[group][1])}
+            "articles": [{"stratum": group_strata[group], "group_sha256": group, "normalized": asdict(buckets[group][1])}
                          for group in groups],
         })
         result["private_source_snapshots"][name] = {
