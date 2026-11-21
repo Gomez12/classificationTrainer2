@@ -1,4 +1,4 @@
-"""Compare two checkpoints from one training trajectory on identical unseen articles."""
+"""Compare sealed adapter checkpoints on identical unseen articles."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -24,9 +24,37 @@ from title_trial import predicted, quality
 
 
 METHODS = ("reference", "quarter_hour", "final_checkpoint")
+RECIPE_METHODS = ("reference", "original_recipe", "withheld_recipe")
+
+
+def matched_recipes(spec, session):
+    requested = spec["recipe_training_runs"]
+    checkpoints = spec["checkpoints"]
+    variants = RECIPE_METHODS[1:]
+    if set(requested) != set(variants) or set(checkpoints) != set(variants) or len(set(requested.values())) != 2:
+        raise ValueError("Compare the two registered training recipes")
+    if len({checkpoints[name]["steps"] for name in variants}) != 1:
+        raise ValueError("Recipe checkpoints must have the same optimizer update count")
+    directories = {}
+    by_run = {row["round"]: row for row in session["rounds"]}
+    for method in variants:
+        run = by_run[requested[method]]
+        descriptor = checkpoints[method]
+        final = run["adapter"]
+        directory = verified_adapter_directory(ROOT, descriptor)
+        if (not run.get("teacher_review") or run["reference"] != spec["reference"]
+                or descriptor["dataset_sha256"] != final["dataset_sha256"]
+                or not 0 < descriptor["steps"] <= final["steps"]
+                or directory.name != f"step-{descriptor['steps']:03}"
+                or directory.parent != (ROOT / final["path"]).resolve().parent):
+            raise ValueError("An adapter does not belong to its reviewed source training run")
+        directories[method] = directory
+    return RECIPE_METHODS, checkpoints, directories
 
 
 def matched_checkpoints(spec, session):
+    if "recipe_training_runs" in spec:
+        return matched_recipes(spec, session)
     checkpoints = spec["checkpoints"]
     training = next(row for row in session["rounds"] if row["round"] == spec["training_run"])
     early, final = (checkpoints[name] for name in METHODS[1:])
@@ -39,7 +67,7 @@ def matched_checkpoints(spec, session):
     final_path = verified_adapter_directory(ROOT, final)
     if early_path.parent != final_path.parent or early_path.name != f"step-{early['steps']:03}":
         raise ValueError("The earlier checkpoint must be a step on the final checkpoint trajectory")
-    return checkpoints, final_path
+    return METHODS, checkpoints, {"quarter_hour": early_path, "final_checkpoint": final_path}
 
 
 def main():
@@ -54,7 +82,7 @@ def main():
     session = read_json(folder / "progress.json")
     report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
     wall_deadline = datetime.fromisoformat(spec["wall_deadline"])
-    checkpoints, final_path = matched_checkpoints(spec, session)
+    methods, checkpoints, directories = matched_checkpoints(spec, session)
     current = {"round": number, "hypothesis": spec["hypothesis"], "status": "running", "started_at": now(),
                "metrics": {}, "panels": {}, "checkpoints": checkpoints}
     observations = defaultdict(lambda: defaultdict(list))
@@ -72,7 +100,7 @@ def main():
         scores = {}
         for panel in current["panels"]:
             scores[panel] = {}
-            for method in METHODS:
+            for method in methods:
                 counts = quality(observations[panel][method])
                 measured_groups = groups[panel][method].values()
                 timings = durations[panel][method]
@@ -98,8 +126,9 @@ def main():
     classifier = import_module("checkpoint_trial_runtime.classifier").Classifier(bundle, args.model_dir)
     classifier.warm()
     model = classifier.model
-    model.model = load_adapter(ROOT, model.model, checkpoints["quarter_hour"], "quarter_hour")
-    model.model.load_adapter(final_path, "final_checkpoint", local_files_only=True, is_trainable=False)
+    first, second = methods[1:]
+    model.model = load_adapter(ROOT, model.model, checkpoints[first], first)
+    model.model.load_adapter(directories[second], second, local_files_only=True, is_trainable=False)
     current.update(device=model.device, standalone_bundle={"release_id": manifest["release_id"],
                    "path": bundle.relative_to(ROOT).as_posix(), "manifest_sha256": checksum})
 
@@ -133,7 +162,7 @@ def main():
                     raise ValueError("An expected label falls outside the pinned catalog")
                 saved = cached.get(panel, {}).get(row["id"])
                 observed = []
-                for method in METHODS:
+                for method in methods:
                     if method == "reference" and saved:
                         if (saved["expected"], saved["group"]) != (expected, row["group"]):
                             raise ValueError("The recorded label or group differs from the selected example")
@@ -176,7 +205,7 @@ def main():
             completed = sum(panel["paired"] for panel in current["panels"].values())
             publish(f"Comparing the same {completed}/{sum(map(len, work))} articles across three model states")
     current.update(status="measured" if complete else "partial", finished_at=now())
-    publish("Saved matched base, quarter-hour, and final-checkpoint outputs", True)
+    publish("Saved matched base and adapter checkpoint outputs", True)
 
 
 if __name__ == "__main__":
