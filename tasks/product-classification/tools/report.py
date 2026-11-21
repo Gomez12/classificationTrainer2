@@ -179,6 +179,10 @@ def report(session_id=None):
                 heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
                 layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
                 comparison = historic
+        if targeted := metadata.get("targeted_native_comparison"):
+            comparison = read_json(TASK / targeted)
+            scope = "<p class='scope'>This separate sample concentrates on recent Makita legacy cases.</p>"
+            overview.append(("targeted-native", "Targeted legacy evaluation", scope + matched_native_evidence(comparison)))
         latest_teacher = active_session or next((session for session in sessions
                                                  if session.get("mode") == "teacher_review"), None)
         if latest_teacher:

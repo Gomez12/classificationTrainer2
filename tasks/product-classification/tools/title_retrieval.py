@@ -17,6 +17,8 @@ from technical_retrieval import TechnicalRetrieval
 from xml_context_search import XMLContextSearch, XML_SEARCH_MODES
 from xml_article_properties import XMLArticleProperties, XML_PROPERTY_MODES
 from xml_corroborated_search import XML_CORROBORATED_MODE, XMLCorroboratedSearch
+from xml_french_phrase_search import FRENCH_PHRASE_MODES, FrenchPhraseSearch
+from xml_group_corroboration_search import GROUP_CORROBORATION_MODES, GroupCorroborationSearch
 from xml_group_variant_search import XML_GROUP_VARIANT_MODE, XMLGroupVariantSearch
 from xml_intro_phrase_search import XML_INTRO_MODES, XMLIntroPhraseSearch
 
@@ -103,6 +105,10 @@ def search_view(catalog, lexical, mode, role_search=None):
         return XMLArticleProperties(lexical, mode)
     if mode == XML_CORROBORATED_MODE:
         return XMLCorroboratedSearch(catalog, lexical)
+    if mode in FRENCH_PHRASE_MODES:
+        return FrenchPhraseSearch(catalog, lexical, mode)
+    if mode in GROUP_CORROBORATION_MODES:
+        return GroupCorroborationSearch(lexical, mode)
     if mode == XML_GROUP_VARIANT_MODE:
         return XMLGroupVariantSearch(catalog, lexical)
     if mode in XML_INTRO_MODES:

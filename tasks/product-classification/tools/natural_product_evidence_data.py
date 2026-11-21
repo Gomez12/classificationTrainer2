@@ -19,11 +19,12 @@ SPLITS = ("development", "confirmation")
 FORMATS = {"json", "xml", "xlsx", "zip"}
 
 
-def records(catalog, authored, exclusions, case_prefix="SYN-NATURAL-PRODUCT"):
+def records(catalog, authored, exclusions, case_prefix="SYN-NATURAL-PRODUCT", *, controls_per_split=False):
     lookup = defaultdict(list)
     for leaf in catalog.leaves:
         lookup[leaf.rsplit("/", 1)[1]].append(leaf)
     produced = {split: [] for split in SPLITS}
+    authored_counts = Counter()
     families = set(exclusions)
     with authored.open(encoding="utf-8", newline="") as stream:
         for number, row in enumerate(csv.reader(stream, delimiter="\t"), 1):
@@ -43,7 +44,9 @@ def records(catalog, authored, exclusions, case_prefix="SYN-NATURAL-PRODUCT"):
                 raise ValueError(f"Expected text attributes on source line {number}")
             base = len(produced[split]) + 1
             scenarios = [(name, description, attributes, leaf, rationale)]
-            if number % 4 == 0:
+            authored_counts[split] += 1
+            control_ordinal = authored_counts[split] if controls_per_split else number
+            if control_ordinal % 4 == 0:
                 _, _, unspecified, reason, compatibility = COPY[language]
                 scenarios.append((unspecified, reason, {compatibility: catalog.nodes[leaf][language]}, None,
                                   "The compatible host is stated and the supplied product remains unknown."))

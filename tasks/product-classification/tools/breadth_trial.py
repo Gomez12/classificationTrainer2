@@ -23,6 +23,7 @@ from binary_options import BinaryOptions
 from family_search import FamilySearch
 from build_archive_candidate import ROOT, TASK, build
 from catalog_language import CatalogLanguage, article_language_text
+from conditional_choice_prior import ConditionalChoicePrior
 from declared_variant import DeclaredVariant
 from direct_title import DirectTitle
 from explicit_review import ExplicitReview
@@ -515,6 +516,10 @@ def main():
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
             model_views[name] = PermutationOptions(base_model)
+        if "conditional_choice_prior" in arm:
+            if name in model_views or name != "challenger" or spec.get("challenger_bundle"):
+                raise ValueError("Conditional choice scoring requires the original standalone comparison")
+            model_views[name] = ConditionalChoicePrior(base_model, arm["conditional_choice_prior"])
         if "binary_review_score" in arm:
             if name in model_views:
                 raise ValueError("Binary scoring requires the original option data")
@@ -753,6 +758,11 @@ def main():
                                 language_stats[f"{method}_wrong"] += tag not in {"und", expected_tag}
                         if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
                             info["option_order"] = engine.model.last
+                        if isinstance(engine.model, ConditionalChoicePrior):
+                            if info["candidates"] != original[2]["candidates"]:
+                                raise ValueError("A score correction changed the shortlist")
+                            if info["model_seconds"] is not None:
+                                info["conditional_choice_prior"] = engine.model.last
                         if isinstance(engine.model, BinaryOptions) and info["model_seconds"] is not None:
                             info["binary_scores"] = engine.model.last
                         if isinstance(engine.model, ScoringTrace) and info["model_seconds"] is not None:
@@ -814,6 +824,7 @@ def main():
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "option_order": info.get("option_order"),
+                        "conditional_choice_prior": info.get("conditional_choice_prior"),
                         "binary_scores": info.get("binary_scores"),
                         "score_trace": info.get("score_trace"),
                         "family_search": info.get("family_search"),
