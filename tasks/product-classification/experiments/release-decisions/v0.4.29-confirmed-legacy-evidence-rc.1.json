@@ -1,0 +1,78 @@
+{
+  "release_id": "v0.4.29-confirmed-legacy-evidence-rc.1",
+  "status": "verified_experimental",
+  "approved": true,
+  "production_approved": false,
+  "session": "teacher-ten-hour-20261120",
+  "run": 24,
+  "compared_to": "v0.4.25-reproducible-retrieval-rc.1",
+  "manifest": "experiments/candidates/legacy-scope/v0.4.29-confirmed-legacy-evidence-rc.1.manifest.json",
+  "manifest_sha256": "088185558dbc0589dc5d8f3202237619bece88446c776f8deb6c582b516de8d2",
+  "evaluation": "experiments/evaluations/teacher-ten-hour-20261120.json",
+  "fresh_pairs": 491,
+  "classification": {
+    "native": {
+      "records": 304,
+      "eligible": 203,
+      "exact": [
+        69,
+        89
+      ],
+      "wrong_issues": [
+        26,
+        24
+      ]
+    },
+    "new_frozen_legacy": {
+      "records": 64,
+      "eligible": 52,
+      "exact": [
+        5,
+        9
+      ],
+      "wrong_issues": [
+        9,
+        9
+      ],
+      "appropriate_reviews": [
+        11,
+        11
+      ]
+    },
+    "outside_scope_identical_results_and_order": 435
+  },
+  "portable_tests": {
+    "passed": 57
+  },
+  "cli_evidence": {
+    "offline": true,
+    "hash_seed": 7,
+    "cases_per_package": 5,
+    "result": {
+      "classified": 2,
+      "needs_review": 2,
+      "invalid_input": 1
+    },
+    "fixture_sha256": "e6275f42812db6aa6464c41ab208ee1d8ed44d3089ac897c28be669d08f58e10",
+    "local_receipt": ".artifacts/teacher-ten-hour-20261120/confirmed-legacy-cli-smoke.json",
+    "receipt_sha256": "1e36dd9bb7743503411048f2a2ac3d52247487a99a02082b97ccf5e2325805c0"
+  },
+  "gates": {
+    "pinned_model_catalog_schema": "passed",
+    "independent_cli": "passed",
+    "native_exact_regression": "none observed",
+    "production_release": "not accepted",
+    "historical_dashboard_comparison": "in preparation"
+  },
+  "decision": "Publish a recoverable local experimental candidate for scoped legacy improvement. Keep stable promotion pending.",
+  "limitations": [
+    "The positive native scope deliberately samples legacy alias shapes. It does not estimate population accuracy.",
+    "On new fictional legacy examples the absolute exact rate is still low; nine labels remain wrong, and one new English Torx error replaces an earlier different error.",
+    "No real independently verified Golden records or calibrated confidence measurements are available."
+  ],
+  "recovery": {
+    "builder": "tools/build_confirmed_legacy_candidate.py",
+    "base_manifest": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "independent_command": "python classify.py --model-dir /path/to/pinned-model --input /path/to/products.xml"
+  }
+}
