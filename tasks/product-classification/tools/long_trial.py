@@ -412,9 +412,8 @@ def page(report, session, active=None):
         ) + "<p>The expected class is supplied as an option. These measurements isolate candidate scoring.</p>"))
     summary = session.get("summary", {})
     if summary:
-        sections.extend((name, bullets(summary[name])) for name in (
-            "Starting state", "Changes detected", "What improved", "Regressions and failed approaches", "Remaining work"
-        ) if summary.get(name))
+        sections.extend((name, bullets([items] if isinstance(items, str) else items))
+                        for name, items in summary.items() if items)
         sections.append(("Resources", table(("Measure", "Value"), [
             ("Elapsed session time", f"{session['elapsed_seconds'] / 60:.1f} minutes"),
             ("Measured run time", f"{session['experimental_seconds'] / 60:.1f} minutes"),

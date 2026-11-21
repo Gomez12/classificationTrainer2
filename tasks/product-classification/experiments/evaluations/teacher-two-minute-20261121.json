@@ -5,9 +5,9 @@
   "review_interval_seconds": 120,
   "started_at": "2026-11-21T14:51:06.570383+00:00",
   "scheduled_end": "2026-11-21T18:51:06.570383+00:00",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher identified a margin trade-off and verified early group validation",
-  "updated_at": "2026-11-21T18:34:27.036721+00:00",
+  "status": "completed",
+  "phase": "Teacher reviewed all recorded intervals",
+  "updated_at": "2026-11-21T18:51:16.923240+00:00",
   "rounds": [
     {
       "round": 1,
@@ -21743,6 +21743,1688 @@
         ],
         "next_experiment": "Run genuine MPS inference at both cutoffs on all seven affected rows with complete associated groups and extra controls."
       }
+    },
+    {
+      "round": 120,
+      "hypothesis": "Fresh runtime decisions reproduce predicted coverage and error changes on affected native groups.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:34:27.647992+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.197047958499752,
+          "semantic_inferences": 13
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.171434479416348,
+          "semantic_inferences": 13
+        }
+      },
+      "panels": {
+        "english_two_minute_native": {
+          "target": 6,
+          "paired": 6,
+          "dataset_sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3",
+          "label": "All potentially affected threshold outcomes and original exact controls",
+          "evidence_kind": "native provisional",
+          "unresolved": 1,
+          "groups": 6,
+          "families": 5,
+          "branches": 4
+        },
+        "french_two_minute_native": {
+          "target": 3,
+          "paired": 3,
+          "dataset_sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d",
+          "label": "All potentially affected threshold outcomes and original exact controls",
+          "evidence_kind": "native provisional",
+          "unresolved": 0,
+          "groups": 3,
+          "families": 2,
+          "branches": 2
+        },
+        "dutch_two_minute_holdout": {
+          "target": 5,
+          "paired": 5,
+          "dataset_sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+          "label": "All potentially affected threshold outcomes and original exact controls",
+          "evidence_kind": "native provisional",
+          "unresolved": 1,
+          "groups": 4,
+          "families": 4,
+          "branches": 4
+        },
+        "french_new_native_v2": {
+          "target": 2,
+          "paired": 2,
+          "dataset_sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961",
+          "label": "All potentially affected threshold outcomes and original exact controls",
+          "evidence_kind": "native provisional",
+          "unresolved": 0,
+          "groups": 2,
+          "families": 2,
+          "branches": 2
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T18:35:21.661932+00:00",
+      "panel_scores": {
+        "english_two_minute_native": {
+          "reference": {
+            "cases": 5,
+            "classified": 5,
+            "eligible": 5,
+            "eligible_classified": 5,
+            "correct": 4,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "group_weighted_exact": 0.8
+          },
+          "challenger": {
+            "cases": 5,
+            "needs_review": 2,
+            "eligible": 5,
+            "eligible_classified": 3,
+            "correct": 3,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 3,
+            "group_weighted_exact": 0.6
+          }
+        },
+        "french_two_minute_native": {
+          "reference": {
+            "cases": 3,
+            "classified": 3,
+            "eligible": 2,
+            "eligible_classified": 2,
+            "correct": 1,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "ambiguous": 1,
+            "appropriate_abstentions": 0,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 3,
+            "needs_review": 2,
+            "eligible": 2,
+            "eligible_classified": 1,
+            "correct": 1,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "classified": 1,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.5
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "reference": {
+            "cases": 4,
+            "classified": 4,
+            "eligible": 4,
+            "eligible_classified": 4,
+            "correct": 3,
+            "shortlist_hits": 3,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "group_weighted_exact": 0.75
+          },
+          "challenger": {
+            "cases": 4,
+            "needs_review": 1,
+            "eligible": 4,
+            "eligible_classified": 3,
+            "correct": 3,
+            "shortlist_hits": 3,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 3,
+            "group_weighted_exact": 0.75
+          }
+        },
+        "french_new_native_v2": {
+          "reference": {
+            "cases": 2,
+            "classified": 2,
+            "eligible": 2,
+            "eligible_classified": 2,
+            "correct": 1,
+            "shortlist_hits": 1,
+            "level1_correct": 2,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 2,
+            "needs_review": 1,
+            "eligible": 2,
+            "eligible_classified": 1,
+            "correct": 1,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "classified": 1,
+            "group_weighted_exact": 0.5
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2347941888,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-21T18:35:21.661901+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "verified_margin_125",
+        "changes": "Use an exact runtime override for the minimum semantic score margin."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 55.769,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-120.jsonl",
+        "sha256": "31e9946acd1e84319a369527e9ad97d3ecf3693c184f16d458f17fbafad4c264"
+      },
+      "decision": "Reject the threshold as the broad default and confirm the timing result separately.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:35:50.627196+00:00",
+        "assessment": "Run 120 completed all 16 native pairs in 55.769 seconds (17.21 pairs/min). On this intentionally enriched control set, the higher threshold changes exact from nine to eight of 13 and wrong from four to zero. The prior correct English flap wheel is the lost issue. Appropriate reviews increase by one. Runtime outcomes support the direction of the retrospective warning, with no new groups.",
+        "examples": [
+          "The French carbide router set and wrong Dutch clothing route both move to review instead of the unsuitable original labels.",
+          "Correct explicit controls remain valid, including the insulated voltage tester.",
+          "The broad recommended runtime keeps its earlier score policy. Timing variation and reviewer overhead are the remaining cadence questions."
+        ],
+        "next_experiment": "Repeat exactly the first 40 paired records and candidate packages from the initial timing test with fresh semantic calls. Measure worker and review time separately."
+      }
+    },
+    {
+      "round": 121,
+      "hypothesis": "Repeating the same 40 ordered article comparisons measures first-checkpoint repeatability on the pinned workloads.",
+      "status": "partial",
+      "started_at": "2026-11-21T18:35:51.437868+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.0489342920482159,
+          "semantic_inferences": 38
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.035569625091739,
+          "semantic_inferences": 38
+        }
+      },
+      "panels": {
+        "dutch_five_minute_native": {
+          "target": 32,
+          "paired": 32,
+          "dataset_sha256": "0e39b392c100f8a2a059ca467791cf8dcb0238285d6560cc0b976e9d3e2896a0",
+          "label": "Exact original cadence comparison prefix",
+          "evidence_kind": "native provisional",
+          "unresolved": 13,
+          "groups": 31,
+          "families": 18,
+          "branches": 7
+        },
+        "french_five_minute_native": {
+          "target": 8,
+          "paired": 6,
+          "dataset_sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22",
+          "label": "Exact original cadence comparison prefix",
+          "evidence_kind": "native provisional",
+          "unresolved": 3,
+          "groups": 8,
+          "families": 5,
+          "branches": 4
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T18:37:29.231300+00:00",
+      "panel_scores": {
+        "dutch_five_minute_native": {
+          "reference": {
+            "cases": 19,
+            "needs_review": 12,
+            "eligible": 18,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 8,
+            "level1_correct": 4,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.2222222222222222
+          },
+          "challenger": {
+            "cases": 19,
+            "needs_review": 10,
+            "eligible": 18,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 10,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 6,
+            "classified": 9,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        },
+        "french_five_minute_native": {
+          "reference": {
+            "cases": 4,
+            "classified": 2,
+            "eligible": 4,
+            "eligible_classified": 2,
+            "correct": 2,
+            "shortlist_hits": 2,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5
+          },
+          "challenger": {
+            "cases": 4,
+            "classified": 2,
+            "eligible": 4,
+            "eligible_classified": 2,
+            "correct": 2,
+            "shortlist_hits": 2,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2894970880,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "tool_function_package": {
+        "dutch_five_minute_native": {
+          "unchanged_outside_scope": 30,
+          "changed_outcome": 2,
+          "within_scope": 2,
+          "changed_shortlist": 2,
+          "recovered": 2,
+          "correct_recoveries": 2
+        },
+        "french_five_minute_native": {
+          "unchanged_outside_scope": 6,
+          "changed_outcome": 0
+        }
+      },
+      "finished_at": "2026-11-21T18:37:29.231279+00:00",
+      "reference": {
+        "release": "v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+        "changes": "Update the installed test expectations for the measured hinge-only runtime"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 99.757,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-121.jsonl",
+        "sha256": "5ae140e2881dbd9c1f5c93a2d13b4d64bd050c4acbe61836b5c39973aac4e806"
+      },
+      "decision": "Continue only on the unmatched higher-index articles.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:37:58.534903+00:00",
+        "assessment": "Run 121 saved 38 full pairs, 32 Dutch and six French, in 99.757 seconds (22.86 pairs/min). The original first interval saved 40 in 99.147 seconds. All 76 fresh arm decisions, labels, groups and ordered candidate lists are identical to their original prefix.",
+        "examples": [
+          "The articulated driver and mains combination hammer retain the same category-path changes.",
+          "The 38-pair boundary leaves two previously completed French article groups for the resumed run.",
+          "No new groups relative to the fixed timing workload. Measured short-window capacity varied by two pairs."
+        ],
+        "next_experiment": "Repeat the remaining 34 original French records in order, time the worker independently, and check exact combined result equivalence."
+      }
+    },
+    {
+      "round": 122,
+      "hypothesis": "Completing the exact remaining workload quantifies repeated short-run overhead while preserving all decisions.",
+      "status": "partial",
+      "started_at": "2026-11-21T18:37:59.457834+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2924945838749409,
+          "semantic_inferences": 31
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2818497500848025,
+          "semantic_inferences": 31
+        }
+      },
+      "panels": {
+        "french_five_minute_native": {
+          "target": 34,
+          "paired": 31,
+          "dataset_sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22",
+          "label": "Unmeasured fixed timing cohort suffix",
+          "evidence_kind": "native provisional",
+          "unresolved": 8,
+          "groups": 34,
+          "families": 25,
+          "branches": 10
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T18:39:37.665539+00:00",
+      "panel_scores": {
+        "french_five_minute_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 11,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 3,
+            "shortlist_hits": 15,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 7,
+            "classified": 13,
+            "group_weighted_exact": 0.125
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 11,
+            "eligible": 24,
+            "eligible_classified": 13,
+            "correct": 3,
+            "shortlist_hits": 15,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 7,
+            "classified": 13,
+            "group_weighted_exact": 0.125
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2658598912,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "tool_function_package": {
+        "french_five_minute_native": {
+          "unchanged_outside_scope": 31,
+          "changed_outcome": 0
+        }
+      },
+      "finished_at": "2026-11-21T18:39:37.665509+00:00",
+      "reference": {
+        "release": "v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+        "changes": "Update the installed test expectations for the measured hinge-only runtime"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 100.185,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-122.jsonl",
+        "sha256": "501363cc7b68fbb9e10c65095aa7570b3b15743f91f944566eb0608708112ace"
+      },
+      "decision": "Complete the three unread original records as a final measured boundary.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:40:01.134105+00:00",
+        "assessment": "Run 122 completed 31 of 34 planned pairs in 100.185 seconds (18.57 pairs/min). Across the 69 already repeated pairs all recorded classifications and shortlist orders match. The model and review restarts now require a third short window, while the initial two-minute pass required two.",
+        "examples": [
+          "A lower capacity second interval leaves three aligned French groups.",
+          "Zero differences in 138 arms, and no new product groups in the timing repeat.",
+          "Active-model availability and changing per-article inference latency are the timing bottlenecks."
+        ],
+        "next_experiment": "Repeat precisely the last three French records and include the cost of this isolated startup in the matched-workload comparison."
+      }
+    },
+    {
+      "round": 123,
+      "hypothesis": "A short final completion window reproduces the exact remaining decisions and measures one additional separate startup.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:40:01.893436+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5742540420033038,
+          "semantic_inferences": 3
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.5742461250629276,
+          "semantic_inferences": 3
+        }
+      },
+      "panels": {
+        "french_five_minute_native": {
+          "target": 3,
+          "paired": 3,
+          "dataset_sha256": "271041be6d17d083525d7f899204e7514fb36ef9cc43f9625f3eb71941bc9c22",
+          "label": "Unmeasured fixed timing cohort suffix",
+          "evidence_kind": "native provisional",
+          "unresolved": 1,
+          "groups": 3,
+          "families": 2,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T18:40:21.843941+00:00",
+      "panel_scores": {
+        "french_five_minute_native": {
+          "reference": {
+            "cases": 2,
+            "classified": 2,
+            "eligible": 2,
+            "eligible_classified": 2,
+            "correct": 0,
+            "shortlist_hits": 0,
+            "level1_correct": 0,
+            "level2_correct": 0,
+            "level3_correct": 0,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 2,
+            "classified": 2,
+            "eligible": 2,
+            "eligible_classified": 2,
+            "correct": 0,
+            "shortlist_hits": 0,
+            "level1_correct": 0,
+            "level2_correct": 0,
+            "level3_correct": 0,
+            "group_weighted_exact": 0.0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2853666816,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.43-portable-bearing-hinge-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3"
+      },
+      "challenger_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "tool_function_package": {
+        "french_five_minute_native": {
+          "unchanged_outside_scope": 3,
+          "changed_outcome": 0
+        }
+      },
+      "finished_at": "2026-11-21T18:40:21.843914+00:00",
+      "reference": {
+        "release": "v0.4.43-portable-bearing-hinge-rc.1",
+        "manifest_sha256": "810e9ccf14ad53fac27074dcd50dcac3ed677561d9f8adfd207fd0b686ec81e3",
+        "changes": "Update the installed test expectations for the measured hinge-only runtime"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 21.208,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-123.jsonl",
+        "sha256": "b06b170584b50dbf3a5be9884a85acfe0c433cd3f1c12cc46b6e3a38a35f0adc"
+      },
+      "decision": "Record the cadence repeat. Test whether choosing source evidence without generating new text can improve raw category availability.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:41:22.394574+00:00",
+        "assessment": "Run 123 completed the last three French pairs in 21.208 seconds. All 72 repeated pairs match the original decisions, provisional references and ordered candidate paths. Total repeated worker time 221.150 seconds versus 222.567 seconds in the prior long run, and 193.267 seconds in this session's first two-window pass.",
+        "examples": [
+          "The third setup starts the same offline model, classifies precisely the remaining records, and exits.",
+          "The earlier first checkpoint retains the useful speed benefit while full-worker time variation is material.",
+          "No new groups in the timing repeat. New candidate discovery rather than waiting is the remaining useful technical question."
+        ],
+        "next_experiment": "Let LFM3 choose among verbatim title, description and property views using one constrained call. Compare raw top-eight recall for both current English and French dirty-source panels."
+      }
+    },
+    {
+      "round": 124,
+      "hypothesis": "Source-grounded field selection exposes exact catalog paths without generating aliases or overriding the strongest original candidates.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:41:23.221645+00:00",
+      "metrics": {},
+      "device": "mps",
+      "retrieval_metrics": {
+        "french_new_native_v2": {
+          "structured_machine_function": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "median_seconds": 0.02385970880277455
+          },
+          "weighted_article_sealed": {
+            "eligible": 17,
+            "leaf_at_8": 6,
+            "family_at_8": 9,
+            "median_seconds": 0.008680250030010939
+          },
+          "verbatim_evidence_reserve": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "median_seconds": 0.3551295408979058
+          }
+        },
+        "english_two_minute_native": {
+          "structured_machine_function": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.02823712513782084
+          },
+          "weighted_article_sealed": {
+            "eligible": 15,
+            "leaf_at_8": 10,
+            "family_at_8": 12,
+            "median_seconds": 0.006137749878689647
+          },
+          "verbatim_evidence_reserve": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.3449140409938991
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_new_native_v2": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 15,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961"
+        },
+        "english_two_minute_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 14,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-21T18:41:47.993984+00:00",
+      "peak_process_rss_bytes": 2282323968,
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-21T18:41:47.993955+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "verbatim_evidence_reserve",
+        "changes": "One learned field choice, retaining the full existing field language and protecting six candidates."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 26.283,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-124.jsonl",
+        "sha256": "9ecb76239b2dba6c9f6ed3b76ea1c616821ac5c5ef226bacda1a84736ac3c9f0"
+      },
+      "decision": "Preserve the model field-routing result and compare the better raw weighted alternative on the fresh French cohort.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:42:31.891654+00:00",
+        "assessment": "Run 124 compared 32 eligible articles in 26.283 seconds (73.05/min), using a real permitted model call on each. It selected a field in 15 and changed 13 shortlists. The original and learned routes both offer 12 exact leaves, with zero gain or loss. Weighted fields offer 16.",
+        "examples": [
+          "The French insulated manual frame saw gains the exact hand-tool path only with weighted retrieval.",
+          "Three English alternatives include a whole bandsaw and a workbench. One direct workwear result makes the raw shortlist difference operationally irrelevant.",
+          "Median retrieval with the model field selector is around 0.35 seconds with no quality benefit. The weighted variant adds almost no retrieval time."
+        ],
+        "next_experiment": "Compare actual LFM3 issues and abstentions on all 24 newly reviewed French records using the earlier weighted recipe with half lexical influence."
+      }
+    },
+    {
+      "round": 125,
+      "hypothesis": "Weighted fields can improve usable output on the second French native cohort without trading away supported existing classifications.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:42:32.629079+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.2700218954123557,
+          "semantic_inferences": 24
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.170074645895511,
+          "semantic_inferences": 24
+        }
+      },
+      "panels": {
+        "french_new_native_v2": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961",
+          "label": "New blinded 24-article French native panel; provisional Teacher expectations.",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 23,
+          "families": 15,
+          "branches": 5
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-21T18:43:49.995437+00:00",
+      "panel_scores": {
+        "french_new_native_v2": {
+          "reference": {
+            "cases": 19,
+            "needs_review": 15,
+            "eligible": 17,
+            "eligible_classified": 4,
+            "correct": 1,
+            "shortlist_hits": 5,
+            "level1_correct": 2,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "classified": 4,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.0625
+          },
+          "challenger": {
+            "cases": 19,
+            "classified": 4,
+            "eligible": 17,
+            "eligible_classified": 4,
+            "correct": 2,
+            "shortlist_hits": 6,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "needs_review": 15,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.125
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2929999872,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-21T18:43:49.995406+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "weighted_half_lexical_french_v2",
+        "changes": "Evaluate the strongest earlier weighted trade-off on a new source panel."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 78.855,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-125.jsonl",
+        "sha256": "3d906066ba301ec54fea34182ce1ab37e123a3b9ee5f0cb29ffc5e59ef2462c1"
+      },
+      "decision": "Keep weighted ranking as research and measure which stage needs work across the newly collected varied sources.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:44:30.238764+00:00",
+        "assessment": "Run 125 completed all 24 matched French cases in 78.855 seconds (18.26 cases/min). Exact rises one to two of 17 and wrong drops three to two, with both appropriate reviews retained. The 23 evaluation groups are reused. One new wrong and uneven outcomes across prior language scopes prevent promotion.",
+        "examples": [
+          "The parallel locking pliers gains its correct label without a narrow rule.",
+          "The insulated manual hacksaw becomes a wrong scroll-saw frame even though the correct hand-tool option is now offered.",
+          "The socket and carbide router kit change from wrong to review; neither recovers its exact missing leaf."
+        ],
+        "next_experiment": "Attribute correct, missed selection, sibling only, missing family and pre-model outcomes on all 120 new actual product records without new model calls."
+      }
+    },
+    {
+      "round": 126,
+      "hypothesis": "The exact-leaf and product-family discovery deficit remains the larger error source across new French, Dutch and English feeds.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:44:30.931911+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "margin_transfer": {
+        "english_two_minute_native": {
+          "native_review_sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3",
+          "baseline": {
+            "records": 24,
+            "eligible": 15,
+            "exact": 5,
+            "wrong": 4,
+            "unresolved_issued": 3,
+            "appropriate_review": 0
+          },
+          "margin_review": {
+            "records": 24,
+            "eligible": 15,
+            "exact": 4,
+            "wrong": 3,
+            "unresolved_issued": 2,
+            "appropriate_review": 0
+          }
+        },
+        "french_two_minute_native": {
+          "native_review_sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d",
+          "baseline": {
+            "records": 26,
+            "eligible": 18,
+            "exact": 1,
+            "wrong": 8,
+            "unresolved_issued": 4,
+            "appropriate_review": 1
+          },
+          "margin_review": {
+            "records": 26,
+            "eligible": 18,
+            "exact": 1,
+            "wrong": 7,
+            "unresolved_issued": 4,
+            "appropriate_review": 2
+          }
+        },
+        "dutch_two_minute_dev": {
+          "native_review_sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+          "baseline": {
+            "records": 23,
+            "eligible": 16,
+            "exact": 2,
+            "wrong": 2,
+            "unresolved_issued": 2,
+            "appropriate_review": 2
+          },
+          "margin_review": {
+            "records": 23,
+            "eligible": 16,
+            "exact": 2,
+            "wrong": 2,
+            "unresolved_issued": 2,
+            "appropriate_review": 2
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "native_review_sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+          "baseline": {
+            "records": 23,
+            "eligible": 17,
+            "exact": 6,
+            "wrong": 4,
+            "unresolved_issued": 2,
+            "appropriate_review": 0
+          },
+          "margin_review": {
+            "records": 23,
+            "eligible": 17,
+            "exact": 6,
+            "wrong": 3,
+            "unresolved_issued": 2,
+            "appropriate_review": 0
+          }
+        },
+        "french_new_native_v2": {
+          "native_review_sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961",
+          "baseline": {
+            "records": 24,
+            "eligible": 17,
+            "exact": 1,
+            "wrong": 3,
+            "unresolved_issued": 2,
+            "appropriate_review": 2
+          },
+          "margin_review": {
+            "records": 24,
+            "eligible": 17,
+            "exact": 1,
+            "wrong": 2,
+            "unresolved_issued": 2,
+            "appropriate_review": 2
+          }
+        }
+      },
+      "phase": "Saved retrospective selective-issuance transfer counts",
+      "updated_at": "2026-11-21T18:44:30.965788+00:00",
+      "failure_stages": {
+        "exact_candidate_not_selected": 25,
+        "unresolved": 30,
+        "exact": 15,
+        "same_family_without_expected_leaf": 8,
+        "missing_expected_family": 35,
+        "insufficient": 7
+      },
+      "failure_stages_by_suite": {
+        "english_two_minute_native": {
+          "exact_candidate_not_selected": 3,
+          "unresolved": 8,
+          "exact": 5,
+          "same_family_without_expected_leaf": 2,
+          "missing_expected_family": 5,
+          "insufficient": 1
+        },
+        "french_two_minute_native": {
+          "missing_expected_family": 10,
+          "exact_candidate_not_selected": 5,
+          "unresolved": 6,
+          "insufficient": 2,
+          "same_family_without_expected_leaf": 2,
+          "exact": 1
+        },
+        "dutch_two_minute_dev": {
+          "exact_candidate_not_selected": 6,
+          "insufficient": 2,
+          "missing_expected_family": 7,
+          "same_family_without_expected_leaf": 1,
+          "exact": 2,
+          "unresolved": 5
+        },
+        "dutch_two_minute_holdout": {
+          "exact_candidate_not_selected": 7,
+          "unresolved": 6,
+          "missing_expected_family": 4,
+          "exact": 6
+        },
+        "french_new_native_v2": {
+          "exact_candidate_not_selected": 4,
+          "same_family_without_expected_leaf": 3,
+          "missing_expected_family": 9,
+          "unresolved": 5,
+          "insufficient": 2,
+          "exact": 1
+        }
+      },
+      "finished_at": "2026-11-21T18:44:30.965778+00:00",
+      "groups": 112,
+      "source_records": 120,
+      "proposed_margin": 1.25,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "new_native_failure_funnel",
+        "changes": "Independently count fresh archived discovery and semantic decision gaps."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.21,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-126.jsonl",
+        "sha256": "dca5f8c1d104e451528a68c1246dd638a210ad644f3823427dacb00374bec805"
+      },
+      "decision": "Compare the candidate-recall impact of a simpler fuzzy policy and keep constraints on the evidence.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:45:17.889359+00:00",
+        "assessment": "Run 126 attributed all 120 original decisions across 112 groups in 0.210 seconds. Of 83 eligible, 15 are exact, 25 had their correct leaf offered but missed, eight offered only siblings and 35 did not offer the expected family. Thirty unresolved and seven insufficient are preserved separately.",
+        "examples": [
+          "In the second fresh French draw, nine expected families are absent and three contain only a sibling.",
+          "The second Dutch partition is dominated by semantic misses, with seven existing exact paths ignored and four families absent.",
+          "No new groups or new model inference. Candidate discovery accounts for 43 of 68 misses and remains the larger observed bottleneck."
+        ],
+        "next_experiment": "Measure exact-only and fuzzy-only-on-unmatched tokens against the original raw shortlist on 287 eligible broad test records."
+      }
+    },
+    {
+      "round": 127,
+      "hypothesis": "A narrower fuzzy policy reduces lexical cost at acceptable top-eight category availability on multilingual article evidence.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:45:18.487671+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "french_new_native_v2": {
+          "structured_machine_function": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "median_seconds": 0.008298291824758053
+          },
+          "exact_token_sealed": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 7,
+            "median_seconds": 0.003226832952350378
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 7,
+            "median_seconds": 0.003511040937155485
+          }
+        },
+        "lock_role_native": {
+          "structured_machine_function": {
+            "eligible": 19,
+            "leaf_at_8": 12,
+            "family_at_8": 14,
+            "median_seconds": 0.003559042001143098
+          },
+          "exact_token_sealed": {
+            "eligible": 19,
+            "leaf_at_8": 11,
+            "family_at_8": 12,
+            "median_seconds": 0.0016881669871509075
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 19,
+            "leaf_at_8": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.0017219590954482555
+          }
+        },
+        "english_two_minute_native": {
+          "structured_machine_function": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.009653375018388033
+          },
+          "exact_token_sealed": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.0034463750198483467
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.003254291834309697
+          }
+        },
+        "dutch_underrepresented_native": {
+          "structured_machine_function": {
+            "eligible": 23,
+            "leaf_at_8": 14,
+            "family_at_8": 15,
+            "median_seconds": 0.001491582952439785
+          },
+          "exact_token_sealed": {
+            "eligible": 23,
+            "leaf_at_8": 12,
+            "family_at_8": 13,
+            "median_seconds": 0.00046770786866545677
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 23,
+            "leaf_at_8": 13,
+            "family_at_8": 14,
+            "median_seconds": 0.0005279579199850559
+          }
+        },
+        "french_stratified_native": {
+          "structured_machine_function": {
+            "eligible": 71,
+            "leaf_at_8": 40,
+            "family_at_8": 48,
+            "median_seconds": 0.0058890830259770155
+          },
+          "exact_token_sealed": {
+            "eligible": 71,
+            "leaf_at_8": 32,
+            "family_at_8": 41,
+            "median_seconds": 0.001975000137463212
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 71,
+            "leaf_at_8": 33,
+            "family_at_8": 42,
+            "median_seconds": 0.002166791819036007
+          }
+        },
+        "english_numbered_context_native": {
+          "structured_machine_function": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.003152166958898306
+          },
+          "exact_token_sealed": {
+            "eligible": 15,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "median_seconds": 0.0012298750225454569
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.0012102918699383736
+          }
+        },
+        "fasteners_native": {
+          "structured_machine_function": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 8,
+            "median_seconds": 0.0061017293483018875
+          },
+          "exact_token_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "median_seconds": 0.0014567705802619457
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 8,
+            "median_seconds": 0.001773291383869946
+          }
+        },
+        "maintenance_native": {
+          "structured_machine_function": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.008402874926105142
+          },
+          "exact_token_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 9,
+            "family_at_8": 9,
+            "median_seconds": 0.0006599171319976449
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.001209812588058412
+          }
+        },
+        "bar_native": {
+          "structured_machine_function": {
+            "eligible": 11,
+            "leaf_at_8": 9,
+            "family_at_8": 9,
+            "median_seconds": 0.004583666101098061
+          },
+          "exact_token_sealed": {
+            "eligible": 11,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.001489291898906231
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 11,
+            "leaf_at_8": 9,
+            "family_at_8": 9,
+            "median_seconds": 0.0016652918420732021
+          }
+        },
+        "makita_native": {
+          "structured_machine_function": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.008285125019028783
+          },
+          "exact_token_sealed": {
+            "eligible": 3,
+            "leaf_at_8": 1,
+            "family_at_8": 1,
+            "median_seconds": 0.0014247919898480177
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 3,
+            "leaf_at_8": 0,
+            "family_at_8": 0,
+            "median_seconds": 0.0018040838185697794
+          }
+        },
+        "workwear_native": {
+          "structured_machine_function": {
+            "eligible": 14,
+            "leaf_at_8": 6,
+            "family_at_8": 9,
+            "median_seconds": 0.0020810209680348635
+          },
+          "exact_token_sealed": {
+            "eligible": 14,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "median_seconds": 0.0010178120573982596
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 14,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "median_seconds": 0.0010081459768116474
+          }
+        },
+        "denim_native": {
+          "structured_machine_function": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.0008107915055006742
+          },
+          "exact_token_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.0003522709012031555
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 7,
+            "family_at_8": 7,
+            "median_seconds": 0.0003632705193012953
+          }
+        },
+        "kind_development": {
+          "structured_machine_function": {
+            "eligible": 12,
+            "leaf_at_8": 11,
+            "family_at_8": 11,
+            "median_seconds": 0.003903792006894946
+          },
+          "exact_token_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.000391958630643785
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 12,
+            "leaf_at_8": 11,
+            "family_at_8": 11,
+            "median_seconds": 0.0007410210091620684
+          }
+        },
+        "french_two_minute_native": {
+          "structured_machine_function": {
+            "eligible": 18,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "median_seconds": 0.007466415874660015
+          },
+          "exact_token_sealed": {
+            "eligible": 18,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "median_seconds": 0.0027416039956733584
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 18,
+            "leaf_at_8": 6,
+            "family_at_8": 9,
+            "median_seconds": 0.0031681670807302
+          }
+        },
+        "dutch_two_minute_dev": {
+          "structured_machine_function": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "median_seconds": 0.002252749865874648
+          },
+          "exact_token_sealed": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "median_seconds": 0.0006346666486933827
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "median_seconds": 0.0008466045837849379
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "structured_machine_function": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "family_at_8": 13,
+            "median_seconds": 0.0011102501302957535
+          },
+          "exact_token_sealed": {
+            "eligible": 17,
+            "leaf_at_8": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.00013512489385902882
+          },
+          "unmatched_fuzzy_sealed": {
+            "eligible": 17,
+            "leaf_at_8": 12,
+            "family_at_8": 12,
+            "median_seconds": 0.00014045904390513897
+          }
+        }
+      },
+      "retrieval_panels": {
+        "french_new_native_v2": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 15,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961"
+        },
+        "lock_role_native": {
+          "target": 19,
+          "paired": 19,
+          "groups": 16,
+          "families": 14,
+          "branches": 3,
+          "evidence_kind": "native provisional",
+          "sha256": "df83ef2fa0c7eb7ec130612b8571b801fad71d5376e0fa502057f4d8880ddafb"
+        },
+        "english_two_minute_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 14,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+        },
+        "dutch_underrepresented_native": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 21,
+          "branches": 6,
+          "evidence_kind": "native provisional",
+          "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+        },
+        "french_stratified_native": {
+          "target": 71,
+          "paired": 71,
+          "groups": 71,
+          "families": 71,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+        },
+        "english_numbered_context_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 15,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a"
+        },
+        "fasteners_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 12,
+          "families": 12,
+          "branches": 8,
+          "evidence_kind": "native provisional",
+          "sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec"
+        },
+        "maintenance_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 11,
+          "families": 5,
+          "branches": 1,
+          "evidence_kind": "native provisional",
+          "sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2"
+        },
+        "bar_native": {
+          "target": 11,
+          "paired": 11,
+          "groups": 11,
+          "families": 11,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "78bb2404006bb11bdded40fb660fb0116bb9c901a409824c369dd21dfee1099d"
+        },
+        "makita_native": {
+          "target": 3,
+          "paired": 3,
+          "groups": 3,
+          "families": 3,
+          "branches": 2,
+          "evidence_kind": "native provisional",
+          "sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43"
+        },
+        "workwear_native": {
+          "target": 14,
+          "paired": 14,
+          "groups": 14,
+          "families": 9,
+          "branches": 1,
+          "evidence_kind": "native provisional",
+          "sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa"
+        },
+        "denim_native": {
+          "target": 12,
+          "paired": 12,
+          "groups": 9,
+          "families": 1,
+          "branches": 1,
+          "evidence_kind": "native provisional",
+          "sha256": "85db8ccf5cbcde1863c5c264a51efb68e0fe255864bef5d270af3dd263ab4d9b"
+        },
+        "kind_development": {
+          "target": 12,
+          "paired": 12,
+          "groups": 12,
+          "families": 12,
+          "branches": 11,
+          "evidence_kind": "synthetic development",
+          "sha256": "0c0a35831c273c6e87cf08082e76e136b9b6a7e2e3524f3de9970e60e78c87f1"
+        },
+        "french_two_minute_native": {
+          "target": 18,
+          "paired": 18,
+          "groups": 17,
+          "families": 17,
+          "branches": 11,
+          "evidence_kind": "native provisional",
+          "sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d"
+        },
+        "dutch_two_minute_dev": {
+          "target": 16,
+          "paired": 16,
+          "groups": 14,
+          "families": 14,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+        },
+        "dutch_two_minute_holdout": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 16,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-21T18:45:24.480083+00:00",
+      "peak_process_rss_bytes": 318390272,
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-21T18:45:24.480078+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "restricted_fuzzy_search",
+        "changes": "Isolate fuzzy expansion on exact indexed terms while keeping the same catalog and product parser."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 6.724,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-two-minute-20261121/diagnostics-127.jsonl",
+        "sha256": "3ad5c59f180df8a04b136b179c24e732272ddff5d776a788755b7ddd292a2e6d"
+      },
+      "decision": "Keep the original retrieval and independently verify current and scoped runnable artifacts.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:45:59.962271+00:00",
+        "assessment": "Run 127 compared 287 eligible records in 6.724 seconds (2561/min). Sealed raw exact shortlist recall is 160/287; disabling all fuzzy terms gives 148 and limiting expansion to unindexed words gives 150. The median of panel median retrieval times is 4.24, 1.33 and 1.44 ms respectively in this interleaved test.",
+        "examples": [
+          "The exact-only view recovers selected French and fastener variants but loses 23 other original exact offers.",
+          "Unmatched-only expansion loses 17 original exact offers and gains seven. The data does not support either shortcut.",
+          "No new product groups, and a cheaper shortlist adds limited value relative to the small model call and worse discovery."
+        ],
+        "next_experiment": "Validate the actual .44 recommendation against the latest narrow sealed .47 candidate through independent portable test, CLI, catalog and Pi checks."
+      }
+    },
+    {
+      "round": 128,
+      "hypothesis": "The approved broad experimental reference and scoped package both operate independently with the exact same approved model, compatible catalog and valid offline outputs.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:46:00.502019+00:00",
+      "metrics": {},
+      "device": "MPS and CPU",
+      "portable_verification": {
+        "python_hash_seed": 7,
+        "offline": true,
+        "reference_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "portable_tests_passed": 88,
+        "challenger_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+          "independent_compatibility_review": {
+            "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+            "status": "needs_review",
+            "reason": "insufficient_information"
+          }
+        },
+        "challenger_cpu": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+          "independent_compatibility_review": {
+            "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+            "status": "needs_review",
+            "reason": "insufficient_information"
+          }
+        },
+        "pi_tui": {
+          "pi_version": "1.5.2",
+          "file_classified": true,
+          "inline_abstention": true,
+          "execution": "Offline Pi TUI in a local pseudo-terminal",
+          "host_model_required": false,
+          "validated_release": "v0.4.47-rated-mortise-rc.1"
+        },
+        "framework_tests_passed": 5,
+        "task_tests_passed": 3,
+        "mps_full_output_matches": 4,
+        "cpu_full_output_matches_mps": 4
+      },
+      "phase": "Passed the independent offline CLI and portable unit tests",
+      "updated_at": "2026-11-21T18:47:29.215420+00:00",
+      "elapsed_seconds": 88.71097504207864,
+      "peak_process_rss_bytes": 7366213632,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "release": "v0.4.47-rated-mortise-rc.1",
+        "manifest_sha256": "3b08a7585e3435cb44c94012b092b840bc8dcf3f9fb2f7458123806c1aebbad7",
+        "changes": "Add the narrow corroborated rated mortise leading nomination to the previous interface package."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 88.988,
+      "journal_status": "completed",
+      "decision": "Keep verified scoped candidates and check their exact source reassembly alongside the current recommendation.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:47:53.634417+00:00",
+        "assessment": "Run 128 passed 88 portable tests plus five framework and three task tests. The four schema-validated results match across .44 MPS, .47 MPS and .47 CPU. The installed Pi 1.5.2 validated file classification and inline explicit review offline.",
+        "examples": [
+          "Successful CLI output validates every ID, hierarchy description and release metadata.",
+          "The independent CLI also exercises invalid input and review outcomes.",
+          "No new source groups. Evidence now requires reproducible package assembly rather than another unsupported quality claim."
+        ],
+        "next_experiment": "Re-run the actual .44, .46 and .47 builders and confirm the same installed manifest checksums and file inventories."
+      }
+    },
+    {
+      "round": 129,
+      "hypothesis": "The task state can recover the broad and scoped releases byte-for-byte from their local Git-versioned recipes and sealed parent lineage.",
+      "status": "measured",
+      "started_at": "2026-11-21T18:47:54.369716+00:00",
+      "metrics": {},
+      "device": "CPU",
+      "portable_verification": {
+        "reconstructed_packages": {
+          "v0.4.44-verified-tool-function-rc.1": {
+            "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+            "artifacts_verified": 97
+          },
+          "v0.4.46-declared-interface-rc.1": {
+            "manifest_sha256": "6c36b7cdc5e9b5d4173a2345b6c1550d7bc19f499b5ea0d6c2ebb5b13f57e283",
+            "artifacts_verified": 100
+          },
+          "v0.4.47-rated-mortise-rc.1": {
+            "manifest_sha256": "3b08a7585e3435cb44c94012b092b840bc8dcf3f9fb2f7458123806c1aebbad7",
+            "artifacts_verified": 102
+          }
+        }
+      },
+      "phase": "Reconstructed the three sealed packages and verified their exact manifests",
+      "updated_at": "2026-11-21T18:47:54.689611+00:00",
+      "elapsed_seconds": 0.3200371670536697,
+      "peak_process_rss_bytes": 0,
+      "finished_at": "2026-11-21T18:47:54.689601+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "exact_package_reconstruction",
+        "changes": "Reconstruct reviewed packages through their real published builders."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.494,
+      "journal_status": "completed",
+      "decision": "End experiment dispatch and prepare the complete findings for the four-hour session close.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T18:48:28.203292+00:00",
+        "assessment": "Run 129 completed reconstruction in 0.494 seconds. All three builders reproduced their previously verified immutable package metadata and hashes. The .44, .46 and .47 releases verified 97, 100 and 102 files respectively. No new product groups or model inferences were required for this artifact test.",
+        "examples": [
+          "The recommended broad package and both verified scoped candidates are recoverable through their actual source recipes.",
+          "The same model revision and resources remain pinned in every package.",
+          "The earlier independent runtime and Pi tests cover the reconstructed artifacts."
+        ],
+        "next_experiment": "Complete final session verification and retention. A subsequent session can prioritize group-aware discovery of missing catalog families and hold fixed separate source and synthetic confirmation panels."
+      }
     }
   ],
   "source_profile": {
@@ -21861,5 +23543,88 @@
     "Baseline diagnosis": "55 exact of 173 eligible in the fixed nine-source provisional benchmark. A hierarchy audit found missing families and unselected offered leaves across a larger documented scope.",
     "First hypothesis": "A two-minute checkpoint yields an earlier useful partial comparison on the same ordered fresh 72-article package benchmark as the five-minute session.",
     "Cadence experiment": "A one-time two-minute review interval. Model calls, evaluated pairs and correctness are tracked separately."
+  },
+  "finished_at": "2026-11-21T18:51:16.923240+00:00",
+  "elapsed_seconds": 14410.353,
+  "experimental_seconds": 5978.601,
+  "complete_comparisons": 119,
+  "run_status_counts": {
+    "partial": 6,
+    "measured": 119,
+    "interrupted": 3,
+    "unmeasured": 1
+  },
+  "summary": {
+    "Starting state": [
+      "The active experimental reference was v0.4.44-verified-tool-function-rc.1. The exact local LFM3-1.7B revision and four-language EZ-base catalog were pinned.",
+      "The Teacher used a four-hour session budget and a one-time two-minute review cadence."
+    ],
+    "Changes detected": [
+      "The session began with 3,129,680 articles in nine verified DirtyInput sources. All session source and catalog input fingerprints matched.",
+      "The expanding provisional reference and Golden Synthetic coverage required revalidating the alternate train split. It was rebuilt with two family overlaps removed."
+    ],
+    "Work performed": [
+      "Registered 193 separately reviewed real source records with 139 provisional exact references, 44 unresolved cases and 10 insufficient cases.",
+      "Preserved 4 actual small learned checkpoints, catalog-valid Golden Synthetic data and discovered task resources.",
+      "Added original evidence across Dutch, French, English and German catalog usage, including four supplier-style formats and explicit review cases.",
+      "Compared alternate retrieval views, role evidence, model timing, prompt context, shortlist presentation and actually trained LFM3 LoRA weights.",
+      "Attributed the errors on 120 fresh native inputs. Of 83 eligible provisional labels, 15 matched, 25 had the exact option but chose otherwise and 43 lacked the exact option.",
+      "Moved complete evaluation-group validation ahead of loading model weights. In the regression check, both valid inputs passed and the incomplete earlier selection was rejected in 0.003 seconds across all three checks."
+    ],
+    "Experiments executed": [
+      "Reviewed 129 numbered runs individually. 119 yielded complete measured results, 6 retained partial results, and 4 ended without a complete measurement.",
+      "In the first hour, 30 runs were reviewed compared with 13 in the earlier five-minute session. The workloads were different.",
+      "The matched 72-article comparison produced the same ranked choices and decisions. The first short result covered 40 records. Worker-to-final-review time was 329.0 seconds with two windows and 251.0 seconds in the comparison run.",
+      "The separate same-article repeat also preserved every result, with 38, 31 and 3 pairs in the three short windows. It took 221.2 worker seconds and 331.0 seconds from first worker to final Teacher review."
+    ],
+    "Improvements": [
+      "Selective normalization produced exactly the same complete 32 Dutch source records in 20.925 seconds after the earlier 146.142-second measured worker.",
+      "Fingerprint-matched reuse reduced a 30-pair experimental comparison from 101.157 to 57.758 seconds. Reuse of the exact loaded model cut measured second-classifier setup from 10.811 to 2.296 seconds.",
+      "Verified concrete interface corrections on native tool and fitting variants plus direct synthetic checks. The sealed scoped package passed 84 portable tests and offline CPU, MPS and Pi verification.",
+      "Verified six corrected native lock records in two product series and full parity on 25 separately authored controls. The sealed scoped package passed 88 portable tests and offline CPU, MPS and Pi verification."
+    ],
+    "Regressions and failed approaches": [
+      "A proposed article-kind retry issued four wrong provisional classifications in the broad comparison and was rejected.",
+      "A broader role recovery added unsupported accessory and mixed-profile labels on fresh tests and was rejected.",
+      "The stronger learning-rate checkpoint lost one exact held-out synthetic result and added two wrong issued outcomes. Lower-rate comparisons did not show a practical gain.",
+      "Ranking an extra catalog path does not guarantee selection. The corroborated weighted and role reserve raised raw exact offers from 155 to 165 of 270, while 27 matched runtime pairs retained six exact and seven wrong decisions. The focused two-option replay also yielded no new correct outcome.",
+      "The reviewed second independent French draw achieved one exact result among 17 provisional labels in the recommended and scoped releases. Twelve expected categories were missing from the offered eight options.",
+      "The French weighted field probe gains one correct and withholds two wrong issues while creating one wrong adjacent saw category. Independent broader confirmation is lacking.",
+      "The higher score threshold withheld four new native wrong results and one correct English result on the enriched check. The conditional review policy remains experimental.",
+      "The small-model literal field selector adds inference latency with unchanged shortlist availability. Restricting fuzzy expansion speeds lexical lookup but reduces exact candidate recall.",
+      "A drawer cabinet rule exposed two equivalent source variants with differing provisional labels. Both frozen labels remain available for adjudication. The candidate excludes this category."
+    ],
+    "Resource usage": [
+      "Accumulated worker time was 5978.601 seconds and the highest captured process RSS was 7.395 GB.",
+      "The longest recorded bounded worker took 101.157 seconds. Artifact verification checked 2,363 source references, 5 frozen specifications and catalog inputs, 9 native files and 4 catalog workbooks."
+    ],
+    "Release changes": [
+      "The dashboard recommendation is v0.4.44-verified-tool-function-rc.1. The fixed native benchmark records 55 exact classifications from 173 provisional labels.",
+      "Verified limited experimental packages are v0.4.46-declared-interface-rc.1, v0.4.47-rated-mortise-rc.1.",
+      "The current baseline and exact sealed parent hierarchy are recoverable. Stable release gates remain open."
+    ],
+    "Remaining work": [
+      "The reference scope has a substantial exact-candidate discovery gap as well as semantic selection misses. Representative independently verified accuracy remains to be established.",
+      "Continue independently adding broad synthetic and actual-source evidence for the errors. Real Golden availability is optional for the next development interval."
+    ],
+    "Next steps": [
+      "Freeze another appropriately broad independent development and confirmation panel across the nine sources, with provisional approved labels and explicit source-relative uncertainty.",
+      "Continue targeted recovery only where physical evidence distinguishes supported leaves. Recheck the candidate-discovery and semantic-choice failure rates on the same frozen broad benchmark.",
+      "Prefer two-minute checkpoints for quick bounded diagnostics and preserve continuous model state or fingerprint-matched predictions when a matched evaluation needs longer."
+    ]
+  },
+  "release_decision": {
+    "Recommended experimental version": "v0.4.44-verified-tool-function-rc.1",
+    "Verified scoped packages": "v0.4.46-declared-interface-rc.1, v0.4.47-rated-mortise-rc.1",
+    "Stable release": "No release promoted",
+    "Fixed source correctness": "55 of 173 provisional labels"
+  },
+  "source_snapshot_manifest": {
+    "path": "experiments/snapshots/teacher-two-minute-20261121/manifest.json",
+    "sha256": "3e520c5fb21253a50ceb62c83f79915ab6c2bd8f7acf60a5e818afbfb3727d20"
+  },
+  "matched_native_comparison": {
+    "path": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
+    "sha256": "513cb284c9d9da082441cbc3542d6961605e602adeb2500ab2b1fcbae85f0e84"
   }
 }
