@@ -483,6 +483,13 @@ def matched_native_evidence(comparison):
             f"model startup. The complete classification output matched on "
             f"{comparison['structured_output_matches']['native']:,} articles.</p>"
         )
+    attribution = "The sample measures these releases on the reviewed articles."
+    if scope := comparison.get("scope_audit"):
+        attribution = (
+            f"The prior measured outputs carry forward after the new review gate matched "
+            f"{scope['guard_applies']:,} of {scope['articles']:,} original articles. "
+            f"A fresh package comparison verified {scope['fresh_native_pairs']:,} additional native pairs."
+        )
     return (
         chart
         + scroll_table(("Measure", *labels), [
@@ -496,7 +503,7 @@ def matched_native_evidence(comparison):
         + f"<p class='scope'>{records:,} actual articles across {len(comparison['panels'])} sampled panels. "
         f"Exact results use {eligible:,} provisional Teacher references and exclude "
         f"{candidate['unresolved']:,} unresolved references. "
-        "The sample measures these releases on the reviewed articles.</p>"
+        f"{attribution}</p>"
         + groups + runtime + trend + details
     )
 

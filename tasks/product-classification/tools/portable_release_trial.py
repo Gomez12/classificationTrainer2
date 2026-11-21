@@ -28,10 +28,11 @@ def invoke(bundle, arguments, deadline, environment):
     )
 
 
-def inspect_outputs(output, manifest, catalog, schema):
+def inspect_outputs(output, manifest, catalog, schema, length=4,
+                    required_statuses=("classified", "needs_review", "invalid_input")):
     results = json.loads(output)
-    if not isinstance(results, list) or len(results) != 4:
-        raise ValueError("The published fixture must yield four validated results")
+    if not isinstance(results, list) or len(results) != length:
+        raise ValueError("The published fixture yielded a different number of results")
     statuses = Counter()
     for result in results:
         schema.validate(result)
@@ -45,8 +46,8 @@ def inspect_outputs(output, manifest, catalog, schema):
                         or any(catalog["/".join(path.split("/")[:depth])][detail["DescriptionLanguage"]]
                                != detail[f"Classification{depth}Description"] for depth in range(1, 5))):
                     raise ValueError("The CLI result does not match the pinned official taxonomy")
-    if not statuses["classified"] or not statuses["needs_review"] or not statuses["invalid_input"] or statuses["error"]:
-        raise ValueError("The fixture must exercise successful, review and invalid input outcomes")
+    if any(not statuses[status] for status in required_statuses) or statuses["error"]:
+        raise ValueError("The fixture did not exercise its required outcomes")
     return results, statuses
 
 
@@ -106,6 +107,20 @@ def main():
             outputs[label], counts = inspect_outputs(completed.stdout, manifest, catalog, schema)
             result["portable_verification"][label] = {"statuses": dict(counts), "records": len(outputs[label]),
                                                       "fixture_sha256": digest(fixture)}
+            if side == "challenger" and (probe := spec.get("explicit_compatibility_cli_fixture")):
+                source = (TASK / probe["path"]).resolve()
+                if not source.is_relative_to(TASK / "experiments/candidates") or digest(source) != probe["sha256"]:
+                    raise ValueError("The reviewed compatibility fixture changed")
+                checked = invoke(bundle, ["classify.py", "--input", str(source), "--model-dir", str(args.model_dir),
+                                          "--device", device], deadline, environment)
+                records, _ = inspect_outputs(checked.stdout, manifest, catalog, schema, 1, ("needs_review",))
+                item, = records[0]["Classification"]
+                if (records[0]["ProductId"] != probe["product_id"]
+                        or item["Reason"] != {"Code": "insufficient_information"}):
+                    raise ValueError("The independent CLI lost the product or its explicit review reason")
+                result["portable_verification"][label]["independent_compatibility_review"] = {
+                    "fixture_sha256": probe["sha256"], "status": item["Status"], "reason": item["Reason"]["Code"],
+                }
     if outputs["reference_mps"] != outputs["challenger_mps"]:
         raise ValueError("The independent MPS CLI changed structured results")
     result["portable_verification"]["mps_full_output_matches"] = len(outputs["reference_mps"])

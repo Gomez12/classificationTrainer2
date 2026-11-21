@@ -1,0 +1,123 @@
+{
+  "release_id": "v0.4.37-explicit-compatibility-rc.1",
+  "status": "verified_experimental",
+  "approved": true,
+  "production_approved": false,
+  "recommended_experimental": true,
+  "session": "teacher-five-minute-20261121",
+  "runs": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "compared_to": "v0.4.36-decision-aware-prefix-rc.1",
+  "manifest": "experiments/candidates/explicit-compatibility/v0.4.37-explicit-compatibility-rc.1.manifest.json",
+  "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19",
+  "evaluation": "experiments/evaluations/teacher-five-minute-20261121.json",
+  "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-explicit-compatibility.json",
+  "frozen_quality": {
+    "development_shared_wording": {
+      "cases": 30,
+      "correct_review": [
+        2,
+        6
+      ],
+      "controls": 6
+    },
+    "frozen_shared_wording": {
+      "cases": 105,
+      "correct_review": [
+        6,
+        21
+      ],
+      "controls": 21
+    },
+    "frozen_independent_wording": {
+      "cases": 32,
+      "correct_review": [
+        6,
+        12
+      ],
+      "controls": 16,
+      "unchanged_positive_cases": 16
+    },
+    "native_scope_check": {
+      "articles": 264,
+      "guard_applies": 0,
+      "expected_label_guarded": 0,
+      "prior_classified_guarded": 0,
+      "prior_exact": 55,
+      "prior_eligible": 173
+    },
+    "native_fresh_unchanged": 48
+  },
+  "portable_tests": {
+    "passed": 61
+  },
+  "cli_evidence": {
+    "python_hash_seed": 7,
+    "offline": true,
+    "reference_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+    },
+    "portable_tests_passed": 61,
+    "challenger_mps": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "independent_compatibility_review": {
+        "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+        "status": "needs_review",
+        "reason": "insufficient_information"
+      }
+    },
+    "challenger_cpu": {
+      "statuses": {
+        "needs_review": 2,
+        "classified": 1,
+        "invalid_input": 1
+      },
+      "records": 4,
+      "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
+      "independent_compatibility_review": {
+        "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
+        "status": "needs_review",
+        "reason": "insufficient_information"
+      }
+    },
+    "mps_full_output_matches": 4,
+    "cpu_full_output_matches_mps": 4
+  },
+  "gates": {
+    "catalog_model_schema": "passed",
+    "frozen_appropriate_review": "improved",
+    "fresh_native_outside_scope_parity": "passed",
+    "broad_native_guard_nonactivation": "passed",
+    "independent_cli": "passed",
+    "production_release": "pending"
+  },
+  "decision": "Recommend the experimental package for its verified review behavior on explicitly unidentified deliveries.",
+  "limitations": [
+    "Four independently worded compatibility cases remain incorrectly issued. The guard scope is narrow.",
+    "Observed review gains come from synthetic evidence. The 264 reviewed native articles do not activate the gate.",
+    "Independent real Golden data and calibrated classification confidence remain unavailable."
+  ],
+  "recovery": {
+    "builder": "tools/build_explicit_compatibility_candidate.py",
+    "base_manifest": "13bf8a4ff2a1b44f51f8056632b16f6e37c1ba8b206fd9ef663b60b87234bb1c",
+    "independent_command": "python classify.py --model-dir /path/to/pinned-model --input /path/to/products"
+  }
+}

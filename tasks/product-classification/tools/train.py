@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
+from math import isfinite
 from pathlib import Path
 import random
 from collections import Counter
@@ -169,6 +170,9 @@ def main():
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--withhold-expected-every", type=int, default=0)
+    parser.add_argument("--target-gap-weight", type=float, default=0.0)
+    parser.add_argument("--positive-target-gap", type=float, default=1.5)
+    parser.add_argument("--abstain-target-gap", type=float, default=2.0)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -179,6 +183,11 @@ def main():
     if args.deployment_search and args.retrieval != "semantic-fusion":
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
+    gap_controls = (args.target_gap_weight, args.positive_target_gap, args.abstain_target_gap)
+    if (not all(map(isfinite, gap_controls)) or args.target_gap_weight < 0
+            or min(args.positive_target_gap, args.abstain_target_gap) <= 0
+            or (args.target_gap_weight and binary)):
+        parser.error("Target gaps require finite positive choice margins and a nonnegative penalty weight")
     if binary and args.deployment_search:
         parser.error("Candidate entailment uses the predeclared candidate pairs")
     if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
@@ -283,6 +292,11 @@ def main():
             weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
         target = torch.tensor([index], device=model.device)
         loss = torch.nn.functional.cross_entropy(weights, target)
+        if args.target_gap_weight:
+            opposing = torch.cat((weights[0, :index], weights[0, index + 1:]))
+            gap = weights[0, index] - opposing.max()
+            minimum = args.positive_target_gap if purpose == "supported" else args.abstain_target_gap
+            loss = loss + args.target_gap_weight * torch.relu(minimum - gap)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(trainable, 1.0)
         optimizer.step()
@@ -301,6 +315,8 @@ def main():
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
             "bundle_sha256": args.bundle_sha256,
+            **({"target_gap": {"weight": args.target_gap_weight, "supported": args.positive_target_gap,
+                               "abstain": args.abstain_target_gap}} if args.target_gap_weight else {}),
             **({"withhold_expected_every": args.withhold_expected_every,
                 "unique_examples": len(encountered), "unique_groups": len(encountered_groups)}
                if args.withhold_expected_every else {}),

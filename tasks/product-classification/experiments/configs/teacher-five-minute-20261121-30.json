@@ -1,0 +1,54 @@
+{
+  "session": "teacher-five-minute-20261121",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-five-minute-20261121-30",
+  "round": 30,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 295,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": "Rank-eight LFM3 target-gap supervised choice adapter",
+  "sample_seed": 2026112208,
+  "training": {
+    "dataset": "shortlisted-choice-v3-train.jsonl",
+    "sha256": "a4ae36d52c953910c1dc83dc12e06e398a7c00e43d0283d74b3e4adf0a64db6a",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_xml",
+    "steps": 120,
+    "seed": 2026112208,
+    "learning_rate": 5e-05,
+    "natural_every": 4,
+    "withhold_expected_every": 5,
+    "target_gap": {
+      "weight": 0.5,
+      "supported": 1.5,
+      "abstain": 2.0
+    }
+  },
+  "control_training_run": "teacher-ten-hour-20261120-32",
+  "hypothesis": "A gap penalty against the strongest incorrect choice improves decision margins and appropriate review at the same bounded supervised update count.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f27b5a9fab5151f5ad6f84f6b103320097748ebc3bf40c99422d9e99e6650ddf",
+    "tools/train_adapter_trial.py": "8589b0c505b5d8e917d2faea2cb7e7bc521233b9a25e7509d1b1413fab28f5de",
+    "tools/train.py": "d67b3342100e54df7deee5b47430f633f8b0c42a77f80e0202372d5afa077d91",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/title_retrieval.py": "e2850e2c272a36be485fa7e3831d86dbc20adaf22b0a7564dd873c8351e44448",
+    "tools/binary_options.py": "31a6bc58b422d1a268028250788fa17e29a956bb16ea21942605df4b68fa2e44"
+  }
+}

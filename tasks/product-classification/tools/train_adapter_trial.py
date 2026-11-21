@@ -52,6 +52,8 @@ def main():
                 result["training_progress"].update(withhold_expected_every=stats["withhold_expected_every"],
                                                    unique_examples=stats["unique_examples"],
                                                    unique_groups=stats["unique_groups"])
+            if stats.get("target_gap"):
+                result["training_progress"]["target_gap"] = stats["target_gap"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -86,6 +88,12 @@ def main():
         if objective != "candidate_choice":
             raise ValueError("Option withholding requires supervised choice training")
         command.extend(("--withhold-expected-every", str(controls["withhold_expected_every"])))
+    if target_gap := controls.get("target_gap"):
+        if objective != "candidate_choice" or set(target_gap) != {"weight", "supported", "abstain"}:
+            raise ValueError("Target margins require the supervised choice recipe and all three controls")
+        command.extend(("--target-gap-weight", str(target_gap["weight"]),
+                        "--positive-target-gap", str(target_gap["supported"]),
+                        "--abstain-target-gap", str(target_gap["abstain"])))
     checkpoint("Loading the verified LFM3 checkpoint for training")
     with subprocess.Popen(command, cwd=TASK) as trainer:
         while trainer.poll() is None:

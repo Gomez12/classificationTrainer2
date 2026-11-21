@@ -282,7 +282,8 @@
     "certified_hardware_independent_confirmation": "datasets/checkdata/goldensynthetic/teacher-certified-hardware-independent-v2.manifest.json",
     "supplier_shaped_novel_families_v3_development": "datasets/checkdata/goldensynthetic/supplier-shaped-novel-families-v3-development.manifest.json",
     "supplier_shaped_novel_families_v3_confirmation": "datasets/checkdata/goldensynthetic/supplier-shaped-novel-families-v3-confirmation.manifest.json",
-    "compatibility_phrasing_confirmation": "datasets/checkdata/goldensynthetic/compatibility-phrasing-confirmation-v1.manifest.json"
+    "compatibility_phrasing_confirmation": "datasets/checkdata/goldensynthetic/compatibility-phrasing-confirmation-v1.manifest.json",
+    "shortlisted_choice_v4_training": "datasets/syntheticdata/shortlisted-choice-v4-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -640,13 +641,14 @@
     "checkdata/goldensynthetic/teacher-certified-hardware-independent-v2.manifest.json": "18371ccf59b1534c1a6d869addf0aba73a42b2015b398bb1dbe341628b2adcf2",
     "checkdata/goldensynthetic/supplier-shaped-novel-families-v3-development.manifest.json": "33387adff523171811b5d49c7462dd2b72fe6cb75454a81d2ceb661991f69138",
     "checkdata/goldensynthetic/supplier-shaped-novel-families-v3-confirmation.manifest.json": "14d2318316d735b0d3cbf40d41e8e2fdf89b92cb72c28cabee873cda6b8b701e",
-    "checkdata/goldensynthetic/compatibility-phrasing-confirmation-v1.manifest.json": "b6a7fd554f6dd6c945c20cbb8ef61c5078d8b21bd13c0a97b3a5929e395337ed"
+    "checkdata/goldensynthetic/compatibility-phrasing-confirmation-v1.manifest.json": "b6a7fd554f6dd6c945c20cbb8ef61c5078d8b21bd13c0a97b3a5929e395337ed",
+    "syntheticdata/shortlisted-choice-v4-train.manifest.json": "b49b84c81340dcf529dae5e632691dffedeadeb1d9d0e98e3fa21c4945e87025"
   },
   "task_history": [],
   "session_summary": {
     "latest_teacher_review": "teacher-ten-hour-20261120",
-    "reference_candidate": "v0.4.29-confirmed-legacy-evidence-rc.1",
-    "recommended_experimental_candidate": "v0.4.36-decision-aware-prefix-rc.1",
+    "reference_candidate": "v0.4.36-decision-aware-prefix-rc.1",
+    "recommended_experimental_candidate": "v0.4.37-explicit-compatibility-rc.1",
     "source_files": 9,
     "source_articles": 3129680,
     "new_native_reviewed_records": 72,
@@ -655,7 +657,7 @@
     "shortlisted_choice_training_records": 240,
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
-    "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-prefix.json",
+    "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-explicit-compatibility.json",
     "source_snapshot_manifest": "experiments/snapshots/teacher-ten-hour-20261120/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
@@ -799,7 +801,43 @@
     "late_native_breadth_evaluation": "experiments/evaluations/teacher-ten-hour-20261120-late-native-receipt.json",
     "cadence_comparison": "experiments/evaluations/teacher-ten-hour-20261120-cadence.json",
     "session_review_interval_seconds": 1800,
-    "one_time_cadence_trial": true
+    "one_time_cadence_trial": true,
+    "explicit_compatibility_review": {
+      "development_shared_wording": {
+        "cases": 30,
+        "correct_review": [
+          2,
+          6
+        ],
+        "controls": 6
+      },
+      "frozen_shared_wording": {
+        "cases": 105,
+        "correct_review": [
+          6,
+          21
+        ],
+        "controls": 21
+      },
+      "frozen_independent_wording": {
+        "cases": 32,
+        "correct_review": [
+          6,
+          12
+        ],
+        "controls": 16,
+        "unchanged_positive_cases": 16
+      },
+      "native_scope_check": {
+        "articles": 264,
+        "guard_applies": 0,
+        "expected_label_guarded": 0,
+        "prior_classified_guarded": 0,
+        "prior_exact": 55,
+        "prior_eligible": 173
+      },
+      "native_fresh_unchanged": 48
+    }
   },
   "pareto_confirmation": [
     {
@@ -1214,6 +1252,20 @@
       "classification_unchanged": 296,
       "catalog": "ezbase-2c326a7942e50dfe69df",
       "builder": "tools/build_prefix_cache_candidate.py --decision-aware"
+    },
+    "v0.4.37-explicit-compatibility-rc.1": {
+      "release_id": "v0.4.37-explicit-compatibility-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.37-explicit-compatibility-rc.1",
+      "manifest_sha256": "adaf9d76a1506d30a15a7c8cf673393e264e3d532c7d93d1c07e1b3a292a5d19",
+      "status": "verified_experimental",
+      "production_approved": false,
+      "release_decision": "experiments/release-decisions/v0.4.37-explicit-compatibility-rc.1.json",
+      "portable_tests": "61 passed",
+      "independent_cli_smoke": "Four paired original results plus an independent compatibility review on MPS and CPU.",
+      "paired_package_records": 80,
+      "native_guard_scope_records": 264,
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "builder": "tools/build_explicit_compatibility_candidate.py"
     }
   },
   "retained_experiment": {
@@ -1236,7 +1288,7 @@
     "confirmation_evaluation": "experiments/evaluations/teacher-confirmation-20261119.json",
     "bundle": "v0.4.0-catalog-rc.1"
   },
-  "recommended_experimental_candidate": "v0.4.36-decision-aware-prefix-rc.1",
+  "recommended_experimental_candidate": "v0.4.37-explicit-compatibility-rc.1",
   "native_teacher_review": {
     "id": "maintenance-native-review-v1",
     "reference": "experiments/candidates/native/maintenance-review-v1.json",
@@ -1807,7 +1859,7 @@
   },
   "latest_archive_candidate": "v0.4.3-archive-rc.2",
   "source_profile_session": "experiments/sessions/teacher-four-hour-20261120-start.json",
-  "latest_native_candidate": "v0.4.36-decision-aware-prefix-rc.1",
+  "latest_native_candidate": "v0.4.37-explicit-compatibility-rc.1",
   "latest_machine_candidate": "v0.4.5-machine-rc.1",
   "latest_title_candidate": "v0.4.6-title-rc.1",
   "latest_experimental_comparison": "teacher-four-hour-20261120-35",
@@ -1850,6 +1902,6 @@
     "budget_seconds": 14400,
     "review_interval_seconds": 300,
     "scheduled_end": "2026-11-21T12:17:52.295194+00:00",
-    "reviewed_runs": 26
+    "reviewed_runs": 30
   }
 }
