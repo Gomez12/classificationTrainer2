@@ -1,7 +1,7 @@
 """Measure catalog shortlist recall across paired development panels."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from importlib import import_module
 import json
@@ -13,7 +13,7 @@ from time import monotonic, perf_counter
 
 from archive_trial import reader
 from adapter_trials import load_adapter
-from breadth_trial import load_panel
+from breadth_trial import load_panel, recorded_predictions
 from build_native_candidate import ROOT, TASK
 from build_tabular_candidate import build
 from framework.experiments.runner import now
@@ -24,6 +24,29 @@ from query_reformulation import QUERY_MODES, QueryReformulation, ReformulatedSea
 from role_retrieval import PROTECTED_COUNTS, RoleRetrieval
 from title_retrieval import search_view
 from xml_context_search import XMLContextSearch
+
+
+def record_decision_gap(counts, expected, group, original, ranked):
+    if (expected, group) != (original["expected"], original["group"]):
+        raise ValueError("The earlier outcome refers to a different expected label or group")
+    offered = original["candidates"]
+    if original["prediction"] == expected:
+        stage = "exact"
+    elif expected in offered:
+        stage = "candidate_offered_but_not_selected"
+    elif not offered and ranked[8]:
+        stage = "early_review_before_retrieval"
+    elif len(offered) == 1 and original["prediction"] == offered[0] and not original.get("model_seconds"):
+        stage = "early_single_class_resolution"
+    elif offered == [leaf for leaf, _ in ranked[8]]:
+        stage = "normal_search_missed_candidate"
+    else:
+        stage = "different_candidate_list"
+    depth = next((size for size, results in ranked.items() if any(leaf == expected for leaf, _ in results)), None)
+    counts[stage][str(depth) if depth else "beyond_48"] += 1
+    return {"stage": stage, "first_depth_containing_expected": depth,
+            "recorded_status": original["status"], "recorded_prediction": original["prediction"],
+            "recorded_candidates": offered}
 
 
 def main():
@@ -93,6 +116,14 @@ def main():
     methods = {mode: (ReformulatedSearch(reformulations[query_modes[mode][0]], query_modes[mode][1])
                       if mode in query_modes
                       else search_view(engine.catalog, engine.search, mode, role_search)) for mode in modes}
+    recorded = {}
+    if "recorded_reference" in spec:
+        if use_query or depths != (8, 12, 24, 48) or "xml_rank_article_fields" not in methods:
+            raise ValueError("Decision-gap replay requires the unchanged four-depth CPU retrieval baseline")
+        recorded = recorded_predictions(spec, manifest_sha256, spec["recorded_reference"]["device"])
+        if set(recorded) != set(spec["panels"]):
+            raise ValueError("Every decision-gap panel must align with the archived outcome")
+        current["decision_gaps"] = {}
     complete = True
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
         for name, cfg in spec["panels"].items():
@@ -108,6 +139,9 @@ def main():
                      "evidence_kind": "native provisional" if cfg.get("native_review") else "synthetic development",
                      "sha256": cfg.get("native_review", cfg)["sha256"]}
             current["retrieval_panels"][name] = panel
+            gaps = defaultdict(Counter)
+            if recorded:
+                current["decision_gaps"][name] = gaps
             counters = {mode: Counter() for mode in modes}
             times = {mode: [] for mode in modes}
             generation_times = {name: [] for name in reformulations}
@@ -133,9 +167,12 @@ def main():
                     counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])
                     query = (reformulations[query_modes[mode][0]].query(product.evidence)[0]
                              if mode in query_modes else None)
+                    gap = (record_decision_gap(gaps, expected, row["group"], recorded[name][row["id"]], lists)
+                           if recorded and mode == "xml_rank_article_fields" else None)
                     output.write(json.dumps({"suite": name, "method": mode, "id": row["id"],
                                              "expected": expected, "candidates": candidates,
                                              "query": query,
+                                             **({"decision_gap": gap} if gap else {}),
                                              "candidate_counts": {limit: len(ranked) for limit, ranked in lists.items()}}) + "\n")
                 for variant, generator in reformulations.items():
                     query, seconds = generator.query(product.evidence)

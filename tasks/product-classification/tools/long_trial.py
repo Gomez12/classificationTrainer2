@@ -381,6 +381,13 @@ def page(report, session, active=None):
             ("Panel", "Model", "Matched records", "Exact / eligible", "Wrong eligible labels",
              "Appropriate abstention", "New inferences", "Reused predictions"), rows,
         ) + "<p>Unresolved native records contribute to throughput but are excluded from correctness measures.</p>"))
+    decision_gaps = next((item["decision_gaps"] for item in reversed(rounds) if item.get("decision_gaps")), None)
+    if decision_gaps:
+        sections.append(("Where eligible classifications diverged", table(
+            ("Panel", "Recorded decision path", "Top 8", "Top 9–12", "Top 13–24", "Top 25–48", "Outside top 48"),
+            [(panel, stage.replace("_", " "), *(depths.get(depth, 0) for depth in ("8", "12", "24", "48", "beyond_48")))
+             for panel, paths in decision_gaps.items() for stage, depths in paths.items()],
+        ) + "<p>Depth comes from the unchanged raw retrieval policy. The decision path comes from the recorded end-to-end output.</p>"))
     support = next((item for item in reversed(rounds) if item.get("support_scores")), None)
     if support:
         rows = []

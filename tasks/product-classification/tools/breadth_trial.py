@@ -31,6 +31,7 @@ from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
+from label_coverage_search import LabelCoverageSearch
 from localized_workwear import LocalizedWorkwear
 from localized_catalog_options import LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
@@ -149,13 +150,15 @@ def predict(classifier, product, direct):
                 "margin": None, "resolver": direct[0],
             }
     search = classifier.search
-    if isinstance(search, SiblingEvidenceSearch):
+    if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch)):
         original = classifier.series_search
         classifier.search, classifier.series_search = search.baseline.lexical, search
-        search.applied = False
         try:
+            if isinstance(search, SiblingEvidenceSearch):
+                search.applied = False
             result, info = classifier.classify(product)
-            info["sibling_evidence_reserve"] = search.applied
+            if isinstance(search, SiblingEvidenceSearch):
+                info["sibling_evidence_reserve"] = search.applied
         finally:
             classifier.search, classifier.series_search = search, original
     else:

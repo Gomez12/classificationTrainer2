@@ -1,0 +1,164 @@
+{
+  "session": "teacher-ten-hour-20261120",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-ten-hour-20261120-09",
+  "round": 9,
+  "python_hash_seed": 0,
+  "worker": "adapter_checkpoint_trial.py",
+  "max_run_seconds": 1795,
+  "bundle": "v0.4.25-reproducible-retrieval-rc.1",
+  "sample_seed": 2026112118,
+  "hypothesis": "Additional optimizer updates after the real 15-minute checkpoint improve unseen exact classification while preserving appropriate abstention.",
+  "reference": {
+    "release": "v0.4.25-reproducible-retrieval-rc.1",
+    "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+    "model": "Pinned LFM3 unchanged"
+  },
+  "challenger": {
+    "early_step": 582,
+    "final_step": 936,
+    "changed_component": "Only the learned final-layer LoRA tensors"
+  },
+  "training_run": 8,
+  "checkpoints": {
+    "quarter_hour": {
+      "path": ".artifacts/teacher-ten-hour-20261120/adapter-08/step-582",
+      "files": {
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "adapter_model.safetensors": "26c14271106ab00ef4a38b25273a50d409ada7afb5dd3f93152d16c796eac2e6"
+      },
+      "steps": 582,
+      "dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138"
+    },
+    "final_checkpoint": {
+      "path": ".artifacts/teacher-ten-hour-20261120/adapter-08/step-936",
+      "files": {
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "adapter_model.safetensors": "a312e32c8681a0bdb6e6951fb77363cb00cfa879e0bc22f9ef2f24735cabcfe1"
+      },
+      "dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
+      "steps": 936
+    }
+  },
+  "panels": {
+    "new_dutch_native": {
+      "count": 24,
+      "label": "New blind Dutch source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-dutch-group-review-v1.json",
+        "sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed"
+      }
+    },
+    "new_english_native": {
+      "count": 24,
+      "label": "New blind English source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-english-group-review-v1.json",
+        "sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664"
+      }
+    },
+    "new_french_native": {
+      "count": 24,
+      "label": "New blind French source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-french-group-review-v1.json",
+        "sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8"
+      }
+    },
+    "new_bar_native": {
+      "count": 24,
+      "label": "New blind Bar source groups · provisional Teacher references",
+      "native_review": {
+        "file": "ten-hour-bar-group-review-v1.json",
+        "sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d"
+      }
+    },
+    "dutch_underrepresented_native": {
+      "count": 36,
+      "label": "Third blinded Dutch table draw in eight underrepresented strata",
+      "native_review": {
+        "file": "dutch-table-underrepresented-review-v1.json",
+        "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+      }
+    },
+    "natural_product_new_development": {
+      "file": "natural-product-evidence-v1-development.jsonl",
+      "count": 28,
+      "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+      "label": "44-family natural product corpus · development split",
+      "split": "Golden Synthetic development"
+    },
+    "natural_product_v2_development": {
+      "file": "natural-product-evidence-v2-development.jsonl",
+      "count": 25,
+      "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+      "label": "New natural cases across 20 unused families and four formats",
+      "split": "Golden Synthetic development"
+    },
+    "natural_development": {
+      "file": "supplier-wide-development-v1.jsonl",
+      "count": 48,
+      "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+      "label": "Existing natural product development evidence",
+      "split": "Golden Synthetic development"
+    }
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    }
+  },
+  "recorded_reference": {
+    "session": "teacher-ten-hour-20261120",
+    "arm": "reference",
+    "round": 3
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "97a80cfd6c359a90b4ebf9e39a06f2524ea3000faadeaf138af7031bb4f045f5",
+    "tools/adapter_checkpoint_trial.py": "8646805850c98742de44754bf78f9c755c3252857fe1f27b2ce4d3e0c38484d9",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/breadth_trial.py": "6aa256484a3232f54459f8b113df401a39ea7c0c70cf58a5ac9ca44963ed5a79",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "78cca6b8dd58797c5d2327799d501a6bd3dfdff62e7c462955f198f796cb50a8",
+    "tools/native_review.py": "3e6070b3e4e9528207150cb8d60c24e2ed5d9ebb449cdcb07d83fe93e67c68d5",
+    "tools/long_trial.py": "4523cc6d160972e23510e2dbaa04fec86495293cfa2242e6d141406c05f2f700",
+    "tools/title_trial.py": "b64ab8125220a45424aaaa7ba06ba302320c00cc1b79862836ee5b03c1b034d7"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/adapter_checkpoint_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-ten-hour-20261120/spec-09.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1416928.063295833"
+  ],
+  "session_id": "teacher-ten-hour-20261120",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 36000,
+  "authorized_budget_seconds": 36000,
+  "run_limit_seconds": 1795,
+  "started_at": "2026-11-21T00:12:51.365771+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1094.62,
+  "reviews": [],
+  "wall_deadline": "2026-11-21T00:42:46.361619+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-21T00:31:06.120320+00:00"
+}

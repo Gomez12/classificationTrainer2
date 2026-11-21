@@ -6,8 +6,8 @@
   "started_at": "2026-11-20T22:00:03.322308+00:00",
   "scheduled_end": "2026-11-21T08:00:03.322308+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the quarter-hour and final training checkpoints",
-  "updated_at": "2026-11-21T00:12:32.241394+00:00",
+  "phase": "Teacher reviewed search-depth attribution and selected the label-coverage reserve",
+  "updated_at": "2026-11-21T00:35:47.306552+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2533,6 +2533,1192 @@
           "The two checkpoints are below the requested 960-step ceiling but represent the same immutable initial model, training dataset, seed, prompts, and retrieval policy. The last completed checkpoint is a technically valid evaluation target."
         ],
         "next_experiment": "Compare the unchanged base, the actual old-interval checkpoint and the final checkpoint within a single shared .25 runtime on identical unseen product groups. Count exact results, wrong issued labels and appropriate reviews separately. Reuse only fingerprint-identical previous base predictions. Keep the frozen final confirmation separate."
+      }
+    },
+    {
+      "round": 9,
+      "hypothesis": "Additional optimizer updates after the real 15-minute checkpoint improve unseen exact classification while preserving appropriate abstention.",
+      "status": "measured",
+      "started_at": "2026-11-21T00:12:51.629735+00:00",
+      "metrics": {},
+      "panels": {
+        "new_dutch_native": {
+          "target": 24,
+          "paired": 24,
+          "label": "New blind Dutch source groups · provisional Teacher references",
+          "dataset_sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed",
+          "evidence_kind": "native provisional",
+          "groups": 24,
+          "families": 16,
+          "unresolved": 8
+        },
+        "new_english_native": {
+          "target": 24,
+          "paired": 24,
+          "label": "New blind English source groups · provisional Teacher references",
+          "dataset_sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664",
+          "evidence_kind": "native provisional",
+          "groups": 23,
+          "families": 13,
+          "unresolved": 9
+        },
+        "new_french_native": {
+          "target": 24,
+          "paired": 24,
+          "label": "New blind French source groups · provisional Teacher references",
+          "dataset_sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8",
+          "evidence_kind": "native provisional",
+          "groups": 23,
+          "families": 15,
+          "unresolved": 8
+        },
+        "new_bar_native": {
+          "target": 24,
+          "paired": 24,
+          "label": "New blind Bar source groups · provisional Teacher references",
+          "dataset_sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d",
+          "evidence_kind": "native provisional",
+          "groups": 19,
+          "families": 17,
+          "unresolved": 2
+        },
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "evidence_kind": "native provisional",
+          "groups": 32,
+          "families": 21,
+          "unresolved": 12
+        },
+        "natural_product_new_development": {
+          "target": 28,
+          "paired": 28,
+          "label": "44-family natural product corpus · development split",
+          "dataset_sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 23,
+          "families": 23,
+          "unresolved": 0
+        },
+        "natural_product_v2_development": {
+          "target": 25,
+          "paired": 25,
+          "label": "New natural cases across 20 unused families and four formats",
+          "dataset_sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 20,
+          "families": 20,
+          "unresolved": 0
+        },
+        "natural_development": {
+          "target": 48,
+          "paired": 48,
+          "label": "Existing natural product development evidence",
+          "dataset_sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 48,
+          "families": 36,
+          "unresolved": 0
+        }
+      },
+      "checkpoints": {
+        "quarter_hour": {
+          "path": ".artifacts/teacher-ten-hour-20261120/adapter-08/step-582",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "26c14271106ab00ef4a38b25273a50d409ada7afb5dd3f93152d16c796eac2e6"
+          },
+          "steps": 582,
+          "dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138"
+        },
+        "final_checkpoint": {
+          "path": ".artifacts/teacher-ten-hour-20261120/adapter-08/step-936",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "a312e32c8681a0bdb6e6951fb77363cb00cfa879e0bc22f9ef2f24735cabcfe1"
+          },
+          "dataset_sha256": "ca69b9921f9804a90a072bda097f3e70631e427fb4c2c3ab526968898bd67138",
+          "steps": 936
+        }
+      },
+      "phase": "Saved matched base, quarter-hour, and final-checkpoint outputs",
+      "updated_at": "2026-11-21T00:31:03.945413+00:00",
+      "checkpoint_scores": {
+        "new_dutch_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 9,
+            "eligible": 16,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 13,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 8,
+            "needs_review": 7,
+            "wrong_eligible": 2,
+            "group_weighted_exact": 0.4375,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "quarter_hour": {
+            "cases": 16,
+            "classified": 10,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 9,
+            "needs_review": 6,
+            "wrong_eligible": 2,
+            "group_weighted_exact": 0.5,
+            "median_latency_seconds": 1.8425213755108416,
+            "semantic_inferences": 21,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 16,
+            "classified": 9,
+            "eligible": 16,
+            "eligible_classified": 9,
+            "correct": 7,
+            "shortlist_hits": 13,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 8,
+            "needs_review": 7,
+            "wrong_eligible": 2,
+            "group_weighted_exact": 0.4375,
+            "median_latency_seconds": 1.8253233541036025,
+            "semantic_inferences": 21,
+            "reused_predictions": 0
+          }
+        },
+        "new_english_native": {
+          "reference": {
+            "cases": 15,
+            "classified": 6,
+            "eligible": 15,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 4,
+            "needs_review": 9,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.14285714285714285,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "quarter_hour": {
+            "cases": 15,
+            "classified": 7,
+            "eligible": 15,
+            "eligible_classified": 7,
+            "correct": 3,
+            "shortlist_hits": 7,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "needs_review": 8,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.21428571428571427,
+            "median_latency_seconds": 2.323001687647775,
+            "semantic_inferences": 23,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 15,
+            "classified": 7,
+            "eligible": 15,
+            "eligible_classified": 7,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "needs_review": 8,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.14285714285714285,
+            "median_latency_seconds": 2.256892812438309,
+            "semantic_inferences": 23,
+            "reused_predictions": 0
+          }
+        },
+        "new_french_native": {
+          "reference": {
+            "cases": 16,
+            "classified": 11,
+            "eligible": 16,
+            "eligible_classified": 11,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 5,
+            "wrong_eligible": 10,
+            "group_weighted_exact": 0.06666666666666667,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "quarter_hour": {
+            "cases": 16,
+            "classified": 10,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 6,
+            "wrong_eligible": 9,
+            "group_weighted_exact": 0.06666666666666667,
+            "median_latency_seconds": 2.518939999397844,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 16,
+            "classified": 10,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 6,
+            "wrong_eligible": 9,
+            "group_weighted_exact": 0.06666666666666667,
+            "median_latency_seconds": 2.5084531254833564,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          }
+        },
+        "new_bar_native": {
+          "reference": {
+            "cases": 22,
+            "needs_review": 10,
+            "eligible": 22,
+            "eligible_classified": 12,
+            "correct": 9,
+            "shortlist_hits": 13,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "classified": 12,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.28431372549019607,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "quarter_hour": {
+            "cases": 22,
+            "needs_review": 8,
+            "eligible": 22,
+            "eligible_classified": 14,
+            "correct": 10,
+            "shortlist_hits": 13,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 10,
+            "classified": 14,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.3431372549019608,
+            "median_latency_seconds": 1.831103166914545,
+            "semantic_inferences": 14,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 22,
+            "needs_review": 8,
+            "eligible": 22,
+            "eligible_classified": 14,
+            "correct": 11,
+            "shortlist_hits": 13,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 11,
+            "classified": 14,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.35294117647058826,
+            "median_latency_seconds": 1.8545112916035578,
+            "semantic_inferences": 14,
+            "reused_predictions": 0
+          }
+        },
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.17391304347826086,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 36
+          },
+          "quarter_hour": {
+            "cases": 24,
+            "needs_review": 14,
+            "eligible": 23,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 14,
+            "level1_correct": 8,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.21739130434782608,
+            "median_latency_seconds": 1.813969271024689,
+            "semantic_inferences": 34,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 24,
+            "needs_review": 11,
+            "eligible": 23,
+            "eligible_classified": 13,
+            "correct": 6,
+            "shortlist_hits": 14,
+            "level1_correct": 9,
+            "level2_correct": 6,
+            "level3_correct": 6,
+            "classified": 13,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 7,
+            "group_weighted_exact": 0.2608695652173913,
+            "median_latency_seconds": 1.805440270458348,
+            "semantic_inferences": 34,
+            "reused_predictions": 0
+          }
+        },
+        "natural_product_new_development": {
+          "reference": {
+            "cases": 28,
+            "needs_review": 16,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "classified": 12,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 6,
+            "group_weighted_exact": 0.08695652173913043,
+            "median_latency_seconds": 1.861800291459076,
+            "semantic_inferences": 28,
+            "reused_predictions": 0
+          },
+          "quarter_hour": {
+            "cases": 28,
+            "needs_review": 16,
+            "eligible": 23,
+            "eligible_classified": 8,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 2,
+            "classified": 12,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 6,
+            "group_weighted_exact": 0.08695652173913043,
+            "median_latency_seconds": 1.866158145479858,
+            "semantic_inferences": 28,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 28,
+            "needs_review": 14,
+            "eligible": 23,
+            "eligible_classified": 10,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 8,
+            "level2_correct": 6,
+            "level3_correct": 2,
+            "classified": 14,
+            "ambiguous": 5,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 8,
+            "group_weighted_exact": 0.08695652173913043,
+            "median_latency_seconds": 1.8646053544944152,
+            "semantic_inferences": 28,
+            "reused_predictions": 0
+          }
+        },
+        "natural_product_v2_development": {
+          "reference": {
+            "cases": 25,
+            "classified": 6,
+            "eligible": 20,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 19,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.1,
+            "median_latency_seconds": 1.8976498749107122,
+            "semantic_inferences": 25,
+            "reused_predictions": 0
+          },
+          "quarter_hour": {
+            "cases": 25,
+            "classified": 5,
+            "eligible": 20,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 20,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.1,
+            "median_latency_seconds": 1.8882080831099302,
+            "semantic_inferences": 25,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 25,
+            "classified": 5,
+            "eligible": 20,
+            "eligible_classified": 5,
+            "correct": 1,
+            "shortlist_hits": 4,
+            "level1_correct": 2,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "needs_review": 20,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.05,
+            "median_latency_seconds": 1.8738161660730839,
+            "semantic_inferences": 25,
+            "reused_predictions": 0
+          }
+        },
+        "natural_development": {
+          "reference": {
+            "cases": 48,
+            "needs_review": 33,
+            "eligible": 36,
+            "eligible_classified": 12,
+            "correct": 7,
+            "shortlist_hits": 16,
+            "level1_correct": 11,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "classified": 15,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.19444444444444445,
+            "median_latency_seconds": 1.8475791044766083,
+            "semantic_inferences": 48,
+            "reused_predictions": 0
+          },
+          "quarter_hour": {
+            "cases": 48,
+            "needs_review": 31,
+            "eligible": 36,
+            "eligible_classified": 15,
+            "correct": 6,
+            "shortlist_hits": 16,
+            "level1_correct": 12,
+            "level2_correct": 12,
+            "level3_correct": 9,
+            "classified": 17,
+            "ambiguous": 12,
+            "appropriate_abstentions": 10,
+            "wrong_eligible": 9,
+            "group_weighted_exact": 0.16666666666666666,
+            "median_latency_seconds": 1.8409503750735894,
+            "semantic_inferences": 48,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 48,
+            "needs_review": 28,
+            "eligible": 36,
+            "eligible_classified": 17,
+            "correct": 7,
+            "shortlist_hits": 16,
+            "level1_correct": 15,
+            "level2_correct": 14,
+            "level3_correct": 10,
+            "classified": 20,
+            "ambiguous": 12,
+            "appropriate_abstentions": 9,
+            "wrong_eligible": 10,
+            "group_weighted_exact": 0.19444444444444445,
+            "median_latency_seconds": 1.8526386874727905,
+            "semantic_inferences": 48,
+            "reused_predictions": 0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1664499712,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.25-reproducible-retrieval-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09"
+      },
+      "finished_at": "2026-11-21T00:31:03.938155+00:00",
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "early_step": 582,
+        "final_step": 936,
+        "changed_component": "Only the learned final-layer LoRA tensors"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 1094.62,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-09.jsonl",
+        "sha256": "683cdcf080e90c84139824dae0d470e1fc86222c27a52187cc120a556aa625d2"
+      },
+      "decision": "Retain both researched checkpoints and keep the unadapted broad reference.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T00:32:18.679445+00:00",
+        "assessment": "233 matched triplets in 1,094.620 seconds on MPS (12.77 matched articles/min, 1.664 GB peak RSS), with 132 verified native reference replays and 535 new inferences across three model states. Native outcomes: 23, 27, 27 exact out of 92; 22, 24, 26 wrong issued. Synthetic: 11, 10, 10 exact out of 79; 15, 18, 22 wrong issued. Appropriate reviews were 16, 17, 16 of 23 controls. 121 previously reviewed native groups and 91 previously assembled synthetic groups, zero new reference groups. Zero invalid outputs or execution errors. Continuing after the previous 15-minute checkpoint completed 41 additional matched articles but the later adapter did not add net exact outcomes over the earlier adapter. The true label was absent on 41/92 native and 55/79 synthetic records under the same shortlist.",
+        "examples": [
+          "Both steps added four exact native outcomes. Step 582 solved the Torx screwdriver and mixer nozzle; step 936 instead solved the hand fork and locker. Both solved the desk and charger.",
+          "Both adapters reclassified a complete magnetic whiteboard as writable magnet strip. The final weights switched a roof-mounted bicycle carrier from exact to review and issued an unsupported bimetal hole saw on a compatibility-only product record.",
+          "The native gas detector reached needs_review under both adapters after an incorrect gas-cylinder-unit baseline. Its correct leaf remains out of the shortlist, so adapter choice cannot recover it."
+        ],
+        "next_experiment": "Join the reviewed exact predictions and candidate arrays to an independent CPU probe of the unchanged XML ranker at depths 8, 12, 24 and 48. Separate early deterministic resolutions or guards from missing raw ranks, and compare previously implemented family, field and label reserve searches at a fixed eight options to identify which miss strata can be addressed."
+      }
+    },
+    {
+      "round": 10,
+      "hypothesis": "Matching unchanged rankings to archived model decisions identifies which missed classes are deeper than the shortlist and which are blocked before semantic ranking.",
+      "status": "interrupted",
+      "started_at": "2026-11-21T00:33:21.967396+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {},
+      "retrieval_panels": {},
+      "phase": "Building indexes from the verified catalog",
+      "updated_at": "2026-11-21T00:33:21.967486+00:00",
+      "peak_process_rss_bytes": 55427072,
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "methods": [
+          "xml_rank_article_fields",
+          "catalog_family_reserve",
+          "field_rank_corroboration",
+          "label_coverage_reserve"
+        ],
+        "change": "CPU-only search diagnosis; no new predictions issued."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 2.557,
+      "journal_status": "failed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-10.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "decision": "Repeat the exact CPU measurement after correcting the worker import.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T00:34:03.139267+00:00",
+        "assessment": "The worker stopped in 2.557 seconds, with no completed comparisons, no new sample groups and a missing defaultdict import on the first per-panel counter. The helper preflight missed the worker initialization path. This attempt produces no quality or cadence evidence.",
+        "examples": [
+          "The archive, catalog and all 233 prior outcome fingerprints verified. The traceback occurs before measuring the first panel."
+        ],
+        "next_experiment": "Repeat the identical four-depth shortlist attribution with the corrected counter import and the same pinned references."
+      }
+    },
+    {
+      "round": 11,
+      "hypothesis": "Matching unchanged rankings to archived model decisions identifies which missed classes are deeper than the shortlist and which are blocked before semantic ranking.",
+      "status": "measured",
+      "started_at": "2026-11-21T00:34:03.647252+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "new_dutch_native": {
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_8": 13,
+            "leaf_at_12": 13,
+            "leaf_at_24": 13,
+            "leaf_at_48": 13,
+            "family_at_8": 14,
+            "median_seconds": 0.002985520986840129
+          },
+          "catalog_family_reserve": {
+            "eligible": 16,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 14,
+            "leaf_at_48": 14,
+            "family_at_8": 15,
+            "median_seconds": 0.007495999918319285
+          },
+          "field_rank_corroboration": {
+            "eligible": 16,
+            "leaf_at_8": 13,
+            "leaf_at_12": 13,
+            "leaf_at_24": 14,
+            "leaf_at_48": 14,
+            "family_at_8": 14,
+            "median_seconds": 0.0018266660626977682
+          },
+          "label_coverage_reserve": {
+            "eligible": 16,
+            "leaf_at_8": 13,
+            "leaf_at_12": 13,
+            "leaf_at_24": 13,
+            "leaf_at_48": 13,
+            "family_at_8": 14,
+            "median_seconds": 0.0010090209543704987
+          }
+        },
+        "new_english_native": {
+          "xml_rank_article_fields": {
+            "eligible": 15,
+            "leaf_at_8": 8,
+            "leaf_at_12": 9,
+            "leaf_at_24": 10,
+            "leaf_at_48": 11,
+            "family_at_8": 10,
+            "median_seconds": 0.013369583990424871
+          },
+          "catalog_family_reserve": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "leaf_at_12": 8,
+            "leaf_at_24": 10,
+            "leaf_at_48": 11,
+            "family_at_8": 10,
+            "median_seconds": 0.009962708922103047
+          },
+          "field_rank_corroboration": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 11,
+            "leaf_at_48": 13,
+            "family_at_8": 9,
+            "median_seconds": 0.0052584579680114985
+          },
+          "label_coverage_reserve": {
+            "eligible": 15,
+            "leaf_at_8": 8,
+            "leaf_at_12": 9,
+            "leaf_at_24": 11,
+            "leaf_at_48": 12,
+            "family_at_8": 10,
+            "median_seconds": 0.004344040993601084
+          }
+        },
+        "new_french_native": {
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_8": 4,
+            "leaf_at_12": 4,
+            "leaf_at_24": 6,
+            "leaf_at_48": 8,
+            "family_at_8": 7,
+            "median_seconds": 0.026281812461093068
+          },
+          "catalog_family_reserve": {
+            "eligible": 16,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "leaf_at_48": 8,
+            "family_at_8": 9,
+            "median_seconds": 0.014231562498025596
+          },
+          "field_rank_corroboration": {
+            "eligible": 16,
+            "leaf_at_8": 4,
+            "leaf_at_12": 4,
+            "leaf_at_24": 6,
+            "leaf_at_48": 7,
+            "family_at_8": 8,
+            "median_seconds": 0.007108166581019759
+          },
+          "label_coverage_reserve": {
+            "eligible": 16,
+            "leaf_at_8": 6,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "leaf_at_48": 10,
+            "family_at_8": 10,
+            "median_seconds": 0.006569583551026881
+          }
+        },
+        "new_bar_native": {
+          "xml_rank_article_fields": {
+            "eligible": 22,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.011426229029893875
+          },
+          "catalog_family_reserve": {
+            "eligible": 22,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 14,
+            "median_seconds": 0.012875583139248192
+          },
+          "field_rank_corroboration": {
+            "eligible": 22,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.003961145994253457
+          },
+          "label_coverage_reserve": {
+            "eligible": 22,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.0027985000051558018
+          }
+        },
+        "dutch_underrepresented_native": {
+          "xml_rank_article_fields": {
+            "eligible": 23,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.003368500154465437
+          },
+          "catalog_family_reserve": {
+            "eligible": 23,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 16,
+            "median_seconds": 0.00722745805978775
+          },
+          "field_rank_corroboration": {
+            "eligible": 23,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 15,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.0017834999598562717
+          },
+          "label_coverage_reserve": {
+            "eligible": 23,
+            "leaf_at_8": 14,
+            "leaf_at_12": 14,
+            "leaf_at_24": 14,
+            "leaf_at_48": 15,
+            "family_at_8": 15,
+            "median_seconds": 0.0013761669397354126
+          }
+        },
+        "natural_product_new_development": {
+          "xml_rank_article_fields": {
+            "eligible": 23,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "leaf_at_48": 10,
+            "family_at_8": 4,
+            "median_seconds": 0.007240709150210023
+          },
+          "catalog_family_reserve": {
+            "eligible": 23,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "leaf_at_48": 11,
+            "family_at_8": 7,
+            "median_seconds": 0.01638604188337922
+          },
+          "field_rank_corroboration": {
+            "eligible": 23,
+            "leaf_at_8": 5,
+            "leaf_at_12": 6,
+            "leaf_at_24": 6,
+            "leaf_at_48": 10,
+            "family_at_8": 5,
+            "median_seconds": 0.0030845000874251127
+          },
+          "label_coverage_reserve": {
+            "eligible": 23,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "leaf_at_48": 10,
+            "family_at_8": 5,
+            "median_seconds": 0.0028025831561535597
+          }
+        },
+        "natural_product_v2_development": {
+          "xml_rank_article_fields": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_8": 4,
+            "median_seconds": 0.008392145857214928
+          },
+          "catalog_family_reserve": {
+            "eligible": 20,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 7,
+            "leaf_at_48": 7,
+            "family_at_8": 5,
+            "median_seconds": 0.017282521119341254
+          },
+          "field_rank_corroboration": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_8": 4,
+            "median_seconds": 0.002822187962010503
+          },
+          "label_coverage_reserve": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_8": 4,
+            "median_seconds": 0.0027959165163338184
+          }
+        },
+        "natural_development": {
+          "xml_rank_article_fields": {
+            "eligible": 36,
+            "leaf_at_8": 16,
+            "leaf_at_12": 18,
+            "leaf_at_24": 21,
+            "leaf_at_48": 26,
+            "family_at_8": 20,
+            "median_seconds": 0.0064945409540086985
+          },
+          "catalog_family_reserve": {
+            "eligible": 36,
+            "leaf_at_8": 17,
+            "leaf_at_12": 19,
+            "leaf_at_24": 21,
+            "leaf_at_48": 26,
+            "family_at_8": 22,
+            "median_seconds": 0.014058645581826568
+          },
+          "field_rank_corroboration": {
+            "eligible": 36,
+            "leaf_at_8": 16,
+            "leaf_at_12": 17,
+            "leaf_at_24": 21,
+            "leaf_at_48": 26,
+            "family_at_8": 21,
+            "median_seconds": 0.0021275830222293735
+          },
+          "label_coverage_reserve": {
+            "eligible": 36,
+            "leaf_at_8": 17,
+            "leaf_at_12": 19,
+            "leaf_at_24": 21,
+            "leaf_at_48": 26,
+            "family_at_8": 23,
+            "median_seconds": 0.002060582977719605
+          }
+        }
+      },
+      "retrieval_panels": {
+        "new_dutch_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 16,
+          "families": 16,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "2cb9258426c491c714a2f0093253e4330310997313ecbb6630de5243269b2eed"
+        },
+        "new_english_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 14,
+          "families": 13,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "337f56fef93004c2d7771f7d9d1705668dc91b418cb7ff577516b0f58e10e664"
+        },
+        "new_french_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 15,
+          "families": 15,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "9f89bae167d70520ab5b6aaf49c5342f92202521d69f674ad2938e2318cbafd8"
+        },
+        "new_bar_native": {
+          "target": 22,
+          "paired": 22,
+          "groups": 17,
+          "families": 17,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "89bb2ea776c940805711121d5917294a6a288d059ee7292324bdb0ccf248805d"
+        },
+        "dutch_underrepresented_native": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 21,
+          "branches": 6,
+          "evidence_kind": "native provisional",
+          "sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc"
+        },
+        "natural_product_new_development": {
+          "target": 23,
+          "paired": 23,
+          "groups": 23,
+          "families": 23,
+          "branches": 21,
+          "evidence_kind": "synthetic development",
+          "sha256": "235ac17e89d523195f674cdb2908ae4ec64f67f0692e2db9fa44a1ca4883110e"
+        },
+        "natural_product_v2_development": {
+          "target": 20,
+          "paired": 20,
+          "groups": 20,
+          "families": 20,
+          "branches": 16,
+          "evidence_kind": "synthetic development",
+          "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6"
+        },
+        "natural_development": {
+          "target": 36,
+          "paired": 36,
+          "groups": 36,
+          "families": 36,
+          "branches": 9,
+          "evidence_kind": "synthetic development",
+          "sha256": "5d4a19b20814750ec56307dd1f3db9b027071a13e7c99fb2157774b945c27c1c"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-21T00:34:11.725572+00:00",
+      "peak_process_rss_bytes": 427589632,
+      "standalone_bundle": {
+        "release_id": "v0.4.25-reproducible-retrieval-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09"
+      },
+      "decision_gaps": {
+        "new_dutch_native": {
+          "exact": {
+            "8": 7
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 6
+          },
+          "normal_search_missed_candidate": {
+            "beyond_48": 3
+          }
+        },
+        "new_english_native": {
+          "early_single_class_resolution": {
+            "8": 1
+          },
+          "normal_search_missed_candidate": {
+            "beyond_48": 4,
+            "48": 1,
+            "12": 1,
+            "24": 1
+          },
+          "exact": {
+            "8": 2
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 5
+          }
+        },
+        "new_french_native": {
+          "normal_search_missed_candidate": {
+            "48": 2,
+            "beyond_48": 8,
+            "24": 2
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 3
+          },
+          "exact": {
+            "8": 1
+          }
+        },
+        "new_bar_native": {
+          "candidate_offered_but_not_selected": {
+            "8": 4
+          },
+          "exact": {
+            "8": 9
+          },
+          "normal_search_missed_candidate": {
+            "beyond_48": 6,
+            "24": 1
+          },
+          "early_single_class_resolution": {
+            "beyond_48": 1,
+            "8": 1
+          }
+        },
+        "dutch_underrepresented_native": {
+          "candidate_offered_but_not_selected": {
+            "8": 10
+          },
+          "normal_search_missed_candidate": {
+            "beyond_48": 8,
+            "24": 1
+          },
+          "exact": {
+            "8": 4
+          }
+        },
+        "natural_product_new_development": {
+          "normal_search_missed_candidate": {
+            "24": 2,
+            "beyond_48": 13,
+            "12": 1,
+            "48": 3
+          },
+          "exact": {
+            "8": 2
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 2
+          }
+        },
+        "natural_product_v2_development": {
+          "normal_search_missed_candidate": {
+            "beyond_48": 14,
+            "12": 1,
+            "24": 1
+          },
+          "exact": {
+            "8": 2
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 2
+          }
+        },
+        "natural_development": {
+          "normal_search_missed_candidate": {
+            "beyond_48": 10,
+            "12": 2,
+            "48": 5,
+            "24": 3
+          },
+          "candidate_offered_but_not_selected": {
+            "8": 9
+          },
+          "exact": {
+            "8": 7
+          }
+        }
+      },
+      "finished_at": "2026-11-21T00:34:11.725566+00:00",
+      "reference": {
+        "release": "v0.4.25-reproducible-retrieval-rc.1",
+        "manifest_sha256": "20073a6c31f100bbfbb2648337e1d2331b530aa25f8257fdf0e2bc9500ed6d09",
+        "model": "Pinned LFM3 unchanged"
+      },
+      "challenger": {
+        "methods": [
+          "xml_rank_article_fields",
+          "catalog_family_reserve",
+          "field_rank_corroboration",
+          "label_coverage_reserve"
+        ],
+        "change": "CPU-only search diagnosis; no new predictions issued."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 9.005,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-ten-hour-20261120/diagnostics-11.jsonl",
+        "sha256": "e7f6272e3dcf26c28124cecf2d1c159922629c183986925f515aeb2cb3a8235a"
+      },
+      "decision": "Measure a bounded fixed-size label-coverage reserve with the original LFM3 selection and decision policy.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-21T00:35:47.306467+00:00",
+        "assessment": "Run 11 processed 171 exact-eligible articles from eight existing panels in 9.005 seconds CPU, with 428 MB peak RSS (1,139 eligible cases/min across four methods). It uncovered no new reference groups. The production path missed 41 of 92 native and 55 of 79 synthetic true leaves. Normal ranking placed 66 cases outside even its top 48, and another outside-top-48 case had an earlier deterministic resolution. Three wrong native single-class routes bypassed regular scoring, including two whose true leaf survives in the ordinary first eight. Raw top-eight exact inclusion was 53/92 native and 24/79 synthetic. The label-coverage reserve yields 55 and 25 with no loss of an available true label. The family reserve yields 54 and 29 but drops an already available true native leaf.",
+        "examples": [
+          "The label-coverage reserve newly offers the chinstrap and torque wrench in French DirtyInput, and rotary hammer in Golden Synthetic.",
+          "An English DIN 6537 solid carbide short drill and a steel fixed drawer unit are both in the first eight raw candidates but are bypassed by earlier single-class resolutions.",
+          "The wider family reserve newly includes the electric heater and fall protection set but drops the 90-degree countersink. Keep it as separate research evidence."
+        ],
+        "next_experiment": "Compare the fixed eight-option label-coverage reserve against the unchanged runtime on all 233 diagnostic-scope articles and two additional independent development cohorts. Require the known reserve cases to reach semantic inference with the verified candidate lists. Use preserved reference outputs only when fingerprints match."
       }
     }
   ],
