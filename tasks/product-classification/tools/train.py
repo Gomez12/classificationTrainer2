@@ -53,19 +53,41 @@ def training_inventory(dataset):
     return rows, metadata
 
 
+def withhold_verified_choice(candidates, expected, catalog, width):
+    original = candidates[:width]
+    if expected is None or len(original) != width or expected not in dict(original):
+        return original
+
+    def labels(leaf):
+        return tuple(catalog.nodes[leaf].get(locale, "").strip().casefold() for locale in ("nl-NL", "en"))
+
+    exact_labels = labels(expected)
+    remaining = [entry for entry in original if entry[0] != expected]
+    if any(labels(leaf) == exact_labels for leaf, _ in remaining):
+        return original
+    seen = {leaf for leaf, _ in original}
+    replacement = next((entry for entry in candidates[width:]
+                        if entry[0] not in seen and labels(entry[0]) != exact_labels), None)
+    return remaining + [replacement] if replacement else original
+
+
 def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
-                    require_supported=False):
+                    require_supported=False, withhold_expected=False):
     search = deployment_search or classifier.search
+    expected = row["expected"]
+    width = classifier.config["hybrid_limit"] if deployment_search else 8
     if hasattr(search, "retrieve_product"):
-        candidates = search.retrieve_product(product, classifier.config["hybrid_limit"])
+        candidates = search.retrieve_product(product, width * 2 if withhold_expected else width)
     elif search:
         candidates = search.retrieve(product.evidence, 8, product.language)
     else:
         candidates = classifier.catalog.retrieve(product.evidence, 6, True)
-    ranked = model_paths = [path for path, _ in candidates]
-    expected = row["expected"]
-    if require_supported and (len(ranked) < 2 or expected is not None and expected not in ranked):
+    original = candidates[:width]
+    if require_supported and (len(original) < 2 or expected is not None and expected not in dict(original)):
         raise ValueError("The pinned ranking no longer supports the audited training example")
+    candidates = (withhold_verified_choice(candidates, expected, classifier.catalog, width)
+                  if withhold_expected else original)
+    ranked = model_paths = [path for path, _ in candidates]
     adjustments = None
     if deployment_search:
         if not candidates:
@@ -146,6 +168,7 @@ def main():
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml"))
     parser.add_argument("--natural-every", type=int, default=0)
+    parser.add_argument("--withhold-expected-every", type=int, default=0)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -160,10 +183,14 @@ def main():
         parser.error("Candidate entailment uses the predeclared candidate pairs")
     if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
         parser.error("--natural-every requires deployment search or candidate entailment and an interval of at least two")
+    if args.withhold_expected_every and (args.withhold_expected_every < 2 or args.deployment_search != "sealed_xml"
+                                         or binary):
+        parser.error("Withholding verified options requires the sealed XML choice recipe and an interval of at least two")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     rows, metadata = training_inventory(args.dataset)
     rng = random.Random(args.seed)
+    withheld_rng = random.Random(args.seed + 1)
     torch.manual_seed(args.seed)
     packaged = args.deployment_search in {"sealed_series", "sealed_xml"}
     products = None
@@ -207,6 +234,10 @@ def main():
     if args.natural_every and (not natural or not ordinary):
         parser.error("The training inventory needs both authored and catalog-derived examples")
     targets = Counter()
+    training_index = 0
+    last_supported = None
+    encountered = set()
+    encountered_groups = set()
     for step in range(1, args.steps + 1):
         elapsed_limit = args.deadline is not None and monotonic() >= args.deadline - 12
         wall_limit = (args.wall_deadline is not None
@@ -215,22 +246,35 @@ def main():
             if history and (step - 1) % 6:
                 base.save_pretrained(args.output / f"step-{step-1:03}", safe_serialization=True)
             break
-        if args.natural_every:
-            authored_steps = step // args.natural_every
-            row = (natural[(authored_steps - 1) % len(natural)] if step % args.natural_every == 0
-                   else ordinary[(step - authored_steps - 1) % len(ordinary)])
+        withheld = bool(last_supported and args.withhold_expected_every
+                        and step % args.withhold_expected_every == 0)
+        if withheld:
+            row = last_supported
         else:
-            row = unique[(step - 1) % len(unique)] if step <= len(unique) else rng.choice(rows)
+            training_index += 1
+            if args.natural_every:
+                authored_steps = training_index // args.natural_every
+                row = (natural[(authored_steps - 1) % len(natural)] if training_index % args.natural_every == 0
+                       else ordinary[(training_index - authored_steps - 1) % len(ordinary)])
+            else:
+                row = (unique[(training_index - 1) % len(unique)] if training_index <= len(unique)
+                       else rng.choice(rows))
         if binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         else:
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
-                classifier, product, row, deployment_search, rng, formatter,
-                require_supported=args.deployment_search == "sealed_xml",
+                classifier, product, row, deployment_search, withheld_rng if withheld else rng, formatter,
+                require_supported=args.deployment_search == "sealed_xml", withhold_expected=withheld,
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
+        if args.withhold_expected_every:
+            targets["withholding_attempts"] += withheld
+            if purpose == "supported" and not withheld:
+                last_supported = row
+            encountered.add(row["evidence_key"])
+            encountered_groups.add(row["group"])
         encoded = model.encode(conversation)
         optimizer.zero_grad(set_to_none=True)
         scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
@@ -243,6 +287,9 @@ def main():
         torch.nn.utils.clip_grad_norm_(trainable, 1.0)
         optimizer.step()
         event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
+        if args.withhold_expected_every:
+            event.update(purpose=purpose, withholding_attempted=withheld, unique_examples=len(encountered),
+                         unique_groups=len(encountered_groups))
         history.append(event)
         if step % 6 == 0 or step == args.steps:
             base.save_pretrained(args.output / f"step-{step:03}", safe_serialization=True)
@@ -254,6 +301,9 @@ def main():
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
             "bundle_sha256": args.bundle_sha256,
+            **({"withhold_expected_every": args.withhold_expected_every,
+                "unique_examples": len(encountered), "unique_groups": len(encountered_groups)}
+               if args.withhold_expected_every else {}),
         })
         print(event, flush=True)
 

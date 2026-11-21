@@ -48,6 +48,10 @@ def main():
                 "records": stats["training_records"], "parameters": stats["trainable_parameters"],
                 "targets": stats.get("targets", {}),
             }
+            if stats.get("withhold_expected_every"):
+                result["training_progress"].update(withhold_expected_every=stats["withhold_expected_every"],
+                                                   unique_examples=stats["unique_examples"],
+                                                   unique_groups=stats["unique_groups"])
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -78,6 +82,10 @@ def main():
         if controls["deployment_search"] in {"sealed_series", "sealed_xml"}:
             bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
             command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
+    if controls.get("withhold_expected_every"):
+        if objective != "candidate_choice":
+            raise ValueError("Option withholding requires supervised choice training")
+        command.extend(("--withhold-expected-every", str(controls["withhold_expected_every"])))
     checkpoint("Loading the verified LFM3 checkpoint for training")
     with subprocess.Popen(command, cwd=TASK) as trainer:
         while trainer.poll() is None:

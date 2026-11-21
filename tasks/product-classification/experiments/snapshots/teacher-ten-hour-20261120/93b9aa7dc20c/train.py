@@ -1,0 +1,262 @@
+"""Train a small LoRA adapter on synthetic catalogue option ranking."""
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from importlib import import_module
+from pathlib import Path
+import random
+from collections import Counter
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic, perf_counter
+
+TASK = Path(__file__).resolve().parents[1]
+ROOT = TASK.parents[1]
+BUNDLE = TASK / "deliverables/agenttrained"
+TRAINING = TASK / "datasets/syntheticdata/v1.jsonl"
+sys.path[:0] = [str(ROOT), str(BUNDLE)]
+from framework.datasets.registry import read_jsonl, validate_split_groups
+from framework.methodology.state import digest, read_json, write_json
+from binary_options import binary_messages, token_ids
+from runtime.classifier import Classifier
+from runtime.ingest import normalized
+from runtime.semantic import ABSTAIN, CHOICES, messages
+from title_retrieval import search_view
+
+
+def training_inventory(dataset):
+    metadata = read_json(dataset.with_suffix(".manifest.json"))
+    if metadata["split"] != "train" or metadata["sha256"] != digest(dataset):
+        raise ValueError("Training data differ from the registered training split")
+    rows = read_jsonl(dataset)
+    validation = read_jsonl(TASK / "datasets/checkdata/goldensynthetic/v1.jsonl")
+    protected_path = TASK / "datasets/checkdata/golden/verified.jsonl"
+    protected = read_jsonl(protected_path) if protected_path.exists() else []
+    validate_split_groups({"train": rows, "development": validation, "protected": protected},
+                          lambda row: (row["group"], row["evidence_key"]))
+    if dataset.resolve() != TRAINING.resolve():
+        synthetic = TASK / "datasets/checkdata/goldensynthetic"
+        evaluation = [row for file in synthetic.glob("*.jsonl") if "replay" not in file.stem
+                      for row in read_jsonl(file)]
+        validate_split_groups({"train": rows, "evaluation": evaluation + protected},
+                              lambda row: (row.get("group"), row.get("evidence_key")))
+        native = TASK / "experiments/candidates/native"
+        native_labels = [row for file in native.glob("*.json") for row in read_json(file)["records"].values()]
+
+        def families(examples):
+            return {row["expected"].rsplit("/", 1)[0] for row in examples if row.get("expected")}
+
+        if families(rows) & families(evaluation + protected + native_labels):
+            raise ValueError("Alternate training examples overlap reserved evaluation families")
+    if any(row["label_status"] != "synthetic" for row in rows):
+        raise ValueError("This training recipe accepts reviewed synthetic training records")
+    return rows, metadata
+
+
+def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
+                    require_supported=False):
+    search = deployment_search or classifier.search
+    if hasattr(search, "retrieve_product"):
+        candidates = search.retrieve_product(product, classifier.config["hybrid_limit"])
+    elif search:
+        candidates = search.retrieve(product.evidence, 8, product.language)
+    else:
+        candidates = classifier.catalog.retrieve(product.evidence, 6, True)
+    ranked = model_paths = [path for path, _ in candidates]
+    expected = row["expected"]
+    if require_supported and (len(ranked) < 2 or expected is not None and expected not in ranked):
+        raise ValueError("The pinned ranking no longer supports the audited training example")
+    adjustments = None
+    if deployment_search:
+        if not candidates:
+            candidates = [(leaf, classifier.config["minimum_retrieval_score"])
+                          for leaf in rng.sample([path for path in classifier.catalog.leaves if path != expected], 4)]
+        top_score = max(value for _, value in candidates)
+        rng.shuffle(candidates)
+        model_paths = [path for path, _ in candidates]
+        adjustments = [classifier.config["fusion_lexical_weight"] * (value - top_score) for _, value in candidates]
+        adjustments.append(-min(classifier.config["fusion_abstain_bias_cap"],
+                                classifier.config["fusion_abstain_bias_scale"] * top_score))
+    else:
+        if expected and expected not in ranked:
+            model_paths = ranked[:max(5, len(ranked) - 1)] + [expected]
+        if len(model_paths) < 2:
+            model_paths = list(dict.fromkeys(model_paths + rng.sample(list(classifier.catalog.leaves), 4)))
+        rng.shuffle(model_paths)
+    options = CHOICES[:len(model_paths)] + ABSTAIN
+    correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
+    purpose = "supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"
+    conversation = render_messages(classifier.instructions, product.evidence, classifier.catalog, model_paths)
+    return conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct), adjustments, purpose
+
+
+def entailment_example(classifier, row, answer_tokens):
+    candidate = row["candidate"]
+    supported = row["supported"]
+    if (not row["model_evidence"] or type(supported) is not bool
+            or candidate.count("/") != 3 or candidate not in classifier.catalog.nodes
+            or supported != (candidate == row["expected"])):
+        raise ValueError("Invalid synthetic support label or catalog candidate")
+    entry = {"dutch": classifier.catalog.labels(candidate, "nl-NL")[1:],
+             "english": classifier.catalog.labels(candidate, "en")[2:]}
+    conversation = binary_messages(row["model_evidence"], entry)
+    return conversation, answer_tokens, 0 if supported else 1, None, row["contrast"]
+
+
+def sealed_runtime(args, rows):
+    from archive_trial import reader
+    from framework.release_management.releases import verify
+    from golden_inputs import supplier_products
+
+    manifest = verify(args.bundle)
+    if digest(args.bundle / "manifest.json") != args.bundle_sha256:
+        raise ValueError("The package differs from the selected training runtime")
+    package = "supervised_series_training_runtime"
+    parse_file = reader(args.bundle, package)
+    classifier = import_module(f"{package}.classifier").Classifier(args.bundle, args.model_dir,
+                                                                   args.device, method=args.retrieval)
+    if (classifier.manifest != manifest or not classifier.article_series_review
+            or classifier.method != "semantic-fusion"):
+        raise ValueError("Expected the sealed series release and its production search recipe")
+    with TemporaryDirectory(dir=args.output.parent) as folder:
+        products = supplier_products(rows, Path(folder), parse_file)
+    formatter = import_module(f"{package}.semantic").messages
+    if args.deployment_search == "sealed_xml":
+        xml_search = import_module(f"{package}.xml_context_search").XMLContextSearch
+        search_type = lambda lexical: xml_search(lexical, "xml_rank_article_fields")
+    else:
+        search_type = import_module(f"{package}.article_series_policy").ArticleSeriesSearch
+    return classifier, products, formatter, search_type
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-dir", required=True, type=Path)
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--dataset", type=Path, default=TRAINING)
+    parser.add_argument("--bundle", type=Path, default=BUNDLE)
+    parser.add_argument("--bundle-sha256")
+    parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
+    parser.add_argument("--adapter-path", type=Path, help="Resume from a saved adapter with a fresh optimizer")
+    parser.add_argument("--policy", type=Path)
+    parser.add_argument("--steps", type=int, default=24)
+    parser.add_argument("--seed", type=int, default=14027)
+    parser.add_argument("--learning-rate", type=float, default=0.00035)
+    parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml"))
+    parser.add_argument("--natural-every", type=int, default=0)
+    parser.add_argument("--deadline", type=float)
+    parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
+    args = parser.parse_args()
+    if args.steps < 1:
+        parser.error("--steps must be positive")
+    if args.learning_rate <= 0:
+        parser.error("--learning-rate must be positive")
+    if args.deployment_search and args.retrieval != "semantic-fusion":
+        parser.error("--deployment-search requires the semantic-fusion training recipe")
+    binary = args.objective == "candidate_entailment"
+    if binary and args.deployment_search:
+        parser.error("Candidate entailment uses the predeclared candidate pairs")
+    if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
+        parser.error("--natural-every requires deployment search or candidate entailment and an interval of at least two")
+    import torch
+    from peft import LoraConfig, PeftModel, get_peft_model
+    rows, metadata = training_inventory(args.dataset)
+    rng = random.Random(args.seed)
+    torch.manual_seed(args.seed)
+    packaged = args.deployment_search in {"sealed_series", "sealed_xml"}
+    products = None
+    formatter = messages
+    if packaged:
+        if not args.bundle_sha256 or args.policy:
+            parser.error("Sealed deployment search requires a pinned bundle and its original policy")
+        classifier, products, formatter, search_type = sealed_runtime(args, rows)
+    else:
+        classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
+    if binary and (metadata["catalog_version"] != classifier.catalog.version
+                   or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
+        raise ValueError("Training pairs belong to a different official catalog")
+    classifier.warm()
+    model = classifier.model
+    answer_tokens = tuple(token_ids(model.tokenizer, answer) for answer in ("Yes", "No")) if binary else None
+    if packaged:
+        deployment_search = search_type(classifier.search)
+    else:
+        deployment_search = (search_view(classifier.catalog, classifier.search, args.deployment_search)
+                             if args.deployment_search else None)
+    args.output.mkdir(parents=True, exist_ok=False)
+    if args.adapter_path:
+        base = PeftModel.from_pretrained(model.model, args.adapter_path, local_files_only=True, is_trainable=True)
+    else:
+        base = get_peft_model(model.model, LoraConfig(
+            r=8, lora_alpha=16, target_modules=r".*layers\.22\.self_attn\.(q_proj|v_proj)",
+            lora_dropout=0.0, task_type="CAUSAL_LM",
+        ))
+    base.train()
+    trainable = [parameter for parameter in base.parameters() if parameter.requires_grad]
+    optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate)
+    history = []
+    start = perf_counter()
+    # Start with one variant per product, then shuffle additional formatting variants.
+    key = "pair_id" if binary else "evidence_key"
+    unique = list({row[key]: row for row in reversed(rows)}.values())
+    rng.shuffle(unique)
+    natural = [row for row in unique if row.get("source_profile") == "teacher-authored-natural-training"]
+    ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
+    if args.natural_every and (not natural or not ordinary):
+        parser.error("The training inventory needs both authored and catalog-derived examples")
+    targets = Counter()
+    for step in range(1, args.steps + 1):
+        elapsed_limit = args.deadline is not None and monotonic() >= args.deadline - 12
+        wall_limit = (args.wall_deadline is not None
+                      and datetime.now(timezone.utc) >= args.wall_deadline - timedelta(seconds=12))
+        if elapsed_limit or wall_limit:
+            if history and (step - 1) % 6:
+                base.save_pretrained(args.output / f"step-{step-1:03}", safe_serialization=True)
+            break
+        if args.natural_every:
+            authored_steps = step // args.natural_every
+            row = (natural[(authored_steps - 1) % len(natural)] if step % args.natural_every == 0
+                   else ordinary[(step - authored_steps - 1) % len(ordinary)])
+        else:
+            row = unique[(step - 1) % len(unique)] if step <= len(unique) else rng.choice(rows)
+        if binary:
+            conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
+        else:
+            product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
+            conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
+                classifier, product, row, deployment_search, rng, formatter,
+                require_supported=args.deployment_search == "sealed_xml",
+            )
+        targets[purpose] += 1
+        targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
+        encoded = model.encode(conversation)
+        optimizer.zero_grad(set_to_none=True)
+        scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
+        weights = torch.stack([scores[tokens].max() for tokens in candidate_tokens]).unsqueeze(0)
+        if adjustments is not None:
+            weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
+        target = torch.tensor([index], device=model.device)
+        loss = torch.nn.functional.cross_entropy(weights, target)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+        optimizer.step()
+        event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
+        history.append(event)
+        if step % 6 == 0 or step == args.steps:
+            base.save_pretrained(args.output / f"step-{step:03}", safe_serialization=True)
+        write_json(args.output / "progress.json", {
+            "seed": args.seed, "device": model.device, "steps": args.steps, "history": history,
+            "trainable_parameters": sum(parameter.numel() for parameter in trainable),
+            "training_sha256": metadata["sha256"],
+            "training_records": len(rows), "retrieval": args.retrieval, "learning_rate": args.learning_rate,
+            "objective": args.objective,
+            "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
+            "bundle_sha256": args.bundle_sha256,
+        })
+        print(event, flush=True)
+
+
+if __name__ == "__main__":
+    main()
