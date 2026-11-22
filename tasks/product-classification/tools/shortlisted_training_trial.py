@@ -88,9 +88,12 @@ def checked_parents(controls):
         if digest(source) != fingerprint:
             raise ValueError("A source corpus fingerprint changed")
         sources[source.relative_to(TASK).as_posix()] = fingerprint
-        for row in read_jsonl(source):
+        for supplied_row in read_jsonl(source):
+            row = with_format(supplied_row)
             earlier = rows.get(row["id"])
-            if earlier and (earlier["expected"], earlier["input"]) != (row["expected"], row["input"]):
+            if earlier and (earlier["expected"], earlier["input"], row_keys(earlier),
+                            referenced_families(earlier)) != (row["expected"], row["input"], row_keys(row),
+                                                             referenced_families(row)):
                 raise ValueError("Training corpora reuse an article ID with different evidence")
             rows.setdefault(row["id"], row)
     return sources, list(rows.values())
@@ -136,7 +139,7 @@ def main():
     held.extend(registered_native_annotations(TASK))
     reserved_families = {branch for row in held for branch in referenced_families(row)}
     reserved_keys = {key for row in held for key in row_keys(row)}
-    usable = [with_format(row) for row in parent
+    usable = [row for row in parent
               if row["label_status"] == "synthetic" and not referenced_families(row) & reserved_families
               and not reserved_keys.intersection(row_keys(row))]
     random.Random(spec["sample_seed"]).shuffle(usable)
