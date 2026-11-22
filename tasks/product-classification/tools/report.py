@@ -197,6 +197,16 @@ def report(session_id=None):
         if retraining := state.get("latest_retraining_native_comparison"):
             overview.append(("retraining-native", "Retraining on the same DirtyInput benchmark",
                              trained_model_comparison(read_json(TASK / retraining))))
+        if scale_trial := state.get("latest_scale_native_comparison"):
+            comparison = read_json(TASK / scale_trial)
+            bars = []
+            for key, measure in comparison["totals"].items():
+                label = "Recommended LFM3" if key == "reference" else key
+                exact, eligible = measure["exact"], measure["eligible"]
+                if eligible:
+                    bars.append((label, exact / eligible, f"{exact}/{eligible}"))
+            overview.append(("scale-native", "New blinded DirtyInput groups",
+                             chart(bars) + trained_model_comparison(comparison)))
         if targeted := metadata.get("targeted_native_comparison"):
             comparison = read_json(TASK / targeted)
             scope = "<p class='scope'>This separate sample concentrates on recent Makita legacy cases.</p>"

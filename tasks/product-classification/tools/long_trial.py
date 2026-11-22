@@ -142,6 +142,19 @@ def page(report, session, active=None):
               f"{scan['counts'].get('repeated_phrase', 0):,}", max(scan["families"].values(), default=0),
               f"{sum(count for key, count in scan['counts'].items() if ':' in key):,}", scan["verified_labels"])
              for item in evidence_scans if (scan := item["source_pool_evidence"])])))
+    if draw := next((item["source_pool_holdout"] for item in reversed(rounds) if item.get("source_pool_holdout")), None):
+        count = sum(draw["selected"].values())
+        sections.append(("Blinded DirtyInput evaluation draw",
+                         f"<p>{count:,} group representatives selected from {draw['groups_examined']:,} "
+                         "reserved groups. Supplier annotations and model outcomes were masked in the draw.</p>"
+                         + table(("Export", "Groups selected"), list(draw["selected"].items()))))
+    if candidates := next((item["scale_candidate_measurements"] for item in reversed(rounds)
+                           if item.get("scale_candidate_measurements")), None):
+        sections.append(("Candidate coverage on provisional DirtyInput labels", table(
+            ("Search", "Exact leaf offered", "Correct family offered", "New exact options", "Lost exact options"),
+            [(name.replace("_", " "), f"{item['exact_offered']} / {item['eligible']}",
+              f"{item['family_offered']} / {item['eligible']}", item["newly_offered"], item["previously_offered_lost"])
+             for name, item in candidates.items()]) + "<p>These measurements cover retrieval before the model selects a label.</p>"))
     compared = next((item for item in reversed(rounds) if
                      item.get("metrics", {}).get("challenger", {}).get("synthetic_breakdowns")), None)
     if compared:

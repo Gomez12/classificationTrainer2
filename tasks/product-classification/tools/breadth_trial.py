@@ -14,6 +14,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from alternate_letter_options import AlternateLetterOptions
 from article_kind_reserve import ArticleKindReserve
 from catalog_alias_options import CatalogAliasOptions
 from catalog_alias_search import ALIAS_SEARCH_MODES, CatalogAliasSearch
@@ -56,6 +57,8 @@ from numeric_options import NumericOptions
 from option_evidence_terms import OptionEvidenceTerms
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
+from role_expansion_search import (EXPANDED_WIDTH, REFERENCE_WIDTH, REVIEW_MODES, ROLE_AGREEMENT_MODE,
+                                   ROLE_EXPANSION_MODE, ROLE_REVIEW_MODE, RoleExpansionSearch)
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, CorroboratedReviewPair, ExplicitVariantReview,
                               IndependentFieldChoice, OfferedCorroboratedRole, OfferedInterfaceChoice, OfferedMachineFunction,
@@ -145,6 +148,11 @@ def configured_arms(classifier, controls):
             if not classifier.article_series_review or item.get("family_search"):
                 raise ValueError("Sibling reserve requires the original article-scoped search")
             candidate_search = SiblingEvidenceSearch(classifier.catalog, search)
+        elif mode in REVIEW_MODES | {ROLE_EXPANSION_MODE}:
+            width = REFERENCE_WIDTH if mode in REVIEW_MODES else EXPANDED_WIDTH
+            if not classifier.article_series_review or config["hybrid_limit"] != width:
+                raise ValueError("The independent role search requires the sealed scope and configured option width")
+            candidate_search = RoleExpansionSearch(classifier.catalog, search, mode)
         elif mode == ARTICLE_ROLE_FUSION_MODE:
             if not classifier.article_series_review:
                 raise ValueError("Article role fusion requires the original article-scoped runtime")
@@ -178,7 +186,16 @@ def predict(classifier, product, direct):
                 "margin": None, "resolver": direct[0],
             }
     search = classifier.search
-    if isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
+    if isinstance(search, RoleExpansionSearch):
+        original = classifier.series_search
+        sealed = import_module(type(classifier).__module__)
+        classifier.search = search.lexical
+        classifier.series_search = search.attach(sealed.MachineFunctionSearch(classifier.catalog, search.lexical))
+        try:
+            result, info = classifier.classify(product)
+        finally:
+            classifier.search, classifier.series_search = search, original
+    elif isinstance(search, (SiblingEvidenceSearch, LabelCoverageSearch, LegacyArticleSearch)):
         original = classifier.series_search
         deployed_search = search
         if isinstance(search, (ArticleKindReserve, CatalogAliasSearch, ComponentScopedSearch, CorroboratedArticleSearch,
@@ -666,6 +683,11 @@ def main():
             if name in model_views or type(arm["option_evidence_terms"]) is not bool:
                 raise ValueError("Option evidence requires original labels and a Boolean control")
             model_views[name] = OptionEvidenceTerms(base_model, arm["option_evidence_terms"])
+        if arm.get("alternate_letter_options"):
+            if (name in model_views or arm.get("permutation_options")
+                    or arm.get("retrieval_mode") != ROLE_EXPANSION_MODE):
+                raise ValueError("The alternate answer code requires the unchanged expanded shortlist")
+            model_views[name] = AlternateLetterOptions(base_model)
         if arm.get("permutation_options"):
             if name in model_views:
                 raise ValueError("Option permutation and compaction are separate probes")
@@ -720,6 +742,12 @@ def main():
         current["recorded_reference"] = {**spec["recorded_reference"], "panels": sorted(cached)}
     reference_policy = spec.get("arm_policies", {}).get("reference", {})
     scope_policy = spec.get("arm_policies", {}).get("challenger", {})
+    role_agreement = scope_policy == {"retrieval_mode": ROLE_AGREEMENT_MODE, "permutation_options": True}
+    role_retry = role_agreement or scope_policy == {"retrieval_mode": ROLE_REVIEW_MODE}
+    if scope_policy.get("retrieval_mode") in REVIEW_MODES and not role_retry:
+        raise ValueError("Role retries require a supported confirmation policy")
+    if role_retry and (reference_policy != {"retrieval_mode": "baseline"} or alternate or rescue_margin):
+        raise ValueError("The role retry requires the original unmodified scorer and options")
     prefix_package = spec.get("verify_prefix_cache_package", False)
     if prefix_package:
         if not alternate or any(policy != {"retrieval_mode": "baseline"} for policy in (reference_policy, scope_policy)):
@@ -934,6 +962,13 @@ def main():
                         status, leaf, original_info = original
                         info = {**original_info, "seconds": None, "model_seconds": None}
                         language_stats["unchanged_replays"] += 1
+                    elif role_retry and method == "challenger" and (
+                        original[0] != "needs_review" or len(original[2]["candidates"]) != REFERENCE_WIDTH
+                    ):
+                        status, leaf, original_info = original
+                        info = {**original_info, "seconds": None, "model_seconds": None,
+                                "review_rescue": "preserved_without_second_stage"}
+                        staged[suite]["preserved_without_second_stage"] += 1
                     elif rescue and (original[0] != "needs_review" or not original[2]["candidates"]):
                         status, leaf, recorded_info = original
                         info = {**recorded_info, "review_rescue": "not_attempted"}
@@ -1176,6 +1211,8 @@ def main():
                                 tag = observed_language.split("-", 1)[0]
                                 language_stats[f"{method}_correct"] += tag == expected_tag
                                 language_stats[f"{method}_wrong"] += tag not in {"und", expected_tag}
+                        if isinstance(engine.model, AlternateLetterOptions) and info["model_seconds"] is not None:
+                            info["alternate_letter_options"] = engine.model.last
                         if isinstance(engine.model, PermutationOptions) and info["model_seconds"] is not None:
                             info["option_order"] = engine.model.last
                         if isinstance(engine.model, PrefixCacheOptions) and info["model_seconds"] is not None:
@@ -1216,6 +1253,30 @@ def main():
                             product.product_id, product.location, engine.manifest["release_id"]
                         ):
                             raise ValueError("The classifier changed the product identity, locator or release")
+                        if role_retry and method == "challenger":
+                            original_status, original_leaf, before = original
+                            additions = set(info["candidates"]) - set(before["candidates"])
+                            protected = [path for path in info["candidates"] if path not in additions]
+                            if (protected != before["candidates"][:REFERENCE_WIDTH - len(additions)]
+                                    or len(info["candidates"]) != REFERENCE_WIDTH):
+                                raise ValueError("The role retry changed a protected option or shortlist width")
+                            accepted = status == "classified" and leaf in additions
+                            order = info.get("option_order")
+                            if accepted and role_agreement:
+                                choice = chr(ord("A") + info["candidates"].index(leaf))
+                                accepted = bool(order and order["first_choice"] == order["reverse_choice"] == choice)
+                            staged[suite]["second_stage_attempts"] += 1
+                            staged[suite]["second_stage_model_calls"] += info["model_seconds"] is not None
+                            staged[suite]["accepted"] += accepted
+                            detail = {"status": status, "prediction": leaf, "margin": info["margin"],
+                                      "added_candidates": sorted(additions), "option_order": order}
+                            elapsed = sum(v for v in (before["seconds"], info["seconds"]) if v is not None)
+                            model_times = [part["model_seconds"] for part in (before, info)
+                                           if part["model_seconds"] is not None]
+                            if not accepted:
+                                status, leaf, info = original_status, original_leaf, before.copy()
+                            info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
+                                        review_rescue="accepted" if accepted else "declined", second_stage=detail)
                         if rescue:
                             original_status, original_leaf, before = original
                             accepted = (status == "classified" and leaf in before["candidates"]
@@ -1232,7 +1293,8 @@ def main():
                             info.update(seconds=elapsed, model_seconds=sum(model_times) if model_times else None,
                                         review_rescue="accepted" if accepted else "declined", second_stage=detail)
                     if not saved and not unchanged_language and not unchanged_policy:
-                        latencies[method].append(info["seconds"])
+                        if info["seconds"] is not None:
+                            latencies[method].append(info["seconds"])
                         if not (review_shortlist and method == "challenger"):
                             calls[method] += info["model_seconds"] is not None
                     if method == "reference":
@@ -1256,6 +1318,7 @@ def main():
                         "status": status, "candidates": info["candidates"], "latency_seconds": info["seconds"],
                         "model_seconds": info["model_seconds"], "margin": info.get("margin"),
                         "option_order": info.get("option_order"),
+                        "alternate_letter_options": info.get("alternate_letter_options"),
                         **({"prefix_cache": info["prefix_cache"]} if "prefix_cache" in info else {}),
                         "conditional_choice_prior": info.get("conditional_choice_prior"),
                         "tabular_metadata": info.get("tabular_metadata"),

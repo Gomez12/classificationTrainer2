@@ -115,7 +115,7 @@ def main():
                       "model_artifact_trial.py", "role_contrast_audit_trial.py", "role_contrast_trial.py",
                       "role_curriculum_trial.py", "catalog_label_trial.py", "source_pool_evidence_trial.py",
                       "source_pool_specificity_trial.py", "source_shaped_curriculum_trial.py",
-                      "source_pool_review_draw.py"}:
+                      "source_pool_review_draw.py", "source_family_retrieval_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
