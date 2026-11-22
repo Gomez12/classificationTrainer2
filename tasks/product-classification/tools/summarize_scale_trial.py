@@ -31,7 +31,7 @@ def counts(rows):
     return dict(summary)
 
 
-def compared(folder, archive, round_number, *, native):
+def compared(folder, archive, round_number, *, native, excluded=()):
     run = next(entry for entry in archive["rounds"] if entry["round"] == round_number)
     if not run.get("teacher_review") or run["status"] not in {"measured", "partial"}:
         raise ValueError("An aggregate comparison requires reviewed paired measurements")
@@ -41,7 +41,7 @@ def compared(folder, archive, round_number, *, native):
         raise ValueError("The paired trace fingerprint changed")
     observations = {}
     for case in read_jsonl(path):
-        if bool(case.get("validation_status")) != native:
+        if bool(case.get("validation_status")) != native or case["suite"] in excluded:
             continue
         key = case["suite"], case["id"]
         arms = observations.setdefault(key, {})
@@ -60,7 +60,9 @@ def compared(folder, archive, round_number, *, native):
         raise ValueError("The trace differs from the recorded sample size")
     totals = {arm: counts([options[arm] for options in observations.values()])
               for arm in ("reference", "challenger")}
-    return {"round": round_number, "status": run["status"], "runtime_seconds": run["runtime_seconds"],
+    complete = panels and all(panel["paired"] == panel["target"] for panel in panels.values())
+    return {"round": round_number, "status": "measured" if complete else "partial",
+            "runtime_seconds": run["runtime_seconds"],
             "trace": trace, "panels": panels, "totals": totals, "reference": run["reference"]}
 
 
@@ -69,6 +71,7 @@ def main():
     parser.add_argument("session")
     parser.add_argument("output", type=Path)
     parser.add_argument("--final-comparison", type=int)
+    parser.add_argument("--complete-native-panel", type=int)
     args = parser.parse_args()
     session = identifier(args.session)
     folder = (ROOT / ".artifacts" / session).resolve()
@@ -100,8 +103,26 @@ def main():
         "decision": "Keep the recommended experimental package. More exact labels on this cohort came with higher error counts.",
     }
     if args.final_comparison:
-        receipt["independent_confirmation"] = {name: compared(folder, archive, args.final_comparison, native=native)
-                                               for name, native in (("synthetic", False), ("native", True))}
+        synthetic = compared(folder, archive, args.final_comparison, native=False)
+        core = compared(folder, archive, args.final_comparison, native=True)
+        if args.complete_native_panel:
+            extra = compared(folder, archive, args.complete_native_panel, native=True)
+            old = read_json(TASK / "experiments/configs" / f"{session}-{args.final_comparison:02}.json")
+            new = read_json(TASK / "experiments/configs" / f"{session}-{args.complete_native_panel:02}.json")
+            for key in ("bundle", "reference", "adapter", "sample_seed", "models", "arm_policies"):
+                if old[key] != new[key]:
+                    raise ValueError("The completed panel did not use the exact confirmation configuration")
+            if (not extra["panels"] or extra["status"] != "measured"
+                    or any(new["panels"][name] != old["panels"][name] for name in extra["panels"])):
+                raise ValueError("The replacement panel differs from the frozen confirmation")
+            core = compared(folder, archive, args.final_comparison, native=True, excluded=extra["panels"])
+            if core["status"] != "measured":
+                raise ValueError("The remaining native panels must already be complete")
+            combined = {arm: {key: value + extra["totals"][arm][key] for key, value in counts.items()}
+                        for arm, counts in core["totals"].items()}
+            core = {"status": "measured", "iterations": [core, extra], "reference": core["reference"],
+                    "panels": core["panels"] | extra["panels"], "totals": combined}
+        receipt["independent_confirmation"] = {"synthetic": synthetic, "native": core}
     write_json(args.output, receipt)
 
 

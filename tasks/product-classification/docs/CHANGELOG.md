@@ -1,5 +1,14 @@
 # Task history
 
+## Two-hour source-scale Teacher session
+
+- Audited all 300,000 candidate training groups. Preserved the three frozen draws and kept supplier hints provisional.
+- Added 1,450 source-shaped synthetic training groups and 232 separate evaluation groups. The shortlist audit retained 1,441 training groups across 31 branches.
+- Recorded 539 actual LoRA optimizer updates across two fits. Archived three checkpoints including the recovered step 204 and the audited step 332.
+- Reviewed 107 independent groups from eight DirtyInput exports before evaluation. The base and step 332 had 17 and 21 correct labels out of 73, with 18 and 24 wrong labels. The fixed synthetic confirmation reached 71 and 78 correct out of 112. The four locked native panels reached 19 and 26 correct out of 58, with 10 and 15 wrong labels.
+- The independent role view increased correct shortlist candidates from 35 to 47 out of 73. Wider prompts produced strong answer-code bias, and the eight-option retries did not produce an accepted improvement.
+- Validated the independent CLI, split separation and retained artifacts. Kept the current experimental recommendation and left stable promotion open.
+
 ## Teacher session on 2026-11-22
 
 - Revalidated the nine DirtyInput source fingerprints and reproduced the pinned catalog from all four official EZ-base workbooks.

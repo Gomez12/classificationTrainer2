@@ -205,7 +205,28 @@
     "teacher-six-hour-20261120-53",
     "teacher-six-hour-20261120-54",
     "teacher-six-hour-20261120-55",
-    "teacher-six-hour-20261120-56"
+    "teacher-six-hour-20261120-56",
+    "experiments/runs/teacher-scale-20261122-01.json",
+    "experiments/runs/teacher-scale-20261122-02.json",
+    "experiments/runs/teacher-scale-20261122-03.json",
+    "experiments/runs/teacher-scale-20261122-04.json",
+    "experiments/runs/teacher-scale-20261122-05.json",
+    "experiments/runs/teacher-scale-20261122-06.json",
+    "experiments/runs/teacher-scale-20261122-07.json",
+    "experiments/runs/teacher-scale-20261122-08.json",
+    "experiments/runs/teacher-scale-20261122-09.json",
+    "experiments/runs/teacher-scale-20261122-10.json",
+    "experiments/runs/teacher-scale-20261122-11.json",
+    "experiments/runs/teacher-scale-20261122-12.json",
+    "experiments/runs/teacher-scale-20261122-13.json",
+    "experiments/runs/teacher-scale-20261122-14.json",
+    "experiments/runs/teacher-scale-20261122-15.json",
+    "experiments/runs/teacher-scale-20261122-16.json",
+    "experiments/runs/teacher-scale-20261122-17.json",
+    "experiments/runs/teacher-scale-20261122-18.json",
+    "experiments/runs/teacher-scale-20261122-19.json",
+    "experiments/runs/teacher-scale-20261122-20.json",
+    "experiments/runs/teacher-scale-20261122-21.json"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -307,7 +328,11 @@
     "role_contrast_train": "datasets/syntheticdata/shortlisted-choice-v9-role-contrast-train.manifest.json",
     "dirty_group_pools": "datasets/source-pools/dirty-group-pools-v1.manifest.json",
     "dirty_group_pools_v2": "datasets/source-pools/dirty-group-pools-v2.manifest.json",
-    "dirty_group_pools_v3": "datasets/source-pools/dirty-group-pools-v3.manifest.json"
+    "dirty_group_pools_v3": "datasets/source-pools/dirty-group-pools-v3.manifest.json",
+    "source-shaped-scale-v2-development": "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-development.manifest.json",
+    "source-shaped-scale-v2-confirmation": "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-confirmation.manifest.json",
+    "source-shaped-scale-v2-train": "datasets/syntheticdata/source-shaped-scale-v2-train.manifest.json",
+    "source-shaped-scale-v2-audited": "datasets/syntheticdata/source-shaped-scale-v2-audited.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -365,7 +390,10 @@
     "experiments/artifacts/retraining-lfm3-role-v9-39-step-150/manifest.json",
     "experiments/artifacts/retraining-lfm3-role-v9-39-step-192/manifest.json",
     "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-048/manifest.json",
-    "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-192/manifest.json"
+    "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-192/manifest.json",
+    "experiments/artifacts/scale-v2-audited-lora-step-150/manifest.json",
+    "experiments/artifacts/scale-v2-audited-lora-step-332/manifest.json",
+    "experiments/artifacts/scale-v2-initial-lora-step-204/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -394,11 +422,13 @@
     "experiments/evaluations/teacher-six-hour-20261120-matched-article-context.json",
     "experiments/evaluations/teacher-six-hour-20261120-matched-cross-format.json",
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-ranking.json",
-    "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json"
+    "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json",
+    "experiments/evaluations/teacher-scale-20261122.json",
+    "experiments/evaluations/teacher-scale-20261122-native-development.json"
   ],
   "known_problems": [
-    "The three DirtyInput draws contain 330,000 unreviewed groups. Verify labels before training or scoring and protect the evaluation holdouts.",
-    "Loss of correct candidates and poor selection after the right option is available both limit useful coverage.",
+    "The three DirtyInput draws contain 300,000 unreviewed training candidates and 30,000 reserved evaluation groups. 107 reserved groups now have provisional reviews.",
+    "Loss of correct candidates and unreliable selection with additional choices both limit coverage. LFM3 showed a marked answer-code preference in this session's ten-option prompt.",
     "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
     "Reproducing native product results requires the original private input exports or their verified local normalized copies."
   ],
@@ -407,9 +437,9 @@
     "Develop learned candidate recall and decision precision across source families."
   ],
   "next_steps": [
-    "Test candidate discovery and valid candidate selection together on independent source and Golden Synthetic panels. Prioritize catalog families missing from the current shortlist.",
-    "Continue learned adaptation using audited product-role and review controls. Re-evaluate false issues and eligibility together before promoting any trained checkpoint.",
-    "Use exact artifact and optimizer provenance when resuming a useful training trajectory."
+    "Adapt evidence-aware candidate selection on audited broader product groups and evaluate exact outcomes alongside false issues.",
+    "Continue drawing blind, independently reviewed cases from the 29,893 reserved groups. Reuse exact hashed model, catalog and source artifacts.",
+    "Use a fresh confirmation comparison and preserve appropriate abstention before release promotion."
   ],
   "sessions": [
     {
@@ -647,6 +677,20 @@
       "finished_rounds": 55,
       "complete_comparisons": 44,
       "status": "completed"
+    },
+    {
+      "id": "teacher-scale-20261122",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-scale-20261122.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-scale-20261122.json",
+      "experimental_seconds": 5430.723,
+      "elapsed_seconds": 7220.878,
+      "budget_seconds": 7200,
+      "prepared_at": "2026-11-22T16:33:36.878659+00:00",
+      "finished_at": "2026-11-22T18:33:57.757158+00:00",
+      "finished_rounds": 21,
+      "complete_comparisons": 12,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -663,6 +707,7 @@
   "reference_fingerprints": {
     "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
     "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+    "models/lfm3-1.7b-base-7bca503.json": "fa421a8bef65f016af6cf6833a5c04d0e7fe59647d7ba31c2e83a20db271b900",
     "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
     "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
     "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
@@ -767,7 +812,11 @@
     "syntheticdata/shortlisted-choice-v9-role-contrast-train.manifest.json": "b2afdeec46aec98869c3c13bc4043fd99905fee2675dc4c552d06fe1e11ca7df",
     "source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
     "source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
-    "source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9"
+    "source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "checkdata/goldensynthetic/source-shaped-scale-v2-development.manifest.json": "3b85b67aad5eed34cd7dbc345a0c02827ae31535795ecf5acadb117d4cc37e0f",
+    "checkdata/goldensynthetic/source-shaped-scale-v2-confirmation.manifest.json": "1ffccf9cf181891b88d760b63d245104c6054910cf81fc02edde74776067b344",
+    "syntheticdata/source-shaped-scale-v2-train.manifest.json": "6cb772665101cdfcd3c2954372fd806ccfca4c538752f6dccce5879f6306f2b7",
+    "syntheticdata/source-shaped-scale-v2-audited.manifest.json": "d61c1a0794a51d78e353e709f560025e32e1241d268523a160ed9b49c6fc30b2"
   },
   "task_history": [],
   "session_summary": {
@@ -1209,7 +1258,7 @@
         "appropriate_reviews": 12
       }
     },
-    "teacher_session": "teacher-retraining-20261122",
+    "teacher_session": "teacher-scale-20261122",
     "added_golden_synthetic_records": 144,
     "newly_reviewed_native_records": 193,
     "artifact_verification": "experiments/evaluations/teacher-retraining-20261122-artifact-verification.json",
@@ -1291,6 +1340,16 @@
         "eligible_groups": 169,
         "group_weighted_exact": 0.31952662721893493
       }
+    },
+    "scale_session": {
+      "evaluation": "experiments/evaluations/teacher-scale-20261122-native-development.json",
+      "input_groups_scanned": 300000,
+      "raw_training_groups_labeled": 0,
+      "reserved_native_groups": 30000,
+      "reviewed_native_groups": 107,
+      "provisional_exact_native_labels": 73,
+      "training_records": 1441,
+      "optimizer_updates": 539
     }
   },
   "pareto_confirmation": [
@@ -2473,26 +2532,26 @@
     }
   },
   "latest_training": {
-    "session": "teacher-retraining-20261122",
-    "run": 25,
+    "session": "teacher-scale-20261122",
+    "run": 7,
     "status": "bounded_partial",
     "device": "mps",
-    "steps": 354,
-    "training_dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+    "steps": 332,
+    "training_dataset_sha256": "5b736443f00d6453e2b74284991f962d03188c97d3ade87e776f0b2822e8eef4",
     "objective": "candidate_choice",
-    "checkpoint": "experiments/artifacts/lora-v8-paired-authored-step-354/manifest.json",
-    "checkpoint_sha256": "a2ed4f01607ddb5bef08c999593668477186809a3e5352a19cf8f435ba451b09",
-    "earlier_checkpoint": "experiments/artifacts/lora-v8-paired-authored-step-150/manifest.json",
-    "earlier_checkpoint_sha256": "863b8a83a12c0305b6d68aa00210ec9daa8e25631e36da3063735b7fdb289951",
-    "progress": "experiments/artifacts/lora-v8-paired-authored-step-354/training-progress.json",
-    "runtime_seconds": 884.925,
-    "outcome": "Full provisional benchmark 57/173 exact versus 55/173, 42 wrong versus 34 and 11/12 appropriate reviews versus 12/12. Retain for research. The existing reference remains recommended.",
+    "checkpoint": "experiments/artifacts/scale-v2-audited-lora-step-332/manifest.json",
+    "checkpoint_sha256": "844e6191077d07f1c31f7285d902cda3c03ed3ae3a7a0322db133efbb18d5ad9",
+    "earlier_checkpoint": "experiments/artifacts/scale-v2-audited-lora-step-150/manifest.json",
+    "earlier_checkpoint_sha256": "99325c1be197ca160862d1edffcef25aa0007553bac05670ed8528edd29b0523",
+    "progress": "experiments/artifacts/scale-v2-audited-lora-step-332/training-progress.json",
+    "runtime_seconds": 888.981,
+    "outcome": "Synthetic improvement and higher native wrong-label counts. Retained for research.",
     "evaluation_runs": [
-      "teacher-retraining-20261122-26",
-      "teacher-retraining-20261122-27",
-      "teacher-retraining-20261122-28"
+      "teacher-scale-20261122-08",
+      "teacher-scale-20261122-10",
+      "teacher-scale-20261122-18"
     ],
-    "broad_evaluation": "experiments/evaluations/teacher-retraining-20261122-matched-v8.json"
+    "broad_evaluation": "experiments/evaluations/teacher-scale-20261122-native-development.json"
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2599,5 +2658,32 @@
     "path": "experiments/sessions/teacher-retraining-20261122-task-definition-revision.json",
     "sha256": "8db95e827bbd88e0c514d314185c643acc1a71dd600f6ba454262fe34ee19ec8"
   },
-  "latest_retraining_native_comparison": "experiments/evaluations/teacher-retraining-20261122-matched-v9.json"
+  "latest_retraining_native_comparison": "experiments/evaluations/teacher-retraining-20261122-matched-v9.json",
+  "latest_scale_native_comparison": "experiments/evaluations/teacher-scale-20261122-native-development.json",
+  "scale_session_verification": {
+    "resumable_checkpoint_count": 3,
+    "source_and_reference_manifest_counts": [
+      9,
+      7
+    ],
+    "teacher_policy_sha256": "5efdcab1f077bf7ab9071b0cb5ecfb6aa5f2e510605b69fa34c5c2fa1fa0c658",
+    "framework_spec_sha256": "41509fbaaba600f99d0c5186a13dc3eafb25a122916eea5c61ddace1b3f4914e",
+    "allowed_models_sha256": "5fe8a1c2daa4b9e0bdf8f7c578b8b7ceb0475357864f15f5d2ba8315eeaa634e",
+    "task_spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+    "environment": {
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "python": "3.11.13",
+      "logical_cpus": 8,
+      "disk_free_bytes": 27378053120,
+      "dependencies": {
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.21.3",
+        "jsonschema": "4.26.0",
+        "openpyxl": "3.1.5"
+      },
+      "device_observed": "Apple MPS in the pinned LFM3 training and inference workers"
+    },
+    "artifact": "experiments/sessions/teacher-scale-20261122-verification.json"
+  }
 }

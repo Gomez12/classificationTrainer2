@@ -1,0 +1,95 @@
+{
+  "session": "teacher-scale-20261122",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-scale-20261122-21",
+  "round": 21,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned unadapted reference"
+  },
+  "sample_seed": 202611221647,
+  "worker": "source_scale_verification_trial.py",
+  "max_run_seconds": 95,
+  "hypothesis": "The selected package and saved training outputs are usable outside the Teacher process with the sealed catalog and original model.",
+  "challenger": {
+    "id": "source-scale-artifact-verification",
+    "changes": "Check the retained data and model files and validate independent CLI output."
+  },
+  "verification": {
+    "datasets": {
+      "datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+      "datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+      "datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+      "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-confirmation.manifest.json": "1ffccf9cf181891b88d760b63d245104c6054910cf81fc02edde74776067b344",
+      "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-development.manifest.json": "3b85b67aad5eed34cd7dbc345a0c02827ae31535795ecf5acadb117d4cc37e0f",
+      "datasets/syntheticdata/source-shaped-scale-v2-audited.manifest.json": "d61c1a0794a51d78e353e709f560025e32e1241d268523a160ed9b49c6fc30b2",
+      "datasets/syntheticdata/source-shaped-scale-v2-train.manifest.json": "6cb772665101cdfcd3c2954372fd806ccfca4c538752f6dccce5879f6306f2b7"
+    },
+    "checkpoints": [
+      "experiments/artifacts/scale-v2-audited-lora-step-150/manifest.json",
+      "experiments/artifacts/scale-v2-audited-lora-step-332/manifest.json",
+      "experiments/artifacts/scale-v2-initial-lora-step-204/manifest.json"
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "742a0cd50a16a9ddda6067c68cab4bfe5178d6fc1a03da83fe8aa4ba6848ec42",
+    "tools/source_scale_verification_trial.py": "b866e00ae57fad84a382d30418694524009a92c60cb23f079d5a7ff1e46edbe9",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/catalog_breadth_data.py": "d4d14f0fab0450292f040d81a45fb2b4dea03f0a6ebe34b2c9dc879b9a114e41"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/source_scale_verification_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-scale-20261122/spec-21.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1567541.606843083"
+  ],
+  "session_id": "teacher-scale-20261122",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": 7200,
+  "run_limit_seconds": 95,
+  "started_at": "2026-11-22T18:31:27.737845+00:00",
+  "status": "completed",
+  "elapsed_seconds": 19.555,
+  "reviews": [],
+  "wall_deadline": "2026-11-22T18:33:02.729745+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-22T18:31:47.369078+00:00"
+}
