@@ -62,14 +62,19 @@ def main():
                 result["training_progress"]["lora_geometry"] = stats["lora_geometry"]
             if stats.get("fit_state"):
                 result["training_progress"]["fit_state"] = stats["fit_state"]
+            if stats.get("branch_targets"):
+                result["training_progress"]["branch_targets"] = stats["branch_targets"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
     objectives = {"candidate_choice": "tools/train.py", "candidate_entailment": "tools/train.py",
+                  "catalog_branch": "tools/train.py",
                   "sold_item_query": "tools/train_query.py", "catalog_embedding": "tools/train_retrieval_adapter.py"}
     objective = controls.get("objective", "candidate_choice")
     if objective not in objectives:
         raise ValueError("Unknown experimental training objective")
+    if objective == "catalog_branch" and controls.get("deployment_search") != "sealed_machine":
+        raise ValueError("A branch fit requires the sealed parser and catalog")
     command = [
         sys.executable, "-B", objectives[objective], "--model-dir", str(args.model_dir), "--dataset", str(dataset),
         "--output", str(output), "--steps", str(controls["steps"]), "--seed", str(controls["seed"]),
@@ -94,6 +99,8 @@ def main():
         if controls["deployment_search"] in {"sealed_series", "sealed_xml", "sealed_machine"}:
             bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
             command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
+        if objective == "catalog_branch":
+            command.extend(("--objective", objective))
     if resume := controls.get("resume"):
         previous = resume["adapter"]
         offset = resume["training_offset"]

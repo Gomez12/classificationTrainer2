@@ -20,6 +20,7 @@ sys.path[:0] = [str(ROOT), str(BUNDLE)]
 from framework.datasets.registry import read_jsonl, validate_split_groups
 from framework.methodology.state import digest, read_json, write_json
 from binary_options import binary_messages, token_ids
+from catalog_branch import BranchChoices
 from choice_fit_state import restore_fit_state, save_fit_state
 from native_review import registered_native_annotations
 from runtime.classifier import Classifier
@@ -178,7 +179,8 @@ def main():
     parser.add_argument("--dataset", type=Path, default=TRAINING)
     parser.add_argument("--bundle", type=Path, default=BUNDLE)
     parser.add_argument("--bundle-sha256")
-    parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
+    parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment", "catalog_branch"),
+                        default="candidate_choice")
     parser.add_argument("--adapter-path", type=Path, help="Resume from an adapter checkpoint")
     parser.add_argument("--training-offset", type=int, default=0)
     parser.add_argument("--retain-fit-state", action="store_true")
@@ -210,13 +212,16 @@ def main():
     if args.deployment_search and args.retrieval != "semantic-fusion":
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
+    branch = args.objective == "catalog_branch"
     gap_controls = (args.target_gap_weight, args.positive_target_gap, args.abstain_target_gap)
     if (not all(map(isfinite, gap_controls)) or args.target_gap_weight < 0
             or min(args.positive_target_gap, args.abstain_target_gap) <= 0
-            or (args.target_gap_weight and binary)):
+            or (args.target_gap_weight and (binary or branch))):
         parser.error("Target gaps require finite positive choice margins and a nonnegative penalty weight")
     if binary and args.deployment_search:
         parser.error("Candidate entailment uses the predeclared candidate pairs")
+    if branch and (args.deployment_search != "sealed_machine" or args.withhold_expected_every):
+        parser.error("Branch training requires the sealed article parser and ordinary audited labels")
     if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
         parser.error("--natural-every requires deployment search or candidate entailment and an interval of at least two")
     repeats_withheld = args.withhold_expected_every and not args.withhold_distinct
@@ -246,12 +251,13 @@ def main():
         classifier, products, formatter, search_type = sealed_runtime(args, rows)
     else:
         classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
-    if binary and (metadata["catalog_version"] != classifier.catalog.version
-                   or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
-        raise ValueError("Training pairs belong to a different official catalog")
+    if (binary or branch) and (metadata["catalog_version"] != classifier.catalog.version
+                               or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
+        raise ValueError("Training labels belong to a different official catalog")
     classifier.warm()
     model = classifier.model
     answer_tokens = tuple(token_ids(model.tokenizer, answer) for answer in ("Yes", "No")) if binary else None
+    branch_choices = BranchChoices(classifier.catalog, model.tokenizer) if branch else None
     if packaged:
         deployment_search = search_type(classifier.search)
     else:
@@ -299,7 +305,7 @@ def main():
         if args.retain_fit_state:
             save_fit_state(torch, destination, optimizer, rng, model.device, fit_recipe, index)
 
-    targets = Counter()
+    targets, branch_targets = Counter(), Counter()
     training_index = args.training_offset
     last_supported = None
     encountered = set()
@@ -331,6 +337,13 @@ def main():
                                   and stratum_index % args.withhold_expected_every == 0)
         if binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
+        elif branch_choices:
+            product = products[row["id"]]
+            expected = row["expected"]
+            if expected and expected not in classifier.catalog.nodes:
+                raise ValueError("The branch training label is outside the official catalog")
+            conversation, candidate_tokens, index, adjustments, purpose = branch_choices.example(product, expected)
+            branch_targets[branch_choices.paths[index] or "review"] += 1
         else:
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
@@ -386,6 +399,7 @@ def main():
                 "unique_examples": len(encountered), "unique_groups": len(encountered_groups)}
                if args.withhold_expected_every else {}),
             **({"withhold_distinct": True} if args.withhold_distinct else {}),
+            **({"branch_targets": dict(branch_targets)} if branch else {}),
         })
         print(event, flush=True)
 

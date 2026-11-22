@@ -30,6 +30,7 @@ from xml_context_search import XMLContextSearch
 
 
 FUZZY_CONTROLS = {"exact_token_sealed", "unmatched_fuzzy_sealed"}
+SEALED_MACHINE = "sealed_machine_function"
 
 
 def controlled_fuzzy_search(engine, mode):
@@ -140,6 +141,9 @@ def main():
             methods[mode] = VerbatimEvidenceSearch(engine.catalog, engine.search, engine.model)
         elif mode in FUZZY_CONTROLS:
             methods[mode] = controlled_fuzzy_search(engine, mode)
+        elif mode == SEALED_MACHINE:
+            search_type = import_module("retrieval_trial_runtime.machine_function_search").MachineFunctionSearch
+            methods[mode] = search_type(engine.catalog, engine.search)
         else:
             methods[mode] = search_view(engine.catalog, engine.search, mode, role_search)
     recorded = {}
@@ -180,7 +184,7 @@ def main():
                 family = expected.rsplit("/", 1)[0]
                 for mode, method in methods.items():
                     started = perf_counter()
-                    if isinstance(method, XMLContextSearch):
+                    if isinstance(method, XMLContextSearch) or mode == SEALED_MACHINE:
                         lists = {limit: method.retrieve_product(product, limit) for limit in depths}
                     else:
                         lists = {limit: method.retrieve(product.evidence, limit, product.language) for limit in depths}
@@ -192,7 +196,12 @@ def main():
                         counts["corroborated_packs"] += supported_pack(product.evidence)
                     for limit, ranked in lists.items():
                         counts[f"leaf_at_{limit}"] += any(leaf == expected for leaf, _ in ranked)
-                    counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])
+                        if mode == SEALED_MACHINE:
+                            counts[f"family_at_{limit}"] += any(
+                                leaf.rsplit("/", 1)[0] == family for leaf, _ in ranked
+                            )
+                    if mode != SEALED_MACHINE:
+                        counts["family_at_8"] += any(leaf.rsplit("/", 1)[0] == family for leaf in candidates[:8])
                     query = (reformulations[query_modes[mode][0]].query(product.evidence)[0]
                              if mode in query_modes else None)
                     gap = (record_decision_gap(gaps, expected, row["group"], recorded[name][row["id"]], lists)
@@ -202,6 +211,9 @@ def main():
                                              "query": query,
                                              **({"verbatim_selection": method.last} if mode == VERBATIM_EVIDENCE_MODE else {}),
                                              **({"decision_gap": gap} if gap else {}),
+                                             **({"exact_in_depths": [limit for limit, ranked in lists.items()
+                                                  if any(leaf == expected for leaf, _ in ranked)]}
+                                                if mode == SEALED_MACHINE else {}),
                                              "candidate_counts": {limit: len(ranked) for limit, ranked in lists.items()}}) + "\n")
                 for variant, generator in reformulations.items():
                     query, seconds = generator.query(product.evidence)
