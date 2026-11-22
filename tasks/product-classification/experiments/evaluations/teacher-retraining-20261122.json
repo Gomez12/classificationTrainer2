@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the bounded branch adaptation and chose matched model and retrieval controls",
-  "updated_at": "2026-11-22T04:41:55.028207+00:00",
+  "phase": "Teacher verified true paired-support weights and selected matched early and latest evaluation",
+  "updated_at": "2026-11-22T05:11:23.669852+00:00",
   "rounds": [
     {
       "round": 1,
@@ -4290,6 +4290,491 @@
           "The first six candidate positions remain protected in the diagnostic runtime. The expected-reference branch is used solely as a diagnostic availability ceiling."
         ],
         "next_experiment": "Use identical product and branch prompts with the adapter disabled and active. Measure branch top-one and top-three, correct review, and candidate gains/losses when two reserved slots are populated in high-ranking branches. Keep all protected confirmation labels excluded."
+      }
+    },
+    {
+      "round": 21,
+      "hypothesis": "A trained catalog branch objective improves broad branch routing enough to retrieve more valid exact choices than the existing lexical ranking.",
+      "status": "measured",
+      "started_at": "2026-11-22T04:41:59.083305+00:00",
+      "metrics": {},
+      "retrieval_metrics": {
+        "golden_novel_development": {
+          "sealed_lexical": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 10,
+            "branch_at_3": 15
+          },
+          "base_branch": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 3,
+            "review_controls": 6,
+            "appropriate_branch_review": 6
+          },
+          "trained_branch": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 5,
+            "review_controls": 6,
+            "appropriate_branch_review": 6
+          },
+          "oracle_branch": {
+            "eligible": 24,
+            "leaf_at_8": 7,
+            "family_at_8": 8,
+            "new_leaf_at_8": 2,
+            "lost_leaf_at_8": 1,
+            "leaf_beyond_original_48": 0
+          }
+        },
+        "english_two_minute_native": {
+          "sealed_lexical": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 10,
+            "branch_at_3": 15
+          },
+          "base_branch": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 0,
+            "review_controls": 1,
+            "appropriate_branch_review": 1
+          },
+          "trained_branch": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 3,
+            "review_controls": 1,
+            "appropriate_branch_review": 1
+          },
+          "oracle_branch": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0
+          }
+        },
+        "french_two_minute_native": {
+          "sealed_lexical": {
+            "eligible": 18,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 8,
+            "branch_at_3": 12
+          },
+          "base_branch": {
+            "eligible": 18,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 1,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 1,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "trained_branch": {
+            "eligible": 18,
+            "leaf_at_8": 4,
+            "family_at_8": 7,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 2,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 1,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "oracle_branch": {
+            "eligible": 18,
+            "leaf_at_8": 8,
+            "family_at_8": 12,
+            "new_leaf_at_8": 4,
+            "lost_leaf_at_8": 2,
+            "leaf_beyond_original_48": 1
+          }
+        },
+        "dutch_two_minute_dev": {
+          "sealed_lexical": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 13,
+            "branch_at_3": 14
+          },
+          "base_branch": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 2,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "trained_branch": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 2,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "oracle_branch": {
+            "eligible": 16,
+            "leaf_at_8": 10,
+            "family_at_8": 11,
+            "new_leaf_at_8": 2,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "sealed_lexical": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "family_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 13,
+            "branch_at_3": 14
+          },
+          "base_branch": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "family_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 2
+          },
+          "trained_branch": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "family_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 4
+          },
+          "oracle_branch": {
+            "eligible": 17,
+            "leaf_at_8": 14,
+            "family_at_8": 14,
+            "new_leaf_at_8": 1,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0
+          }
+        },
+        "french_new_native_v2": {
+          "sealed_lexical": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 11,
+            "branch_at_3": 15
+          },
+          "base_branch": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 0,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "trained_branch": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 0,
+            "review_controls": 2,
+            "appropriate_branch_review": 2
+          },
+          "oracle_branch": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 9,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0
+          }
+        },
+        "golden_natural_development": {
+          "sealed_lexical": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "family_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 6,
+            "branch_at_3": 10
+          },
+          "base_branch": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "family_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 1,
+            "review_controls": 5,
+            "appropriate_branch_review": 5
+          },
+          "trained_branch": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "family_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 0,
+            "branch_at_1": 0,
+            "branch_at_3": 0,
+            "review_controls": 5,
+            "appropriate_branch_review": 5
+          },
+          "oracle_branch": {
+            "eligible": 20,
+            "leaf_at_8": 8,
+            "family_at_8": 8,
+            "new_leaf_at_8": 4,
+            "lost_leaf_at_8": 0,
+            "leaf_beyond_original_48": 2
+          }
+        }
+      },
+      "retrieval_panels": {
+        "golden_novel_development": {
+          "target": 30,
+          "paired": 30,
+          "groups": 24,
+          "families": 24,
+          "evidence_kind": "synthetic development"
+        },
+        "english_two_minute_native": {
+          "target": 16,
+          "paired": 16,
+          "groups": 15,
+          "families": 14,
+          "evidence_kind": "native provisional"
+        },
+        "french_two_minute_native": {
+          "target": 20,
+          "paired": 20,
+          "groups": 17,
+          "families": 17,
+          "evidence_kind": "native provisional"
+        },
+        "dutch_two_minute_dev": {
+          "target": 18,
+          "paired": 18,
+          "groups": 14,
+          "families": 14,
+          "evidence_kind": "native provisional"
+        },
+        "dutch_two_minute_holdout": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 16,
+          "evidence_kind": "native provisional"
+        },
+        "french_new_native_v2": {
+          "target": 19,
+          "paired": 19,
+          "groups": 16,
+          "families": 15,
+          "evidence_kind": "native provisional"
+        },
+        "golden_natural_development": {
+          "target": 25,
+          "paired": 25,
+          "groups": 20,
+          "families": 20,
+          "evidence_kind": "synthetic development"
+        }
+      },
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-20/step-385",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "4a48ae3622f6c9ea137eadfae3b85aea00c2b6db2d1dd939efd4cb8684e2d13d"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 385
+      },
+      "release_eligible": false,
+      "oracle_branch": "Diagnostic using the expected first-level label",
+      "phase": "Saved constrained branch predictions and measured distant leaf choices",
+      "updated_at": "2026-11-22T04:53:48.003376+00:00",
+      "peak_process_rss_bytes": 1784381440,
+      "device": "mps",
+      "branches": 32,
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1"
+      },
+      "finished_at": "2026-11-22T04:53:48.003336+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-trained-catalog-branch-385",
+        "changes": "Compare unchanged and trained numeric branch choices and two balanced candidate slots."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 710.395,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-21.jsonl",
+        "sha256": "191fce35579a8a8f9ca27afc2fea836c2a74fec88fae5588ae221facc3e35b60"
+      },
+      "decision": "Keep the 385-step branch model research and change the candidate-choice training objective.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T04:55:44.122500+00:00",
+        "assessment": "Run 21 completed 145 matched articles in 710.395s (12.2/min) with two genuine model calls per record, covering 127 eligible entries and 18 needs-review controls. No new labelled groups. Native 83 in 78 groups and 76 families. Native lexical branch top-three is 70/83, unadapted numeric model 5/83 and trained 10/83. New Golden reaches 15/24 lexical versus 3/24 unadapted numeric and 5/24 trained. Neither model selected the correct first branch on any eligible record; the learned model selected explicit review 101/127 times. The learned reserve produced 37/83 available leaves versus 39/83 sealed, two losses and no gains. Neither synthetic split gained a leaf. Even oracle true-branch reserve yielded just 44/83 native and 7/24 new synthetic. The branch route does not justify more tuning. Whether support can be learned from controlled paired evidence remains unresolved.",
+        "examples": [
+          "The routed reserve lost the existing correct cross-line laser and coating leaves. It did not reach either newly authored cable ladder or felt leaf.",
+          "For a key cabinet and barrier post, the oracle true branch could supply a missing leaf, but actual product-only branch predictions could not.",
+          "Heavy missing-choice training reduced errors but lost supported cases. Its broad review tendency motivates a pairwise loss that is invariant to a uniform review-token offset."
+        ],
+        "next_experiment": "Train the original exact-choice recipe with the same schedule and one additional loss on every second eligible authored or ordinary stratum position. Preserve exact option position, evidence and all other options between views. Compare raw positive-vs-review support gaps before and after one valid lower-ranked replacement. Keep original supervised positives and independent genuine review examples."
+      }
+    },
+    {
+      "round": 22,
+      "hypothesis": "Paired evidence loss improves whether a candidate is supported while removing the incentive to use a uniform review bias as the only solution.",
+      "status": "partial",
+      "started_at": "2026-11-22T04:55:48.024951+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T05:10:33.178235+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 360,
+        "first_loss": 0.13106976449489594,
+        "last_loss": 2.5051701068878174,
+        "records": 868,
+        "parameters": 53248,
+        "targets": {
+          "supported": 319,
+          "authored": 60,
+          "counterfactual_pairs": 157,
+          "insufficient": 41
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-22/step-360",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "1ce230cbec652d5dc10d24745fcf50c6920dab742ae9c1d265b7e837ca1b6750",
+          "training-state.pt": "907ec9c7b3f831726f88530266a250fb47455e928db87897584012894cbf1521"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 360
+      },
+      "finished_at": "2026-11-22T05:10:33.178218+00:00",
+      "peak_process_rss_bytes": 2267152384,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-paired-support",
+        "changes": "Train two otherwise identical supported/missing views, comparing relative model evidence for the exact choice."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 885.28,
+      "journal_status": "completed",
+      "decision": "Evaluate both recorded horizons on identical held-out inputs and fixed choices.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T05:11:23.669523+00:00",
+        "assessment": "Run 22 reached 360 actual updates within 885.280 seconds (24.4 updates/min) on MPS. It saw 360 unique recorded product groups and 319 positive primary families, 60 authored and 41 insufficient. Of the supported products, 157 underwent a risk-controlled one-slot contrast with both prompts. No new evaluation labels. Mean conditional gap across the first, middle and last 120 update windows was -.866, -.398 and -.537, on different products. Only 4/157 observed paired updates met the preset gap at the time they were computed. The training difficulty is real, and generalization needs fixed test measurements.",
+        "examples": [
+          "The pair step keeps every original distractor in place and swaps only the known correct slot with a distinct original retrieval match.",
+          "The toughest paired deltas were at steps 204 and 194. They remained negative by 3.965 and 3.121 raw score units respectively.",
+          "The actual 150 and 360 checkpoint hashes and real optimizer state are preserved for comparison and resumption."
+        ],
+        "next_experiment": "Score the current same 145 articles with fresh inference for both pair-trained checkpoints. Use the historical base arm only when fingerprints match. Inspect exact outputs, false issuance in absent-option cases and correct review across the separately reported scopes."
       }
     }
   ],

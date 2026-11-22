@@ -344,7 +344,9 @@
     "experiments/artifacts/lora-v7-moderate-missing-option-step-150/manifest.json",
     "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json",
     "experiments/artifacts/lora-v7-catalog-branch-step-150/manifest.json",
-    "experiments/artifacts/lora-v7-catalog-branch-step-385/manifest.json"
+    "experiments/artifacts/lora-v7-catalog-branch-step-385/manifest.json",
+    "experiments/artifacts/lora-v7-paired-support-step-150/manifest.json",
+    "experiments/artifacts/lora-v7-paired-support-step-360/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2395,22 +2397,19 @@
   },
   "latest_training": {
     "session": "teacher-retraining-20261122",
-    "run": 15,
-    "status": "completed",
-    "checkpoint": "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json",
-    "checkpoint_sha256": "7bbfbeeb3bcd08017b7c27876d78461b5e29afbb2d86c6a244256325dbfd1cb4",
-    "earlier_checkpoint": "experiments/artifacts/lora-v7-moderate-missing-option-step-150/manifest.json",
-    "earlier_checkpoint_sha256": "18fa6fa32dd2ab2af8c50af3f3fa6d46434a66a19aecf41ec97a901d98984e2d",
-    "progress": "experiments/artifacts/lora-v7-moderate-missing-option-step-450/training-progress.json",
+    "run": 22,
+    "status": "bounded_partial",
     "device": "mps",
-    "steps": 450,
+    "steps": 360,
     "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
     "objective": "candidate_choice",
-    "runtime_seconds": 791.314,
-    "outcome": "The 150-update model changed one unresolved-label outcome and preserved all measured native and synthetic quality counts. At 450 updates it lost three correct native and two correct synthetic outcomes while reducing issued wrong native labels by six. No promotion.",
-    "evaluation_runs": [
-      "teacher-retraining-20261122-16"
-    ]
+    "checkpoint": "experiments/artifacts/lora-v7-paired-support-step-360/manifest.json",
+    "checkpoint_sha256": "1adaaacdeaef92ac069b640b0727cf10c6af17ad2bf970fd4a15b177b0bf9c89",
+    "earlier_checkpoint": "experiments/artifacts/lora-v7-paired-support-step-150/manifest.json",
+    "earlier_checkpoint_sha256": "e68f8db8d01f3aad3244b6701b80676d74294900f687eb1d428004f2a5a4d079",
+    "progress": "experiments/artifacts/lora-v7-paired-support-step-360/training-progress.json",
+    "runtime_seconds": 885.28,
+    "outcome": "360 real optimizer updates with 157 same-article changed-option contrasts. Two held-out checkpoints await evaluation."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2463,7 +2462,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 20
+    "reviewed_runs": 22
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
@@ -2494,6 +2493,9 @@
       "experiments/artifacts/lora-v7-catalog-branch-step-385/manifest.json": "3936ad87daa0f32c0fd366fbe956bb892392d8225947361d4ed41be0193437e5"
     },
     "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
-    "outcome": "385 genuine updates classifying 32 official branch choices and explicit insufficiency. Held-out branch and level-4 candidate recall evaluation pending."
+    "outcome": "No correct first branch on 127 eligible cases. Native top-three recall rose from 5/83 to 10/83 under training. The learned branch reserve lost two exact native candidates and added none. No promotion.",
+    "evaluation_runs": [
+      "teacher-retraining-20261122-21"
+    ]
   }
 }
