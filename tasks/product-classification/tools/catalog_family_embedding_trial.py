@@ -14,6 +14,7 @@ from time import monotonic
 
 from safetensors.torch import load_file, save_file
 
+from adapter_trials import load_adapter
 from archive_trial import reader
 from breadth_trial import load_panel
 from framework.experiments.runner import now
@@ -21,6 +22,8 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from long_trial import ROOT, TASK, page
 from role_retrieval import product_fields
+from train_retrieval_adapter import (article_text as contrast_query, embeddings as contrast_vectors,
+                                    family_text as contrast_family)
 from xml_context_search import XMLContextSearch, article_query
 
 
@@ -65,6 +68,14 @@ def pool(hidden, mask):
 def article_text(product):
     title, description, properties = product_fields(product.evidence)
     return " | ".join(dict.fromkeys(part for part in (description, title, properties) if part)) or product.evidence
+
+
+def matched_family_vectors(model, texts, maximum_tokens):
+    with model.torch.inference_mode():
+        with model.model.disable_adapter():
+            base = contrast_vectors(model, texts, maximum_tokens, model.model).cpu()
+        adapted = contrast_vectors(model, texts, maximum_tokens, model.model).cpu()
+    return {"base_family": base, "learned_family": adapted}
 
 
 def match_positions(ranking, expected):
@@ -122,7 +133,19 @@ def main():
     current.update(device=model.device, standalone_bundle={"release_id": manifest["release_id"],
                    "manifest_sha256": checksum, "path": bundle.relative_to(ROOT).as_posix()})
     controls = spec["family_embedding"]
-    indexed = {path: family_text(engine.catalog, path)
+    adapter = spec.get("learned_family_adapter")
+    layers = LAYERS
+    render_family = family_text
+    render_query = article_text
+    encode = lambda texts, tokens: embed(model, texts, tokens, controls["middle_layer"])
+    if adapter:
+        model.model = load_adapter(ROOT, model.model, adapter)
+        layers = ("base_family", "learned_family")
+        render_family = contrast_family
+        render_query = lambda product: contrast_query(product.evidence)
+        encode = lambda texts, tokens: matched_family_vectors(model, texts, tokens)
+        current["learned_adapter"] = adapter
+    indexed = {path: render_family(engine.catalog, path)
                for path in engine.catalog.nodes if path.count("/") == 2}
     if not indexed or not all(indexed.values()):
         raise ValueError("The catalog family inventory is incomplete")
@@ -135,6 +158,9 @@ def main():
         "ordered_families_sha256": sha256(json.dumps(indexed, sort_keys=True).encode()).hexdigest(),
         "catalog_families": len(ordered), "device": model.device,
     }
+    if adapter:
+        profile["adapter_sha256"] = adapter["files"]["adapter_model.safetensors"]
+        profile["contrast_source_sha256"] = digest(Path(__file__).with_name("train_retrieval_adapter.py"))
     cache_id = sha256(json.dumps(profile, sort_keys=True).encode()).hexdigest()
     cache = ROOT / ".artifacts/catalog-family-index" / cache_id
     cache.mkdir(parents=True, exist_ok=True)
@@ -145,7 +171,7 @@ def main():
     index = {"target": len(ordered), "encoded": 0, "reused": 0, "fresh": 0,
              "manifest": str(receipt_path.relative_to(ROOT)), "id": cache_id}
     current["family_index"] = index
-    accumulated = {layer: [] for layer in LAYERS}
+    accumulated = {layer: [] for layer in layers}
     for start in range(0, len(ordered), shard_size):
         paths = ordered[start:start + shard_size]
         name = f"families-{start:05}.safetensors"
@@ -155,20 +181,19 @@ def main():
             if not file.is_file() or recorded != {"sha256": digest(file), "rows": len(paths), "start": start}:
                 raise ValueError("Cached family vectors changed")
             values = load_file(file)
-            if set(values) != set(LAYERS) or any(tensor.shape[0] != len(paths) for tensor in values.values()):
+            if set(values) != set(layers) or any(tensor.shape[0] != len(paths) for tensor in values.values()):
                 raise ValueError("Cached family vectors have an unexpected shape")
             index["reused"] += len(paths)
         else:
-            chunks = {layer: [] for layer in LAYERS}
+            chunks = {layer: [] for layer in layers}
             for offset in range(0, len(paths), batch_size):
                 if not available():
                     current.update(status="partial", finished_at=now())
                     publish("Saved completed index shards for a later review", True)
                     return
                 batch = paths[offset:offset + batch_size]
-                encoded = embed(model, [indexed[path] for path in batch], controls["catalog_tokens"],
-                                controls["middle_layer"])
-                for layer in LAYERS:
+                encoded = encode([indexed[path] for path in batch], controls["catalog_tokens"])
+                for layer in layers:
                     chunks[layer].append(encoded[layer].to(torch.float16))
                 index["fresh"] += len(batch)
                 publish(f"Encoding all catalog families · {index['fresh'] + index['reused']}/{len(ordered)}")
@@ -178,17 +203,21 @@ def main():
             temporary.replace(file)
             artifact["shards"][name] = {"rows": len(paths), "start": start, "sha256": digest(file)}
             write_json(receipt_path, artifact)
-        for layer in LAYERS:
+        for layer in layers:
             accumulated[layer].append(values[layer])
         index["encoded"] += len(paths)
     artifact["completed"] = True
     write_json(receipt_path, artifact)
     index["manifest_sha256"] = digest(receipt_path)
     matrices = {layer: torch.cat(shards).float() for layer, shards in accumulated.items()}
-    centers = {layer: matrix.mean(0) for layer, matrix in matrices.items()}
+    centers = {layer: torch.zeros(matrix.shape[1]) if adapter else matrix.mean(0)
+               for layer, matrix in matrices.items()}
     normalize = torch.nn.functional.normalize
     normalized = {layer: normalize(matrix - centers[layer], dim=1) for layer, matrix in matrices.items()}
     baseline = XMLContextSearch(engine.search, "xml_rank_article_fields")
+    if adapter:
+        deployed = import_module(f"{package_name}.machine_function_search").MachineFunctionSearch
+        baseline = deployed(engine.catalog, engine.search)
     baseline_families = XMLContextSearch(engine.search, "xml_rank_description_primary")
     elapsed = []
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
@@ -203,7 +232,7 @@ def main():
                      "families": len({family(row["expected"]) for row in eligible}),
                      "evidence_kind": "native provisional" if descriptor.get("native_review") else "synthetic development"}
             current["retrieval_panels"][name] = panel
-            metrics = {mode: Counter() for mode in ("lexical", "description_lexical", *LAYERS)}
+            metrics = {mode: Counter() for mode in ("lexical", "description_lexical", *layers)}
             current["retrieval_metrics"][name] = metrics
             query_batch = controls["query_batch"]
             for start in range(0, len(eligible), query_batch):
@@ -212,11 +241,10 @@ def main():
                 batch = eligible[start:start + query_batch]
                 selected = [products[row["id"]] for row in batch]
                 started = monotonic()
-                queries = embed(model, [article_text(product) for product in selected],
-                                controls["query_tokens"], controls["middle_layer"])
+                queries = encode([render_query(product) for product in selected], controls["query_tokens"])
                 elapsed.append(monotonic() - started)
                 scores = {layer: normalize(queries[layer] - centers[layer], dim=1) @ normalized[layer].T
-                          for layer in LAYERS}
+                          for layer in layers}
                 for offset, (row, product) in enumerate(zip(batch, selected, strict=True)):
                     expected = row["expected"]
                     expected_family = family(expected)
@@ -229,7 +257,7 @@ def main():
                                                   product.language)
                     for leaf, _ in full:
                         choices.setdefault(family(leaf), leaf)
-                    for layer in LAYERS:
+                    for layer in layers:
                         order = torch.argsort(scores[layer][offset], descending=True, stable=True)[:48].tolist()
                         rankings[layer] = [ordered[position] for position in order]
                     detail = {}
@@ -239,7 +267,7 @@ def main():
                         rank = match_positions(ranking, expected_family)
                         for cutoff in DEPTHS:
                             observed[f"family_at_{cutoff}"] += rank is not None and rank <= cutoff
-                        candidate = reserve(original, choices, ranking) if mode in LAYERS and len(original) >= 8 else None
+                        candidate = reserve(original, choices, ranking) if mode in layers and len(original) >= 8 else None
                         shortlist = description[:8] if mode == "description_lexical" else original[:8]
                         if candidate is not None:
                             shortlist = original[:7] + [candidate]

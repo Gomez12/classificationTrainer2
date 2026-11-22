@@ -8,7 +8,7 @@ import random
 from time import monotonic, perf_counter
 
 from embedding_trial import catalog_text
-from framework.methodology.state import write_json
+from framework.methodology.state import digest, write_json
 from framework.release_management.releases import verify
 from runtime.classifier import Classifier
 from train import training_inventory
@@ -20,6 +20,14 @@ def article_text(evidence):
 
 def leaf_text(catalog, leaf, language):
     return "Catalog category.\n" + catalog_text(catalog, leaf, language)
+
+
+def family_text(catalog, family):
+    parent = family.rsplit("/", 1)[0]
+    labels = (tuple(catalog.nodes[path].get(tag) for path in (parent, family))
+              for tag in ("nl-NL", "en", "fr", "de"))
+    descriptions = (" > ".join(label for label in path if label) for path in labels)
+    return "Catalog category family.\n" + " | ".join(dict.fromkeys(descriptions))
 
 
 def embeddings(model, texts, tokens, adapted=None):
@@ -60,6 +68,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--bundle", type=Path, required=True)
+    parser.add_argument("--bundle-sha256")
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--steps", type=int, required=True)
@@ -69,6 +78,7 @@ def main():
     parser.add_argument("--natural-every", type=int, default=3)
     parser.add_argument("--token-limit", type=int, default=192)
     parser.add_argument("--temperature", type=float, default=0.12)
+    parser.add_argument("--embedding-unit", choices=("leaf", "family"), default="leaf")
     parser.add_argument("--deadline", type=float, required=True)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat, required=True)
     args = parser.parse_args()
@@ -80,6 +90,10 @@ def main():
 
     rows, metadata = training_inventory(args.dataset)
     manifest = verify(args.bundle)
+    if args.embedding_unit == "family" and (metadata.get("contrast_unit") != "family" or not args.bundle_sha256):
+        raise ValueError("Family retrieval needs audited distinct family pairs and a pinned ranking bundle")
+    if args.bundle_sha256 and digest(args.bundle / "manifest.json") != args.bundle_sha256:
+        raise ValueError("The measured reference ranking bundle changed")
     if (metadata["catalog_version"], metadata["catalog_sha256"]) != (
             manifest["catalog"]["version"], manifest["catalog"]["sha256"]):
         raise ValueError("Training data require a different official catalog")
@@ -94,6 +108,11 @@ def main():
     engine = Classifier(args.bundle, args.model_dir, method=args.retrieval)
     engine.warm()
     model, catalog = engine.model, engine.catalog
+    training_families = []
+    if args.embedding_unit == "family":
+        training_families = sorted({row["candidate"].rsplit("/", 1)[0] for pair in contrasts for row in pair})
+        if len(training_families) < 4:
+            raise ValueError("Family contrast training requires four independently labeled families")
     model.tokenizer.padding_side = "right"
     adapter = get_peft_model(model.model, LoraConfig(
         r=8, lora_alpha=16, target_modules=r".*layers\.22\.self_attn\.(q_proj|v_proj)",
@@ -118,9 +137,18 @@ def main():
         else:
             exact, alternative = others[(step - step // args.natural_every - 1) % len(others)]
         group_language = exact["parsed_language"]
-        texts = (article_text(exact["model_evidence"]),
-                 leaf_text(catalog, exact["candidate"], group_language),
-                 leaf_text(catalog, alternative["candidate"], group_language))
+        if args.embedding_unit == "family":
+            positive = exact["candidate"].rsplit("/", 1)[0]
+            negative = alternative["candidate"].rsplit("/", 1)[0]
+            if negative == positive or negative not in training_families:
+                raise ValueError("Expected a distinct negative from the audited training family pool")
+            extra = rng.sample([family for family in training_families if family not in {positive, negative}], 2)
+            texts = (article_text(exact["model_evidence"]),
+                     *(family_text(catalog, family) for family in (positive, negative, *extra)))
+        else:
+            texts = (article_text(exact["model_evidence"]),
+                     leaf_text(catalog, exact["candidate"], group_language),
+                     leaf_text(catalog, alternative["candidate"], group_language))
         optimizer.zero_grad(set_to_none=True)
         representations = embeddings(model, texts, args.token_limit, adapted=adapter)
         similarity = (representations[1:] @ representations[0]) / args.temperature
@@ -140,6 +168,8 @@ def main():
             "trainable_parameters": sum(parameter.numel() for parameter in parameters), "objective": "catalog_embedding",
             "training_sha256": metadata["sha256"], "training_records": len(contrasts), "targets": dict(targets),
             "learning_rate": args.learning_rate, "temperature": args.temperature, "token_limit": args.token_limit,
+            **({"embedding_unit": "family", "indexed_train_families": len(training_families),
+               "bundle_sha256": args.bundle_sha256} if training_families else {}),
         })
         print(event, flush=True)
     if history and history[-1]["step"] % 6:
