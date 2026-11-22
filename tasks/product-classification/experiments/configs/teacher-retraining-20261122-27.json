@@ -1,0 +1,102 @@
+{
+  "session": "teacher-retraining-20261122",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retraining-20261122-27",
+  "round": 27,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "worker": "breadth_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112118,
+  "panels": {
+    "french_stratified_native": {
+      "count": 95,
+      "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+      "native_review": {
+        "file": "french-stratified-review-v1.json",
+        "sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2"
+      }
+    },
+    "english_numbered_context_native": {
+      "count": 36,
+      "label": "English archive with article-level and group-level XML evidence",
+      "native_review": {
+        "file": "english-numbered-context-review-v1.json",
+        "sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a"
+      }
+    }
+  },
+  "adapter": {
+    "path": ".artifacts/teacher-retraining-20261122/adapter-25/step-354",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "709cff406a8a1002c3b8d983ffaf99158aa46628a2ea13f45ec7dc95204ee1a9",
+      "training-state.pt": "5cee1d4f8673866401bdf9ef074896824a625ce419ea95e695973a3a1942e6e6"
+    },
+    "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+    "steps": 354
+  },
+  "arm_policies": {
+    "reference": {
+      "retrieval_mode": "baseline"
+    },
+    "challenger": {
+      "retrieval_mode": "baseline",
+      "adapted": true
+    }
+  },
+  "cohort_reference_sha256": "513cb284c9d9da082441cbc3542d6961605e602adeb2500ab2b1fcbae85f0e84",
+  "challenger": {
+    "id": "lfm3-v8-broad-confirmation-part-a",
+    "changes": "Freshly compare final v8 LoRA and the pinned base on frozen French and English sources."
+  },
+  "hypothesis": "The more natural training curriculum produces a reliable exact improvement beyond the existing source-diverse 31.8 percent benchmark.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "6b69ceba4d4a8965afa3ed6b02b7d09cfa3d334fe50869ba45df2b2bb1d07028",
+    "tools/breadth_trial.py": "ffb77181e18930b7566143fa2ffff7c0d4a44d4a64d91fb5af1931d329fd1a38",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "afe68cdee6185870cf4e235bf294a5939ab9623e143e70a8349682b413a2d6bf",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "706f03d67275048b05164c8fbe356cae48747a583494c85cfb0e4d68e38f4cc7",
+    "tools/dashboard.py": "21b1c77e94b2ac7ef2c4c46c1ccb09824dab9d11aee488d3d939c4e694d8fd16",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/article_field_retrieval.py": "69acdecd770e89578092a397c07a1adf7a24c2b7cb90c6cb0a11baefdd0ee8d6",
+    "tools/article_series_policy.py": "cd64f16ab239fb43c53a9d5901dd723b6f8beeed6c1c1d8e239f73fc48e371fd",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc"
+  }
+}
