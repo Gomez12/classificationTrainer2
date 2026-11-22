@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured v8 improvements and selected fixed nine-source confirmation",
-  "updated_at": "2026-11-22T05:49:41.925515+00:00",
+  "phase": "Teacher measured the first fixed cohort subset and decided to finish the source-diverse comparison",
+  "updated_at": "2026-11-22T05:58:39.955262+00:00",
   "rounds": [
     {
       "round": 1,
@@ -5997,6 +5997,170 @@
           "The two same-policy arms will both use fresh inference and disable any cache that could cross model states. We will track correspondence to the previously reported 55/173 on the exact frozen sources."
         ],
         "next_experiment": "Run the 131-record French stratified and English numbered-context subset of the established 264-row benchmark. Compare identical catalog, ranking, prompt and decision policies with the final v8 adapter enabled for the challenger only."
+      }
+    },
+    {
+      "round": 27,
+      "hypothesis": "The more natural training curriculum produces a reliable exact improvement beyond the existing source-diverse 31.8 percent benchmark.",
+      "status": "measured",
+      "started_at": "2026-11-22T05:49:45.320948+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.7681702501140535,
+          "semantic_inferences": 123
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.7769878339022398,
+          "semantic_inferences": 123
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "english_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+          "label": "English archive with article-level and group-level XML evidence",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 35,
+          "families": 15,
+          "branches": 7
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-22T05:57:31.470108+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 38,
+            "eligible": 71,
+            "eligible_classified": 34,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 26,
+            "level2_correct": 22,
+            "level3_correct": 15,
+            "classified": 34,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          }
+        },
+        "english_numbered_context_native": {
+          "reference": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          },
+          "challenger": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1587429376,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-25/step-354",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "709cff406a8a1002c3b8d983ffaf99158aa46628a2ea13f45ec7dc95204ee1a9",
+          "training-state.pt": "5cee1d4f8673866401bdf9ef074896824a625ce419ea95e695973a3a1942e6e6"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 354
+      },
+      "shared_prefix_cache": false,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T05:57:31.470078+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v8-broad-confirmation-part-a",
+        "changes": "Freshly compare final v8 LoRA and the pinned base on frozen French and English sources."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 467.597,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-27.jsonl",
+        "sha256": "8c7c3df34e8a974368accbbea9e8fdd636455ac8559903093695e36207224817"
+      },
+      "decision": "Keep the existing recommended release. Complete the parallel-model comparison across the remaining seven sources before concluding.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T05:58:39.954941+00:00",
+        "assessment": "Run 27 completed 131 pairs in 467.597s (16.8 pairs/min) with 246 fresh model calls. All 86 eligible records form 86 product groups and 83 catalog families; 42 provisional unresolved and three true review controls. The unchanged output totals reproduce the archived first half. Exact 16/86 both arms. Base issued38 and model44, yielding wrong22 versus28. All three required review controls pass both arms. Five of six new French errors lacked the exact candidate (missing-option wrong 14→19). No exact gain or loss on matched eligible records. There are no technical errors. The remaining question is whether the other seven sources show substantive change in exact quality.",
+        "examples": [
+          "French 372106 gained an incorrect sibling label even though the correct leaf was available.",
+          "French 342340 and 597300 move from review to wrong classification without an exact eligible option.",
+          "English exact and wrong counts stay five and five on 15 eligible. One additional unresolved record was issued separately from measured accuracy."
+        ],
+        "next_experiment": "Use the exact same model, adapter, prompt, ranking and policy in the fixed 133 remaining records. Compare the complete frozen 264-row outcome after reviewing both runs."
       }
     }
   ],
