@@ -385,10 +385,10 @@ def page(report, session, active=None):
                           if item.get("role_contrast_scores")), None)
     if role_contrast:
         sections.append(("Product-role contrast", table(
-            ("Model", "Groups", "Both roles preferred", "Both exactly selected", "Appropriate review", "Model calls"),
+            ("Model", "Groups", "Both roles preferred", "Both exactly selected", "Appropriate review", "New inferences", "Reused"),
             [(arm.replace("_", " "), scores.get("groups", 0), scores.get("both_roles_preferred", 0),
               scores.get("both_exact", 0), f"{scores.get('controls_reviewed', 0)} / {scores.get('controls', 0)}",
-              scores.get("calls", 0)) for arm, scores in role_contrast.items()],
+              scores.get("calls", 0), scores.get("replayed", 0)) for arm, scores in role_contrast.items()],
         ) + "<p>These Golden Synthetic development cases share an audited shortlist containing both labeled roles. "
             "This experiment measures semantic discrimination with those options supplied.</p>"))
     decision_gaps = next((item["decision_gaps"] for item in reversed(rounds) if item.get("decision_gaps")), None)

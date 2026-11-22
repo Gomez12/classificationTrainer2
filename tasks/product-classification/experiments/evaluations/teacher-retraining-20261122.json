@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified independent role contrasts and selected a fixed-candidate model comparison",
-  "updated_at": "2026-11-22T07:12:49.521980+00:00",
+  "phase": "Teacher verified role data integrity and selected supervised LFM3 role-adapter training",
+  "updated_at": "2026-11-22T07:20:15.074858+00:00",
   "rounds": [
     {
       "round": 1,
@@ -8142,6 +8142,133 @@
           "The corporate source annotations were not involved. The held-out role contrasts are separately authored fictional articles."
         ],
         "next_experiment": "Score both parts of each development role pair and the ten insufficient controls under the same candidate options with the original post-trained model and the best early v8 adapter. Report semantic role preference separately from end-to-end accuracy."
+      }
+    },
+    {
+      "round": 37,
+      "hypothesis": "When the same official choices are offered, the supervised choice model distinguishes the sold item from its contextual counterpart better than the pretrained model.",
+      "status": "measured",
+      "started_at": "2026-11-22T07:12:52.890940+00:00",
+      "metrics": {},
+      "role_contrast_scores": {
+        "reference": {
+          "calls": 70,
+          "exact": 10,
+          "wrong_eligible": 50,
+          "role_margin_positive": 33,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 0,
+          "both_roles_preferred": 3
+        },
+        "choice_v8_150": {
+          "calls": 70,
+          "exact": 23,
+          "wrong_eligible": 37,
+          "role_margin_positive": 33,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 2,
+          "both_roles_preferred": 4
+        }
+      },
+      "phase": "Saved the shared-option role evidence results",
+      "updated_at": "2026-11-22T07:16:35.874385+00:00",
+      "peak_process_rss_bytes": 1556414464,
+      "device": "mps",
+      "role_contrast_dataset": {
+        "id": "catalog-article-role-v2-development",
+        "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+        "records": 70
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T07:16:35.874359+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "role-contrast-v8-checkpoint-baseline",
+        "changes": "Give matched product evidence different targets but retain the same seeded catalog options for both articles of each pair."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 224.0,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-37.jsonl",
+        "sha256": "f6f05415e91f55919cadd9078984aa236ac1e081a46212fb105e3bd12815c0f6"
+      },
+      "decision": "Prepare a direct training contrast with equal candidate lists and explicit review controls.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T07:18:20.630246+00:00",
+        "assessment": "Run 37 scored 70 matched articles in 224.000 seconds (18.75 paired articles/min, 140 fresh model calls). This includes 30 previously unaudited paired role groups across 60 families and ten controls. With both choices supplied, unadapted/post-trained v8 step150 rank 10/60 and 23/60 exact. Both roles strictly preferred on 3/30 versus 4/30 groups, with both exact on 0/30 versus 2/30. Each arm prefers the true role over its counterpart only 33/60 times and both issue an unsupported label on all ten insufficient controls. A strong gain on individual raw choices does not resolve the contextual role reversal or strict abstention.",
+        "examples": [
+          "In Dutch case 0001 v8 recognizes the sealing-strip nail, moving the relevant raw margin from -0.480 to 1.191. On its twin 0002 it repeats the nail instead of recognizing the delivered fastener.",
+          "The accompanying insufficient Dutch line 0003 receives the same nail from v8 despite explicit uncertainty.",
+          "Across the matched set the fitted model gains 16 exact decisions and loses three. Nine gains are from the description-role side."
+        ],
+        "next_experiment": "Seal the audited training-only paired rows and their insufficient controls with the full v8 dataset, preserving both same-group views without crossing any evaluation split."
+      }
+    },
+    {
+      "round": 38,
+      "hypothesis": "The complete v8 curriculum can be expanded with well-separated shared-option role pairs and explicit review controls.",
+      "status": "measured",
+      "started_at": "2026-11-22T07:18:21.423367+00:00",
+      "device": "cpu",
+      "metrics": {},
+      "phase": "Saved the supervised product-role training curriculum",
+      "updated_at": "2026-11-22T07:18:21.599934+00:00",
+      "finished_at": "2026-11-22T07:18:21.599818+00:00",
+      "role_curriculum": {
+        "records": 1022,
+        "groups": 916,
+        "families": 984,
+        "base_records": 906,
+        "role_groups": 80,
+        "role_controls": 26,
+        "additional_records": 116,
+        "additional_groups": 10,
+        "role_languages": {
+          "nl-NL": 32,
+          "en": 15,
+          "fr": 17,
+          "de": 16
+        },
+        "sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "dataset": "shortlisted-choice-v9-role-contrast-train.jsonl",
+        "manifest_sha256": "b2afdeec46aec98869c3c13bc4043fd99905fee2675dc4c552d06fe1e11ca7df"
+      },
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "shortlisted-choice-v9-role-contrast-train",
+        "changes": "Preserve the entire v8 inventory while adding reviewed role reversals with unchanged option sets."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.392,
+      "journal_status": "completed",
+      "decision": "Train a real early and final LFM3 LoRA checkpoint with the verified shared-option role contrasts.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T07:20:15.074509+00:00",
+        "assessment": "Run 38 prepared a complete training corpus in 0.392 CPU seconds without model calls. It preserves 906 v8 records and reaches 1,022 examples in 916 groups and 984 referenced catalog families. It adds 116 rows across 10 additional groups. The supervised portion covers 80 eligible pairs and 26 explicit control lines while preserving all evaluation group, evidence and family boundaries. Training pairs cover Dutch, English, French and German.",
+        "examples": [
+          "In training examples 0001 and 0002, the same set of options includes distinct candidate labels 1/1634/238528/238530 and 1/1634/1730/1732. The correct output reverses with the supplied role.",
+          "The third same-group example 0003 supplies only uncertain product evidence and requires review while preserving those options.",
+          "A CPU gradient check verified the same ordered options are used for both opposing role margins and the review example."
+        ],
+        "next_experiment": "Run a bounded genuine post-trained LFM3 q/v adaptation with a role mini-batch at every third optimizer step and the established choice objective on other steps. Save actual optimizer checkpoints and compare against the archived v8 parent after the run."
       }
     }
   ],

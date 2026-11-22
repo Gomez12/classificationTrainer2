@@ -42,7 +42,7 @@ def randomized_options(entry, seed, catalog):
     return options
 
 
-def paired_adapters(spec, session, model):
+def paired_adapters(spec, session, model, reused):
     names = {"reference": None, **spec.get("adapters", {})}
     previous = {row["round"]: row for row in session["rounds"]}
     for name, entry in names.items():
@@ -55,8 +55,11 @@ def paired_adapters(spec, session, model):
         if (not earlier.get("teacher_review") or earlier["reference"] != spec["reference"]
                 or final["dataset_sha256"] != weights["dataset_sha256"]
                 or directory.parent != (ROOT / final["path"]).resolve().parent
-                or directory.name != f"step-{weights['steps']:03}"):
+                or directory.name != f"step-{weights['steps']:03}"
+                or not 0 < weights["steps"] <= final["steps"]):
             raise ValueError("This adapter does not belong to a reviewed comparable training run")
+        if name in reused:
+            continue
         if not hasattr(model.model, "peft_config"):
             model.model = load_adapter(ROOT, model.model, weights, name)
         else:
@@ -64,6 +67,38 @@ def paired_adapters(spec, session, model):
     if len(names) < 2:
         raise ValueError("A matching reference and at least one fitted model are required")
     return names
+
+
+def archived_role_scores(spec, folder, session, device, checksum):
+    if not (source := spec.get("recorded_arms")):
+        return {}, set()
+    previous = next(row for row in session["rounds"] if row["round"] == source["round"])
+    config = read_json(TASK / "experiments/configs" / f"{identifier(spec['session'])}-{source['round']:02}.json")
+    fingerprints = ("bundle", "reference", "catalog_version", "models", "sample_seed", "python_hash_seed",
+                    "role_trace", "development_roles")
+    if (source["round"] >= spec["round"] or previous["device"] != device
+            or previous["standalone_bundle"]["manifest_sha256"] != checksum
+            or any(config[key] != spec[key] for key in fingerprints)):
+        raise ValueError("Previous role scores have a different evaluation scope, model or device")
+    for name in ("tools/golden_inputs.py", "tools/role_contrast_audit_trial.py"):
+        if config["implementations"][name] != spec["implementations"][name]:
+            raise ValueError("The role evaluation parser changed")
+    archives = set(source["arms"])
+    available = {"reference", *spec["adapters"]}
+    if (not archives or not archives <= available or archives == available
+            or any(config["adapters"].get(arm) != spec["adapters"].get(arm) for arm in archives)):
+        raise ValueError("The archived role arms have different checkpoint fingerprints")
+    observations = {}
+    for row in verified_role_trace(folder, source, session):
+        if row["arm"] not in archives:
+            continue
+        key = (row["arm"], row["id"])
+        if key in observations or row.get("replayed") or row["model_seconds"] is None:
+            raise ValueError("Role replay requires full, fresh original measurements")
+        observations[key] = row
+    if len(observations) != spec["development_roles"]["records"] * len(archives):
+        raise ValueError("An archived role arm is missing article scores")
+    return observations, archives
 
 
 def main():
@@ -116,7 +151,8 @@ def main():
         raise ValueError("Expected at most one insufficient product per contrast group")
     classifier.warm()
     model = classifier.model
-    arms = paired_adapters(spec, session, model)
+    saved, archives = archived_role_scores(spec, folder, session, model.device, checksum)
+    arms = paired_adapters(spec, session, model, archives)
     current.update(device=model.device, role_contrast_dataset=panel,
                    standalone_bundle={"release_id": manifest["release_id"], "manifest_sha256": checksum})
     complete = True
@@ -136,16 +172,24 @@ def main():
             if control := controls.get(group):
                 variants.append(control)
             for arm in arms:
-                context = model.model.disable_adapter() if arm == "reference" else nullcontext()
-                if arm != "reference":
+                reused = arm in archives
+                context = model.model.disable_adapter() if arm == "reference" and not reused else nullcontext()
+                if arm != "reference" and not reused:
                     model.model.set_adapter(arm, inference_mode=True)
                 raw, correct = [], []
                 with context:
                     for row in variants:
                         product = products[row["id"]]
-                        conversation = semantic.messages(classifier.instructions, product.evidence, classifier.catalog, options)
-                        logits, elapsed = model.choose(conversation, len(options))
-                        scores[arm]["calls"] += 1
+                        if reused:
+                            prior = saved[arm, row["id"]]
+                            if (prior["target"], prior["group"], prior["options"]) != (row["expected"], group, options):
+                                raise ValueError("The recorded role scores no longer match the specimen")
+                            logits, elapsed = prior["scores"], None
+                            scores[arm]["replayed"] += 1
+                        else:
+                            prompt = semantic.messages(classifier.instructions, product.evidence, classifier.catalog, options)
+                            logits, elapsed = model.choose(prompt, len(options))
+                            scores[arm]["calls"] += 1
                         top = max(logits, key=logits.get)
                         prediction = None if top == semantic.ABSTAIN else options[semantic.CHOICES.index(top)]
                         expected = row["expected"]
@@ -165,7 +209,7 @@ def main():
                         trace.write(json.dumps({"id": row["id"], "group": group, "language": row["language"], "arm": arm,
                                                 "role": row["evidence_case"], "prediction": prediction, "target": expected,
                                                 "role_margin": margin, "options": options, "scores": logits,
-                                                "model_seconds": elapsed}) + "\n")
+                                                "model_seconds": elapsed, "replayed": reused}) + "\n")
                 scores[arm]["groups"] += 1
                 scores[arm]["both_exact"] += all(correct)
                 scores[arm]["both_roles_preferred"] += all(margin > 0 for margin in raw)

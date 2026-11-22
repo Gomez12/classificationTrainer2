@@ -64,6 +64,8 @@ def main():
                 result["training_progress"]["fit_state"] = stats["fit_state"]
             if stats.get("branch_targets"):
                 result["training_progress"]["branch_targets"] = stats["branch_targets"]
+            if stats.get("role_contrast"):
+                result["training_progress"]["role_contrast"] = stats["role_contrast"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -140,6 +142,11 @@ def main():
         command.extend(("--counterfactual-weight", str(paired["weight"]),
                         "--counterfactual-gap", str(paired["gap"]),
                         "--counterfactual-every", str(paired["every"])))
+    if role := controls.get("role_contrast"):
+        if objective != "candidate_choice" or set(role) != {"weight", "gap", "every"}:
+            raise ValueError("Role contrast fitting requires supervised choices and all three controls")
+        command.extend(("--role-weight", str(role["weight"]), "--role-gap", str(role["gap"]),
+                        "--role-every", str(role["every"])))
     if geometry := controls.get("lora_geometry"):
         if (objective != "candidate_choice" or controls.get("resume")
                 or not {"rank", "attention_layers"} <= geometry.keys()

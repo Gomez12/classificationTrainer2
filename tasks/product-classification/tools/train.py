@@ -23,6 +23,7 @@ from binary_options import binary_messages, token_ids
 from catalog_branch import BranchChoices
 from choice_fit_state import restore_fit_state, save_fit_state
 from native_review import registered_native_annotations
+from role_training import role_loss, role_schedule
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
 from runtime.semantic import ABSTAIN, CHOICES, messages
@@ -220,6 +221,9 @@ def main():
     parser.add_argument("--counterfactual-weight", type=float, default=0.0)
     parser.add_argument("--counterfactual-gap", type=float, default=1.75)
     parser.add_argument("--counterfactual-every", type=int, default=2)
+    parser.add_argument("--role-every", type=int, default=0)
+    parser.add_argument("--role-weight", type=float, default=0.5)
+    parser.add_argument("--role-gap", type=float, default=1.25)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -238,6 +242,14 @@ def main():
     binary = args.objective == "candidate_entailment"
     branch = args.objective == "catalog_branch"
     counterfactual = args.counterfactual_weight > 0
+    role_controls = None
+    if args.role_every:
+        if (args.role_every < 2 or args.deployment_search != "sealed_machine" or binary or branch
+                or args.withhold_expected_every or args.target_gap_weight
+                or not isfinite(args.role_weight) or args.role_weight < 0
+                or not isfinite(args.role_gap) or args.role_gap <= 0):
+            parser.error("Role reversal needs an audited sealed choice recipe and finite training controls")
+        role_controls = {"every": args.role_every, "weight": args.role_weight, "gap": args.role_gap}
     gap_controls = (args.target_gap_weight, args.positive_target_gap, args.abstain_target_gap)
     if (not all(map(isfinite, gap_controls)) or args.target_gap_weight < 0
             or min(args.positive_target_gap, args.abstain_target_gap) <= 0
@@ -269,6 +281,8 @@ def main():
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     rows, metadata = training_inventory(args.dataset)
+    if any(row.get("role_contrast") for row in rows) != bool(role_controls):
+        parser.error("Use the matched role objective only with its audited role curriculum")
     rng = random.Random(args.seed)
     withheld_rng = random.Random(args.seed + 1)
     torch.manual_seed(args.seed)
@@ -284,6 +298,13 @@ def main():
     if (binary or branch) and (metadata["catalog_version"] != classifier.catalog.version
                                or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
         raise ValueError("Training labels belong to a different official catalog")
+    if role_controls:
+        if metadata["catalog_version"] != classifier.catalog.version:
+            raise ValueError("The role curriculum references a different official catalog")
+        schedule_rows, role_groups = role_schedule(rows, classifier.catalog, classifier.config["hybrid_limit"],
+                                                  args.seed + 14)
+    else:
+        schedule_rows, role_groups = rows, ()
     classifier.warm()
     model = classifier.model
     answer_tokens = tuple(token_ids(model.tokenizer, answer) for answer in ("Yes", "No")) if binary else None
@@ -312,7 +333,7 @@ def main():
     start = perf_counter()
     # Start with one variant per product, then shuffle additional formatting variants.
     key = "pair_id" if binary else "evidence_key"
-    unique = list({row[key]: row for row in reversed(rows)}.values())
+    unique = list({row[key]: row for row in reversed(schedule_rows)}.values())
     rng.shuffle(unique)
     natural = [row for row in unique if row.get("source_profile") == "teacher-authored-natural-training"]
     ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
@@ -330,6 +351,8 @@ def main():
         fit_recipe["counterfactual"] = {
             "weight": args.counterfactual_weight, "gap": args.counterfactual_gap, "every": args.counterfactual_every,
         }
+    if role_controls:
+        fit_recipe["role_contrast"] = role_controls
     if args.restore_fit_state:
         restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
                           args.training_offset)
@@ -350,6 +373,7 @@ def main():
     last_supported = None
     encountered = set()
     encountered_groups = set()
+    paired_role_groups = set()
     for step in range(1, args.steps + 1):
         elapsed_limit = args.deadline is not None and monotonic() >= args.deadline - 12
         wall_limit = (args.wall_deadline is not None
@@ -359,24 +383,35 @@ def main():
                 checkpoint(step - 1, training_index)
             break
         repeat = bool(last_supported and repeats_withheld and step % args.withhold_expected_every == 0)
+        role_group = None
         if repeat:
             row = last_supported
         else:
             training_index += 1
             stratum_index = training_index
-            if args.natural_every:
-                authored_steps = training_index // args.natural_every
-                is_authored = training_index % args.natural_every == 0
+            if role_controls:
+                role_count, remainder = divmod(training_index, role_controls["every"])
+                if remainder == 0:
+                    role_group = role_groups[(role_count - 1) % len(role_groups)]
+                stratum_index -= role_count
+            if role_group:
+                row = None
+            elif args.natural_every:
+                authored_steps = stratum_index // args.natural_every
+                is_authored = stratum_index % args.natural_every == 0
                 samples = natural if is_authored else ordinary
-                stratum_index = authored_steps if is_authored else training_index - authored_steps
+                stratum_index = authored_steps if is_authored else stratum_index - authored_steps
                 row = samples[(stratum_index - 1) % len(samples)]
             else:
-                row = (unique[(training_index - 1) % len(unique)] if training_index <= len(unique)
-                       else rng.choice(rows))
+                row = (unique[stratum_index - 1] if stratum_index <= len(unique) else rng.choice(schedule_rows))
         withheld = repeat or bool(args.withhold_distinct and row["expected"]
                                   and stratum_index % args.withhold_expected_every == 0)
         paired = None
-        if binary:
+        if role_group:
+            targets["role_pairs"] += 1
+            targets["role_controls"] += len(role_group) == 3
+            paired_role_groups.add(role_group[0]["group"])
+        elif binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         elif branch_choices:
             product = products[row["id"]]
@@ -393,8 +428,9 @@ def main():
                 withhold_expected=withheld, preserve_original=args.withhold_distinct,
                 prepare_pair=counterfactual and stratum_index % args.counterfactual_every == 0,
             )
-        targets[purpose] += 1
-        targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
+        if row is not None:
+            targets[purpose] += 1
+            targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
         if args.withhold_expected_every:
             targets["withholding_attempts"] += withheld
             if purpose == "supported" and not withheld:
@@ -402,12 +438,16 @@ def main():
             encountered.add(row["evidence_key"])
             encountered_groups.add(row["group"])
         optimizer.zero_grad(set_to_none=True)
-        raw = choice_scores(conversation, candidate_tokens)
-        weights = raw
-        if adjustments is not None:
-            weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
-        target = torch.tensor([index], device=model.device)
-        loss = torch.nn.functional.cross_entropy(weights, target)
+        if role_group:
+            loss, role_margins = role_loss(torch, role_group, products, classifier, formatter, choice_scores,
+                                           CHOICES + ABSTAIN, role_controls, args.seed + training_index)
+        else:
+            raw = choice_scores(conversation, candidate_tokens)
+            weights = raw
+            if adjustments is not None:
+                weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
+            target = torch.tensor([index], device=model.device)
+            loss = torch.nn.functional.cross_entropy(weights, target)
         if paired is not None:
             alternative = choice_scores(paired, candidate_tokens)
             true_gap = raw[0, index] - raw[0, -1]
@@ -426,6 +466,8 @@ def main():
         event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
         if paired is not None:
             event["counterfactual_delta"] = float(delta.detach())
+        if role_group:
+            event["role_margins"] = role_margins
         if args.withhold_expected_every:
             event.update(purpose=purpose, withholding_attempted=withheld, unique_examples=len(encountered),
                          unique_groups=len(encountered_groups))
@@ -450,6 +492,8 @@ def main():
             **({"withhold_distinct": True} if args.withhold_distinct else {}),
             **({"branch_targets": dict(branch_targets)} if branch else {}),
             **({"counterfactual": fit_recipe["counterfactual"]} if counterfactual else {}),
+            **({"role_contrast": {**role_controls, "observed_groups": len(paired_role_groups)}}
+               if role_controls else {}),
         })
         print(event, flush=True)
 
