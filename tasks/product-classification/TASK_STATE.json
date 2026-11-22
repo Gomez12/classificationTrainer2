@@ -302,7 +302,8 @@
     "shortlisted_choice_v7_retraining": "datasets/syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json",
     "catalog_family_contrast_v1_training": "datasets/syntheticdata/catalog-family-contrast-v1-train.manifest.json",
     "novel-family-golden-v1-development": "datasets/checkdata/goldensynthetic/novel-family-golden-v1-development.manifest.json",
-    "novel-family-golden-v1-confirmation": "datasets/checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json"
+    "novel-family-golden-v1-confirmation": "datasets/checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json",
+    "shortlisted-choice-v8-natural-training": "datasets/syntheticdata/shortlisted-choice-v8-natural-training.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -731,7 +732,8 @@
     "syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json": "7ba565df3b86d91bb66babb9c3248a689fb7e4965951b2ace88d6fa10472f5cc",
     "syntheticdata/catalog-family-contrast-v1-train.manifest.json": "dd79acb9fc69a6fbff0a3818eaf3996fab3d4fcd1df97c7a21ff86035766aca4",
     "checkdata/goldensynthetic/novel-family-golden-v1-development.manifest.json": "44d4137bcf99a904d899cce06fae66aa8a870c0914982e52abbafa99b45a68a7",
-    "checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json": "fb7ba057df3541caf426ea8940527dee295ad05993ebc0eee6853cc5e5d5c7cf"
+    "checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json": "fb7ba057df3541caf426ea8940527dee295ad05993ebc0eee6853cc5e5d5c7cf",
+    "syntheticdata/shortlisted-choice-v8-natural-training.manifest.json": "5d24bd891323025e1325eeb85df73cc26c5cd29740782ff1037fc9baf5842c28"
   },
   "task_history": [],
   "session_summary": {
@@ -2409,7 +2411,10 @@
     "earlier_checkpoint_sha256": "e68f8db8d01f3aad3244b6701b80676d74294900f687eb1d428004f2a5a4d079",
     "progress": "experiments/artifacts/lora-v7-paired-support-step-360/training-progress.json",
     "runtime_seconds": 885.28,
-    "outcome": "360 real optimizer updates with 157 same-article changed-option contrasts. Two held-out checkpoints await evaluation."
+    "outcome": "Paired150 preserved the five provisional native exact gains of the ordinary adapter and reduced its wrong issues by three, all where the expected leaf was offered. It still adds nine wrong issues compared with unadapted LFM3. Paired360 has one fewer exact and four fewer wrong versus unadapted.",
+    "evaluation_runs": [
+      "teacher-retraining-20261122-23"
+    ]
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2462,7 +2467,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 22
+    "reviewed_runs": 24
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",

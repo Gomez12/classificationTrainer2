@@ -2,7 +2,9 @@
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
@@ -99,6 +101,43 @@ def checked_parents(controls):
     return sources, list(rows.values())
 
 
+def authored_rows(catalog, descriptor, excluded):
+    source = (TASK / descriptor["path"]).resolve()
+    if not source.is_relative_to(TASK / "experiments/candidates") or digest(source) != descriptor["sha256"]:
+        raise ValueError("The Teacher-authored training source has changed")
+    lookup = defaultdict(list)
+    for leaf in catalog.leaves:
+        lookup[leaf.rsplit("/", 1)[1]].append(leaf)
+    rows, families = [], set(excluded)
+    with source.open(encoding="utf-8", newline="") as stream:
+        for index, fields in enumerate(csv.reader(stream, delimiter="\t"), 1):
+            code, locale, form, name, description, encoded, rationale = fields
+            matches = lookup[code]
+            attributes = json.loads(encoded)
+            if (len(matches) != 1 or form not in {"json", "xml", "xlsx", "zip"}
+                    or not all(value.strip() for value in (name, description, rationale))
+                    or not isinstance(attributes, dict) or not all(isinstance(value, str) for value in attributes.values())):
+                raise ValueError(f"Invalid authored training article at line {index}")
+            leaf, = matches
+            group = leaf.rsplit("/", 1)[0]
+            if group in families or locale not in catalog.nodes[leaf]:
+                raise ValueError(f"Authored line {index} overlaps a registered group or has no official locale")
+            families.add(group)
+            evidence = {"name": name, "description": description, "attributes": attributes}
+            product_id = f"SYN-{identifier(descriptor['id']).upper()}-{index:03}"
+            key = sha256(json.dumps(evidence, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+            rows.append({
+                "id": product_id, "group": group, "catalog_family": group, "format": form, "language": locale,
+                "segment": catalog.nodes[group.split("/", 1)[0]]["nl-NL"], "source_profile": AUTHOR,
+                "expected": leaf, "label_status": "synthetic", "evidence_case": "authored_product_role",
+                "evidence_key": key, "rationale": rationale,
+                "input": {"ProductId": product_id, "Language": locale, **evidence},
+            })
+    if len(rows) != descriptor["count"] or len({row["evidence_key"] for row in rows}) != len(rows):
+        raise ValueError("Expected unique authored records for the sealed training source")
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -139,11 +178,6 @@ def main():
     held.extend(registered_native_annotations(TASK))
     reserved_families = {branch for row in held for branch in referenced_families(row)}
     reserved_keys = {key for row in held for key in row_keys(row)}
-    usable = [row for row in parent
-              if row["label_status"] == "synthetic" and not referenced_families(row) & reserved_families
-              and not reserved_keys.intersection(row_keys(row))]
-    random.Random(spec["sample_seed"]).shuffle(usable)
-
     bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(bundle)
     if digest(bundle / "manifest.json") != spec["reference"]["manifest_sha256"]:
@@ -154,6 +188,16 @@ def main():
     classifier.warm()
     if classifier.catalog.version != spec["catalog_version"]:
         raise ValueError("Training must use the pinned official catalog")
+    new_authored = []
+    if authored := controls.get("authored"):
+        occupied = reserved_families | {group for row in parent for group in referenced_families(row)}
+        new_authored = authored_rows(classifier.catalog, authored, occupied)
+        sources[authored["path"]] = authored["sha256"]
+    parent.extend(new_authored)
+    usable = [row for row in parent
+              if row["label_status"] == "synthetic" and not referenced_families(row) & reserved_families
+              and not reserved_keys.intersection(row_keys(row))]
+    random.Random(spec["sample_seed"]).shuffle(usable)
     ranking = controls.get("ranking", "sealed_xml")
     if ranking == "sealed_machine":
         search_type = import_module(f"{package}.machine_function_search").MachineFunctionSearch
@@ -212,6 +256,13 @@ def main():
         "authored_records": sum(row.get("source_profile") == AUTHOR for row in chosen),
         "excluded_evaluation_families": len(reserved_families), "excluded_parent_records": len(parent) - len(usable),
     }
+    if new_authored:
+        authored_ids = {row["id"] for row in new_authored}
+        offered_ids = {row["id"] for row in supported}
+        inventory["new_author_cases"] = {
+            "submitted": len(new_authored), "selected": sum(row["id"] in authored_ids for row in chosen),
+            "not_offered": [row["id"] for row in new_authored if row["id"] not in offered_ids],
+        }
     if complete:
         name = identifier(controls["dataset_id"])
         path = folder / f"{name}.jsonl"
