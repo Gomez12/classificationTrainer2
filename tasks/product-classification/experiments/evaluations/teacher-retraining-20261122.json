@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured the early checkpoint's substantial safety and coverage trade-off",
-  "updated_at": "2026-11-22T03:55:52.906534+00:00",
+  "phase": "Teacher verified the moderate training results and selected both independent evaluation horizons",
+  "updated_at": "2026-11-22T04:09:59.165065+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2984,6 +2984,81 @@
           "A separate evaluation draft has 48 independently authored, previously unused catalog families and six control examples per split. Its draft SHA-256 was frozen before any later challenger test: 4cdbd565de1a29d3c10e67738c2f423d230acdd3aaa4f1123685ec2b86b4a931"
         ],
         "next_experiment": "Keep the same data order, weights, step budget, rank and optimizer. Reduce distinct option omission from every second position in each stratum to every fourth position. Evaluate whether this yields a more useful selective trade-off at the same model update horizon."
+      }
+    },
+    {
+      "round": 15,
+      "hypothesis": "A quarter-withheld training mix learns safer missing-option review while keeping enough positive evidence to preserve exact labels.",
+      "status": "measured",
+      "started_at": "2026-11-22T03:55:55.738957+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T04:09:06.906301+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 450,
+        "first_loss": 0.13106976449489594,
+        "last_loss": 2.784724712371826,
+        "records": 868,
+        "parameters": 53248,
+        "targets": {
+          "supported": 296,
+          "authored": 75,
+          "withholding_attempts": 99,
+          "missing_expected": 99,
+          "insufficient": 55
+        },
+        "training_offset": 0,
+        "withhold_expected_every": 4,
+        "unique_examples": 450,
+        "unique_groups": 450,
+        "withhold_distinct": true,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-15/step-450",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "bb774be429ac585febe02a05b7b5968447891916287554b06a7c4041e8c8b5e7",
+          "training-state.pt": "dd57a559363bcb44e1ef548dc629b72df821e45691629ba3b5063862c9ceb99b"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 450
+      },
+      "finished_at": "2026-11-22T04:09:06.906284+00:00",
+      "peak_process_rss_bytes": 2997075968,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-moderate-missing-option-choice",
+        "changes": "Use the controlled distinct withholding recipe at one quarter of section positions."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 791.314,
+      "journal_status": "completed",
+      "decision": "Evaluate the registered 150 and 450 checkpoints together before further changes to training ratios.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T04:09:59.164756+00:00",
+        "assessment": "Run 15 completed 450 actual MPS updates in 791.314 seconds (34.1 updates/min) with 450 distinct audited groups and 395 underlying positive catalog families. Counts were 296 authorised choices, 99 verified omissions, 55 independently insufficient and 75 authored. New evaluation groups zero. Early supported loss .865 falls to .533 in the last 150, while omission loss 2.616 rises to 3.154 across different draw windows. This is the converse of the prior aggressive omission mix. The remaining problem is obtaining both justified positive coverage and suppression of empirically unsupported options on held-out articles.",
+        "examples": [
+          "The same tool-related training example at step 294 produced loss 6.27 with moderate masking and 11.32 with the aggressive recipe in a different fit.",
+          "The moderate recipe exercised exactly 33 verified omissions in each of three 150-update windows with no duplicated training group.",
+          "Both checkpoints contain verified nonzero finite updates and retained optimizer states."
+        ],
+        "next_experiment": "Run fresh inference with both moderate checkpoints on the exact fixed 145 native and Golden Synthetic development articles. Reuse only the checksum-matched unadapted outcomes from Run 4. This adds early and late evidence without running the unchanged reference model again."
       }
     }
   ],

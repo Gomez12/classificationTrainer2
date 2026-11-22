@@ -338,7 +338,9 @@
     "experiments/artifacts/lora-v7-three-attention-layers-step-150/manifest.json",
     "experiments/artifacts/lora-v7-three-attention-layers-step-386/manifest.json",
     "experiments/artifacts/lora-v7-distinct-missing-option-step-150/manifest.json",
-    "experiments/artifacts/lora-v7-distinct-missing-option-step-450/manifest.json"
+    "experiments/artifacts/lora-v7-distinct-missing-option-step-450/manifest.json",
+    "experiments/artifacts/lora-v7-moderate-missing-option-step-150/manifest.json",
+    "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2387,22 +2389,19 @@
   },
   "latest_training": {
     "session": "teacher-retraining-20261122",
-    "run": 13,
+    "run": 15,
     "status": "completed",
-    "checkpoint": "experiments/artifacts/lora-v7-distinct-missing-option-step-450/manifest.json",
-    "checkpoint_sha256": "eb7dc18688772f32ad11fbfda955afbe7bdaf31e6dd40f542b285a2736b26648",
-    "earlier_checkpoint": "experiments/artifacts/lora-v7-distinct-missing-option-step-150/manifest.json",
-    "earlier_checkpoint_sha256": "bc2d1d10a629c225da2685cdcdfb46436bf6856e6d2858106ba15e5a5b6eeb51",
-    "progress": "experiments/artifacts/lora-v7-distinct-missing-option-step-450/training-progress.json",
+    "checkpoint": "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json",
+    "checkpoint_sha256": "7bbfbeeb3bcd08017b7c27876d78461b5e29afbb2d86c6a244256325dbfd1cb4",
+    "earlier_checkpoint": "experiments/artifacts/lora-v7-moderate-missing-option-step-150/manifest.json",
+    "earlier_checkpoint_sha256": "18fa6fa32dd2ab2af8c50af3f3fa6d46434a66a19aecf41ec97a901d98984e2d",
+    "progress": "experiments/artifacts/lora-v7-moderate-missing-option-step-450/training-progress.json",
     "device": "mps",
     "steps": 450,
     "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
     "objective": "candidate_choice",
-    "runtime_seconds": 764.703,
-    "outcome": "At 150 updates, 6/83 provisional native exact, 4 wrong and 7/7 appropriate review. The matched unadapted model made 15/83 exact and 21 wrong. The checkpoint is research due to substantial coverage regression. No exact issues on 20 synthetic positives.",
-    "evaluation_runs": [
-      "teacher-retraining-20261122-14"
-    ]
+    "runtime_seconds": 791.314,
+    "outcome": "450 distinct optimizer updates with 99 missing-option targets. Matched evaluation of both checkpoints pending."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2455,7 +2454,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 14
+    "reviewed_runs": 15
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
