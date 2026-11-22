@@ -65,10 +65,16 @@ def training_inventory(state):
     split_detail = (f"{development:,} development · {confirmation:,} confirmation"
                     if sample_total is not None else "Supplier-shaped development and confirmation")
     rows = [("Bootstrap training data", training, "Registered weight-training dataset")]
-    if pools := dataset_manifest(state, "dirty_group_pools"):
+    for key in sorted(state.get("datasets", {})):
+        if key != "dirty_group_pools" and not key.startswith("dirty_group_pools_v"):
+            continue
+        pools = dataset_manifest(state, key)
+        if not pools:
+            continue
+        version = pools["id"].rsplit("-", 1)[-1]
         rows.extend((
-            ("DirtyInput training pool", pools["pools"]["training_pool"]["groups"], "Unreviewed source groups"),
-            ("DirtyInput evaluation holdout", pools["pools"]["evaluation_holdout"]["groups"],
+            (f"DirtyInput training pool {version}", pools["pools"]["training_pool"]["groups"], "Unreviewed source groups"),
+            (f"DirtyInput evaluation holdout {version}", pools["pools"]["evaluation_holdout"]["groups"],
              "Frozen source groups awaiting verified labels"),
         ))
     if roles_training is not None:

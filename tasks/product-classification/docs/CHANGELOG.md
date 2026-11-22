@@ -13,6 +13,7 @@
 
 - Inventoried all nine DirtyInput sources and drew 50,000 training candidates and a frozen holdout of 5,000 groups. Both pools represent eight sources. Previously reviewed WD-40 groups remain in the earlier evaluation inventory.
 - Verified zero cross-split matches by selected group key, known supplier product identity, source locator, or normalized description. Source data remain in private local storage. The manifests record file and payload hashes, the reproducible draw and the unreviewed label status.
+- Drew 25,000 additional groups, with 22,727 training candidates and 2,273 held out for evaluation. Excluded the 55,000 groups in the first draw and verified zero known overlap across the four pools. Both draw versions remain available.
 
 ## Teacher session on 2026-11-21
 

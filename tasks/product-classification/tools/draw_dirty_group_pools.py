@@ -14,6 +14,7 @@ from math import isqrt
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
+from unicodedata import normalize
 
 from archive_trial import reader
 from cross_source_sample_trial import source_records
@@ -72,6 +73,38 @@ class Groups:
 
 def stable_hash(*parts):
     return sha256("\0".join(parts).encode()).digest()
+
+
+def evidence_key(evidence):
+    return stable_hash(normalize("NFC", evidence.casefold()))
+
+
+def previous_pools(versions):
+    groups, locators, identities, evidence = set(), set(), set(), set()
+    fingerprints = {}
+    for version in dict.fromkeys(map(identifier, versions)):
+        path = TASK / "datasets/source-pools" / f"{version}.manifest.json"
+        manifest = read_json(path)
+        folder = (STORAGE / version).resolve()
+        if (manifest["id"] != version or not folder.is_relative_to(STORAGE)
+                or (ROOT / manifest["storage"]).resolve() != folder):
+            raise ValueError(f"Published pool storage differs for {version}")
+        for pool in manifest["pools"].values():
+            archive = (folder / pool["path"]).resolve()
+            if not archive.is_relative_to(folder) or digest(archive) != pool["sha256"]:
+                raise ValueError(f"Published pool file changed for {version}")
+            with gzip.open(archive, "rt", encoding="utf-8") as stream:
+                for line in stream:
+                    row = json.loads(line)
+                    article = row["article"]
+                    groups.add(bytes.fromhex(row["group_key"]))
+                    locators.add((row["source_file"], article["location"]))
+                    evidence.add(evidence_key(article["evidence"]))
+                    if article["supplier_id"]:
+                        identities.add(stable_hash("supplier-item", article["supplier_id"].casefold(),
+                                                   article["product_id"].casefold()))
+        fingerprints[version] = digest(path)
+    return groups, locators, identities, evidence, fingerprints
 
 
 def category_index(catalog):
@@ -211,15 +244,15 @@ def partition(components, seed, train, evaluation, phrases):
     return {"training_pool": picked, "evaluation_holdout": heldout}
 
 
-def freeze_distinct_evidence(splits, train, evaluation):
+def freeze_distinct_evidence(splits, train, evaluation, prior=()):
     """Exclude duplicate normalized descriptions from the finalized pools."""
-    evidence = set()
+    evidence = set(prior)
     frozen, omitted = {}, {}
     for split, count in (("evaluation_holdout", evaluation), ("training_pool", train)):
         chosen = frozen[split] = []
         omitted[split] = 0
         for row in splits[split]:
-            fingerprint = stable_hash(row.product.evidence.casefold())
+            fingerprint = evidence_key(row.product.evidence)
             if fingerprint in evidence:
                 omitted[split] += 1
                 continue
@@ -264,6 +297,8 @@ def main():
     parser.add_argument("--seed", required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--bundle", help="Use the originally recorded release when reproducing a draw.")
+    parser.add_argument("--exclude-pool", action="append", default=[],
+                        help="Exclude both splits from a previously published pool version.")
     args = parser.parse_args()
     version = identifier(args.version)
     if min(args.train, args.evaluation) <= 0:
@@ -293,6 +328,8 @@ def main():
     cache_path = TASK / "experiments/artifacts/normalized-source-cache-v1.json"
     caches = read_json(cache_path)["artifacts"]
     old, old_files = previous_reviews()
+    prior_groups, prior_locators, prior_ids, prior_evidence, prior_files = previous_pools(args.exclude_pool)
+    previously_selected = set()
     protected_shared = set().union(*(hashes for name, (hashes, _) in old.items()
                                     if profile.get(name, {}).get("format") in SHARED_EXPORTS))
     groups, by_source, scan = Groups(), {}, {}
@@ -322,17 +359,26 @@ def main():
                 fingerprint = sha256(group.encode()).hexdigest()
                 if fingerprint in blocked_hashes or (kind in SHARED_EXPORTS and fingerprint in protected_shared):
                     groups.blocked.add(index)
+                if prior_groups and stable_hash(source, group) in prior_groups:
+                    previously_selected.add(index)
                 if kind in SHARED_EXPORTS and not FALLBACK.fullmatch(group):
                     groups.connect(index, stable_hash("export-group", group))
             index = bucket[group]
             if location in blocked_locations:
                 groups.blocked.add(index)
+            if (source, location) in prior_locators:
+                previously_selected.add(index)
             if not product_id:
                 continue
             if supplier:
-                groups.connect(index, stable_hash("supplier-item", supplier.casefold(), product_id.casefold()))
+                alias = stable_hash("supplier-item", supplier.casefold(), product_id.casefold())
+                groups.connect(index, alias)
+                if alias in prior_ids:
+                    previously_selected.add(index)
             if product and product.evidence and HAS_NUMBER.search(product.evidence):
                 groups.connect(index, stable_hash("evidence", product.evidence.casefold()))
+                if prior_evidence and evidence_key(product.evidence) in prior_evidence:
+                    previously_selected.add(index)
             if not caption and not (product and product.evidence):
                 continue
             if groups.rows[index] is None:
@@ -345,7 +391,9 @@ def main():
                         "cached_parser_sha256": cached["parser_manifest_sha256"] if cached else None}
 
     print("Selecting group-disjoint evaluation and training pools", flush=True)
-    excluded = {groups.root(index) for index in groups.blocked}
+    reviewed = {groups.root(index) for index in groups.blocked}
+    prior = {groups.root(index) for index in previously_selected}
+    excluded = reviewed | prior
     reps = {}
     for index, row in enumerate(groups.rows):
         if row is None or (root := groups.root(index)) in excluded:
@@ -372,7 +420,7 @@ def main():
                 break
         if locations:
             raise ValueError("Some selected article locators were not found")
-    splits, duplicates = freeze_distinct_evidence(splits, args.train, args.evaluation)
+    splits, duplicates = freeze_distinct_evidence(splits, args.train, args.evaluation, prior_evidence)
 
     STORAGE.mkdir(parents=True, mode=0o700, exist_ok=True)
     with TemporaryDirectory(dir=STORAGE) as temporary:
@@ -384,7 +432,9 @@ def main():
                   "runtime_manifest_sha256": digest(bundle / "manifest.json"),
                   "source_profile_sha256": digest(receipt_path), "source_inventory": scan,
                   "prior_review_fingerprints": old_files, "source_group_components_available": len(reps),
-                  "prior_review_components_excluded": len(excluded), "pools": details,
+                  "prior_review_components_excluded": len(reviewed), "pools": details,
+                  "excluded_pool_manifest_fingerprints": prior_files,
+                  "prior_pool_components_excluded": len(prior),
                   "eligible_representatives_by_source": dict(eligible_sources),
                   "materialized_exact_descriptions_excluded": duplicates,
                   "method": "One article per linked component. Draw evaluation first, then training. "
