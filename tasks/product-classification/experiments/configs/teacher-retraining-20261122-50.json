@@ -1,0 +1,81 @@
+{
+  "session": "teacher-retraining-20261122",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retraining-20261122-50",
+  "round": 50,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "max_run_seconds": 895,
+  "sample_seed": 2026112204,
+  "worker": "catalog_label_trial.py",
+  "panel": {
+    "file": "novel-family-golden-v1-development.jsonl",
+    "count": 30,
+    "sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109",
+    "label": "Novel independently authored product families for model development",
+    "split": "Golden Synthetic development"
+  },
+  "adapter": {
+    "path": ".artifacts/teacher-broad-20261119/adapter-18/step-288",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "37aef83265b02e68082a3b9f2551c29bca0ab312ee4d168b0e1e06666bb039a3",
+      "adapter_model.safetensors": "bbdd437442cc43fe5a15cb957c8e32d64efd2e7e22182fd73dca513cd4acfba5"
+    },
+    "steps": 288,
+    "dataset_sha256": "6b12b3ee1290102e2b55fb4c398a3bed29d22e37386d9b37a16ed377d1039e8c"
+  },
+  "training_dataset": "natural-role-query-v1-train",
+  "beams": 2,
+  "challenger": {
+    "id": "lfm3-official-label-constrained-discovery",
+    "changes": "Use the actual trained phrase model to propose official unique labels with a catalog prefix constraint."
+  },
+  "hypothesis": "Constrained decoding can recover missing level-4 candidates with task-adapted LFM3 on unseen catalog families.",
+  "task_definition_revision": {
+    "version": "1.0.0+retraining-note.1",
+    "path": "experiments/sessions/teacher-retraining-20261122-task-definition-revision.json",
+    "sha256": "8db95e827bbd88e0c514d314185c643acc1a71dd600f6ba454262fe34ee19ec8"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "ff59ad8df355103a5ec175d24f821477cc99d146a6503542bd184c119d5f3ba1",
+    "tools/catalog_label_trial.py": "f23a83acf2974f1ea789495cf334750195a7b20fc4f8e0a0a438c387433ae158",
+    "tools/query_reformulation.py": "eb9dda642fe6cd1a8d998e65b6d1d1fc9d483e214ae30142cd860f6073fd0a11",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/breadth_trial.py": "ffb77181e18930b7566143fa2ffff7c0d4a44d4a64d91fb5af1931d329fd1a38",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca"
+  }
+}
