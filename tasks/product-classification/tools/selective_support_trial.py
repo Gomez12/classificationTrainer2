@@ -20,7 +20,9 @@ from framework.release_management.releases import verify
 from long_trial import TASK, page
 
 
-def classified_alternatives(rows):
+def classified_alternatives(rows, selection="learned_on_review"):
+    if selection not in {"learned_on_review", "model_issued"}:
+        raise ValueError("Unknown archived classification selection")
     cases = defaultdict(dict)
     for row in rows:
         arms = cases[row["suite"], row["id"]]
@@ -32,16 +34,22 @@ def classified_alternatives(rows):
         if len(arms) != 2 or any(original[key] != learned[key]
                                  for key in ("group", "expected", "candidates", "validation_status")):
             raise ValueError("Verifier proposals require matched classifiers with identical candidate lists")
-        if original["status"] != "needs_review" or learned["status"] != "classified":
-            continue
-        expected, proposed = original["expected"], learned["prediction"]
-        if not proposed or proposed not in learned["candidates"]:
-            raise ValueError("The learned classification is absent from its candidate list")
+        if selection == "model_issued":
+            if original["status"] != "classified" or original["model_seconds"] is None:
+                continue
+            proposed_by = original
+        else:
+            if original["status"] != "needs_review" or learned["status"] != "classified":
+                continue
+            proposed_by = learned
+        expected, proposed = original["expected"], proposed_by["prediction"]
+        if not proposed or proposed not in proposed_by["candidates"]:
+            raise ValueError("The classification is absent from its archived candidate list")
         kind = ("exact" if proposed == expected else "wrong" if expected
                 else original["validation_status"] or "review")
         yield {"scope": "fresh_native" if original["validation_status"] else "fresh_synthetic",
                "suite": suite, "id": identity, "expected": expected, "alternate": proposed,
-               "kind": kind, "margin": learned["margin"]}
+               "kind": kind, "margin": proposed_by["margin"]}
 
 
 def saved_base(spec, archive, folder, bundle_hash, device):
@@ -59,6 +67,8 @@ def saved_base(spec, archive, folder, bundle_hash, device):
             or previous["device"] != device or bundle_hash != source["reference"]["manifest_sha256"]
             or any(spec[key] != source[key] for key in fields)
             or spec.get("paired_classification_trace") != source.get("paired_classification_trace")
+            or spec.get("proposal_selection") != source.get("proposal_selection")
+            or spec.get("proposal_session") != source.get("proposal_session")
             or any(spec["implementations"][name] != source["implementations"][name] for name in sources)):
         raise ValueError("Previous base score scope, model or representation changed")
     descriptor = previous["diagnostics"]
@@ -81,21 +91,27 @@ def main():
     folder = args.spec.parent
     archive = read_json(folder / "progress.json")
     report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
-    source = archive["rounds"][spec["proposal_round"] - 1]
+    proposal_session = identifier(spec.get("proposal_session", spec["session"]))
+    proposal_archive = archive
+    if proposal_session != spec["session"]:
+        proposal_archive = read_json(TASK / "experiments/evaluations" / f"{proposal_session}.json")
+        if proposal_archive["status"] != "completed" or not spec.get("paired_classification_trace"):
+            raise ValueError("An earlier session must supply a completed paired comparison")
+    source = proposal_archive["rounds"][spec["proposal_round"] - 1]
     trace = (ROOT / source["diagnostics"]["path"]).resolve()
     if (not source.get("teacher_review") or source["status"] != "measured"
-            or source["reference"] != spec["reference"] or not trace.is_relative_to(folder.resolve())
+            or source["reference"] != spec["reference"] or not trace.is_relative_to(ROOT / ".artifacts" / proposal_session)
             or digest(trace) != source["diagnostics"]["sha256"]):
         raise ValueError("Archived proposals differ from the reviewed replay")
     proposal_rows = read_jsonl(trace)
     if spec.get("paired_classification_trace"):
-        original = read_json(TASK / "experiments/configs" /
-                             f"{identifier(spec['session'])}-{spec['proposal_round']:02}.json")
-        if original["panels"] != spec["panels"] or original["sample_seed"] != spec["panel_seed"]:
+        original = read_json(TASK / "experiments/configs" / f"{proposal_session}-{spec['proposal_round']:02}.json")
+        if (original["panels"] != spec["panels"] or original["sample_seed"] != spec["panel_seed"]
+                or original["models"] != spec["models"] or original["catalog_version"] != spec["catalog_version"]):
             raise ValueError("Proposal review requires the original article panel definitions and seed")
         if len(proposal_rows) != 2 * sum(panel["count"] for panel in spec["panels"].values()):
             raise ValueError("The archived paired proposal population is incomplete")
-        proposal_rows = classified_alternatives(proposal_rows)
+        proposal_rows = classified_alternatives(proposal_rows, spec.get("proposal_selection", "learned_on_review"))
     proposals = defaultdict(list)
     for row in proposal_rows:
         proposals[row["suite"]].append(row)

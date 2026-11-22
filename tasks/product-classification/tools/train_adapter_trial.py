@@ -70,6 +70,8 @@ def main():
                 result["training_progress"]["order_consistency"] = stats["order_consistency"]
             if stats.get("matched_entailment"):
                 result["training_progress"]["matched_entailment"] = stats["matched_entailment"]
+            if stats.get("query_scope"):
+                result["training_progress"]["query_scope"] = stats["query_scope"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -89,6 +91,10 @@ def main():
     ]
     if objective == "sold_item_query":
         command.extend(("--natural-every", str(controls.get("natural_every", 2))))
+        if scope_every := controls.get("authored_scope_every"):
+            bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+            command.extend(("--authored-scope-every", str(scope_every), "--bundle", str(bundle),
+                            "--bundle-sha256", spec["reference"]["manifest_sha256"]))
     elif objective == "candidate_entailment":
         bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
         command.extend(("--objective", objective, "--bundle", str(bundle),

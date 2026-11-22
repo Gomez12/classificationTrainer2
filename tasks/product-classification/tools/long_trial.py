@@ -400,6 +400,12 @@ def page(report, session, active=None):
                 ("Matched support and rejection updates", values["targets"].get("matched_updates", 0)),
                 ("Missing-evidence updates", values["targets"].get("review_updates", 0)),
             ))
+        if scoped := values.get("query_scope"):
+            training_rows.extend((
+                ("Independent query groups used", scoped["groups_seen"]),
+                ("Updates on distinctions between identically named classes", values["targets"].get("authored_scope", 0)),
+                ("Updates on missing item or variant evidence", values["targets"].get("unidentified", 0)),
+            ))
         sections.append(("Weight training", table(("Measure", "Result"), training_rows)
                         + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
     checkpoints = next((item for item in reversed(rounds) if item.get("checkpoint_scores")), None)
