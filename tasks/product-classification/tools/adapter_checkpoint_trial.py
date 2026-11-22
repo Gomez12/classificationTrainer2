@@ -40,9 +40,12 @@ def matched_recipes(spec, session):
     by_margin = spec.get("compare_target_gap", False)
     by_geometry = spec.get("compare_lora_geometry", False)
     by_withholding = spec.get("compare_distinct_withholding", False)
-    if sum((by_rate, by_margin, by_geometry, by_withholding)) > 1:
+    by_roles = spec.get("compare_role_curriculum", False)
+    if sum((by_rate, by_margin, by_geometry, by_withholding, by_roles)) > 1:
         raise ValueError("Isolate one training recipe change in a comparison")
-    if by_geometry:
+    if by_roles:
+        variants = ("original_recipe", "role_recipe")
+    elif by_geometry:
         variants = ("original_recipe", "wider_recipe")
     elif by_margin:
         variants = ("original_recipe", "margin_recipe")
@@ -56,14 +59,27 @@ def matched_recipes(spec, session):
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate or by_margin or by_geometry or by_withholding:
+    if by_rate or by_margin or by_geometry or by_withholding or by_roles:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
             settings.append(read_json(config)["training"])
         lower, higher = settings
-        if len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
+        if not by_roles and len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
             raise ValueError("The training recipe comparison requires one audited dataset")
+        if by_roles:
+            shaped = TASK / "datasets/syntheticdata" / f"{identifier(Path(higher['dataset']).stem)}.jsonl"
+            provenance = read_json(shaped.with_suffix(".manifest.json"))
+            changed = {"dataset", "sha256", "steps", "role_contrast"}
+            if (lower.get("role_contrast") or not higher.get("role_contrast")
+                    or lower["sha256"] == higher["sha256"] or digest(shaped) != higher["sha256"]
+                    or provenance["sha256"] != higher["sha256"]
+                    or provenance["base_corpus"]["sha256"] != lower["sha256"]
+                    or any(settings[name]["sha256"] != checkpoints[arm]["dataset_sha256"]
+                           for name, arm in enumerate(variants))
+                    or {k: value for k, value in lower.items() if k not in changed}
+                    != {k: value for k, value in higher.items() if k not in changed}):
+                raise ValueError("Compare the trained role curriculum to its audited parent and matching base recipe")
         if by_rate and (lower["learning_rate"] >= higher["learning_rate"]
                         or {**lower, "learning_rate": higher["learning_rate"]} != higher):
             raise ValueError("The learning-rate comparison requires otherwise identical training recipes")

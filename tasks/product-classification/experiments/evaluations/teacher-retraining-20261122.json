@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher retained real role weights and selected a matched held-out contrast evaluation",
-  "updated_at": "2026-11-22T07:35:57.845736+00:00",
+  "phase": "Teacher measured stronger conditional role selection and chose end-to-end transfer testing",
+  "updated_at": "2026-11-22T07:41:54.204444+00:00",
   "rounds": [
     {
       "round": 1,
@@ -8346,6 +8346,101 @@
           "Both snapshots have finite nonzero weight deltas and checksum-verified fit state. The planned upper target was 270, and this bounded run ended safely at 192."
         ],
         "next_experiment": "Score the unchanged 70 fully independent development articles with both role targets supplied. Freeze seed and options, reuse only exact matching scores for run 37 reference and v8-150, and generate actual new scores for both v9 checkpoints."
+      }
+    },
+    {
+      "round": 40,
+      "hypothesis": "Genuinely fitted role-contrast checkpoints improve both opposing decisions and appropriate review on unseen paired product evidence.",
+      "status": "measured",
+      "started_at": "2026-11-22T07:36:00.810763+00:00",
+      "metrics": {},
+      "role_contrast_scores": {
+        "reference": {
+          "replayed": 70,
+          "exact": 10,
+          "wrong_eligible": 50,
+          "role_margin_positive": 33,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 0,
+          "both_roles_preferred": 3
+        },
+        "choice_v8_150": {
+          "replayed": 70,
+          "exact": 23,
+          "wrong_eligible": 37,
+          "role_margin_positive": 33,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 2,
+          "both_roles_preferred": 4
+        },
+        "role_v9_150": {
+          "calls": 70,
+          "exact": 26,
+          "wrong_eligible": 34,
+          "role_margin_positive": 36,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 3,
+          "both_roles_preferred": 6
+        },
+        "role_v9_192": {
+          "calls": 70,
+          "exact": 26,
+          "wrong_eligible": 34,
+          "role_margin_positive": 36,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 2,
+          "both_roles_preferred": 6
+        }
+      },
+      "phase": "Saved the shared-option role evidence results",
+      "updated_at": "2026-11-22T07:40:29.602537+00:00",
+      "peak_process_rss_bytes": 2028109824,
+      "device": "mps",
+      "role_contrast_dataset": {
+        "id": "catalog-article-role-v2-development",
+        "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+        "records": 70
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T07:40:29.602475+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "role-v9-held-out-role-checkpoints",
+        "changes": "Compare early and final role training with the fingerprint-matched v8 and original starting-model scores."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 269.758,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-40.jsonl",
+        "sha256": "31d8f81a7587bcc2c840c5d742a4c7478850c53765ccc0d5080b8301e08bec70"
+      },
+      "decision": "Check the v9 step 150 weights across the ordinary end-to-end development panels.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T07:41:54.204046+00:00",
+        "assessment": "Run 40 measured 70 matches in 269.758 seconds (15.6 paired articles/min), reusing 140 audited scores and producing 140 new inferences. No new evaluated groups or families. Both v9 checkpoints achieve 26/60 raw exact vs v8 23/60, prefer both correct roles in 6/30 vs 4/30, and reach 36/60 positive opposing margins vs 33/60. Step 150 selects both exact in 3/30 groups vs 2/30 at step 192 and prior v8. Step 150 gains five exact and loses two. All model paths still issue labels on each of the ten insufficient controls; only the diagnostic has both true roles explicitly presented.",
+        "examples": [
+          "English description case 0016 now follows the delivered item in catalog family 16219/17141/17146. The other side instead selects the contextual class in 16219/17141/179454.",
+          "Dutch title case 0027 recovers the 311525 variant only at step 150. Both v9 checkpoints lose the previous exact case 0022.",
+          "Dutch description variant 0058 changes to the correct supplied article in family 6952/7234/7333. Two of ten review controls change the unsupported selected path, with zero requests for review."
+        ],
+        "next_experiment": "Run 175 matched articles through the deployed candidate selection and validation policy. Compare both fitted checkpoints at exactly 150 updates. Reuse only the fully measured v8 arm and independently score the original model and v9."
       }
     }
   ],
