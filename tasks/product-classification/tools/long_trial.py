@@ -401,6 +401,14 @@ def page(report, session, active=None):
               scores.get("calls", 0), scores.get("replayed", 0)) for arm, scores in role_contrast.items()],
         ) + "<p>These Golden Synthetic development cases share an audited shortlist containing both labeled roles. "
             "This experiment measures semantic discrimination with those options supplied.</p>"))
+    catalog_discovery = next((item for item in reversed(rounds) if item.get("catalog_label_retrieval")), None)
+    if catalog_discovery:
+        sections.append(("Official catalog option discovery", table(
+            ("Model", "Articles", "Exact options from model", "Original shortlist", "With model suggestion", "Control suggestions"),
+            [(arm.replace("_", " "), scores["records"], f"{scores['generated_exact']} / {scores['eligible']}",
+              f"{scores['reference_at_8']} / {scores['eligible']}", f"{scores['merged_at_8']} / {scores['eligible']}",
+              scores["control_suggestion"]) for arm, scores in catalog_discovery["catalog_label_retrieval"].items()],
+        ) + "<p>These counts measure available catalog options before classification.</p>"))
     decision_gaps = next((item["decision_gaps"] for item in reversed(rounds) if item.get("decision_gaps")), None)
     if decision_gaps:
         sections.append(("Where eligible classifications diverged", table(

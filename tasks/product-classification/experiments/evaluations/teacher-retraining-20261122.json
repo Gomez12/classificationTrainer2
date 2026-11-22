@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher retained the verified current phrase weights and selected a three-arm candidate comparison",
-  "updated_at": "2026-11-22T09:26:54.747961+00:00",
+  "phase": "Teacher confirmed equivalent synthetic recall and selected the challenging independent French source",
+  "updated_at": "2026-11-22T09:31:09.678265+00:00",
   "rounds": [
     {
       "round": 1,
@@ -11189,6 +11189,86 @@
           "The final update loss was 0.309 on one training example. The independent lexical-candidate results determine usefulness."
         ],
         "next_experiment": "Compare both genuine 288-update models and their unchanged starting point with the exact same constrained catalog generation and novel synthetic group panel. Count recovered true options, displaced baseline options and suggestions for insufficient controls."
+      }
+    },
+    {
+      "round": 52,
+      "hypothesis": "The v9-based phrase model improves exact option availability relative to the earlier fit at identical update count.",
+      "status": "measured",
+      "started_at": "2026-11-22T09:26:57.940121+00:00",
+      "metrics": {},
+      "catalog_label_retrieval": {
+        "reference": {
+          "records": 30,
+          "eligible": 24,
+          "reference_at_8": 6,
+          "generated_exact": 0,
+          "merged_at_8": 6,
+          "controls": 6,
+          "unresolved": 0,
+          "control_suggestion": 4,
+          "nonempty": 27
+        },
+        "earlier_fit": {
+          "records": 30,
+          "eligible": 24,
+          "reference_at_8": 6,
+          "generated_exact": 3,
+          "merged_at_8": 8,
+          "controls": 6,
+          "unresolved": 0,
+          "control_suggestion": 4,
+          "nonempty": 26
+        },
+        "current_fit": {
+          "records": 30,
+          "eligible": 24,
+          "reference_at_8": 6,
+          "generated_exact": 3,
+          "merged_at_8": 8,
+          "controls": 6,
+          "unresolved": 0,
+          "control_suggestion": 2,
+          "nonempty": 25
+        }
+      },
+      "phase": "Saved matched official-label retrieval results",
+      "updated_at": "2026-11-22T09:30:23.058979+00:00",
+      "peak_process_rss_bytes": 2266038272,
+      "device": "mps",
+      "official_label_sequences": 23781,
+      "omitted_catalog_leaves": 3,
+      "excluded_groups": 0,
+      "excluded_records": 0,
+      "comparable_records": 30,
+      "finished_at": "2026-11-22T09:30:23.058928+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-official-catalog-label-discovery",
+        "changes": "Compare independently learned catalog phrase weights on identical synthetic selection."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 207.307,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-52.jsonl",
+        "sha256": "c60a16bbd57a860b19615e53f8b59a0e356b02117c2dddc37bdf9d385b623f9a"
+      },
+      "decision": "Measure learned official-label suggestions on the French native source where the strongest ordinary adapter regressed.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:31:09.677963+00:00",
+        "assessment": "Run 52 completed 30 matched synthetic development cases in 207.307 seconds (8.7 paired/min) and 90 actual generation calls. No new groups or families. Baseline raw shortlist offers 6/24 exact. Both old and new 288-update query weights directly suggest 3/24 and add the identical two missing exact leaves, taking the combined shortlist to 8/24 without observed exact displacement. Unadapted constrained generation adds none. New weights reduce candidate suggestions on insufficient controls from four to two of six. This is candidate discovery only. The next run separates overlapping train families before testing the hardest actual source cohort.",
+        "examples": [
+          "The earlier and current adapters both recover new synthetic groups 017 and 028, with paths 20323/20659/277209/277211 and 6129/6169/6170/6171.",
+          "On synthetic group 018 the expected path was already offered. The newer training introduces no new exact option elsewhere.",
+          "Insufficient articles remain separate controls. The true category is not taken from supplied classification fields."
+        ],
+        "next_experiment": "Measure the same old/new model pair and their original starting point on 95 frozen provisional French records, excluding complete source groups with training overlap. Report exact offered options, abstention controls, and excluded groups."
       }
     }
   ],
