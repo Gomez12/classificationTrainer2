@@ -567,3 +567,7 @@ The initial product-classification MVP is considered functionally complete when:
 When verified evaluation data are insufficient, clearly state that classification accuracy is not yet established.
 
 When training or integration is technically blocked, record the exact limitation and mark the affected criterion incomplete rather than falsely reporting success.
+
+# Notes
+Please do note that the processing of input files is a perfectly mostly deterministic task, handling zip-files and xlsx files etc is a perfectly deterministic task.
+But the classification task is because of its size and width and breadth probably mostly a thing that should be handled by training the model, as in the end we are talking about millions of products over a lot of classifications

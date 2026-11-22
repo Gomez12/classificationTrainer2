@@ -381,6 +381,16 @@ def page(report, session, active=None):
             ("Panel", "Model", "Matched records", "Exact / eligible", "Wrong eligible labels",
              "Appropriate abstention", "New inferences", "Reused predictions"), rows,
         ) + "<p>Unresolved native records contribute to throughput but are excluded from correctness measures.</p>"))
+    role_contrast = next((item["role_contrast_scores"] for item in reversed(rounds)
+                          if item.get("role_contrast_scores")), None)
+    if role_contrast:
+        sections.append(("Product-role contrast", table(
+            ("Model", "Groups", "Both roles preferred", "Both exactly selected", "Appropriate review", "Model calls"),
+            [(arm.replace("_", " "), scores.get("groups", 0), scores.get("both_roles_preferred", 0),
+              scores.get("both_exact", 0), f"{scores.get('controls_reviewed', 0)} / {scores.get('controls', 0)}",
+              scores.get("calls", 0)) for arm, scores in role_contrast.items()],
+        ) + "<p>These Golden Synthetic development cases share an audited shortlist containing both labeled roles. "
+            "This experiment measures semantic discrimination with those options supplied.</p>"))
     decision_gaps = next((item["decision_gaps"] for item in reversed(rounds) if item.get("decision_gaps")), None)
     if decision_gaps:
         sections.append(("Where eligible classifications diverged", table(

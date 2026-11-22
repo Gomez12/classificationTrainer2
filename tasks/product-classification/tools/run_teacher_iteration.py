@@ -19,6 +19,28 @@ def review_interval(prepared):
     return authorized
 
 
+def verified_frozen_inputs(prepared, revision, session_id, round_number):
+    checksums = dict(prepared["frozen_inputs"])
+    if revision is None:
+        return checksums
+    filename = f"{session_id}-task-definition-revision.json"
+    receipt = TASK / "experiments/sessions" / filename
+    if digest(receipt) != revision["sha256"]:
+        raise ValueError("The reviewed task definition change receipt differs")
+    accepted = read_json(receipt)
+    name = (TASK / "TASK_SPEC.md").relative_to(ROOT).as_posix()
+    if (accepted["session"] != session_id or accepted["effective_from_round"] > round_number
+            or accepted["previous_sha256"] != checksums[name] or accepted["version"] != revision["version"]
+            or accepted["previous_results_comparable"] is not True):
+        raise ValueError("The reviewed task definition change does not apply to this comparison")
+    for label in ("previous", "current"):
+        versioned_copy = receipt.parent / f"{session_id}-task-definition-{label}.md"
+        if digest(versioned_copy) != accepted[f"{label}_sha256"]:
+            raise ValueError(f"The archived {label} task definition differs")
+    checksums[name] = accepted["current_sha256"]
+    return checksums
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("configuration", type=Path)
@@ -47,7 +69,11 @@ def main():
     available = (session_end - datetime.now(timezone.utc)).total_seconds()
     if available < run_limit + 5:
         raise TimeoutError("The requested interval exceeds the remaining session time")
-    for name, checksum in prepared["frozen_inputs"].items():
+    state = read_json(TASK / "TASK_STATE.json")
+    definition = state.get("active_session", {}).get("task_definition_revision")
+    if config.get("task_definition_revision") != definition:
+        raise ValueError("Record the reviewed task definition before dispatching the experiment")
+    for name, checksum in verified_frozen_inputs(prepared, definition, session_id, index).items():
         if digest(ROOT / name) != checksum:
             raise ValueError(f"Frozen comparison input changed: {name}")
 
@@ -86,7 +112,7 @@ def main():
                       "material_catalog_inventory_trial.py", "hierarchy_error_trial.py", "family_choice_trial.py",
                       "powered_tool_source_trial.py", "model_startup_trial.py", "role_confirmation_trial.py",
                       "catalog_evidence_gap_trial.py", "margin_transfer_trial.py", "catalog_branch_trial.py",
-                      "model_artifact_trial.py"}:
+                      "model_artifact_trial.py", "role_contrast_audit_trial.py", "role_contrast_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
