@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from framework.methodology.state import read_json
 from framework.reporting.html import bullets, chart, render, table
 from dashboard import (benchmark, breadth_evidence, matched_native_evidence, render_index, reviewed_runs,
-                       scroll_table, standalone_coverage_table, supplier_evidence)
+                       scroll_table, standalone_coverage_table, supplier_evidence, trained_model_comparison)
 
 
 OUTPUT = TASK / "deliverables/CurrentState"
@@ -179,6 +179,9 @@ def report(session_id=None):
                 heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
                 layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
                 comparison = historic
+        if retraining := state.get("latest_retraining_native_comparison"):
+            overview.append(("retraining-native", "Retraining on the same DirtyInput benchmark",
+                             trained_model_comparison(read_json(TASK / retraining))))
         if targeted := metadata.get("targeted_native_comparison"):
             comparison = read_json(TASK / targeted)
             scope = "<p class='scope'>This separate sample concentrates on recent Makita legacy cases.</p>"

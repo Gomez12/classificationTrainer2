@@ -508,6 +508,23 @@ def matched_native_evidence(comparison):
     )
 
 
+def trained_model_comparison(receipt):
+    names = {"reference": "Recommended LFM3", "v8_step354": "LoRA v8 · 354 updates",
+             "v9_step384": "Role-contrast LoRA v9 · 384 updates"}
+    rows = []
+    for key, scores in receipt["totals"].items():
+        eligible = scores["eligible"]
+        rows.append((names.get(key, key), f"{scores['exact']} / {eligible} · {scores['exact'] / eligible:.1%}",
+                     f"{scores['wrong']} / {eligible}",
+                     f"{scores['appropriate_reviews']} / {scores['review_controls']}",
+                     f"{scores['unresolved_issued']} / {scores['unresolved']}"))
+    return (
+        scroll_table(("Model", "Exact level-4", "Incorrect labels", "Appropriate review", "Unresolved with a label"), rows)
+        + f"<p class='scope'>{len(receipt['panels'])} DirtyInput sources with matched provisional Teacher references. "
+        + escape(receipt["decision"]) + "</p>"
+    )
+
+
 def profiled_supplier_inputs(profile, runs, fingerprints=None):
     rows = []
     articles = 0

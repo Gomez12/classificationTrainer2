@@ -66,6 +66,8 @@ def main():
                 result["training_progress"]["branch_targets"] = stats["branch_targets"]
             if stats.get("role_contrast"):
                 result["training_progress"]["role_contrast"] = stats["role_contrast"]
+            if stats.get("order_consistency"):
+                result["training_progress"]["order_consistency"] = stats["order_consistency"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -147,6 +149,11 @@ def main():
             raise ValueError("Role contrast fitting requires supervised choices and all three controls")
         command.extend(("--role-weight", str(role["weight"]), "--role-gap", str(role["gap"]),
                         "--role-every", str(role["every"])))
+    if order := controls.get("order_consistency"):
+        if objective != "candidate_choice" or set(order) != {"weight", "every"}:
+            raise ValueError("Option order consistency requires the supervised choice recipe")
+        command.extend(("--order-consistency-weight", str(order["weight"]),
+                        "--order-consistency-every", str(order["every"])))
     if geometry := controls.get("lora_geometry"):
         if (objective != "candidate_choice" or controls.get("resume")
                 or not {"rank", "attention_layers"} <= geometry.keys()

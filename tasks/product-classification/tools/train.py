@@ -95,7 +95,8 @@ def withhold_verified_choice(candidates, expected, catalog, width):
 
 
 def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
-                    require_supported=False, withhold_expected=False, preserve_original=False, prepare_pair=False):
+                    require_supported=False, withhold_expected=False, preserve_original=False, prepare_pair=False,
+                    reverse_order=False):
     search = deployment_search or classifier.search
     expected = row["expected"]
     width = classifier.config["hybrid_limit"] if deployment_search else 8
@@ -143,6 +144,8 @@ def ranking_example(classifier, product, row, deployment_search, rng, render_mes
             paths = model_paths.copy()
             paths[model_paths.index(expected)] = alternate[-1][0]
             paired = render_messages(classifier.instructions, product.evidence, classifier.catalog, paths)
+    if reverse_order and len(model_paths) > 1:
+        paired = render_messages(classifier.instructions, product.evidence, classifier.catalog, model_paths[::-1])
     return (conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct),
             adjustments, purpose, paired)
 
@@ -224,6 +227,8 @@ def main():
     parser.add_argument("--role-every", type=int, default=0)
     parser.add_argument("--role-weight", type=float, default=0.5)
     parser.add_argument("--role-gap", type=float, default=1.25)
+    parser.add_argument("--order-consistency-weight", type=float, default=0.0)
+    parser.add_argument("--order-consistency-every", type=int, default=2)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -250,6 +255,12 @@ def main():
                 or not isfinite(args.role_gap) or args.role_gap <= 0):
             parser.error("Role reversal needs an audited sealed choice recipe and finite training controls")
         role_controls = {"every": args.role_every, "weight": args.role_weight, "gap": args.role_gap}
+    order_fit = args.order_consistency_weight > 0
+    if (not isfinite(args.order_consistency_weight) or args.order_consistency_weight < 0
+            or args.order_consistency_every < 1
+            or order_fit and (args.deployment_search != "sealed_machine" or binary or branch or counterfactual
+                             or role_controls or args.withhold_expected_every or args.target_gap_weight)):
+        parser.error("Option order consistency requires its own audited sealed choice training recipe")
     gap_controls = (args.target_gap_weight, args.positive_target_gap, args.abstain_target_gap)
     if (not all(map(isfinite, gap_controls)) or args.target_gap_weight < 0
             or min(args.positive_target_gap, args.abstain_target_gap) <= 0
@@ -353,6 +364,9 @@ def main():
         }
     if role_controls:
         fit_recipe["role_contrast"] = role_controls
+    if order_fit:
+        fit_recipe["order_consistency"] = {"weight": args.order_consistency_weight,
+                                           "every": args.order_consistency_every}
     if args.restore_fit_state:
         restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
                           args.training_offset)
@@ -427,6 +441,7 @@ def main():
                 require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"},
                 withhold_expected=withheld, preserve_original=args.withhold_distinct,
                 prepare_pair=counterfactual and stratum_index % args.counterfactual_every == 0,
+                reverse_order=order_fit and stratum_index % args.order_consistency_every == 0,
             )
         if row is not None:
             targets[purpose] += 1
@@ -450,11 +465,21 @@ def main():
             loss = torch.nn.functional.cross_entropy(weights, target)
         if paired is not None:
             alternative = choice_scores(paired, candidate_tokens)
-            true_gap = raw[0, index] - raw[0, -1]
-            false_gap = alternative[0, :-1].max() - alternative[0, -1]
-            delta = true_gap - false_gap
-            loss = loss + args.counterfactual_weight * torch.relu(args.counterfactual_gap - delta)
-            targets["counterfactual_pairs"] += 1
+            if order_fit:
+                aligned = torch.cat((alternative[:, :-1].flip(-1), alternative[:, -1:]), dim=-1)
+                relative_raw = raw[:, :-1] - raw[:, -1:]
+                relative_aligned = aligned[:, :-1] - aligned[:, -1:]
+                consistency = torch.nn.functional.smooth_l1_loss(relative_raw, relative_aligned)
+                reverse_weights = aligned + (weights - raw)
+                reverse_loss = torch.nn.functional.cross_entropy(reverse_weights, target)
+                loss = (loss + reverse_loss) / 2 + args.order_consistency_weight * consistency
+                targets["order_pairs"] += 1
+            else:
+                true_gap = raw[0, index] - raw[0, -1]
+                false_gap = alternative[0, :-1].max() - alternative[0, -1]
+                delta = true_gap - false_gap
+                loss = loss + args.counterfactual_weight * torch.relu(args.counterfactual_gap - delta)
+                targets["counterfactual_pairs"] += 1
         if args.target_gap_weight:
             opposing = torch.cat((weights[0, :index], weights[0, index + 1:]))
             gap = weights[0, index] - opposing.max()
@@ -465,7 +490,10 @@ def main():
         optimizer.step()
         event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
         if paired is not None:
-            event["counterfactual_delta"] = float(delta.detach())
+            if order_fit:
+                event["option_order_loss"] = float(consistency.detach())
+            else:
+                event["counterfactual_delta"] = float(delta.detach())
         if role_group:
             event["role_margins"] = role_margins
         if args.withhold_expected_every:
@@ -494,6 +522,7 @@ def main():
             **({"counterfactual": fit_recipe["counterfactual"]} if counterfactual else {}),
             **({"role_contrast": {**role_controls, "observed_groups": len(paired_role_groups)}}
                if role_controls else {}),
+            **({"order_consistency": fit_recipe["order_consistency"]} if order_fit else {}),
         })
         print(event, flush=True)
 

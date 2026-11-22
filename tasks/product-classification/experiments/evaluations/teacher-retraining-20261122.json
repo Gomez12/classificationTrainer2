@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher observed additional wrong French outcomes and selected the remaining fixed native comparison",
-  "updated_at": "2026-11-22T08:31:13.011108+00:00",
+  "phase": "Teacher recorded the full nine-source regression and selected explicit score order-consistency training",
+  "updated_at": "2026-11-22T08:39:36.756650+00:00",
   "rounds": [
     {
       "round": 1,
@@ -9912,6 +9912,365 @@
           "English matched results preserve 5 exact in 15, 5 wrong and both review controls."
         ],
         "next_experiment": "Freshly compare .44 with the same v9-384 checkpoint across the other seven frozen source panels. Reconcile both sections with the original 55/173 baseline and compute correctness, wrong labels and review outcomes for all sources."
+      }
+    },
+    {
+      "round": 46,
+      "hypothesis": "Improvement on other fixed supplier sources is sufficient to offset the regression seen on the dominant French benchmark.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:31:16.029683+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6143128329422325,
+          "semantic_inferences": 101
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.6417110827751458,
+          "semantic_inferences": 101
+        }
+      },
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12,
+          "groups": 32,
+          "families": 21,
+          "branches": 6
+        },
+        "fasteners_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+          "label": "Dutch fastener and general trade XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 16,
+          "families": 12,
+          "branches": 8
+        },
+        "maintenance_native": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+          "label": "Grouped maintenance export census",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 5,
+          "branches": 1
+        },
+        "bar_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "78bb2404006bb11bdded40fb660fb0116bb9c901a409824c369dd21dfee1099d",
+          "label": "Ordinary Bär supplier TSV",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 11,
+          "branches": 5
+        },
+        "makita_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43",
+          "label": "Legacy Makita WebshopXML",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 3,
+          "branches": 2
+        },
+        "workwear_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+          "label": "Mascot workwear XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 16,
+          "families": 9,
+          "branches": 1
+        },
+        "denim_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "85db8ccf5cbcde1863c5c264a51efb68e0fe255864bef5d270af3dd263ab4d9b",
+          "label": "247jeans XLSX",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 12,
+          "families": 1,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-22T08:37:41.668326+00:00",
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 12,
+            "eligible": 23,
+            "eligible_classified": 12,
+            "correct": 5,
+            "shortlist_hits": 14,
+            "level1_correct": 8,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "classified": 12,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.21739130434782608
+          }
+        },
+        "fasteners_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 3,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "needs_review": 7,
+            "group_weighted_exact": 0.25
+          }
+        },
+        "maintenance_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 11,
+            "eligible": 12,
+            "eligible_classified": 11,
+            "correct": 11,
+            "shortlist_hits": 11,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 11,
+            "needs_review": 1,
+            "group_weighted_exact": 0.9090909090909091
+          }
+        },
+        "bar_native": {
+          "reference": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          },
+          "challenger": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          }
+        },
+        "makita_native": {
+          "reference": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 11,
+            "needs_review": 9,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7,
+            "classified": 2,
+            "group_weighted_exact": 0.0
+          }
+        },
+        "workwear_native": {
+          "reference": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          },
+          "challenger": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          }
+        },
+        "denim_native": {
+          "reference": {
+            "cases": 12,
+            "needs_review": 3,
+            "eligible": 12,
+            "eligible_classified": 9,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 9,
+            "classified": 9,
+            "group_weighted_exact": 0.6666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 11,
+            "eligible": 12,
+            "eligible_classified": 11,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 9,
+            "needs_review": 1,
+            "group_weighted_exact": 0.6666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2323693568,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-42/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "b8f377423e9b5fb828b7b4e03312c326ba75990aa51a5d1bc2121cf0c64d23c0",
+          "training-state.pt": "e0839c1048b61e4d0597bf6ec01e40a020fbbbec658bf91a5fa8278d2848ba82"
+        },
+        "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "steps": 192
+      },
+      "shared_prefix_cache": false,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T08:37:41.668312+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-step384-fixed-benchmark-part-b",
+        "changes": "New complete standalone outcomes on the original seven remaining native source panels."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 386.959,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-46.jsonl",
+        "sha256": "ab42db876fb4e3eb7c78438609bbd0cab42c0e917720f70025246ca65d62f78b"
+      },
+      "decision": "Keep the .44 recommendation and train a different learned objective explicitly reducing candidate order sensitivity.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:39:36.756317+00:00",
+        "assessment": "Run 46 completed the remaining 133 matched native records in 386.959s (20.62 articles/min), 202 fresh calls and no new families or product groups. This adds 87 eligible references in 83 groups and 61 within-panel families. Reference/continued exact 39/42, wrong 12/17, and proper review 9/8. Combined 264 records and 173 provisional labels yield 55 of 173 (31.8%) reference, 57 (32.9%) earlier v8 and 58 (33.5%) v9-384. Reference outcomes reproduce exactly across both fixed-scope reevaluations. V9 adds three correct and no exact losses but 13 net wrong and one lost review. The true leaf was offered on 106 of 173 for all, and wrong outcomes with missing exact leaves increase 22 to 33. No promotion. Earlier order tests in this repository found 157 of 170 raw winners changed under reversed options, while averaging did not help. The Teacher chose to modify learned scoring rather than average duplicate responses at inference.",
+        "examples": [
+          "New exact cases are Dutch row 1163566, fasteners article 31400 and maintenance article 11. The v8 fit did not add the fasteners case.",
+          "Some high-margin French incorrect labels are issued despite the correct choice being unavailable. The missing retrieval option dominates much of the remaining burden.",
+          "Makita 53443 is still an incorrectly issued genuine insufficient case after adaptation. Functionally valid output alone does not resolve this."
+        ],
+        "next_experiment": "Use the original pinned post-trained LFM3, the audited v8 data and the same sampling seed. Train paired forward and reversed option order at every second eligible stratum position. Average supervised loss for both orderings and penalty on mapped margins. Preserve one-inference output use and archive the actual checkpoints."
       }
     }
   ],
