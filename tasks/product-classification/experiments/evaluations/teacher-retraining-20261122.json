@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher recorded the full nine-source regression and selected explicit score order-consistency training",
-  "updated_at": "2026-11-22T08:39:36.756650+00:00",
+  "phase": "Teacher verified the order-consistent checkpoints and selected held-out score-stability measurement",
+  "updated_at": "2026-11-22T08:53:45.966838+00:00",
   "rounds": [
     {
       "round": 1,
@@ -10271,6 +10271,80 @@
           "Makita 53443 is still an incorrectly issued genuine insufficient case after adaptation. Functionally valid output alone does not resolve this."
         ],
         "next_experiment": "Use the original pinned post-trained LFM3, the audited v8 data and the same sampling seed. Train paired forward and reversed option order at every second eligible stratum position. Average supervised loss for both orderings and penalty on mapped margins. Preserve one-inference output use and archive the actual checkpoints."
+      }
+    },
+    {
+      "round": 47,
+      "hypothesis": "Explicit agreement training across candidate order reduces reliance on position and improves small-model choices on unchanged offered catalog labels.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:39:39.948189+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T08:52:45.984478+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 270,
+        "completed": 270,
+        "first_loss": 6.335830211639404,
+        "last_loss": 3.3512563705444336,
+        "records": 906,
+        "parameters": 53248,
+        "targets": {
+          "supported": 241,
+          "authored": 90,
+          "order_pairs": 135,
+          "insufficient": 29
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained",
+        "order_consistency": {
+          "weight": 0.45,
+          "every": 2
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-47/step-270",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "239a45cbbedca2cf3f5a69991f472d39d34d0c626e48db4a91716b84d2a28c5d",
+          "training-state.pt": "d0e28ef8b11df9ba5c498af24bc71569460434b97fc82fc51f483bbf624bf7b2"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 270
+      },
+      "finished_at": "2026-11-22T08:52:45.984420+00:00",
+      "peak_process_rss_bytes": 2323791872,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v8-order-consistency-weights",
+        "changes": "Supervise the same products in both choice orders and penalize mapped score differences relative to review."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 786.259,
+      "journal_status": "completed",
+      "decision": "Evaluate held-out option-order dependence before deciding about normal production comparisons.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:53:45.966513+00:00",
+        "assessment": "Run 47 completed 270 genuine small-model updates in 786.259s (20.6 per minute) with 53,248 learned parameters, 2.324GB peak RSS, 241 supported and 29 insufficient examples, including 90 authored records. Exactly 135 updates used the same inputs with reversed options. No new evaluation groups, families or paired inferences. The mean training consistency loss falls from 0.5374 in the first 16 contrasts to 0.1797 in the last 16, while cases change. The result warrants direct validation on the unseen French and family-disjoint synthetic scopes rather than selecting on training loss.",
+        "examples": [
+          "The order consistency losses at optimizer steps 2, 150 and 270 were 0.6674, 0.2971 and 0.2326 on separate training inputs.",
+          "The audit preserves the reason for review and test paths are kept fixed between both prompt orders.",
+          "Step150 and 270 checkpoint weights and AdamW state were retained and verified."
+        ],
+        "next_experiment": "Score the French and independent novel synthetic panel through the same ordered candidates on both models. Record the raw winning catalog option on original and reverse order, and report averages only as diagnostic outputs."
       }
     }
   ],
