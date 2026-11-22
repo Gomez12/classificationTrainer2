@@ -342,7 +342,9 @@
     "experiments/artifacts/lora-v7-distinct-missing-option-step-150/manifest.json",
     "experiments/artifacts/lora-v7-distinct-missing-option-step-450/manifest.json",
     "experiments/artifacts/lora-v7-moderate-missing-option-step-150/manifest.json",
-    "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json"
+    "experiments/artifacts/lora-v7-moderate-missing-option-step-450/manifest.json",
+    "experiments/artifacts/lora-v7-catalog-branch-step-150/manifest.json",
+    "experiments/artifacts/lora-v7-catalog-branch-step-385/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2461,7 +2463,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 17
+    "reviewed_runs": 20
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
@@ -2480,5 +2482,18 @@
       "teacher-retraining-20261122-09",
       "teacher-retraining-20261122-10"
     ]
+  },
+  "latest_branch_training": {
+    "session": "teacher-retraining-20261122",
+    "run": 20,
+    "status": "bounded_partial",
+    "steps": 385,
+    "device": "mps",
+    "checkpoints": {
+      "experiments/artifacts/lora-v7-catalog-branch-step-150/manifest.json": "e6a3c1a12785bc444cbcc314b3f1bc7d4123e67212e3f92a7c0874cfc8d78461",
+      "experiments/artifacts/lora-v7-catalog-branch-step-385/manifest.json": "3936ad87daa0f32c0fd366fbe956bb892392d8225947361d4ed41be0193437e5"
+    },
+    "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+    "outcome": "385 genuine updates classifying 32 official branch choices and explicit insufficiency. Held-out branch and level-4 candidate recall evaluation pending."
   }
 }

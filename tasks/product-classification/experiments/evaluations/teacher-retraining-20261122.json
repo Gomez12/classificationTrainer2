@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified 60 new Golden Synthetic fixtures and the held-out development measurement boundary",
-  "updated_at": "2026-11-22T04:20:12.814721+00:00",
+  "phase": "Teacher verified the bounded branch adaptation and chose matched model and retrieval controls",
+  "updated_at": "2026-11-22T04:41:55.028207+00:00",
   "rounds": [
     {
       "round": 1,
@@ -3713,6 +3713,583 @@
           "Every fourth case in each split has a same-family compatibility-only review control. These variants stay within the same split and are never training data."
         ],
         "next_experiment": "Compare exact original LFM3 and pre-existing supervised step150 and step450 weights on all 30 cases in the independent development split. Keep the protected confirmation panels unevaluated."
+      }
+    },
+    {
+      "round": 18,
+      "hypothesis": "The unseen synthetic families reveal whether earlier gains in emitted exact choices generalize outside the repeatedly used DirtyInput panel.",
+      "status": "measured",
+      "started_at": "2026-11-22T04:20:15.984087+00:00",
+      "metrics": {},
+      "panels": {
+        "golden_novel_development": {
+          "target": 30,
+          "paired": 30,
+          "label": "Novel independently authored product families for model development",
+          "dataset_sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 24,
+          "families": 24,
+          "branches": 16,
+          "unresolved": 0
+        }
+      },
+      "checkpoints": {
+        "quarter_hour": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-03/step-150",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "7371ce296128218606f77b662600d1b476aed8c2f0e2fe4adf4a1167a5149d16"
+          },
+          "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+          "steps": 150
+        },
+        "final_checkpoint": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-03/step-450",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "1baead541bc731bdd884cb89d0ecfee6d0d7ed77301d5426030d8c6f32da6f3a"
+          },
+          "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+          "steps": 450
+        }
+      },
+      "phase": "Saved matched base and adapter checkpoint outputs",
+      "updated_at": "2026-11-22T04:22:00.118690+00:00",
+      "checkpoint_scores": {
+        "golden_novel_development": {
+          "reference": {
+            "cases": 30,
+            "needs_review": 25,
+            "eligible": 24,
+            "eligible_classified": 5,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "classified": 5,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.0,
+            "median_latency_seconds": 1.250722062541172,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          },
+          "quarter_hour": {
+            "cases": 30,
+            "needs_review": 22,
+            "eligible": 24,
+            "eligible_classified": 8,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 1,
+            "classified": 8,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "wrong_eligible": 7,
+            "group_weighted_exact": 0.041666666666666664,
+            "median_latency_seconds": 1.2164288540370762,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 30,
+            "classified": 11,
+            "eligible": 24,
+            "eligible_classified": 11,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 1,
+            "needs_review": 19,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "wrong_eligible": 10,
+            "group_weighted_exact": 0.041666666666666664,
+            "median_latency_seconds": 1.2152157919481397,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2996584448,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T04:22:00.118059+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-first-checkpoints-fresh-golden",
+        "changes": "Benchmark the already fitted 150 and 450 weight updates on independent families."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 105.509,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-18.jsonl",
+        "sha256": "aa02814fefe9f5180842baa2056bf124809896f178718dba3f4f44fdad99afef"
+      },
+      "decision": "Keep both older adapters research. Isolate exact option retrieval at progressively deeper ranks before deciding the next model objective.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T04:23:29.914377+00:00",
+        "assessment": "Run 18 completed 30 newly evaluated synthetic entries in 105.509s, 17.1 matched rows/min, 24 actual model calls per arm and six technical direct review controls. This adds 24 independent product groups and families across 16 branches and four locales/formats. Base LFM3 gives 0/24 exact and 5 wrong. Step150 is 1/24 exact and 7 wrong. Step450 is 1/24 exact and 10 wrong. All three correctly decline six controls and produce valid outputs. The exact leaf was offered on just 6/24 eligible unseen families. Candidate discovery therefore dominates: scoring alone cannot resolve the remaining 18 cases. No protected Golden Synthetic confirmation was touched.",
+        "examples": [
+          "The metal-shaft saddle work hammer, novel example 006, is the sole exact improvement for both trained models. It was already in the fixed shortlist.",
+          "The new cable ladder and glass wool entries received erroneous classifications from the early checkpoint. Their correct options were unavailable.",
+          "The late adapter ventured more frequent guesses in crowded unrelated families, including the offered fibre washer and vehicle interior felt."
+        ],
+        "next_experiment": "Measure whether the exact official labels and families are recoverable at 8, 12, 24 or 48 through the unchanged packaged MachineFunctionSearch. Compare the existing two article/description forms and report native and synthetic evidence separately."
+      }
+    },
+    {
+      "round": 19,
+      "hypothesis": "A sizable share of correct leaves may already exist in deeper sealed lexical results, enabling a learned ranker to recover them without searching the whole catalog.",
+      "status": "measured",
+      "started_at": "2026-11-22T04:23:30.735576+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "retrieval_metrics": {
+        "english_two_minute_native": {
+          "sealed_machine_function": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "family_at_8": 9,
+            "leaf_at_12": 7,
+            "family_at_12": 9,
+            "leaf_at_24": 8,
+            "family_at_24": 10,
+            "leaf_at_48": 10,
+            "family_at_48": 12,
+            "median_seconds": 0.027106541907414794
+          },
+          "xml_rank_article_fields": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "leaf_at_48": 10,
+            "family_at_8": 9,
+            "median_seconds": 0.022216625045984983
+          },
+          "xml_rank_description_primary": {
+            "eligible": 15,
+            "leaf_at_8": 7,
+            "leaf_at_12": 7,
+            "leaf_at_24": 8,
+            "leaf_at_48": 10,
+            "family_at_8": 9,
+            "median_seconds": 0.023079333128407598
+          }
+        },
+        "french_two_minute_native": {
+          "sealed_machine_function": {
+            "eligible": 18,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "leaf_at_12": 8,
+            "family_at_12": 11,
+            "leaf_at_24": 11,
+            "family_at_24": 12,
+            "leaf_at_48": 11,
+            "family_at_48": 13,
+            "median_seconds": 0.02212212502490729
+          },
+          "xml_rank_article_fields": {
+            "eligible": 18,
+            "leaf_at_8": 6,
+            "leaf_at_12": 8,
+            "leaf_at_24": 11,
+            "leaf_at_48": 11,
+            "family_at_8": 8,
+            "median_seconds": 0.019807250006124377
+          },
+          "xml_rank_description_primary": {
+            "eligible": 18,
+            "leaf_at_8": 7,
+            "leaf_at_12": 8,
+            "leaf_at_24": 10,
+            "leaf_at_48": 12,
+            "family_at_8": 9,
+            "median_seconds": 0.019902354571968317
+          }
+        },
+        "dutch_two_minute_dev": {
+          "sealed_machine_function": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "family_at_8": 9,
+            "leaf_at_12": 10,
+            "family_at_12": 11,
+            "leaf_at_24": 11,
+            "family_at_24": 11,
+            "leaf_at_48": 11,
+            "family_at_48": 11,
+            "median_seconds": 0.005800145445391536
+          },
+          "xml_rank_article_fields": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "leaf_at_12": 10,
+            "leaf_at_24": 11,
+            "leaf_at_48": 11,
+            "family_at_8": 9,
+            "median_seconds": 0.0044254789827391505
+          },
+          "xml_rank_description_primary": {
+            "eligible": 16,
+            "leaf_at_8": 8,
+            "leaf_at_12": 10,
+            "leaf_at_24": 11,
+            "leaf_at_48": 11,
+            "family_at_8": 9,
+            "median_seconds": 0.0044172919588163495
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "sealed_machine_function": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "family_at_8": 13,
+            "leaf_at_12": 13,
+            "family_at_12": 13,
+            "leaf_at_24": 13,
+            "family_at_24": 13,
+            "leaf_at_48": 14,
+            "family_at_48": 14,
+            "median_seconds": 0.001768709160387516
+          },
+          "xml_rank_article_fields": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "leaf_at_12": 13,
+            "leaf_at_24": 13,
+            "leaf_at_48": 14,
+            "family_at_8": 13,
+            "median_seconds": 0.0008410001173615456
+          },
+          "xml_rank_description_primary": {
+            "eligible": 17,
+            "leaf_at_8": 13,
+            "leaf_at_12": 13,
+            "leaf_at_24": 13,
+            "leaf_at_48": 14,
+            "family_at_8": 13,
+            "median_seconds": 0.0008357919286936522
+          }
+        },
+        "french_new_native_v2": {
+          "sealed_machine_function": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "family_at_8": 8,
+            "leaf_at_12": 5,
+            "family_at_12": 8,
+            "leaf_at_24": 5,
+            "family_at_24": 9,
+            "leaf_at_48": 6,
+            "family_at_48": 11,
+            "median_seconds": 0.023622124921530485
+          },
+          "xml_rank_article_fields": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 5,
+            "leaf_at_48": 6,
+            "family_at_8": 8,
+            "median_seconds": 0.02167758299037814
+          },
+          "xml_rank_description_primary": {
+            "eligible": 17,
+            "leaf_at_8": 5,
+            "leaf_at_12": 5,
+            "leaf_at_24": 5,
+            "leaf_at_48": 7,
+            "family_at_8": 8,
+            "median_seconds": 0.02178104198537767
+          }
+        },
+        "golden_natural_development": {
+          "sealed_machine_function": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "family_at_8": 4,
+            "leaf_at_12": 5,
+            "family_at_12": 5,
+            "leaf_at_24": 6,
+            "family_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_48": 6,
+            "median_seconds": 0.008830854436382651
+          },
+          "xml_rank_article_fields": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_8": 4,
+            "median_seconds": 0.006004833499900997
+          },
+          "xml_rank_description_primary": {
+            "eligible": 20,
+            "leaf_at_8": 4,
+            "leaf_at_12": 5,
+            "leaf_at_24": 6,
+            "leaf_at_48": 6,
+            "family_at_8": 4,
+            "median_seconds": 0.005991999874822795
+          }
+        },
+        "golden_novel_development": {
+          "sealed_machine_function": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "family_at_8": 8,
+            "leaf_at_12": 8,
+            "family_at_12": 9,
+            "leaf_at_24": 9,
+            "family_at_24": 10,
+            "leaf_at_48": 9,
+            "family_at_48": 10,
+            "median_seconds": 0.011683146003633738
+          },
+          "xml_rank_article_fields": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "leaf_at_12": 8,
+            "leaf_at_24": 9,
+            "leaf_at_48": 9,
+            "family_at_8": 8,
+            "median_seconds": 0.008613604004494846
+          },
+          "xml_rank_description_primary": {
+            "eligible": 24,
+            "leaf_at_8": 6,
+            "leaf_at_12": 8,
+            "leaf_at_24": 9,
+            "leaf_at_48": 9,
+            "family_at_8": 8,
+            "median_seconds": 0.00870002107694745
+          }
+        }
+      },
+      "retrieval_panels": {
+        "english_two_minute_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 14,
+          "branches": 7,
+          "evidence_kind": "native provisional",
+          "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+        },
+        "french_two_minute_native": {
+          "target": 18,
+          "paired": 18,
+          "groups": 17,
+          "families": 17,
+          "branches": 11,
+          "evidence_kind": "native provisional",
+          "sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d"
+        },
+        "dutch_two_minute_dev": {
+          "target": 16,
+          "paired": 16,
+          "groups": 14,
+          "families": 14,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+        },
+        "dutch_two_minute_holdout": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 16,
+          "branches": 10,
+          "evidence_kind": "native provisional",
+          "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+        },
+        "french_new_native_v2": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 15,
+          "branches": 5,
+          "evidence_kind": "native provisional",
+          "sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961"
+        },
+        "golden_natural_development": {
+          "target": 20,
+          "paired": 20,
+          "groups": 20,
+          "families": 20,
+          "branches": 16,
+          "evidence_kind": "synthetic development",
+          "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6"
+        },
+        "golden_novel_development": {
+          "target": 24,
+          "paired": 24,
+          "groups": 24,
+          "families": 24,
+          "branches": 16,
+          "evidence_kind": "synthetic development",
+          "sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109"
+        }
+      },
+      "phase": "Saved paired shortlist recall and time measurements",
+      "updated_at": "2026-11-22T04:23:38.479921+00:00",
+      "peak_process_rss_bytes": 315342848,
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T04:23:38.479917+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "sealed-machine-depth-native-and-new-synthetic",
+        "changes": "Measure the scope of candidate recall at several bounded depths."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 8.531,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-19.jsonl",
+        "sha256": "ef95b0c7a35a9d00bba6913f743ddf15c0ca3db9d7b3fe563de9687998c7db6e"
+      },
+      "decision": "Use a new supervised branch objective to learn a separate way to nominate the search scope.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T04:26:16.298389+00:00",
+        "assessment": "Run 19 completed 127 eligible retrieval pairs in 8.531 seconds, approximately 893 pairs/min, zero learned calls and zero new labelled groups. Native eligible 83 in 78 groups and 76 families. Packaged exact leaf candidates at depths 8/12/24/48 are 39/43/48/52 and correct families 47/52/55/61. Older synthetic 20 eligible, leaf at eight/final depth is 4/6. New family groups 24, leaf counts 6/8/9/9 and family counts 8/9/10/10. The description-only view reaches 54/83 at 48 but same 9/24 on new examples. Fifteen of the 24 independent cases have no exact label anywhere in the 48-list. A learned reranker can only improve what is offered; the core bottleneck is acquiring plausible candidates from other official branches and groups.",
+        "examples": [
+          "The cable ladder and automotive felt were available from depth 12 and the A4-80 anchor from depth 24.",
+          "For the new development panel, glass wool, fibre washer and the barrel tap were absent even at depth 48.",
+          "The whole-catalog dense family candidate failed 1/83 compared with 52/83 in the prior family metric. A 32-option coarse learned stage is a different objective and should be measured separately."
+        ],
+        "next_experiment": "Fit the allowed LFM3 on the registered disjoint supervised curriculum at the coarse catalog branch level. Present 32 pinned multilingual official branch names and a distinct review option, with one token per choice. Measure the resulting model's branch ranking and new actual leaf options before considering a release."
+      }
+    },
+    {
+      "round": 20,
+      "hypothesis": "A genuinely fitted coarse branch router is robust across new families and lets independent lexical scoring find expected leaves missed by global ranks.",
+      "status": "partial",
+      "started_at": "2026-11-22T04:26:19.028457+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T04:41:04.973084+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 385,
+        "first_loss": 6.904443740844727,
+        "last_loss": 3.0146098136901855,
+        "records": 868,
+        "parameters": 53248,
+        "targets": {
+          "supported": 341,
+          "authored": 64,
+          "insufficient": 44
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "branch_targets": {
+          "47598": 10,
+          "6952": 12,
+          "18438": 21,
+          "7819": 16,
+          "9065": 15,
+          "20876": 19,
+          "50641": 8,
+          "1790": 6,
+          "6129": 18,
+          "2203": 4,
+          "14938": 15,
+          "1": 24,
+          "4632": 18,
+          "54152": 4,
+          "2508": 18,
+          "review": 44,
+          "10838": 20,
+          "10478": 10,
+          "4141": 13,
+          "16219": 24,
+          "17148": 11,
+          "7685": 9,
+          "57171": 7,
+          "54887": 5,
+          "20225": 1,
+          "6751": 8,
+          "54236": 1,
+          "20323": 17,
+          "47461": 2,
+          "53940": 4,
+          "332995": 1
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-20/step-385",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "4a48ae3622f6c9ea137eadfae3b85aea00c2b6db2d1dd939efd4cb8684e2d13d"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 385
+      },
+      "finished_at": "2026-11-22T04:41:04.973032+00:00",
+      "peak_process_rss_bytes": 2480521216,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-branch-router",
+        "changes": "Fit one LFM3 LoRA adapter to the 32 official EZ-base branch options and abstention."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 886.121,
+      "journal_status": "completed",
+      "decision": "Evaluate the final recorded 385-step branch weights against the same original LFM3 on native and independent synthetic cases.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T04:41:55.027883+00:00",
+        "assessment": "Run 20 reached 385 genuine MPS optimizer updates in 886.121s (26.1 updates/min), then stopped at the time bound. The same audited inventory contributed 385 distinct sampled products and 341 underlying exact families, with 44 inherently insufficient and 64 authored. Positives cover 30 of 32 official first-level branches. The mean of the first 100 training losses was 4.707, the last 100 averaged 3.372, from varying products. The 150 and 385 step weight artifacts are verified. There are no additional evaluated groups yet. The next bottleneck is determining whether better branch placement actually finds more exact leaves.",
+        "examples": [
+          "The experiment uses official Dutch, English and available source-language branch names with 32 verified branch tokens and a distinct zero review token.",
+          "Welding and office stationery each received only one supported sample in this run. Fasteners and garden tools received 24 each. The result cannot establish transfer to lightly covered branches.",
+          "The first six candidate positions remain protected in the diagnostic runtime. The expected-reference branch is used solely as a diagnostic availability ceiling."
+        ],
+        "next_experiment": "Use identical product and branch prompts with the adapter disabled and active. Measure branch top-one and top-three, correct review, and candidate gains/losses when two reserved slots are populated in high-ranking branches. Keep all protected confirmation labels excluded."
       }
     }
   ],
