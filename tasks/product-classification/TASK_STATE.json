@@ -349,7 +349,9 @@
     "experiments/artifacts/lora-v7-paired-support-step-150/manifest.json",
     "experiments/artifacts/lora-v7-paired-support-step-360/manifest.json",
     "experiments/artifacts/lora-v8-paired-authored-step-150/manifest.json",
-    "experiments/artifacts/lora-v8-paired-authored-step-354/manifest.json"
+    "experiments/artifacts/lora-v8-paired-authored-step-354/manifest.json",
+    "experiments/artifacts/lora-base-v8-paired-authored-step-150/manifest.json",
+    "experiments/artifacts/lora-base-v8-paired-authored-step-354/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2472,7 +2474,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 29
+    "reviewed_runs": 30
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
@@ -2513,5 +2515,19 @@
     "receipt": "references/models/lfm3-1.7b-base-7bca503.json",
     "bundle_manifest": "experiments/candidates/alternate-model/v0.4.48-lfm3-base-research-rc.1.manifest.json",
     "status": "authorized_experimental"
+  },
+  "latest_base_model_training": {
+    "session": "teacher-retraining-20261122",
+    "run": 30,
+    "status": "bounded_partial",
+    "device": "mps",
+    "steps": 354,
+    "training_dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+    "checkpoint_manifests": {
+      "experiments/artifacts/lora-base-v8-paired-authored-step-150/manifest.json": "7a1ecd03dd73f4e374f420020f0e7f9bade5c3157f9c3c80c6b9d201cff49a3a",
+      "experiments/artifacts/lora-base-v8-paired-authored-step-354/manifest.json": "fb773277420b3914e4fc21ce64c372fe5ea2e3441f5d9c835e30957a9e2b020a"
+    },
+    "runtime_seconds": 889.631,
+    "outcome": "Matched original-recipe training on the approved pretraining checkpoint. Held-out comparison pending."
   }
 }

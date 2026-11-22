@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the public alternate model and selected equal-recipe weight training",
-  "updated_at": "2026-11-22T06:08:49.432327+00:00",
+  "phase": "Teacher verified identical training exposure across model sources and selected fully fresh inference",
+  "updated_at": "2026-11-22T06:24:39.708820+00:00",
   "rounds": [
     {
       "round": 1,
@@ -6642,6 +6642,76 @@
           "The same v8 input, sample order, paired objective, risk controls and rank are retained for the initial base fit."
         ],
         "next_experiment": "Train the approved pre-training checkpoint on the exact v8 recipe used in Run 25. Compare the common 150-update horizon and actual final checkpoint on disjoint held-out products before any promotion."
+      }
+    },
+    {
+      "round": 30,
+      "hypothesis": "LFM3-1.7B-Base learns more reliable supported product choices than the post-trained checkpoint with the same task adaptation recipe.",
+      "status": "partial",
+      "started_at": "2026-11-22T06:08:52.431515+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T06:23:41.930792+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 360,
+        "completed": 354,
+        "first_loss": 5.3819684982299805,
+        "last_loss": 1.0593206882476807,
+        "records": 906,
+        "parameters": 53248,
+        "targets": {
+          "supported": 316,
+          "authored": 118,
+          "counterfactual_pairs": 160,
+          "insufficient": 38
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-30/step-354",
+        "files": {
+          "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+          "adapter_config.json": "b1efcc502299368e4927892077d81786fe8474f18b3cd38eb4c85bcabf0ad95c",
+          "adapter_model.safetensors": "5217a67e796b7226fc38ba1f13989e3909be20c06c3c9feaeeb17ced82e2d807",
+          "training-state.pt": "c5c37403c8a1021b2df0a4191c02ff64ae112c747ba06822b832b7fd04409f9e"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 354
+      },
+      "finished_at": "2026-11-22T06:23:41.930521+00:00",
+      "peak_process_rss_bytes": 2274869248,
+      "reference": {
+        "release": "v0.4.48-lfm3-base-research-rc.1",
+        "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+        "changes": "Same verified runtime, catalog and instruction files with a separately pinned authorized pretrained checkpoint"
+      },
+      "challenger": {
+        "id": "lfm3-base-v8-paired-natural",
+        "changes": "Fit exactly the same v8 curriculum from the verified pretraining checkpoint."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 889.631,
+      "journal_status": "completed",
+      "decision": "Use both actual Base checkpoints and a fresh Base reference on the established development panel.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T06:24:39.708482+00:00",
+        "assessment": "Run 30 reached 354 actual MPS updates in 889.631s (23.9 updates/min). This is precisely the same cut-off as the R25 post-trained model: 354 independent product groups, 316 positive catalog families, 118 authored, 38 genuine insufficient samples and 160 valid counterfactual pairs, with the same v8 sample sequence. No new evaluation groups. All required weights and optimizer/device states preserved. In the last shared training window, mean paired gap .-04 vs -.144 for the post-trained starting point, and total loss 1.606 versus 1.655. Generalization must be measured. The largest training losses still occur in positive/compatibility distinctions.",
+        "examples": [
+          "Both recipes used identical starting runtime bytecode, model config, tokenizer, catalog and prompt.",
+          "At step 6 both fits still had a large incorrect support-gap difference, despite the different original weights.",
+          "The Base model checkpoint pairs share an exact trajectory and the official pinned alternate model reference. No prior predictions will be reused across sources."
+        ],
+        "next_experiment": "Evaluate unadapted Base, Base150 and Base354 on the same 145 records from the existing native and Golden Synthetic development comparisons. Compare with previously measured .44 and v8 results only after confirming exact shared candidates and original labels."
       }
     }
   ],
