@@ -299,7 +299,8 @@
     "shortlisted_choice_v6_training": "datasets/syntheticdata/shortlisted-choice-v6-train.manifest.json",
     "mortise_supply_boundaries": "datasets/checkdata/goldensynthetic/mortise-supply-boundaries-v1.manifest.json",
     "physical_variant_confirmation": "datasets/checkdata/goldensynthetic/physical-variant-boundaries-v1.manifest.json",
-    "shortlisted_choice_v7_retraining": "datasets/syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json"
+    "shortlisted_choice_v7_retraining": "datasets/syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json",
+    "catalog_family_contrast_v1_training": "datasets/syntheticdata/catalog-family-contrast-v1-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -330,7 +331,10 @@
     "experiments/artifacts/lora-v7-choice-step-150/manifest.json",
     "experiments/artifacts/lora-v7-choice-step-450/manifest.json",
     "experiments/artifacts/lora-v7-review-margin-step-150/manifest.json",
-    "experiments/artifacts/lora-v7-review-margin-step-450/manifest.json"
+    "experiments/artifacts/lora-v7-review-margin-step-450/manifest.json",
+    "experiments/artifacts/lora-family-contrast-v1-step-180/manifest.json",
+    "experiments/artifacts/lora-family-contrast-v1-step-360/manifest.json",
+    "experiments/artifacts/lora-family-contrast-v1-step-720/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -712,7 +716,8 @@
     "syntheticdata/shortlisted-choice-v6-train.manifest.json": "1f285cf7e436ea7e1ad055eda72a392e73d55089fcae9fb4df61b5153f30ec66",
     "checkdata/goldensynthetic/mortise-supply-boundaries-v1.manifest.json": "c6955a0b41a2003427cf1578f7699fb84d0ae276ad6e790e37282a784936e3a7",
     "checkdata/goldensynthetic/physical-variant-boundaries-v1.manifest.json": "d45667dd79f5c1fdd5526b09750eb9e819f38ebf3a59451af69d46c37565a8f6",
-    "syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json": "7ba565df3b86d91bb66babb9c3248a689fb7e4965951b2ace88d6fa10472f5cc"
+    "syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json": "7ba565df3b86d91bb66babb9c3248a689fb7e4965951b2ace88d6fa10472f5cc",
+    "syntheticdata/catalog-family-contrast-v1-train.manifest.json": "dd79acb9fc69a6fbff0a3818eaf3996fab3d4fcd1df97c7a21ff86035766aca4"
   },
   "task_history": [],
   "session_summary": {
@@ -2446,6 +2451,20 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 6
+    "reviewed_runs": 8
+  },
+  "latest_family_retrieval_training": {
+    "session": "teacher-retraining-20261122",
+    "run": 8,
+    "status": "completed",
+    "steps": 720,
+    "device": "mps",
+    "checkpoints": {
+      "experiments/artifacts/lora-family-contrast-v1-step-180/manifest.json": "282bc2ea8a761fc338abc2467a670e5f29441b1578206ab8762b5c69a6bf02c9",
+      "experiments/artifacts/lora-family-contrast-v1-step-360/manifest.json": "b55ce1773fa81fc0b7905a25d40f60fdae5a5db1bd8c7b13b9b2ace7ec04d866",
+      "experiments/artifacts/lora-family-contrast-v1-step-720/manifest.json": "3af3abefb517c7d7b41be207f1dd5cd65859ddbe63119aea076642930b2a0bf0"
+    },
+    "training_dataset_sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+    "outcome": "Measured 720 genuine updates on 720 independent positives. Awaiting matched full-catalog retrieval evaluation."
   }
 }

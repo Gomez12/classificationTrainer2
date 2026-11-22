@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher found a repeated limit in fixed-option training and selected family discovery",
-  "updated_at": "2026-11-22T02:36:34.033400+00:00",
+  "phase": "Teacher reviewed 720 family-embedding updates and verified three LoRA checkpoints",
+  "updated_at": "2026-11-22T02:49:30.265512+00:00",
   "rounds": [
     {
       "round": 1,
@@ -1227,6 +1227,151 @@
           "The earlier learned dense reranker stayed inside 24 lexical leaves and gave no native gain. The next learned target needs global family reach."
         ],
         "next_experiment": "Generate disjoint positive and lexically plausible negative catalog-family pairs from v7. Keep both sides inside the audited training families and preserve the official family hierarchy."
+      }
+    },
+    {
+      "round": 7,
+      "hypothesis": "A well-audited family contrast curriculum can train an allowlisted model to retrieve a true family from outside the lexical shortlist.",
+      "status": "measured",
+      "started_at": "2026-11-22T02:36:34.659428+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "phase": "Saved the supported and unsupported synthetic pairs for Teacher review",
+      "updated_at": "2026-11-22T02:36:38.441794+00:00",
+      "peak_process_rss_bytes": 386613248,
+      "finished_at": "2026-11-22T02:36:38.441773+00:00",
+      "curriculum": {
+        "id": "catalog-family-contrast-v1-train",
+        "version": "1.0.0",
+        "split": "train",
+        "sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+        "catalog_version": "ezbase-2c326a7942e50dfe69df",
+        "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+        "sources": [
+          {
+            "file": "shortlisted-choice-v7-retraining-train.jsonl",
+            "sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2"
+          }
+        ],
+        "seed": 2026112207,
+        "generator_sha256": "27e8ed7c5b66228ec531db51ba31983805c645eb948aa93ae319e97bbd95e678",
+        "pairs": 1522,
+        "records": 761,
+        "families": 761,
+        "groups": 761,
+        "roles": {
+          "exact": 761,
+          "plausible_other_family": 761
+        },
+        "exclusions": {
+          "excluded_groups": 0,
+          "excluded_records": 0
+        },
+        "languages": {
+          "de": 358,
+          "nl-NL": 346,
+          "fr": 390,
+          "en": 428
+        },
+        "formats": {
+          "json": 546,
+          "xml": 826,
+          "zip": 60,
+          "xlsx": 90
+        },
+        "source_profiles": {
+          "catalog-grounded": 810,
+          "catalog-variant-role-contrasts": 368,
+          "supplier-article-series-variants": 92,
+          "supplier-article-and-adjacent-role": 132,
+          "teacher-authored-natural-training": 120
+        },
+        "contrast_unit": "family",
+        "path": ".artifacts/teacher-retraining-20261122/entailment-corpus-07/catalog-family-contrast-v1-train.jsonl"
+      },
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "catalog-family-contrast-v1-train",
+        "changes": "Use exact true families and one lexically plausible different family for trained discovery."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 4.49,
+      "journal_status": "completed",
+      "decision": "Train the permitted small model to place a product near its official family and away from alternatives.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T02:37:37.723743+00:00",
+        "assessment": "Run 7 prepared 1,522 valid positive-negative pairs across 761 independent product groups and 761 official families in 4.490 seconds. It covers four locales and four formats, with 60 authored source examples. The curriculum has 255 alternatives from the same catalog branch and 160 from the same department. There are no fresh evaluation groups or learned results yet.",
+        "examples": [
+          "Straalpistolen and Spuitpistolen illustrate a close competing official family.",
+          "Some lexically available alternatives have a different intended role. Their known catalog family and actual address are validated.",
+          "All emitted examples come from the registered train split. Protected family exclusions were rechecked."
+        ],
+        "next_experiment": "Train a 720-update budget on family retrieval, using the exact task model and role evidence, one lexical comparison and two further distinct training families per article."
+      }
+    },
+    {
+      "round": 8,
+      "hypothesis": "The trained family encoder retrieves previously absent catalog families across the whole official inventory.",
+      "status": "measured",
+      "started_at": "2026-11-22T02:37:41.439422+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T02:48:25.276138+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 720,
+        "completed": 720,
+        "first_loss": 1.2273664474487305,
+        "last_loss": 1.3945790529251099,
+        "records": 761,
+        "parameters": 53248,
+        "targets": {
+          "plausible_other_family": 720,
+          "authored": 60
+        },
+        "training_offset": 0
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-08/step-720",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "f22cdc6dfd987d5c3b2d5b8d1eb2522f01f40b12529c308872a793c725120e42"
+        },
+        "dataset_sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+        "steps": 720
+      },
+      "finished_at": "2026-11-22T02:48:25.276118+00:00",
+      "peak_process_rss_bytes": 1960574976,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-catalog-family-contrast-v1",
+        "changes": "Teach complete-family discovery with distinct factual alternatives."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 644.046,
+      "journal_status": "completed",
+      "decision": "Measure the final family checkpoint against an unchanged encoder and the recommended package retrieval.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T02:49:30.265273+00:00",
+        "assessment": "Run 8 trained LFM3 on MPS for 720 measured updates in 644.046 seconds, about 67.1 updates per minute. It used 720 unique audited products and expected families, including 60 authored groups. Peak process RSS was 1,960,574,976 bytes. On-training hard-pair ranking rose from 90/180 in updates 1–180 to 137/180 in updates 541–720. The sampled articles differ between segments, so this provides a fit trace rather than generalization evidence. No new evaluation groups ran in this interval. Bottleneck remains unmeasured discovery of unseen catalog families.",
+        "examples": [
+          "All four trainable matrices have finite weights and nonzero LoRA updates in three archived intermediate and final checkpoints.",
+          "High-loss hard contrasts included families 17148/17280/72682 and 17148/17744/17837, plus adjacent 1790/2196/2197 and 1790/2196/2200.",
+          "The earlier classifier could not access 43 of 83 expected choices. The planned measurement isolates the ability to recover catalog options."
+        ],
+        "next_experiment": "Encode all official families using the training templates. Compare identical full-catalog cosine ranking with and without the fitted adapter, alongside the current sealed lexical ranking, on the frozen native development slices and synthetic development set."
       }
     }
   ],
