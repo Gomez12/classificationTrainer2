@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified 906 training groups and chose a broader natural article fit",
-  "updated_at": "2026-11-22T05:22:24.994624+00:00",
+  "phase": "Teacher verified v8 natural exposure and selected a wider paired evaluation",
+  "updated_at": "2026-11-22T05:38:45.226964+00:00",
   "rounds": [
     {
       "round": 1,
@@ -5370,6 +5370,76 @@
           "The full v7 identity set is a subset of v8. The standalone training inventory validator rechecked every new and previous family against registered Golden Synthetic and native references."
         ],
         "next_experiment": "Use the same paired loss, rank, optimizer, parser, and seed as Run 22, with 360 planning updates to match its final horizon. Increase natural example cadence from one in six to one in three and fit on the newly audited v8 dataset. This intentionally changes the data and sampling mix together."
+      }
+    },
+    {
+      "round": 25,
+      "hypothesis": "A more natural supervised curriculum reduces over-issuing and enables the paired-support objective to generalize to ordinary supplier wording.",
+      "status": "partial",
+      "started_at": "2026-11-22T05:22:27.724813+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T05:37:12.528527+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 360,
+        "completed": 354,
+        "first_loss": 6.335830211639404,
+        "last_loss": 1.609121322631836,
+        "records": 906,
+        "parameters": 53248,
+        "targets": {
+          "supported": 316,
+          "authored": 118,
+          "counterfactual_pairs": 160,
+          "insufficient": 38
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-25/step-354",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "709cff406a8a1002c3b8d983ffaf99158aa46628a2ea13f45ec7dc95204ee1a9",
+          "training-state.pt": "5cee1d4f8673866401bdf9ef074896824a625ce419ea95e695973a3a1942e6e6"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 354
+      },
+      "finished_at": "2026-11-22T05:37:12.528510+00:00",
+      "peak_process_rss_bytes": 2741207040,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v8-broader-natural-paired",
+        "changes": "Increase independent natural evidence groups and double authored training exposure."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 884.925,
+      "journal_status": "completed",
+      "decision": "Compare v8 on fixed native and synthetic panels, adding the new 30 independent development fixtures.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T05:38:45.226490+00:00",
+        "assessment": "Run 25 performed 354 genuine MPS updates in 884.925s, 24.0 updates/min, before its 360-update target. It used 354 unique training groups with 316 positive families and 38 inherent review targets. Among 118 authored groups, 35 came from the new material. The same-article contrast appeared on 160 updates. The observed mean raw gap over windows 1–120, 121–240 and 241–354 increased -.983, -.287 and -.144 with different examples. Only seven of 160 observed gaps reached the preset target. No independently evaluated groups in this run. The 150 horizon is directly comparable to v7. The later horizon is six optimizer updates shorter.",
+        "examples": [
+          "The new native-shaped supplier-style rows materially increase training exposure, with four locales and multiple formats.",
+          "Two weight checkpoints were preserved along with optimizer and MPS random states.",
+          "The exact shared input groups can reuse only the original reference outcomes. New Golden cases obtain fresh inference from all three arms, including the unadapted model."
+        ],
+        "next_experiment": "Run 175 matched article comparisons with the current two trained checkpoints. Treat the 30 additional Golden Synthetic development cases separately, retain the 145 exact reproduced references only after fingerprint checks, and leave protected confirmation unused."
       }
     }
   ],

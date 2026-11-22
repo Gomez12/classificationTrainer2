@@ -126,9 +126,13 @@ def saved_checkpoint_arms(spec, session, checksum, device, checkpoints):
     if (not original.get("teacher_review") or original["status"] != "measured" or number >= spec["round"]
             or original["standalone_bundle"]["manifest_sha256"] != checksum or original["device"] != device):
         raise ValueError("Checkpoint reuse requires a reviewed and matching runtime")
-    for field in ("sample_seed", "python_hash_seed", "catalog_version", "models", "panels"):
+    for field in ("sample_seed", "python_hash_seed", "catalog_version", "models"):
         if configuration[field] != spec[field]:
             raise ValueError(f"The previous checkpoint comparison differs in {field}")
+    source_panels = configuration["panels"]
+    if (any(spec["panels"].get(name) != descriptor for name, descriptor in source_panels.items())
+            or not reuse.get("allow_new_panels") and source_panels != spec["panels"]):
+        raise ValueError("The previous checkpoint comparison has different evaluation panels")
     for name in ("tools/golden_inputs.py", "tools/native_review.py"):
         if configuration["implementations"][name] != spec["implementations"][name] or (
             digest(TASK / name) != spec["implementations"][name]
@@ -156,7 +160,7 @@ def saved_checkpoint_arms(spec, session, checksum, device, checkpoints):
         if key in by_panel or row.get("recorded_reference") or row.get("recorded_checkpoint"):
             raise ValueError("Checkpoint reuse needs complete fresh source measurements")
         by_panel[key] = row
-    if len(by_panel) != sum(panel["count"] for panel in spec["panels"].values()) * len(mapping):
+    if len(by_panel) != sum(panel["count"] for panel in source_panels.values()) * len(mapping):
         raise ValueError("The source comparison is missing product decisions")
     return by_panel
 
