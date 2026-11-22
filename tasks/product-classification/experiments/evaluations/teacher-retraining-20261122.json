@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher found a modest late checkpoint role gain and selected ordinary end-to-end comparison",
-  "updated_at": "2026-11-22T08:14:28.540639+00:00",
+  "phase": "Teacher observed additional wrong French outcomes and selected the remaining fixed native comparison",
+  "updated_at": "2026-11-22T08:31:13.011108+00:00",
   "rounds": [
     {
       "round": 1,
@@ -9191,6 +9191,727 @@
           "All checkpoints continue to issue a raw choice on a visibly incomplete role case. The deployed threshold is outside this diagnostic."
         ],
         "next_experiment": "Evaluate all 175 fixed normal-use articles using the new step384 weights and exact standard runtime. Reuse only fully fresh .44 and v9-150 outcomes from R41 and measure every step384 decision independently."
+      }
+    },
+    {
+      "round": 44,
+      "hypothesis": "The later model sustains its learned discrimination on the regular shortlist and improves the exact versus unsupported issue trade-off.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:14:31.912921+00:00",
+      "metrics": {},
+      "panels": {
+        "english_two_minute_native": {
+          "target": 24,
+          "paired": 24,
+          "label": "Previously unseen English groups, independent provisional Teacher labels",
+          "dataset_sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3",
+          "evidence_kind": "native provisional",
+          "groups": 23,
+          "families": 14,
+          "branches": 7,
+          "unresolved": 8
+        },
+        "french_two_minute_native": {
+          "target": 26,
+          "paired": 26,
+          "label": "New native French group panel with frozen provisional outcomes",
+          "dataset_sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d",
+          "evidence_kind": "native provisional",
+          "groups": 24,
+          "families": 17,
+          "branches": 11,
+          "unresolved": 6
+        },
+        "dutch_two_minute_dev": {
+          "target": 23,
+          "paired": 23,
+          "label": "New Dutch DirtyInput independent groups, first blind partition",
+          "dataset_sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+          "evidence_kind": "native provisional",
+          "groups": 21,
+          "families": 14,
+          "branches": 10,
+          "unresolved": 5
+        },
+        "dutch_two_minute_holdout": {
+          "target": 23,
+          "paired": 23,
+          "label": "New Dutch DirtyInput independent groups, second blind partition",
+          "dataset_sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c",
+          "evidence_kind": "native provisional",
+          "groups": 21,
+          "families": 16,
+          "branches": 10,
+          "unresolved": 6
+        },
+        "french_new_native_v2": {
+          "target": 24,
+          "paired": 24,
+          "label": "New blinded 24-article French native panel; provisional Teacher expectations.",
+          "dataset_sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961",
+          "evidence_kind": "native provisional",
+          "groups": 23,
+          "families": 15,
+          "branches": 5,
+          "unresolved": 5
+        },
+        "golden_natural_development": {
+          "target": 25,
+          "paired": 25,
+          "label": "Frozen existing natural article evidence, family-disjoint development",
+          "dataset_sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 20,
+          "families": 20,
+          "branches": 16,
+          "unresolved": 0
+        },
+        "golden_novel_development": {
+          "target": 30,
+          "paired": 30,
+          "label": "Novel independently authored product families for model development",
+          "dataset_sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 24,
+          "families": 24,
+          "branches": 16,
+          "unresolved": 0
+        }
+      },
+      "checkpoints": {
+        "original_recipe": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-39/step-150",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "8b7dbe11bbad2ee8223ce453df5db0ca01684b79d2d1f72139bbe34464be7a71",
+            "training-state.pt": "313c28d0aa3c6c5885aaf94124d590f69c35b196e5240d402f0fb986a5b76ec1"
+          },
+          "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+          "steps": 150
+        },
+        "continued_recipe": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-42/step-192",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "b8f377423e9b5fb828b7b4e03312c326ba75990aa51a5d1bc2121cf0c64d23c0",
+            "training-state.pt": "e0839c1048b61e4d0597bf6ec01e40a020fbbbec658bf91a5fa8278d2848ba82"
+          },
+          "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+          "steps": 192
+        }
+      },
+      "phase": "Saved matched base and adapter checkpoint outputs",
+      "updated_at": "2026-11-22T08:19:29.377216+00:00",
+      "checkpoint_scores": {
+        "english_two_minute_native": {
+          "reference": {
+            "cases": 16,
+            "needs_review": 6,
+            "eligible": 15,
+            "eligible_classified": 9,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 1,
+            "appropriate_abstentions": 0,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.3333333333333333,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "original_recipe": {
+            "cases": 16,
+            "needs_review": 7,
+            "eligible": 15,
+            "eligible_classified": 8,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "classified": 9,
+            "ambiguous": 1,
+            "appropriate_abstentions": 0,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.3333333333333333,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "continued_recipe": {
+            "cases": 16,
+            "needs_review": 6,
+            "eligible": 15,
+            "eligible_classified": 9,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 6,
+            "level2_correct": 6,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 1,
+            "appropriate_abstentions": 0,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.3333333333333333,
+            "median_latency_seconds": 1.8755311249988154,
+            "semantic_inferences": 22,
+            "reused_predictions": 0
+          }
+        },
+        "french_two_minute_native": {
+          "reference": {
+            "cases": 20,
+            "needs_review": 10,
+            "eligible": 18,
+            "eligible_classified": 9,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "classified": 10,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 8,
+            "group_weighted_exact": 0.058823529411764705,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 26
+          },
+          "original_recipe": {
+            "cases": 20,
+            "needs_review": 10,
+            "eligible": 18,
+            "eligible_classified": 8,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 10,
+            "ambiguous": 2,
+            "appropriate_abstentions": 0,
+            "wrong_eligible": 7,
+            "group_weighted_exact": 0.058823529411764705,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 26
+          },
+          "continued_recipe": {
+            "cases": 20,
+            "needs_review": 11,
+            "eligible": 18,
+            "eligible_classified": 9,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "classified": 9,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "wrong_eligible": 8,
+            "group_weighted_exact": 0.058823529411764705,
+            "median_latency_seconds": 1.9684335215715691,
+            "semantic_inferences": 26,
+            "reused_predictions": 0
+          }
+        },
+        "dutch_two_minute_dev": {
+          "reference": {
+            "cases": 18,
+            "needs_review": 14,
+            "eligible": 16,
+            "eligible_classified": 4,
+            "correct": 2,
+            "shortlist_hits": 8,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "classified": 4,
+            "wrong_eligible": 2,
+            "group_weighted_exact": 0.14285714285714285,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 23
+          },
+          "original_recipe": {
+            "cases": 18,
+            "classified": 10,
+            "eligible": 16,
+            "eligible_classified": 10,
+            "correct": 2,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 4,
+            "level3_correct": 2,
+            "needs_review": 8,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "wrong_eligible": 8,
+            "group_weighted_exact": 0.14285714285714285,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 23
+          },
+          "continued_recipe": {
+            "cases": 18,
+            "needs_review": 13,
+            "eligible": 16,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 4,
+            "level3_correct": 2,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "classified": 5,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.14285714285714285,
+            "median_latency_seconds": 1.4569380418397486,
+            "semantic_inferences": 23,
+            "reused_predictions": 0
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "reference": {
+            "cases": 17,
+            "needs_review": 7,
+            "eligible": 17,
+            "eligible_classified": 10,
+            "correct": 6,
+            "shortlist_hits": 13,
+            "level1_correct": 9,
+            "level2_correct": 6,
+            "level3_correct": 6,
+            "classified": 10,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.375,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 23
+          },
+          "original_recipe": {
+            "cases": 17,
+            "needs_review": 3,
+            "eligible": 17,
+            "eligible_classified": 14,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "level1_correct": 12,
+            "level2_correct": 9,
+            "level3_correct": 8,
+            "classified": 14,
+            "wrong_eligible": 6,
+            "group_weighted_exact": 0.46875,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 23
+          },
+          "continued_recipe": {
+            "cases": 17,
+            "needs_review": 5,
+            "eligible": 17,
+            "eligible_classified": 12,
+            "correct": 8,
+            "shortlist_hits": 13,
+            "level1_correct": 11,
+            "level2_correct": 8,
+            "level3_correct": 8,
+            "classified": 12,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.46875,
+            "median_latency_seconds": 1.505705083021894,
+            "semantic_inferences": 22,
+            "reused_predictions": 0
+          }
+        },
+        "french_new_native_v2": {
+          "reference": {
+            "cases": 19,
+            "needs_review": 15,
+            "eligible": 17,
+            "eligible_classified": 4,
+            "correct": 1,
+            "shortlist_hits": 5,
+            "level1_correct": 2,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "classified": 4,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.0625,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "original_recipe": {
+            "cases": 19,
+            "needs_review": 13,
+            "eligible": 17,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 5,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "classified": 6,
+            "ambiguous": 2,
+            "appropriate_abstentions": 1,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.125,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 24
+          },
+          "continued_recipe": {
+            "cases": 19,
+            "needs_review": 15,
+            "eligible": 17,
+            "eligible_classified": 4,
+            "correct": 1,
+            "shortlist_hits": 5,
+            "level1_correct": 2,
+            "level2_correct": 1,
+            "level3_correct": 1,
+            "classified": 4,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.0625,
+            "median_latency_seconds": 1.9966069168876857,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          }
+        },
+        "golden_natural_development": {
+          "reference": {
+            "cases": 25,
+            "classified": 6,
+            "eligible": 20,
+            "eligible_classified": 6,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 19,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 4,
+            "group_weighted_exact": 0.1,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 25
+          },
+          "original_recipe": {
+            "cases": 25,
+            "classified": 7,
+            "eligible": 20,
+            "eligible_classified": 7,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 18,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.1,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 25
+          },
+          "continued_recipe": {
+            "cases": 25,
+            "classified": 5,
+            "eligible": 20,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 4,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 20,
+            "ambiguous": 5,
+            "appropriate_abstentions": 5,
+            "wrong_eligible": 3,
+            "group_weighted_exact": 0.1,
+            "median_latency_seconds": 1.4800967501942068,
+            "semantic_inferences": 20,
+            "reused_predictions": 0
+          }
+        },
+        "golden_novel_development": {
+          "reference": {
+            "cases": 30,
+            "needs_review": 25,
+            "eligible": 24,
+            "eligible_classified": 5,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 5,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.0,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 30
+          },
+          "original_recipe": {
+            "cases": 30,
+            "needs_review": 24,
+            "eligible": 24,
+            "eligible_classified": 6,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 1,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 6,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.041666666666666664,
+            "median_latency_seconds": null,
+            "semantic_inferences": 0,
+            "reused_predictions": 30
+          },
+          "continued_recipe": {
+            "cases": 30,
+            "needs_review": 24,
+            "eligible": 24,
+            "eligible_classified": 6,
+            "correct": 1,
+            "shortlist_hits": 6,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 1,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 6,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.041666666666666664,
+            "median_latency_seconds": 1.7025927080539986,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2351923200,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T08:19:29.375197+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "role-v9-384-normal-shortlist",
+        "changes": "Compare ordinary product classification after 384 optimizer updates on the same training trajectory."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 298.997,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-44.jsonl",
+        "sha256": "de3aace63c57342995d5477b97e128dd59796e28228319fe007bf21f8458b6c1"
+      },
+      "decision": "Evaluate the retained 384-update checkpoint on the first fixed nine-source benchmark cohort.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:20:57.162054+00:00",
+        "assessment": "Run 44 completed 175 matched records in 298.997 seconds (35.1 paired/min), 161 fresh model calls and 350 exact previous predictions. No new families or product groups and zero invalid outputs. Native v9 step150 to 384 moves from 18 to 17 exact in 83 eligible, 27 to 22 incorrect issues, and 3/7 to 6/7 correct reviews. Step384 versus .44 improves 15 to 17 exact with one extra wrong, and five to six appropriate reviews. Across 44 Golden Synthetic cases exact holds at three versus two for .44, with incorrect 10 to 8 on continuation versus nine for .44. All 11 synthetic review controls pass. The next test is representative of more sources, with the prior .44 benchmark, label, order and rules fixed.",
+        "examples": [
+          "Step384 correctly withholds French cases 920526, 1073638 and 1105969 that step150 issued. It continues to identify Dutch row 558251 and English article 56920.",
+          "Compared with .44 it adds three exact and loses one. The two new wrong issues lack the true leaf in the offered set. French article 577835 loses the correct step150 outcome as score falls below the issue threshold.",
+          "The same 40 exact options are offered to all three native arms. These are frozen development results rather than release evidence."
+        ],
+        "next_experiment": "Repeat the full original LFM3 and adapted comparison semantics on the two untouched-in-this-v9-evaluation French and English fixed source panels. Preserve the exact provisional reference and verify that the freshly rerun reference matches the previous broad receipt."
+      }
+    },
+    {
+      "round": 45,
+      "hypothesis": "The 384-update v9 checkpoint improves useful exact outcomes on unchanged native input while reducing review errors compared with earlier adaptation.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:21:00.159245+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.1063382090069354,
+          "semantic_inferences": 123
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 2.105572624830529,
+          "semantic_inferences": 123
+        }
+      },
+      "panels": {
+        "french_stratified_native": {
+          "target": 95,
+          "paired": 95,
+          "dataset_sha256": "fb0e29c318fa7ffa0fd036c24d1cf6be1d83085ca43687031b05b495fc08b1c2",
+          "label": "New stratified DirtyInput across seven category areas · provisional Teacher references",
+          "evidence_kind": "native provisional",
+          "unresolved": 23,
+          "groups": 95,
+          "families": 71,
+          "branches": 8
+        },
+        "english_numbered_context_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "20107b979723ee4e65be5301b811ee5f8c09154afbdabc729dae37d074f3285a",
+          "label": "English archive with article-level and group-level XML evidence",
+          "evidence_kind": "native provisional",
+          "unresolved": 19,
+          "groups": 35,
+          "families": 15,
+          "branches": 7
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-22T08:30:10.965603+00:00",
+      "panel_scores": {
+        "french_stratified_native": {
+          "reference": {
+            "cases": 72,
+            "needs_review": 44,
+            "eligible": 71,
+            "eligible_classified": 28,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 21,
+            "level2_correct": 18,
+            "level3_correct": 13,
+            "classified": 28,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          },
+          "challenger": {
+            "cases": 72,
+            "needs_review": 36,
+            "eligible": 71,
+            "eligible_classified": 36,
+            "correct": 11,
+            "shortlist_hits": 39,
+            "level1_correct": 27,
+            "level2_correct": 23,
+            "level3_correct": 15,
+            "classified": 36,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.15492957746478872
+          }
+        },
+        "english_numbered_context_native": {
+          "reference": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          },
+          "challenger": {
+            "cases": 17,
+            "classified": 10,
+            "eligible": 15,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 8,
+            "level1_correct": 8,
+            "level2_correct": 8,
+            "level3_correct": 7,
+            "needs_review": 7,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.3333333333333333
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2237759488,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-42/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "b8f377423e9b5fb828b7b4e03312c326ba75990aa51a5d1bc2121cf0c64d23c0",
+          "training-state.pt": "e0839c1048b61e4d0597bf6ec01e40a020fbbbec658bf91a5fa8278d2848ba82"
+        },
+        "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "steps": 192
+      },
+      "shared_prefix_cache": false,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T08:30:10.965592+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-step384-fixed-benchmark-part-a",
+        "changes": "Evaluate confirmed optimizer continuation with identical native French and English cohorts."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 552.29,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-45.jsonl",
+        "sha256": "63431fb2e4498d314ea296f377782e23b96a5302c71495290c6d9be76a482519"
+      },
+      "decision": "Complete the predeclared other seven source panels to measure the full practical trade-off.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:31:13.010781+00:00",
+        "assessment": "Run 45 completed 131 fresh matched articles in 552.290 seconds (14.23 pairs/min), 246 semantic calls and zero errors. No new labeled groups/families. The 86 eligible represent 86 distinct groups (83 within-panel families). The unchanged model reproduces 16 exact and 22 wrong; at v9 step384 exact is still 16 and wrong increases to 30, missing-correct-option errors increase 14 to 20. The three appropriate reviews hold, and one additional unresolved case is issued. English outcomes remain identical. The 95-record French source alone accounts for all eight net additional known wrong outcomes. The model is not ready for release on partial evidence, and the full matched scope is still useful to guide the next intervention.",
+        "examples": [
+          "French article 342340 acquires a wrong nearby branch when the supported path is absent. Article 597300 is assigned an unrelated branch.",
+          "French article 372106 offers the true leaf but the model selects another same-family leaf where the reference asked for review.",
+          "English matched results preserve 5 exact in 15, 5 wrong and both review controls."
+        ],
+        "next_experiment": "Freshly compare .44 with the same v9-384 checkpoint across the other seven frozen source panels. Reconcile both sections with the original 55/173 baseline and compute correctness, wrong labels and review outcomes for all sources."
       }
     }
   ],
