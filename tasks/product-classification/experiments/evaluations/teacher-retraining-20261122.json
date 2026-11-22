@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed the three-layer comparison and selected explicit missing-candidate training",
-  "updated_at": "2026-11-22T03:37:16.457783+00:00",
+  "phase": "Teacher verified distinct no-option training and chose matched held-out early weights",
+  "updated_at": "2026-11-22T03:50:57.676298+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2425,6 +2425,81 @@
           "All evaluated outputs kept schema validity and original candidate lists. The wider trace records the chosen option before decision thresholds so classification and review effects can be distinguished."
         ],
         "next_experiment": "Keep the original 450-update recipe and exact sample order. In each authored/ordinary stratum separately, withhold the verified exact option from alternating supported articles, using a genuine lower-ranked non-equivalent option and preserving all other original options. Use review as the distinct alternate target and retain optimizer state."
+      }
+    },
+    {
+      "round": 13,
+      "hypothesis": "Training review on distinct plausible missing-option shortlists reduces wrong fallback labels while retaining useful exact classification.",
+      "status": "measured",
+      "started_at": "2026-11-22T03:37:19.723112+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T03:50:04.259593+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 450,
+        "first_loss": 0.13106976449489594,
+        "last_loss": 5.647582530975342,
+        "records": 868,
+        "parameters": 53248,
+        "targets": {
+          "supported": 200,
+          "authored": 75,
+          "withholding_attempts": 195,
+          "missing_expected": 195,
+          "insufficient": 55
+        },
+        "training_offset": 0,
+        "withhold_expected_every": 2,
+        "unique_examples": 450,
+        "unique_groups": 450,
+        "withhold_distinct": true,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-13/step-450",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "eaa7d00fdc40770039e5c579407d1448cfa3c8e9e0aece2585fcf44a873c2127",
+          "training-state.pt": "bf80395b2e2da37a0a69982eaa0d89652126bb1884e9d1d6ae20e373ebbdef85"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 450
+      },
+      "finished_at": "2026-11-22T03:50:04.259575+00:00",
+      "peak_process_rss_bytes": 2474917888,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-distinct-missing-option-choice",
+        "changes": "Fit review when selected independent audited products have their exact offered leaf withheld."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 764.703,
+      "journal_status": "completed",
+      "decision": "Evaluate the common 150-update horizon before extrapolating to a longer review-biased fit.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T03:50:57.675859+00:00",
+        "assessment": "Run 13 performed 450 genuine MPS updates in 764.703 seconds (35.3 updates/min), covering 450 independent training groups, 395 underlying verified positive families and four languages. It used 200 samples with a supported choice, 195 counterfactual missing exact choices and 55 independently insufficient ones, including 75 authored samples. First 150 updates included 71 supported, 66 withheld and 13 inherently insufficient. No newly assessed evaluation groups. Distinct withheld and inherently insufficient mean training loss fell to about .02 in the final 150 while supported loss rose to 4.946 from 1.194 in the first 150. The segments contain different examples. The likely bottleneck is the blend between correct coverage and false issues and needs live paired evidence.",
+        "examples": [
+          "Training step 294 was a supported gardening article with related catalog evidence and a high loss of 11.321. Step 414 supplied an explicit related-item boundary and also remained difficult.",
+          "The exact option removal succeeded for all 195 scheduled supported cases while retaining genuinely retrieved alternatives. Of the first 25 authored examples, 11 remained supported, 10 had a withheld option and four naturally needed review.",
+          "Verified both the 150 and 450 step LoRA matrices. Their fit states carry optimizer and device RNG for distinct continuation if the evidence warrants it."
+        ],
+        "next_experiment": "Measure the early checkpoint against the matching original 150-step recipe and unadapted LFM3 on 145 frozen articles. Audit false issues on the 43 native eligible cases lacking an exact option separately from correct coverage when an option is present."
       }
     }
   ],
