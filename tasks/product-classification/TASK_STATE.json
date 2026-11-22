@@ -326,7 +326,9 @@
     "experiments/artifacts/v5-role-lora-step-042/manifest.json",
     "experiments/artifacts/v5-role-lora-step-084/manifest.json",
     "experiments/artifacts/v6-choice-lora-lower-rate-step-042/manifest.json",
-    "experiments/artifacts/v6-choice-lora-higher-rate-step-042/manifest.json"
+    "experiments/artifacts/v6-choice-lora-higher-rate-step-042/manifest.json",
+    "experiments/artifacts/lora-v7-choice-step-150/manifest.json",
+    "experiments/artifacts/lora-v7-choice-step-450/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2373,24 +2375,20 @@
     }
   },
   "latest_training": {
-    "session": "teacher-two-minute-20261121",
-    "run": 85,
+    "session": "teacher-retraining-20261122",
+    "run": 3,
     "status": "completed",
-    "checkpoint": "experiments/artifacts/v6-choice-lora-higher-rate-step-042/manifest.json",
-    "checkpoint_sha256": "72edfeed00855feb9157a6c4b826ea8abd835b3062392ad3cc230012bac08ac3",
-    "earlier_checkpoint": "experiments/artifacts/v6-choice-lora-lower-rate-step-042/manifest.json",
-    "earlier_checkpoint_sha256": "40d2d0a09bd18b133cf7a641f37ae35a3a49c2fa7aa09318f844ace23c61f621",
-    "progress": "experiments/artifacts/v6-choice-lora-higher-rate-step-042/training-progress.json",
+    "checkpoint": "experiments/artifacts/lora-v7-choice-step-450/manifest.json",
+    "checkpoint_sha256": "7b34d9180a569219a5bb3b8b97307868197157a41ea55962cea09ec6a24a3210",
+    "earlier_checkpoint": "experiments/artifacts/lora-v7-choice-step-150/manifest.json",
+    "earlier_checkpoint_sha256": "fe9f9d751d5f242a4c80bc566e4bb5c822bccf54bf2c484c41a64162ab61bdd8",
+    "progress": "experiments/artifacts/lora-v7-choice-step-450/training-progress.json",
     "device": "mps",
-    "steps": 42,
-    "training_dataset_sha256": "5ef0db0e996c7a2dd00edcab9ef4bd7979414719263060e6b4188b5288260bb4",
+    "steps": 450,
+    "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
     "objective": "candidate_choice",
-    "runtime_seconds": 68.727,
-    "outcome": "Both 42-update choices remain research checkpoints. The stronger rate lost one exact result and added two wrong results on the frozen synthetic panel. The conservative rate reproduced the original outcomes.",
-    "evaluation_runs": [
-      "teacher-two-minute-20261121-86",
-      "teacher-two-minute-20261121-87"
-    ]
+    "runtime_seconds": 666.369,
+    "outcome": "Held-out comparison is running. Two exact checkpoint artifacts have been preserved."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2443,6 +2441,6 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 2
+    "reviewed_runs": 3
   }
 }

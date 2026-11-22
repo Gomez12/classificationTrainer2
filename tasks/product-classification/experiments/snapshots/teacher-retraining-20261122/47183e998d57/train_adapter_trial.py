@@ -1,0 +1,138 @@
+"""Fit one bounded LFM3 adapter and persist its actual training progress."""
+
+import argparse
+from pathlib import Path
+from resource import RUSAGE_CHILDREN, getrusage
+import subprocess
+import sys
+
+from adapter_trials import verified_adapter_directory
+from long_trial import ROOT, TASK, page
+from framework.experiments.runner import now
+from framework.methodology.state import digest, identifier, read_json, write_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    controls = spec["training"]
+    name = controls["dataset"]
+    if Path(name).name != name or Path(name).suffix != ".jsonl":
+        raise ValueError("Invalid training dataset filename")
+    dataset = TASK / "datasets/syntheticdata" / name
+    if digest(dataset) != controls["sha256"]:
+        raise ValueError("Training dataset fingerprint changed")
+
+    folder = args.spec.parent
+    number = spec["round"]
+    output = folder / f"adapter-{number:02}"
+    file = output / "progress.json"
+    progress = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    result = {
+        "round": number, "hypothesis": spec["hypothesis"], "status": "running",
+        "started_at": now(), "metrics": {},
+    }
+
+    def checkpoint(phase):
+        result.update(phase=phase, updated_at=now())
+        if file.is_file():
+            stats = read_json(file)
+            result["device"] = stats["device"]
+            result["training_progress"] = {
+                "steps": stats["steps"], "completed": len(stats["history"]),
+                "first_loss": stats["history"][0]["loss"], "last_loss": stats["history"][-1]["loss"],
+                "records": stats["training_records"], "parameters": stats["trainable_parameters"],
+                "targets": stats.get("targets", {}), "training_offset": stats.get("training_offset", 0),
+            }
+            if stats.get("withhold_expected_every"):
+                result["training_progress"].update(withhold_expected_every=stats["withhold_expected_every"],
+                                                   unique_examples=stats["unique_examples"],
+                                                   unique_groups=stats["unique_groups"])
+            if stats.get("target_gap"):
+                result["training_progress"]["target_gap"] = stats["target_gap"]
+        write_json(folder / f"result-{number:02}.json", result)
+        page(report, progress, result)
+
+    objectives = {"candidate_choice": "tools/train.py", "candidate_entailment": "tools/train.py",
+                  "sold_item_query": "tools/train_query.py", "catalog_embedding": "tools/train_retrieval_adapter.py"}
+    objective = controls.get("objective", "candidate_choice")
+    if objective not in objectives:
+        raise ValueError("Unknown experimental training objective")
+    command = [
+        sys.executable, "-B", objectives[objective], "--model-dir", str(args.model_dir), "--dataset", str(dataset),
+        "--output", str(output), "--steps", str(controls["steps"]), "--seed", str(controls["seed"]),
+        "--learning-rate", str(controls["learning_rate"]), "--retrieval", controls["retrieval"],
+        "--deadline", str(args.deadline), "--wall-deadline", spec["wall_deadline"],
+    ]
+    if objective == "sold_item_query":
+        command.extend(("--natural-every", str(controls.get("natural_every", 2))))
+    elif objective == "candidate_entailment":
+        bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+        command.extend(("--objective", objective, "--bundle", str(bundle),
+                        "--natural-every", str(controls.get("natural_every", 0))))
+    elif objective == "catalog_embedding":
+        bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+        command.extend(("--bundle", str(bundle), "--natural-every", str(controls["natural_every"]),
+                        "--token-limit", str(controls["token_limit"]), "--temperature", str(controls["temperature"])))
+    elif controls.get("deployment_search"):
+        command.extend(("--deployment-search", controls["deployment_search"],
+                        "--natural-every", str(controls.get("natural_every", 0))))
+        if controls["deployment_search"] in {"sealed_series", "sealed_xml", "sealed_machine"}:
+            bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+            command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
+    if resume := controls.get("resume"):
+        previous = resume["adapter"]
+        offset = resume["training_offset"]
+        if (objective != "candidate_choice" or previous["dataset_sha256"] != controls["sha256"]
+                or offset < previous["steps"] or controls.get("withhold_expected_every")):
+            raise ValueError("A continued choice-training segment requires the same dataset and a distinct sample range")
+        source = verified_adapter_directory(ROOT, previous)
+        command.extend(("--adapter-path", str(source), "--training-offset", str(offset)))
+        result["resumed_from"] = {**resume, "optimizer": "fresh"}
+    if controls.get("withhold_expected_every"):
+        if objective != "candidate_choice":
+            raise ValueError("Option withholding requires supervised choice training")
+        command.extend(("--withhold-expected-every", str(controls["withhold_expected_every"])))
+    if target_gap := controls.get("target_gap"):
+        if objective != "candidate_choice" or set(target_gap) != {"weight", "supported", "abstain"}:
+            raise ValueError("Target margins require the supervised choice recipe and all three controls")
+        command.extend(("--target-gap-weight", str(target_gap["weight"]),
+                        "--positive-target-gap", str(target_gap["supported"]),
+                        "--abstain-target-gap", str(target_gap["abstain"])))
+    checkpoint("Loading the verified LFM3 checkpoint for training")
+    with subprocess.Popen(command, cwd=TASK) as trainer:
+        while trainer.poll() is None:
+            try:
+                trainer.wait(timeout=4)
+            except subprocess.TimeoutExpired:
+                checkpoint("Updating the LoRA adapter")
+        result["exit_code"] = trainer.returncode
+
+    stats = read_json(file) if file.is_file() else None
+    finished = len(stats["history"]) if stats else 0
+    destination = output / f"step-{finished:03}"
+    if finished and destination.is_dir():
+        result["adapter"] = {
+            "path": destination.relative_to(ROOT).as_posix(),
+            "files": {part.name: digest(part) for part in sorted(destination.iterdir()) if part.is_file()},
+            "dataset_sha256": controls["sha256"],
+            "steps": finished,
+        }
+    usage = getrusage(RUSAGE_CHILDREN).ru_maxrss
+    result.update(
+        finished_at=now(), peak_process_rss_bytes=usage * (1 if sys.platform == "darwin" else 1024),
+        status="measured" if "adapter" in result and finished == controls["steps"] else
+        "partial" if "adapter" in result else "unmeasured",
+    )
+    checkpoint("Saved the weight-training results for Teacher review")
+    if result["exit_code"]:
+        raise SystemExit(result["exit_code"])
+
+
+if __name__ == "__main__":
+    main()

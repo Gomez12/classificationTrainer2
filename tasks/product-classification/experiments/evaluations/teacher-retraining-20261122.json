@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher confirmed the audited curriculum and selected a longer first weight training",
-  "updated_at": "2026-11-22T01:51:44.090932+00:00",
+  "phase": "Teacher verified optimizer updates and selected matched held-out checkpoints",
+  "updated_at": "2026-11-22T02:03:38.555719+00:00",
   "rounds": [
     {
       "round": 1,
@@ -121,6 +121,67 @@
           "The prior 42-update adapters yielded no practical improvement. A 450-step budget allows more diverse updates while keeping the reference prompt and ranking pinned."
         ],
         "next_experiment": "Train up to 450 rank-eight LFM3 updates at 0.00005 within one standard review interval. Preserve intermediate and final checkpoints for matched evaluation."
+      }
+    },
+    {
+      "round": 3,
+      "hypothesis": "A longer, more diverse LFM3 adaptation can improve exact choices on unseen products whose correct option is already present.",
+      "status": "measured",
+      "started_at": "2026-11-22T01:51:48.199121+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T02:02:54.325959+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 450,
+        "first_loss": 0.13106976449489594,
+        "last_loss": 2.723088264465332,
+        "records": 868,
+        "parameters": 53248,
+        "targets": {
+          "supported": 395,
+          "authored": 75,
+          "insufficient": 55
+        },
+        "training_offset": 0
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-03/step-450",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "1baead541bc731bdd884cb89d0ecfee6d0d7ed77301d5426030d8c6f32da6f3a"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 450
+      },
+      "finished_at": "2026-11-22T02:02:54.325937+00:00",
+      "peak_process_rss_bytes": 1490993152,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-full-shared-ranking-450",
+        "changes": "Longer supervised choice adaptation on a broader audited corpus, with model and shortlist pinned."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 666.369,
+      "journal_status": "completed",
+      "decision": "Measure the exact base, intermediate and final weight states on the same catalog shortlist.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T02:03:38.555284+00:00",
+        "assessment": "Run 3 completed 450 optimizer updates in 666.369 seconds on MPS (40.52 updates/min), with finite nonzero LoRA tensors in checkpoints 150 and 450. It covered 450 distinct input groups, 395 distinct exact catalog families, 395 supported choices and 55 insufficient examples. Seventy-five updates used authored examples. Mean losses by thirds are 0.990, 1.221 and 1.263 across different examples, so the loss series does not establish held-out gain.",
+        "examples": [
+          "The largest training losses occur for insufficient replacement-style records with plausible alternatives.",
+          "The two measured checkpoints use 53,248 trainable parameters and distinct verified adapter hashes.",
+          "No classification score can be assigned to the trained weights before the matched held-out evaluation."
+        ],
+        "next_experiment": "Compare all 120 previously registered disjoint native development and 25 Golden Synthetic development articles across the three weight states, using fresh inferences and identical options."
       }
     }
   ],
