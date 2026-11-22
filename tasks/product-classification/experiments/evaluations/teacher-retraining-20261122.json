@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured limited broad transfer and selected one exact training continuation",
-  "updated_at": "2026-11-22T07:55:05.081071+00:00",
+  "phase": "Teacher verified the exact continuation and selected held-out tests of both later checkpoints",
+  "updated_at": "2026-11-22T08:06:32.932796+00:00",
   "rounds": [
     {
       "round": 1,
@@ -8998,6 +8998,93 @@
           "The score gains do not justify changing the frozen broad benchmark recommendation. The next run tests trained weights with exact optimizer state and no runtime threshold changes."
         ],
         "next_experiment": "Resume at total update 192 with the recorded AdamW and CPU/MPS random state, keeping the same model, training examples, loss and random order. Include the previously unseen 16 role groups before measuring transfer again."
+      }
+    },
+    {
+      "round": 42,
+      "hypothesis": "Completing a full pass of independent product-role groups on an exact optimizer continuation improves article and review choices beyond the partially exposed trajectory.",
+      "status": "measured",
+      "started_at": "2026-11-22T07:55:08.384884+00:00",
+      "metrics": {},
+      "resumed_from": {
+        "adapter": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-39/step-192",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "4e45f6f38d441522c2b43c4b27922caf3db16a0cdd3736acdb2e9db3e827f2b1",
+            "training-state.pt": "245af9a7f584aa7c93238c636e6cc947ce1e3214fb9d190f79cf416f98c8c350"
+          },
+          "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+          "steps": 192
+        },
+        "training_offset": 192,
+        "optimizer": "continue"
+      },
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T08:05:48.917433+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 192,
+        "completed": 192,
+        "first_loss": 2.31862473487854,
+        "last_loss": 0.6818995475769043,
+        "records": 1022,
+        "parameters": 53248,
+        "targets": {
+          "insufficient": 17,
+          "authored": 43,
+          "supported": 111,
+          "role_pairs": 64,
+          "role_controls": 20,
+          "counterfactual_pairs": 56
+        },
+        "training_offset": 192,
+        "fit_state": "resumed",
+        "role_contrast": {
+          "every": 3,
+          "weight": 0.5,
+          "gap": 1.25,
+          "observed_groups": 64
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-42/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "b8f377423e9b5fb828b7b4e03312c326ba75990aa51a5d1bc2121cf0c64d23c0",
+          "training-state.pt": "e0839c1048b61e4d0597bf6ec01e40a020fbbbec658bf91a5fa8278d2848ba82"
+        },
+        "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "steps": 192
+      },
+      "finished_at": "2026-11-22T08:05:48.917416+00:00",
+      "peak_process_rss_bytes": 1963589632,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-role-optimizer-continuation",
+        "changes": "Continue the exact weight, optimizer and sample trajectory to cover the complete role inventory."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 640.695,
+      "journal_status": "completed",
+      "decision": "Evaluate first complete role coverage and the final continuation weights on the same held-out groups.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:06:32.932469+00:00",
+        "assessment": "Run 42 completed all 192 additional updates in 640.695 seconds (18.0/min). AdamW state on each of four tensors reaches exactly 384, including the same model, data and device RNG recipe. Recorded 64 paired updates in this segment, 16 previously unexposed groups before cumulative step 240, and 20 role controls. This brings cumulative independent role groups to 80 and control exposures to 42. No evaluation groups or families were introduced. Last 16 training role batches in this segment average loss 2.308, with both margins positive on 6/16. The different groups and repeated exposures limit interpretation before held-out evaluation.",
+        "examples": [
+          "The checkpoint at local step 12 retained the original model data and AdamW step on all four tensors at 204, proving the continuation rather than a fresh optimizer.",
+          "At the first completed group sweep, cumulative update 240 has opposite margins -1.258 and +2.613 on that training pair. By update 384 the current training pair has both positive margins +0.695 and +2.715.",
+          "The two archived snapshots have verified finite nonzero weights and full optimizer state."
+        ],
+        "next_experiment": "Compare 70 independent golden synthetic role articles with fixed shared candidates. Reuse only the two genuinely measured v9 arms from run 40 and score both continued checkpoints and the original model freshly."
       }
     }
   ],
