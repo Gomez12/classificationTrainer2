@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 from time import monotonic
 
-from adapter_trials import load_adapter
+from adapter_trials import load_adapter, verified_adapter_directory
 from archive_trial import reader
 from binary_options import BinaryOptions
 from binary_support_trial import match_question
@@ -18,6 +18,30 @@ from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import TASK, page
+
+
+def classified_alternatives(rows):
+    cases = defaultdict(dict)
+    for row in rows:
+        arms = cases[row["suite"], row["id"]]
+        if row["method"] in arms:
+            raise ValueError("Duplicate matched decision")
+        arms[row["method"]] = row
+    for (suite, identity), arms in cases.items():
+        original, learned = (arms[name] for name in ("reference", "challenger"))
+        if len(arms) != 2 or any(original[key] != learned[key]
+                                 for key in ("group", "expected", "candidates", "validation_status")):
+            raise ValueError("Verifier proposals require matched classifiers with identical candidate lists")
+        if original["status"] != "needs_review" or learned["status"] != "classified":
+            continue
+        expected, proposed = original["expected"], learned["prediction"]
+        if not proposed or proposed not in learned["candidates"]:
+            raise ValueError("The learned classification is absent from its candidate list")
+        kind = ("exact" if proposed == expected else "wrong" if expected
+                else original["validation_status"] or "review")
+        yield {"scope": "fresh_native" if original["validation_status"] else "fresh_synthetic",
+               "suite": suite, "id": identity, "expected": expected, "alternate": proposed,
+               "kind": kind, "margin": learned["margin"]}
 
 
 def main():
@@ -32,11 +56,21 @@ def main():
     report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
     source = archive["rounds"][spec["proposal_round"] - 1]
     trace = (ROOT / source["diagnostics"]["path"]).resolve()
-    if (not source.get("teacher_review") or not trace.is_relative_to(folder.resolve())
+    if (not source.get("teacher_review") or source["status"] != "measured"
+            or source["reference"] != spec["reference"] or not trace.is_relative_to(folder.resolve())
             or digest(trace) != source["diagnostics"]["sha256"]):
         raise ValueError("Archived proposals differ from the reviewed replay")
+    proposal_rows = read_jsonl(trace)
+    if spec.get("paired_classification_trace"):
+        original = read_json(TASK / "experiments/configs" /
+                             f"{identifier(spec['session'])}-{spec['proposal_round']:02}.json")
+        if original["panels"] != spec["panels"] or original["sample_seed"] != spec["panel_seed"]:
+            raise ValueError("Proposal review requires the original article panel definitions and seed")
+        if len(proposal_rows) != 2 * sum(panel["count"] for panel in spec["panels"].values()):
+            raise ValueError("The archived paired proposal population is incomplete")
+        proposal_rows = classified_alternatives(proposal_rows)
     proposals = defaultdict(list)
-    for row in read_jsonl(trace):
+    for row in proposal_rows:
         proposals[row["suite"]].append(row)
     bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
     manifest = verify(bundle)
@@ -61,6 +95,12 @@ def main():
     classifier.warm()
     model = classifier.model
     model.model = load_adapter(ROOT, model.model, spec["support_adapter"])
+    extra_adapters = spec.get("comparison_adapters", {})
+    for name, descriptor in extra_adapters.items():
+        if name in {"base", "adapter", "default"}:
+            raise ValueError("Use a distinct name for an extra verifier")
+        directory = verified_adapter_directory(ROOT, descriptor)
+        model.model.load_adapter(directory, identifier(name), local_files_only=True, is_trainable=False)
     scorer = BinaryOptions(model, 0)
     result["device"] = model.device
     complete = True
@@ -80,19 +120,26 @@ def main():
                 prompt = match_question(products[identity], catalog, [leaf])
                 with model.model.disable_adapter():
                     base, base_seconds = scorer.choose(prompt, 1)
+                model.model.set_adapter("default", inference_mode=True)
                 adapter, adapter_seconds = scorer.choose(prompt, 1)
+                measured = {"base": (base["A"], base_seconds), "adapter": (adapter["A"], adapter_seconds)}
+                for name in extra_adapters:
+                    model.model.set_adapter(name, inference_mode=True)
+                    score, seconds = scorer.choose(prompt, 1)
+                    measured[name] = score["A"], seconds
                 data = {"scope": item["scope"], "suite": suite, "id": identity, "group": case["group"],
                         "proposed": leaf, "expected": case["expected"], "kind": item["kind"],
-                        "choice_margin": item["margin"], "binary_base": base["A"], "binary_adapter": adapter["A"]}
+                        "choice_margin": item["margin"],
+                        **{f"binary_{arm}": score for arm, (score, _) in measured.items()}}
                 output.write(json.dumps(data, ensure_ascii=False) + "\n")
-                for arm, score, seconds in (("base", base["A"], base_seconds), ("adapter", adapter["A"], adapter_seconds)):
+                for arm, (score, seconds) in measured.items():
                     rates[arm].append(seconds)
                     cohort = samples[item["scope"]]
                     cohort[arm].update([f"seen_{item['kind']}"])
                     for threshold in spec["binary_thresholds"]:
                         if score >= threshold:
                             cohort[arm][f"accepted_{threshold:g}_{item['kind']}"] += 1
-                if sum(map(len, rates.values())) % 8 == 0:
+                if len(rates["base"]) % 4 == 0:
                     publish(f"Compared support for {len(rates['base'])} proposals")
             output.flush()
             if not complete:

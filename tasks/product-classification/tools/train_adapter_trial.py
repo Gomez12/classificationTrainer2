@@ -68,6 +68,8 @@ def main():
                 result["training_progress"]["role_contrast"] = stats["role_contrast"]
             if stats.get("order_consistency"):
                 result["training_progress"]["order_consistency"] = stats["order_consistency"]
+            if stats.get("matched_entailment"):
+                result["training_progress"]["matched_entailment"] = stats["matched_entailment"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -154,6 +156,12 @@ def main():
             raise ValueError("Option order consistency requires the supervised choice recipe")
         command.extend(("--order-consistency-weight", str(order["weight"]),
                         "--order-consistency-every", str(order["every"])))
+    if entailment := controls.get("matched_entailment"):
+        if objective != "candidate_entailment" or set(entailment) != {"control_every", "gap", "weight"}:
+            raise ValueError("Matched entailment requires the supervised support objective and explicit controls")
+        command.extend(("--matched-entailment-controls", str(entailment["control_every"]),
+                        "--matched-entailment-gap", str(entailment["gap"]),
+                        "--matched-entailment-weight", str(entailment["weight"])))
     if geometry := controls.get("lora_geometry"):
         if (objective != "candidate_choice" or controls.get("resume")
                 or not {"rank", "attention_layers"} <= geometry.keys()

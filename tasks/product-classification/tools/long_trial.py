@@ -394,6 +394,12 @@ def page(report, session, active=None):
                 ("Role-paired updates", values["targets"].get("role_pairs", 0)),
                 ("Role review controls used", values["targets"].get("role_controls", 0)),
             ))
+        if matched := values.get("matched_entailment"):
+            training_rows.extend((
+                ("Independent support groups used", matched["groups_seen"]),
+                ("Matched support and rejection updates", values["targets"].get("matched_updates", 0)),
+                ("Missing-evidence updates", values["targets"].get("review_updates", 0)),
+            ))
         sections.append(("Weight training", table(("Measure", "Result"), training_rows)
                         + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
     checkpoints = next((item for item in reversed(rounds) if item.get("checkpoint_scores")), None)
@@ -459,6 +465,24 @@ def page(report, session, active=None):
             ("Panel", "Articles evaluated", "Supported options accepted", "Unsupported options rejected",
              "Exact option scored above alternative"), rows,
         ) + "<p>The expected class is supplied as an option. These measurements isolate candidate scoring.</p>"))
+    selective_checks = []
+    for item in rounds:
+        for cohort, arms in item.get("selective_support", {}).items():
+            for arm, counts in arms.items():
+                cells = [f"{counts.get(f'accepted_0_{kind}', 0)} / {counts.get(f'seen_{kind}', 0)}"
+                         for kind in ("exact", "wrong")]
+                reviewed = ("insufficient", "review")
+                control_pass = sum(counts.get(f"accepted_0_{kind}", 0) for kind in reviewed)
+                controls = sum(counts.get(f"seen_{kind}", 0) for kind in reviewed)
+                unresolved = f"{counts.get('accepted_0_unresolved', 0)} / {counts.get('seen_unresolved', 0)}"
+                selective_checks.append((item["round"], cohort.replace("_", " "), arm, *cells,
+                                         f"{control_pass} / {controls}", unresolved))
+    if selective_checks:
+        sections.append(("Review of proposed categories", table(
+            ("Run", "Scope", "Verifier", "Exact proposals accepted", "Wrong proposals accepted",
+             "Missing-evidence proposals accepted", "Unresolved proposals accepted"), selective_checks,
+        ) + "<p>These counts use a Yes–No score difference of zero. The score is uncalibrated. "
+            "The denominator contains only previously proposed categories.</p>"))
     summary = session.get("summary", {})
     if summary:
         sections.extend((name, bullets([items] if isinstance(items, str) else items))

@@ -216,6 +216,9 @@ def main():
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
     parser.add_argument("--natural-every", type=int, default=0)
+    parser.add_argument("--matched-entailment-controls", type=int, default=0)
+    parser.add_argument("--matched-entailment-gap", type=float, default=1.5)
+    parser.add_argument("--matched-entailment-weight", type=float, default=0.35)
     parser.add_argument("--withhold-expected-every", type=int, default=0)
     parser.add_argument("--withhold-distinct", action="store_true")
     parser.add_argument("--target-gap-weight", type=float, default=0.0)
@@ -246,6 +249,11 @@ def main():
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
     branch = args.objective == "catalog_branch"
+    matched_controls = args.matched_entailment_controls
+    if matched_controls and (not binary or matched_controls < 2 or args.natural_every or args.adapter_path
+                             or not isfinite(args.matched_entailment_gap) or args.matched_entailment_gap <= 0
+                             or not isfinite(args.matched_entailment_weight) or args.matched_entailment_weight < 0):
+        parser.error("Matched entailment needs a fresh binary fit and a valid review interval, gap and weight")
     counterfactual = args.counterfactual_weight > 0
     role_controls = None
     if args.role_every:
@@ -350,6 +358,10 @@ def main():
     ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
     if args.natural_every and (not natural or not ordinary):
         parser.error("The training inventory needs both authored and catalog-derived examples")
+    matched_entailment = None
+    if matched_controls:
+        from matched_entailment import contrast_loss, schedule
+        matched_entailment = schedule(unique, rng, matched_controls)
     fit_recipe = {
         "dataset_sha256": metadata["sha256"], "bundle_sha256": args.bundle_sha256, "device": model.device,
         "seed": args.seed, "objective": args.objective, "retrieval": args.retrieval,
@@ -367,6 +379,10 @@ def main():
     if order_fit:
         fit_recipe["order_consistency"] = {"weight": args.order_consistency_weight,
                                            "every": args.order_consistency_every}
+    if matched_entailment:
+        fit_recipe["matched_entailment"] = {"control_every": matched_controls,
+                                            "gap": args.matched_entailment_gap,
+                                            "weight": args.matched_entailment_weight}
     if args.restore_fit_state:
         restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
                           args.training_offset)
@@ -381,6 +397,10 @@ def main():
         encoded = model.encode(conversation)
         scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
         return torch.stack([scores[group].max() for group in tokens]).unsqueeze(0)
+
+    def entailment_scores(row):
+        conversation, tokens, *_ = entailment_example(classifier, row, answer_tokens)
+        return choice_scores(conversation, tokens)
 
     targets, branch_targets = Counter(), Counter()
     training_index = args.training_offset
@@ -398,17 +418,20 @@ def main():
             break
         repeat = bool(last_supported and repeats_withheld and step % args.withhold_expected_every == 0)
         role_group = None
+        entailment_unit = None
         if repeat:
             row = last_supported
         else:
             training_index += 1
             stratum_index = training_index
+            if matched_entailment:
+                entailment_unit = matched_entailment(training_index)
             if role_controls:
                 role_count, remainder = divmod(training_index, role_controls["every"])
                 if remainder == 0:
                     role_group = role_groups[(role_count - 1) % len(role_groups)]
                 stratum_index -= role_count
-            if role_group:
+            if role_group or entailment_unit:
                 row = None
             elif args.natural_every:
                 authored_steps = stratum_index // args.natural_every
@@ -421,7 +444,12 @@ def main():
         withheld = repeat or bool(args.withhold_distinct and row["expected"]
                                   and stratum_index % args.withhold_expected_every == 0)
         paired = None
-        if role_group:
+        if entailment_unit:
+            targets["matched_updates" if len(entailment_unit) == 2 else "review_updates"] += 1
+            encountered_groups.add(entailment_unit[0]["group"])
+            for observation in entailment_unit:
+                targets[observation["contrast"]] += 1
+        elif role_group:
             targets["role_pairs"] += 1
             targets["role_controls"] += len(role_group) == 3
             paired_role_groups.add(role_group[0]["group"])
@@ -453,7 +481,10 @@ def main():
             encountered.add(row["evidence_key"])
             encountered_groups.add(row["group"])
         optimizer.zero_grad(set_to_none=True)
-        if role_group:
+        if entailment_unit:
+            loss, entailment_separation = contrast_loss(torch, entailment_unit, entailment_scores,
+                                                        args.matched_entailment_gap, args.matched_entailment_weight)
+        elif role_group:
             loss, role_margins = role_loss(torch, role_group, products, classifier, formatter, choice_scores,
                                            CHOICES + ABSTAIN, role_controls, args.seed + training_index)
         else:
@@ -496,6 +527,9 @@ def main():
                 event["counterfactual_delta"] = float(delta.detach())
         if role_group:
             event["role_margins"] = role_margins
+        if entailment_unit:
+            event.update(entailment_separation=entailment_separation, example=entailment_unit[0]["id"],
+                         contrasts=[row["contrast"] for row in entailment_unit])
         if args.withhold_expected_every:
             event.update(purpose=purpose, withholding_attempted=withheld, unique_examples=len(encountered),
                          unique_groups=len(encountered_groups))
@@ -523,6 +557,8 @@ def main():
             **({"role_contrast": {**role_controls, "observed_groups": len(paired_role_groups)}}
                if role_controls else {}),
             **({"order_consistency": fit_recipe["order_consistency"]} if order_fit else {}),
+            **({"matched_entailment": {**fit_recipe["matched_entailment"], "groups_seen": len(encountered_groups)}}
+               if matched_entailment else {}),
         })
         print(event, flush=True)
 
