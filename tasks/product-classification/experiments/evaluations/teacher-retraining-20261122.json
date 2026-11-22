@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed 720 family-embedding updates and verified three LoRA checkpoints",
-  "updated_at": "2026-11-22T02:49:30.265512+00:00",
+  "phase": "Teacher rejected the full-catalog retrieval adapter and selected a controlled model-capacity ablation",
+  "updated_at": "2026-11-22T03:15:24.351135+00:00",
   "rounds": [
     {
       "round": 1,
@@ -1372,6 +1372,502 @@
           "The earlier classifier could not access 43 of 83 expected choices. The planned measurement isolates the ability to recover catalog options."
         ],
         "next_experiment": "Encode all official families using the training templates. Compare identical full-catalog cosine ranking with and without the fitted adapter, alongside the current sealed lexical ranking, on the frozen native development slices and synthetic development set."
+      }
+    },
+    {
+      "round": 9,
+      "hypothesis": "A trained LFM3 family representation retrieves correct families beyond the sealed lexical pool without relying on exposed evaluation labels.",
+      "status": "partial",
+      "started_at": "2026-11-22T02:49:34.383631+00:00",
+      "metrics": {},
+      "retrieval_panels": {},
+      "retrieval_metrics": {},
+      "phase": "Saved completed index shards for a later review",
+      "updated_at": "2026-11-22T03:04:10.793836+00:00",
+      "peak_process_rss_bytes": 1742110720,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1"
+      },
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-08/step-720",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "f22cdc6dfd987d5c3b2d5b8d1eb2522f01f40b12529c308872a793c725120e42"
+        },
+        "dataset_sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+        "steps": 720
+      },
+      "family_index": {
+        "target": 4688,
+        "encoded": 3328,
+        "reused": 0,
+        "fresh": 3488,
+        "manifest": ".artifacts/catalog-family-index/c6ad9f459536649eebd00e12734e9acdb1d4d2dab7419ab5cc3f4df33a9948e5/manifest.json",
+        "id": "c6ad9f459536649eebd00e12734e9acdb1d4d2dab7419ab5cc3f4df33a9948e5"
+      },
+      "finished_at": "2026-11-22T03:04:10.793812+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-family-cosine-step720",
+        "changes": "720 trained family contrast updates in exhaustive family retrieval."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 878.095,
+      "journal_status": "completed",
+      "decision": "Reuse all verified index shards and finish the same full-catalog experiment.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T03:04:41.226752+00:00",
+        "assessment": "Run 9 reached the bounded review after 878.095s with 3,328/4,688 saved rows and 160 extra encoded but unsealed. The durable throughput was 227.4 family rows per minute, with two model arms per family. Thirteen SHA-256 verified shards were contiguous, all 2048-dimensional vectors were finite and every aligned base/adapter vector pair differed. No native or synthetic articles were scored. Encoding the whole catalog remains the time bottleneck.",
+        "examples": [
+          "Both arms are stored for catalog positions 0–3,327. No index row was silently dropped.",
+          "The in-flight shard at position 3,328 was left uncommitted and will be regenerated.",
+          "There are no retrieval error examples yet because no labels were scored on a truncated corpus."
+        ],
+        "next_experiment": "Resume with identical controls and fingerprints. Index the remaining 1,360 catalog families, then measure official family and leaf containment on the fixed development panels."
+      }
+    },
+    {
+      "round": 10,
+      "hypothesis": "A trained LFM3 family representation retrieves correct families beyond the sealed lexical pool without relying on exposed evaluation labels.",
+      "status": "measured",
+      "started_at": "2026-11-22T03:04:44.961377+00:00",
+      "metrics": {},
+      "retrieval_panels": {
+        "english_two_minute_native": {
+          "target": 15,
+          "paired": 15,
+          "groups": 15,
+          "families": 14,
+          "evidence_kind": "native provisional"
+        },
+        "french_two_minute_native": {
+          "target": 18,
+          "paired": 18,
+          "groups": 17,
+          "families": 17,
+          "evidence_kind": "native provisional"
+        },
+        "dutch_two_minute_dev": {
+          "target": 16,
+          "paired": 16,
+          "groups": 14,
+          "families": 14,
+          "evidence_kind": "native provisional"
+        },
+        "dutch_two_minute_holdout": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 16,
+          "evidence_kind": "native provisional"
+        },
+        "french_new_native_v2": {
+          "target": 17,
+          "paired": 17,
+          "groups": 16,
+          "families": 15,
+          "evidence_kind": "native provisional"
+        },
+        "golden_natural_development": {
+          "target": 20,
+          "paired": 20,
+          "groups": 20,
+          "families": 20,
+          "evidence_kind": "synthetic development"
+        }
+      },
+      "retrieval_metrics": {
+        "english_two_minute_native": {
+          "lexical": {
+            "eligible": 15,
+            "family_at_1": 7,
+            "family_at_4": 8,
+            "family_at_8": 10,
+            "family_at_16": 11,
+            "family_at_48": 12,
+            "shortlist_changes": 0,
+            "leaf_at_8": 7,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 15,
+            "family_at_1": 6,
+            "family_at_4": 8,
+            "family_at_8": 10,
+            "family_at_16": 11,
+            "family_at_48": 12,
+            "shortlist_changes": 0,
+            "leaf_at_8": 7,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "base_family": {
+            "eligible": 15,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 12,
+            "leaf_at_8": 7,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 15,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 13,
+            "leaf_at_8": 7,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          }
+        },
+        "french_two_minute_native": {
+          "lexical": {
+            "eligible": 18,
+            "family_at_1": 3,
+            "family_at_4": 7,
+            "family_at_8": 9,
+            "family_at_16": 11,
+            "family_at_48": 13,
+            "shortlist_changes": 0,
+            "leaf_at_8": 6,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 18,
+            "family_at_1": 3,
+            "family_at_4": 7,
+            "family_at_8": 10,
+            "family_at_16": 11,
+            "family_at_48": 14,
+            "shortlist_changes": 0,
+            "leaf_at_8": 7,
+            "new_leaf_at_8": 1,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 1
+          },
+          "base_family": {
+            "eligible": 18,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 15,
+            "leaf_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 2,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 18,
+            "family_at_1": 0,
+            "family_at_4": 1,
+            "family_at_8": 1,
+            "family_at_16": 2,
+            "family_at_48": 5,
+            "shortlist_changes": 16,
+            "leaf_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 2,
+            "new_family_at_8": 1
+          }
+        },
+        "dutch_two_minute_dev": {
+          "lexical": {
+            "eligible": 16,
+            "family_at_1": 4,
+            "family_at_4": 9,
+            "family_at_8": 11,
+            "family_at_16": 11,
+            "family_at_48": 11,
+            "shortlist_changes": 0,
+            "leaf_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 16,
+            "family_at_1": 4,
+            "family_at_4": 9,
+            "family_at_8": 11,
+            "family_at_16": 11,
+            "family_at_48": 11,
+            "shortlist_changes": 0,
+            "leaf_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "base_family": {
+            "eligible": 16,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 15,
+            "leaf_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 16,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 16,
+            "leaf_at_8": 8,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          }
+        },
+        "dutch_two_minute_holdout": {
+          "lexical": {
+            "eligible": 17,
+            "family_at_1": 9,
+            "family_at_4": 13,
+            "family_at_8": 14,
+            "family_at_16": 14,
+            "family_at_48": 14,
+            "shortlist_changes": 0,
+            "leaf_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 17,
+            "family_at_1": 9,
+            "family_at_4": 13,
+            "family_at_8": 14,
+            "family_at_16": 14,
+            "family_at_48": 14,
+            "shortlist_changes": 0,
+            "leaf_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "base_family": {
+            "eligible": 17,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 10,
+            "leaf_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 17,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 13,
+            "leaf_at_8": 13,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          }
+        },
+        "french_new_native_v2": {
+          "lexical": {
+            "eligible": 17,
+            "family_at_1": 4,
+            "family_at_4": 8,
+            "family_at_8": 8,
+            "family_at_16": 10,
+            "family_at_48": 11,
+            "shortlist_changes": 0,
+            "leaf_at_8": 5,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 17,
+            "family_at_1": 4,
+            "family_at_4": 8,
+            "family_at_8": 8,
+            "family_at_16": 9,
+            "family_at_48": 10,
+            "shortlist_changes": 0,
+            "leaf_at_8": 5,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "base_family": {
+            "eligible": 17,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 0,
+            "shortlist_changes": 15,
+            "leaf_at_8": 5,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 17,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 0,
+            "family_at_16": 0,
+            "family_at_48": 1,
+            "shortlist_changes": 17,
+            "leaf_at_8": 5,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          }
+        },
+        "golden_natural_development": {
+          "lexical": {
+            "eligible": 20,
+            "family_at_1": 2,
+            "family_at_4": 5,
+            "family_at_8": 5,
+            "family_at_16": 6,
+            "family_at_48": 6,
+            "shortlist_changes": 0,
+            "leaf_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "description_lexical": {
+            "eligible": 20,
+            "family_at_1": 2,
+            "family_at_4": 5,
+            "family_at_8": 5,
+            "family_at_16": 6,
+            "family_at_48": 6,
+            "shortlist_changes": 0,
+            "leaf_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "base_family": {
+            "eligible": 20,
+            "family_at_1": 0,
+            "family_at_4": 0,
+            "family_at_8": 1,
+            "family_at_16": 1,
+            "family_at_48": 1,
+            "shortlist_changes": 13,
+            "leaf_at_8": 4,
+            "new_leaf_at_8": 0,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 0
+          },
+          "learned_family": {
+            "eligible": 20,
+            "family_at_1": 1,
+            "family_at_4": 1,
+            "family_at_8": 2,
+            "family_at_16": 3,
+            "family_at_48": 5,
+            "shortlist_changes": 16,
+            "leaf_at_8": 6,
+            "new_leaf_at_8": 2,
+            "lost_leaf_at_8": 0,
+            "new_family_at_8": 1
+          }
+        }
+      },
+      "phase": "Saved whole-catalog family ranks and exact-leaf reserve measurements",
+      "updated_at": "2026-11-22T03:14:13.283617+00:00",
+      "peak_process_rss_bytes": 2193915904,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1"
+      },
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-08/step-720",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "f22cdc6dfd987d5c3b2d5b8d1eb2522f01f40b12529c308872a793c725120e42"
+        },
+        "dataset_sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+        "steps": 720
+      },
+      "family_index": {
+        "target": 4688,
+        "encoded": 4688,
+        "reused": 3328,
+        "fresh": 1360,
+        "manifest": ".artifacts/catalog-family-index/c6ad9f459536649eebd00e12734e9acdb1d4d2dab7419ab5cc3f4df33a9948e5/manifest.json",
+        "id": "c6ad9f459536649eebd00e12734e9acdb1d4d2dab7419ab5cc3f4df33a9948e5",
+        "manifest_sha256": "567f8a98fb5ddc8916952a4df39009fd0c1d977ef6bbc3ffef898bcaa7b62771"
+      },
+      "query_batch_median_seconds": 7.574858292005956,
+      "finished_at": "2026-11-22T03:14:13.283606+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-family-cosine-step720",
+        "changes": "720 trained family contrast updates in exhaustive family retrieval."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 570.766,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-10.jsonl",
+        "sha256": "6b7254b999ea7f14c0264718c3527a9b2926ea80a6335bed951e5457fa8030e1"
+      },
+      "decision": "Preserve the family adapter as research and retain the existing lexical retrieval. Train a wider choice adapter with the original run 3 sample order and objective.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T03:15:24.350719+00:00",
+        "assessment": "Run 10 reused 3,328 checked vectors and finished all 1,360 missing families. It measured 103 matched eligible articles in 570.766s including indexing, about 10.8 articles per minute end to end, peak RSS 2.19 GB. The 83 native articles are 78 groups and 76 families, and the 20 Golden Synthetic articles add 20 groups and 20 families. The same panels had already been checked in this session, so this adds zero independent labelled groups. On native data, top-eight family recall is 0/83 unadapted cosine, 1/83 trained cosine and 52/83 sealed lexical. The learned reserve produced 37/83 exact available leaves versus 39/83 lexical; two losses and zero gains. On synthetic data, its reserve added two exact options (4 to 6 of 20), with no corresponding native gain. The practical bottleneck remains candidate availability and safe disambiguation.",
+        "examples": [
+          "For French article 646490, the expected Bitset family entered learned rank 3 but the top embedding family was Inbouwdozen and the reserve still failed to offer the correct leaf.",
+          "The learned arm retrieved no correct top-eight family in the two Dutch panels or the English panel.",
+          "The learned synthetic reserve added an Afschrijfliniaal leaf and a second case. Baseline retrieval remains materially stronger on real examples."
+        ],
+        "next_experiment": "Keep the input evidence, exact sealed candidate search, 450-update budget, optimizer rate, random seed, and rank. Fit q/v projections in layers 18, 20 and 22 instead of layer 22 only. Preserve reproducible intermediate weights and fit state, then assess the common 150-update horizon."
       }
     }
   ],

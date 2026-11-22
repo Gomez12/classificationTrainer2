@@ -33,17 +33,24 @@ def matched_recipes(spec, session):
     checkpoints = spec["checkpoints"]
     by_rate = spec.get("compare_learning_rate", False)
     by_margin = spec.get("compare_target_gap", False)
-    if by_rate and by_margin:
+    by_geometry = spec.get("compare_lora_geometry", False)
+    if sum((by_rate, by_margin, by_geometry)) > 1:
         raise ValueError("Isolate one training recipe change in a comparison")
-    variants = ("lower_rate", "higher_rate") if by_rate else (
-        ("original_recipe", "margin_recipe") if by_margin else RECIPE_METHODS[1:])
+    if by_geometry:
+        variants = ("original_recipe", "wider_recipe")
+    elif by_margin:
+        variants = ("original_recipe", "margin_recipe")
+    elif by_rate:
+        variants = ("lower_rate", "higher_rate")
+    else:
+        variants = RECIPE_METHODS[1:]
     if set(requested) != set(variants) or set(checkpoints) != set(variants) or len(set(requested.values())) != 2:
         raise ValueError("Compare the two registered training recipes")
     if len({checkpoints[name]["steps"] for name in variants}) != 1:
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate or by_margin:
+    if by_rate or by_margin or by_geometry:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
@@ -60,6 +67,15 @@ def matched_recipes(spec, session):
             new = {k: value for k, value in higher.items() if k not in dropped}
             if lower.get("target_gap") or not higher.get("target_gap") or original != new:
                 raise ValueError("The target-gap comparison requires otherwise identical training recipes")
+        if by_geometry:
+            dropped = {"lora_geometry", "retain_fit_state"}
+            original = {k: value for k, value in lower.items() if k not in dropped}
+            wider = {k: value for k, value in higher.items() if k not in dropped}
+            first = lower.get("lora_geometry", {"rank": 8, "attention_layers": [22]})
+            second = higher.get("lora_geometry", first)
+            if (original != wider or first["rank"] != second["rank"]
+                    or not set(first["attention_layers"]) < set(second["attention_layers"])):
+                raise ValueError("Compare a strict extension of the LoRA attention layers at the same rank and recipe")
     for method in variants:
         run = by_run[requested[method]]
         descriptor = checkpoints[method]
