@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher rejected the full-catalog retrieval adapter and selected a controlled model-capacity ablation",
-  "updated_at": "2026-11-22T03:15:24.351135+00:00",
+  "phase": "Teacher verified a 386-update wider fit and chose the fixed-panel 150-update comparison",
+  "updated_at": "2026-11-22T03:30:54.660296+00:00",
   "rounds": [
     {
       "round": 1,
@@ -1868,6 +1868,77 @@
           "The learned synthetic reserve added an Afschrijfliniaal leaf and a second case. Baseline retrieval remains materially stronger on real examples."
         ],
         "next_experiment": "Keep the input evidence, exact sealed candidate search, 450-update budget, optimizer rate, random seed, and rank. Fit q/v projections in layers 18, 20 and 22 instead of layer 22 only. Preserve reproducible intermediate weights and fit state, then assess the common 150-update horizon."
+      }
+    },
+    {
+      "round": 11,
+      "hypothesis": "Updating three late attention layers learns product-role evidence and calibrated choice behavior better than updating only layer 22 on the same articles.",
+      "status": "partial",
+      "started_at": "2026-11-22T03:15:28.450797+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T03:30:14.826682+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 450,
+        "completed": 386,
+        "first_loss": 0.13080109655857086,
+        "last_loss": 0.0968814492225647,
+        "records": 868,
+        "parameters": 159744,
+        "targets": {
+          "supported": 340,
+          "authored": 64,
+          "insufficient": 46
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            18,
+            20,
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-11/step-386",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "dcb235ef1a340d1617d10c46bb593b2543c952d039a6d108235331925dccbac9",
+          "adapter_model.safetensors": "24e7d5b237537b57ea7ad90cb2be2052b5b0a8505bd8420415d7ba6a8b28913d",
+          "training-state.pt": "08bbfc69efd9c1ea751a79d8ae7607f11d9d435cb03c456e13f9034465f130af"
+        },
+        "dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
+        "steps": 386
+      },
+      "finished_at": "2026-11-22T03:30:14.826658+00:00",
+      "peak_process_rss_bytes": 2173583360,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v7-three-attention-layer-choice",
+        "changes": "Extend the same rank-eight choice adapter across attention layers 18, 20 and 22."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 886.268,
+      "journal_status": "completed",
+      "decision": "Test isolated capacity effects using the two 150-update checkpoints before committing more training time.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T03:30:54.659866+00:00",
+        "assessment": "Run 11 performed 386 genuine MPS updates in 886.268s (26.1 updates/min) and safely stopped before its review limit. There are 386 independent training groups and 340 supported expected families in four languages, 64 authored examples and 46 insufficient-information targets. No new evaluation labels or groups were added. An equal-order training-loss summary shows little change within the first 150 updates (0.9904 to 0.9883). Overall fit quality needs the frozen held-out test. The larger adapter peaks at 2.17 GB process RSS and remains GPU-time limited.",
+        "examples": [
+          "The 150-step and latest 386-step artifacts contain twelve nonzero finite LoRA matrices and the actual optimizer and device random state.",
+          "At steps 96 and 117 the wider model's largest early losses were on conflicting evidence or bare compatibility, both correctly labelled review.",
+          "Training positives and exact native evaluation families are disjoint. No newly assigned test groups are reported for this training interval."
+        ],
+        "next_experiment": "Evaluate the 150-step wider adapter over precisely the same 145 articles used in Run 4. Reuse sealed run 4 base and single-layer outcomes after validating model weights, candidates, parsing, identities, and panel digests. Compare newly issued exact, wrong and sufficient review outcomes."
       }
     }
   ],

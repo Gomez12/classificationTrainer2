@@ -258,6 +258,7 @@ def main():
                         status, leaf, candidates = prior["status"], prior["prediction"], prior["candidates"]
                         seconds = model_seconds = None
                         margin, reason = prior.get("margin"), prior.get("reason")
+                        model_choice = prior.get("model_choice")
                         replays[panel][method] += 1
                     else:
                         context = model.model.disable_adapter() if method == "reference" else nullcontext()
@@ -270,6 +271,7 @@ def main():
                         status, leaf = predicted(result)
                         candidates, seconds = info["candidates"], info["seconds"]
                         model_seconds, margin = info["model_seconds"], info["margin"]
+                        model_choice = info.get("model_choice")
                         reason = result["Classification"][0]["Reason"]
                         durations[panel][method].append(seconds)
                         calls[panel][method] += model_seconds is not None
@@ -284,7 +286,8 @@ def main():
                     observed.append({"suite": panel, "id": row["id"], "group": row["group"], "method": method,
                                      "expected": expected, "prediction": leaf, "status": status,
                                      "candidates": candidates, "latency_seconds": seconds, "model_seconds": model_seconds,
-                                     "margin": margin, "reason": reason, "language": product.language,
+                                     "model_choice": model_choice, "margin": margin, "reason": reason,
+                                     "language": product.language,
                                      "validation_status": row.get("validation_status"),
                                      "recorded_reference": bool(method == "reference" and prior),
                                      "recorded_checkpoint": bool(saved_checkpoint and method != "reference")})
