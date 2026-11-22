@@ -328,7 +328,9 @@
     "experiments/artifacts/v6-choice-lora-lower-rate-step-042/manifest.json",
     "experiments/artifacts/v6-choice-lora-higher-rate-step-042/manifest.json",
     "experiments/artifacts/lora-v7-choice-step-150/manifest.json",
-    "experiments/artifacts/lora-v7-choice-step-450/manifest.json"
+    "experiments/artifacts/lora-v7-choice-step-450/manifest.json",
+    "experiments/artifacts/lora-v7-review-margin-step-150/manifest.json",
+    "experiments/artifacts/lora-v7-review-margin-step-450/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2376,19 +2378,22 @@
   },
   "latest_training": {
     "session": "teacher-retraining-20261122",
-    "run": 3,
+    "run": 5,
     "status": "completed",
-    "checkpoint": "experiments/artifacts/lora-v7-choice-step-450/manifest.json",
-    "checkpoint_sha256": "7b34d9180a569219a5bb3b8b97307868197157a41ea55962cea09ec6a24a3210",
-    "earlier_checkpoint": "experiments/artifacts/lora-v7-choice-step-150/manifest.json",
-    "earlier_checkpoint_sha256": "fe9f9d751d5f242a4c80bc566e4bb5c822bccf54bf2c484c41a64162ab61bdd8",
-    "progress": "experiments/artifacts/lora-v7-choice-step-450/training-progress.json",
+    "checkpoint": "experiments/artifacts/lora-v7-review-margin-step-450/manifest.json",
+    "checkpoint_sha256": "780574744e7cf96790f63f8f4e96d45a0e36138ac716db5321cde79146cfbc73",
+    "earlier_checkpoint": "experiments/artifacts/lora-v7-review-margin-step-150/manifest.json",
+    "earlier_checkpoint_sha256": "cbb69e8a1ed6cba7b1a26d5908986f16fd761f2084a838b41cab21efce492851",
+    "progress": "experiments/artifacts/lora-v7-review-margin-step-450/training-progress.json",
     "device": "mps",
     "steps": 450,
     "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
     "objective": "candidate_choice",
-    "runtime_seconds": 666.369,
-    "outcome": "Held-out comparison is running. Two exact checkpoint artifacts have been preserved."
+    "runtime_seconds": 882.968,
+    "outcome": "At 150 updates the added target margin kept the five exact gains and introduced one more wrong classification than the matched choice recipe. The final margin checkpoint remains archived for research.",
+    "evaluation_runs": [
+      "teacher-retraining-20261122-06"
+    ]
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2441,6 +2446,6 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 3
+    "reviewed_runs": 6
   }
 }

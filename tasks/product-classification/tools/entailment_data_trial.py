@@ -20,6 +20,7 @@ from framework.methodology.state import digest, identifier, read_json, write_jso
 from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import ROOT, TASK, page
+from native_review import registered_native_annotations
 from role_retrieval import words
 
 
@@ -32,7 +33,8 @@ def family(path):
 
 
 def identity(row):
-    return (row.get("group"), row.get("evidence_key"), row.get("catalog_family"), family(row.get("expected")))
+    return (row.get("group"), row.get("evidence_key"), row.get("catalog_family"), family(row.get("expected")),
+            *row.get("catalog_families", ()))
 
 
 def training_fixture(row):
@@ -61,8 +63,7 @@ def collect_sources(sources):
             rows.setdefault(row["evidence_key"], training_fixture(row))
     evaluation = [row for part in (TASK / "datasets/checkdata/goldensynthetic", TASK / "datasets/checkdata/golden")
                   for path in sorted(part.glob("*.jsonl")) for row in read_jsonl(path)]
-    native = [row for path in sorted((TASK / "experiments/candidates/native").glob("*.json"))
-              for row in read_json(path)["records"].values()]
+    native = list(registered_native_annotations(TASK))
     protected = {key for row in evaluation + native for key in identity(row) if key}
     omitted = {row["group"] for row in rows.values() if protected.intersection(identity(row))}
     kept = [row for row in rows.values() if row["group"] not in omitted]
@@ -86,6 +87,19 @@ def hard_candidate(search, catalog, product, target, known):
         if same_role:
             return same_role[0], "sibling"
     return (candidates[0], "nearest_other_role" if target else "unsupported_article") if candidates else (None, None)
+
+
+def hard_family_candidate(search, catalog, product, target, known_families):
+    expected_family = family(target)
+    if expected_family is None:
+        return None
+    label = distances(catalog, expected_family)
+    for path, _ in search.retrieve(product.evidence, 160, product.language):
+        alternative = family(path)
+        if alternative in known_families and alternative != expected_family and (
+                label.isdisjoint(distances(catalog, alternative))):
+            return path
+    return None
 
 
 def main():
@@ -119,6 +133,11 @@ def main():
     classifier = runtime.Classifier(bundle)
     search = runtime.ProductSearch(classifier.catalog)
     leaves = set(classifier.catalog.leaves)
+    unit = spec.get("contrast_unit", "leaf")
+    if unit not in {"leaf", "family"}:
+        raise ValueError("Choose leaf or family catalog contrasts")
+    if unit == "family":
+        known_families = {family(row["expected"]) for row in rows if row["expected"]}
     pairs, counts = [], Counter()
     with TemporaryDirectory(dir=folder) as temp:
         products = supplier_products(rows, Path(temp), parse)
@@ -130,7 +149,13 @@ def main():
             if (target and target not in leaves) or product.reason or product.product_id != row["id"]:
                 raise ValueError("A training sample or target differs from the sealed parser and catalog")
             choices = [(target, "exact")] if target else []
-            negative, reason = hard_candidate(search, classifier.catalog, product, target, leaves)
+            if unit == "family":
+                negative = hard_family_candidate(search, classifier.catalog, product, target, known_families)
+                if not negative:
+                    continue
+                reason = "plausible_other_family"
+            else:
+                negative, reason = hard_candidate(search, classifier.catalog, product, target, leaves)
             if negative:
                 choices.append((negative, reason))
             for candidate, contrast in choices:
@@ -147,13 +172,14 @@ def main():
         raise ValueError("The curriculum requires both exact and unsupported examples")
     directory = folder / f"entailment-corpus-{number:02}"
     directory.mkdir(exist_ok=False)
-    path = directory / f"{NAME}.jsonl"
+    name = identifier(spec.get("dataset_id", NAME))
+    path = directory / f"{name}.jsonl"
     with path.open("x", encoding="utf-8") as stream:
         for pair in pairs:
             stream.write(json.dumps(pair, ensure_ascii=False) + "\n")
     catalog_families = {family(row["expected"]) for row in pairs if row["expected"]}
     metadata = {
-        "id": NAME, "version": "1.0.0", "split": "train", "sha256": digest(path),
+        "id": name, "version": "1.0.0", "split": "train", "sha256": digest(path),
         "catalog_version": classifier.catalog.version, "catalog_sha256": manifest["catalog"]["sha256"],
         "sources": spec["training_sources"], "seed": spec["sample_seed"], "generator_sha256": digest(Path(__file__)),
         "pairs": len(pairs), "records": len({row["id"] for row in pairs}), "families": len(catalog_families),
@@ -161,6 +187,7 @@ def main():
         "languages": dict(Counter(row["language"] for row in pairs)),
         "formats": dict(Counter(row["format"] for row in pairs)),
         "source_profiles": dict(Counter(row["source_profile"] for row in pairs)),
+        **({"contrast_unit": "family"} if unit == "family" else {}),
     }
     write_json(path.with_suffix(".manifest.json"), metadata)
     result.update(status="measured" if index == len(rows) else "partial", finished_at=now(),

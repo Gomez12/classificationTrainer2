@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from adapter_trials import verified_adapter_directory
+from choice_fit_state import FIT_STATE
 from long_trial import ROOT, TASK, page
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
@@ -55,6 +56,10 @@ def main():
                                                    unique_groups=stats["unique_groups"])
             if stats.get("target_gap"):
                 result["training_progress"]["target_gap"] = stats["target_gap"]
+            if stats.get("lora_geometry"):
+                result["training_progress"]["lora_geometry"] = stats["lora_geometry"]
+            if stats.get("fit_state"):
+                result["training_progress"]["fit_state"] = stats["fit_state"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -79,6 +84,8 @@ def main():
         bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
         command.extend(("--bundle", str(bundle), "--natural-every", str(controls["natural_every"]),
                         "--token-limit", str(controls["token_limit"]), "--temperature", str(controls["temperature"])))
+        if unit := controls.get("embedding_unit"):
+            command.extend(("--embedding-unit", unit, "--bundle-sha256", spec["reference"]["manifest_sha256"]))
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))
@@ -93,7 +100,16 @@ def main():
             raise ValueError("A continued choice-training segment requires the same dataset and a distinct sample range")
         source = verified_adapter_directory(ROOT, previous)
         command.extend(("--adapter-path", str(source), "--training-offset", str(offset)))
-        result["resumed_from"] = {**resume, "optimizer": "fresh"}
+        optimizer_mode = resume.get("optimizer", "fresh")
+        if optimizer_mode == "continue" and FIT_STATE in previous["files"]:
+            command.extend(("--restore-fit-state", str(source / FIT_STATE)))
+        elif optimizer_mode != "fresh":
+            raise ValueError("Continue requires the exact original optimizer checkpoint")
+        result["resumed_from"] = {**resume, "optimizer": optimizer_mode}
+    if controls.get("retain_fit_state"):
+        if objective != "candidate_choice":
+            raise ValueError("Optimizer persistence is available for supervised choice fitting")
+        command.append("--retain-fit-state")
     if controls.get("withhold_expected_every"):
         if objective != "candidate_choice":
             raise ValueError("Option withholding requires supervised choice training")
@@ -104,6 +120,12 @@ def main():
         command.extend(("--target-gap-weight", str(target_gap["weight"]),
                         "--positive-target-gap", str(target_gap["supported"]),
                         "--abstain-target-gap", str(target_gap["abstain"])))
+    if geometry := controls.get("lora_geometry"):
+        if (objective != "candidate_choice" or controls.get("resume")
+                or set(geometry) != {"rank", "attention_layers"}):
+            raise ValueError("An experimental LoRA geometry needs a fresh supervised choice fit")
+        command.extend(("--lora-rank", str(geometry["rank"]), "--lora-attention-layers",
+                        *map(str, geometry["attention_layers"])))
     checkpoint("Loading the verified LFM3 checkpoint for training")
     with subprocess.Popen(command, cwd=TASK) as trainer:
         while trainer.poll() is None:

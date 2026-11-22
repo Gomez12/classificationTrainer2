@@ -6,6 +6,7 @@ from importlib import import_module
 from math import isfinite
 from pathlib import Path
 import random
+import re
 from collections import Counter
 import sys
 from tempfile import TemporaryDirectory
@@ -19,11 +20,19 @@ sys.path[:0] = [str(ROOT), str(BUNDLE)]
 from framework.datasets.registry import read_jsonl, validate_split_groups
 from framework.methodology.state import digest, read_json, write_json
 from binary_options import binary_messages, token_ids
+from choice_fit_state import restore_fit_state, save_fit_state
 from native_review import registered_native_annotations
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
 from runtime.semantic import ABSTAIN, CHOICES, messages
 from title_retrieval import search_view
+
+
+def adapter_targets(layers):
+    if not layers or len(set(layers)) != len(layers) or any(layer < 0 for layer in layers):
+        raise ValueError("LoRA attention layers must be distinct nonnegative indices")
+    indices = str(layers[0]) if len(layers) == 1 else "(?:" + "|".join(map(str, layers)) + ")"
+    return rf".*layers\.{indices}\.self_attn\.(q_proj|v_proj)"
 
 
 def training_inventory(dataset):
@@ -167,12 +176,16 @@ def main():
     parser.add_argument("--bundle", type=Path, default=BUNDLE)
     parser.add_argument("--bundle-sha256")
     parser.add_argument("--objective", choices=("candidate_choice", "candidate_entailment"), default="candidate_choice")
-    parser.add_argument("--adapter-path", type=Path, help="Resume from a saved adapter with a fresh optimizer")
+    parser.add_argument("--adapter-path", type=Path, help="Resume from an adapter checkpoint")
     parser.add_argument("--training-offset", type=int, default=0)
+    parser.add_argument("--retain-fit-state", action="store_true")
+    parser.add_argument("--restore-fit-state", type=Path)
     parser.add_argument("--policy", type=Path)
     parser.add_argument("--steps", type=int, default=24)
     parser.add_argument("--seed", type=int, default=14027)
     parser.add_argument("--learning-rate", type=float, default=0.00035)
+    parser.add_argument("--lora-rank", type=int, default=8)
+    parser.add_argument("--lora-attention-layers", type=int, nargs="+", default=[22])
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
     parser.add_argument("--natural-every", type=int, default=0)
@@ -187,6 +200,9 @@ def main():
         parser.error("--steps must be positive")
     if args.learning_rate <= 0:
         parser.error("--learning-rate must be positive")
+    if args.lora_rank < 1:
+        parser.error("--lora-rank must be positive")
+    target_pattern = adapter_targets(args.lora_attention_layers)
     if args.deployment_search and args.retrieval != "semantic-fusion":
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
@@ -204,6 +220,10 @@ def main():
         parser.error("Withholding verified options requires the sealed XML choice recipe and an interval of at least two")
     if args.training_offset < 0 or (args.training_offset and (not args.adapter_path or args.withhold_expected_every)):
         parser.error("A positive training offset requires a resumed adapter without withheld repeats")
+    if args.restore_fit_state and not (args.adapter_path and args.training_offset):
+        parser.error("Restoring optimizer state requires its adapter and training offset")
+    if args.retain_fit_state and args.withhold_expected_every:
+        parser.error("This resumable choice recipe requires a distinct next training sample")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
     rows, metadata = training_inventory(args.dataset)
@@ -234,8 +254,11 @@ def main():
     if args.adapter_path:
         base = PeftModel.from_pretrained(model.model, args.adapter_path, local_files_only=True, is_trainable=True)
     else:
+        matched = [name for name, _ in model.model.named_modules() if re.fullmatch(target_pattern, name)]
+        if len(matched) != 2 * len(args.lora_attention_layers):
+            raise ValueError("The pinned model does not have both target projections in each requested layer")
         base = get_peft_model(model.model, LoraConfig(
-            r=8, lora_alpha=16, target_modules=r".*layers\.22\.self_attn\.(q_proj|v_proj)",
+            r=args.lora_rank, lora_alpha=2 * args.lora_rank, target_modules=target_pattern,
             lora_dropout=0.0, task_type="CAUSAL_LM",
         ))
     base.train()
@@ -251,6 +274,22 @@ def main():
     ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
     if args.natural_every and (not natural or not ordinary):
         parser.error("The training inventory needs both authored and catalog-derived examples")
+    fit_recipe = {
+        "dataset_sha256": metadata["sha256"], "bundle_sha256": args.bundle_sha256, "device": model.device,
+        "seed": args.seed, "objective": args.objective, "retrieval": args.retrieval,
+        "deployment_search": args.deployment_search, "learning_rate": args.learning_rate,
+        "natural_every": args.natural_every, "target_gap_controls": gap_controls,
+    }
+    if args.restore_fit_state:
+        restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
+                          args.training_offset)
+
+    def checkpoint(step, index):
+        destination = args.output / f"step-{step:03}"
+        base.save_pretrained(destination, safe_serialization=True)
+        if args.retain_fit_state:
+            save_fit_state(torch, destination, optimizer, rng, model.device, fit_recipe, index)
+
     targets = Counter()
     training_index = args.training_offset
     last_supported = None
@@ -262,7 +301,7 @@ def main():
                       and datetime.now(timezone.utc) >= args.wall_deadline - timedelta(seconds=12))
         if elapsed_limit or wall_limit:
             if history and (step - 1) % 6:
-                base.save_pretrained(args.output / f"step-{step-1:03}", safe_serialization=True)
+                checkpoint(step - 1, training_index)
             break
         withheld = bool(last_supported and args.withhold_expected_every
                         and step % args.withhold_expected_every == 0)
@@ -315,7 +354,7 @@ def main():
                          unique_groups=len(encountered_groups))
         history.append(event)
         if step % 6 == 0 or step == args.steps:
-            base.save_pretrained(args.output / f"step-{step:03}", safe_serialization=True)
+            checkpoint(step, training_index)
         write_json(args.output / "progress.json", {
             "seed": args.seed, "device": model.device, "steps": args.steps, "history": history,
             "trainable_parameters": sum(parameter.numel() for parameter in trainable),
@@ -324,6 +363,9 @@ def main():
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
             "bundle_sha256": args.bundle_sha256, "training_offset": args.training_offset,
+            **({"fit_state": "resumed" if args.restore_fit_state else "retained"} if args.retain_fit_state else {}),
+            **({"lora_geometry": {"rank": args.lora_rank, "attention_layers": args.lora_attention_layers}}
+               if not args.adapter_path else {}),
             **({"target_gap": {"weight": args.target_gap_weight, "supported": args.positive_target_gap,
                                "abstain": args.abstain_target_gap}} if args.target_gap_weight else {}),
             **({"withhold_expected_every": args.withhold_expected_every,

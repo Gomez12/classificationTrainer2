@@ -16,6 +16,7 @@ from time import monotonic
 from adapter_trials import load_adapter, verified_adapter_directory
 from archive_trial import reader
 from breadth_trial import load_panel, recorded_predictions
+from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
@@ -31,23 +32,34 @@ def matched_recipes(spec, session):
     requested = spec["recipe_training_runs"]
     checkpoints = spec["checkpoints"]
     by_rate = spec.get("compare_learning_rate", False)
-    variants = ("lower_rate", "higher_rate") if by_rate else RECIPE_METHODS[1:]
+    by_margin = spec.get("compare_target_gap", False)
+    if by_rate and by_margin:
+        raise ValueError("Isolate one training recipe change in a comparison")
+    variants = ("lower_rate", "higher_rate") if by_rate else (
+        ("original_recipe", "margin_recipe") if by_margin else RECIPE_METHODS[1:])
     if set(requested) != set(variants) or set(checkpoints) != set(variants) or len(set(requested.values())) != 2:
         raise ValueError("Compare the two registered training recipes")
     if len({checkpoints[name]["steps"] for name in variants}) != 1:
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate:
+    if by_rate or by_margin:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
             settings.append(read_json(config)["training"])
         lower, higher = settings
-        if (lower["learning_rate"] >= higher["learning_rate"]
-                or {**lower, "learning_rate": higher["learning_rate"]} != higher
-                or len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1):
+        if len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
+            raise ValueError("The training recipe comparison requires one audited dataset")
+        if by_rate and (lower["learning_rate"] >= higher["learning_rate"]
+                        or {**lower, "learning_rate": higher["learning_rate"]} != higher):
             raise ValueError("The learning-rate comparison requires otherwise identical training recipes")
+        if by_margin:
+            dropped = {"target_gap", "retain_fit_state"}
+            original = {k: value for k, value in lower.items() if k not in dropped}
+            new = {k: value for k, value in higher.items() if k not in dropped}
+            if lower.get("target_gap") or not higher.get("target_gap") or original != new:
+                raise ValueError("The target-gap comparison requires otherwise identical training recipes")
     for method in variants:
         run = by_run[requested[method]]
         descriptor = checkpoints[method]
@@ -79,6 +91,50 @@ def matched_checkpoints(spec, session):
     if early_path.parent != final_path.parent or early_path.name != f"step-{early['steps']:03}":
         raise ValueError("The earlier checkpoint must be a step on the final checkpoint trajectory")
     return METHODS, checkpoints, {"quarter_hour": early_path, "final_checkpoint": final_path}
+
+
+def saved_checkpoint_arms(spec, session, checksum, device, checkpoints):
+    if not (reuse := spec.get("checkpoint_reuse")):
+        return {}
+    number = reuse["round"]
+    original = next(row for row in session["rounds"] if row["round"] == number)
+    configuration = read_json(TASK / f"experiments/configs/{identifier(spec['session'])}-{number:02}.json")
+    if (not original.get("teacher_review") or original["status"] != "measured" or number >= spec["round"]
+            or original["standalone_bundle"]["manifest_sha256"] != checksum or original["device"] != device):
+        raise ValueError("Checkpoint reuse requires a reviewed and matching runtime")
+    for field in ("sample_seed", "python_hash_seed", "catalog_version", "models", "panels"):
+        if configuration[field] != spec[field]:
+            raise ValueError(f"The previous checkpoint comparison differs in {field}")
+    for name in ("tools/golden_inputs.py", "tools/native_review.py"):
+        if configuration["implementations"][name] != spec["implementations"][name] or (
+            digest(TASK / name) != spec["implementations"][name]
+        ):
+            raise ValueError("Checkpoint reuse requires identical parser sources")
+    mapping = reuse["methods"]
+    if (not mapping or len(set(mapping.values())) != len(mapping) or
+            any(checkpoints.get(new) != original["checkpoints"].get(old) or
+                (new == "reference") != (old == "reference")
+                for new, old in mapping.items()) or
+            not set(mapping) <= set(checkpoints) | {"reference"}):
+        raise ValueError("A reused checkpoint differs from its original weight fingerprint")
+    source = original["diagnostics"]
+    path = (ROOT / source["path"]).resolve()
+    if not path.is_relative_to(ROOT / ".artifacts") or (
+        digest(path) != source["sha256"] or source["sha256"] != reuse["trace_sha256"]
+    ):
+        raise ValueError("The archived checkpoint decisions changed")
+    by_panel = {}
+    reverse = {value: key for key, value in mapping.items()}
+    for row in read_jsonl(path):
+        if row["method"] not in reverse:
+            continue
+        key = row["suite"], row["id"], reverse[row["method"]]
+        if key in by_panel or row.get("recorded_reference") or row.get("recorded_checkpoint"):
+            raise ValueError("Checkpoint reuse needs complete fresh source measurements")
+        by_panel[key] = row
+    if len(by_panel) != sum(panel["count"] for panel in spec["panels"].values()) * len(mapping):
+        raise ValueError("The source comparison is missing product decisions")
+    return by_panel
 
 
 def main():
@@ -146,6 +202,7 @@ def main():
                    "path": bundle.relative_to(ROOT).as_posix(), "manifest_sha256": checksum})
 
     cached = recorded_predictions(spec, checksum, model.device)
+    reused_checkpoints = saved_checkpoint_arms(spec, session, checksum, model.device, checkpoints)
     work = []
     for name, panel in spec["panels"].items():
         rows, products = load_panel(panel, spec["sample_seed"], parse, classifier, manifest, folder)
@@ -177,12 +234,14 @@ def main():
                 saved = cached.get(panel, {}).get(row["id"])
                 observed = []
                 for method in methods:
-                    if method == "reference" and saved:
-                        if (saved["expected"], saved["group"]) != (expected, row["group"]):
+                    saved_checkpoint = reused_checkpoints.get((panel, row["id"], method))
+                    prior = saved_checkpoint or (saved if method == "reference" else None)
+                    if prior:
+                        if (prior["expected"], prior["group"]) != (expected, row["group"]):
                             raise ValueError("The recorded label or group differs from the selected example")
-                        status, leaf, candidates = saved["status"], saved["prediction"], saved["candidates"]
-                        seconds = model_seconds = reason = None
-                        margin = saved.get("margin")
+                        status, leaf, candidates = prior["status"], prior["prediction"], prior["candidates"]
+                        seconds = model_seconds = None
+                        margin, reason = prior.get("margin"), prior.get("reason")
                         replays[panel][method] += 1
                     else:
                         context = model.model.disable_adapter() if method == "reference" else nullcontext()
@@ -211,7 +270,8 @@ def main():
                                      "candidates": candidates, "latency_seconds": seconds, "model_seconds": model_seconds,
                                      "margin": margin, "reason": reason, "language": product.language,
                                      "validation_status": row.get("validation_status"),
-                                     "recorded_reference": bool(method == "reference" and saved)})
+                                     "recorded_reference": bool(method == "reference" and prior),
+                                     "recorded_checkpoint": bool(saved_checkpoint and method != "reference")})
                 for observation in observed:
                     output.write(json.dumps(observation, ensure_ascii=False) + "\n")
                 current["panels"][panel]["paired"] += 1
