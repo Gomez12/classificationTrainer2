@@ -1,5 +1,14 @@
 # Task history
 
+## Two-hour classification transfer session
+
+- Blinded and assessed 96 articles from seven DirtyInput exports, covering 95 evaluation groups. Recorded 72 provisional exact labels, 18 unresolved cases and six cases with insufficient evidence.
+- Added 72 independently authored Golden Synthetic cases across 58 catalog families. Kept the development and confirmation groups disjoint from the training inventories.
+- Completed 1,430 optimizer updates across three LFM3 LoRA fits and archived six checkpoints. The scope training added 133 product variants and missing-evidence controls spanning 41 same-name groups.
+- Compared the prior broad LoRA on the new DirtyInput population. Exact results moved from 15 to 20 out of 72 and wrong labels increased from 16 to 29. The separate Golden Synthetic comparison found one exact result out of 29 in each arm.
+- Measured exact-token prefix reuse for candidate support. The guarded replay reduced total scoring time from 89.9 to 59.9 seconds on 12 distinct articles and preserved all 96 threshold decisions.
+- Kept `v0.4.44-verified-tool-function-rc.1` as the recommended experimental package.
+
 ## Two-hour source-scale Teacher session
 
 - Audited all 300,000 candidate training groups. Preserved the three frozen draws and kept supplier hints provisional.

@@ -662,6 +662,67 @@
           "original_hit_lost": 2
         }
       }
+    },
+    "scope_query_recovery": {
+      "origin_round": 29,
+      "trace": {
+        "path": ".artifacts/teacher-scale-transfer-20261122/diagnostics-29.jsonl",
+        "sha256": "f1589f59afbee63fe7104da0b167702c8610094cd0dd611999a276531a57a159"
+      },
+      "retry_attempts": {
+        "scored": 24,
+        "accepted": 0
+      },
+      "synthetic_development": {
+        "reference": {
+          "cases": 36,
+          "classified": 9,
+          "eligible": 29,
+          "eligible_classified": 9,
+          "correct": 2,
+          "wrong": 7,
+          "shortlist_hits": 11,
+          "ambiguous": 7,
+          "appropriate_abstentions": 7
+        },
+        "challenger": {
+          "cases": 36,
+          "classified": 9,
+          "eligible": 29,
+          "eligible_classified": 9,
+          "correct": 2,
+          "wrong": 7,
+          "shortlist_hits": 11,
+          "ambiguous": 7,
+          "appropriate_abstentions": 7
+        }
+      },
+      "native_subset": {
+        "reference": {
+          "cases": 42,
+          "classified": 15,
+          "eligible": 27,
+          "eligible_classified": 13,
+          "correct": 7,
+          "wrong": 6,
+          "shortlist_hits": 19,
+          "unresolved": 12,
+          "ambiguous": 3,
+          "appropriate_abstentions": 2
+        },
+        "challenger": {
+          "cases": 42,
+          "classified": 15,
+          "eligible": 27,
+          "eligible_classified": 13,
+          "correct": 7,
+          "wrong": 6,
+          "shortlist_hits": 19,
+          "unresolved": 12,
+          "ambiguous": 3,
+          "appropriate_abstentions": 2
+        }
+      }
     }
   },
   "totals": {
@@ -793,5 +854,141 @@
       "branches": 1
     }
   },
-  "decision": "96 source articles and 95 independent evaluation groups. Native comparisons use provisional labels. The additional learned choices caused more wrong outputs, and the veto lost correct classifications in both cohorts."
+  "decision": "96 source articles and 95 independent evaluation groups. Native comparisons use provisional labels. The additional learned choices caused more wrong outputs, and the veto lost correct classifications in both cohorts.",
+  "independent_confirmation": {
+    "round": 30,
+    "status": "measured",
+    "runtime_seconds": 92.461,
+    "trace": {
+      "path": ".artifacts/teacher-scale-transfer-20261122/diagnostics-30.jsonl",
+      "sha256": "e5e8fc0171cdd3fdad283beafc0440c283b6290cfba56ec37a22ed211dbb8cc5"
+    },
+    "panels": {
+      "evidence_boundary_confirmation": {
+        "target": 36,
+        "paired": 36,
+        "dataset_sha256": "e7c6d913c395f3530068358a80481600f00b01b03daf19aaaf27463cbb507c70",
+        "label": "Golden Synthetic · independent delivered-item confirmation",
+        "evidence_kind": "confirmation",
+        "unresolved": 0,
+        "groups": 29,
+        "families": 29,
+        "branches": 15
+      }
+    },
+    "totals": {
+      "reference": {
+        "eligible": 29,
+        "exact": 1,
+        "wrong": 7,
+        "appropriate_reviews": 7,
+        "review_controls": 7,
+        "unresolved": 0,
+        "unresolved_issued": 0,
+        "exact_option_present": 6,
+        "technical_failures": 0,
+        "records": 36
+      },
+      "challenger": {
+        "eligible": 29,
+        "exact": 1,
+        "wrong": 10,
+        "appropriate_reviews": 7,
+        "review_controls": 7,
+        "unresolved": 0,
+        "unresolved_issued": 0,
+        "exact_option_present": 6,
+        "technical_failures": 0,
+        "records": 36
+      }
+    },
+    "reference": {
+      "release": "v0.4.44-verified-tool-function-rc.1",
+      "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+      "changes": "Pinned unadapted reference"
+    }
+  },
+  "support_scoring_time": {
+    "unprotected_prefix": {
+      "origin_round": 31,
+      "counts": {
+        "largest_score_change": 0.109375,
+        "changed_support_decisions": 1,
+        "different_first_choice": 0,
+        "scored_articles": 16,
+        "matched_proposals": 128
+      },
+      "median_seconds": {
+        "ordinary": 9.788573541911319,
+        "cached": 2.723742021014914
+      },
+      "total_seconds": {
+        "ordinary": 171.63819904322736,
+        "cached": 46.66450292058289
+      }
+    },
+    "guard_on_disjoint_groups": {
+      "run": "teacher-scale-transfer-20261122-32",
+      "counts": {
+        "largest_score_change": 0.09375,
+        "changed_support_decisions": 0,
+        "full_score_fallbacks": 5,
+        "different_first_choice": 0,
+        "scored_articles": 12,
+        "matched_proposals": 96
+      },
+      "median_seconds": {
+        "ordinary": 7.153794895391911,
+        "cached": 2.4984906455501914
+      },
+      "total_seconds": {
+        "ordinary": 89.94699366251007,
+        "cached": 59.8515121222008
+      }
+    },
+    "guard_on_known_threshold_change": {
+      "run": "teacher-scale-transfer-20261122-34",
+      "counts": {
+        "largest_score_change": 0,
+        "changed_support_decisions": 0,
+        "full_score_fallbacks": 1,
+        "different_first_choice": 0,
+        "scored_articles": 1,
+        "matched_proposals": 8
+      },
+      "median_seconds": {
+        "ordinary": 8.352380041964352,
+        "cached": 10.55292695807293
+      },
+      "total_seconds": {
+        "ordinary": 8.352380041964352,
+        "cached": 10.55292695807293
+      }
+    }
+  },
+  "verification": {
+    "artifact_inventory": {
+      "data_files": 11,
+      "verified_checkpoints": 6,
+      "verified_model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "bundle": "v0.4.44-verified-tool-function-rc.1",
+      "catalog": "ezbase-2c326a7942e50dfe69df",
+      "synthetic_splits": {
+        "confirmation": 36,
+        "development": 36,
+        "train": 3218
+      }
+    },
+    "independent_cli": {
+      "input_records": 4,
+      "validated_outputs": 4,
+      "status_counts": {
+        "classified": 2,
+        "needs_review": 1,
+        "invalid_input": 1
+      },
+      "schema_sha256": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+      "reported_model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  }
 }

@@ -226,7 +226,42 @@
     "experiments/runs/teacher-scale-20261122-18.json",
     "experiments/runs/teacher-scale-20261122-19.json",
     "experiments/runs/teacher-scale-20261122-20.json",
-    "experiments/runs/teacher-scale-20261122-21.json"
+    "experiments/runs/teacher-scale-20261122-21.json",
+    "experiments/runs/teacher-scale-transfer-20261122-01.json",
+    "experiments/runs/teacher-scale-transfer-20261122-02.json",
+    "experiments/runs/teacher-scale-transfer-20261122-03.json",
+    "experiments/runs/teacher-scale-transfer-20261122-04.json",
+    "experiments/runs/teacher-scale-transfer-20261122-05.json",
+    "experiments/runs/teacher-scale-transfer-20261122-06.json",
+    "experiments/runs/teacher-scale-transfer-20261122-07.json",
+    "experiments/runs/teacher-scale-transfer-20261122-08.json",
+    "experiments/runs/teacher-scale-transfer-20261122-09.json",
+    "experiments/runs/teacher-scale-transfer-20261122-10.json",
+    "experiments/runs/teacher-scale-transfer-20261122-11.json",
+    "experiments/runs/teacher-scale-transfer-20261122-12.json",
+    "experiments/runs/teacher-scale-transfer-20261122-13.json",
+    "experiments/runs/teacher-scale-transfer-20261122-14.json",
+    "experiments/runs/teacher-scale-transfer-20261122-15.json",
+    "experiments/runs/teacher-scale-transfer-20261122-16.json",
+    "experiments/runs/teacher-scale-transfer-20261122-17.json",
+    "experiments/runs/teacher-scale-transfer-20261122-18.json",
+    "experiments/runs/teacher-scale-transfer-20261122-19.json",
+    "experiments/runs/teacher-scale-transfer-20261122-20.json",
+    "experiments/runs/teacher-scale-transfer-20261122-21.json",
+    "experiments/runs/teacher-scale-transfer-20261122-22.json",
+    "experiments/runs/teacher-scale-transfer-20261122-23.json",
+    "experiments/runs/teacher-scale-transfer-20261122-24.json",
+    "experiments/runs/teacher-scale-transfer-20261122-25.json",
+    "experiments/runs/teacher-scale-transfer-20261122-26.json",
+    "experiments/runs/teacher-scale-transfer-20261122-27.json",
+    "experiments/runs/teacher-scale-transfer-20261122-28.json",
+    "experiments/runs/teacher-scale-transfer-20261122-29.json",
+    "experiments/runs/teacher-scale-transfer-20261122-30.json",
+    "experiments/runs/teacher-scale-transfer-20261122-31.json",
+    "experiments/runs/teacher-scale-transfer-20261122-32.json",
+    "experiments/runs/teacher-scale-transfer-20261122-33.json",
+    "experiments/runs/teacher-scale-transfer-20261122-34.json",
+    "experiments/runs/teacher-scale-transfer-20261122-35.json"
   ],
   "datasets": {
     "training": "datasets/syntheticdata/v1.manifest.json",
@@ -332,7 +367,12 @@
     "source-shaped-scale-v2-development": "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-development.manifest.json",
     "source-shaped-scale-v2-confirmation": "datasets/checkdata/goldensynthetic/source-shaped-scale-v2-confirmation.manifest.json",
     "source-shaped-scale-v2-train": "datasets/syntheticdata/source-shaped-scale-v2-train.manifest.json",
-    "source-shaped-scale-v2-audited": "datasets/syntheticdata/source-shaped-scale-v2-audited.manifest.json"
+    "source-shaped-scale-v2-audited": "datasets/syntheticdata/source-shaped-scale-v2-audited.manifest.json",
+    "source-scale-entailment-v2-audited": "datasets/syntheticdata/source-scale-entailment-v2-audited.manifest.json",
+    "source-evidence-boundaries-v1-development": "datasets/checkdata/goldensynthetic/source-evidence-boundaries-v1-development.manifest.json",
+    "source-evidence-boundaries-v1-confirmation": "datasets/checkdata/goldensynthetic/source-evidence-boundaries-v1-confirmation.manifest.json",
+    "source-scale-matched-entailment-v3": "datasets/syntheticdata/source-scale-matched-entailment-v3.manifest.json",
+    "explicit-catalog-scope-query-v1-train": "datasets/syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -393,7 +433,13 @@
     "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-192/manifest.json",
     "experiments/artifacts/scale-v2-audited-lora-step-150/manifest.json",
     "experiments/artifacts/scale-v2-audited-lora-step-332/manifest.json",
-    "experiments/artifacts/scale-v2-initial-lora-step-204/manifest.json"
+    "experiments/artifacts/scale-v2-initial-lora-step-204/manifest.json",
+    "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-210/manifest.json",
+    "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/manifest.json",
+    "experiments/artifacts/scale-transfer-entailment-v2-step-240/manifest.json",
+    "experiments/artifacts/scale-transfer-entailment-v2-step-500/manifest.json",
+    "experiments/artifacts/scale-transfer-matched-entailment-v3-step-270/manifest.json",
+    "experiments/artifacts/scale-transfer-matched-entailment-v3-step-510/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -424,11 +470,13 @@
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-ranking.json",
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json",
     "experiments/evaluations/teacher-scale-20261122.json",
-    "experiments/evaluations/teacher-scale-20261122-native-development.json"
+    "experiments/evaluations/teacher-scale-20261122-native-development.json",
+    "experiments/evaluations/teacher-scale-transfer-20261122.json",
+    "experiments/evaluations/teacher-scale-transfer-20261122-native-development.json"
   ],
   "known_problems": [
-    "The three DirtyInput draws contain 300,000 unreviewed training candidates and 30,000 reserved evaluation groups. 107 reserved groups now have provisional reviews.",
-    "Loss of correct candidates and unreliable selection with additional choices both limit coverage. LFM3 showed a marked answer-code preference in this session's ten-option prompt.",
+    "The three DirtyInput pools contain 300,000 unreviewed training candidates and 30,000 separate held-out group keys. 203 have provisional reviews. The remaining 29,797 are independently reserved.",
+    "Candidate recall and choice discrimination both limit reliable exact classification. The support verifier reduced false issues unevenly across the two independent sample draws.",
     "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
     "Reproducing native product results requires the original private input exports or their verified local normalized copies."
   ],
@@ -437,9 +485,10 @@
     "Develop learned candidate recall and decision precision across source families."
   ],
   "next_steps": [
-    "Adapt evidence-aware candidate selection on audited broader product groups and evaluate exact outcomes alongside false issues.",
-    "Continue drawing blind, independently reviewed cases from the 29,893 reserved groups. Reuse exact hashed model, catalog and source artifacts.",
-    "Use a fresh confirmation comparison and preserve appropriate abstention before release promotion."
+    "Broaden proof and near-sibling tuning on independent product groups and score issued mistakes alongside exact matches on a paired frozen panel.",
+    "Retrieve exact categories when descriptions and structured attributes identify distinct product functions. Keep query-only gains as diagnostic evidence until exact classification improves.",
+    "Keep the remaining 29,797 unreviewed independent group keys reserved. Author new Golden Synthetic confirmation groups when a future candidate passes development.",
+    "Check parity and time on a wider sample before using guarded scorer caching in a release."
   ],
   "sessions": [
     {
@@ -691,6 +740,20 @@
       "finished_rounds": 21,
       "complete_comparisons": 12,
       "status": "completed"
+    },
+    {
+      "id": "teacher-scale-transfer-20261122",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-scale-transfer-20261122.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-scale-transfer-20261122.json",
+      "experimental_seconds": 4850.597,
+      "elapsed_seconds": 7213.693,
+      "budget_seconds": 7200,
+      "prepared_at": "2026-11-22T21:17:47.694956+00:00",
+      "finished_at": "2026-11-22T23:18:01.388062+00:00",
+      "finished_rounds": 35,
+      "complete_comparisons": 32,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -816,13 +879,18 @@
     "checkdata/goldensynthetic/source-shaped-scale-v2-development.manifest.json": "3b85b67aad5eed34cd7dbc345a0c02827ae31535795ecf5acadb117d4cc37e0f",
     "checkdata/goldensynthetic/source-shaped-scale-v2-confirmation.manifest.json": "1ffccf9cf181891b88d760b63d245104c6054910cf81fc02edde74776067b344",
     "syntheticdata/source-shaped-scale-v2-train.manifest.json": "6cb772665101cdfcd3c2954372fd806ccfca4c538752f6dccce5879f6306f2b7",
-    "syntheticdata/source-shaped-scale-v2-audited.manifest.json": "d61c1a0794a51d78e353e709f560025e32e1241d268523a160ed9b49c6fc30b2"
+    "syntheticdata/source-shaped-scale-v2-audited.manifest.json": "d61c1a0794a51d78e353e709f560025e32e1241d268523a160ed9b49c6fc30b2",
+    "syntheticdata/source-scale-entailment-v2-audited.manifest.json": "32e46935586e0e0332eab9f5ca04190cbb35e76955c3d4fc7b02cd2819bbfd0d",
+    "checkdata/goldensynthetic/source-evidence-boundaries-v1-development.manifest.json": "09c56ed9c14ce607c6e6dbdc7024f586a7c0030cf0368bfab942296f719a836f",
+    "checkdata/goldensynthetic/source-evidence-boundaries-v1-confirmation.manifest.json": "1334cac43f998e14eccb26c1b17bcc5992612e510d8fd4f5b979b207f6769d6d",
+    "syntheticdata/source-scale-matched-entailment-v3.manifest.json": "b9a1cc182250160c489f5a888b0cc1eb98f19212aa5fce67ea7bc5fde3773a2b",
+    "syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json": "92df7ae8735ca395f032a7892a4279ac3752c82292a7d0f2d1a880575c2d63ef"
   },
   "task_history": [],
   "session_summary": {
     "latest_teacher_review": "Run 55 rebuilt the three sealed packages in 0.495 seconds and verified artifact counts of 97 for .44, 100 for .46, and 102 for .47, with unchanged package manifests. No new model calls, article groups or families were needed. These results verify independent recovery of the recommendation and retained scoped bundles.",
     "reference_candidate": "v0.4.36-decision-aware-prefix-rc.1",
-    "recommended_experimental_candidate": "v0.4.37-explicit-compatibility-rc.1",
+    "recommended_experimental_candidate": "v0.4.44-verified-tool-function-rc.1",
     "source_files": 9,
     "source_articles": 3129680,
     "new_native_reviewed_records": 72,
@@ -832,7 +900,7 @@
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-retraining-20261122/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-scale-transfer-20261122/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
       "candidate_correct": 55,
@@ -1258,7 +1326,7 @@
         "appropriate_reviews": 12
       }
     },
-    "teacher_session": "teacher-scale-20261122",
+    "teacher_session": "teacher-scale-transfer-20261122",
     "added_golden_synthetic_records": 144,
     "newly_reviewed_native_records": 193,
     "artifact_verification": "experiments/evaluations/teacher-retraining-20261122-artifact-verification.json",
@@ -1350,6 +1418,22 @@
       "provisional_exact_native_labels": 73,
       "training_records": 1441,
       "optimizer_updates": 539
+    },
+    "transfer_native_comparison": "experiments/evaluations/teacher-scale-transfer-20261122-native-development.json",
+    "transfer_session": {
+      "reserved_groups": 30000,
+      "new_group_keys_reviewed": 96,
+      "new_evaluation_groups": 95,
+      "native_provisional_exact": 72,
+      "synthetic_development_records": 36,
+      "synthetic_confirmation_records": 36,
+      "additional_authored_training_groups": 41,
+      "optimizer_updates": 1430,
+      "status_counts": {
+        "measured": 32,
+        "interrupted": 3
+      },
+      "catalog_version": "ezbase-2c326a7942e50dfe69df"
     }
   },
   "pareto_confirmation": [
@@ -2532,26 +2616,34 @@
     }
   },
   "latest_training": {
-    "session": "teacher-scale-20261122",
-    "run": 7,
-    "status": "bounded_partial",
-    "device": "mps",
-    "steps": 332,
-    "training_dataset_sha256": "5b736443f00d6453e2b74284991f962d03188c97d3ade87e776f0b2822e8eef4",
-    "objective": "candidate_choice",
-    "checkpoint": "experiments/artifacts/scale-v2-audited-lora-step-332/manifest.json",
-    "checkpoint_sha256": "844e6191077d07f1c31f7285d902cda3c03ed3ae3a7a0322db133efbb18d5ad9",
-    "earlier_checkpoint": "experiments/artifacts/scale-v2-audited-lora-step-150/manifest.json",
-    "earlier_checkpoint_sha256": "99325c1be197ca160862d1edffcef25aa0007553bac05670ed8528edd29b0523",
-    "progress": "experiments/artifacts/scale-v2-audited-lora-step-332/training-progress.json",
-    "runtime_seconds": 888.981,
-    "outcome": "Synthetic improvement and higher native wrong-label counts. Retained for research.",
-    "evaluation_runs": [
-      "teacher-scale-20261122-08",
-      "teacher-scale-20261122-10",
-      "teacher-scale-20261122-18"
+    "run": "teacher-scale-transfer-20261122-27",
+    "objective": "sold_item_query",
+    "steps": 420,
+    "status": "measured",
+    "dataset_sha256": "226565154714c7c4a0b81cff6a684e5908c60d829284dcbedc0c9979c97ff5cc",
+    "targets": {
+      "unidentified": 103,
+      "authored": 70,
+      "authored_scope": 140,
+      "catalogue_phrase": 317
+    },
+    "checkpoints": [
+      {
+        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-210/manifest.json",
+        "sha256": "732ec572d5c8864138ce10d01cd0378136c8b7dc379ea951ccbb6454a5d36246",
+        "steps": 210
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/manifest.json",
+        "sha256": "a1d5d772a12bcd0a7249159da662361cfa9f4257494a8fe3b654c320007ce026",
+        "steps": 420
+      }
     ],
-    "broad_evaluation": "experiments/evaluations/teacher-scale-20261122-native-development.json"
+    "runtime_seconds": 547.088,
+    "device": "mps",
+    "session": "teacher-scale-transfer-20261122",
+    "progress": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/training-progress.json",
+    "outcome": "Step 210 improved native shortlist recall from 19/27 to 20/27. The subsequent classifier retry added zero correct outputs."
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2659,7 +2751,7 @@
     "sha256": "8db95e827bbd88e0c514d314185c643acc1a71dd600f6ba454262fe34ee19ec8"
   },
   "latest_retraining_native_comparison": "experiments/evaluations/teacher-retraining-20261122-matched-v9.json",
-  "latest_scale_native_comparison": "experiments/evaluations/teacher-scale-20261122-native-development.json",
+  "latest_scale_native_comparison": "experiments/evaluations/teacher-scale-transfer-20261122-native-development.json",
   "scale_session_verification": {
     "resumable_checkpoint_count": 3,
     "source_and_reference_manifest_counts": [
@@ -2685,5 +2777,60 @@
       "device_observed": "Apple MPS in the pinned LFM3 training and inference workers"
     },
     "artifact": "experiments/sessions/teacher-scale-20261122-verification.json"
+  },
+  "transfer_session_verification": {
+    "catalog_version": "ezbase-2c326a7942e50dfe69df",
+    "checkpoints": [
+      {
+        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-210/manifest.json",
+        "sha256": "732ec572d5c8864138ce10d01cd0378136c8b7dc379ea951ccbb6454a5d36246",
+        "steps": 210
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/manifest.json",
+        "sha256": "a1d5d772a12bcd0a7249159da662361cfa9f4257494a8fe3b654c320007ce026",
+        "steps": 420
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-entailment-v2-step-240/manifest.json",
+        "sha256": "8568c8b3e4708f031f4541a9076db3ec121b990508f651ab7f79ce989caeca0c",
+        "steps": 240
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-entailment-v2-step-500/manifest.json",
+        "sha256": "e69c37fce9e31e42b1408cffcdec7672ca473e48fd864dc171d6bf075cb6bac1",
+        "steps": 500
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-matched-entailment-v3-step-270/manifest.json",
+        "sha256": "dbe2c0855c9e06e35d21144d98b30cfad99eb74565fae616b5a80e3c4404de1b",
+        "steps": 270
+      },
+      {
+        "manifest": "experiments/artifacts/scale-transfer-matched-entailment-v3-step-510/manifest.json",
+        "sha256": "4914c7cd250864403eeb10eacc066f80cafcac85de8f16be04fd5631e659b3b8",
+        "steps": 510
+      }
+    ],
+    "teacher_policy_sha256": "5efdcab1f077bf7ab9071b0cb5ecfb6aa5f2e510605b69fa34c5c2fa1fa0c658",
+    "framework_spec_sha256": "41509fbaaba600f99d0c5186a13dc3eafb25a122916eea5c61ddace1b3f4914e",
+    "allowed_models_sha256": "5fe8a1c2daa4b9e0bdf8f7c578b8b7ceb0475357864f15f5d2ba8315eeaa634e",
+    "task_spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+    "environment": {
+      "torch": "2.15.0",
+      "transformers": "5.23.0",
+      "peft": "0.21.3",
+      "jsonschema": "4.26.0",
+      "safetensors": "0.8.0",
+      "python": "3.11.13",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "cpu_count": 8,
+      "disk_free_bytes": 28316524544
+    },
+    "verification": [
+      "The independent sealed CLI passed four JSON Schema, provenance and catalog checks with two classified records, one needs_review and one invalid_input.",
+      "Verified eleven local dataset files, all six checkpoint manifests and weights, and the pinned model and normalized catalog. The run configuration fingerprints resolve to published source snapshots or exact current source files.",
+      "Nineteen automated unit tests passed across framework, task tools and the standalone package."
+    ]
   }
 }

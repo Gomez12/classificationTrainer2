@@ -489,6 +489,20 @@ def page(report, session, active=None):
              "Missing-evidence proposals accepted", "Unresolved proposals accepted"), selective_checks,
         ) + "<p>These counts use a Yes–No score difference of zero. The score is uncalibrated. "
             "The denominator contains only previously proposed categories.</p>"))
+    prefill = []
+    for item in rounds:
+        measured = item.get("binary_prefill", {})
+        counts, times = measured.get("counts", {}), measured.get("median_seconds", {})
+        if counts.get("scored_articles"):
+            prefill.append((item["round"], counts["scored_articles"], counts["matched_proposals"],
+                            f"{times['ordinary']:.3f} s", f"{times['cached']:.3f} s",
+                            counts.get("changed_support_decisions", 0), counts.get("different_first_choice", 0),
+                            counts.get("full_score_fallbacks", 0)))
+    if prefill:
+        sections.append(("Support scorer latency", table(
+            ("Run", "Articles", "Candidate scores", "Full prompt median", "Shared prefix median",
+             "Changed support decisions", "Changed top choices", "Full-score fallbacks"), prefill,
+        ) + "<p>Both arms use the same adapter and candidate evidence. Timings cover scoring all eight candidates per article.</p>"))
     summary = session.get("summary", {})
     if summary:
         sections.extend((name, bullets([items] if isinstance(items, str) else items))
