@@ -119,11 +119,17 @@ def training_inventory(state):
         ("source-shaped-scale-v2-train", "Source-shaped scale v2", "Training split"),
         ("source-shaped-scale-v2-development", "Source-shaped scale v2", "Golden Synthetic development split"),
         ("source-shaped-scale-v2-confirmation", "Source-shaped scale v2", "Golden Synthetic frozen confirmation split"),
+        ("source-scale-entailment-v2-audited", "Audited candidate support articles", "Training split"),
+        ("source-scale-matched-entailment-v3", "Matched support and rejection articles", "Training split"),
+        ("explicit-catalog-scope-query-v1-train", "Catalog scope query articles", "Training split"),
+        ("source-evidence-boundaries-v1-development", "Delivered-item evidence", "Golden Synthetic development split"),
+        ("source-evidence-boundaries-v1-confirmation", "Delivered-item evidence", "Golden Synthetic frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:
-            families = added.get("families", added["groups"])
-            rows.append((label, added["records"], f"{purpose} · {families} catalog families"))
+            unit = (f"{added['families']} catalog families" if "families" in added
+                    else f"{added['groups']} product groups")
+            rows.append((label, added["records"], f"{purpose} · {unit}"))
     return scroll_table(("Dataset", "Examples", "Purpose"), [
         (label, f"{count:,}" if count is not None else "Unrecorded", detail) for label, count, detail in rows
     ])

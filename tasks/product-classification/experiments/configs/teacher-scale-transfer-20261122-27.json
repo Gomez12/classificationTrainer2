@@ -1,0 +1,53 @@
+{
+  "session": "teacher-scale-transfer-20261122",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-scale-transfer-20261122-27",
+  "round": 27,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned unadapted reference"
+  },
+  "worker": "train_adapter_trial.py",
+  "use_bundle_model": true,
+  "max_run_seconds": 885,
+  "sample_seed": 202611222133,
+  "hypothesis": "Explicit contrast between same-name catalog roles produces more discriminating queries and improves exact shortlist recall on independent product groups.",
+  "challenger": {
+    "id": "lfm3-scope-qualified-sold-item-query-v1",
+    "changes": "Fit a fresh 3-layer rank-8 query adapter on curated distinctions and broad fictional article evidence."
+  },
+  "training": {
+    "dataset": "explicit-catalog-scope-query-v1-train.jsonl",
+    "sha256": "226565154714c7c4a0b81cff6a684e5908c60d829284dcbedc0c9979c97ff5cc",
+    "steps": 420,
+    "seed": 202611222133,
+    "learning_rate": 0.0001,
+    "retrieval": "semantic-fusion",
+    "objective": "sold_item_query",
+    "natural_every": 4,
+    "authored_scope_every": 3
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "0fecfcc0523ee366957b83997aff1dd6cedd985fa98ccdbe7bb594340ac33fa8",
+    "tools/train_adapter_trial.py": "fc1ea1caa8e10e838ebc43c544f89c3718c7a8bce7c77f469717d931e0c7070b",
+    "tools/train_query.py": "cdb24298980d76d3fd79a982e91ad86a7d9eaabceaadde8a5a67c439df2799f7",
+    "tools/train.py": "50fe99d93ffe6e34694b17cac7256f801e0ada00cd8bd8160616f792a5b8d468",
+    "tools/query_reformulation.py": "eb9dda642fe6cd1a8d998e65b6d1d1fc9d483e214ae30142cd860f6073fd0a11",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/long_trial.py": "88702ba057887348efad41eb2ed2db446a363f9fc60ac1dfa9dcda5e3cc68634",
+    "tools/qualified_query_data_trial.py": "408bfa1d72b923f9610cb04962c2fd9d16a8ef7d45da287bfc1aaf76c0f7ee86"
+  }
+}
