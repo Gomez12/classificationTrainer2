@@ -34,7 +34,8 @@ def matched_recipes(spec, session):
     by_rate = spec.get("compare_learning_rate", False)
     by_margin = spec.get("compare_target_gap", False)
     by_geometry = spec.get("compare_lora_geometry", False)
-    if sum((by_rate, by_margin, by_geometry)) > 1:
+    by_withholding = spec.get("compare_distinct_withholding", False)
+    if sum((by_rate, by_margin, by_geometry, by_withholding)) > 1:
         raise ValueError("Isolate one training recipe change in a comparison")
     if by_geometry:
         variants = ("original_recipe", "wider_recipe")
@@ -50,7 +51,7 @@ def matched_recipes(spec, session):
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate or by_margin or by_geometry:
+    if by_rate or by_margin or by_geometry or by_withholding:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
@@ -76,6 +77,13 @@ def matched_recipes(spec, session):
             if (original != wider or first["rank"] != second["rank"]
                     or not set(first["attention_layers"]) < set(second["attention_layers"])):
                 raise ValueError("Compare a strict extension of the LoRA attention layers at the same rank and recipe")
+        if by_withholding:
+            dropped = {"withhold_expected_every", "withhold_distinct", "retain_fit_state"}
+            original = {k: value for k, value in lower.items() if k not in dropped}
+            withheld = {k: value for k, value in higher.items() if k not in dropped}
+            if (lower.get("withhold_expected_every") or higher.get("withhold_distinct") is not True
+                    or higher.get("withhold_expected_every", 0) < 2 or original != withheld):
+                raise ValueError("Distinct option withholding requires otherwise identical training recipes")
     for method in variants:
         run = by_run[requested[method]]
         descriptor = checkpoints[method]

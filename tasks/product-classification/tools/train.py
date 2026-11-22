@@ -85,12 +85,15 @@ def withhold_verified_choice(candidates, expected, catalog, width):
 
 
 def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
-                    require_supported=False, withhold_expected=False):
+                    require_supported=False, withhold_expected=False, preserve_original=False):
     search = deployment_search or classifier.search
     expected = row["expected"]
     width = classifier.config["hybrid_limit"] if deployment_search else 8
     if hasattr(search, "retrieve_product"):
-        candidates = search.retrieve_product(product, width * 2 if withhold_expected else width)
+        limit = width * 2 if withhold_expected and not preserve_original else width
+        candidates = search.retrieve_product(product, limit)
+        if withhold_expected and preserve_original and len(candidates) == width:
+            candidates = candidates + search.retrieve_product(product, width * 2)
     elif search:
         candidates = search.retrieve(product.evidence, 8, product.language)
     else:
@@ -190,6 +193,7 @@ def main():
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--withhold-expected-every", type=int, default=0)
+    parser.add_argument("--withhold-distinct", action="store_true")
     parser.add_argument("--target-gap-weight", type=float, default=0.0)
     parser.add_argument("--positive-target-gap", type=float, default=1.5)
     parser.add_argument("--abstain-target-gap", type=float, default=2.0)
@@ -215,14 +219,17 @@ def main():
         parser.error("Candidate entailment uses the predeclared candidate pairs")
     if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
         parser.error("--natural-every requires deployment search or candidate entailment and an interval of at least two")
-    if args.withhold_expected_every and (args.withhold_expected_every < 2 or args.deployment_search != "sealed_xml"
-                                         or binary):
-        parser.error("Withholding verified options requires the sealed XML choice recipe and an interval of at least two")
-    if args.training_offset < 0 or (args.training_offset and (not args.adapter_path or args.withhold_expected_every)):
+    repeats_withheld = args.withhold_expected_every and not args.withhold_distinct
+    if args.withhold_distinct and not args.withhold_expected_every:
+        parser.error("Distinct withholding needs a withholding interval")
+    if args.withhold_expected_every and (args.withhold_expected_every < 2 or binary or args.deployment_search not in
+                                         ({"sealed_xml", "sealed_machine"} if args.withhold_distinct else {"sealed_xml"})):
+        parser.error("Withholding verified options requires a supported sealed choice recipe and an interval of at least two")
+    if args.training_offset < 0 or (args.training_offset and (not args.adapter_path or repeats_withheld)):
         parser.error("A positive training offset requires a resumed adapter without withheld repeats")
     if args.restore_fit_state and not (args.adapter_path and args.training_offset):
         parser.error("Restoring optimizer state requires its adapter and training offset")
-    if args.retain_fit_state and args.withhold_expected_every:
+    if args.retain_fit_state and repeats_withheld:
         parser.error("This resumable choice recipe requires a distinct next training sample")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
@@ -280,6 +287,8 @@ def main():
         "deployment_search": args.deployment_search, "learning_rate": args.learning_rate,
         "natural_every": args.natural_every, "target_gap_controls": gap_controls,
     }
+    if args.withhold_distinct:
+        fit_recipe["distinct_withhold_interval"] = args.withhold_expected_every
     if args.restore_fit_state:
         restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
                           args.training_offset)
@@ -303,26 +312,31 @@ def main():
             if history and (step - 1) % 6:
                 checkpoint(step - 1, training_index)
             break
-        withheld = bool(last_supported and args.withhold_expected_every
-                        and step % args.withhold_expected_every == 0)
-        if withheld:
+        repeat = bool(last_supported and repeats_withheld and step % args.withhold_expected_every == 0)
+        if repeat:
             row = last_supported
         else:
             training_index += 1
+            stratum_index = training_index
             if args.natural_every:
                 authored_steps = training_index // args.natural_every
-                row = (natural[(authored_steps - 1) % len(natural)] if training_index % args.natural_every == 0
-                       else ordinary[(training_index - authored_steps - 1) % len(ordinary)])
+                is_authored = training_index % args.natural_every == 0
+                samples = natural if is_authored else ordinary
+                stratum_index = authored_steps if is_authored else training_index - authored_steps
+                row = samples[(stratum_index - 1) % len(samples)]
             else:
                 row = (unique[(training_index - 1) % len(unique)] if training_index <= len(unique)
                        else rng.choice(rows))
+        withheld = repeat or bool(args.withhold_distinct and row["expected"]
+                                  and stratum_index % args.withhold_expected_every == 0)
         if binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         else:
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
-                classifier, product, row, deployment_search, withheld_rng if withheld else rng, formatter,
-                require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"}, withhold_expected=withheld,
+                classifier, product, row, deployment_search, withheld_rng if repeat else rng, formatter,
+                require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"},
+                withhold_expected=withheld, preserve_original=args.withhold_distinct,
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
@@ -371,6 +385,7 @@ def main():
             **({"withhold_expected_every": args.withhold_expected_every,
                 "unique_examples": len(encountered), "unique_groups": len(encountered_groups)}
                if args.withhold_expected_every else {}),
+            **({"withhold_distinct": True} if args.withhold_distinct else {}),
         })
         print(event, flush=True)
 

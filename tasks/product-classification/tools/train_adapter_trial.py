@@ -54,6 +54,8 @@ def main():
                 result["training_progress"].update(withhold_expected_every=stats["withhold_expected_every"],
                                                    unique_examples=stats["unique_examples"],
                                                    unique_groups=stats["unique_groups"])
+                if stats.get("withhold_distinct"):
+                    result["training_progress"]["withhold_distinct"] = True
             if stats.get("target_gap"):
                 result["training_progress"]["target_gap"] = stats["target_gap"]
             if stats.get("lora_geometry"):
@@ -95,8 +97,9 @@ def main():
     if resume := controls.get("resume"):
         previous = resume["adapter"]
         offset = resume["training_offset"]
+        repeats_withheld = controls.get("withhold_expected_every") and not controls.get("withhold_distinct")
         if (objective != "candidate_choice" or previous["dataset_sha256"] != controls["sha256"]
-                or offset < previous["steps"] or controls.get("withhold_expected_every")):
+                or offset < previous["steps"] or repeats_withheld):
             raise ValueError("A continued choice-training segment requires the same dataset and a distinct sample range")
         source = verified_adapter_directory(ROOT, previous)
         command.extend(("--adapter-path", str(source), "--training-offset", str(offset)))
@@ -114,6 +117,10 @@ def main():
         if objective != "candidate_choice":
             raise ValueError("Option withholding requires supervised choice training")
         command.extend(("--withhold-expected-every", str(controls["withhold_expected_every"])))
+    if controls.get("withhold_distinct"):
+        if not controls.get("withhold_expected_every"):
+            raise ValueError("Distinct withholding requires an explicit interval")
+        command.append("--withhold-distinct")
     if target_gap := controls.get("target_gap"):
         if objective != "candidate_choice" or set(target_gap) != {"weight", "supported", "abstain"}:
             raise ValueError("Target margins require the supervised choice recipe and all three controls")
