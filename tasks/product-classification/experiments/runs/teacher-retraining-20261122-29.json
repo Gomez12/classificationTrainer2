@@ -1,0 +1,70 @@
+{
+  "session": "teacher-retraining-20261122",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "revision": "7bca5038823c0d0f14efe06439109354a10e014c"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retraining-20261122-29",
+  "round": 29,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+  },
+  "worker": "model_artifact_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112229,
+  "model_download": {
+    "storage_name": "lfm3-1.7b-base",
+    "research_bundle": "v0.4.48-lfm3-base-research-rc.1",
+    "public_sha256": {
+      "model.safetensors": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701"
+    },
+    "model_card": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base"
+  },
+  "challenger": {
+    "id": "lfm3-1.7b-base-artifacts",
+    "changes": "Acquire and verify one centrally approved alternative base checkpoint."
+  },
+  "hypothesis": "A different allowed base checkpoint supports a meaningful task-specific post-training comparison after issuance regressions from the prior model.",
+  "implementations": {
+    "tools/run_teacher_iteration.py": "08ea51f68be245629255026796b1ff4e75fc045280b4e6fb57b0b1fad64c0e00",
+    "tools/model_artifact_trial.py": "35503fb0cc05af86ca06cb261c1758ad39373fdd3b7a5ecd8e4fb395657b7e14",
+    "tools/long_trial.py": "706f03d67275048b05164c8fbe356cae48747a583494c85cfb0e4d68e38f4cc7",
+    "tools/dashboard.py": "21b1c77e94b2ac7ef2c4c46c1ccb09824dab9d11aee488d3d939c4e694d8fd16"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/model_artifact_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retraining-20261122/spec-29.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1523669.129168041"
+  ],
+  "session_id": "teacher-retraining-20261122",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-22T06:06:54.785355+00:00",
+  "status": "completed",
+  "elapsed_seconds": 35.32,
+  "reviews": [],
+  "wall_deadline": "2026-11-22T06:21:49.778096+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-22T06:07:30.136768+00:00"
+}

@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured the first fixed cohort subset and decided to finish the source-diverse comparison",
-  "updated_at": "2026-11-22T05:58:39.955262+00:00",
+  "phase": "Teacher verified the public alternate model and selected equal-recipe weight training",
+  "updated_at": "2026-11-22T06:08:49.432327+00:00",
   "rounds": [
     {
       "round": 1,
@@ -6161,6 +6161,487 @@
           "English exact and wrong counts stay five and five on 15 eligible. One additional unresolved record was issued separately from measured accuracy."
         ],
         "next_experiment": "Use the exact same model, adapter, prompt, ranking and policy in the fixed 133 remaining records. Compare the complete frozen 264-row outcome after reviewing both runs."
+      }
+    },
+    {
+      "round": 28,
+      "hypothesis": "The final v8 checkpoint's behavior transfers to the other official benchmark sources and can be compared on the complete 264-record cohort.",
+      "status": "measured",
+      "started_at": "2026-11-22T05:58:43.269177+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.4545497500803322,
+          "semantic_inferences": 101
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 1.451494166860357,
+          "semantic_inferences": 101
+        }
+      },
+      "panels": {
+        "dutch_underrepresented_native": {
+          "target": 36,
+          "paired": 36,
+          "dataset_sha256": "89cf35ce08e5e18e1be8aaa6cca948c4447988d97ddd27c5d88c196d8b1735dc",
+          "label": "Third blinded Dutch table draw in eight underrepresented strata",
+          "evidence_kind": "native provisional",
+          "unresolved": 12,
+          "groups": 32,
+          "families": 21,
+          "branches": 6
+        },
+        "fasteners_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "55ee2d871089440ea1c535a12cd0dd178ae34de39311151c7b588b3cae58c6ec",
+          "label": "Dutch fastener and general trade XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 16,
+          "families": 12,
+          "branches": 8
+        },
+        "maintenance_native": {
+          "target": 17,
+          "paired": 17,
+          "dataset_sha256": "ba71b8eb30470211305a6ff51456b35480f89f355900293c9f84108611d6f8f2",
+          "label": "Grouped maintenance export census",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 5,
+          "branches": 1
+        },
+        "bar_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "78bb2404006bb11bdded40fb660fb0116bb9c901a409824c369dd21dfee1099d",
+          "label": "Ordinary Bär supplier TSV",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 11,
+          "branches": 5
+        },
+        "makita_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "4f92c5abcf81f0c53db25f08c656dc8f953ccfa10fcd506db4e8795c101e4c43",
+          "label": "Legacy Makita WebshopXML",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 16,
+          "families": 3,
+          "branches": 2
+        },
+        "workwear_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "f30197777913b6fb861db5e8e9098c8a58c701c8a4ccae792f880a24ed3339aa",
+          "label": "Mascot workwear XML",
+          "evidence_kind": "native provisional",
+          "unresolved": 2,
+          "groups": 16,
+          "families": 9,
+          "branches": 1
+        },
+        "denim_native": {
+          "target": 16,
+          "paired": 16,
+          "dataset_sha256": "85db8ccf5cbcde1863c5c264a51efb68e0fe255864bef5d270af3dd263ab4d9b",
+          "label": "247jeans XLSX",
+          "evidence_kind": "native provisional",
+          "unresolved": 4,
+          "groups": 12,
+          "families": 1,
+          "branches": 1
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-22T06:05:02.191733+00:00",
+      "panel_scores": {
+        "dutch_underrepresented_native": {
+          "reference": {
+            "cases": 24,
+            "needs_review": 17,
+            "eligible": 23,
+            "eligible_classified": 7,
+            "correct": 4,
+            "shortlist_hits": 14,
+            "level1_correct": 6,
+            "level2_correct": 4,
+            "level3_correct": 4,
+            "classified": 7,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.17391304347826086
+          },
+          "challenger": {
+            "cases": 24,
+            "needs_review": 14,
+            "eligible": 23,
+            "eligible_classified": 10,
+            "correct": 5,
+            "shortlist_hits": 14,
+            "level1_correct": 7,
+            "level2_correct": 5,
+            "level3_correct": 5,
+            "classified": 10,
+            "ambiguous": 1,
+            "appropriate_abstentions": 1,
+            "group_weighted_exact": 0.21739130434782608
+          }
+        },
+        "fasteners_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 5,
+            "eligible": 12,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 2,
+            "needs_review": 7,
+            "group_weighted_exact": 0.16666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 4,
+            "eligible": 12,
+            "eligible_classified": 4,
+            "correct": 2,
+            "shortlist_hits": 7,
+            "level1_correct": 2,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "needs_review": 8,
+            "group_weighted_exact": 0.16666666666666666
+          }
+        },
+        "maintenance_native": {
+          "reference": {
+            "cases": 12,
+            "classified": 10,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 10,
+            "shortlist_hits": 11,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 10,
+            "needs_review": 2,
+            "group_weighted_exact": 0.8181818181818182
+          },
+          "challenger": {
+            "cases": 12,
+            "classified": 11,
+            "eligible": 12,
+            "eligible_classified": 11,
+            "correct": 11,
+            "shortlist_hits": 11,
+            "level1_correct": 11,
+            "level2_correct": 11,
+            "level3_correct": 11,
+            "needs_review": 1,
+            "group_weighted_exact": 0.9090909090909091
+          }
+        },
+        "bar_native": {
+          "reference": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          },
+          "challenger": {
+            "cases": 11,
+            "classified": 9,
+            "eligible": 11,
+            "eligible_classified": 9,
+            "correct": 6,
+            "shortlist_hits": 8,
+            "level1_correct": 7,
+            "level2_correct": 7,
+            "level3_correct": 6,
+            "needs_review": 2,
+            "group_weighted_exact": 0.5454545454545454
+          }
+        },
+        "makita_native": {
+          "reference": {
+            "cases": 11,
+            "needs_review": 10,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 8,
+            "classified": 1,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 11,
+            "needs_review": 9,
+            "eligible": 3,
+            "eligible_classified": 1,
+            "correct": 0,
+            "shortlist_hits": 1,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 8,
+            "appropriate_abstentions": 7,
+            "classified": 2,
+            "group_weighted_exact": 0.0
+          }
+        },
+        "workwear_native": {
+          "reference": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          },
+          "challenger": {
+            "cases": 14,
+            "classified": 10,
+            "eligible": 14,
+            "eligible_classified": 10,
+            "correct": 8,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 8,
+            "needs_review": 4,
+            "group_weighted_exact": 0.5714285714285714
+          }
+        },
+        "denim_native": {
+          "reference": {
+            "cases": 12,
+            "needs_review": 3,
+            "eligible": 12,
+            "eligible_classified": 9,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 9,
+            "level2_correct": 9,
+            "level3_correct": 9,
+            "classified": 9,
+            "group_weighted_exact": 0.6666666666666666
+          },
+          "challenger": {
+            "cases": 12,
+            "needs_review": 2,
+            "eligible": 12,
+            "eligible_classified": 10,
+            "correct": 9,
+            "shortlist_hits": 9,
+            "level1_correct": 10,
+            "level2_correct": 10,
+            "level3_correct": 9,
+            "classified": 10,
+            "group_weighted_exact": 0.6666666666666666
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2307440640,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-25/step-354",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "709cff406a8a1002c3b8d983ffaf99158aa46628a2ea13f45ec7dc95204ee1a9",
+          "training-state.pt": "5cee1d4f8673866401bdf9ef074896824a625ce419ea95e695973a3a1942e6e6"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 354
+      },
+      "shared_prefix_cache": false,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T06:05:02.191716+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v8-broad-confirmation-part-b",
+        "changes": "Complete the same checkpoint comparison on the other seven frozen input sources."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 380.403,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-28.jsonl",
+        "sha256": "2790481ceffa61896eb3d87d89e2a9b526ef7b004cfab0f1efd77a91a49f6029"
+      },
+      "decision": "Keep the prior recommendation. Compare a different approved starting checkpoint to address observed false issuance after post-trained model adaptation.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T06:06:48.649957+00:00",
+        "assessment": "Run 28 completed 133 pairs in 380.403s (21.0/min), 202 actual model calls, 87 eligible articles in 83 groups and 61 catalog families. No new labels. Across Runs 27 and 28 the complete 264-record benchmark reproduces 55/173 exact at the archived reference. Broader v8-354 gets 57/173 but raises wrong issues from 34 to 42, wrong when exact absent from 22 to 29, and loses one protected-style insufficient review control, 12/12 to 11/12. Both arms validate. Group-weighted exact is 30.18%→31.36% across 169 eligible groups. The quality bottleneck is the substantial admission of unsupported leaves. No promotion.",
+        "examples": [
+          "Dutch 1163566 and maintenance 11 are the only gained exact predictions across all nine sources.",
+          "The denser French subset contributes six additional wrong cases. The Makita fixture 53443 loses its appropriate review.",
+          "Liquid AI identifies LFM3-1.7B-Base as the text-only pre-training checkpoint of LFM3-1.7B, with matching architecture and chat format. Its suitability for domain adjustment is a new controlled hypothesis, not a quality assumption."
+        ],
+        "next_experiment": "Retrieve the second approved text model from the exact public revision, verify published tensor and tokenizer checksums and organize a separate experimental package with the same catalog and runtime."
+      }
+    },
+    {
+      "round": 29,
+      "hypothesis": "A different allowed base checkpoint supports a meaningful task-specific post-training comparison after issuance regressions from the prior model.",
+      "started_at": "2026-11-22T06:06:54.944571+00:00",
+      "status": "measured",
+      "device": "cpu",
+      "metrics": {},
+      "model_artifacts": {
+        "LICENSE": {
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "bytes": 10574,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/LICENSE"
+        },
+        "chat_template.jinja": {
+          "sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+          "bytes": 12129,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/chat_template.jinja"
+        },
+        "config.json": {
+          "sha256": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+          "bytes": 1454,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/config.json"
+        },
+        "configuration_lfm3.py": {
+          "sha256": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+          "bytes": 6113,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/configuration_lfm3.py"
+        },
+        "generation_config.json": {
+          "sha256": "422ed8749f8849f763ffe836a709a2c58e1adcf3d32dfa4da48b3959e87ecce9",
+          "bytes": 241,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/generation_config.json"
+        },
+        "lfm3_conv.py": {
+          "sha256": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+          "bytes": 8532,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/lfm3_conv.py"
+        },
+        "modeling_lfm3.py": {
+          "sha256": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+          "bytes": 42359,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/modeling_lfm3.py"
+        },
+        "special_tokens_map.json": {
+          "sha256": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+          "bytes": 92,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/special_tokens_map.json"
+        },
+        "tokenizer.json": {
+          "sha256": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+          "bytes": 17908635,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/tokenizer.json"
+        },
+        "tokenizer_config.json": {
+          "sha256": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+          "bytes": 1545,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/tokenizer_config.json"
+        },
+        "model.safetensors": {
+          "sha256": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59",
+          "bytes": 3457635448,
+          "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/resolve/7bca5038823c0d0f14efe06439109354a10e014c/model.safetensors"
+        }
+      },
+      "phase": "Saved the alternate source and verified experimental model bundle",
+      "updated_at": "2026-11-22T06:07:30.063879+00:00",
+      "review_code_files": [],
+      "downloaded_bundle": {
+        "release_id": "v0.4.48-lfm3-base-research-rc.1",
+        "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+        "path": ".artifacts/releases/product-classification/v0.4.48-lfm3-base-research-rc.1",
+        "reference": {
+          "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+          "revision": "7bca5038823c0d0f14efe06439109354a10e014c",
+          "id": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+          "version": "7bca5038823c0d0f14efe06439109354a10e014c",
+          "adaptation": "none",
+          "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base/blob/7bca5038823c0d0f14efe06439109354a10e014c/LICENSE",
+          "license": "LFM Open License v1.0",
+          "download_path": ".artifacts/models/lfm3-1.7b-base/7bca5038823c0d0f14efe06439109354a10e014c",
+          "files": {
+            "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+            "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+            "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+            "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+            "generation_config.json": "422ed8749f8849f763ffe836a709a2c58e1adcf3d32dfa4da48b3959e87ecce9",
+            "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+            "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+            "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+            "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+            "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+            "model.safetensors": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59"
+          }
+        },
+        "total_bytes": 3475627122
+      },
+      "finished_at": "2026-11-22T06:07:30.063868+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-1.7b-base-artifacts",
+        "changes": "Acquire and verify one centrally approved alternative base checkpoint."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 35.32,
+      "journal_status": "completed",
+      "decision": "Use the newly verified approved base checkpoint as the single changed starting component and train it.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T06:08:49.431988+00:00",
+        "assessment": "Run 29 downloaded and validated 11 pinned public artifacts in 35.320s, about 98.4 decimal MB/s end to end, 3,475,627,122 bytes. The model tensor and tokenizer match publisher SHA-256. Source, exact revision and LFM Open License receipt are archived. All 286 tensor names and shapes match the existing model, and all custom Python files, config, tokenizer and chat template are byte-identical. The generation configuration differs, but both supervised and evaluated choices use direct forward scores. Package artifacts differ only in model/reference.json. No newly assessed product groups or model inferences. The bottleneck is whether domain training on different initial weights overcomes unsupported-label behavior.",
+        "examples": [
+          "Publisher files are retrieved without credentials using explicit revision 7bca5038823c0d0f14efe06439109354a10e014c.",
+          "No executable source from a changed custom-file hash was loaded.",
+          "The same v8 input, sample order, paired objective, risk controls and rank are retained for the initial base fit."
+        ],
+        "next_experiment": "Train the approved pre-training checkpoint on the exact v8 recipe used in Run 25. Compare the common 150-update horizon and actual final checkpoint on disjoint held-out products before any promotion."
       }
     }
   ],

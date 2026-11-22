@@ -2413,10 +2413,13 @@
     "earlier_checkpoint_sha256": "863b8a83a12c0305b6d68aa00210ec9daa8e25631e36da3063735b7fdb289951",
     "progress": "experiments/artifacts/lora-v8-paired-authored-step-354/training-progress.json",
     "runtime_seconds": 884.925,
-    "outcome": "Broader v8 step354 gains three native exact and three native wrong issues, with unchanged appropriate reviews. Separate synthetic development gains one exact and reduces one wrong. Selected for fixed broad confirmation, not deployment.",
+    "outcome": "Full provisional benchmark 57/173 exact versus 55/173, 42 wrong versus 34 and 11/12 appropriate reviews versus 12/12. Retain for research. The existing reference remains recommended.",
     "evaluation_runs": [
-      "teacher-retraining-20261122-26"
-    ]
+      "teacher-retraining-20261122-26",
+      "teacher-retraining-20261122-27",
+      "teacher-retraining-20261122-28"
+    ],
+    "broad_evaluation": "experiments/evaluations/teacher-retraining-20261122-matched-v8.json"
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2469,7 +2472,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 26
+    "reviewed_runs": 29
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
@@ -2504,5 +2507,11 @@
     "evaluation_runs": [
       "teacher-retraining-20261122-21"
     ]
+  },
+  "experimental_model_reference": {
+    "id": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+    "receipt": "references/models/lfm3-1.7b-base-7bca503.json",
+    "bundle_manifest": "experiments/candidates/alternate-model/v0.4.48-lfm3-base-research-rc.1.manifest.json",
+    "status": "authorized_experimental"
   }
 }

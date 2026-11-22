@@ -9,6 +9,7 @@ from time import monotonic
 from long_trial import BUNDLE, ROOT, TASK, page
 from framework.experiments.runner import now, run
 from framework.methodology.state import digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
 
 
 def review_interval(prepared):
@@ -51,6 +52,15 @@ def main():
             raise ValueError(f"Frozen comparison input changed: {name}")
 
     reference = read_json(BUNDLE / "model/reference.json")
+    if config.get("use_bundle_model"):
+        bundle = ROOT / ".artifacts/releases" / TASK.name / identifier(config["bundle"])
+        sealed = verify(bundle)
+        reference = read_json(bundle / "model/reference.json")
+        model_pin = {key: reference[key] for key in ("source", "revision")}
+        if (digest(bundle / "manifest.json") != config["reference"]["manifest_sha256"]
+                or reference not in sealed["models"] or config["models"] != [model_pin]
+                or not (ROOT / reference["download_path"]).resolve().is_relative_to(ROOT / ".artifacts/models")):
+            raise ValueError("The experiment model must match the explicit sealed bundle and approved model pin")
     spec_path = folder / f"spec-{index:02}.json"
     wall_deadline = min(session_end, datetime.now(timezone.utc) + timedelta(seconds=run_limit))
     write_json(spec_path, {**config, "wall_deadline": wall_deadline.isoformat()})
@@ -75,7 +85,8 @@ def main():
                       "category_phrase_trial.py", "compatibility_package_scope_trial.py", "evidence_reuse_trial.py",
                       "material_catalog_inventory_trial.py", "hierarchy_error_trial.py", "family_choice_trial.py",
                       "powered_tool_source_trial.py", "model_startup_trial.py", "role_confirmation_trial.py",
-                      "catalog_evidence_gap_trial.py", "margin_transfer_trial.py", "catalog_branch_trial.py"}:
+                      "catalog_evidence_gap_trial.py", "margin_transfer_trial.py", "catalog_branch_trial.py",
+                      "model_artifact_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
