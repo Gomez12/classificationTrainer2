@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the order-consistent checkpoints and selected held-out score-stability measurement",
-  "updated_at": "2026-11-22T08:53:45.966838+00:00",
+  "phase": "Teacher confirmed limited order stability and selected one-pass end-to-end evaluation",
+  "updated_at": "2026-11-22T09:01:20.469090+00:00",
   "rounds": [
     {
       "round": 1,
@@ -10345,6 +10345,170 @@
           "Step150 and 270 checkpoint weights and AdamW state were retained and verified."
         ],
         "next_experiment": "Score the French and independent novel synthetic panel through the same ordered candidates on both models. Record the raw winning catalog option on original and reverse order, and report averages only as diagnostic outputs."
+      }
+    },
+    {
+      "round": 48,
+      "hypothesis": "The option-order objective transfers to unseen products without making raw choices less discriminative.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:53:49.146171+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 3.6678073540097103,
+          "semantic_inferences": 48
+        },
+        "challenger": {
+          "synthetic": {},
+          "guard": {},
+          "synthetic_breakdowns": {},
+          "group_weighted_exact": null,
+          "median_latency_seconds": 3.723954396089539,
+          "semantic_inferences": 48
+        }
+      },
+      "panels": {
+        "french_new_native_v2": {
+          "target": 24,
+          "paired": 24,
+          "dataset_sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961",
+          "label": "New blinded 24-article French native panel; provisional Teacher expectations.",
+          "evidence_kind": "native provisional",
+          "unresolved": 5,
+          "groups": 23,
+          "families": 15,
+          "branches": 5
+        },
+        "golden_novel_development": {
+          "target": 30,
+          "paired": 30,
+          "dataset_sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109",
+          "label": "Novel independently authored product families for model development",
+          "evidence_kind": "Golden Synthetic development",
+          "unresolved": 0,
+          "groups": 24,
+          "families": 24,
+          "branches": 16
+        }
+      },
+      "phase": "Saved paired breadth and regression measurements",
+      "updated_at": "2026-11-22T09:00:20.191250+00:00",
+      "panel_scores": {
+        "french_new_native_v2": {
+          "reference": {
+            "cases": 19,
+            "classified": 7,
+            "eligible": 17,
+            "eligible_classified": 7,
+            "correct": 3,
+            "shortlist_hits": 5,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 3,
+            "needs_review": 12,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.1875
+          },
+          "challenger": {
+            "cases": 19,
+            "needs_review": 14,
+            "eligible": 17,
+            "eligible_classified": 5,
+            "correct": 2,
+            "shortlist_hits": 5,
+            "level1_correct": 3,
+            "level2_correct": 2,
+            "level3_correct": 2,
+            "classified": 5,
+            "ambiguous": 2,
+            "appropriate_abstentions": 2,
+            "group_weighted_exact": 0.125
+          }
+        },
+        "golden_novel_development": {
+          "reference": {
+            "cases": 30,
+            "needs_review": 23,
+            "eligible": 24,
+            "eligible_classified": 7,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 0,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 7,
+            "group_weighted_exact": 0.0
+          },
+          "challenger": {
+            "cases": 30,
+            "needs_review": 22,
+            "eligible": 24,
+            "eligible_classified": 8,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 4,
+            "level2_correct": 3,
+            "level3_correct": 0,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 8,
+            "group_weighted_exact": 0.0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 2424225792,
+      "learned_adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-47/step-270",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "239a45cbbedca2cf3f5a69991f472d39d34d0c626e48db4a91716b84d2a28c5d",
+          "training-state.pt": "d0e28ef8b11df9ba5c498af24bc71569460434b97fc82fc51f483bbf624bf7b2"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 270
+      },
+      "shared_prefix_cache": false,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T09:00:20.191215+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v8-order-consistency-held-out",
+        "changes": "Verify raw candidate-choice stability with both orderings from unmodified and truly trained LFM3."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 392.502,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-48.jsonl",
+        "sha256": "f48fa483b8c86489a7c28c3143d353556d2d4d537d669c6c0a1a19c470ccefee"
+      },
+      "decision": "Measure end-to-end one-pass quality for both actual order-trained checkpoints before release selection.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:01:20.468795+00:00",
+        "assessment": "Run 48 completed 54 paired cases in 392.502 seconds (8.25/min), with 48 retained article-model decisions per arm and 192 physical model calls across both orderings. No new groups or families. Raw top label order agreement increases from 3/48 to 10/48 (French1/24→2/24, novel2/24→8/24). Averaged French decisions yield 3 versus 2 exact of 17, and 4 versus 3 wrong. Novel exact remains 0/24 and wrong increases 7 to 8. All eight appropriate review controls still pass the averaging variant. Better raw order agreement does not establish a practical gain. A normal one-pass measurement is needed because inference averaging was only a diagnostic.",
+        "examples": [
+          "French 661023 and 429564 become position-consistent choices yet retain their incorrect labels.",
+          "French 856175 loses consistent raw review and gains a wrong selected catalog label under averaged scoring.",
+          "New synthetic 006 becomes consistently G across both orderings, and still abstains despite known eligible truth."
+        ],
+        "next_experiment": "Evaluate 175 matching articles with frozen .44 semantics and one ordinary option pass for both actual checkpoints, using fingerprint-matched .44 results from run 41. Count exact eligible, existing successes lost, wrong issues and proper reviews."
       }
     }
   ],
