@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified the exact continuation and selected held-out tests of both later checkpoints",
-  "updated_at": "2026-11-22T08:06:32.932796+00:00",
+  "phase": "Teacher found a modest late checkpoint role gain and selected ordinary end-to-end comparison",
+  "updated_at": "2026-11-22T08:14:28.540639+00:00",
   "rounds": [
     {
       "round": 1,
@@ -9085,6 +9085,112 @@
           "The two archived snapshots have verified finite nonzero weights and full optimizer state."
         ],
         "next_experiment": "Compare 70 independent golden synthetic role articles with fixed shared candidates. Reuse only the two genuinely measured v9 arms from run 40 and score both continued checkpoints and the original model freshly."
+      }
+    },
+    {
+      "round": 43,
+      "hypothesis": "The exact resumed updates improve the independent paired role outcomes after all 80 groups were exposed and avoid the previous learned choice regression.",
+      "status": "measured",
+      "started_at": "2026-11-22T08:06:36.484395+00:00",
+      "metrics": {},
+      "role_contrast_scores": {
+        "reference": {
+          "calls": 70,
+          "exact": 10,
+          "wrong_eligible": 50,
+          "role_margin_positive": 33,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 0,
+          "both_roles_preferred": 3
+        },
+        "role_v9_150": {
+          "replayed": 70,
+          "exact": 26,
+          "wrong_eligible": 34,
+          "role_margin_positive": 36,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 3,
+          "both_roles_preferred": 6
+        },
+        "role_v9_192": {
+          "replayed": 70,
+          "exact": 26,
+          "wrong_eligible": 34,
+          "role_margin_positive": 36,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 2,
+          "both_roles_preferred": 6
+        },
+        "role_v9_240": {
+          "calls": 70,
+          "exact": 26,
+          "wrong_eligible": 34,
+          "role_margin_positive": 35,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 2,
+          "both_roles_preferred": 6
+        },
+        "role_v9_384": {
+          "calls": 70,
+          "exact": 28,
+          "wrong_eligible": 32,
+          "role_margin_positive": 37,
+          "controls": 10,
+          "controls_reviewed": 0,
+          "groups": 30,
+          "both_exact": 4,
+          "both_roles_preferred": 8
+        }
+      },
+      "phase": "Saved the shared-option role evidence results",
+      "updated_at": "2026-11-22T08:12:34.732630+00:00",
+      "peak_process_rss_bytes": 2869379072,
+      "device": "mps",
+      "role_contrast_dataset": {
+        "id": "catalog-article-role-v2-development",
+        "sha256": "20bc7a772c16b85105a69a090169c69c4a0d6066c8d94f0fe6b8c6fa4719b853",
+        "records": 70
+      },
+      "standalone_bundle": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "finished_at": "2026-11-22T08:12:34.732595+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "role-v9-exact-continuation-held-out",
+        "changes": "Audit full first pass and later genuine optimizer checkpoints at 240 and 384 cumulative updates."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 359.071,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-43.jsonl",
+        "sha256": "d8922e97fc0d66d72dcfe471e9bacad66eef07299428a17fb5cc358c5bf92714"
+      },
+      "decision": "Measure the continued 384-update checkpoint end-to-end before judging the value of the extra weight updates.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T08:14:28.540301+00:00",
+        "assessment": "Run 43 completed 70 matched synthetic records (30 held-out groups, 60 eligible cases) in 359.071s, 11.7 paired records/min, 210 fresh calls and 140 reused audited scores. No new groups or families. Early v9 checkpoints at 150, 192 and 240 each achieve 26/60 raw exact; step384 returns 28/60. Both correctly prioritized roles increase from 6/30 to 8/30 versus step150 and both exactly selected from 3/30 to 4/30. Step384 changes eight exact states, with five gains and three losses. Appropriate review is still 0/10 across the forced-list diagnostic. The qualitative improvements need ordinary product inference with exact and wrong-label counts.",
+        "examples": [
+          "German case 0008 replaces an unrelated response with the correct 10838/13914/13998/14000. On another German article 0020 the later checkpoint selects the right supplied category.",
+          "Dutch description case 0047 now selects catalog path 4632/277364/277366/277373. French case 0006 switches from the correct leaf to a sibling and Dutch case 0027 also loses an exact variant.",
+          "All checkpoints continue to issue a raw choice on a visibly incomplete role case. The deployed threshold is outside this diagnostic."
+        ],
+        "next_experiment": "Evaluate all 175 fixed normal-use articles using the new step384 weights and exact standard runtime. Reuse only fully fresh .44 and v9-150 outcomes from R41 and measure every step384 decision independently."
       }
     }
   ],

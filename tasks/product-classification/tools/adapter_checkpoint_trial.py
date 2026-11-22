@@ -41,9 +41,12 @@ def matched_recipes(spec, session):
     by_geometry = spec.get("compare_lora_geometry", False)
     by_withholding = spec.get("compare_distinct_withholding", False)
     by_roles = spec.get("compare_role_curriculum", False)
-    if sum((by_rate, by_margin, by_geometry, by_withholding, by_roles)) > 1:
+    by_continuation = spec.get("compare_optimizer_continuation", False)
+    if sum((by_rate, by_margin, by_geometry, by_withholding, by_roles, by_continuation)) > 1:
         raise ValueError("Isolate one training recipe change in a comparison")
-    if by_roles:
+    if by_continuation:
+        variants = ("original_recipe", "continued_recipe")
+    elif by_roles:
         variants = ("original_recipe", "role_recipe")
     elif by_geometry:
         variants = ("original_recipe", "wider_recipe")
@@ -55,11 +58,11 @@ def matched_recipes(spec, session):
         variants = RECIPE_METHODS[1:]
     if set(requested) != set(variants) or set(checkpoints) != set(variants) or len(set(requested.values())) != 2:
         raise ValueError("Compare the two registered training recipes")
-    if len({checkpoints[name]["steps"] for name in variants}) != 1:
+    if not by_continuation and len({checkpoints[name]["steps"] for name in variants}) != 1:
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate or by_margin or by_geometry or by_withholding or by_roles:
+    if by_rate or by_margin or by_geometry or by_withholding or by_roles or by_continuation:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
@@ -67,6 +70,17 @@ def matched_recipes(spec, session):
         lower, higher = settings
         if not by_roles and len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
             raise ValueError("The training recipe comparison requires one audited dataset")
+        if by_continuation:
+            parent_run, continuation_run = (by_run[requested[name]] for name in variants)
+            resume = higher.get("resume", {})
+            changed = {"steps", "resume"}
+            expected = {"adapter": parent_run["adapter"], "training_offset": parent_run["adapter"]["steps"],
+                        "optimizer": "continue"}
+            if (lower.get("resume") or resume != expected or continuation_run.get("resumed_from") != expected
+                    or "training-state.pt" not in expected["adapter"]["files"]
+                    or {k: value for k, value in lower.items() if k not in changed}
+                    != {k: value for k, value in higher.items() if k not in changed}):
+                raise ValueError("The later checkpoint must continue the exact reviewed training trajectory")
         if by_roles:
             shaped = TASK / "datasets/syntheticdata" / f"{identifier(Path(higher['dataset']).stem)}.jsonl"
             provenance = read_json(shaped.with_suffix(".manifest.json"))
