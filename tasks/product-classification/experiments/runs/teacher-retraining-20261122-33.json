@@ -1,0 +1,92 @@
+{
+  "session": "teacher-retraining-20261122",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "revision": "7bca5038823c0d0f14efe06439109354a10e014c"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retraining-20261122-33",
+  "round": 33,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.48-lfm3-base-research-rc.1",
+  "reference": {
+    "release": "v0.4.48-lfm3-base-research-rc.1",
+    "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+    "changes": "Same verified runtime, catalog and instruction files with a separately pinned authorized pretrained checkpoint"
+  },
+  "max_run_seconds": 895,
+  "worker": "train_adapter_trial.py",
+  "sample_seed": 2026112203,
+  "challenger": {
+    "id": "lfm3-base-v8-attention-and-ff22",
+    "changes": "Keep the same rank and update q/v plus three feed-forward projections in layer 22."
+  },
+  "training": {
+    "dataset": "shortlisted-choice-v8-natural-training.jsonl",
+    "sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_machine",
+    "steps": 360,
+    "seed": 2026112203,
+    "learning_rate": 5e-05,
+    "natural_every": 3,
+    "counterfactual": {
+      "weight": 0.5,
+      "gap": 1.75,
+      "every": 2
+    },
+    "retain_fit_state": true,
+    "lora_geometry": {
+      "rank": 8,
+      "attention_layers": [
+        22
+      ],
+      "feed_forward_layers": [
+        22
+      ]
+    }
+  },
+  "hypothesis": "Additional feed-forward capacity improves learned semantic distinctions at the same smaller-model checkpoint and sample order.",
+  "use_bundle_model": true,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "6207d2882040cd8e1a78d7f4b648a94dd9fe62401c07f1e1ce367c546088a320",
+    "tools/train_adapter_trial.py": "304fda612cb0b1208660c2fa5de3e75a2045e7a30f36428539baffe5e239d0cd",
+    "tools/train.py": "01eec5de20bd3ef2741f11f8956dc931dab4566f32a76afcbc4f34442c808a67",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "afe68cdee6185870cf4e235bf294a5939ab9623e143e70a8349682b413a2d6bf",
+    "tools/choice_fit_state.py": "cbe7f7e60efa2c46c549a5236ac3a17b74357c018df667da19af2461840f0cef",
+    "tools/catalog_branch.py": "5bd3fae652f1bd03c6730d0e383dc439222d15293a50a36216851e7ae6e3d1b6"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retraining-20261122/spec-33.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b-base/7bca5038823c0d0f14efe06439109354a10e014c",
+    "--deadline",
+    "1525892.262954583"
+  ],
+  "session_id": "teacher-retraining-20261122",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-22T06:43:58.094515+00:00",
+  "status": "completed",
+  "elapsed_seconds": 886.259,
+  "reviews": [],
+  "wall_deadline": "2026-11-22T06:58:53.086590+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-22T06:58:44.409383+00:00"
+}

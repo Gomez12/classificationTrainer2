@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured missing independent transfer and selected an isolated feed-forward capacity fit",
-  "updated_at": "2026-11-22T06:43:54.568044+00:00",
+  "phase": "Teacher verified the added feed-forward weights and selected a matched evaluation at 150 updates",
+  "updated_at": "2026-11-22T06:59:33.879873+00:00",
   "rounds": [
     {
       "round": 1,
@@ -7342,6 +7342,79 @@
           "All checks keep evaluator groups outside the same selected v8 training dataset."
         ],
         "next_experiment": "Keep Base source, seed, 360-update plan, paired objective, and rank. Add exactly the w1, w2 and w3 feed-forward projections in the same layer 22. Under the verified shapes, the capacity changes from 53,248 to 286,720 trainable parameters."
+      }
+    },
+    {
+      "round": 33,
+      "hypothesis": "Additional feed-forward capacity improves learned semantic distinctions at the same smaller-model checkpoint and sample order.",
+      "status": "partial",
+      "started_at": "2026-11-22T06:43:58.265701+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T06:58:44.287091+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 360,
+        "completed": 301,
+        "first_loss": 5.3819684982299805,
+        "last_loss": 0.14200985431671143,
+        "records": 906,
+        "parameters": 286720,
+        "targets": {
+          "supported": 269,
+          "authored": 100,
+          "counterfactual_pairs": 136,
+          "insufficient": 32
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ],
+          "feed_forward_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-33/step-301",
+        "files": {
+          "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+          "adapter_config.json": "2ba65c3481b1024773989fccad3c793b4d8c1291dfc3b8c59bf87c2e1dfafc61",
+          "adapter_model.safetensors": "7c8be2e96ff66347b53c4187c2419f422181d06ee8b7d9edc2f919ec445dca75",
+          "training-state.pt": "eec35657f388acb75a38822d40e3c687970c1eed5d0aa5bd94b7278abc0a01bf"
+        },
+        "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+        "steps": 301
+      },
+      "finished_at": "2026-11-22T06:58:44.286497+00:00",
+      "peak_process_rss_bytes": 2059288576,
+      "reference": {
+        "release": "v0.4.48-lfm3-base-research-rc.1",
+        "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+        "changes": "Same verified runtime, catalog and instruction files with a separately pinned authorized pretrained checkpoint"
+      },
+      "challenger": {
+        "id": "lfm3-base-v8-attention-and-ff22",
+        "changes": "Keep the same rank and update q/v plus three feed-forward projections in layer 22."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 886.259,
+      "journal_status": "completed",
+      "decision": "Retain the genuine wider adapter and compare identical sample exposure at 150 updates.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T06:59:33.879533+00:00",
+        "assessment": "Run 33 yielded 301 MPS updates in 886.259 seconds (20.4 updates per minute), covering 269 supported and 32 insufficient examples, with 100 authored samples and 136 paired objectives. Ten real LoRA tensors total 286,720 parameters against 53,248 for the attention-only checkpoint. No evaluation groups or families were added in this training interval. Step 150 was reached in 411.49 seconds versus the matched q/v recipe at 302.94 seconds. The larger optimization took 35.8% longer. End-of-run loss reflects a different interval and gives no classification evidence.",
+        "examples": [
+          "At matched step 150 the training loss was 1.057 for the wider geometry and 1.067 for q/v. The false-to-true choice gaps of -0.305 and -0.320 remained close on this contrast.",
+          "At matched step 300 the contrast gap changed from 0.008 to 0.297, on just one training contrast. This does not establish a generalizable gain.",
+          "The exact step 150, step 300 and final step 301 weights remain finite and nonzero and have checksummed fit state."
+        ],
+        "next_experiment": "Compare 175 fixed articles across unadapted, attention-only and wider Base at step 150. Reuse only exact matching originally fresh reference and q/v decisions from run 31, execute all arms freshly for the novel panel, and inspect matched false issues and exact gains."
       }
     }
   ],
