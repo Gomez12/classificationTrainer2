@@ -23,12 +23,16 @@ def cached_source(review, descriptor):
     articles = {}
     source_name = review["source_name"]
     archive = Path(source_name).suffix.casefold() == ".zip"
+    # The frozen supplier table normalizes rows against the verified outer archive.
+    flat_table_pool = (snapshot["source_counts"].get("format") == "ZIP-supplier-TSV"
+                       and bool(snapshot.get("selection", {}).get("pools")))
     for row in snapshot["articles"]:
         candidate = Product(**row["normalized"])
         if candidate.location not in review["records"]:
             continue
         record = review["records"][candidate.location]
-        same_source = candidate.source.startswith(source_name + "!") if archive else candidate.source == source_name
+        same_source = (candidate.source == source_name and (not archive or flat_table_pool)
+                       or archive and candidate.source.startswith(source_name + "!"))
         if (candidate.location in articles or not same_source
                 or record["group_sha256"] != row["group_sha256"]
                 or record["stratum"] != row["stratum"]
