@@ -65,6 +65,12 @@ def training_inventory(state):
     split_detail = (f"{development:,} development · {confirmation:,} confirmation"
                     if sample_total is not None else "Supplier-shaped development and confirmation")
     rows = [("Bootstrap training data", training, "Registered weight-training dataset")]
+    if pools := dataset_manifest(state, "dirty_group_pools"):
+        rows.extend((
+            ("DirtyInput training pool", pools["pools"]["training_pool"]["groups"], "Unreviewed source groups"),
+            ("DirtyInput evaluation holdout", pools["pools"]["evaluation_holdout"]["groups"],
+             "Frozen source groups awaiting verified labels"),
+        ))
     if roles_training is not None:
         rows.append(("Product-role training data", roles_training, "Separate LoRA trial"))
     if authored := dataset_manifest(state, "training_catalog_natural_roles_v2"):

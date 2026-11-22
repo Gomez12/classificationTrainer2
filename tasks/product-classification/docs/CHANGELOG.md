@@ -9,6 +9,11 @@
 - Reproduced the fixed 55/173 provisional exact result on all nine DirtyInput sources. The v9 adapter reached 58/173 with 47 wrong labels versus 34 for the reference. Kept `v0.4.44-verified-tool-function-rc.1` as the recommended experimental package.
 - Learned official-label discovery surfaced two additional exact options in the novel synthetic panel and two in the measured portion of the French source. This option-availability evidence precedes end-to-end confirmation.
 
+## DirtyInput group pools
+
+- Inventoried all nine DirtyInput sources and drew 50,000 training candidates and a frozen holdout of 5,000 groups. Both pools represent eight sources. Previously reviewed WD-40 groups remain in the earlier evaluation inventory.
+- Verified zero cross-split matches by selected group key, known supplier product identity, source locator, or normalized description. Source data remain in private local storage. The manifests record file and payload hashes, the reproducible draw and the unreviewed label status.
+
 ## Teacher session on 2026-11-21
 
 - Tested a four-hour session with a one-time two-minute review interval. Two repetitions of the same 72 paired native cases reproduced every classification and candidate order. The first checkpoint returned earlier. Full worker-to-review time was longer than with the recorded five-minute interval.
