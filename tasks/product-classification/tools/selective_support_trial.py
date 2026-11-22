@@ -44,6 +44,33 @@ def classified_alternatives(rows):
                "kind": kind, "margin": learned["margin"]}
 
 
+def saved_base(spec, archive, folder, bundle_hash, device):
+    round_number = spec.get("reuse_base_support_round")
+    if round_number is None:
+        return {}
+    if not 1 <= round_number < spec["round"]:
+        raise ValueError("Expected an earlier support-scoring run")
+    previous = archive["rounds"][round_number - 1]
+    source = read_json(TASK / "experiments/configs" / f"{identifier(spec['session'])}-{round_number:02}.json")
+    fields = ("reference", "panels", "panel_seed", "proposal_round", "models")
+    sources = ("tools/binary_options.py", "tools/binary_support_trial.py", "tools/breadth_trial.py",
+               "tools/native_review.py", "tools/archive_trial.py", "tools/golden_inputs.py")
+    if (previous["status"] != "measured" or not previous.get("teacher_review")
+            or previous["device"] != device or bundle_hash != source["reference"]["manifest_sha256"]
+            or any(spec[key] != source[key] for key in fields)
+            or spec.get("paired_classification_trace") != source.get("paired_classification_trace")
+            or any(spec["implementations"][name] != source["implementations"][name] for name in sources)):
+        raise ValueError("Previous base score scope, model or representation changed")
+    descriptor = previous["diagnostics"]
+    path = (ROOT / descriptor["path"]).resolve()
+    if not path.is_relative_to(folder.resolve()) or digest(path) != descriptor["sha256"]:
+        raise ValueError("The earlier support-scoring trace changed")
+    saved = {(row["suite"], row["id"]): row for row in read_jsonl(path)}
+    if len(saved) != previous["paired_proposals"]:
+        raise ValueError("The previous score trace is incomplete")
+    return saved
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -103,6 +130,10 @@ def main():
         model.model.load_adapter(directory, identifier(name), local_files_only=True, is_trainable=False)
     scorer = BinaryOptions(model, 0)
     result["device"] = model.device
+    cached = saved_base(spec, archive, folder, digest(bundle / "manifest.json"), model.device)
+    if cached and len(cached) != sum(map(len, proposals.values())):
+        raise ValueError("The archived base support predictions cover a different population")
+    processed = 0
     complete = True
     with (folder / f"diagnostics-{spec['round']:02}.jsonl").open("x", encoding="utf-8") as output:
         for suite, items in proposals.items():
@@ -118,11 +149,18 @@ def main():
                 if item["expected"] != case["expected"] or leaf not in catalog.leaves:
                     raise ValueError("Proposal or reviewed label changed")
                 prompt = match_question(products[identity], catalog, [leaf])
-                with model.model.disable_adapter():
-                    base, base_seconds = scorer.choose(prompt, 1)
+                if cached:
+                    stored = cached[suite, identity]
+                    if (stored["proposed"], stored["expected"], stored["group"]) != (leaf, case["expected"], case["group"]):
+                        raise ValueError("The reconstructed proposal differs from its archived base score")
+                    base_score, base_seconds = stored["binary_base"], None
+                else:
+                    with model.model.disable_adapter():
+                        base, base_seconds = scorer.choose(prompt, 1)
+                    base_score = base["A"]
                 model.model.set_adapter("default", inference_mode=True)
                 adapter, adapter_seconds = scorer.choose(prompt, 1)
-                measured = {"base": (base["A"], base_seconds), "adapter": (adapter["A"], adapter_seconds)}
+                measured = {"base": (base_score, base_seconds), "adapter": (adapter["A"], adapter_seconds)}
                 for name in extra_adapters:
                     model.model.set_adapter(name, inference_mode=True)
                     score, seconds = scorer.choose(prompt, 1)
@@ -133,18 +171,21 @@ def main():
                         **{f"binary_{arm}": score for arm, (score, _) in measured.items()}}
                 output.write(json.dumps(data, ensure_ascii=False) + "\n")
                 for arm, (score, seconds) in measured.items():
-                    rates[arm].append(seconds)
+                    if seconds is not None:
+                        rates[arm].append(seconds)
                     cohort = samples[item["scope"]]
                     cohort[arm].update([f"seen_{item['kind']}"])
                     for threshold in spec["binary_thresholds"]:
                         if score >= threshold:
                             cohort[arm][f"accepted_{threshold:g}_{item['kind']}"] += 1
-                if len(rates["base"]) % 4 == 0:
-                    publish(f"Compared support for {len(rates['base'])} proposals")
+                processed += 1
+                if processed % 4 == 0:
+                    publish(f"Compared support for {processed} proposals")
             output.flush()
             if not complete:
                 break
-    result.update(status="measured" if complete else "partial", paired_proposals=len(rates["base"]))
+    result.update(status="measured" if complete else "partial", paired_proposals=processed,
+                  reused_base=processed if cached else 0)
     publish("Saved independent support for the matched adapter proposals")
 
 
