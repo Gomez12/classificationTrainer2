@@ -86,7 +86,7 @@ def withhold_verified_choice(candidates, expected, catalog, width):
 
 
 def ranking_example(classifier, product, row, deployment_search, rng, render_messages=messages,
-                    require_supported=False, withhold_expected=False, preserve_original=False):
+                    require_supported=False, withhold_expected=False, preserve_original=False, prepare_pair=False):
     search = deployment_search or classifier.search
     expected = row["expected"]
     width = classifier.config["hybrid_limit"] if deployment_search else 8
@@ -126,7 +126,16 @@ def ranking_example(classifier, product, row, deployment_search, rng, render_mes
     correct = options[model_paths.index(expected)] if expected in model_paths else ABSTAIN
     purpose = "supported" if correct != ABSTAIN else "missing_expected" if expected else "insufficient"
     conversation = render_messages(classifier.instructions, product.evidence, classifier.catalog, model_paths)
-    return conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct), adjustments, purpose
+    paired = None
+    if prepare_pair and purpose == "supported" and len(original) == width:
+        expanded = original + deployment_search.retrieve_product(product, width * 2)
+        alternate = withhold_verified_choice(expanded, expected, classifier.catalog, width)
+        if expected not in dict(alternate):
+            paths = model_paths.copy()
+            paths[model_paths.index(expected)] = alternate[-1][0]
+            paired = render_messages(classifier.instructions, product.evidence, classifier.catalog, paths)
+    return (conversation, [classifier.model.tokens[letter] for letter in options], options.index(correct),
+            adjustments, purpose, paired)
 
 
 def entailment_example(classifier, row, answer_tokens):
@@ -199,6 +208,9 @@ def main():
     parser.add_argument("--target-gap-weight", type=float, default=0.0)
     parser.add_argument("--positive-target-gap", type=float, default=1.5)
     parser.add_argument("--abstain-target-gap", type=float, default=2.0)
+    parser.add_argument("--counterfactual-weight", type=float, default=0.0)
+    parser.add_argument("--counterfactual-gap", type=float, default=1.75)
+    parser.add_argument("--counterfactual-every", type=int, default=2)
     parser.add_argument("--deadline", type=float)
     parser.add_argument("--wall-deadline", type=datetime.fromisoformat)
     args = parser.parse_args()
@@ -213,6 +225,7 @@ def main():
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
     branch = args.objective == "catalog_branch"
+    counterfactual = args.counterfactual_weight > 0
     gap_controls = (args.target_gap_weight, args.positive_target_gap, args.abstain_target_gap)
     if (not all(map(isfinite, gap_controls)) or args.target_gap_weight < 0
             or min(args.positive_target_gap, args.abstain_target_gap) <= 0
@@ -220,6 +233,11 @@ def main():
         parser.error("Target gaps require finite positive choice margins and a nonnegative penalty weight")
     if binary and args.deployment_search:
         parser.error("Candidate entailment uses the predeclared candidate pairs")
+    if (not isfinite(args.counterfactual_weight) or not isfinite(args.counterfactual_gap)
+            or args.counterfactual_weight < 0 or args.counterfactual_gap <= 0 or args.counterfactual_every < 1
+            or counterfactual and (binary or branch or args.deployment_search != "sealed_machine"
+                                   or args.withhold_expected_every or args.target_gap_weight)):
+        parser.error("Counterfactual pairing needs an independent sealed choice-training recipe and valid controls")
     if branch and (args.deployment_search != "sealed_machine" or args.withhold_expected_every):
         parser.error("Branch training requires the sealed article parser and ordinary audited labels")
     if args.natural_every and (args.natural_every < 2 or not (args.deployment_search or binary)):
@@ -295,6 +313,10 @@ def main():
     }
     if args.withhold_distinct:
         fit_recipe["distinct_withhold_interval"] = args.withhold_expected_every
+    if counterfactual:
+        fit_recipe["counterfactual"] = {
+            "weight": args.counterfactual_weight, "gap": args.counterfactual_gap, "every": args.counterfactual_every,
+        }
     if args.restore_fit_state:
         restore_fit_state(torch, args.restore_fit_state, optimizer, rng, model.device, fit_recipe,
                           args.training_offset)
@@ -304,6 +326,11 @@ def main():
         base.save_pretrained(destination, safe_serialization=True)
         if args.retain_fit_state:
             save_fit_state(torch, destination, optimizer, rng, model.device, fit_recipe, index)
+
+    def choice_scores(conversation, tokens):
+        encoded = model.encode(conversation)
+        scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
+        return torch.stack([scores[group].max() for group in tokens]).unsqueeze(0)
 
     targets, branch_targets = Counter(), Counter()
     training_index = args.training_offset
@@ -335,6 +362,7 @@ def main():
                        else rng.choice(rows))
         withheld = repeat or bool(args.withhold_distinct and row["expected"]
                                   and stratum_index % args.withhold_expected_every == 0)
+        paired = None
         if binary:
             conversation, candidate_tokens, index, adjustments, purpose = entailment_example(classifier, row, answer_tokens)
         elif branch_choices:
@@ -346,10 +374,11 @@ def main():
             branch_targets[branch_choices.paths[index] or "review"] += 1
         else:
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
-            conversation, candidate_tokens, index, adjustments, purpose = ranking_example(
+            conversation, candidate_tokens, index, adjustments, purpose, paired = ranking_example(
                 classifier, product, row, deployment_search, withheld_rng if repeat else rng, formatter,
                 require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"},
                 withhold_expected=withheld, preserve_original=args.withhold_distinct,
+                prepare_pair=counterfactual and stratum_index % args.counterfactual_every == 0,
             )
         targets[purpose] += 1
         targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
@@ -359,14 +388,20 @@ def main():
                 last_supported = row
             encountered.add(row["evidence_key"])
             encountered_groups.add(row["group"])
-        encoded = model.encode(conversation)
         optimizer.zero_grad(set_to_none=True)
-        scores = base(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1].float()
-        weights = torch.stack([scores[tokens].max() for tokens in candidate_tokens]).unsqueeze(0)
+        raw = choice_scores(conversation, candidate_tokens)
+        weights = raw
         if adjustments is not None:
             weights = weights + torch.tensor(adjustments, dtype=weights.dtype, device=model.device)
         target = torch.tensor([index], device=model.device)
         loss = torch.nn.functional.cross_entropy(weights, target)
+        if paired is not None:
+            alternative = choice_scores(paired, candidate_tokens)
+            true_gap = raw[0, index] - raw[0, -1]
+            false_gap = alternative[0, :-1].max() - alternative[0, -1]
+            delta = true_gap - false_gap
+            loss = loss + args.counterfactual_weight * torch.relu(args.counterfactual_gap - delta)
+            targets["counterfactual_pairs"] += 1
         if args.target_gap_weight:
             opposing = torch.cat((weights[0, :index], weights[0, index + 1:]))
             gap = weights[0, index] - opposing.max()
@@ -376,6 +411,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(trainable, 1.0)
         optimizer.step()
         event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
+        if paired is not None:
+            event["counterfactual_delta"] = float(delta.detach())
         if args.withhold_expected_every:
             event.update(purpose=purpose, withholding_attempted=withheld, unique_examples=len(encountered),
                          unique_groups=len(encountered_groups))
@@ -400,6 +437,7 @@ def main():
                if args.withhold_expected_every else {}),
             **({"withhold_distinct": True} if args.withhold_distinct else {}),
             **({"branch_targets": dict(branch_targets)} if branch else {}),
+            **({"counterfactual": fit_recipe["counterfactual"]} if counterfactual else {}),
         })
         print(event, flush=True)
 

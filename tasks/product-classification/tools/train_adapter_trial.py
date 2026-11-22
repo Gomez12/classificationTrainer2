@@ -134,6 +134,12 @@ def main():
         command.extend(("--target-gap-weight", str(target_gap["weight"]),
                         "--positive-target-gap", str(target_gap["supported"]),
                         "--abstain-target-gap", str(target_gap["abstain"])))
+    if paired := controls.get("counterfactual"):
+        if objective != "candidate_choice" or set(paired) != {"weight", "gap", "every"}:
+            raise ValueError("Counterfactual training requires all three supervised choice controls")
+        command.extend(("--counterfactual-weight", str(paired["weight"]),
+                        "--counterfactual-gap", str(paired["gap"]),
+                        "--counterfactual-every", str(paired["every"])))
     if geometry := controls.get("lora_geometry"):
         if (objective != "candidate_choice" or controls.get("resume")
                 or set(geometry) != {"rank", "attention_layers"}):
