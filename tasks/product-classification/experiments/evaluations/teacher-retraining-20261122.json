@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured learned shortlist gains and selected genuine phrase retraining on the current curriculum",
-  "updated_at": "2026-11-22T09:18:28.396506+00:00",
+  "phase": "Teacher retained the verified current phrase weights and selected a three-arm candidate comparison",
+  "updated_at": "2026-11-22T09:26:54.747961+00:00",
   "rounds": [
     {
       "round": 1,
@@ -11128,6 +11128,67 @@
           "An official label can still be inappropriate to the submitted product. The release selection remains unchanged."
         ],
         "next_experiment": "Fit the same supervision and three-layer LoRA geometry from the same pretrained revision for 288 updates with the old seed, rate and authored cadence. Compare the new v9 phrase checkpoint to the prior actual adapter only after verified weights exist."
+      }
+    },
+    {
+      "round": 51,
+      "hypothesis": "The current and more explicit curriculum yields more useful official-label candidates than the earlier phrase adapter on disjoint inputs.",
+      "status": "measured",
+      "started_at": "2026-11-22T09:18:32.128042+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T09:26:13.763355+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 288,
+        "completed": 288,
+        "first_loss": 5.867434024810791,
+        "last_loss": 0.30908694863319397,
+        "records": 1022,
+        "parameters": 159744,
+        "targets": {
+          "catalogue_phrase": 252,
+          "authored": 144,
+          "unidentified": 36
+        },
+        "training_offset": 0
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-51/step-288",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "37aef83265b02e68082a3b9f2551c29bca0ab312ee4d168b0e1e06666bb039a3",
+          "adapter_model.safetensors": "7570216db709325dd29880dd0340cb6cd350602fe8c25911794219a55398d82f"
+        },
+        "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "steps": 288
+      },
+      "finished_at": "2026-11-22T09:26:13.763336+00:00",
+      "peak_process_rss_bytes": 1996292096,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-catalog-phrase-fit",
+        "changes": "Retrain the proven local official phrase objective using the current verified supplier-shaped and role examples."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 461.803,
+      "journal_status": "completed",
+      "decision": "Compare the converged current and original phrase adapters at the same 288 optimizer updates.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:26:54.747601+00:00",
+        "assessment": "Run 51 completed 288 genuine MPS updates in 461.803 seconds (37.4/min), with 159,744 adapted attention parameters and 1.996GB peak RSS. All 1,022 registered v9 inputs were parsed for training. Updates include 252 official positive phrases, 36 UNKNOWN targets and 144 authored samples. No evaluation articles or families added. Median loss changes from 3.359 in the first 48 updates to 1.771 in the last 48, on different training observations. The selected adapter weights and exact training recipe are retained. This older trainer saves weight checkpoints only, without optimizer persistence.",
+        "examples": [
+          "The final trained tensor inventory consists of 12 finite matrices and the verified previous and current models use the same model revision, seed, rate, authored cadence and three-layer geometry.",
+          "The new corpus includes precisely audited Dutch, German, French and English product role and review evidence.",
+          "The final update loss was 0.309 on one training example. The independent lexical-candidate results determine usefulness."
+        ],
+        "next_experiment": "Compare both genuine 288-update models and their unchanged starting point with the exact same constrained catalog generation and novel synthetic group panel. Count recovered true options, displaced baseline options and suggestions for insufficient controls."
       }
     }
   ],

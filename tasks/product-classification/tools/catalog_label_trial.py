@@ -11,7 +11,7 @@ from resource import RUSAGE_SELF, getrusage
 import sys
 from time import monotonic
 
-from adapter_trials import load_adapter
+from adapter_trials import load_adapter, verified_adapter_directory
 from archive_trial import reader
 from breadth_trial import load_panel
 from framework.datasets.registry import read_jsonl
@@ -72,6 +72,32 @@ def generate(model, lexicon, evidence, beams, seconds):
     return lexicon.choices(output[:, prompt_size:].cpu().tolist())
 
 
+def checked_adapters(spec, model, rows):
+    definitions = spec.get("fitted_variants") or {
+        "fitted": {"adapter": spec["adapter"], "training_dataset": spec["training_dataset"]},
+    }
+    families, evidence = set(), set()
+    if not definitions or "reference" in definitions:
+        raise ValueError("Use distinct trained model names")
+    for name, definition in definitions.items():
+        training = TASK / "datasets/syntheticdata" / (identifier(definition["training_dataset"]) + ".jsonl")
+        adapter = definition["adapter"]
+        if digest(training) != adapter["dataset_sha256"]:
+            raise ValueError("A query training dataset changed")
+        for row in read_jsonl(training):
+            if row["expected"]:
+                families.add(row["expected"].rsplit("/", 1)[0])
+            evidence.add(row["evidence_key"])
+        if not hasattr(model.model, "peft_config"):
+            model.model = load_adapter(ROOT, model.model, adapter, name)
+        else:
+            path = verified_adapter_directory(ROOT, adapter)
+            model.model.load_adapter(path, name, local_files_only=True, is_trainable=False)
+    blocked = {row["group"] for row in rows if row.get("evidence_key") in evidence
+               or row["expected"] and row["expected"].rsplit("/", 1)[0] in families}
+    return ("reference", *definitions), blocked
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -105,36 +131,36 @@ def main():
     search_type = import_module(f"{package}.machine_function_search").MachineFunctionSearch
     search = search_type(catalog, classifier.search)
     rows, products = load_panel(spec["panel"], spec["sample_seed"], parse, classifier, manifest, folder)
-    if len(rows) != spec["panel"]["count"] or spec["panel"]["split"] != "Golden Synthetic development":
-        raise ValueError("This retrieval probe requires the full disjoint development panel")
-    training = TASK / "datasets/syntheticdata" / (identifier(spec["training_dataset"]) + ".jsonl")
-    if digest(training) != spec["adapter"]["dataset_sha256"]:
-        raise ValueError("The older query training dataset changed")
-    fitted_rows = read_jsonl(training)
-    fit_families = {row["expected"].rsplit("/", 1)[0] for row in fitted_rows if row["expected"]}
-    fitted_keys = {row["evidence_key"] for row in fitted_rows}
-    if (fit_families & {row["expected"].rsplit("/", 1)[0] for row in rows if row["expected"]}
-            or fitted_keys & {row["evidence_key"] for row in rows}):
-        raise ValueError("The chosen panel overlaps trained catalog families")
-    model.model = load_adapter(ROOT, model.model, spec["adapter"])
+    native = "native_review" in spec["panel"]
+    if len(rows) != spec["panel"]["count"] or (not native and spec["panel"]["split"] != "Golden Synthetic development"):
+        raise ValueError("This retrieval probe requires a registered development panel")
+    arms, blocked = checked_adapters(spec, model, rows)
+    if blocked and not native:
+        raise ValueError("The synthetic panel overlaps trained catalog families")
+    compatible = [row for row in rows if row["group"] not in blocked]
+    if not compatible:
+        raise ValueError("The training family exclusions leave no comparable records")
     end, = model.model.generation_config.eos_token_id
     lexicon = CatalogLabels(catalog.nodes, catalog.leaves, model.tokenizer.encode, end, 26)
     result.update(device=model.device, official_label_sequences=len(lexicon.labels) - 1,
-                  omitted_catalog_leaves=lexicon.omitted)
+                  omitted_catalog_leaves=lexicon.omitted, excluded_groups=len(blocked),
+                  excluded_records=len(rows) - len(compatible), comparable_records=len(compatible))
     scores = defaultdict(Counter)
     result["catalog_label_retrieval"] = scores
     complete = True
     with (folder / f"diagnostics-{number:02}.jsonl").open("x", encoding="utf-8") as output:
-        for row in rows:
+        for row in compatible:
             if monotonic() >= args.deadline - 45 or datetime.now(timezone.utc) >= wall - timedelta(seconds=30):
                 complete = False
                 break
             product = products[row["id"]]
             expected = row["expected"]
             original = [path for path, _ in search.retrieve_product(product, 8)]
-            for arm in ("reference", "fitted"):
+            for arm in arms:
                 started = monotonic()
                 context = model.model.disable_adapter() if arm == "reference" else nullcontext()
+                if arm != "reference":
+                    model.model.set_adapter(arm, inference_mode=True)
                 with context:
                     suggestions = generate(model, lexicon, product.evidence, spec["beams"], 12.0)
                 if any(path not in catalog.nodes or path.count("/") != 3 for path in suggestions):
@@ -147,14 +173,18 @@ def main():
                 counts["reference_at_8"] += expected in original
                 counts["generated_exact"] += expected in suggestions
                 counts["merged_at_8"] += expected in joined
-                counts["control_suggestion"] += not expected and bool(suggestions)
+                unresolved = row.get("validation_status") == "unresolved"
+                counts["controls"] += not expected and not unresolved
+                counts["unresolved"] += unresolved
+                counts["control_suggestion"] += not expected and not unresolved and bool(suggestions)
                 counts["nonempty"] += bool(suggestions)
                 output.write(json.dumps({"id": row["id"], "group": row["group"], "arm": arm,
                                          "expected": expected, "original": original, "suggestions": suggestions,
-                                         "merged": joined, "seconds": monotonic() - started}) + "\n")
+                                         "merged": joined, "unresolved": unresolved,
+                                         "seconds": monotonic() - started}) + "\n")
             output.flush()
             if scores["reference"]["records"] % 4 == 0:
-                publish(f"Compared {scores['reference']['records']}/{len(rows)} fixed articles")
+                publish(f"Compared {scores['reference']['records']}/{len(compatible)} fixed articles")
     result.update(status="measured" if complete else "partial", finished_at=now())
     publish("Saved matched official-label retrieval results")
 
