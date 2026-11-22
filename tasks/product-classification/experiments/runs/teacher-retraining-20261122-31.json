@@ -1,0 +1,188 @@
+{
+  "session": "teacher-retraining-20261122",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "revision": "7bca5038823c0d0f14efe06439109354a10e014c"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-retraining-20261122-31",
+  "round": 31,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.48-lfm3-base-research-rc.1",
+  "reference": {
+    "release": "v0.4.48-lfm3-base-research-rc.1",
+    "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+    "changes": "Same verified runtime, catalog and instruction files with a separately pinned authorized pretrained checkpoint"
+  },
+  "worker": "adapter_checkpoint_trial.py",
+  "max_run_seconds": 895,
+  "sample_seed": 2026112204,
+  "training_run": 30,
+  "checkpoints": {
+    "quarter_hour": {
+      "path": ".artifacts/teacher-retraining-20261122/adapter-30/step-150",
+      "files": {
+        "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+        "adapter_config.json": "b1efcc502299368e4927892077d81786fe8474f18b3cd38eb4c85bcabf0ad95c",
+        "adapter_model.safetensors": "b39f9981c918122b866588dbea617542c29d71886b65faf8ec28c24532c4d882",
+        "training-state.pt": "74ac86574d158f8174813c185eebc590ea6a7b64f2f3f0e1b6706c3008ab368b"
+      },
+      "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+      "steps": 150
+    },
+    "final_checkpoint": {
+      "path": ".artifacts/teacher-retraining-20261122/adapter-30/step-354",
+      "files": {
+        "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+        "adapter_config.json": "b1efcc502299368e4927892077d81786fe8474f18b3cd38eb4c85bcabf0ad95c",
+        "adapter_model.safetensors": "5217a67e796b7226fc38ba1f13989e3909be20c06c3c9feaeeb17ced82e2d807",
+        "training-state.pt": "c5c37403c8a1021b2df0a4191c02ff64ae112c747ba06822b832b7fd04409f9e"
+      },
+      "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+      "steps": 354
+    }
+  },
+  "panels": {
+    "english_two_minute_native": {
+      "count": 24,
+      "label": "Previously unseen English groups, independent provisional Teacher labels",
+      "native_review": {
+        "file": "two-minute-english-native-v1.json",
+        "sha256": "946a1574c0242de6b3c9d9c2cd4fd1648d93c84cc87d2e6020195be2bcdd2cf3"
+      }
+    },
+    "french_two_minute_native": {
+      "count": 26,
+      "label": "New native French group panel with frozen provisional outcomes",
+      "native_review": {
+        "file": "two-minute-french-native-v1.json",
+        "sha256": "bbfa9ff34657e159fb042ca7e431ea79e5eab12fa148fba2cad7a88dcd9b9a2d"
+      }
+    },
+    "dutch_two_minute_dev": {
+      "count": 23,
+      "record_ids": [
+        "row:1427645",
+        "row:1427715",
+        "row:1427731",
+        "row:712665",
+        "row:385778",
+        "row:997744",
+        "row:640669",
+        "row:422714",
+        "row:1114447",
+        "row:907998",
+        "row:440959",
+        "row:1162742",
+        "row:1131972",
+        "row:21008",
+        "row:1111674",
+        "row:399818",
+        "row:26568",
+        "row:711190",
+        "row:879989",
+        "row:1061346",
+        "row:640683",
+        "row:390241",
+        "row:1177482"
+      ],
+      "label": "New Dutch DirtyInput independent groups, first blind partition",
+      "native_review": {
+        "file": "two-minute-dutch-native-v1.json",
+        "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+      }
+    },
+    "dutch_two_minute_holdout": {
+      "count": 23,
+      "record_ids": [
+        "row:638579",
+        "row:638580",
+        "row:136008",
+        "row:136067",
+        "row:878948",
+        "row:558251",
+        "row:559137",
+        "row:758666",
+        "row:1107582",
+        "row:1156634",
+        "row:568336",
+        "row:1022589",
+        "row:1001284",
+        "row:24629",
+        "row:3444",
+        "row:720705",
+        "row:768920",
+        "row:1004769",
+        "row:134345",
+        "row:931359",
+        "row:1149336",
+        "row:1177632",
+        "row:1153659"
+      ],
+      "label": "New Dutch DirtyInput independent groups, second blind partition",
+      "native_review": {
+        "file": "two-minute-dutch-native-v1.json",
+        "sha256": "67681e760eb04d35499155fd5a914dda06be28075aef72056f99d4596ac5392c"
+      }
+    },
+    "french_new_native_v2": {
+      "count": 24,
+      "label": "New blinded 24-article French native panel; provisional Teacher expectations.",
+      "native_review": {
+        "file": "two-minute-french-native-v2.json",
+        "sha256": "8f4a2a5b47b6913bebbe0aaf6e3217b08e48ce322f9bfed0cbab39b57687f961"
+      }
+    },
+    "golden_natural_development": {
+      "file": "natural-product-evidence-v2-development.jsonl",
+      "sha256": "07b93b6f0ca9cc58effc6b41984da888e2ed7808c86222da9ad32b1d4423a9e6",
+      "count": 25,
+      "label": "Frozen existing natural article evidence, family-disjoint development",
+      "split": "development"
+    }
+  },
+  "challenger": {
+    "id": "lfm3-base-v8-matched-checkpoints",
+    "changes": "Freshly compare unadapted, early and late Base outputs on the unchanged development panels."
+  },
+  "hypothesis": "The approved pretrained starting point yields stronger held-out classification after matched task adaptation.",
+  "use_bundle_model": true,
+  "implementations": {
+    "tools/run_teacher_iteration.py": "6207d2882040cd8e1a78d7f4b648a94dd9fe62401c07f1e1ce367c546088a320",
+    "tools/adapter_checkpoint_trial.py": "ff11ba70137342d25077b0eab9eeb0721a615c5f97808d6e99e9621a07f3f555",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/breadth_trial.py": "ffb77181e18930b7566143fa2ffff7c0d4a44d4a64d91fb5af1931d329fd1a38",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "afe68cdee6185870cf4e235bf294a5939ab9623e143e70a8349682b413a2d6bf"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/adapter_checkpoint_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-retraining-20261122/spec-31.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b-base/7bca5038823c0d0f14efe06439109354a10e014c",
+    "--deadline",
+    "1524736.868904416"
+  ],
+  "session_id": "teacher-retraining-20261122",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "8b97d4952b7f1ee21d15081e758d32b5942b7a69b2d5eecbdd891749f5bcfe6a",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-22T06:24:42.606952+00:00",
+  "status": "completed",
+  "elapsed_seconds": 881.306,
+  "reviews": [],
+  "wall_deadline": "2026-11-22T06:39:37.598767+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-22T06:39:23.968372+00:00"
+}
