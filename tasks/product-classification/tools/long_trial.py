@@ -358,13 +358,23 @@ def page(report, session, active=None):
     training = next((item for item in reversed(rounds) if item.get("training_progress")), None)
     if training:
         values = training["training_progress"]
-        sections.append(("Weight training", table(("Measure", "Result"), [
+        training_rows = [
             ("Run", training["round"]),
             ("Optimizer updates", f"{values['completed']} / {values['steps']}"),
             ("Registered training examples", values["records"]),
             ("Trainable parameters", f"{values['parameters']:,}"),
             ("First and latest observed losses", f"{values['first_loss']:.3f} → {values['last_loss']:.3f}"),
-        ]) + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
+        ]
+        if values.get("training_offset"):
+            training_rows.append(("Updates before this segment", values["training_offset"]))
+        if role := values.get("role_contrast"):
+            training_rows.extend((
+                ("Independent role groups used", role["observed_groups"]),
+                ("Role-paired updates", values["targets"].get("role_pairs", 0)),
+                ("Role review controls used", values["targets"].get("role_controls", 0)),
+            ))
+        sections.append(("Weight training", table(("Measure", "Result"), training_rows)
+                        + "<p>These are training measurements. Classification quality is evaluated separately.</p>"))
     checkpoints = next((item for item in reversed(rounds) if item.get("checkpoint_scores")), None)
     if checkpoints:
         rows = []

@@ -27,6 +27,9 @@ from role_contrast_audit_trial import corpus, paired_roles
 def verified_role_trace(folder, source, session):
     registered = next(row for row in session["rounds"] if row["round"] == source["round"])
     trace = folder / f"diagnostics-{source['round']:02}.jsonl"
+    if not trace.is_file():
+        archive = TASK / "experiments/artifacts" / f"{identifier(session['session'])}-role-contrast"
+        trace = archive / trace.name
     if (registered["status"] != "measured" or not registered.get("teacher_review")
             or registered["diagnostics"]["sha256"] != source["sha256"] or digest(trace) != source["sha256"]):
         raise ValueError("Select a fully measured and reviewed role contrast trace")

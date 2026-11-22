@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher verified role data integrity and selected supervised LFM3 role-adapter training",
-  "updated_at": "2026-11-22T07:20:15.074858+00:00",
+  "phase": "Teacher retained real role weights and selected a matched held-out contrast evaluation",
+  "updated_at": "2026-11-22T07:35:57.845736+00:00",
   "rounds": [
     {
       "round": 1,
@@ -8269,6 +8269,83 @@
           "A CPU gradient check verified the same ordered options are used for both opposing role margins and the review example."
         ],
         "next_experiment": "Run a bounded genuine post-trained LFM3 q/v adaptation with a role mini-batch at every third optimizer step and the established choice objective on other steps. Save actual optimizer checkpoints and compare against the archived v8 parent after the run."
+      }
+    },
+    {
+      "round": 39,
+      "hypothesis": "A supervised role reversal at every third update improves behavior when article evidence changes and trains review when both offered roles are insufficient.",
+      "status": "partial",
+      "started_at": "2026-11-22T07:20:18.144070+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-22T07:35:05.803760+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 270,
+        "completed": 192,
+        "first_loss": 6.335830211639404,
+        "last_loss": 2.563750743865967,
+        "records": 1022,
+        "parameters": 53248,
+        "targets": {
+          "supported": 118,
+          "authored": 42,
+          "counterfactual_pairs": 59,
+          "role_pairs": 64,
+          "role_controls": 22,
+          "insufficient": 10
+        },
+        "training_offset": 0,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained",
+        "role_contrast": {
+          "every": 3,
+          "weight": 0.5,
+          "gap": 1.25,
+          "observed_groups": 64
+        }
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-retraining-20261122/adapter-39/step-192",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "4e45f6f38d441522c2b43c4b27922caf3db16a0cdd3736acdb2e9db3e827f2b1",
+          "training-state.pt": "245af9a7f584aa7c93238c636e6cc947ce1e3214fb9d190f79cf416f98c8c350"
+        },
+        "dataset_sha256": "fa41fd042e0ed24dbc071229f92027a85bb8721aaf523f518f5b9ab66f782a46",
+        "steps": 192
+      },
+      "finished_at": "2026-11-22T07:35:05.803452+00:00",
+      "peak_process_rss_bytes": 2122235904,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-v9-supplied-item-role-reversal",
+        "changes": "Add genuine paired supplied-role gradients with common shortlists while keeping the original synthetic examples."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 887.878,
+      "journal_status": "completed",
+      "decision": "Evaluate the actual step 150 and final step 192 role weights on the frozen contrast panel.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T07:35:57.845404+00:00",
+        "assessment": "Run 39 completed 192 genuine MPS updates in 887.878 seconds (13.0 updates/min), retaining 53,248 trained parameters with real optimizer state. 64 different supervised role groups were exposed, including 22 explicit role controls, alongside 118 standard supported, 10 insufficient and 59 withheld-option pairs. No evaluation groups or families were introduced. Step 150 occurred after 680.902 training seconds. The observed mean role loss fell 2.864 to 2.599 from the first to last 16, while the weaker margin averaged -0.875 to -0.730 over different training groups. The throughput and uneven opposing margins warrant measuring effectiveness before extending the adaptation.",
+        "examples": [
+          "At exact step 150 the two training role margins are +1.992 and -0.621, and at final step 192 they are +0.277 and -0.867 on different group evidence.",
+          "Both snapshots have finite nonzero weight deltas and checksum-verified fit state. The planned upper target was 270, and this bounded run ended safely at 192."
+        ],
+        "next_experiment": "Score the unchanged 70 fully independent development articles with both role targets supplied. Freeze seed and options, reuse only exact matching scores for run 37 reference and v8-150, and generate actual new scores for both v9 checkpoints."
       }
     }
   ],
