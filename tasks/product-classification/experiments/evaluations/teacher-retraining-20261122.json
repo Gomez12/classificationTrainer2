@@ -5,9 +5,9 @@
   "review_interval_seconds": 900,
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-  "status": "awaiting_teacher_review",
-  "phase": "Teacher completed all runs and is verifying retained artifacts before the scheduled close",
-  "updated_at": "2026-11-22T09:45:54.191363+00:00",
+  "status": "completed",
+  "phase": "Teacher reviewed all recorded intervals",
+  "updated_at": "2026-11-22T09:50:20.726787+00:00",
   "rounds": [
     {
       "round": 1,
@@ -11604,5 +11604,84 @@
     "version": "1.0.0+retraining-note.1",
     "path": "experiments/sessions/teacher-retraining-20261122-task-definition-revision.json",
     "sha256": "8db95e827bbd88e0c514d314185c643acc1a71dd600f6ba454262fe34ee19ec8"
+  },
+  "finished_at": "2026-11-22T09:50:20.726787+00:00",
+  "elapsed_seconds": 28811.8,
+  "experimental_seconds": 24519.316,
+  "complete_comparisons": 44,
+  "run_status_counts": {
+    "interrupted": 2,
+    "measured": 44,
+    "partial": 9
+  },
+  "summary": {
+    "Starting state": [
+      "The pre-session recommendation was v0.4.44-verified-tool-function-rc.1. A stable release had not yet been promoted.",
+      "The user authorized eight hours and requested the standard 15-minute Teacher review interval with emphasis on model retraining."
+    ],
+    "Changes detected": [
+      "Nine DirtyInput sources contain 3,129,680 profiled article rows. The input digests match their preparation fingerprints.",
+      "Four freshly obtained official EZ-base workbooks reproduced catalog version ezbase-2c326a7942e50dfe69df.",
+      "The user added guidance favoring trained semantic classification and deterministic input handling. The exact additive revision is archived as 1.0.0+retraining-note.1. Product and evaluation requirements remained comparable."
+    ],
+    "Work performed": [
+      "Created a novel family disjoint development and confirmation corpus of 60 Golden Synthetic cases across four languages. Each partition has 24 eligible families and six insufficient controls. The confirmation outcomes remain unscored in this development session.",
+      "Expanded the choice curriculum to 906 independent v8 examples and the role curriculum to 1,022 v9 examples. The latter contains 916 independent groups and 984 referenced families.",
+      "Evaluated both permitted LFM3 text starting weights, LoRA attention and feed-forward geometries, paired evidence, review objectives, choice-order constraints and learned catalog option generation."
+    ],
+    "Experiments executed": [
+      "Personally reviewed 55 bounded intervals. Outcomes by run status are {'interrupted': 2, 'measured': 44, 'partial': 9}.",
+      "Completed 5,602 actual optimizer updates across 15 measured or partially measured weight fits. Verified one exact resume from 192 to 384 cumulative MPS steps, with optimizer and random state retained.",
+      "Node and leaf identifiers were checked against the official catalog on every evaluated classification. The matched nine-source benchmark has zero invalid outcomes.",
+      "Run 50 measured catalog option availability on 30 articles. reference supplied 6/24 exact options. fitted supplied 8/24 exact options.",
+      "Run 52 measured catalog option availability on 30 articles. reference supplied 6/24 exact options. earlier fit supplied 8/24 exact options. current fit supplied 8/24 exact options.",
+      "Run 53 measured catalog option availability on 66 completed of 88 articles. reference supplied 27/46 exact options. earlier fit supplied 28/46 exact options. current fit supplied 29/46 exact options."
+    ],
+    "Improvements": [
+      "The fixed benchmark covers 264 actual articles and 173 provisional labels. 55/173 (31.8%) recommended, 57/173 (32.9%) v8, 58/173 (33.5%) v9.",
+      "At 384 updates, the held-out shared-role diagnostic rises from 23/60 exact on the v8 weights to 28/60 and correctly prefers both roles on 8/30 groups. The paired examples are separate synthetic development evidence.",
+      "Learned order consistency improves raw same-option agreement from 3/48 to 10/48. Normal one-pass inference recognizes one additional insufficient case in the small development check."
+    ],
+    "Regressions and failed approaches": [
+      "The fixed nine-source benchmark wrong-label counts are 34 recommended, 42 v8 and 47 v9. The appropriate review counts are 12, 11 and 11 of 12.",
+      "The correct level-4 option is offered in 106/173 eligible fixed native cases. The number of wrong labels issued without the right option increases from 22 to 33 with v9.",
+      "Wider feed-forward adaptation at the same update count gave no extra native exact result. The first role audit failed on a missing import. The corrected run audited all 110 groups and the failed run remains versioned.",
+      "The one-pass order-trained model has the same 15/83 native exact and 21 wrong as the recommended model. The raw position effect is reduced but large."
+    ],
+    "Resource usage": [
+      "Bounded worker time totaled 24,519.316 seconds. Maximum recorded process RSS was 7.392 GB.",
+      "The longest recorded worker took 889.631 seconds."
+    ],
+    "Release changes": [
+      "v0.4.44-verified-tool-function-rc.1 remains the recommended experimental package. The other learned checkpoints remain research artifacts.",
+      "Verified 428 source fingerprints and 31 archived learned checkpoints.",
+      "The sealed .44 package passed 79 standalone tests and produced 4 matching independent schema-valid CLI outputs on repeated MPS runs.",
+      "The installed Pi terminal integration completed the offline test against the recommended package.",
+      "CPU and MPS produced 4 fully identical structured outputs from the 4 fixture articles."
+    ],
+    "Remaining problems": [
+      "Loss of correct candidates and poor selection after the right option is available both limit useful coverage.",
+      "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
+      "Reproducing native product results requires the original private input exports or their verified local normalized copies."
+    ],
+    "Next actions": [
+      "Test candidate discovery and valid candidate selection together on independent source and Golden Synthetic panels. Prioritize catalog families missing from the current shortlist.",
+      "Continue learned adaptation using audited product-role and review controls. Re-evaluate false issues and eligibility together before promoting any trained checkpoint.",
+      "Use exact artifact and optimizer provenance when resuming a useful training trajectory."
+    ]
+  },
+  "release_decision": {
+    "Recommended experimental version": "v0.4.44-verified-tool-function-rc.1",
+    "Stable release": "No release promoted",
+    "Fixed source correctness": "55/173 (31.8%) recommended, 57/173 (32.9%) v8, 58/173 (33.5%) v9.",
+    "Compared with the strongest retrained exact count": "Three added exact labels, thirteen added wrong labels, one lost appropriate review."
+  },
+  "source_snapshot_manifest": {
+    "path": "experiments/snapshots/teacher-retraining-20261122/manifest.json",
+    "sha256": "f5c55686b0be111a50f4248812d9b17fef437ad821badadcfedce53cb31cae80"
+  },
+  "matched_native_comparison": {
+    "path": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
+    "sha256": "513cb284c9d9da082441cbc3542d6961605e602adeb2500ab2b1fcbae85f0e84"
   }
 }

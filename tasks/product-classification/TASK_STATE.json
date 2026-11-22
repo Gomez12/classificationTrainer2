@@ -352,7 +352,17 @@
     "experiments/artifacts/lora-v8-paired-authored-step-150/manifest.json",
     "experiments/artifacts/lora-v8-paired-authored-step-354/manifest.json",
     "experiments/artifacts/lora-base-v8-paired-authored-step-150/manifest.json",
-    "experiments/artifacts/lora-base-v8-paired-authored-step-354/manifest.json"
+    "experiments/artifacts/lora-base-v8-paired-authored-step-354/manifest.json",
+    "experiments/artifacts/retraining-lfm3-base-ffn-v8-33-step-150/manifest.json",
+    "experiments/artifacts/retraining-lfm3-base-ffn-v8-33-step-300/manifest.json",
+    "experiments/artifacts/retraining-lfm3-base-ffn-v8-33-step-301/manifest.json",
+    "experiments/artifacts/retraining-lfm3-label-query-v9-51-step-288/manifest.json",
+    "experiments/artifacts/retraining-lfm3-order-v8-47-step-150/manifest.json",
+    "experiments/artifacts/retraining-lfm3-order-v8-47-step-270/manifest.json",
+    "experiments/artifacts/retraining-lfm3-role-v9-39-step-150/manifest.json",
+    "experiments/artifacts/retraining-lfm3-role-v9-39-step-192/manifest.json",
+    "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-048/manifest.json",
+    "experiments/artifacts/retraining-lfm3-role-v9-continued-42-step-192/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -384,21 +394,18 @@
     "experiments/evaluations/teacher-six-hour-20261120-matched-xml-standard-review.json"
   ],
   "known_problems": [
-    "The fixed nine-source benchmark has 55/173 exact provisional labels. Protected independently verified real Golden Input remains unavailable. The Teacher uses independent Golden Synthetic and source-stratified provisional evidence to continue development.",
-    "The current breadth scope has too few correct results to satisfy the task quality gate. On its measured cohort, many misses do not offer the exact leaf or the correct family. Report eligibility and unresolved cases separately.",
-    "Verified input-language calibration is unavailable. The independent output-only language experiment is an optional research artifact.",
-    "Replaying supplier comparisons requires the original private raw exports or their registered local normalized snapshots. Public check data, scope references and code fingerprints are versioned.",
-    "Two French cabinet variants have different provisional catalog paths despite shared fixed-steel evidence. Their original references are archived and the experimental cabinet recovery was removed."
+    "Loss of correct candidates and poor selection after the right option is available both limit useful coverage.",
+    "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
+    "Reproducing native product results requires the original private input exports or their verified local normalized copies."
   ],
   "unfinished_work": [
-    "Representative verified real-world exact accuracy and a stable production release remain open.",
-    "The latest learned adapters do not meet the broad promotion gate.",
-    "The largest gaps remain product-role and variant discovery across supplier formats and semantic selection among exact offered options."
+    "Independent verification of native quality and promotion of a stable production release remain open.",
+    "Develop learned candidate recall and decision precision across source families."
   ],
   "next_steps": [
-    "Freeze another appropriately broad independent development and confirmation panel across the nine sources, with provisional approved labels and explicit source-relative uncertainty.",
-    "Continue targeted recovery only where physical evidence distinguishes supported leaves. Recheck the candidate-discovery and semantic-choice failure rates on the same frozen broad benchmark.",
-    "Prefer two-minute checkpoints for quick bounded diagnostics and preserve continuous model state or fingerprint-matched predictions when a matched evaluation needs longer."
+    "Test candidate discovery and valid candidate selection together on independent source and Golden Synthetic panels. Prioritize catalog families missing from the current shortlist.",
+    "Continue learned adaptation using audited product-role and review controls. Re-evaluate false issues and eligibility together before promoting any trained checkpoint.",
+    "Use exact artifact and optimizer provenance when resuming a useful training trajectory."
   ],
   "sessions": [
     {
@@ -622,6 +629,20 @@
       "finished_rounds": 129,
       "complete_comparisons": 119,
       "status": "completed"
+    },
+    {
+      "id": "teacher-retraining-20261122",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-retraining-20261122.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-retraining-20261122.json",
+      "experimental_seconds": 24519.316,
+      "elapsed_seconds": 28811.8,
+      "budget_seconds": 28800,
+      "prepared_at": "2026-11-22T01:50:08.926865+00:00",
+      "finished_at": "2026-11-22T09:50:20.726787+00:00",
+      "finished_rounds": 55,
+      "complete_comparisons": 44,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -743,7 +764,7 @@
   },
   "task_history": [],
   "session_summary": {
-    "latest_teacher_review": "teacher-ten-hour-20261120",
+    "latest_teacher_review": "Run 55 rebuilt the three sealed packages in 0.495 seconds and verified artifact counts of 97 for .44, 100 for .46, and 102 for .47, with unchanged package manifests. No new model calls, article groups or families were needed. These results verify independent recovery of the recommendation and retained scoped bundles.",
     "reference_candidate": "v0.4.36-decision-aware-prefix-rc.1",
     "recommended_experimental_candidate": "v0.4.37-explicit-compatibility-rc.1",
     "source_files": 9,
@@ -755,7 +776,7 @@
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-two-minute-20261121/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-retraining-20261122/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
       "candidate_correct": 55,
@@ -829,12 +850,7 @@
           "invalid_input": 1
         },
         "records": 4,
-        "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
-        "independent_compatibility_review": {
-          "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
-          "status": "needs_review",
-          "reason": "insufficient_information"
-        }
+        "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
       },
       "challenger_cpu": {
         "statuses": {
@@ -843,12 +859,7 @@
           "invalid_input": 1
         },
         "records": 4,
-        "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3",
-        "independent_compatibility_review": {
-          "fixture_sha256": "198ffd9548336340cf09ff0fc20eaf352b6e37650706be84ac1d9655ab0e71c2",
-          "status": "needs_review",
-          "reason": "insufficient_information"
-        }
+        "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
       },
       "pi_tui": {
         "pi_version": "1.5.2",
@@ -859,11 +870,9 @@
         "validated_release": "v0.4.44-verified-tool-function-rc.1"
       },
       "framework_tests_passed": 5,
-      "task_tests_passed": 3,
+      "task_tests_passed": 6,
       "mps_full_output_matches": 4,
-      "cpu_full_output_matches_mps": 4,
-      "pi_available": true,
-      "release": "v0.4.44-verified-tool-function-rc.1"
+      "cpu_full_output_matches_mps": 4
     },
     "minimum_margin_confirmation": {
       "run": 35,
@@ -934,7 +943,7 @@
     },
     "late_native_breadth_evaluation": "experiments/evaluations/teacher-ten-hour-20261120-late-native-receipt.json",
     "cadence_comparison": "experiments/evaluations/teacher-two-minute-20261121-cadence.json",
-    "session_review_interval_seconds": 120,
+    "session_review_interval_seconds": 900,
     "one_time_cadence_trial": true,
     "explicit_compatibility_review": {
       "development_shared_wording": {
@@ -1193,10 +1202,10 @@
         "appropriate_reviews": 12
       }
     },
-    "teacher_session": "teacher-two-minute-20261121",
+    "teacher_session": "teacher-retraining-20261122",
     "added_golden_synthetic_records": 144,
     "newly_reviewed_native_records": 193,
-    "artifact_verification": "experiments/evaluations/teacher-two-minute-20261121-artifact-verification.json",
+    "artifact_verification": "experiments/evaluations/teacher-retraining-20261122-artifact-verification.json",
     "newly_reviewed_native_cases_note": "These are scoped source samples with provisional or explicitly unresolved labels.",
     "catalog_label_disagreements": "experiments/evaluations/teacher-two-minute-20261121-catalog-label-disagreements.json",
     "cadence_result": {
@@ -1222,7 +1231,60 @@
     "scoped_experimental_releases_this_session": [
       "v0.4.46-declared-interface-rc.1",
       "v0.4.47-rated-mortise-rc.1"
-    ]
+    ],
+    "retraining_native_comparison": "experiments/evaluations/teacher-retraining-20261122-matched-v9.json",
+    "retraining_weight_updates": 5602,
+    "retraining_weight_runs": 15,
+    "comparable_retraining_models": {
+      "reference": {
+        "records": 264,
+        "errors": 0,
+        "unresolved": 79,
+        "unresolved_issued": 33,
+        "eligible": 173,
+        "exact": 55,
+        "issued": 89,
+        "wrong": 34,
+        "wrong_missing_option": 22,
+        "correct_option_offered": 106,
+        "review_controls": 12,
+        "appropriate_reviews": 12,
+        "eligible_groups": 169,
+        "group_weighted_exact": 0.30177514792899407
+      },
+      "v8_step354": {
+        "records": 264,
+        "errors": 0,
+        "unresolved": 79,
+        "unresolved_issued": 37,
+        "eligible": 173,
+        "exact": 57,
+        "issued": 99,
+        "wrong": 42,
+        "wrong_missing_option": 29,
+        "correct_option_offered": 106,
+        "review_controls": 12,
+        "appropriate_reviews": 11,
+        "eligible_groups": 169,
+        "group_weighted_exact": 0.3136094674556213
+      },
+      "v9_step384": {
+        "records": 264,
+        "errors": 0,
+        "unresolved": 79,
+        "unresolved_issued": 38,
+        "eligible": 173,
+        "exact": 58,
+        "issued": 105,
+        "wrong": 47,
+        "wrong_missing_option": 33,
+        "correct_option_offered": 106,
+        "review_controls": 12,
+        "appropriate_reviews": 11,
+        "eligible_groups": 169,
+        "group_weighted_exact": 0.31952662721893493
+      }
+    }
   },
   "pareto_confirmation": [
     {
@@ -2467,22 +2529,6 @@
   "latest_cutting_tool_candidate": "v0.4.12-cutting-tool-rc.1",
   "latest_article_context_candidate": "v0.4.17-article-context-rc.1",
   "latest_group_variant_candidate": "v0.4.21-xml-group-lead-rc.1",
-  "active_session": {
-    "id": "teacher-retraining-20261122",
-    "mode": "teacher_review",
-    "progress": ".artifacts/teacher-retraining-20261122/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-retraining-20261122.html",
-    "evaluation": "experiments/evaluations/teacher-retraining-20261122.json",
-    "budget_seconds": 28800,
-    "review_interval_seconds": 900,
-    "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 55,
-    "task_definition_revision": {
-      "version": "1.0.0+retraining-note.1",
-      "path": "experiments/sessions/teacher-retraining-20261122-task-definition-revision.json",
-      "sha256": "8db95e827bbd88e0c514d314185c643acc1a71dd600f6ba454262fe34ee19ec8"
-    }
-  },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
     "run": 8,
