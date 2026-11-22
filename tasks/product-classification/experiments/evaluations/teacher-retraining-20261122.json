@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher confirmed equivalent synthetic recall and selected the challenging independent French source",
-  "updated_at": "2026-11-22T09:31:09.678265+00:00",
+  "phase": "Teacher completed all runs and is verifying retained artifacts before the scheduled close",
+  "updated_at": "2026-11-22T09:45:54.191363+00:00",
   "rounds": [
     {
       "round": 1,
@@ -11269,6 +11269,218 @@
           "Insufficient articles remain separate controls. The true category is not taken from supplied classification fields."
         ],
         "next_experiment": "Measure the same old/new model pair and their original starting point on 95 frozen provisional French records, excluding complete source groups with training overlap. Report exact offered options, abstention controls, and excluded groups."
+      }
+    },
+    {
+      "round": 53,
+      "hypothesis": "A trained official label decoder covers useful missing French catalog options on independent actual supplier articles.",
+      "status": "partial",
+      "started_at": "2026-11-22T09:31:12.898069+00:00",
+      "metrics": {},
+      "catalog_label_retrieval": {
+        "reference": {
+          "records": 66,
+          "eligible": 46,
+          "reference_at_8": 27,
+          "generated_exact": 3,
+          "merged_at_8": 27,
+          "controls": 0,
+          "unresolved": 20,
+          "control_suggestion": 0,
+          "nonempty": 63
+        },
+        "earlier_fit": {
+          "records": 66,
+          "eligible": 46,
+          "reference_at_8": 27,
+          "generated_exact": 6,
+          "merged_at_8": 28,
+          "controls": 0,
+          "unresolved": 20,
+          "control_suggestion": 0,
+          "nonempty": 65
+        },
+        "current_fit": {
+          "records": 66,
+          "eligible": 46,
+          "reference_at_8": 27,
+          "generated_exact": 5,
+          "merged_at_8": 29,
+          "controls": 0,
+          "unresolved": 20,
+          "control_suggestion": 0,
+          "nonempty": 59
+        }
+      },
+      "phase": "Saved matched official-label retrieval results",
+      "updated_at": "2026-11-22T09:42:32.142871+00:00",
+      "peak_process_rss_bytes": 2028978176,
+      "device": "mps",
+      "official_label_sequences": 23781,
+      "omitted_catalog_leaves": 3,
+      "excluded_groups": 7,
+      "excluded_records": 7,
+      "comparable_records": 88,
+      "finished_at": "2026-11-22T09:42:32.142796+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "lfm3-official-option-discovery-native-french",
+        "changes": "Validate candidate-only transfer on the fixed French DirtyInput supplier source with group exclusions."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 680.839,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-53.jsonl",
+        "sha256": "64ede7178a76e3a7c5f118c44cd3ed47e7e596e575abdabf4deebca54e2b5e58"
+      },
+      "decision": "Retain constrained label discovery as experimental evidence and verify the recommended standalone package.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:43:30.732193+00:00",
+        "assessment": "Run 53 retained 66 of 88 comparable French records in 680.839 seconds (5.82 matched articles/min), with 198 actual generation calls. Seven source groups were excluded due to exact training-family overlap. The measured part has 46 eligible groups, 20 unresolved cases and no observed genuine insufficiency control. The original shortlist contains 27 exact paths. The earlier and current learned model add one and two net exact paths respectively, with 28 and 29 offered. The current model directly suggests five exact and no new labels were independently authored. The probe measures available options. The remaining 22 compatible records were not run in this bounded interval.",
+        "examples": [
+          "Current generated suggestions recover the previously missing leaf 6952/7554/7555/73255 for French article 522273.",
+          "French article 597300 was previously issued incorrectly without its exact option. The new model proposes its official path 9065/9868/9987/9995.",
+          "The native references are provisional Teacher labels and source annotations were excluded from inference."
+        ],
+        "next_experiment": "Run offline standalone and repository tests on the current sealed recommendation. Exercise CPU, MPS, full schema checks and the installed Pi extension using the same approved .44 bundle."
+      }
+    },
+    {
+      "round": 54,
+      "hypothesis": "The still-recommended sealed runtime works independently on CPU, MPS and the installed Pi terminal integration after all research fits.",
+      "status": "measured",
+      "started_at": "2026-11-22T09:43:34.245518+00:00",
+      "metrics": {},
+      "device": "MPS and CPU",
+      "portable_verification": {
+        "python_hash_seed": 7,
+        "offline": true,
+        "reference_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "portable_tests_passed": 79,
+        "challenger_mps": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "challenger_cpu": {
+          "statuses": {
+            "needs_review": 2,
+            "classified": 1,
+            "invalid_input": 1
+          },
+          "records": 4,
+          "fixture_sha256": "b02de7f05f80db895aba4f2a33447a950375f861ce9b6c0933798d843388f1f3"
+        },
+        "pi_tui": {
+          "pi_version": "1.5.2",
+          "file_classified": true,
+          "inline_abstention": true,
+          "execution": "Offline Pi TUI in a local pseudo-terminal",
+          "host_model_required": false,
+          "validated_release": "v0.4.44-verified-tool-function-rc.1"
+        },
+        "framework_tests_passed": 5,
+        "task_tests_passed": 6,
+        "mps_full_output_matches": 4,
+        "cpu_full_output_matches_mps": 4
+      },
+      "phase": "Passed the independent offline CLI and portable unit tests",
+      "updated_at": "2026-11-22T09:44:55.344064+00:00",
+      "elapsed_seconds": 81.0977067919448,
+      "peak_process_rss_bytes": 7391674368,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 81.304,
+      "journal_status": "completed",
+      "decision": "Retain the confirmed portable recommendation and verify exact source reconstruction.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:45:31.906366+00:00",
+        "assessment": "Run 54 completed independent offline operational verification in 81.304 seconds. All 79 portable tests, five reusable framework tests and six task tests pass. Four output documents match across repeated independent MPS executions and CPU. The fixture covers a classified item, two review decisions, and an invalid input. Pi v1.5.2 runs offline over a local pseudo-terminal and correctly classifies the fixture file and handles direct insufficient input. The worker adds no evaluation groups or families and makes no new quality claim.",
+        "examples": [
+          "The CLI reports the intended exact release in every schema-validated output. Catalog hierarchy, labels and identities pass.",
+          "Pi classifies the submitted file without invoking a host learned model and correctly asks for review on an inline incomplete case."
+        ],
+        "next_experiment": "Use the approved versioned recipes to verify the exact bundle manifests and available scoped rollback packages, then close the session with all experiment state preserved."
+      }
+    },
+    {
+      "round": 55,
+      "hypothesis": "The recommended and retained scoped packages reproduce their sealed manifests from the real local build recipes.",
+      "status": "measured",
+      "started_at": "2026-11-22T09:45:32.604648+00:00",
+      "metrics": {},
+      "device": "CPU",
+      "portable_verification": {
+        "reconstructed_packages": {
+          "v0.4.44-verified-tool-function-rc.1": {
+            "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+            "artifacts_verified": 97
+          },
+          "v0.4.46-declared-interface-rc.1": {
+            "manifest_sha256": "6c36b7cdc5e9b5d4173a2345b6c1550d7bc19f499b5ea0d6c2ebb5b13f57e283",
+            "artifacts_verified": 100
+          },
+          "v0.4.47-rated-mortise-rc.1": {
+            "manifest_sha256": "3b08a7585e3435cb44c94012b092b840bc8dcf3f9fb2f7458123806c1aebbad7",
+            "artifacts_verified": 102
+          }
+        }
+      },
+      "phase": "Reconstructed the three sealed packages and verified their exact manifests",
+      "updated_at": "2026-11-22T09:45:32.928798+00:00",
+      "elapsed_seconds": 0.3242372910026461,
+      "peak_process_rss_bytes": 0,
+      "finished_at": "2026-11-22T09:45:32.928788+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Offer confirmed physical tool and power variant and recover after semantic review"
+      },
+      "challenger": {
+        "id": "exact_package_reconstruction",
+        "changes": "Reconstruct reviewed packages through their real published builders."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.495,
+      "journal_status": "completed",
+      "decision": "Finish experiment dispatch and preserve the verified recommended package.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T09:45:54.191278+00:00",
+        "assessment": "Run 55 rebuilt the three sealed packages in 0.495 seconds and verified artifact counts of 97 for .44, 100 for .46, and 102 for .47, with unchanged package manifests. No new model calls, article groups or families were needed. These results verify independent recovery of the recommendation and retained scoped bundles.",
+        "examples": [
+          "The exact recommended model and catalog manifest is 1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816.",
+          "The .46 and .47 scopes retain their original immutable manifests and verified published files."
+        ],
+        "next_experiment": "Close the session with recorded artifact verification, reviewed experiment results and the exact benchmark comparison. Continue research on learned candidate discovery and decision validity in a subsequent session."
       }
     }
   ],

@@ -1,5 +1,14 @@
 # Task history
 
+## Teacher session on 2026-11-22
+
+- Revalidated the nine DirtyInput source fingerprints and reproduced the pinned catalog from all four official EZ-base workbooks.
+- Recorded the user-authored retraining guidance as task definition revision `1.0.0+retraining-note.1`. Archived both exact specifications and retained comparability for existing data and evaluations.
+- Added 60 family-disjoint Golden Synthetic cases and expanded the supervised product-role curriculum to 1,022 examples. The protected 30-case confirmation split remains reserved.
+- Trained and retained actual LFM3 LoRA checkpoints for supervised choices, candidate discovery, product roles, and option-order consistency. Verified optimizer continuation from 192 to 384 cumulative updates.
+- Reproduced the fixed 55/173 provisional exact result on all nine DirtyInput sources. The v9 adapter reached 58/173 with 47 wrong labels versus 34 for the reference. Kept `v0.4.44-verified-tool-function-rc.1` as the recommended experimental package.
+- Learned official-label discovery surfaced two additional exact options in the novel synthetic panel and two in the measured portion of the French source. This option-availability evidence precedes end-to-end confirmation.
+
 ## Teacher session on 2026-11-21
 
 - Tested a four-hour session with a one-time two-minute review interval. Two repetitions of the same 72 paired native cases reproduced every classification and candidate order. The first checkpoint returned earlier. Full worker-to-review time was longer than with the recorded five-minute interval.
