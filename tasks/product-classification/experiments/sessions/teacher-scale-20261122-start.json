@@ -1,0 +1,412 @@
+{
+  "session": "teacher-scale-20261122",
+  "task": "product-classification",
+  "started_at": "2026-11-22T16:33:36.878659+00:00",
+  "scheduled_end": "2026-11-22T18:33:36.878659+00:00",
+  "authorized_budget_seconds": 7200,
+  "authorized_review_interval_seconds": 900,
+  "spec_changed": false,
+  "current_spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/article-kind-natural-v1-confirmation.manifest.json": "8467d20b30f4ee3d3a4868c702a4f5ce3aaf701607ff960170d6726a6f5ea670",
+    "checkdata/goldensynthetic/article-kind-natural-v1-development.manifest.json": "ef94838cb4cf1f372623f9c3a68a3155d44b97a27d95d9f25647274e3ceeb207",
+    "checkdata/goldensynthetic/article-material-variants-v1-confirmation.manifest.json": "a7436209f89fd85ee00c613db34c9aa73f0d56cb999cec384140a59b8315b7bd",
+    "checkdata/goldensynthetic/article-material-variants-v1-development.manifest.json": "9059488573f574189410918fbdf6164512f5b6a58d6c8ec30a47fff142c43532",
+    "checkdata/goldensynthetic/catalog-article-role-v2-confirmation.manifest.json": "4e82804a3c50f4f144dc3abddbc88d91b8005f340e84247a5dc738096b869692",
+    "checkdata/goldensynthetic/catalog-article-role-v2-development.manifest.json": "51bd28a22df8a7ada3666a6994e272b1d2549ae57de8d24c7a8fa8009fb1e43e",
+    "checkdata/goldensynthetic/catalog-article-series-v1-confirmation.manifest.json": "68a6861f472f1b12dc3a92c2c2fc379872640d7bb3d21a3bc1d1236e65d79e64",
+    "checkdata/goldensynthetic/catalog-article-series-v1-development.manifest.json": "a561be1ffa89d1717b0bd29a0ef1058b1ac48439fe17b54993bcfd75e6e948f3",
+    "checkdata/goldensynthetic/catalog-breadth-v1-confirmation.manifest.json": "a83bf033049f887d3a78b5232decbbc74ce8b2fb2116eb4646461fc7e20dc0a2",
+    "checkdata/goldensynthetic/catalog-breadth-v1-development.manifest.json": "e369974ea097c045307e477af9c85c93d278a255bbb274d65dedf37e2e033cfb",
+    "checkdata/goldensynthetic/catalog-variant-roles-v1-confirmation.manifest.json": "4e0608610507abb290818a690ceeae9c6fe7707b80191202bf1658a72f6d8b8c",
+    "checkdata/goldensynthetic/catalog-variant-roles-v1-development.manifest.json": "7f5e5a6fcf4a9d0ee1cd5aa19ca5e38f8dc9285e32dbd9e4992fd2e33cd602dc",
+    "checkdata/goldensynthetic/catalog-xml-provenance-v1-confirmation.manifest.json": "cec20c7555ae17445a4567777e7e5cd4ada82decb54f1a7e8943efa26182bb36",
+    "checkdata/goldensynthetic/catalog-xml-provenance-v1-development.manifest.json": "b767283d5effbd6e2cd55bd1b1ec0dac6a748f820c37a75fcbd773bdc692cfce",
+    "checkdata/goldensynthetic/certified-hardware-operator-independent-v1.manifest.json": "9752252f528d493e41b23851adf24831526f4b90b524d7d66cb09e4685dcd1e4",
+    "checkdata/goldensynthetic/certified-hardware-operator-independent-v2.manifest.json": "bc541f3f8b9d7f5f6effc5befa013a500891bc932f6e7ccc2919b8c149cb19dd",
+    "checkdata/goldensynthetic/compatibility-phrasing-confirmation-v1.manifest.json": "b6a7fd554f6dd6c945c20cbb8ef61c5078d8b21bd13c0a97b3a5929e395337ed",
+    "checkdata/goldensynthetic/confirmation-v1.manifest.json": "1f0affab4a7def3c891cfb62c12a445e47181569ed176ecc98c24973e2d51004",
+    "checkdata/goldensynthetic/corroborated-role-boundaries-v1.manifest.json": "1eca4699c70c8ece1b01d51bfedc2d7775905ed3f45a2d341d7cb161318e4b10",
+    "checkdata/goldensynthetic/corroborated-role-confirmation-v1.manifest.json": "c95f0b037e25e31ec7259e7ccc149e54f748657fb7b94f992c3d56c0667f8fcc",
+    "checkdata/goldensynthetic/declared-interface-boundaries-v1.manifest.json": "8192bfc58326300e885b439965a2e4a9359ff4a07ccf0c3198778e3fc4818a6e",
+    "checkdata/goldensynthetic/legacy-scope-v1-confirmation.manifest.json": "d9dffb2ee25b9239547a0356a2ec624ccecffe08b6f2bf36f5dab28e1583ecc5",
+    "checkdata/goldensynthetic/localized-workwear-confirmation-v1.manifest.json": "e139172c90d7690456bebe66007589a9a7d60a86c0445345e53c6cb16c9c2f0e",
+    "checkdata/goldensynthetic/localized-workwear-confirmation-v2.manifest.json": "0f5f46ea909f14e2f124b5628138f03bc74e05d2aa28fbde7b29471598a1766f",
+    "checkdata/goldensynthetic/localized-workwear-confirmation-v3.manifest.json": "b24c858bdd8e398a85e790fc484cebace25f760d6d9b982c36f4024fcb51567b",
+    "checkdata/goldensynthetic/machine-power-confirmation-v1.manifest.json": "3fb56d326e864094c1a5acf13b1f82cbe1c94c900afd8514dd9783ea82f770a6",
+    "checkdata/goldensynthetic/machine-power-development-v1.manifest.json": "dc9ad37f3d575011eff91a061ba6c864a60f07d6a16eba0204b40b52a597f0ff",
+    "checkdata/goldensynthetic/material-v1.manifest.json": "301cb7d3ea486ac7cd1f9e4be39f7340fecb1fd33481eb96a004c6f641eba738",
+    "checkdata/goldensynthetic/mortise-supply-boundaries-v1.manifest.json": "c6955a0b41a2003427cf1578f7699fb84d0ae276ad6e790e37282a784936e3a7",
+    "checkdata/goldensynthetic/named-v1.manifest.json": "8ac05aa6fc6393f0e282b6b7930d02506e6d2c0996197ea23105ff367b069a3b",
+    "checkdata/goldensynthetic/natural-breadth-confirmation-v1.manifest.json": "842093190f29249f29dc00bb4b9820607eed7825b13b5fd38dd1ef2eadb7dd7e",
+    "checkdata/goldensynthetic/natural-breadth-confirmation-v2.manifest.json": "0ffb3f55ae36b8372970aa0e7d27891ad23ed7c73f9c7f34be6047bf5198eff4",
+    "checkdata/goldensynthetic/natural-breadth-confirmation-v3.manifest.json": "0b9a86938ef15cfab27fe486b74f884a29f9ac3c8199b9e88b61d8e3755e910b",
+    "checkdata/goldensynthetic/natural-product-evidence-v1-confirmation.manifest.json": "14ca1939c24867a399f323523e2c1eb230c75276ae1923e2e5f54fc8b743e17e",
+    "checkdata/goldensynthetic/natural-product-evidence-v1-development.manifest.json": "bb32a0a92dffc53fd7abd1f1ee207e29f7914ca9fca30aab18f038922c7dbc19",
+    "checkdata/goldensynthetic/natural-product-evidence-v2-confirmation.manifest.json": "510063a5c3193518523ec26de3e0ed84e1e25878073838dc321b624c6b642cb6",
+    "checkdata/goldensynthetic/natural-product-evidence-v2-development.manifest.json": "b569472059b03cc790d1434d6a2b40f0a501ee93e521a2ef85a66093bd5ccbff",
+    "checkdata/goldensynthetic/natural-role-confirmation-v4.1.manifest.json": "3763b261b4f2e3cee8c6cd902b146cb083d570c3dbf5ab12cfa56f396111b221",
+    "checkdata/goldensynthetic/natural-role-confirmation-v4.manifest.json": "9d8c4c5b2cae2b867fea2ed2d24b0efe099c6b3c8a5b391f49a730c29417b67f",
+    "checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json": "fb7ba057df3541caf426ea8940527dee295ad05993ebc0eee6853cc5e5d5c7cf",
+    "checkdata/goldensynthetic/novel-family-golden-v1-development.manifest.json": "44d4137bcf99a904d899cce06fae66aa8a870c0914982e52abbafa99b45a68a7",
+    "checkdata/goldensynthetic/physical-variant-boundaries-v1.manifest.json": "d45667dd79f5c1fdd5526b09750eb9e819f38ebf3a59451af69d46c37565a8f6",
+    "checkdata/goldensynthetic/standard-evidence-confirmation-v1.manifest.json": "ed6e567f5c95b4738336b001cf1b91460741487fbaae3b49f9b31a83815005b7",
+    "checkdata/goldensynthetic/standard-evidence-development-v1.manifest.json": "ef88bbf625afe6a139009041aa9c7b911805f8fe7e9d1e691abcdf2cff1d605b",
+    "checkdata/goldensynthetic/supplied-configuration-v1-confirmation.manifest.json": "0c08d6638a9ae2303fe545b9277bc0afa48b5540455b9a3910d2a7b825dd75be",
+    "checkdata/goldensynthetic/supplied-configuration-v1-development.manifest.json": "bce8435d1b1eeb8dcc37ed282de056ce6d82443059670c27dbe7839fb2923500",
+    "checkdata/goldensynthetic/supplier-adapter-fallback-development-v1.manifest.json": "cd6aa5cdcf4a4e4fc27526548458cbca8bd9eea1590bce6ed085a6851e83d6d1",
+    "checkdata/goldensynthetic/supplier-confirmation-v2.manifest.json": "0b3c77a7608f4633b62b2f7247a8c32a764d1025e41367b32520c0a3853ec3d9",
+    "checkdata/goldensynthetic/supplier-context-package-replay-v1.manifest.json": "cde623a7ebbe9701f40cd9250eae014a38d80864d09033bcb7067bc5ebd25aa5",
+    "checkdata/goldensynthetic/supplier-denim-development-v1.manifest.json": "08957ece37db53634db67d2d91ba435817602bd7c1d26a9bdeb27e6b4f7621a6",
+    "checkdata/goldensynthetic/supplier-development-v2.manifest.json": "6d93786c2fdeeb22ef280e177739c17b00dcfaba9b259a96935bd7f40283f5cb",
+    "checkdata/goldensynthetic/supplier-evidence-package-replay-v1.manifest.json": "72a0c9975aa023ebe467c4c29b265f8be2637f05e92f21c83b1b337ce0acc436",
+    "checkdata/goldensynthetic/supplier-fabric-qualifier-development-v1.manifest.json": "f3082027f22ad49d144db428942da36fff9dda1a70a583e2d5e29e0a2269e737",
+    "checkdata/goldensynthetic/supplier-footwear-compatibility-confirmation-v1.manifest.json": "c2e17f64082c3c7e5bacaf41e4dd4e3138c58d72a76c1f7ab52eb0b76b0d2568",
+    "checkdata/goldensynthetic/supplier-footwear-grade-confirmation-v1.manifest.json": "8fab9d6556cba0be09619f0cf5428a90312613d7dc2522b8265ef752121e0c26",
+    "checkdata/goldensynthetic/supplier-garment-boundary-development-v1.manifest.json": "d2d6ff700ffd67cfd9ecd2c4d1f50990d5ca137634a4554cff513e3328fb1b90",
+    "checkdata/goldensynthetic/supplier-maintenance-compound-development-v1.manifest.json": "a24428a9041ae6e5d413a644be7a2b4a11ca3851e5403e0ca8d646f78a06b62f",
+    "checkdata/goldensynthetic/supplier-maintenance-confirmation-v1.manifest.json": "3f5cba8a509a9f1a2aba1a9839e300f9e3db2527d6356769232587c6e2f3f34b",
+    "checkdata/goldensynthetic/supplier-maintenance-development-v1.manifest.json": "a01f6ce7aad1b64be4e3b4e1140e1b1b2fafb12228c7bb2e0928d9c2992e9cc9",
+    "checkdata/goldensynthetic/supplier-maintenance-specification-confirmation-v1.manifest.json": "bbe821373ee9f55548780db8386032e38c12a6f5f4ffea8135ee1b208eb221c8",
+    "checkdata/goldensynthetic/supplier-powered-tool-function-decision-v1.manifest.json": "5fe0f0b8c55cab73b32804182b01444c2a43ab226e3f5ab136e1747082306847",
+    "checkdata/goldensynthetic/supplier-powered-tool-supply-confirmation-v1.manifest.json": "7e13679aa8469aaf87c99b483c662a2369206880cf0afd801b97978653c98734",
+    "checkdata/goldensynthetic/supplier-release-boundary-confirmation-v1.manifest.json": "02168ffa98b300d99ec8f5d3e2b83a290633748df4aec8da0c68e8a5079469f4",
+    "checkdata/goldensynthetic/supplier-sample-v3-confirmation.manifest.json": "e66bbd22673800e7995b00d04b37f8bc25a53a558e9843048288b41f5b135aa6",
+    "checkdata/goldensynthetic/supplier-sample-v3-development.manifest.json": "e22125b0911305827b1a987b9d7f85ac8971ce3d59ca7cf1c3971d52039170be",
+    "checkdata/goldensynthetic/supplier-shaped-novel-families-v2-confirmation.manifest.json": "9464e88cef8e4ff63c03b43c673d04dd185b59386f9f694c0f6573aeb495b91e",
+    "checkdata/goldensynthetic/supplier-shaped-novel-families-v2-development.manifest.json": "8e6d716a9788bfa64d37f3c2260d30467a30737c5fd8999afce1f256757971a2",
+    "checkdata/goldensynthetic/supplier-shaped-novel-families-v3-confirmation.manifest.json": "14d2318316d735b0d3cbf40d41e8e2fdf89b92cb72c28cabee873cda6b8b701e",
+    "checkdata/goldensynthetic/supplier-shaped-novel-families-v3-development.manifest.json": "33387adff523171811b5d49c7462dd2b72fe6cb75454a81d2ceb661991f69138",
+    "checkdata/goldensynthetic/supplier-wide-development-v1.manifest.json": "0085e428d6f23807dab43b2f2f3d78bc8045a9b6d2dbb13dc23ffb258cbb01c4",
+    "checkdata/goldensynthetic/supplier-workwear-names-development-v1.manifest.json": "5f75d781d07e9be122efed2bacee93ae7330d229e0d4409b851c96f5c57e02bf",
+    "checkdata/goldensynthetic/teacher-certified-hardware-confirmation-v1.manifest.json": "bc60b33f4a8c90e36fef1eeeaf889b9758201f8cbfb3bc7174bd66deaaa13ded",
+    "checkdata/goldensynthetic/teacher-certified-hardware-independent-v2.manifest.json": "18371ccf59b1534c1a6d869addf0aba73a42b2015b398bb1dbe341628b2adcf2",
+    "checkdata/goldensynthetic/title-material-confirmation-v1.manifest.json": "ef7afbd9d6bde58d7c62345bef34264305d518af1d06c9d20d4a8cf8d23114e3",
+    "checkdata/goldensynthetic/v1.manifest.json": "bd04d21720980928d9232b9d40099e57c049021c90b68cfeda59125cb60b39ec",
+    "source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "syntheticdata/article-role-curriculum-v1-train.manifest.json": "dfb9cd86639c198841f78b4b3a1fedf5ef8a34b40bf42fcbc873eb404b075263",
+    "syntheticdata/candidate-entailment-v1-train-audit1.manifest.json": "fc2a830d7a5cff9f3763a2cc13725a22b4d708efdf73bd1388fb4e6d13759178",
+    "syntheticdata/catalog-and-natural-roles-v2-train.manifest.json": "cf718eba926a969d8b30644741af74fb2d34768757108e567babb269a44e2efe",
+    "syntheticdata/catalog-and-natural-roles-v3-train.manifest.json": "90d52157c5843bde4c956274729c42fcdce389592a8796acd6caafc547d424e9",
+    "syntheticdata/catalog-article-role-v2-training.manifest.json": "c7545335bda38e746774abef3a7906832ca5d09002410804655d806a46368270",
+    "syntheticdata/catalog-article-series-v1-training.manifest.json": "5ab39e4925e7b65d05d49dc0c3720ad23b8f2b2cdad82ae1b34830ebf99fb09b",
+    "syntheticdata/catalog-breadth-v1-train.manifest.json": "46d9397874a565eebf8ed01263055684eb2852565d2889984210dfbed7ca6992",
+    "syntheticdata/catalog-family-contrast-v1-train.manifest.json": "dd79acb9fc69a6fbff0a3818eaf3996fab3d4fcd1df97c7a21ff86035766aca4",
+    "syntheticdata/catalog-variant-roles-v1-training-audit1.manifest.json": "cd372944a0058348e450fec7b311d6286929163dba8625523cfee1b62cc1a3fa",
+    "syntheticdata/natural-role-query-v1-train.manifest.json": "317ae11b472c7986db17e4abe3ddec5d082c15ea60b5d6a3cd214c771393d131",
+    "syntheticdata/roles-v2.manifest.json": "f567019838e61351b8cbb2ac7cf5dbf481408f5ddc3296b61a19437044f6ca67",
+    "syntheticdata/shortlisted-choice-v1-train.manifest.json": "7ef608484ebf117e652de39bf61cfdad853be90b70cee77280eb729cc4a86dc7",
+    "syntheticdata/shortlisted-choice-v2-train.manifest.json": "d54bf460e66d800ee2c5279fb036f129ece6ab4c0d6e53884f9fe58bea3e0584",
+    "syntheticdata/shortlisted-choice-v3-train.manifest.json": "d7e3f944cd680699ebb504cdf88c148810092da23cdc51ffcdce43053ac15f24",
+    "syntheticdata/shortlisted-choice-v4-train.manifest.json": "b49b84c81340dcf529dae5e632691dffedeadeb1d9d0e98e3fa21c4945e87025",
+    "syntheticdata/shortlisted-choice-v5-train.manifest.json": "c21f360ac1a10f25dfea15b03f9c8e18f07b0b1d88c6c68d4909ef9b5dd560d4",
+    "syntheticdata/shortlisted-choice-v6-train.manifest.json": "1f285cf7e436ea7e1ad055eda72a392e73d55089fcae9fb4df61b5153f30ec66",
+    "syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json": "7ba565df3b86d91bb66babb9c3248a689fb7e4965951b2ace88d6fa10472f5cc",
+    "syntheticdata/shortlisted-choice-v8-natural-training.manifest.json": "5d24bd891323025e1325eeb85df73cc26c5cd29740782ff1037fc9baf5842c28",
+    "syntheticdata/shortlisted-choice-v9-role-contrast-train.manifest.json": "b2afdeec46aec98869c3c13bc4043fd99905fee2675dc4c552d06fe1e11ca7df",
+    "syntheticdata/v1.manifest.json": "0f0401ee3acf2373e5626c5a9648f8262b9311c63d9ea1b84b1d20b795df89e2"
+  },
+  "reference_fingerprints": {
+    "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "68d47c10831d1db94d82bc74a622791477ba94bbc9c28a03177e5a869d887ac9",
+    "models/lfm3-1.7b-base-7bca503.json": "fa421a8bef65f016af6cf6833a5c04d0e7fe59647d7ba31c2e83a20db271b900",
+    "raw/DE.xlsx": "4d1ac2d36d36ab6385826774c47df99a7478d2b3fc6276ff47628d182fe6d80a",
+    "raw/EN.xlsx": "4c5b2cafb00f07e5933fbab2ce5db86bf83e4faf88913940ea0133c6ee70d6f4",
+    "raw/FR.xlsx": "d6072fadd450416624c5c6bc0687d68c9be93f57fad9be28688731b7d7681e95",
+    "raw/NL.xlsx": "a33c4c1fa4710931afd7b7337b968c2566e8208427718bdc99372bf387da5d2c"
+  },
+  "frozen_inputs": {
+    "AGENTS.md": "5efdcab1f077bf7ab9071b0cb5ecfb6aa5f2e510605b69fa34c5c2fa1fa0c658",
+    "framework/TEACHER_SPEC.md": "41509fbaaba600f99d0c5186a13dc3eafb25a122916eea5c61ddace1b3f4914e",
+    "framework/config/allowed_models.yaml": "5fe8a1c2daa4b9e0bdf8f7c578b8b7ceb0475357864f15f5d2ba8315eeaa634e",
+    "tasks/product-classification/TASK_SPEC.md": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+    "tasks/product-classification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9"
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282"
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      }
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      }
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66"
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      }
+    }
+  },
+  "source_profile_origin": "experiments/evaluations/teacher-retraining-20261122.json",
+  "catalog_refresh": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "576c5462ba484ad2c72ecb6a8e21ac204e2aee2e19d9174db8d240fd169b2751",
+        "bytes": 1098206,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "514d55ec4ee7eb378a4d5c73d48f5a4a67906b757e5bb08f5cf20959335fffa1",
+        "bytes": 1102609,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "492be31f045c6821d9d34129f1d01447f2604adf9130cc41f0f8b01eb13bf5d7",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "9cbc6fce2ef6f2630a64ec4624c913fe968e0c3d0cb1753fd2157bd0308873f2",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-22T16:32:01.439148+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "source_workbook_changes": [
+    "nl-NL",
+    "de",
+    "en",
+    "fr"
+  ],
+  "changes": {
+    "input": [],
+    "datasets": [
+      "dirty-group-pools-v1",
+      "dirty-group-pools-v2",
+      "dirty-group-pools-v3"
+    ],
+    "catalog_snapshot": "identical",
+    "references": [
+      "models/lfm3-1.7b-base-7bca503.json"
+    ]
+  },
+  "source_articles": 3129680,
+  "reference_candidate": "v0.4.44-verified-tool-function-rc.1",
+  "reference_package_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+  "reference_evaluation": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
+  "reference_evaluation_totals": {
+    "reference": {
+      "records": 264,
+      "unresolved": 79,
+      "eligible": 173,
+      "eligible_classified": 89,
+      "correct": 55,
+      "review_controls": 12,
+      "appropriate_reviews": 12
+    },
+    "challenger": {
+      "records": 264,
+      "unresolved": 79,
+      "eligible": 173,
+      "eligible_classified": 89,
+      "correct": 55,
+      "review_controls": 12,
+      "appropriate_reviews": 12
+    }
+  },
+  "environment": {
+    "architecture": "arm64",
+    "logical_processors": 8,
+    "memory_bytes": 17179869184,
+    "available_disk_bytes": 33378041856,
+    "mps_previously_verified_for_training": true
+  },
+  "comparable_by_fingerprint": true,
+  "incomplete_runs": [],
+  "starting_commit": "3cb7755cbbd6d60d94d9b95e9b9be5f3dd242e7b",
+  "git_status": [
+    " M tasks/product-classification/tools/run_teacher_iteration.py",
+    "?? tasks/product-classification/tools/source_pool_evidence_trial.py"
+  ],
+  "recent_commits": [
+    "3cb7755 Draw 250,000 additional DirtyInput product groups",
+    "f9bbbe0 Draw 25,000 additional DirtyInput groups with separate holdout",
+    "d859bbd Freeze 50,000 training groups and a 5,000-group DirtyInput holdout",
+    "daf9308 Close the eight-hour product classification Teacher session",
+    "5418cb1 Verify reviewed experiments, trained artifacts and package recovery"
+  ],
+  "state": {
+    "stable_release": null,
+    "latest_training": {
+      "session": "teacher-retraining-20261122",
+      "run": 25,
+      "status": "bounded_partial",
+      "device": "mps",
+      "steps": 354,
+      "training_dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+      "objective": "candidate_choice",
+      "checkpoint": "experiments/artifacts/lora-v8-paired-authored-step-354/manifest.json",
+      "checkpoint_sha256": "a2ed4f01607ddb5bef08c999593668477186809a3e5352a19cf8f435ba451b09",
+      "earlier_checkpoint": "experiments/artifacts/lora-v8-paired-authored-step-150/manifest.json",
+      "earlier_checkpoint_sha256": "863b8a83a12c0305b6d68aa00210ec9daa8e25631e36da3063735b7fdb289951",
+      "progress": "experiments/artifacts/lora-v8-paired-authored-step-354/training-progress.json",
+      "runtime_seconds": 884.925,
+      "outcome": "Full provisional benchmark 57/173 exact versus 55/173, 42 wrong versus 34 and 11/12 appropriate reviews versus 12/12. Retain for research. The existing reference remains recommended.",
+      "evaluation_runs": [
+        "teacher-retraining-20261122-26",
+        "teacher-retraining-20261122-27",
+        "teacher-retraining-20261122-28"
+      ],
+      "broad_evaluation": "experiments/evaluations/teacher-retraining-20261122-matched-v8.json"
+    },
+    "known_problems": [
+      "The three DirtyInput draws contain 330,000 unreviewed groups. Verify labels before training or scoring and protect the evaluation holdouts.",
+      "Loss of correct candidates and poor selection after the right option is available both limit useful coverage.",
+      "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
+      "Reproducing native product results requires the original private input exports or their verified local normalized copies."
+    ],
+    "next_steps": [
+      "Test candidate discovery and valid candidate selection together on independent source and Golden Synthetic panels. Prioritize catalog families missing from the current shortlist.",
+      "Continue learned adaptation using audited product-role and review controls. Re-evaluate false issues and eligibility together before promoting any trained checkpoint.",
+      "Use exact artifact and optimizer provenance when resuming a useful training trajectory."
+    ]
+  },
+  "session_focus": "Broadening the usable corpus from independently drawn real product groups"
+}

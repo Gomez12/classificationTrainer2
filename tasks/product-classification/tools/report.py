@@ -116,6 +116,9 @@ def training_inventory(state):
         ("natural_product_evidence_confirmation", "Natural product evidence v1", "Golden Synthetic frozen confirmation split"),
         ("natural_product_evidence_v2_development", "Natural product evidence v2", "Golden Synthetic development split"),
         ("natural_product_evidence_v2_confirmation", "Natural product evidence v2", "Golden Synthetic frozen confirmation split"),
+        ("source-shaped-scale-v2-train", "Source-shaped scale v2", "Training split"),
+        ("source-shaped-scale-v2-development", "Source-shaped scale v2", "Golden Synthetic development split"),
+        ("source-shaped-scale-v2-confirmation", "Source-shaped scale v2", "Golden Synthetic frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:

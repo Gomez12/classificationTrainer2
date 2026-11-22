@@ -134,6 +134,14 @@ def page(report, session, active=None):
                 (item["round"], item["teacher_review"]["assessment"], item["teacher_review"]["next_experiment"])
                 for item in reviews
             ])))
+    evidence_scans = [item for item in rounds if item.get("source_pool_evidence")]
+    if evidence_scans:
+        sections.append(("DirtyInput training-pool evidence", table(
+            ("Run", "Groups scanned", "Repeated phrase", "Catalog families", "Possible labels", "Verified labels"),
+            [(item["round"], f"{scan['counts'].get('groups', 0):,}",
+              f"{scan['counts'].get('repeated_phrase', 0):,}", max(scan["families"].values(), default=0),
+              f"{sum(count for key, count in scan['counts'].items() if ':' in key):,}", scan["verified_labels"])
+             for item in evidence_scans if (scan := item["source_pool_evidence"])])))
     compared = next((item for item in reversed(rounds) if
                      item.get("metrics", {}).get("challenger", {}).get("synthetic_breakdowns")), None)
     if compared:

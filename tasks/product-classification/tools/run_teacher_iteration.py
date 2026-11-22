@@ -113,7 +113,8 @@ def main():
                       "powered_tool_source_trial.py", "model_startup_trial.py", "role_confirmation_trial.py",
                       "catalog_evidence_gap_trial.py", "margin_transfer_trial.py", "catalog_branch_trial.py",
                       "model_artifact_trial.py", "role_contrast_audit_trial.py", "role_contrast_trial.py",
-                      "role_curriculum_trial.py", "catalog_label_trial.py"}:
+                      "role_curriculum_trial.py", "catalog_label_trial.py", "source_pool_evidence_trial.py",
+                      "source_pool_specificity_trial.py", "source_shaped_curriculum_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
