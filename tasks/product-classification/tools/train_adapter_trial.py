@@ -142,10 +142,13 @@ def main():
                         "--counterfactual-every", str(paired["every"])))
     if geometry := controls.get("lora_geometry"):
         if (objective != "candidate_choice" or controls.get("resume")
-                or set(geometry) != {"rank", "attention_layers"}):
+                or not {"rank", "attention_layers"} <= geometry.keys()
+                or geometry.keys() - {"rank", "attention_layers", "feed_forward_layers"}):
             raise ValueError("An experimental LoRA geometry needs a fresh supervised choice fit")
         command.extend(("--lora-rank", str(geometry["rank"]), "--lora-attention-layers",
                         *map(str, geometry["attention_layers"])))
+        if layers := geometry.get("feed_forward_layers"):
+            command.extend(("--lora-feed-forward-layers", *map(str, layers)))
     checkpoint("Loading the verified LFM3 checkpoint for training")
     with subprocess.Popen(command, cwd=TASK) as trainer:
         while trainer.poll() is None:

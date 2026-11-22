@@ -29,11 +29,19 @@ from runtime.semantic import ABSTAIN, CHOICES, messages
 from title_retrieval import search_view
 
 
-def adapter_targets(layers):
-    if not layers or len(set(layers)) != len(layers) or any(layer < 0 for layer in layers):
-        raise ValueError("LoRA attention layers must be distinct nonnegative indices")
-    indices = str(layers[0]) if len(layers) == 1 else "(?:" + "|".join(map(str, layers)) + ")"
-    return rf".*layers\.{indices}\.self_attn\.(q_proj|v_proj)"
+def adapter_targets(layers, feed_forward_layers=()):
+    for selected in (layers, feed_forward_layers):
+        if len(set(selected)) != len(selected) or any(layer < 0 for layer in selected):
+            raise ValueError("LoRA layer selections must contain distinct nonnegative indices")
+    if not layers:
+        raise ValueError("LoRA training requires at least one attention layer")
+    indices = "|".join(map(str, layers))
+    indices = f"(?:{indices})" if len(layers) > 1 else indices
+    attention = rf"{indices}\.self_attn\.(q_proj|v_proj)"
+    if not feed_forward_layers:
+        return rf".*layers\.{attention}"
+    feed_forward = "|".join(map(str, feed_forward_layers))
+    return rf".*layers\.(?:{attention}|(?:{feed_forward})\.feed_forward\.(?:w1|w2|w3))"
 
 
 def training_inventory(dataset):
@@ -200,6 +208,7 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=0.00035)
     parser.add_argument("--lora-rank", type=int, default=8)
     parser.add_argument("--lora-attention-layers", type=int, nargs="+", default=[22])
+    parser.add_argument("--lora-feed-forward-layers", type=int, nargs="+", default=[])
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
     parser.add_argument("--natural-every", type=int, default=0)
@@ -220,7 +229,10 @@ def main():
         parser.error("--learning-rate must be positive")
     if args.lora_rank < 1:
         parser.error("--lora-rank must be positive")
-    target_pattern = adapter_targets(args.lora_attention_layers)
+    target_pattern = adapter_targets(args.lora_attention_layers, args.lora_feed_forward_layers)
+    geometry = {"rank": args.lora_rank, "attention_layers": args.lora_attention_layers}
+    if args.lora_feed_forward_layers:
+        geometry["feed_forward_layers"] = args.lora_feed_forward_layers
     if args.deployment_search and args.retrieval != "semantic-fusion":
         parser.error("--deployment-search requires the semantic-fusion training recipe")
     binary = args.objective == "candidate_entailment"
@@ -286,8 +298,9 @@ def main():
         base = PeftModel.from_pretrained(model.model, args.adapter_path, local_files_only=True, is_trainable=True)
     else:
         matched = [name for name, _ in model.model.named_modules() if re.fullmatch(target_pattern, name)]
-        if len(matched) != 2 * len(args.lora_attention_layers):
-            raise ValueError("The pinned model does not have both target projections in each requested layer")
+        expected_projections = 2 * len(args.lora_attention_layers) + 3 * len(args.lora_feed_forward_layers)
+        if len(matched) != expected_projections:
+            raise ValueError("The pinned model does not have all requested LoRA projections")
         base = get_peft_model(model.model, LoraConfig(
             r=args.lora_rank, lora_alpha=2 * args.lora_rank, target_modules=target_pattern,
             lora_dropout=0.0, task_type="CAUSAL_LM",
@@ -428,8 +441,7 @@ def main():
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
             "bundle_sha256": args.bundle_sha256, "training_offset": args.training_offset,
             **({"fit_state": "resumed" if args.restore_fit_state else "retained"} if args.retain_fit_state else {}),
-            **({"lora_geometry": {"rank": args.lora_rank, "attention_layers": args.lora_attention_layers}}
-               if not args.adapter_path else {}),
+            **({"lora_geometry": geometry} if not args.adapter_path else {}),
             **({"target_gap": {"weight": args.target_gap_weight, "supported": args.positive_target_gap,
                                "abstain": args.abstain_target_gap}} if args.target_gap_weight else {}),
             **({"withhold_expected_every": args.withhold_expected_every,

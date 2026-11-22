@@ -28,6 +28,11 @@ METHODS = ("reference", "quarter_hour", "final_checkpoint")
 RECIPE_METHODS = ("reference", "original_recipe", "withheld_recipe")
 
 
+def geometry_projections(geometry):
+    return {(kind, layer) for kind in ("attention_layers", "feed_forward_layers")
+            for layer in geometry.get(kind, [])}
+
+
 def matched_recipes(spec, session):
     requested = spec["recipe_training_runs"]
     checkpoints = spec["checkpoints"]
@@ -75,8 +80,8 @@ def matched_recipes(spec, session):
             first = lower.get("lora_geometry", {"rank": 8, "attention_layers": [22]})
             second = higher.get("lora_geometry", first)
             if (original != wider or first["rank"] != second["rank"]
-                    or not set(first["attention_layers"]) < set(second["attention_layers"])):
-                raise ValueError("Compare a strict extension of the LoRA attention layers at the same rank and recipe")
+                    or not geometry_projections(first) < geometry_projections(second)):
+                raise ValueError("Compare a strict extension of the LoRA projections at the same rank and recipe")
         if by_withholding:
             dropped = {"withhold_expected_every", "withhold_distinct", "retain_fit_state"}
             original = {k: value for k, value in lower.items() if k not in dropped}

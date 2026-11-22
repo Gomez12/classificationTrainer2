@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T01:50:08.926865+00:00",
   "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher measured starting-model effects and chose independent novel Golden Synthetic development",
-  "updated_at": "2026-11-22T06:40:37.428824+00:00",
+  "phase": "Teacher measured missing independent transfer and selected an isolated feed-forward capacity fit",
+  "updated_at": "2026-11-22T06:43:54.568044+00:00",
   "rounds": [
     {
       "round": 1,
@@ -7199,6 +7199,149 @@
           "French needs-review record 1073638 incorrectly received a hardware label at the early checkpoint. Neither model source is a release candidate from this measurement alone."
         ],
         "next_experiment": "Evaluate all three exact Base states on the same 30 novel Golden Synthetic development cases already measured with the original model. Keep protected confirmation unseen until a stronger candidate is identified."
+      }
+    },
+    {
+      "round": 32,
+      "hypothesis": "Measured early adaptation of the Base model transfers beyond the development scopes repeatedly examined on DirtyInput.",
+      "status": "measured",
+      "started_at": "2026-11-22T06:40:42.559616+00:00",
+      "metrics": {},
+      "panels": {
+        "golden_novel_development": {
+          "target": 30,
+          "paired": 30,
+          "label": "Novel independently authored product families for model development",
+          "dataset_sha256": "fb609c0fbdcdfe6ca8ab0e4e6bc127f9bc7d8ff11270ff22ec7ad569836dc109",
+          "evidence_kind": "Golden Synthetic development",
+          "groups": 24,
+          "families": 24,
+          "branches": 16,
+          "unresolved": 0
+        }
+      },
+      "checkpoints": {
+        "quarter_hour": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-30/step-150",
+          "files": {
+            "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+            "adapter_config.json": "b1efcc502299368e4927892077d81786fe8474f18b3cd38eb4c85bcabf0ad95c",
+            "adapter_model.safetensors": "b39f9981c918122b866588dbea617542c29d71886b65faf8ec28c24532c4d882",
+            "training-state.pt": "74ac86574d158f8174813c185eebc590ea6a7b64f2f3f0e1b6706c3008ab368b"
+          },
+          "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+          "steps": 150
+        },
+        "final_checkpoint": {
+          "path": ".artifacts/teacher-retraining-20261122/adapter-30/step-354",
+          "files": {
+            "README.md": "42a73e29a6ae9afc84c9c06c3fdc6da72b900bdf4705f7cdcaa8a7abe38ca1fa",
+            "adapter_config.json": "b1efcc502299368e4927892077d81786fe8474f18b3cd38eb4c85bcabf0ad95c",
+            "adapter_model.safetensors": "5217a67e796b7226fc38ba1f13989e3909be20c06c3c9feaeeb17ced82e2d807",
+            "training-state.pt": "c5c37403c8a1021b2df0a4191c02ff64ae112c747ba06822b832b7fd04409f9e"
+          },
+          "dataset_sha256": "b6879923706023c47668ce3ef050f174c3a20dfb90f8a825942a6b33abd134a4",
+          "steps": 354
+        }
+      },
+      "phase": "Saved matched base and adapter checkpoint outputs",
+      "updated_at": "2026-11-22T06:42:39.760922+00:00",
+      "checkpoint_scores": {
+        "golden_novel_development": {
+          "reference": {
+            "cases": 30,
+            "needs_review": 25,
+            "eligible": 24,
+            "eligible_classified": 5,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 1,
+            "level2_correct": 1,
+            "level3_correct": 0,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "classified": 5,
+            "wrong_eligible": 5,
+            "group_weighted_exact": 0.0,
+            "median_latency_seconds": 1.4512309579877183,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          },
+          "quarter_hour": {
+            "cases": 30,
+            "needs_review": 24,
+            "eligible": 24,
+            "eligible_classified": 6,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 0,
+            "classified": 6,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "wrong_eligible": 6,
+            "group_weighted_exact": 0.0,
+            "median_latency_seconds": 1.4479428750928491,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          },
+          "final_checkpoint": {
+            "cases": 30,
+            "needs_review": 24,
+            "eligible": 24,
+            "eligible_classified": 6,
+            "correct": 0,
+            "shortlist_hits": 6,
+            "level1_correct": 3,
+            "level2_correct": 3,
+            "level3_correct": 0,
+            "classified": 6,
+            "ambiguous": 6,
+            "appropriate_abstentions": 6,
+            "wrong_eligible": 6,
+            "group_weighted_exact": 0.0,
+            "median_latency_seconds": 1.447728228988126,
+            "semantic_inferences": 24,
+            "reused_predictions": 0
+          }
+        }
+      },
+      "peak_process_rss_bytes": 1741848576,
+      "device": "mps",
+      "standalone_bundle": {
+        "release_id": "v0.4.48-lfm3-base-research-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.48-lfm3-base-research-rc.1",
+        "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9"
+      },
+      "finished_at": "2026-11-22T06:42:39.760666+00:00",
+      "reference": {
+        "release": "v0.4.48-lfm3-base-research-rc.1",
+        "manifest_sha256": "7d191b75dc707e37fbd955a2dc0d35b8b18e0866d9be6225521c371317e110f9",
+        "changes": "Same verified runtime, catalog and instruction files with a separately pinned authorized pretrained checkpoint"
+      },
+      "challenger": {
+        "id": "lfm3-base-v8-independent-golden-development",
+        "changes": "Measure independent novel product families at both Base adaptation horizons."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 118.588,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-retraining-20261122/diagnostics-32.jsonl",
+        "sha256": "e84e126183d110cf7e07b2367cebbae8c9f6fb47277309988b58ee8157958b75"
+      },
+      "decision": "Keep the earlier Base trajectory research and train the same schedule with additional late-layer projections.",
+      "teacher_review": {
+        "reviewed_at": "2026-11-22T06:43:54.567608+00:00",
+        "assessment": "Run 32 completed 30 matched entries in 118.588s (15.2 records/min) with 72 actual model calls. It covers 24 eligible novel families/groups and six independent controls, without newly introduced labels. Exact zero in the unchanged Base, Base150 and Base354. Wrong counts 5/6/6 and all six appropriate reviews pass. Six of 24 have the expected class offered despite none selected. The original v8 post-trained adapters reached one exact in the same scope. Broader retrieval remains limited, but the current low-rank fit also fails semantic discrimination on offered choices. An isolated capacity change is warranted before more curriculum changes.",
+        "examples": [
+          "Novel rolling element 021 and pin spanner 007 received new wrong labels at both Base checkpoints when their exact leaves were missing.",
+          "The two adapters stopped issuing a wrong label on ring wrapper fixture 013.",
+          "All checks keep evaluator groups outside the same selected v8 training dataset."
+        ],
+        "next_experiment": "Keep Base source, seed, 360-update plan, paired objective, and rank. Add exactly the w1, w2 and w3 feed-forward projections in the same layer 22. Under the verified shapes, the capacity changes from 53,248 to 286,720 trainable parameters."
       }
     }
   ],
