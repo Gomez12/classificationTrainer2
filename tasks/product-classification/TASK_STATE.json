@@ -300,7 +300,9 @@
     "mortise_supply_boundaries": "datasets/checkdata/goldensynthetic/mortise-supply-boundaries-v1.manifest.json",
     "physical_variant_confirmation": "datasets/checkdata/goldensynthetic/physical-variant-boundaries-v1.manifest.json",
     "shortlisted_choice_v7_retraining": "datasets/syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json",
-    "catalog_family_contrast_v1_training": "datasets/syntheticdata/catalog-family-contrast-v1-train.manifest.json"
+    "catalog_family_contrast_v1_training": "datasets/syntheticdata/catalog-family-contrast-v1-train.manifest.json",
+    "novel-family-golden-v1-development": "datasets/checkdata/goldensynthetic/novel-family-golden-v1-development.manifest.json",
+    "novel-family-golden-v1-confirmation": "datasets/checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -723,7 +725,9 @@
     "checkdata/goldensynthetic/mortise-supply-boundaries-v1.manifest.json": "c6955a0b41a2003427cf1578f7699fb84d0ae276ad6e790e37282a784936e3a7",
     "checkdata/goldensynthetic/physical-variant-boundaries-v1.manifest.json": "d45667dd79f5c1fdd5526b09750eb9e819f38ebf3a59451af69d46c37565a8f6",
     "syntheticdata/shortlisted-choice-v7-retraining-train.manifest.json": "7ba565df3b86d91bb66babb9c3248a689fb7e4965951b2ace88d6fa10472f5cc",
-    "syntheticdata/catalog-family-contrast-v1-train.manifest.json": "dd79acb9fc69a6fbff0a3818eaf3996fab3d4fcd1df97c7a21ff86035766aca4"
+    "syntheticdata/catalog-family-contrast-v1-train.manifest.json": "dd79acb9fc69a6fbff0a3818eaf3996fab3d4fcd1df97c7a21ff86035766aca4",
+    "checkdata/goldensynthetic/novel-family-golden-v1-development.manifest.json": "44d4137bcf99a904d899cce06fae66aa8a870c0914982e52abbafa99b45a68a7",
+    "checkdata/goldensynthetic/novel-family-golden-v1-confirmation.manifest.json": "fb7ba057df3541caf426ea8940527dee295ad05993ebc0eee6853cc5e5d5c7cf"
   },
   "task_history": [],
   "session_summary": {
@@ -2401,7 +2405,10 @@
     "training_dataset_sha256": "ed89f9b33b4361eb8373957a26bfb8b60eb7ce495d8333da063ee7c9d11877d2",
     "objective": "candidate_choice",
     "runtime_seconds": 791.314,
-    "outcome": "450 distinct optimizer updates with 99 missing-option targets. Matched evaluation of both checkpoints pending."
+    "outcome": "The 150-update model changed one unresolved-label outcome and preserved all measured native and synthetic quality counts. At 450 updates it lost three correct native and two correct synthetic outcomes while reducing issued wrong native labels by six. No promotion.",
+    "evaluation_runs": [
+      "teacher-retraining-20261122-16"
+    ]
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2454,7 +2461,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-22T09:50:08.926865+00:00",
-    "reviewed_runs": 15
+    "reviewed_runs": 17
   },
   "latest_family_retrieval_training": {
     "session": "teacher-retraining-20261122",
