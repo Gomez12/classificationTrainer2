@@ -112,7 +112,7 @@ def main():
                     publish("Saved incomplete paired shortlist measurements")
                     return
                 previous = reference[suite, row["id"]]
-                if (row["expected"], row["group"], row["validation_status"]) != (
+                if (row["expected"], row["group"], row.get("validation_status")) != (
                     previous["expected"], previous["group"], previous["validation_status"]
                 ):
                     raise ValueError("The frozen reference or group changed")

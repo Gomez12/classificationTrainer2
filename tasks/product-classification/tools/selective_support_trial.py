@@ -1,0 +1,105 @@
+"""Score archived adapter proposals with a separate evidence question."""
+
+import argparse
+from collections import Counter, defaultdict
+from importlib import import_module
+import json
+from pathlib import Path
+from statistics import median
+from time import monotonic
+
+from adapter_trials import load_adapter
+from archive_trial import reader
+from binary_options import BinaryOptions
+from binary_support_trial import match_question
+from breadth_trial import load_panel
+from framework.datasets.registry import read_jsonl
+from framework.experiments.runner import now
+from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
+from framework.release_management.releases import verify
+from long_trial import TASK, page
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--deadline", type=float, required=True)
+    args = parser.parse_args()
+    spec = read_json(args.spec)
+    folder = args.spec.parent
+    archive = read_json(folder / "progress.json")
+    report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
+    source = archive["rounds"][spec["proposal_round"] - 1]
+    trace = (ROOT / source["diagnostics"]["path"]).resolve()
+    if (not source.get("teacher_review") or not trace.is_relative_to(folder.resolve())
+            or digest(trace) != source["diagnostics"]["sha256"]):
+        raise ValueError("Archived proposals differ from the reviewed replay")
+    proposals = defaultdict(list)
+    for row in read_jsonl(trace):
+        proposals[row["suite"]].append(row)
+    bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
+    manifest = verify(bundle)
+    if digest(bundle / "manifest.json") != spec["reference"]["manifest_sha256"]:
+        raise ValueError("The scorer's original release changed")
+    package = "selective_support_runtime"
+    parse = reader(bundle, package)
+    classifier = import_module(f"{package}.classifier").Classifier(bundle, args.model_dir)
+    catalog = classifier.catalog
+    result = {"round": spec["round"], "hypothesis": spec["hypothesis"], "status": "running",
+              "metrics": {}, "selective_support": {}, "release_eligible": False}
+    samples = defaultdict(lambda: defaultdict(Counter))
+    rates = defaultdict(list)
+
+    def publish(phase):
+        result.update(phase=phase, updated_at=now(), selective_support=samples,
+                      median_model_seconds={arm: median(values) for arm, values in rates.items()})
+        write_json(folder / f"result-{spec['round']:02}.json", result)
+        page(report, archive, result)
+
+    publish("Loading pinned weights to verify the learned proposals independently")
+    classifier.warm()
+    model = classifier.model
+    model.model = load_adapter(ROOT, model.model, spec["support_adapter"])
+    scorer = BinaryOptions(model, 0)
+    result["device"] = model.device
+    complete = True
+    with (folder / f"diagnostics-{spec['round']:02}.jsonl").open("x", encoding="utf-8") as output:
+        for suite, items in proposals.items():
+            rows, products = load_panel(spec["panels"][suite], spec["panel_seed"], parse, classifier, manifest, folder)
+            rows = {row["id"]: row for row in rows}
+            for item in items:
+                if monotonic() >= args.deadline - 15:
+                    complete = False
+                    break
+                identity = item["id"]
+                case = rows[identity]
+                leaf = item["alternate"]
+                if item["expected"] != case["expected"] or leaf not in catalog.leaves:
+                    raise ValueError("Proposal or reviewed label changed")
+                prompt = match_question(products[identity], catalog, [leaf])
+                with model.model.disable_adapter():
+                    base, base_seconds = scorer.choose(prompt, 1)
+                adapter, adapter_seconds = scorer.choose(prompt, 1)
+                data = {"scope": item["scope"], "suite": suite, "id": identity, "group": case["group"],
+                        "proposed": leaf, "expected": case["expected"], "kind": item["kind"],
+                        "choice_margin": item["margin"], "binary_base": base["A"], "binary_adapter": adapter["A"]}
+                output.write(json.dumps(data, ensure_ascii=False) + "\n")
+                for arm, score, seconds in (("base", base["A"], base_seconds), ("adapter", adapter["A"], adapter_seconds)):
+                    rates[arm].append(seconds)
+                    cohort = samples[item["scope"]]
+                    cohort[arm].update([f"seen_{item['kind']}"])
+                    for threshold in spec["binary_thresholds"]:
+                        if score >= threshold:
+                            cohort[arm][f"accepted_{threshold:g}_{item['kind']}"] += 1
+                if sum(map(len, rates.values())) % 8 == 0:
+                    publish(f"Compared support for {len(rates['base'])} proposals")
+            output.flush()
+            if not complete:
+                break
+    result.update(status="measured" if complete else "partial", paired_proposals=len(rates["base"]))
+    publish("Saved independent support for the matched adapter proposals")
+
+
+if __name__ == "__main__":
+    main()

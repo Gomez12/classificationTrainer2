@@ -1,0 +1,91 @@
+{
+  "session": "teacher-scale-transfer-20261122",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-scale-transfer-20261122-13",
+  "round": 13,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned unadapted reference"
+  },
+  "sample_seed": 202611222121,
+  "panels": {
+    "evidence_boundary_development": {
+      "count": 36,
+      "file": "source-evidence-boundaries-v1-development.jsonl",
+      "sha256": "72ee30119ed0cf4d30028bfefdf2c789bdb75ef106f2722a7938f88ca289295a",
+      "label": "Golden Synthetic · independently authored delivered-item evidence development",
+      "split": "development"
+    }
+  },
+  "worker": "catalog_family_embedding_trial.py",
+  "max_run_seconds": 400,
+  "hypothesis": "The full 4,688-family learned dense index can find related catalog candidates that focused lexical search missed, without a generative label pass.",
+  "challenger": {
+    "id": "whole-catalog-family-dense-transfer",
+    "changes": "Use paired base and learned contrast family representations next to their existing catalog shortlist."
+  },
+  "family_embedding": {
+    "catalog_batch": 32,
+    "shard_size": 256,
+    "catalog_tokens": 192,
+    "query_batch": 8,
+    "query_tokens": 192,
+    "middle_layer": 11
+  },
+  "learned_family_adapter": {
+    "path": ".artifacts/teacher-retraining-20261122/adapter-08/step-720",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "f22cdc6dfd987d5c3b2d5b8d1eb2522f01f40b12529c308872a793c725120e42"
+    },
+    "dataset_sha256": "9450460f3ed45a043a7953fbdae36d9984fa15f8ae240411ffe5399677b39f6a",
+    "steps": 720
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "0a4278b6bd8b7fc8c84d5c3c0306235e55541fb6b6e0237a7cb354f7fbf6e4fb",
+    "tools/catalog_family_embedding_trial.py": "df60b27e756fc546ec9cf05cfd7a83b21d5da26fa67adcdf85de2a1adfc13ac5",
+    "tools/train_retrieval_adapter.py": "a12e4bb89c474debc28e524bbad50b1413bd3672700fd67569fd866809e22b60",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/breadth_trial.py": "0980fe2ceed93f0716961b1edde24c4355ec88f1c386eacec588df8ed16f99e9",
+    "tools/long_trial.py": "23371b62d523798b12a16031e6b6e050f391ec9cc8cd38767d81bedc21a3f906",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/xml_context_search.py": "9756689ffae0684b23b11f44b967c5ecd2a38205f3462cdec245a0515d02a139",
+    "tools/dashboard.py": "fdcb8d4b74abc49e1e43821f2dd817003ea9c389f0695a825c0a228393ece640",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/train.py": "6f035fa30eb0b2a14ad5c9c08993aa92597be2816ad7cbaaf42bee4729982a7d",
+    "tools/embedding_trial.py": "36c2f9354b1354c6b501e30473236197cab2897085cb4517be65504f055652f1"
+  }
+}

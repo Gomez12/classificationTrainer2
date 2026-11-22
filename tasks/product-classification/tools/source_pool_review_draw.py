@@ -11,6 +11,7 @@ from time import monotonic
 from framework.experiments.runner import now
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 from long_trial import TASK, page
+from native_review import read_review_manifest
 
 
 def sample_rank(seed, group):
@@ -34,6 +35,14 @@ def main():
     strata = defaultdict(Counter)
     controls = spec["blind_holdout"]
     requested = controls["source_quotas"]
+    previously_reviewed = set()
+    for descriptor in controls.get("previous_reviews", []):
+        review = read_review_manifest(TASK, descriptor)
+        if (review["selection"].get("pools") != controls["pools"]
+                or review["catalog_version"] != spec["catalog_version"]
+                or review["source_sha256"] != start["source_profile"][review["source_name"]]["sha256"]):
+            raise ValueError("A previous review belongs to a different holdout inventory")
+        previously_reviewed.update(row["group_sha256"] for row in review["records"].values())
     for name, checksum in sorted(controls["pools"].items()):
         manifest_path = TASK / "datasets/source-pools" / f"{identifier(name)}.manifest.json"
         if digest(manifest_path) != checksum:
@@ -65,10 +74,12 @@ def main():
                 source = row["source_file"]
                 article = row["article"]
                 strata[source][article["language"]] += 1
-                if source in requested:
+                if source in requested and group not in previously_reviewed:
                     selected[source].append((sample_rank(spec["sample_seed"], group), group, article))
         if count != pool["groups"]:
             raise ValueError("The evaluation pool is incomplete")
+    if not previously_reviewed.issubset(known):
+        raise ValueError("A previous group is missing from the sealed holdout")
     snapshots = {}
     counts = {}
     for number, (source, target) in enumerate(sorted(requested.items()), 1):
@@ -86,7 +97,9 @@ def main():
             "normalized_with_release": spec["bundle"], "manifest_sha256": spec["reference"]["manifest_sha256"],
             "selection": {"candidate_codes_masked": True, "source_outcomes_masked": True,
                           "method": "Lowest seeded group hashes in each sealed eval source; review before inference.",
-                          "seed": spec["sample_seed"], "pools": controls["pools"]}, "articles": rows})
+                          "seed": spec["sample_seed"], "pools": controls["pools"],
+                          **({"excluded_previous_groups": len(previously_reviewed)}
+                             if previously_reviewed else {})}, "articles": rows})
         snapshots[source] = {"path": storage.relative_to(ROOT).as_posix(), "sha256": digest(storage)}
         counts[source] = len(rows)
     result = {
@@ -94,7 +107,8 @@ def main():
         "updated_at": now(), "device": "cpu", "release_eligible": False,
         "phase": "Independent masked review sample is ready",
         "private_source_snapshots": snapshots,
-        "source_pool_holdout": {"groups_examined": len(known), "by_source_language": strata, "selected": counts,
+        "source_pool_holdout": {"groups_examined": len(known), "previously_reviewed": len(previously_reviewed),
+                                "by_source_language": strata, "selected": counts,
                                 "references_before_inference": 0},
     }
     write_json(folder / f"result-{round_number:02}.json", result)
