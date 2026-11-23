@@ -56,7 +56,8 @@ def main():
     learned = load_local(namespace, "learned_review",
                          "experiments/candidates/role-comparison/learned_review.py", settings)
     candidate = learned.LearnedReviewRuntime(engine)
-    proof, routes = defaultdict(Counter), defaultdict(Counter)
+    proof = defaultdict(lambda: defaultdict(Counter))
+    routes = defaultdict(Counter)
     groups = defaultdict(set)
     panels = defaultdict(lambda: defaultdict(Counter))
     timing = defaultdict(list)

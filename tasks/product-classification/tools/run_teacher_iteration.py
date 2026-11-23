@@ -134,7 +134,8 @@ def main():
                       "shortlist_prefix_confirmation_trial.py", "paired_choice_curriculum_trial.py",
                       "paired_choice_fit_trial.py", "paired_choice_evaluation_trial.py",
                       "paired_option_withholding_trial.py", "paired_review_gate_trial.py",
-                      "paired_review_runtime_trial.py"}:
+                      "paired_review_runtime_trial.py", "learned_review_release_trial.py",
+                      "learned_review_bundle_fidelity_trial.py", "learned_review_broad_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:

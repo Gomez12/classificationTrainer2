@@ -1,0 +1,70 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-74",
+  "round": 74,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "sample_seed": 202611230438,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "worker": "learned_review_release_trial.py",
+  "max_run_seconds": 300,
+  "hypothesis": "The independently verified trained comparator can be sealed with its offline runtime, compatible model metadata, artifacts and release tests.",
+  "challenger": {
+    "id": "v0.4.50-learned-review-rc.1",
+    "changes": "Package the measured withheld-category adapter solely for final role comparison and explicit review."
+  },
+  "position_balanced_release": {
+    "id": "v0.4.50-learned-review-rc.1",
+    "confirmation_round": 73
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "8bfe36f6f5aa06da949a036feade500d425dc5a8514c7a80dc7e72a8db2064e3",
+    "tools/learned_review_release_trial.py": "f1759cbcd715b1dc9a85f45ed2f1f32539bb11e82cb26be63091cfe379e637db",
+    "tools/build_learned_review_candidate.py": "69aa24caef33012b0f0bf2ae0fdb4a77f3b917210d508cc0994bad289e0ff029",
+    "tools/position_balanced_release_trial.py": "bb67c4b2e8617a63cc65c42f3d44ad8d6f137b470eea2201efbb6f28a355b7fa",
+    "tools/portable_release_trial.py": "6cd2ac654d48503f2d4b288f84b8bd2eace68c18a1a983da5f287ffac08a9e17",
+    "tools/build_machine_candidate.py": "8174993d5ba4939ecbaec5fc0544787f8d67d752c220fe08734a53a0d9ceec8c",
+    "experiments/candidates/role-comparison/learned_review.py": "47504e48c0eb1f63c1c0bb7d3c9ab734e58143f82c0539369819a2aafe7155b9",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/learned_review_release_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-74.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1607722.900156291"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 300,
+  "started_at": "2026-11-23T05:37:45.005370+00:00",
+  "status": "completed",
+  "elapsed_seconds": 87.041,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T05:42:44.988322+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T05:39:12.087289+00:00"
+}

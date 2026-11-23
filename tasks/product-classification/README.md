@@ -100,6 +100,18 @@ exact level-four results from 55 to 60 of 173 provisional Teacher references.
 Median Apple MPS processing time changed from 1.59 to 3.48 seconds per article.
 The package remains experimental. [Matched benchmark](experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json)
 
+The learned-review package keeps the same two searches and uses the fitted
+180-update comparator for the final category or review choice. It reproduced
+all 65 independently measured outcomes, including two review improvements,
+and passed the offline Pi 1.5.2 test. Its manifest pins the base model and
+the separate comparator weights. [Learned-review manifest](experiments/candidates/role-comparison/v0.4.50-learned-review-rc.1.manifest.json)
+
+```sh
+bundle=$(.venv/bin/python -B "$task/tools/build_learned_review_candidate.py" teacher-eight-hour-20261123 73)
+export AGENTTRAINED_BUNDLE="$bundle"
+.venv/bin/python -B "$bundle/classify.py" --input "$bundle/examples/synthetic-products.json"
+```
+
 ## Run the experimental evidence candidate
 
 Rebuild the independently tested bundle and invoke its own CLI from the
