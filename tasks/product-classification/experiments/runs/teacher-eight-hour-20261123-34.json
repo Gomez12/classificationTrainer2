@@ -1,0 +1,95 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-34",
+  "round": 34,
+  "python_hash_seed": 0,
+  "worker": "source_retrieval_ceiling_trial.py",
+  "max_run_seconds": 895,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230055,
+  "hypothesis": "Evidence diversity in four additional option slots preserves strong shortlist candidates while retrieving useful missing exact labels in both evaluation cohorts.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "preserved-four-option-expansion",
+    "changes": "Append exactly four unique catalog options drawn systematically from three independent retrieval views."
+  },
+  "previous_development": [
+    {
+      "session": "teacher-eight-hour-20261123",
+      "round": 29,
+      "articles": 137,
+      "trace_sha256": "94671a9c6368dc21b82b415bd3afdb740fb16160f9e582f0846d9d180a892e6a",
+      "config_sha256": "46e7fcd9ef0476e963103c3665d601feb7c46b9d237d0711ac40a87bb3309918"
+    }
+  ],
+  "measure_preserved_expansion": {
+    "family_then_wide": [
+      "family",
+      "wide",
+      "role",
+      "wide"
+    ],
+    "wide_then_role": [
+      "wide",
+      "role",
+      "wide",
+      "role"
+    ],
+    "family_then_role": [
+      "family",
+      "role",
+      "family",
+      "wide"
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "cfebec9264ccfd7e9685921c54547e1cd7ea28529c7b704d2132bc6d92a9e07c",
+    "tools/source_retrieval_ceiling_trial.py": "4b819675f08912aaa0b81d09664107163cfa715dd3bdf4840960e1d7e417a1d2",
+    "tools/source_failure_partition_trial.py": "52d7fc6b2f1c106b928a3fbd1c29049ddba8bd67401482b230a17aa5f744e875",
+    "tools/catalog_family_retrieval.py": "17443c7718a0c2131b28e1997d45cf33c5138ee7567d20da053d66f764e96f06",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/breadth_trial.py": "6d7cb60f26b9afb4e5a798805ad903f4ca65b10ab9c5f132f1b24e3b6d6a223e",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/record_teacher_review.py": "9127f12153f395353d7080c9e3d0ad7c42b19cbfb6e88a8bee25f6cb045713b8"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/source_retrieval_ceiling_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-34.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1596209.14296375"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-23T02:15:55.779743+00:00",
+  "status": "completed",
+  "elapsed_seconds": 20.231,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T02:30:50.768486+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T02:16:16.052602+00:00"
+}

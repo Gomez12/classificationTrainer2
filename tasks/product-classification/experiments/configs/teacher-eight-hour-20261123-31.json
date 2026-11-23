@@ -1,0 +1,114 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-31",
+  "round": 31,
+  "python_hash_seed": 0,
+  "worker": "source_kind_retrieval_trial.py",
+  "max_run_seconds": 300,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230125,
+  "hypothesis": "A separate short-description search finds sold articles whose group title is generic, increasing exact shortlist coverage in both source and authored formats.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "article-description-role-search",
+    "changes": "Fuse separate short-description candidates into the final three positions of an otherwise fixed eight-option list."
+  },
+  "panels": {
+    "eight_hour_development_01": {
+      "count": 10,
+      "label": "New blinded source development · Bär.txt",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-01.json",
+        "sha256": "354b9e266c5d684a27c69dbca199d0485f5c1d0e09e6d77b7efa5b7fee0694da"
+      }
+    },
+    "eight_hour_development_02": {
+      "count": 14,
+      "label": "New blinded source development · Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-02.json",
+        "sha256": "ec4891a127f818fe143a536bbc8468b0cf2268c12e710d9200dea0b8161406c6"
+      }
+    },
+    "eight_hour_development_03": {
+      "count": 25,
+      "label": "New blinded source development · Dump-dutch-webshop.txt.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-03.json",
+        "sha256": "a6b5ec0b0e48d8282da91591ed45938744934188e0614f2abb7863e57532d842"
+      }
+    },
+    "eight_hour_development_04": {
+      "count": 15,
+      "label": "New blinded source development · Makita.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-04.json",
+        "sha256": "b2a1869379aa58edd08a02041b26e6434dd0c90c93a1c7f390463dbb56da2dc7"
+      }
+    },
+    "eight_hour_development_05": {
+      "count": 13,
+      "label": "New blinded source development · asf-fischer.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-05.json",
+        "sha256": "13a6286ac3bd255df8d260cdec5db06e7014883d36b2a26c7075c64184a44d31"
+      }
+    },
+    "eight_hour_development_06": {
+      "count": 25,
+      "label": "New blinded source development · dump-french-webshopxml.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-06.json",
+        "sha256": "8a3660098ddcc7d4d232c82f9160dabfaef1a70bf3050e52fbaf9d6d1edada2c"
+      }
+    },
+    "eight_hour_development_07": {
+      "count": 11,
+      "label": "New blinded source development · mascot.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-07.json",
+        "sha256": "6b09096178bc509412aaeefb3050e3d43beb87722d62994783ccd7ad4502725f"
+      }
+    },
+    "new_golden_development": {
+      "count": 24,
+      "label": "New independent Golden Synthetic development",
+      "split": "development",
+      "dataset": "dirtyinput-decision-evidence-v1-development.jsonl",
+      "sha256": "2bdd0b0a1464a071e4bf2f8ffc75d4e11e6bbe99622b07c221cccd26b101119c",
+      "manifest_sha256": "3e76fb248c4aa9f44c2d4c25e1e67df75e320fa0ee44eebe00d30832c4d407e0",
+      "file": "dirtyinput-decision-evidence-v1-development.jsonl"
+    }
+  },
+  "kind_retrieval": {
+    "source_round": 29,
+    "config_sha256": "46e7fcd9ef0476e963103c3665d601feb7c46b9d237d0711ac40a87bb3309918",
+    "policy": "description"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "cfebec9264ccfd7e9685921c54547e1cd7ea28529c7b704d2132bc6d92a9e07c",
+    "tools/source_kind_retrieval_trial.py": "cd54384e3a6c96f2af098ea140e5261fa7113b044232c14cec5b7f640d91ec00",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/source_failure_partition_trial.py": "52d7fc6b2f1c106b928a3fbd1c29049ddba8bd67401482b230a17aa5f744e875",
+    "tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tools/breadth_trial.py": "6d7cb60f26b9afb4e5a798805ad903f4ca65b10ab9c5f132f1b24e3b6d6a223e",
+    "tools/catalog_retrieval.py": "4b9350d577d8d0d91b1c518d94b55ba436880d8c6e442119d125c9ebd23fabe0",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55"
+  }
+}

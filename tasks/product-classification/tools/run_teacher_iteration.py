@@ -125,7 +125,8 @@ def main():
                       "native_review_freeze_trial.py", "learned_review_threshold_trial.py",
                       "source_training_calibration_trial.py", "source_training_receipt_trial.py",
                       "source_training_variant_trial.py",
-                      "batch_choice_benchmark_trial.py", "natural_choice_inventory_trial.py"}:
+                      "batch_choice_benchmark_trial.py", "natural_choice_inventory_trial.py",
+                      "source_kind_retrieval_trial.py", "source_wide_review_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:
