@@ -1,0 +1,212 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-80",
+  "round": 80,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "sample_seed": 202611230438,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "worker": "paired_review_runtime_trial.py",
+  "max_run_seconds": 885,
+  "panels": {
+    "eight_hour_development_01": {
+      "count": 5,
+      "label": "New blinded source development · Bär.txt",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-01.json",
+        "sha256": "354b9e266c5d684a27c69dbca199d0485f5c1d0e09e6d77b7efa5b7fee0694da"
+      },
+      "record_ids": [
+        "row:27374",
+        "row:7463",
+        "row:34625",
+        "row:33282",
+        "row:10219"
+      ]
+    },
+    "eight_hour_development_02": {
+      "count": 5,
+      "label": "New blinded source development · Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-02.json",
+        "sha256": "ec4891a127f818fe143a536bbc8468b0cf2268c12e710d9200dea0b8161406c6"
+      },
+      "record_ids": [
+        "article:22408",
+        "article:34318",
+        "article:28145",
+        "article:5469",
+        "article:37877"
+      ]
+    },
+    "eight_hour_development_03": {
+      "count": 5,
+      "label": "New blinded source development · Dump-dutch-webshop.txt.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-03.json",
+        "sha256": "a6b5ec0b0e48d8282da91591ed45938744934188e0614f2abb7863e57532d842"
+      },
+      "record_ids": [
+        "row:1016138",
+        "row:492320",
+        "row:1002457",
+        "row:1101166",
+        "row:380689"
+      ]
+    },
+    "eight_hour_development_04": {
+      "count": 5,
+      "label": "New blinded source development · Makita.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-04.json",
+        "sha256": "b2a1869379aa58edd08a02041b26e6434dd0c90c93a1c7f390463dbb56da2dc7"
+      },
+      "record_ids": [
+        "product:41878",
+        "product:35669",
+        "product:21463",
+        "product:44034",
+        "product:44393"
+      ]
+    },
+    "eight_hour_development_05": {
+      "count": 5,
+      "label": "New blinded source development · asf-fischer.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-05.json",
+        "sha256": "13a6286ac3bd255df8d260cdec5db06e7014883d36b2a26c7075c64184a44d31"
+      },
+      "record_ids": [
+        "article:25823",
+        "article:34864",
+        "article:28518",
+        "article:36512",
+        "article:25912"
+      ]
+    },
+    "eight_hour_development_06": {
+      "count": 5,
+      "label": "New blinded source development · dump-french-webshopxml.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-06.json",
+        "sha256": "8a3660098ddcc7d4d232c82f9160dabfaef1a70bf3050e52fbaf9d6d1edada2c"
+      },
+      "record_ids": [
+        "article:1103002",
+        "article:111805",
+        "article:1085761",
+        "article:1098086",
+        "article:50742"
+      ]
+    },
+    "eight_hour_development_07": {
+      "count": 5,
+      "label": "New blinded source development · mascot.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-development-source-07.json",
+        "sha256": "6b09096178bc509412aaeefb3050e3d43beb87722d62994783ccd7ad4502725f"
+      },
+      "record_ids": [
+        "article:4397",
+        "article:21762",
+        "article:47499",
+        "article:10031",
+        "article:13407"
+      ]
+    },
+    "new_synthetic_development": {
+      "count": 22,
+      "label": "Independent Golden Synthetic v2 development, first inference",
+      "split": "development",
+      "file": "independent-dirtyinput-evidence-v2-development.jsonl",
+      "dataset": "independent-dirtyinput-evidence-v2-development.jsonl",
+      "sha256": "4454439622b8cdd8c1239eaeb4a8bea2c97cf3ff319ba266a0149f1e9908f97b",
+      "manifest_sha256": "1b4c54a7c840f8286d0cfb609199cff80536d671900be4876e22c15e247dda4f"
+    }
+  },
+  "hypothesis": "Allowing the trained comparator only to withhold an issued result preserves all positive choices across new product groups while limiting unsupported outputs.",
+  "challenger": {
+    "id": "paired-review-veto-runtime-v1",
+    "changes": "Run the regular position-balanced package first; the fitted pair comparator can only request review."
+  },
+  "paired_review_runtime": {
+    "fit_round": 68,
+    "review_replay_round": 79,
+    "threshold": 1.0,
+    "exclude_replay_rounds": [
+      69,
+      70,
+      73
+    ],
+    "checkpoint": {
+      "path": ".artifacts/teacher-eight-hour-20261123/paired-choice-fit-68/step-180",
+      "steps": 180,
+      "dataset_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+      "files": {
+        "adapter_model.safetensors": "99d8583fdb101cfc9bda4afb403cac9e58fe3be5933ef9f2e0792e250ab02a03",
+        "training-progress.json": "717f1cea3bcab5dfc1ed2b09359258167140402372a237bd5d387093fd36b410",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "training-state.pt": "70bfbc977e6a952e475dd516dbad87697e414476f2f8f46024db3dfba7ad5b5c"
+      }
+    },
+    "policy": "review_veto",
+    "exclude_benchmark_rounds": [
+      76,
+      77
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "962865c8576ddb5694e002dbdae037eb3d82e157145964ed7826495d434d70ff",
+    "tools/paired_review_runtime_trial.py": "19a756a54b3f0f16b678a094603442daca2a47093e03a8b7bcd07ae41cc264c9",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/cached_role_runtime_trial.py": "bc37ceea0c51934c7f58fe366cd90ea5ab9d9ae10aabc5bed63581097e8724d0",
+    "tools/position_balanced_fidelity_trial.py": "f4f08004d82b6c8577c7ba2446fe9e02de2a25401691cc287686ca1246dd5690",
+    "tools/breadth_trial.py": "6d7cb60f26b9afb4e5a798805ad903f4ca65b10ab9c5f132f1b24e3b6d6a223e",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756",
+    "tools/source_route_replay_trial.py": "715964acd35b1d292c86d26358d7bb65dd96c305c2c0252f9e740527c4866a0d",
+    "experiments/candidates/role-comparison/learned_review.py": "47504e48c0eb1f63c1c0bb7d3c9ab734e58143f82c0539369819a2aafe7155b9",
+    "experiments/candidates/role-comparison/review_veto.py": "60d2f1d08ec22f6c194335baef24fe730b0b96ea0f8543f4938e787157508aa8",
+    "tools/position_balanced_benchmark_trial.py": "1f78533f70a2c8b9e377e432626ee5a0411d1c0f7c3e724b64c4f37ffb916cc3"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/paired_review_runtime_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-80.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1610486.124257791"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 885,
+  "started_at": "2026-11-23T06:14:03.322502+00:00",
+  "status": "completed",
+  "elapsed_seconds": 785.229,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T06:28:48.298751+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T06:27:08.778290+00:00"
+}

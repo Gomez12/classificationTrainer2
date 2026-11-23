@@ -1,0 +1,111 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-83",
+  "round": 83,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the fully measured previous package decisions on the identical product batch."
+  },
+  "challenger": {
+    "id": "direct-role-consensus-v1",
+    "changes": "When the independent role lead is already in the original top three, test the two-leaf prompt before using the usual role result."
+  },
+  "use_bundle_model": true,
+  "sample_seed": 202611230438,
+  "worker": "direct_role_consensus_trial.py",
+  "max_run_seconds": 620,
+  "hypothesis": "Position-balanced selection can recover correct candidates that the mutable role shortlist includes near the top but fails to issue.",
+  "panels": {
+    "eight_hour_draw_37_development_01": {
+      "count": 13,
+      "label": "New blinded source development · Bär.txt",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-01.json",
+        "sha256": "5ebbe90f068c4febadb0aaa8d0660dff6d39283a7bea563cd5eaf4140455e9d2"
+      }
+    },
+    "eight_hour_draw_37_development_02": {
+      "count": 24,
+      "label": "New blinded source development · Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-02.json",
+        "sha256": "3d7fae8dddeac925d30d85f87f8e3af5a0e1d84379c05516c72375a543650f54"
+      }
+    },
+    "eight_hour_draw_37_development_03": {
+      "count": 46,
+      "label": "New blinded source development · Dump-dutch-webshop.txt.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-03.json",
+        "sha256": "aa53c9b23ab60262799fe5cb77d3a7d516715c88882ad12794bf59ac1a90d2ae"
+      }
+    },
+    "eight_hour_draw_37_development_04": {
+      "count": 21,
+      "label": "New blinded source development · Makita.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-04.json",
+        "sha256": "99f5cad2c54ee62f589c21cfc89ac259af904191f20016e0de3977b8d5c3d0d7"
+      }
+    },
+    "eight_hour_draw_37_development_05": {
+      "count": 15,
+      "label": "New blinded source development · asf-fischer.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-05.json",
+        "sha256": "d96e4d94724c58f65300b3a4fb6402093befc8690e214141bb81482f58aac095"
+      }
+    },
+    "eight_hour_draw_37_development_06": {
+      "count": 46,
+      "label": "New blinded source development · dump-french-webshopxml.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-06.json",
+        "sha256": "0e0aee63167df5fe56424cfd9468b31cd3a76ad37349b58e4d5991d8c0b4734f"
+      }
+    },
+    "eight_hour_draw_37_development_07": {
+      "count": 14,
+      "label": "New blinded source development · mascot.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-07.json",
+        "sha256": "4aae1481e5086e534cef970c52713989903e5a4e86042a7d5d78c461a51a03c4"
+      }
+    }
+  },
+  "direct_role_consensus": {
+    "breadth_round": 39,
+    "comparator_round": 43,
+    "breadth_sha256": "89381a9315330b63448fde3190c660410fc003e6501d90b09fcd063f63756010",
+    "comparator_sha256": "39236aa2e59e0decc8bf4f35c0a0b5294aa266aa4cc530e6754c5451257ca8b1",
+    "candidate": {
+      "release_id": "v0.4.49-position-balanced-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+      "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+      "files": 102
+    },
+    "top_depth": 3,
+    "instructions_sha256": "5f8f70505d115fe43a6eec94fefa0a65b4947c985bef03e32d2bcf62b22d1a0b"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "7ca2c05c90577aff0b5a66ff20331b3dad7f7a32cd40d13f08dcf3a9d5ec9417",
+    "tools/direct_role_consensus_trial.py": "2c89c012f67cdaeef9ba82ad7ec46a68b93ce088af936f1ee528006acdd6ac51",
+    "tools/long_trial.py": "976b58e3421d6c41c2dfebf2590a6dc2b5138e99b353bf5df17d4491acd78430",
+    "tools/breadth_trial.py": "6d7cb60f26b9afb4e5a798805ad903f4ca65b10ab9c5f132f1b24e3b6d6a223e",
+    "tools/position_balanced_fidelity_trial.py": "f4f08004d82b6c8577c7ba2446fe9e02de2a25401691cc287686ca1246dd5690",
+    "tools/source_route_replay_trial.py": "715964acd35b1d292c86d26358d7bb65dd96c305c2c0252f9e740527c4866a0d"
+  }
+}

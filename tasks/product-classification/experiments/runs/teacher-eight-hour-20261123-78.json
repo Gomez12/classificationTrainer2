@@ -1,0 +1,79 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-78",
+  "round": 78,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the fully measured previous package decisions on the identical product batch."
+  },
+  "challenger": {
+    "id": "v0.4.50-learned-review-rc.1",
+    "manifest_sha256": "883ef8f0320a0bc50e33807a2db2eb3e3c19f4c47250daf7c98b3a367cbce5b3",
+    "changes": "Use the packaged trained comparison and explicit review in normal inference."
+  },
+  "use_bundle_model": true,
+  "sample_seed": 2026112118,
+  "worker": "learned_review_broad_aggregate.py",
+  "max_run_seconds": 90,
+  "hypothesis": "The complete learned-review comparison can be audited without record or reference mismatches and the remaining quality trade-off isolated.",
+  "learned_review_aggregate": {
+    "baseline": {
+      "path": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json",
+      "sha256": "9c8b45014ec214cf15566864a3ad386fa37ca2cdf15a3676f68b42c45d84a61f"
+    },
+    "source_rounds": [
+      76,
+      77
+    ],
+    "candidate": {
+      "release_id": "v0.4.50-learned-review-rc.1",
+      "path": ".artifacts/releases/product-classification/v0.4.50-learned-review-rc.1",
+      "manifest_sha256": "883ef8f0320a0bc50e33807a2db2eb3e3c19f4c47250daf7c98b3a367cbce5b3",
+      "files": 106
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "f5592573730dc314d9641532321ff12150e9c0cc1b7e8b63dec027018d2f1ac1",
+    "tools/learned_review_broad_aggregate.py": "555e1fd5c2f313ef5988456d00187fe8382aabeabec12aa023a1ffc9ab281caf",
+    "tools/position_balanced_benchmark_trial.py": "1f78533f70a2c8b9e377e432626ee5a0411d1c0f7c3e724b64c4f37ffb916cc3",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/learned_review_broad_aggregate.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-78.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1609425.261975625"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 90,
+  "started_at": "2026-11-23T06:09:37.445673+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.235,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T06:11:07.428924+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T06:09:37.717260+00:00"
+}

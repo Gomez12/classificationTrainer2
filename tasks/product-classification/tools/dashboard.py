@@ -487,7 +487,8 @@ def matched_native_evidence(comparison):
         runtime = (
             f"<p class='scope'>Median end-to-end processing time per article on Apple MPS: "
             f"{latency['reference']:.2f} s for the baseline and {latency['challenger']:.2f} s "
-            f"for the experimental candidate. Model startup is excluded.</p>"
+            f"for the experimental candidate. Model startup is excluded. "
+            f"{escape(comparison.get('native_latency_measurement', ''))}</p>"
         )
     attribution = "The sample measures these releases on the reviewed articles."
     if matched := comparison.get("historical_matches"):
@@ -498,6 +499,9 @@ def matched_native_evidence(comparison):
             f"{matched['status_and_leaf']:,} articles. The experimental candidate added "
             f"{gained:,} correct labels and lost {lost:,} previously correct labels."
         )
+    if not comparison.get("historical_matches") and (changes := comparison.get("exact_changes")):
+        attribution = (f"The experimental candidate added {changes['gained']:,} correct labels and lost "
+                       f"{changes['lost']:,} previously correct labels on this same sample.")
     if scope := comparison.get("scope_audit"):
         attribution = (
             f"The prior measured outputs carry forward after the new review gate matched "
@@ -511,6 +515,8 @@ def matched_native_evidence(comparison):
                                                       for arm in (baseline, candidate))),
             ("Exact level-4 among issued labels", *(ratio(arm, "correct", "eligible_classified")
                                                      for arm in (baseline, candidate))),
+            ("Wrong labels on eligible articles", *(ratio(arm, "wrong", "eligible")
+                                                    for arm in (baseline, candidate))),
             ("Appropriate review", *(ratio(arm, "appropriate_reviews", "review_controls")
                                       for arm in (baseline, candidate))),
         ])

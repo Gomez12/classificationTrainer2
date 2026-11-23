@@ -207,6 +207,9 @@ def report(session_id=None):
             latest = read_json(TASK / position_balanced)
             headline = "Matched evaluation on actual DirtyInput"
             overview.append(("position-balanced-native", "Current classification quality", matched_native_evidence(latest)))
+        if learned := state.get("latest_learned_review_native_comparison"):
+            overview.append(("learned-review-native", "Trained comparator on the same DirtyInput sample",
+                             matched_native_evidence(read_json(TASK / learned))))
         receipt = metadata.get("matched_native_comparison")
         if receipt:
             comparison = read_json(TASK / receipt)

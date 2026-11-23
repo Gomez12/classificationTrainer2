@@ -6,6 +6,7 @@ import csv
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import hashlib
+from html import escape
 from importlib import import_module
 from importlib.util import module_from_spec, spec_from_file_location
 import json
@@ -134,6 +135,37 @@ def page(report, session, active=None):
                 (item["round"], item["teacher_review"]["assessment"], item["teacher_review"]["next_experiment"])
                 for item in reviews
             ])))
+    current_comparison = next((item for item in reversed(rounds) if item.get("learned_review_runtime", {}).get("scope")),
+                              None)
+    if current_comparison:
+        measurement = current_comparison["learned_review_runtime"]
+        rows = []
+        for cohort, result in measurement["scope"].items():
+            before, after = result["reference"], result["learned"]
+            rows.append((
+                cohort.replace("_", " "), after["cases"], measurement["groups"][cohort],
+                paired_counts(before, after, "correct", "eligible"),
+                paired_counts(before, after, "wrong", "eligible"),
+                paired_counts(before, after, "control_review", "control"),
+                paired_counts(before, after, "unresolved_issued", "unresolved"),
+            ))
+        times = measurement["median_seconds"]
+        section = (
+            "<p>Provisional Teacher references score actual DirtyInput articles. Golden Synthetic cases "
+            "score independently authored examples. Figures show the original package followed by the "
+            "experimental policy and include only completed pairs.</p>"
+            + table(("Cohort", "Paired articles", "Product groups", "Exact / eligible", "Wrong / eligible",
+                     "Appropriate review", "Issued with unresolved reference"), rows)
+            + f"<p>Median classification time: {times['reference']:.2f} s → {times['learned']:.2f} s "
+              f"on {escape(current_comparison['device'])}.</p>"
+        )
+        sections.insert(2, (f"Run {current_comparison['round']} paired model outcomes", section))
+    if profile := next((item.get("source_template_profile") for item in reversed(rounds)
+                        if item.get("source_template_profile")), None):
+        sections.append(("Training-only repeated evidence profile", table(
+            ("Source", "Product groups scanned"),
+            [(source, f"{groups:,}") for source, groups in profile["source_groups"].items()]
+        )))
     evidence_scans = [item for item in rounds if item.get("source_pool_evidence")]
     if evidence_scans:
         sections.append(("DirtyInput training-pool evidence", table(
