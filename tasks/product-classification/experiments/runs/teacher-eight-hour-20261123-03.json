@@ -1,0 +1,73 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-03",
+  "round": 3,
+  "python_hash_seed": 0,
+  "worker": "source_failure_partition_trial.py",
+  "max_run_seconds": 180,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230055,
+  "hypothesis": "Across two independently sampled native draws, the stage of failure can be partitioned objectively to identify which model training objective has the most room to help.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "partition-archived-misses",
+    "changes": "Audited attribution of saved failures"
+  },
+  "previous_development": [
+    {
+      "session": "teacher-scale-20261122",
+      "round": 10,
+      "articles": 107,
+      "archive_sha256": "5afe2d06ec9eb6e8726800145257d648007dd52458d40c2282c082a7a80aad7e"
+    },
+    {
+      "session": "teacher-scale-transfer-20261122",
+      "round": 15,
+      "articles": 96,
+      "archive_sha256": "489fe006328b7b5627ce100eabd89b565f7b3e8e41584fccb6b57fcc07f00c05"
+    }
+  ],
+  "implementations": {
+    "tools/run_teacher_iteration.py": "cd1223c81389cd8fb406af6ed2a456a4da52d558bbc926646884c9937b4022c0",
+    "tools/source_failure_partition_trial.py": "52d7fc6b2f1c106b928a3fbd1c29049ddba8bd67401482b230a17aa5f744e875"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/source_failure_partition_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-03.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1586971.731661333"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 180,
+  "started_at": "2026-11-22T23:53:52.965147+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.184,
+  "reviews": [],
+  "wall_deadline": "2026-11-22T23:56:52.962973+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-22T23:53:53.181343+00:00"
+}

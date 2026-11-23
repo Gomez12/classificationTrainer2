@@ -108,7 +108,7 @@ def main():
     elif controls.get("deployment_search"):
         command.extend(("--deployment-search", controls["deployment_search"],
                         "--natural-every", str(controls.get("natural_every", 0))))
-        if controls["deployment_search"] in {"sealed_series", "sealed_xml", "sealed_machine"}:
+        if controls["deployment_search"] in {"sealed_series", "sealed_xml", "sealed_machine", "sealed_role"}:
             bundle = ROOT / ".artifacts/releases/product-classification" / identifier(spec["bundle"])
             command.extend(("--bundle", str(bundle), "--bundle-sha256", spec["reference"]["manifest_sha256"]))
         if objective == "catalog_branch":

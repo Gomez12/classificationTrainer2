@@ -181,9 +181,16 @@ def sealed_runtime(args, rows):
     with TemporaryDirectory(dir=args.output.parent) as folder:
         products = supplier_products(rows, Path(folder), parse_file)
     formatter = import_module(f"{package}.semantic").messages
-    if args.deployment_search == "sealed_machine":
+    if args.deployment_search in {"sealed_machine", "sealed_role"}:
         machine_search = import_module(f"{package}.machine_function_search").MachineFunctionSearch
-        search_type = lambda lexical: machine_search(classifier.catalog, lexical)
+        def search_type(lexical):
+            sealed = machine_search(classifier.catalog, lexical)
+            if args.deployment_search == "sealed_machine":
+                return sealed
+            from role_expansion_search import ROLE_REPLACEMENT_MODE, RoleExpansionSearch
+
+            role = RoleExpansionSearch(classifier.catalog, lexical, ROLE_REPLACEMENT_MODE)
+            return role.attach(sealed, training_tail=True)
     elif args.deployment_search == "sealed_xml":
         xml_search = import_module(f"{package}.xml_context_search").XMLContextSearch
         search_type = lambda lexical: xml_search(lexical, "xml_rank_article_fields")
@@ -214,7 +221,7 @@ def main():
     parser.add_argument("--lora-attention-layers", type=int, nargs="+", default=[22])
     parser.add_argument("--lora-feed-forward-layers", type=int, nargs="+", default=[])
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
-    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine"))
+    parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine", "sealed_role"))
     parser.add_argument("--natural-every", type=int, default=0)
     parser.add_argument("--matched-entailment-controls", type=int, default=0)
     parser.add_argument("--matched-entailment-gap", type=float, default=1.5)
@@ -289,7 +296,7 @@ def main():
     if args.withhold_distinct and not args.withhold_expected_every:
         parser.error("Distinct withholding needs a withholding interval")
     if args.withhold_expected_every and (args.withhold_expected_every < 2 or binary or args.deployment_search not in
-                                         ({"sealed_xml", "sealed_machine"} if args.withhold_distinct else {"sealed_xml"})):
+                                         ({"sealed_xml", "sealed_machine", "sealed_role"} if args.withhold_distinct else {"sealed_xml"})):
         parser.error("Withholding verified options requires a supported sealed choice recipe and an interval of at least two")
     if args.training_offset < 0 or (args.training_offset and (not args.adapter_path or repeats_withheld)):
         parser.error("A positive training offset requires a resumed adapter without withheld repeats")
@@ -302,10 +309,12 @@ def main():
     rows, metadata = training_inventory(args.dataset)
     if any(row.get("role_contrast") for row in rows) != bool(role_controls):
         parser.error("Use the matched role objective only with its audited role curriculum")
+    if args.deployment_search == "sealed_role" and metadata.get("ranking") != "sealed_role":
+        parser.error("The role choice recipe needs a dataset audited with the same retrieval policy")
     rng = random.Random(args.seed)
     withheld_rng = random.Random(args.seed + 1)
     torch.manual_seed(args.seed)
-    packaged = args.deployment_search in {"sealed_series", "sealed_xml", "sealed_machine"}
+    packaged = args.deployment_search in {"sealed_series", "sealed_xml", "sealed_machine", "sealed_role"}
     products = None
     formatter = messages
     if packaged:
@@ -466,7 +475,7 @@ def main():
             product = products[row["id"]] if products is not None else normalized(row["input"], "synthetic-training", row["id"])
             conversation, candidate_tokens, index, adjustments, purpose, paired = ranking_example(
                 classifier, product, row, deployment_search, withheld_rng if repeat else rng, formatter,
-                require_supported=args.deployment_search in {"sealed_xml", "sealed_machine"},
+                require_supported=args.deployment_search in {"sealed_xml", "sealed_machine", "sealed_role"},
                 withhold_expected=withheld, preserve_original=args.withhold_distinct,
                 prepare_pair=counterfactual and stratum_index % args.counterfactual_every == 0,
                 reverse_order=order_fit and stratum_index % args.order_consistency_every == 0,

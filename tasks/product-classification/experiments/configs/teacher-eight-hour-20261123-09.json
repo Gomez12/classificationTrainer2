@@ -1,0 +1,55 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-09",
+  "round": 9,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 895,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230109,
+  "use_bundle_model": true,
+  "hypothesis": "Training the choice scorer on hard audited role candidates and a fixed rate of missing-exact controls improves useful exact product labels without promoting unrelated alternatives.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "lfm3-role-shortlist-fit-v1",
+    "changes": "Fresh single-layer rank-eight LoRA. Position randomization and distinct withholding."
+  },
+  "training": {
+    "dataset": "role-shortlist-synthetic-curriculum-v1.jsonl",
+    "sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_role",
+    "steps": 650,
+    "seed": 202611230109,
+    "learning_rate": 5e-05,
+    "withhold_expected_every": 4,
+    "withhold_distinct": true,
+    "retain_fit_state": true
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "507250d9e678c11d8c32004a3b3de502a9c7007bb86673468dddae14228481f6",
+    "tools/train_adapter_trial.py": "0543a8b8d2f6ac542758e5ccf93854bfafc598d9f4f04c8ed876a46a1c24f4d0",
+    "tools/train.py": "4320478a50040b2b9e907f16e40fdf5260d81bd26625f593e2556d1760b28e2c",
+    "tools/role_expansion_search.py": "635b3d47b18db4b86f120ae91316beb55ec75e82ef77a4d0611d9d7283a34605",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/choice_fit_state.py": "cbe7f7e60efa2c46c549a5236ac3a17b74357c018df667da19af2461840f0cef",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  }
+}

@@ -22,6 +22,7 @@ from framework.release_management.releases import verify
 from golden_inputs import supplier_products
 from long_trial import ROOT, TASK, page
 from native_review import registered_native_annotations
+from role_expansion_search import ROLE_REPLACEMENT_MODE, RoleExpansionSearch
 
 
 AUTHOR = "teacher-authored-natural-training"
@@ -199,9 +200,11 @@ def main():
               and not reserved_keys.intersection(row_keys(row))]
     random.Random(spec["sample_seed"]).shuffle(usable)
     ranking = controls.get("ranking", "sealed_xml")
-    if ranking == "sealed_machine":
+    if ranking in {"sealed_machine", "sealed_role"}:
         search_type = import_module(f"{package}.machine_function_search").MachineFunctionSearch
         search = search_type(classifier.catalog, classifier.search)
+        if ranking == "sealed_role":
+            search = RoleExpansionSearch(classifier.catalog, classifier.search, ROLE_REPLACEMENT_MODE).attach(search)
     elif ranking == "sealed_xml":
         search_type = import_module(f"{package}.xml_context_search").XMLContextSearch
         search = search_type(classifier.search, "xml_rank_article_fields")

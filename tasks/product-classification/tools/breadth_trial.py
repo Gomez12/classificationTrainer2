@@ -58,7 +58,7 @@ from option_evidence_terms import OptionEvidenceTerms
 from permutation_options import PermutationOptions
 from prefix_cache_options import PrefixCacheOptions
 from role_expansion_search import (EXPANDED_WIDTH, REFERENCE_WIDTH, REVIEW_MODES, ROLE_AGREEMENT_MODE,
-                                   ROLE_EXPANSION_MODE, ROLE_REVIEW_MODE, RoleExpansionSearch)
+                                   ROLE_EXPANSION_MODE, ROLE_REPLACEMENT_MODE, ROLE_REVIEW_MODE, RoleExpansionSearch)
 from role_retrieval import PROTECTED_COUNTS, ROLE_MODES
 from review_shortlist import (AmbiguousReviewPair, ArticleKindReview, CorroboratedReviewPair, ExplicitVariantReview,
                               IndependentFieldChoice, OfferedCorroboratedRole, OfferedInterfaceChoice, OfferedMachineFunction,
@@ -148,8 +148,8 @@ def configured_arms(classifier, controls):
             if not classifier.article_series_review or item.get("family_search"):
                 raise ValueError("Sibling reserve requires the original article-scoped search")
             candidate_search = SiblingEvidenceSearch(classifier.catalog, search)
-        elif mode in REVIEW_MODES | {ROLE_EXPANSION_MODE}:
-            width = REFERENCE_WIDTH if mode in REVIEW_MODES else EXPANDED_WIDTH
+        elif mode in REVIEW_MODES | {ROLE_EXPANSION_MODE, ROLE_REPLACEMENT_MODE}:
+            width = REFERENCE_WIDTH if mode in REVIEW_MODES | {ROLE_REPLACEMENT_MODE} else EXPANDED_WIDTH
             if not classifier.article_series_review or config["hybrid_limit"] != width:
                 raise ValueError("The independent role search requires the sealed scope and configured option width")
             candidate_search = RoleExpansionSearch(classifier.catalog, search, mode)
