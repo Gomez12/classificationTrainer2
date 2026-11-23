@@ -483,7 +483,21 @@ def matched_native_evidence(comparison):
             f"model startup. The complete classification output matched on "
             f"{comparison['structured_output_matches']['native']:,} articles.</p>"
         )
+    if latency := comparison.get("native_latency"):
+        runtime = (
+            f"<p class='scope'>Median end-to-end processing time per article on Apple MPS: "
+            f"{latency['reference']:.2f} s for the baseline and {latency['challenger']:.2f} s "
+            f"for the experimental candidate. Model startup is excluded.</p>"
+        )
     attribution = "The sample measures these releases on the reviewed articles."
+    if matched := comparison.get("historical_matches"):
+        gained = comparison["exact_changes"]["gained"]
+        lost = comparison["exact_changes"]["lost"]
+        attribution = (
+            f"The reference reproduced the previous status and exact label on "
+            f"{matched['status_and_leaf']:,} articles. The experimental candidate added "
+            f"{gained:,} correct labels and lost {lost:,} previously correct labels."
+        )
     if scope := comparison.get("scope_audit"):
         attribution = (
             f"The prior measured outputs carry forward after the new review gate matched "

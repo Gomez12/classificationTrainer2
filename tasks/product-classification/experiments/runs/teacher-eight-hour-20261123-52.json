@@ -1,0 +1,89 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-52",
+  "round": 52,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 2026112118,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Unmodified recommendation on the new masked native development cohort"
+  },
+  "challenger": {
+    "id": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Only the verified guarded alternative comparison is enabled."
+  },
+  "worker": "position_balanced_benchmark_trial.py",
+  "max_run_seconds": 90,
+  "hypothesis": "The two independently packaged runs can be verified on the exact historical DirtyInput cohort, preserving all source identities and reporting paired quality, regressions and runtime.",
+  "benchmark_audit": {
+    "historical_session": "teacher-retraining-20261122",
+    "historical_rounds": [
+      45,
+      46
+    ],
+    "historical_session_sha256": "ca25757a0147936a165a597828fb7659f77735a8d16094de929db323413730fe",
+    "current_rounds": [
+      49,
+      50,
+      51
+    ],
+    "device": "mps",
+    "bundles": {
+      "reference": {
+        "release_id": "v0.4.44-verified-tool-function-rc.1",
+        "path": ".artifacts/releases/product-classification/v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816"
+      },
+      "challenger": {
+        "release_id": "v0.4.49-position-balanced-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e"
+      }
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "ca22e966bee64996dbba0fd8504437606695626b2649dac7cafb942ae69de318",
+    "tools/position_balanced_benchmark_trial.py": "66ba177e3ed27cfc5df08e031f4d6403d7f138a8ea7e48eced5869f664d1c484",
+    "tools/source_route_replay_trial.py": "715964acd35b1d292c86d26358d7bb65dd96c305c2c0252f9e740527c4866a0d",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/position_balanced_benchmark_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-52.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1601742.96387325"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 90,
+  "started_at": "2026-11-23T04:01:34.866969+00:00",
+  "status": "failed",
+  "elapsed_seconds": 0.247,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T04:03:04.855361+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-23T04:01:35.148920+00:00"
+}

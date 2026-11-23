@@ -204,6 +204,9 @@ def report(session_id=None):
                 heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
                 layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
                 comparison = historic
+        if position_balanced := state.get("latest_position_balanced_native_comparison"):
+            comparison = read_json(TASK / position_balanced)
+            overview.append(("position-balanced-native", comparison["title"], matched_native_evidence(comparison)))
         if retraining := state.get("latest_retraining_native_comparison"):
             overview.append(("retraining-native", "Retraining on the same DirtyInput benchmark",
                              trained_model_comparison(read_json(TASK / retraining))))
