@@ -1,5 +1,15 @@
 # Task history
 
+## Eight-hour Teacher session started on 2026-11-22
+
+- Closed at the user's request after 84 reviewed runs and 6 hours 48 minutes of elapsed session time. Seventy-two runs completed their measurement and journal.
+- Profiled nine DirtyInput exports containing 3,129,680 articles and scanned 300,000 separate training-only groups. Independently reviewed 415 supplier articles and added 100 Golden Synthetic evaluation examples across 80 groups.
+- Completed 1,388 real LFM3-1.7B LoRA optimizer updates across five runs and archived reproducible checkpoints with artifact hashes.
+- Sealed and verified two experimental AgentTrained bundles. On 264 matched DirtyInput articles, v0.4.49-position-balanced-rc.2 raised exact level-4 matches from 55 to 60 out of 173 provisional references and reduced wrong labels from 34 to 32. Both packages reviewed all 12 explicit evidence controls.
+- The learned comparison candidate v0.4.50-learned-review-rc.1 gave 59 exact and 30 wrong labels on the same benchmark. Separate review-only inference withdrew one unresolved label while preserving the exact results on the checked cohorts.
+- The final direct role option experiment added two correct labels and three wrong labels on independent native and Golden Synthetic confirmation. Both packaged candidates remain experimental.
+- Revalidated both bundle manifests. The most accurate broad candidate passed 82 standalone tests alongside five framework and 13 task tests. Stored the complete session and published the matching benchmark through CurrentState.
+
 ## Two-hour classification transfer session
 
 - Blinded and assessed 96 articles from seven DirtyInput exports, covering 95 evaluation groups. Recorded 72 provisional exact labels, 18 unresolved cases and six cases with insufficient evidence.

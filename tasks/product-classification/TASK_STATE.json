@@ -493,20 +493,20 @@
     "experiments/evaluations/teacher-scale-transfer-20261122-native-development.json"
   ],
   "known_problems": [
-    "The three DirtyInput pools contain 300,000 unreviewed training candidates and 30,000 separate held-out group keys. 203 have provisional reviews. The remaining 29,797 are independently reserved.",
-    "Candidate recall and choice discrimination both limit reliable exact classification. The support verifier reduced false issues unevenly across the two independent sample draws.",
-    "The native evidence is provisional. Independent real-world classification accuracy remains to be established. The protected synthetic comparison remains available for later release confirmation.",
-    "Reproducing native product results requires the original private input exports or their verified local normalized copies."
+    "The broad nine-export result uses provisional Teacher labels. Independent real-world exact accuracy remains unestablished.",
+    "Candidate recall and semantic discrimination both leave substantial headroom. The latest direct role-first policy increased false issued classifications on independent confirmation.",
+    "The faster, highest-exact and learned-review packages have different measured coverage, exactness and latency. No stable release has passed the current quality gates.",
+    "Source-derived comparisons require private local input exports or fingerprint-matched normalized copies."
   ],
   "unfinished_work": [
-    "Independent verification of native quality and promotion of a stable production release remain open.",
-    "Develop learned candidate recall and decision precision across source families."
+    "Investigate unsupported high-score categories and candidate evidence before wider promotion.",
+    "Extend source and catalog-family coverage with independently reviewed reserved groups and group-disjoint generated Golden Synthetic examples.",
+    "Confirm whether scoped learned review can reduce known wrong labels without displacing exact outputs on fresh broader evidence."
   ],
   "next_steps": [
-    "Broaden proof and near-sibling tuning on independent product groups and score issued mistakes alongside exact matches on a paired frozen panel.",
-    "Retrieve exact categories when descriptions and structured attributes identify distinct product functions. Keep query-only gains as diagnostic evidence until exact classification improves.",
-    "Keep the remaining 29,797 unreviewed independent group keys reserved. Author new Golden Synthetic confirmation groups when a future candidate passes development.",
-    "Check parity and time on a wider sample before using guarded scorer caching in a release."
+    "Keep the measured nine-export cohort immutable and compare the highest-exact package against new results on matched development and separate fixed confirmation.",
+    "Prioritize candidate correctness and false-issue prevention across Dutch and French sources, then confirm latency on complete packaged inference.",
+    "Continue with the retained training artifacts where a new experiment can control the changed objective and evaluation scope."
   ],
   "sessions": [
     {
@@ -772,6 +772,21 @@
       "finished_rounds": 35,
       "complete_comparisons": 32,
       "status": "completed"
+    },
+    {
+      "id": "teacher-eight-hour-20261123",
+      "mode": "teacher_review",
+      "report": "deliverables/CurrentState/session-teacher-eight-hour-20261123.html",
+      "teacher_evaluation": "experiments/evaluations/teacher-eight-hour-20261123.json",
+      "experimental_seconds": 17986.747,
+      "elapsed_seconds": 24468.259,
+      "budget_seconds": 28800,
+      "prepared_at": "2026-11-22T23:52:10.613697+00:00",
+      "finished_at": "2026-11-23T06:39:58.873039+00:00",
+      "finished_rounds": 84,
+      "complete_comparisons": 72,
+      "status": "completed",
+      "end_reason": "user_requested"
     }
   ],
   "input_fingerprints": {
@@ -926,7 +941,7 @@
     "shortlisted_choice_optimizer_steps": 120,
     "trained_shortlisted_choice_checkpoint": "experiments/artifacts/lora-shortlisted-choice-v1-step120/manifest.json",
     "matched_native_comparison": "experiments/evaluations/teacher-five-minute-20261121-matched-tool-function.json",
-    "source_snapshot_manifest": "experiments/snapshots/teacher-scale-transfer-20261122/manifest.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-eight-hour-20261123/manifest.json",
     "broad_exact": {
       "reference_correct": 55,
       "candidate_correct": 55,
@@ -1460,6 +1475,51 @@
         "interrupted": 3
       },
       "catalog_version": "ezbase-2c326a7942e50dfe69df"
+    },
+    "eight_hour_session": {
+      "training_optimizer_updates": 1388,
+      "training_runs_with_updates": 5,
+      "scanned_training_only_groups": 300000,
+      "current_broad_candidate": "v0.4.49-position-balanced-rc.2",
+      "reference_candidate": "v0.4.44-verified-tool-function-rc.1",
+      "learned_candidate": "v0.4.50-learned-review-rc.1",
+      "matched_native_metrics": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json",
+      "learned_native_metrics": "experiments/evaluations/teacher-eight-hour-20261123-learned-review-nine-source-78.json",
+      "source_snapshot_manifest": "experiments/snapshots/teacher-eight-hour-20261123/manifest.json",
+      "run84_confirmation": {
+        "native_eligible": 48,
+        "native_exact": [
+          14,
+          15
+        ],
+        "native_wrong": [
+          15,
+          16
+        ],
+        "synthetic_eligible": 24,
+        "synthetic_exact": [
+          2,
+          3
+        ],
+        "synthetic_wrong": [
+          6,
+          8
+        ]
+      },
+      "finish_reason": "user_requested",
+      "validation": {
+        "framework_tests_passed": 5,
+        "task_tests_passed": 13,
+        "primary_package_tests_passed": 82,
+        "both_release_inventories_verified": true
+      },
+      "evaluation_cohorts": {
+        "new_dirtyinput_reviewed_articles": 415,
+        "source_evaluation_groups": 409,
+        "provisional_exact_native_references": 256,
+        "golden_synthetic_records": 100,
+        "golden_synthetic_groups": 80
+      }
     }
   },
   "pareto_confirmation": [
@@ -2886,17 +2946,52 @@
       "Nineteen automated unit tests passed across framework, task tools and the standalone package."
     ]
   },
-  "active_session": {
-    "id": "teacher-eight-hour-20261123",
-    "mode": "teacher_review",
-    "progress": ".artifacts/teacher-eight-hour-20261123/progress.json",
-    "report": "deliverables/CurrentState/session-teacher-eight-hour-20261123.html",
-    "evaluation": "experiments/evaluations/teacher-eight-hour-20261123.json",
-    "budget_seconds": 28800,
-    "review_interval_seconds": 900,
-    "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 83
-  },
   "latest_position_balanced_native_comparison": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json",
-  "latest_learned_review_native_comparison": "experiments/evaluations/teacher-eight-hour-20261123-learned-review-nine-source-78.json"
+  "latest_learned_review_native_comparison": "experiments/evaluations/teacher-eight-hour-20261123-learned-review-nine-source-78.json",
+  "best_measured_broad_candidate": "v0.4.49-position-balanced-rc.2",
+  "eight_hour_session_verification": {
+    "training_optimizer_updates": 1388,
+    "training_runs_with_updates": 5,
+    "scanned_training_only_groups": 300000,
+    "current_broad_candidate": "v0.4.49-position-balanced-rc.2",
+    "reference_candidate": "v0.4.44-verified-tool-function-rc.1",
+    "learned_candidate": "v0.4.50-learned-review-rc.1",
+    "matched_native_metrics": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json",
+    "learned_native_metrics": "experiments/evaluations/teacher-eight-hour-20261123-learned-review-nine-source-78.json",
+    "source_snapshot_manifest": "experiments/snapshots/teacher-eight-hour-20261123/manifest.json",
+    "run84_confirmation": {
+      "native_eligible": 48,
+      "native_exact": [
+        14,
+        15
+      ],
+      "native_wrong": [
+        15,
+        16
+      ],
+      "synthetic_eligible": 24,
+      "synthetic_exact": [
+        2,
+        3
+      ],
+      "synthetic_wrong": [
+        6,
+        8
+      ]
+    },
+    "finish_reason": "user_requested",
+    "validation": {
+      "framework_tests_passed": 5,
+      "task_tests_passed": 13,
+      "primary_package_tests_passed": 82,
+      "both_release_inventories_verified": true
+    },
+    "evaluation_cohorts": {
+      "new_dirtyinput_reviewed_articles": 415,
+      "source_evaluation_groups": 409,
+      "provisional_exact_native_references": 256,
+      "golden_synthetic_records": 100,
+      "golden_synthetic_groups": 80
+    }
+  }
 }
