@@ -1,0 +1,34 @@
+{
+  "id": "teacher-hill-20261123-05-language-confirmation",
+  "hypothesis": "Strict agreement increases language coverage on frozen families with fewer false assignments than a broader fallback.",
+  "scope": "frozen_language_confirmation",
+  "config_version": "1",
+  "models": [],
+  "include_consensus": true,
+  "panels": {
+    "supplier_shaped_confirmation": {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-confirmation.jsonl.gz",
+      "sha256": "2b2eb8db7a2147cc2bb75aabc9e22eecf4efd504a7b77ed5bf80454140bc8c3f"
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/breadth-ingestion.json": "ddb8a8c1551060a7b6e028f791561f66db3c6466557d68accb04b7aafc8a6a1c",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/product-classification/tools/catalog_language.py": "0341c6d265e6ae23ef2eafcf83cba62bc65dc79e070c00d376aff23e7a945bd1",
+    "tasks/product-classification/tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f"
+  },
+  "verified_source_locales": {},
+  "run_limit_seconds": 180,
+  "implementations": {
+    "tools/breadth_language.py": "8f95a1ad629d1561252eae01ddb297a419bab3db9986e59b5cc261b6a053c40d",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_language.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-05-language-confirmation.json"
+  ]
+}

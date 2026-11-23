@@ -11,14 +11,14 @@ import subprocess
 import sys
 
 from framework.experiments.runner import now, run
-from framework.methodology.state import ROOT, digest, git, prepare, read_json, write_json
+from framework.methodology.state import ROOT, digest, git, identifier, inventory as file_inventory, prepare, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, chart, render, table
 
 TASK = ROOT / "tasks/ezbaseclassification"
 STATE = TASK / "TASK_STATE.json"
 INDEX = ROOT / "PROJECT_INDEX.json"
-SESSION = "teacher-30m-20261123"
+SESSION = identifier(os.environ.get("EZBASE_TEACHER_SESSION", "teacher-30m-20261123"))
 FOLDER = ROOT / ".artifacts/ezbaseclassification" / SESSION
 ARCHIVE = TASK / f"experiments/evaluations/{SESSION}.json"
 INPUT = TASK / "input/DirtyInputData"
@@ -37,7 +37,8 @@ def render_session(progress):
         ("Status", progress["status"]), ("Current activity", progress["phase"]),
         ("Task definition", state["task_version"]), ("Framework", state["framework_version"]),
         ("Model", progress["model"]["id"]), ("Scheduled end (UTC)", progress["deadline"]),
-        ("Thirty-minute session", "Manual review between runs of up to fifteen minutes"),
+        ("Authorized experimental budget", f"{progress['budget_seconds'] / 60:g} minutes"),
+        ("Cadence", "Manual review between runs of up to fifteen minutes"),
         ("Stable release", state["stable_release"] or "Pending"),
     ])), ("DirtyInput inventory", table(("Archive", "Articles", "Source groups", "Format", "Declared language",
                                         "Fresh identifiers"), [
@@ -109,6 +110,15 @@ def render_session(progress):
         sections.append(("Teacher review", bullets([
             item for review in reviews for item in (review["decision"], review["assessment"], *review["examples"])
         ])))
+    for label, key in (("Source evidence inventory", "breadth_profile"),
+                       ("New datasets", "breadth_datasets"),
+                       ("Measured ingestion", "ingestion_metrics"),
+                       ("Hill-climb measurements", "hill_metrics")):
+        measured = [(entry["id"], key_name, value) for entry in phases
+                    for key_name, value in entry.get(key, {}).items()
+                    if isinstance(value, (int, str, float))]
+        if measured:
+            sections.append((label, table(("Run", "Measure", "Value"), measured)))
     if progress.get("final"):
         sections.append(("Session outcome", bullets(progress["final"]["report"])))
     report = TASK / f"deliverables/CurrentState/session-{SESSION}.html"
@@ -138,7 +148,7 @@ def update_current(**values):
     save(progress)
 
 
-def start():
+def start(budget=1800, refresh=None):
     if PROGRESS.exists():
         raise FileExistsError(PROGRESS)
     initial = prepare(TASK)
@@ -154,6 +164,9 @@ def start():
     for locale, code in {"nl-NL": "NL", "de": "DE", "en": "EN", "fr": "FR"}.items():
         if digest(TASK / "references/raw" / f"{code}.xlsx") != source["sources"][locale]["sha256"]:
             raise ValueError("An official source workbook changed after normalization")
+    refreshed = read_json(refresh) if refresh is not None else source
+    if refreshed["version"] != source["version"] or refreshed["snapshot_sha256"] != source["snapshot_sha256"]:
+        raise ValueError("A new catalog revision needs review before selecting the session snapshot")
 
     sys.path.insert(0, str(RELEASE))
     from runtime.supplier_input import iter_file_products
@@ -185,9 +198,9 @@ def start():
         "source_profile_origin": PROFILE_RECEIPT.relative_to(ROOT).as_posix(),
         "source_profile_origin_sha256": digest(PROFILE_RECEIPT), "source_profile": inventory,
         "input_fingerprints": current, "changes": initial["changes"], "source_articles": total,
-        "synthetic_target": (total + 9) // 10, "catalog": source, "model": reference,
-        "stable_at_start": state["stable_release"], "budget_seconds": 1800, "review_interval_seconds": 900,
-        "started_at": opened.isoformat(), "deadline": (opened + timedelta(minutes=30)).isoformat(),
+        "synthetic_target": (total + 9) // 10, "catalog": source, "catalog_refresh": refreshed, "model": reference,
+        "stable_at_start": state["stable_release"], "budget_seconds": budget, "review_interval_seconds": 900,
+        "started_at": opened.isoformat(), "deadline": (opened + timedelta(seconds=budget)).isoformat(),
         "phase": "Teacher reviewing the freshly verified source inventory", "status": "ready",
         "environment": {"machine": platform.machine(), "cpu_threads": os.cpu_count(), "ram_bytes": int(memory) if memory else None,
                         "platform": platform.platform(), "python": platform.python_version(),
@@ -210,6 +223,10 @@ def launch(config_path):
     if progress["status"] != "ready" or any("review" not in entry for entry in progress["runs"]):
         raise ValueError("Review the preceding run before launching another")
     config = read_json(config_path)
+    for relative, checksum in config.get("implementations", {}).items():
+        implementation = (TASK / relative).resolve()
+        if not implementation.is_relative_to(TASK) or digest(implementation) != checksum:
+            raise ValueError(f"Experiment implementation changed: {relative}")
     deadline = datetime.fromisoformat(progress["deadline"])
     remaining = (deadline - datetime.now(timezone.utc)).total_seconds()
     if remaining < 25:
@@ -219,11 +236,13 @@ def launch(config_path):
     })
     save(progress)
     try:
-        run(TASK, config, SESSION, budget_seconds=1800, run_limit_seconds=min(895, int(remaining)),
+        run(TASK, config, SESSION, budget_seconds=progress["budget_seconds"],
+            run_limit_seconds=min(config.get("run_limit_seconds", 895), 895, int(remaining)),
             wall_deadline=deadline)
     finally:
         progress = read_json(PROGRESS)
-        journal = read_json(TASK / "experiments/runs" / f"{config['id']}.json")
+        path = TASK / "experiments/runs" / f"{config['id']}.json"
+        journal = read_json(path) if path.exists() else {"status": "preflight_failed", "elapsed_seconds": 0}
         progress["runs"].append({**progress.pop("current"), "run_status": journal["status"],
                                  "status": "awaiting_review", "elapsed_seconds": journal["elapsed_seconds"]})
         progress.update(status="awaiting_review", phase="Teacher review checkpoint")
@@ -250,14 +269,15 @@ def finish(path):
     state = read_json(STATE)
     state.pop("active_session")
     state.update(input_fingerprints=progress["input_fingerprints"],
-                 reference_fingerprints={CATALOG.relative_to(TASK / "references").as_posix(): digest(CATALOG)},
-                 experiments=[f"experiments/runs/{item['id']}.json" for item in progress["runs"]],
-                 evaluations=[ARCHIVE.relative_to(TASK).as_posix()],
-                 datasets=final["datasets"], checkpoints=final.get("checkpoints", []),
+                 reference_fingerprints=file_inventory(TASK / "references"),
+                 experiments=[*state["experiments"], *(f"experiments/runs/{item['id']}.json" for item in progress["runs"])],
+                 evaluations=[*state["evaluations"], ARCHIVE.relative_to(TASK).as_posix()],
+                 datasets={**state["datasets"], **final["datasets"]},
+                 checkpoints=[*state["checkpoints"], *final.get("checkpoints", [])],
                  known_problems=final["known_problems"], next_steps=final["next_steps"])
     state["dataset_manifest_fingerprints"] = {
         Path(location).relative_to("datasets").as_posix(): digest(TASK / location)
-        for location in final["datasets"].values() if location.endswith(".manifest.json")
+        for location in state["datasets"].values() if location.endswith(".manifest.json")
     }
     state["sessions"].append({
         "id": SESSION, "started_at": progress["started_at"], "finished_at": progress["finished_at"],
@@ -275,6 +295,6 @@ def finish(path):
 if __name__ == "__main__":
     action = sys.argv[1]
     if action == "start":
-        start()
+        start(int(sys.argv[2]) if len(sys.argv) > 2 else 1800, Path(sys.argv[3]) if len(sys.argv) > 3 else None)
     else:
         {"launch": launch, "review": review, "finish": finish}[action](Path(sys.argv[2]))

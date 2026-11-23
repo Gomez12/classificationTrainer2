@@ -1,0 +1,35 @@
+{
+  "id": "teacher-hill-20261123-01-input-breadth",
+  "hypothesis": "Auditing all 330,000 reserved source groups plus fresh reader probes will expose coverage gaps and useful export shapes for disjoint synthetic datasets.",
+  "scope": "source_and_group_inventory",
+  "config_version": "1",
+  "models": [],
+  "pools": [
+    {
+      "path": "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+      "sha256": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe"
+    },
+    {
+      "path": "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+      "sha256": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4"
+    },
+    {
+      "path": "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json",
+      "sha256": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9"
+    }
+  ],
+  "probe_articles": 1024,
+  "full_export_threshold": 2048,
+  "run_limit_seconds": 380,
+  "implementations": {
+    "tools/breadth_inventory.py": "dd5c88693f5604d525433b3b133b2db552847f29d671963b8371cee238104d58",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_inventory.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-01-input-breadth.json"
+  ]
+}

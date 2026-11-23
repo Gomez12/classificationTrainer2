@@ -1,0 +1,61 @@
+{
+  "id": "teacher-hill-20261123-14-expand-training",
+  "hypothesis": "A family-first, 50,000-record long-evidence supplement increases training diversity across the full existing curriculum while preserving split integrity.",
+  "scope": "training_only_physical_input_expansion",
+  "run_limit_seconds": 670,
+  "config_version": "1",
+  "models": [],
+  "source_manifest": "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-curriculum-v2.manifest.json",
+  "target": 50000,
+  "seed": 46131,
+  "original_normalized": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-train.jsonl.gz",
+    "sha256": "e1e7359a80495b95f626cab5ad36fe83763afddd99dc22ab26d2e020309fa965",
+    "records": 312968
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-curriculum-v2.manifest.json": "316dc3a01d2902b3a0f87e98890c1bdf811f4e27c4c717f71342f4da3ca51701",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json": "47ca667fd8fdbf3d34ad952aa4e2e485a9b3996a4271d563c60341f290fb9fa5",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json": "66ab2dddac9fb793023e20ae50217b5b357d93e38bbe33fa58a7a33963550446",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/breadth-ingestion.json": "ddb8a8c1551060a7b6e028f791561f66db3c6466557d68accb04b7aafc8a6a1c",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-12-long-evidence.json": "845fa6a19a3c5586ba28f0e838ded6a6c628b733937373a811ecb098302855ed",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-13-real-export-sweep.json": "8de27d28678544e96da18078cf68d86d7cc2ef1887cdc24a6dca101f9a138501",
+    "tasks/product-classification/tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-train.jsonl.gz": "e1e7359a80495b95f626cab5ad36fe83763afddd99dc22ab26d2e020309fa965"
+  },
+  "implementations": {
+    "tools/hill_train_augment.py": "24910e307fef95811e4e8f0798cc7ebf829dccf3a08c8b2d9c30df6d9b48a34f",
+    "tools/hill_input_evidence.py": "7b3f385e4752f0a9d7b3eb56145946cdab3e248537f6ab6dfb0df7a15348387d",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_train_augment.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-14-expand-training.json"
+  ],
+  "session_id": "teacher-hill-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T11:47:10.066212+00:00",
+  "status": "completed",
+  "elapsed_seconds": 37.674,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T12:43:50.362333+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T11:47:47.773644+00:00"
+}

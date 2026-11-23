@@ -1,0 +1,57 @@
+{
+  "id": "teacher-hill-20261123-11-mlx-parity",
+  "hypothesis": "The isolated LFM3 MLX path can increase throughput while preserving constrained product decisions on the full 200-case comparison.",
+  "scope": "matched_metal_backend_qualification",
+  "run_limit_seconds": 560,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+    "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.jsonl",
+    "sha256": "d828a73853367f95370ef6a14c03784193445b13673d3ad8e776362285f37a67"
+  },
+  "threshold": 1.0,
+  "dtype": "float16",
+  "batch_size": 8,
+  "single_comparison_batches": 3,
+  "mlx_environment": ".artifacts/ezbaseclassification/teacher-hill-20261123/mlx-preparation/env",
+  "mlx_versions": {
+    "mlx": "0.32.4",
+    "mlx-metal": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "upstream_port": ".artifacts/ezbaseclassification/teacher-hill-20261123/mlx-preparation/lfm3-upstream.json",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/ezbaseclassification/experiments/configs/teacher-hill-20261123-mlx-environment.json": "117f9edf62fdc13e9e3868fa5a5a1f340a026d347b72dcbe11d668475d0d8856",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/mlx-preparation/lfm3-upstream.json": "5d767fb0bd7886997d2d2f65d606fbd81283f7f6aadf07a1fd7ddde9cda74353",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.json": "76617b38e22887b6efeb25b733c412edcecfdc3dac2f86c605ae9514771e161e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-10-fitted-development.json": "557dcba2fb5370c9500890dc3cab4c90edf1c2987d6fa9937f7811d798e69abe",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.jsonl": "d828a73853367f95370ef6a14c03784193445b13673d3ad8e776362285f37a67"
+  },
+  "implementations": {
+    "tools/hill_mlx.py": "c96639e2e35172cce1e1527e95dfc86a54c2bac7846f4a69fea89c08d718b84d",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/hill_evaluate.py": "778b1bd64876a255f047640c1110a9e3297c0585176000fc8375017c252195db",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_mlx.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-11-mlx-parity.json"
+  ]
+}

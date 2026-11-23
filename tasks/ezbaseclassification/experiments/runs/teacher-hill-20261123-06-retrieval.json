@@ -1,0 +1,52 @@
+{
+  "id": "teacher-hill-20261123-06-retrieval",
+  "hypothesis": "Emphasizing the sold-item field and downweighting supplier context improves exact candidate recall on the full source-shaped development set.",
+  "scope": "paired_source_field_retrieval",
+  "models": [],
+  "config_version": "1",
+  "run_limit_seconds": 440,
+  "panels": {
+    "golden_development": {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+      "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+      "records": 25000
+    },
+    "dirtyinput": {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/dirty-development-25000.jsonl.gz",
+      "sha256": "17e460ead4d3ca9f57edcadc026e80f12c64b3eb7806da39ceb097a5604a53ff",
+      "records": 25000
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/breadth-ingestion.json": "ddb8a8c1551060a7b6e028f791561f66db3c6466557d68accb04b7aafc8a6a1c",
+    "tasks/ezbaseclassification/datasets/checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/breadth-language.json": "5f65c782a0c94c45e39a3b0397a202bd3b6dde5a5bd4cb662abe72784175384c"
+  },
+  "implementations": {
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/retrieval_scale_trial.py": "921afb5af823a17ce2ceb133b8019b356b42f8706ac03736c59e76c63d339be5",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_retrieval.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-06-retrieval.json"
+  ],
+  "session_id": "teacher-hill-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T10:56:11.929309+00:00",
+  "status": "completed",
+  "elapsed_seconds": 67.823,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T12:43:50.362333+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T10:57:19.758704+00:00"
+}

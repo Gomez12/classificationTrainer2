@@ -1,0 +1,36 @@
+{
+  "id": "teacher-hill-20261123-13-real-export-sweep",
+  "hypothesis": "The broader evidence policy preserves actual article coordinates and product identities throughout all seven medium and small exports.",
+  "scope": "full_paired_raw_source_normalization",
+  "run_limit_seconds": 875,
+  "config_version": "1",
+  "models": [],
+  "sources": [
+    "wd40.xml",
+    "247jeans.xlsx",
+    "Bär.txt",
+    "asf-fischer.xml",
+    "mascot.xml",
+    "Makita.xml",
+    "Dump-English-webshopxml3.1.xml.zip"
+  ],
+  "expected_articles": 267521,
+  "compare_evidence": true,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/breadth-inventory.json": "3de7b7561d61e0d00c1615ba9a9410833e18674dc5ad0553f934d2a97ce97eba",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-12-long-evidence.json": "845fa6a19a3c5586ba28f0e838ded6a6c628b733937373a811ecb098302855ed"
+  },
+  "implementations": {
+    "tools/hill_source_audit.py": "1529b0e025e8f598a716e581423db08538faa922388a9a8753ff4087a13be4b3",
+    "tools/hill_input_evidence.py": "7b3f385e4752f0a9d7b3eb56145946cdab3e248537f6ab6dfb0df7a15348387d",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_source_audit.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-13-real-export-sweep.json"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "teacher-hill-20261123-04-language",
+  "hypothesis": "Unique catalog phrases in sold-item fields recover additional table languages with limited false tagging on real exports.",
+  "models": [],
+  "scope": "input_language_quality",
+  "config_version": "1",
+  "panels": {
+    "supplier_shaped_development": {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+      "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+    },
+    "masked_declared_native": {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/dirty-development-25000.jsonl.gz",
+      "sha256": "17e460ead4d3ca9f57edcadc026e80f12c64b3eb7806da39ceb097a5604a53ff"
+    },
+    "native_operational": {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/dirty-development-25000.jsonl.gz",
+      "sha256": "17e460ead4d3ca9f57edcadc026e80f12c64b3eb7806da39ceb097a5604a53ff"
+    }
+  },
+  "inputs": {
+    "tasks/product-classification/tools/catalog_language.py": "0341c6d265e6ae23ef2eafcf83cba62bc65dc79e070c00d376aff23e7a945bd1",
+    "tasks/product-classification/tools/product_names.py": "a8f11907ec98afe1911791fe62fb3e9ac89df2d8fa3537f35db4a2cdf65a370f",
+    "tasks/ezbaseclassification/datasets/checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "verified_source_locales": {
+    "Dump-English-webshopxml3.1.xml.zip": "en",
+    "dump-french-webshopxml.xml.zip": "fr"
+  },
+  "run_limit_seconds": 380,
+  "implementations": {
+    "tools/breadth_language.py": "36cdf36d9896c31739aabfef2817c4409c9b4b3a4c9fb97dc00f7b007302095d",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/breadth_language.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-04-language.json"
+  ],
+  "session_id": "teacher-hill-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T10:53:33.724691+00:00",
+  "status": "completed",
+  "elapsed_seconds": 11.159,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T12:43:50.362333+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T10:53:44.892383+00:00"
+}

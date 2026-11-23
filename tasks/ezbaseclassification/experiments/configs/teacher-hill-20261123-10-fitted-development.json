@@ -1,0 +1,57 @@
+{
+  "id": "teacher-hill-20261123-10-fitted-development",
+  "hypothesis": "The fitted checkpoint increases correct selection of supported items on the exact same 200 prompts without sacrificing appropriate review.",
+  "scope": "paired_fitted_source_shaped_development",
+  "run_limit_seconds": 875,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+    "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.jsonl",
+    "sha256": "d828a73853367f95370ef6a14c03784193445b13673d3ad8e776362285f37a67"
+  },
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-09-fit-step-0216",
+    "steps": 216,
+    "examples": 216,
+    "files": {
+      "adapter_model.safetensors": "86cc8af80f4a658978154eba4446637bd95a0d4def6115478211de552705aece",
+      "training.json": "73db3aaeea0404182b61b39bfd65eecb1a4a8cba59fb968d8db82ac0a0c20f54",
+      "optimizer.pt": "5b8daf80eb06ab597bdd539f7abc6daa975f0b6f9df4325790b46ad26680b90c",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "panel_label": "Source-shaped Golden Synthetic development · checkpoint 216",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.json": "76617b38e22887b6efeb25b733c412edcecfdc3dac2f86c605ae9514771e161e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-09-fit.json": "b75230dc231b33580596a5e887dd4e2743b00600c7a4c040c73dcc68da473980",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-model-baseline.jsonl": "d828a73853367f95370ef6a14c03784193445b13673d3ad8e776362285f37a67"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "778b1bd64876a255f047640c1110a9e3297c0585176000fc8375017c252195db",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-10-fitted-development.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "teacher-hill-20261123-07-model-baseline",
+  "hypothesis": "An exact-prompt, warm, padded-forward parity check can unlock a wider LFM3 baseline across distinct product families without changing decisions.",
+  "scope": "source_shaped_semantic_baseline",
+  "models": [
+    "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871"
+  ],
+  "config_version": "1",
+  "run_limit_seconds": 865,
+  "target_families": 200,
+  "seed": 40613,
+  "batch_width": 4,
+  "comparison_batches": 4,
+  "threshold": 1.0,
+  "retrieval_policy": "first_four_preserved",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+    "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-retrieval-golden_development.jsonl.gz",
+    "sha256": "c8378421a377f4f49dd264f7e98cf40b915450898c7b695facd31c0ca0ec2103"
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/hill-retrieval-golden_development.jsonl.gz": "c8378421a377f4f49dd264f7e98cf40b915450898c7b695facd31c0ca0ec2103",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690"
+  },
+  "implementations": {
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/retrieval_batch_trial.py": "c8d1a72e2926748bbddeff8bdbb66ba9283a1eb151ed70d655f6cb4dc4167899",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_model.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-07-model-baseline.json"
+  ]
+}
