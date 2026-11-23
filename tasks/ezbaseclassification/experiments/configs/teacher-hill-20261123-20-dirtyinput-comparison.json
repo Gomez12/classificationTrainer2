@@ -1,0 +1,66 @@
+{
+  "id": "teacher-hill-20261123-20-dirtyinput-comparison",
+  "hypothesis": "The same adapted LFM3 generalizes beyond constructed captions to heterogeneous supplier records with provisional independent Teacher references.",
+  "scope": "provisional_native_transfer_same_model_and_fixed_menu",
+  "run_limit_seconds": 870,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+    "records": 1196,
+    "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-menus.jsonl.gz",
+    "records": 1196,
+    "sha256": "001d72b9c82f77f79c73b7b8a43c2f1988ca8bd1ba15b2380bb3e3ec27e0ff82",
+    "payload_sha256": "ba832b9352ae79ce9ca868034e556baa3f08179c115948f0c1cf8d64db43ded2"
+  },
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "retrieval_policy": "first_four_preserved",
+  "target_records": 1196,
+  "seed": 49233,
+  "panel_label": "DirtyInput provisional supplier comparison · base versus 696",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels.json": "da6bbc3b09a6407c4ce3309ebfcbd6007ca579e3895848dfbfca65e928a2c645",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-19-protected-confirmation.json": "dc3b9a245a2ca4e5b12f3d15d70659a6b23b90c3d26b728048673f81c0c49454",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit.json": "bf89c84639ab453b72a0548ff89e93df5919ff8e7abb2328bd9d7a45f3deb3ea",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-menus.jsonl.gz": "001d72b9c82f77f79c73b7b8a43c2f1988ca8bd1ba15b2380bb3e3ec27e0ff82"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "e1c4bea7045bb4bfd1b4b1a0fbbae550afb72fbf33d5f739b655667bae22ddd2",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-20-dirtyinput-comparison.json"
+  ]
+}

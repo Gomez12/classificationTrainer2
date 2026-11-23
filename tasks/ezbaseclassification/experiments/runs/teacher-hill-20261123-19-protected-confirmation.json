@@ -1,0 +1,76 @@
+{
+  "id": "teacher-hill-20261123-19-protected-confirmation",
+  "hypothesis": "The 696-update model improves unseen family classification and appropriate review on the protected multilingual source-shaped panel at the fixed decision threshold.",
+  "scope": "protected_golden_synthetic_matched_semantic_confirmation",
+  "run_limit_seconds": 895,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-confirmation.jsonl.gz",
+    "sha256": "2b2eb8db7a2147cc2bb75aabc9e22eecf4efd504a7b77ed5bf80454140bc8c3f",
+    "records": 5000
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-golden-menus.jsonl.gz",
+    "records": 5000,
+    "sha256": "29f7fde2f526ce2e169c1373b5d000e972833a2841cbf5b4800ceb14498acdf3",
+    "payload_sha256": "c4c27977a9185fe41223184dc26fa91f4f53e4c808d6e5b30cc075faa9dd3455"
+  },
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "retrieval_policy": "first_four_preserved",
+  "target_records": 5000,
+  "seed": 48191,
+  "panel_label": "Protected source-shaped Golden Synthetic confirmation · base versus 696",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels.json": "da6bbc3b09a6407c4ce3309ebfcbd6007ca579e3895848dfbfca65e928a2c645",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit.json": "bf89c84639ab453b72a0548ff89e93df5919ff8e7abb2328bd9d7a45f3deb3ea",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-confirmation.jsonl.gz": "2b2eb8db7a2147cc2bb75aabc9e22eecf4efd504a7b77ed5bf80454140bc8c3f",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-golden-menus.jsonl.gz": "29f7fde2f526ce2e169c1373b5d000e972833a2841cbf5b4800ceb14498acdf3"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "d4296692d550e2e44654daeb4a84e1e9c3b68f31baf269a4a432f5f5c2781790",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-19-protected-confirmation.json"
+  ],
+  "session_id": "teacher-hill-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T12:09:33.869348+00:00",
+  "status": "completed",
+  "elapsed_seconds": 872.769,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T12:43:50.362333+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T12:24:47.341655+00:00"
+}

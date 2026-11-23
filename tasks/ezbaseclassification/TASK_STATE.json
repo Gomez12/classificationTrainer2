@@ -10,13 +10,40 @@
     "experiments/runs/teacher-30m-20261123-01-baseline.json",
     "experiments/runs/teacher-30m-20261123-02-fit.json",
     "experiments/runs/teacher-30m-20261123-03-scale-retrieval.json",
-    "experiments/runs/teacher-30m-20261123-04-batch-pilot.json"
+    "experiments/runs/teacher-30m-20261123-04-batch-pilot.json",
+    "experiments/runs/teacher-hill-20261123-01-input-breadth.json",
+    "experiments/runs/teacher-hill-20261123-02-datasets.json",
+    "experiments/runs/teacher-hill-20261123-03-ingestion.json",
+    "experiments/runs/teacher-hill-20261123-04-language.json",
+    "experiments/runs/teacher-hill-20261123-05-language-confirmation.json",
+    "experiments/runs/teacher-hill-20261123-06-retrieval.json",
+    "experiments/runs/teacher-hill-20261123-07-model-baseline.json",
+    "experiments/runs/teacher-hill-20261123-08-model-baseline.json",
+    "experiments/runs/teacher-hill-20261123-09-fit.json",
+    "experiments/runs/teacher-hill-20261123-10-fitted-development.json",
+    "experiments/runs/teacher-hill-20261123-11-mlx-parity.json",
+    "experiments/runs/teacher-hill-20261123-12-long-evidence.json",
+    "experiments/runs/teacher-hill-20261123-13-real-export-sweep.json",
+    "experiments/runs/teacher-hill-20261123-14-expand-training.json",
+    "experiments/runs/teacher-hill-20261123-15-continue-fit.json",
+    "experiments/runs/teacher-hill-20261123-16-compare-checkpoints.json",
+    "experiments/runs/teacher-hill-20261123-17-freeze-panels.json",
+    "experiments/runs/teacher-hill-20261123-18-freeze-panels.json",
+    "experiments/runs/teacher-hill-20261123-19-protected-confirmation.json",
+    "experiments/runs/teacher-hill-20261123-20-dirtyinput-comparison.json",
+    "experiments/runs/teacher-hill-20261123-21-native-retrieval.json",
+    "experiments/runs/teacher-hill-20261123-22-menu-width.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
     "golden_synthetic": "datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json",
     "catalog_development_25000": "datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
-    "dirtyinput_development_25000": "datasets/checkdata/dirty-development-25000.manifest.json"
+    "dirtyinput_development_25000": "datasets/checkdata/dirty-development-25000.manifest.json",
+    "source_shaped_curriculum_v2": "datasets/syntheticdata/source-shaped-curriculum-v2.manifest.json",
+    "source_shaped_long_evidence_curriculum_v1": "datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json",
+    "source_shaped_golden_development_v2": "datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json",
+    "source_shaped_golden_confirmation_v2": "datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json",
+    "teacher_provisional_dirty_v1": "datasets/checkdata/teacher-provisional-dirty-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -29,23 +56,49 @@
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
       }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-09-fit-step-0216",
+      "steps": 216,
+      "examples": 216,
+      "files": {
+        "adapter_model.safetensors": "86cc8af80f4a658978154eba4446637bd95a0d4def6115478211de552705aece",
+        "training.json": "73db3aaeea0404182b61b39bfd65eecb1a4a8cba59fb968d8db82ac0a0c20f54",
+        "optimizer.pt": "5b8daf80eb06ab597bdd539f7abc6daa975f0b6f9df4325790b46ad26680b90c",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+      "steps": 696,
+      "examples": 696,
+      "files": {
+        "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+        "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+        "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
     }
   ],
   "evaluations": [
-    "experiments/evaluations/teacher-30m-20261123.json"
+    "experiments/evaluations/teacher-30m-20261123.json",
+    "experiments/evaluations/teacher-hill-20261123.json"
   ],
   "known_problems": [
-    "Candidate recall at eight is distinct from model classification accuracy.",
-    "The real DirtyInput pool contains unreviewed outcomes. Calibrated numeric confidence remains unverified.",
-    "The pilot checkpoint has only a partial small confirmation result. The newer catalog-caption evaluation families and equivalent captions must be excluded before drawing any further training examples.",
-    "Private source exports, scaled datasets, diagnostic traces and checkpoints use checksum-pinned local artifact paths."
+    "Native label confidence and release-level classification quality remain provisional.",
+    "The adapted model issues unsupported classifications on supplier inputs where the correct catalog option was omitted.",
+    "The protected confirmation has 5,000 frozen menus and 491 completed paired model predictions.",
+    "Workbook choices remain weaker than other formats, and the two largest archives have pending complete paired reader verification.",
+    "The measured wide shortlist increases candidate coverage; its accuracy and runtime cost with the small model are pending."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Profile alternative batching settings on the same prompts and verify parity before starting the 25,000-record incremental model evaluation.",
-    "Apply a family and multilingual caption overlap filter before future training using the retained 312,968-record corpus.",
-    "Build a sufficiently broad independently reviewed reference partition over the 25,000 real groups. Keep the 5,000 reserved native groups separate.",
-    "Validate confidence and confirm class accuracy on held-out examples before proposing a release."
+    "Compare ten- and twelve-option menus with fixed model weights on independently scoped supplier labels, including missing-menu controls.",
+    "Generate training-only negatives for unsupported candidate menus using the noisier supplier shape profiles.",
+    "Evaluate multilingual menu descriptions for tabular inputs whose input language is unknown.",
+    "Finish complete paired normalization on the two largest existing archives and record per-source ingestion outcomes."
   ],
   "sessions": [
     {
@@ -55,6 +108,15 @@
       "evaluation": "experiments/evaluations/teacher-30m-20261123.json",
       "report": "deliverables/CurrentState/session-teacher-30m-20261123.html",
       "experimental_seconds": 1710.231,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-hill-20261123",
+      "started_at": "2026-11-23T10:43:50.362333+00:00",
+      "finished_at": "2026-11-23T12:42:56.303828+00:00",
+      "evaluation": "experiments/evaluations/teacher-hill-20261123.json",
+      "report": "deliverables/CurrentState/session-teacher-hill-20261123.html",
+      "experimental_seconds": 5738.114,
       "status": "completed"
     }
   ],
@@ -81,7 +143,12 @@
     "syntheticdata/catalog-curriculum-v1.manifest.json": "d68448c1f35eb27e07d2c24dbf6eb6056691a84d360be0a9ec0c90bc9be179e6",
     "checkdata/goldensynthetic/teacher-breadth-v1.manifest.json": "fe44e7f25156d36470c98e7ec762b580052ad4b9791d384034b7c388f1b18f7f",
     "checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
-    "checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44"
+    "checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44",
+    "syntheticdata/source-shaped-curriculum-v2.manifest.json": "316dc3a01d2902b3a0f87e98890c1bdf811f4e27c4c717f71342f4da3ca51701",
+    "syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json": "52f94dae9c14d51c2d8fb31147b3a2ce0ae6273c1d1c28ab0cec5720715b05ed",
+    "checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json": "47ca667fd8fdbf3d34ad952aa4e2e485a9b3996a4271d563c60341f290fb9fa5",
+    "checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json": "66ab2dddac9fb793023e20ae50217b5b357d93e38bbe33fa58a7a33963550446",
+    "checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc"
   },
   "task_history": [
     {

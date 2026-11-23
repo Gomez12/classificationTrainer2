@@ -1,0 +1,58 @@
+{
+  "id": "teacher-hill-20261123-16-compare-checkpoints",
+  "hypothesis": "The expanded curriculum checkpoint outperforms the first adapter on matched held development cases, including tabular and long-context family shapes.",
+  "scope": "paired_development_checkpoint_hill_climb",
+  "run_limit_seconds": 680,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+    "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-10-fitted-development.jsonl",
+    "sha256": "da6052a8e549556aba3b92832850d111558e60754422efd7abcaa06961bee2be"
+  },
+  "baseline_arm": "fitted",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "panel_label": "Golden Synthetic development · checkpoint 216 versus checkpoint 696",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-10-fitted-development.json": "557dcba2fb5370c9500890dc3cab4c90edf1c2987d6fa9937f7811d798e69abe",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit.json": "bf89c84639ab453b72a0548ff89e93df5919ff8e7abb2328bd9d7a45f3deb3ea",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-10-fitted-development.jsonl": "da6052a8e549556aba3b92832850d111558e60754422efd7abcaa06961bee2be"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "d4296692d550e2e44654daeb4a84e1e9c3b68f31baf269a4a432f5f5c2781790",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/teacher.py": "bb130e43657424942370603943739d7e4c4e108826b803e573200e11e2341429"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-hill-20261123-16-compare-checkpoints.json"
+  ]
+}

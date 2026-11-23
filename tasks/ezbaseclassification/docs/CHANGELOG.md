@@ -2,6 +2,13 @@
 
 ## Task definition 1.1.0
 
+- Expanded the source-shaped curriculum to 362,968 verified training records. Froze 25,000 development and 5,000 confirmation records with disjoint catalog families.
+- Compared evidence retention on 25,000 physical stress variants and checked the complete 267,521 articles from seven DirtyInput exports for count and identity consistency.
+- Measured unadapted LFM3 and the 216-update adapter on 200 independent families. Exact outcomes increased from 42 to 105 on 166 eligible cases, and wrong issued outcomes increased from 11 to 15.
+- Resumed the adapter and optimizer for 480 additional independent families. On protected Golden Synthetic confirmation, the 696-update model scored 362 of 422 eligible cases versus 74 for the base model and correctly reviewed all 69 controls.
+- Registered 1,196 provisional supplier references across nine input exports, with explicit catalog-family exposure and label uncertainty exclusions.
+- Measured 276 matched DirtyInput products. Exact outcomes increased from 29 to 77 on 231 provisional exact references, and wrong issued outcomes increased from 52 to 110.
+- Increased observed native candidate coverage from 596 to 665 of 1,106 eligible references with a twelve-option union that retained the original eight entries.
 - Committed the updated task specification before the first Teacher session.
 - Verified nine DirtyInput archives representing 3,129,680 articles and refreshed the four EZ-base workbooks.
 - Generated 312,968 catalog-grounded training records and froze 50 independently authored Golden Synthetic fixtures.
