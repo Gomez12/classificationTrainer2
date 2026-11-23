@@ -378,7 +378,8 @@
     "dirtyinput-decision-evidence-v1-confirmation": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json",
     "reviewed_natural_choice_mix_v1": "datasets/naturaldata/reviewed-dirtyinput-choice-v1.manifest.json",
     "independent_dirtyinput_v2_development": "datasets/checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-development.manifest.json",
-    "independent_dirtyinput_v2_confirmation": "datasets/checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json"
+    "independent_dirtyinput_v2_confirmation": "datasets/checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json",
+    "paired_assistant_choice_v1": "datasets/naturaldata/paired-assistant-choice-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -452,7 +453,9 @@
     "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json",
     "experiments/artifacts/eight-hour-role-shortlist-v1-step-354/manifest.json",
     "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-354/manifest.json",
-    "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-356/manifest.json"
+    "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-356/manifest.json",
+    "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-090/manifest.json",
+    "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -903,7 +906,8 @@
     "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json": "7a1787dd1d27de529df4900bf46a4cc5d6edf63cd8cf04405bb0433a2481aaa2",
     "naturaldata/reviewed-dirtyinput-choice-v1.manifest.json": "50694c66f3b09699aedf2bd173debd2c2e5d108d6edb9b8b0b3faa9fb419eb26",
     "checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-development.manifest.json": "1b4c54a7c840f8286d0cfb609199cff80536d671900be4876e22c15e247dda4f",
-    "checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json": "23fa8f144825a942408e2e824a57d44fb7a6144e3facb2f4f563cd60c4402017"
+    "checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json": "23fa8f144825a942408e2e824a57d44fb7a6144e3facb2f4f563cd60c4402017",
+    "naturaldata/paired-assistant-choice-v1.manifest.json": "91b0156cb078170c3a1abd58777f3360e09c0c46cfc4f06c9d461057b29505b8"
   },
   "task_history": [],
   "session_summary": {
@@ -2658,27 +2662,15 @@
     }
   },
   "latest_training": {
-    "run": "teacher-eight-hour-20261123-14",
-    "session": "teacher-eight-hour-20261123",
-    "objective": "candidate_choice",
-    "steps": 279,
-    "cumulative_optimizer_updates_across_objectives": 672,
-    "status": "partial",
+    "steps": 180,
+    "status": "experimental_checkpoint",
     "device": "mps",
-    "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
-    "progress": "experiments/artifacts/eight-hour-paired-review-v1-step-279/training-progress.json",
-    "outcome": "Matched review continuation. Native exact went from 18 to 11 of 62 and wrong outputs from 26 to 18. Golden Synthetic exact moved from four to zero of 24.",
+    "dataset_sha256": "b1f8fc30c5053896206ed32c2ae64a61b5c3dde6576515d54bf9b7e0948104cf",
+    "progress": "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/progress.json",
+    "outcome": "Matched evaluation of the 90- and 180-update checkpoints is in progress.",
     "checkpoints": [
-      {
-        "manifest": "experiments/artifacts/eight-hour-paired-review-v1-step-138/manifest.json",
-        "sha256": "dcf250d54108fd7f6fc86b45c0d27e1169f7ca3abeb3f3c4fe8884f8bd9567d8",
-        "steps": 138
-      },
-      {
-        "manifest": "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json",
-        "sha256": "9651f7c0efa36bf8b9fcb5742ba820f923415e94dfa009fdd8a469bafc89412f",
-        "steps": 279
-      }
+      "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-090/manifest.json",
+      "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/manifest.json"
     ]
   },
   "fabric_qualifier_experiment": {
@@ -2878,7 +2870,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 61
+    "reviewed_runs": 64
   },
   "latest_position_balanced_native_comparison": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json"
 }

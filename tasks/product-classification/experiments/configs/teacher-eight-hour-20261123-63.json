@@ -1,0 +1,63 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-63",
+  "round": 63,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "sample_seed": 202611230462,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "worker": "paired_choice_fit_trial.py",
+  "max_run_seconds": 890,
+  "hypothesis": "Supervised comparisons of both answer positions can improve the LFM3 distinction between supplied article roles and justified review, compared with the unadapted scorer with the same prompt.",
+  "challenger": {
+    "id": "paired-assistant-prefix-lora-v1",
+    "changes": "LoRA on LFM3 attention layer 22, two orders per group, same ABX continuations and no runtime or retrieval change."
+  },
+  "paired_fit": {
+    "curriculum_round": 62,
+    "curriculum_sha256": "b1f8fc30c5053896206ed32c2ae64a61b5c3dde6576515d54bf9b7e0948104cf",
+    "candidate": {
+      "release_id": "v0.4.49-position-balanced-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+      "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+      "files": 102
+    },
+    "training": {
+      "steps": 600,
+      "seed": 202611230463,
+      "review_every": 7,
+      "native_every": 4,
+      "learning_rate": 0.0002,
+      "rank": 8,
+      "attention_layers": [
+        22
+      ],
+      "checkpoint_every": 45
+    },
+    "maximum_segment_updates": 180
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "b3c7e9b3857879c5c9ec1fb6bfc3ba42593a1431a2be37910f380c121a6fb910",
+    "tools/paired_choice_fit_trial.py": "9aa7d4e35e93eb90e4cb1d287ce9bfb8ea3e9f405f1b5d5d71a88dd4c0ebe4e2",
+    "tools/choice_fit_state.py": "cbe7f7e60efa2c46c549a5236ac3a17b74357c018df667da19af2461840f0cef",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/train.py": "49e73d5d14a0c88ace46567ea95f1390002bb3abfb38fd6b90a019e9a00b7a3a",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  }
+}

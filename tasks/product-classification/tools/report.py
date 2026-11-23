@@ -92,6 +92,11 @@ def training_inventory(state):
         rows.append(("Reviewed DirtyInput mixed choice training", reviewed["records"],
                      f"{reviewed['natural_records']:,} independently reviewed source groups · "
                      f"{reviewed['synthetic_records']:,} synthetic groups · training split"))
+    if paired := dataset_manifest(state, "paired_assistant_choice_v1"):
+        counts = paired["counts"]
+        rows.append(("A/B/X product comparison training", paired["records"],
+                     f"{counts['native']:,} reviewed DirtyInput groups · {counts['synthetic']:,} synthetic groups · "
+                     f"{counts['review']:,} review targets · {paired['branches']} catalog branches"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],
@@ -128,6 +133,8 @@ def training_inventory(state):
         ("explicit-catalog-scope-query-v1-train", "Catalog scope query articles", "Training split"),
         ("source-evidence-boundaries-v1-development", "Delivered-item evidence", "Golden Synthetic development split"),
         ("source-evidence-boundaries-v1-confirmation", "Delivered-item evidence", "Golden Synthetic frozen confirmation split"),
+        ("independent_dirtyinput_v2_development", "Independent product evidence v2", "Golden Synthetic development split"),
+        ("independent_dirtyinput_v2_confirmation", "Independent product evidence v2", "Golden Synthetic frozen confirmation split"),
     ):
         added = dataset_manifest(state, key)
         if added:

@@ -1,0 +1,72 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-62",
+  "round": 62,
+  "python_hash_seed": 0,
+  "worker": "paired_choice_curriculum_trial.py",
+  "max_run_seconds": 870,
+  "sample_seed": 202611230462,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "use_bundle_model": true,
+  "hypothesis": "A substantial set of protected-group-disjoint, catalog-validated two-choice training records can support an adapted comparator in the same runtime answer form.",
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "challenger": {
+    "id": "paired-assistant-prefix-curriculum",
+    "changes": "Use a suitable exact candidate and a likely alternative, or explicit insufficient evidence, without using reserved evaluation records."
+  },
+  "paired_curriculum": {
+    "source": {
+      "path": "datasets/naturaldata/reviewed-dirtyinput-choice-v1.manifest.json",
+      "sha256": "50694c66f3b09699aedf2bd173debd2c2e5d108d6edb9b8b0b3faa9fb419eb26"
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "c5429f46af013b0e54066534fbad2c4a4a0e9347c435a5d71221345174eda94d",
+    "tools/paired_choice_curriculum_trial.py": "938ab89bba1de681d62279696bc23853cc5c8df374868724f620597d4414c65b",
+    "tools/source_shaped_curriculum_trial.py": "3f5f77feede861aec37985a25216b9434cb4762efcad52e896d27199fa844114",
+    "tools/shortlisted_training_trial.py": "09447ed4861259b9fb2fc6342ad5c50fad52745ceffd28388e70575bcf61c55d",
+    "tools/reviewed_training_mix.py": "52deace4edab3eedc415bbc3577452c3de0bb4241f1dbeced3c5388ab99a4ce4",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/paired_choice_curriculum_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-62.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1604892.261316958"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 870,
+  "started_at": "2026-11-23T04:41:04.239910+00:00",
+  "status": "completed",
+  "elapsed_seconds": 156.894,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T04:55:34.226876+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T04:43:41.168522+00:00"
+}
