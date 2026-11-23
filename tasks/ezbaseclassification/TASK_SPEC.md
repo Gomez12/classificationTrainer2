@@ -14,7 +14,7 @@ The Teacher must persist this specification as the active task's `TASK_SPEC.md`.
 
 **Task ID:** `ezbaseclassification`  
 **Task name:** ezbaseclassification  
-**Task version:** `1.0.0`  
+**Task version:** `1.1.0`  
 **Initial target classification:** EZ-base  
 **Initial target language:** `nl-NL`
 

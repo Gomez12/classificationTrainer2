@@ -1,0 +1,52 @@
+{
+  "id": "teacher-30m-20261123-04-batch-pilot",
+  "hypothesis": "Right-padded batches can preserve sequential LFM3 decisions while reducing model time per development case.",
+  "scope": "model_inference_throughput_pilot",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "config_version": "1",
+  "seed": 20261124,
+  "per_language": 3,
+  "threshold": 1.0,
+  "retrieval_policy": "leaf_and_parent_tokens",
+  "panel": "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
+  "retrieval": ".artifacts/ezbaseclassification/teacher-30m-20261123/scale-retrieval-result.json",
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
+    ".artifacts/ezbaseclassification/teacher-30m-20261123/scale-retrieval-result.json": "a37555d15557204e413c6c533ca6624d937395028563c5a3c98e1d208c7c1f60",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690"
+  },
+  "implementations": {
+    "tools/retrieval_batch_trial.py": "c8d1a72e2926748bbddeff8bdbb66ba9283a1eb151ed70d655f6cb4dc4167899",
+    "tools/retrieval_scale_trial.py": "921afb5af823a17ce2ceb133b8019b356b42f8706ac03736c59e76c63d339be5",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/teacher.py": "128b0e63ecc6aec916c6688d22a0ffc237ccf481e8c34e5e1ca34607a9d9a7c9"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/retrieval_batch_trial.py",
+    "--config",
+    "experiments/configs/teacher-30m-20261123-04-batch-pilot.json"
+  ],
+  "session_id": "teacher-30m-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 153,
+  "started_at": "2026-11-23T08:28:16.236713+00:00",
+  "status": "completed",
+  "elapsed_seconds": 129.802,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T08:30:49.955558+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T08:30:26.046584+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "teacher-30m-20261123-03-scale-retrieval",
+  "hypothesis": "Adding parent tokens to an exact-token index improves eight-choice catalog recall on the full development scope.",
+  "scope": "candidate_retrieval_only",
+  "config_version": "1",
+  "models": [],
+  "panels": {
+    "catalog_synthetic": "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
+    "dirtyinput": "tasks/ezbaseclassification/datasets/checkdata/dirty-development-25000.manifest.json"
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
+    "tasks/ezbaseclassification/datasets/checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/retrieval_scale_trial.py": "921afb5af823a17ce2ceb133b8019b356b42f8706ac03736c59e76c63d339be5",
+    "tools/teacher.py": "128b0e63ecc6aec916c6688d22a0ffc237ccf481e8c34e5e1ca34607a9d9a7c9"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/retrieval_scale_trial.py",
+    "--config",
+    "experiments/configs/teacher-30m-20261123-03-scale-retrieval.json"
+  ]
+}

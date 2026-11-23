@@ -1,0 +1,48 @@
+{
+  "id": "teacher-30m-20261123-01-baseline",
+  "hypothesis": "Complementary catalog views increase exact candidate availability at the same eight-option width on broad product evidence.",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "config_version": "1",
+  "seed": 20261123,
+  "policies": [
+    "lexical",
+    "complementary"
+  ],
+  "threshold": 1.0,
+  "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+  "instructions_sha256": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+  "implementations": {
+    "tools/teacher.py": "128b0e63ecc6aec916c6688d22a0ffc237ccf481e8c34e5e1ca34607a9d9a7c9",
+    "tools/scale.py": "db726a1aa9315f49d603e2d1e8b542cee6c2698617c2a5fe64077c3570e3fb8d",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/baseline.py",
+    "--config",
+    "experiments/configs/teacher-30m-20261123-01-baseline.json"
+  ],
+  "session_id": "teacher-30m-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-23T07:35:18.120591+00:00",
+  "status": "completed",
+  "elapsed_seconds": 682.133,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T08:01:28.003017+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T07:46:40.276893+00:00"
+}

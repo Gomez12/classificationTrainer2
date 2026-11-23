@@ -1,23 +1,103 @@
 {
   "task_id": "ezbaseclassification",
   "title": "ezbaseclassification",
-  "task_version": "1.0.0",
+  "task_version": "1.1.0",
   "framework_version": "2.0.1",
-  "spec_sha256": "7e0c36073926768dcd4ca5e572308151e0e5c8d5f4320ca60f5c3fbcaf7494c6",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
   "stable_release": null,
   "candidate": null,
-  "experiments": [],
-  "datasets": {},
-  "checkpoints": [],
-  "evaluations": [],
-  "known_problems": [],
+  "experiments": [
+    "experiments/runs/teacher-30m-20261123-01-baseline.json",
+    "experiments/runs/teacher-30m-20261123-02-fit.json",
+    "experiments/runs/teacher-30m-20261123-03-scale-retrieval.json",
+    "experiments/runs/teacher-30m-20261123-04-batch-pilot.json"
+  ],
+  "datasets": {
+    "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
+    "golden_synthetic": "datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json",
+    "catalog_development_25000": "datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
+    "dirtyinput_development_25000": "datasets/checkdata/dirty-development-25000.manifest.json"
+  },
+  "checkpoints": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-033",
+      "steps": 33,
+      "files": {
+        "adapter_model.safetensors": "d631a01d2c735eb76c3d888bf84bd7c9965a3c111ef26341536db3e587169190",
+        "training.json": "e9324921c403f6ea585046bb928b7fa853a381bfeb71c10c6f6a20df25af27bd",
+        "optimizer.pt": "e34de24a069eb25752ea7a5517febc2761053b83ad70f75412057229cda0763a",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    }
+  ],
+  "evaluations": [
+    "experiments/evaluations/teacher-30m-20261123.json"
+  ],
+  "known_problems": [
+    "Candidate recall at eight is distinct from model classification accuracy.",
+    "The real DirtyInput pool contains unreviewed outcomes. Calibrated numeric confidence remains unverified.",
+    "The pilot checkpoint has only a partial small confirmation result. The newer catalog-caption evaluation families and equivalent captions must be excluded before drawing any further training examples.",
+    "Private source exports, scaled datasets, diagnostic traces and checkpoints use checksum-pinned local artifact paths."
+  ],
   "unfinished_work": [],
   "next_steps": [
-    "Profile the user-supplied DirtyInputData before selecting ingestion adapters and a baseline."
+    "Profile alternative batching settings on the same prompts and verify parity before starting the 25,000-record incremental model evaluation.",
+    "Apply a family and multilingual caption overlap filter before future training using the retained 312,968-record corpus.",
+    "Build a sufficiently broad independently reviewed reference partition over the 25,000 real groups. Keep the 5,000 reserved native groups separate.",
+    "Validate confidence and confirm class accuracy on held-out examples before proposing a release."
   ],
-  "sessions": [],
-  "input_fingerprints": {},
-  "reference_fingerprints": {},
-  "dataset_manifest_fingerprints": {},
-  "task_history": []
+  "sessions": [
+    {
+      "id": "teacher-30m-20261123",
+      "started_at": "2026-11-23T07:31:28.003017+00:00",
+      "finished_at": "2026-11-23T08:30:56.493165+00:00",
+      "evaluation": "experiments/evaluations/teacher-30m-20261123.json",
+      "report": "deliverables/CurrentState/session-teacher-30m-20261123.html",
+      "experimental_seconds": 1710.231,
+      "status": "completed"
+    }
+  ],
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "reference_fingerprints": {
+    "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "76ab02c281df6d66d82b8e9d295745f37297f6cac1b71547e614a656e94bc80d",
+    "raw/DE.xlsx": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+    "raw/EN.xlsx": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+    "raw/FR.xlsx": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+    "raw/NL.xlsx": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f"
+  },
+  "dataset_manifest_fingerprints": {
+    "syntheticdata/catalog-curriculum-v1.manifest.json": "d68448c1f35eb27e07d2c24dbf6eb6056691a84d360be0a9ec0c90bc9be179e6",
+    "checkdata/goldensynthetic/teacher-breadth-v1.manifest.json": "fe44e7f25156d36470c98e7ec762b580052ad4b9791d384034b7c388f1b18f7f",
+    "checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
+    "checkdata/dirty-development-25000.manifest.json": "c7417c6cffd82a19750e634fb4e16243f6344c32050db4018b25e45756bb1a44"
+  },
+  "task_history": [
+    {
+      "version": "1.0.0",
+      "spec_sha256": "7e0c36073926768dcd4ca5e572308151e0e5c8d5f4320ca60f5c3fbcaf7494c6"
+    }
+  ],
+  "evolution_decision": {
+    "specification_commit": "67b1b85",
+    "affected_components": [
+      "Broad dataset coverage and initial 10% synthetic volume",
+      "Model-led classification",
+      "Validated numeric confidence and evaluation"
+    ],
+    "dataset_compatibility": "This task has no established datasets. Existing parser and catalog resources may be reused after fingerprint verification.",
+    "evaluation_comparability": "Prior-task accuracy claims are separate. This task requires a new baseline on frozen, disjoint panels.",
+    "reuse": "Use the shared framework, permitted local LFM3 revision, and unchanged catalog and parser resources by content fingerprint."
+  }
 }

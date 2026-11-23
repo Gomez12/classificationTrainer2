@@ -1,0 +1,983 @@
+{
+  "session": "teacher-30m-20261123",
+  "task": "ezbaseclassification",
+  "task_version": "1.1.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "specification_commit": "67b1b85",
+  "starting_commit": "67b1b859ae711e2d335bb610f2a0377a9a2abd9a",
+  "source_profile_origin": "tasks/product-classification/experiments/sessions/teacher-eight-hour-20261123-start.json",
+  "source_profile_origin_sha256": "2169722574203711b88d2bf50687fa6174510c2dc8b10a77630d4394454901f0",
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 281768
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 756199076
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 372001
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 249978317
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl"
+      ],
+      "normalized_bytes": 289904265
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 68204583
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "en"
+      ],
+      "normalized_bytes": 25282885
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "fr"
+      ],
+      "normalized_bytes": 414786654
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 115978134
+    }
+  },
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "changes": {
+    "inputs": [
+      "DirtyInputData/247jeans.xlsx",
+      "DirtyInputData/Bär.txt",
+      "DirtyInputData/Dump-English-webshopxml3.1.xml.zip",
+      "DirtyInputData/Dump-dutch-webshop.txt.zip",
+      "DirtyInputData/Makita.xml",
+      "DirtyInputData/asf-fischer.xml",
+      "DirtyInputData/dump-french-webshopxml.xml.zip",
+      "DirtyInputData/mascot.xml",
+      "DirtyInputData/wd40.xml"
+    ],
+    "references": [
+      "catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+      "catalogs/ezbase-2c326a7942e50dfe69df.source.json",
+      "raw/DE.xlsx",
+      "raw/EN.xlsx",
+      "raw/FR.xlsx",
+      "raw/NL.xlsx"
+    ],
+    "dataset_manifests": []
+  },
+  "source_articles": 3129680,
+  "synthetic_target": 312968,
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-23T07:28:43.147354+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "stable_at_start": null,
+  "budget_seconds": 1800,
+  "review_interval_seconds": 900,
+  "started_at": "2026-11-23T07:31:28.003017+00:00",
+  "deadline": "2026-11-23T08:30:49.955558+00:00",
+  "phase": "Session completed at a Teacher review checkpoint",
+  "status": "completed",
+  "environment": {
+    "machine": "arm64",
+    "cpu_threads": 8,
+    "ram_bytes": 17179869184,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "free_disk_bytes": 23183949824,
+    "acceleration": "Apple MPS tested in the previous task",
+    "network": "Four publisher downloads verified"
+  },
+  "runs": [
+    {
+      "id": "teacher-30m-20261123-01-baseline",
+      "hypothesis": "Complementary catalog views increase exact candidate availability at the same eight-option width on broad product evidence.",
+      "status": "completed",
+      "phase": "Completed the matched baseline and retained every development outcome",
+      "dataset": {
+        "id": "catalog-curriculum-v1",
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-curriculum-v1.jsonl.gz",
+        "sha256": "466b75e7a939ac8dc64d6b8f04c78ac4db71e4da65637ef7e61266fafe0db6cf",
+        "payload_sha256": "951830b5806acb6f049a168fe2dd4581fa6062766f20a42e1fb2d07e18c64548",
+        "version": "1",
+        "split": "train",
+        "records": 312968,
+        "target": 312968,
+        "target_basis": "10% of source article count, rounded up",
+        "families": 4540,
+        "leaves": 24947,
+        "branches": 32,
+        "languages": {
+          "nl-NL": 90476,
+          "fr": 74091,
+          "en": 74562,
+          "de": 73839
+        },
+        "representations": {
+          "table": 99010,
+          "webshop-xml": 99010,
+          "named-fields": 99010,
+          "legacy-xml": 15938
+        },
+        "records_by_branch": {
+          "1": 27666,
+          "10478": 3660,
+          "10838": 48631,
+          "14938": 25684,
+          "16219": 10998,
+          "17148": 14896,
+          "1790": 5054,
+          "18438": 25292,
+          "20225": 1528,
+          "20323": 14795,
+          "20876": 7138,
+          "2203": 4456,
+          "2508": 17567,
+          "332995": 72,
+          "4141": 4644,
+          "4632": 19761,
+          "47461": 1404,
+          "47598": 4041,
+          "50641": 2571,
+          "53940": 1830,
+          "54145": 192,
+          "54152": 2916,
+          "54236": 840,
+          "54887": 1884,
+          "57171": 1749,
+          "6129": 10356,
+          "64662": 420,
+          "6751": 1776,
+          "6952": 8748,
+          "7685": 1857,
+          "7819": 20529,
+          "9065": 20013
+        },
+        "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+        "golden_sha256": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+        "excluded_golden_families": [
+          "1/1386/1448",
+          "1/23/32",
+          "10478/10778/10789",
+          "10838/11977/11980",
+          "10838/12414/12435",
+          "14938/15789/15811",
+          "14938/15882/15883",
+          "16219/112939/112940",
+          "16219/16229/16230",
+          "17148/17876/231047",
+          "17148/17976/18209",
+          "1790/1791/1792",
+          "1790/1791/1798",
+          "18438/18686/18715",
+          "18438/19995/20045",
+          "20225/20226/20227",
+          "20323/273604/273613",
+          "20876/20877/20878",
+          "20876/20877/20880",
+          "2203/2493/2501",
+          "2508/2702/2752",
+          "4632/4633/4773",
+          "47461/47529/47537",
+          "47598/159339/159342",
+          "50641/20139/10414",
+          "53940/53941/53942",
+          "54145/54211/54212",
+          "54152/1772/335283",
+          "54236/54237/239991",
+          "54887/10541/10546",
+          "57171/124223/125802",
+          "6129/203381/203382",
+          "64662/128162/128163",
+          "6751/6769/6770",
+          "6952/171719/171720",
+          "7685/7733/7758",
+          "7819/8370/8396",
+          "7819/8921/8922",
+          "9065/9066/9144",
+          "9065/9868/9901"
+        ],
+        "origin": "Official multilingual leaves and generic field templates reflecting the observed supplier formats.",
+        "label_status": "catalog_grounded_synthetic",
+        "retrieval": "Rebuild using the same official catalog, protected Golden Synthetic file, and profile target.",
+        "limitations": [
+          "Records are simple catalog-caption variants; hundreds of thousands of independent product groups are not implied.",
+          "Coverage across all exporter-specific terminology and product roles still needs validation."
+        ]
+      },
+      "golden": {
+        "id": "teacher-breadth-v1",
+        "path": "datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+        "sha256": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+        "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+        "source": "Teacher-authored multilingual product evidence verified against catalog",
+        "split": "golden_synthetic",
+        "labels_are_real_world": false,
+        "label_rationale": "Each exact record gives the sold item and defining variant in its text; empty references are controls with missing identity or variant evidence.",
+        "splits": {
+          "development": {
+            "records": 25,
+            "exact": 20,
+            "review_controls": 5,
+            "families": 20,
+            "branches": 20,
+            "languages": {
+              "nl-NL": 10,
+              "fr": 5,
+              "en": 7,
+              "de": 3
+            },
+            "formats": {
+              "json": 5,
+              "xml": 5,
+              "zip": 5,
+              "tsv": 5,
+              "xlsx": 5
+            },
+            "parsed": 25
+          },
+          "confirmation": {
+            "records": 25,
+            "exact": 20,
+            "review_controls": 5,
+            "families": 20,
+            "branches": 20,
+            "languages": {
+              "de": 7,
+              "nl-NL": 6,
+              "fr": 7,
+              "en": 5
+            },
+            "formats": {
+              "tsv": 5,
+              "xlsx": 5,
+              "json": 5,
+              "xml": 5,
+              "zip": 5
+            },
+            "parsed": 25
+          }
+        }
+      },
+      "scores": {
+        "Golden Synthetic development": {
+          "lexical": {
+            "records": 25,
+            "issued": 10,
+            "eligible": 20,
+            "correct": 5,
+            "wrong": 3,
+            "eligible_candidate": 16,
+            "controls": 5,
+            "reviewed": 3,
+            "first_option_top": 5,
+            "exact_at_1": 8,
+            "median_seconds": 4.201
+          },
+          "complementary": {
+            "records": 25,
+            "issued": 8,
+            "eligible": 20,
+            "correct": 5,
+            "wrong": 3,
+            "eligible_candidate": 19,
+            "controls": 5,
+            "reviewed": 5,
+            "first_option_top": 4,
+            "exact_at_1": 8,
+            "median_seconds": 7.753
+          }
+        }
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/baseline.jsonl",
+        "sha256": "164a0304cff73a1775339a0014d5c4eaac322593b8d5bd699f0aa7f4b5a28543"
+      },
+      "device": "mps",
+      "run_status": "completed",
+      "elapsed_seconds": 682.133,
+      "review": {
+        "id": "teacher-30m-20261123-01-baseline",
+        "decision": "Fit the model on complementary catalog menus and keep the confirmation split frozen",
+        "assessment": "Completed 25 matched development cases in 682.1 seconds (2.2 pairs/minute), with 20 exact-reference families across 20 catalog branches. Both issued five exact and three wrong on 20 eligible cases. The complementary menu increased exact availability from 16 to 19 and appropriate reviews from three to five of five controls. Choice accuracy when the correct option is offered remains the main bottleneck.",
+        "examples": [
+          "The complementary menu recovered the column drill and shower head. The lexical menu selected the manual sealant gun and ratchet strap, where the complementary route abstained.",
+          "Both menus missed the PE floor underlay, and the complementary route issued the wrong siphon variant."
+        ]
+      }
+    },
+    {
+      "id": "teacher-30m-20261123-02-fit",
+      "hypothesis": "A branch-balanced eight-option LoRA objective improves supported model selection without hurting explicit review.",
+      "status": "wall_deadline_reached",
+      "phase": "Measured 4 before/after confirmation pairs",
+      "training": {
+        "completed_updates": 33,
+        "planned_updates": 160,
+        "groups": 33,
+        "catalog_branches_seen": 32,
+        "languages": {
+          "nl-NL": 11,
+          "de": 8,
+          "fr": 7,
+          "en": 7
+        },
+        "answer_targets": {
+          "H": 4,
+          "B": 4,
+          "G": 4,
+          "E": 3,
+          "X": 6,
+          "A": 3,
+          "C": 3,
+          "F": 3,
+          "D": 3
+        },
+        "trainable_parameters": 53248,
+        "first_loss": 0.069728,
+        "last_loss": 0.022234,
+        "seconds": 395.76,
+        "rss_bytes": 984924160
+      },
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-033",
+        "steps": 33,
+        "files": {
+          "adapter_model.safetensors": "d631a01d2c735eb76c3d888bf84bd7c9965a3c111ef26341536db3e587169190",
+          "training.json": "e9324921c403f6ea585046bb928b7fa853a381bfeb71c10c6f6a20df25af27bd",
+          "optimizer.pt": "e34de24a069eb25752ea7a5517febc2761053b83ad70f75412057229cda0763a",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "checkpoints": {
+        "24": {
+          "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-024",
+          "steps": 24,
+          "files": {
+            "adapter_model.safetensors": "b5c2abc383020b5133f981a663f4e88c532cb3805e4366ee1a9ae21b0f637d3f",
+            "training.json": "5d79b4fceaa6b4ff463bf6385be0ac38548985f5ab78bb512e26c40e2a6fbbd0",
+            "optimizer.pt": "3c65c2ed355987c2d0ea2c5268d0a1b36ca54e8df47d6f066b13d7c744eb7965",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "33": {
+          "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-033",
+          "steps": 33,
+          "files": {
+            "adapter_model.safetensors": "d631a01d2c735eb76c3d888bf84bd7c9965a3c111ef26341536db3e587169190",
+            "training.json": "e9324921c403f6ea585046bb928b7fa853a381bfeb71c10c6f6a20df25af27bd",
+            "optimizer.pt": "e34de24a069eb25752ea7a5517febc2761053b83ad70f75412057229cda0763a",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        }
+      },
+      "device": "mps",
+      "scores": {
+        "Golden Synthetic partial confirmation": {
+          "fitted": {
+            "records": 5,
+            "issued": 1,
+            "eligible": 5,
+            "correct": 1,
+            "wrong": 0,
+            "eligible_candidate": 5,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 1,
+            "exact_at_1": 3,
+            "median_seconds": 9.798
+          },
+          "base": {
+            "records": 5,
+            "issued": 1,
+            "eligible": 5,
+            "correct": 1,
+            "wrong": 0,
+            "eligible_candidate": 5,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 0,
+            "exact_at_1": 3,
+            "median_seconds": 6.389
+          }
+        }
+      },
+      "run_status": "wall_deadline_reached",
+      "elapsed_seconds": 809.687,
+      "partial_confirmation": {
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/confirmation.jsonl",
+        "sha256": "38f17b9f57167247038b2235b182969527c4379194860cc583bf79c3bf60f622",
+        "paired_records": 5,
+        "planned_records": 25
+      },
+      "review": {
+        "id": "teacher-30m-20261123-02-fit",
+        "decision": "Keep step 33 as an experimental checkpoint and compare retrieval at full development scale",
+        "assessment": "The run retained 33 LoRA updates over 33 training families and all 32 branches. The deadline interrupted confirmation after five matched cases from five families. Both models had one exact result, zero wrong issues and four abstentions. All five exact options were supplied. The tiny partial result has no review controls and cannot establish improvement. Inference throughput made full-model validation on 25,000 examples infeasible under the remaining time.",
+        "examples": [
+          "Both models selected the correct polyamide DIN 125 washer from the same candidate list. Both abstained on the remaining four otherwise eligible products."
+        ]
+      }
+    },
+    {
+      "id": "teacher-30m-20261123-03-scale-retrieval",
+      "hypothesis": "Adding parent tokens to an exact-token index improves eight-choice catalog recall on the full development scope.",
+      "status": "completed",
+      "phase": "Matched retrieval results saved for Teacher review",
+      "retrieval_scale": {
+        "catalog_synthetic": {
+          "records": 25000,
+          "planned": 25000,
+          "groups": 1733,
+          "seconds": 35.51111829211004,
+          "policies": {
+            "leaf_tokens": {
+              "records": 25000,
+              "with_candidates": 25000,
+              "full_menu": 22029,
+              "eligible": 25000,
+              "exact_at_1": 20861,
+              "exact_at_8": 24660,
+              "family_at_8": 24883
+            },
+            "leaf_and_parent_tokens": {
+              "records": 25000,
+              "with_candidates": 25000,
+              "full_menu": 23492,
+              "eligible": 25000,
+              "exact_at_1": 23167,
+              "exact_at_8": 24919,
+              "family_at_8": 24980
+            }
+          },
+          "languages": {
+            "nl-NL": {
+              "leaf_tokens": {
+                "records": 6274,
+                "with_candidates": 6274,
+                "full_menu": 4690,
+                "eligible": 6274,
+                "exact_at_1": 5392,
+                "exact_at_8": 6251,
+                "family_at_8": 6265
+              },
+              "leaf_and_parent_tokens": {
+                "records": 6274,
+                "with_candidates": 6274,
+                "full_menu": 5480,
+                "eligible": 6274,
+                "exact_at_1": 5922,
+                "exact_at_8": 6267,
+                "family_at_8": 6273
+              }
+            },
+            "fr": {
+              "leaf_tokens": {
+                "records": 6222,
+                "with_candidates": 6222,
+                "full_menu": 6222,
+                "eligible": 6222,
+                "exact_at_1": 5110,
+                "exact_at_8": 6076,
+                "family_at_8": 6180
+              },
+              "leaf_and_parent_tokens": {
+                "records": 6222,
+                "with_candidates": 6222,
+                "full_menu": 6222,
+                "eligible": 6222,
+                "exact_at_1": 5679,
+                "exact_at_8": 6181,
+                "family_at_8": 6205
+              }
+            },
+            "en": {
+              "leaf_tokens": {
+                "records": 6275,
+                "with_candidates": 6275,
+                "full_menu": 6275,
+                "eligible": 6275,
+                "exact_at_1": 5253,
+                "exact_at_8": 6156,
+                "family_at_8": 6223
+              },
+              "leaf_and_parent_tokens": {
+                "records": 6275,
+                "with_candidates": 6275,
+                "full_menu": 6275,
+                "eligible": 6275,
+                "exact_at_1": 5767,
+                "exact_at_8": 6252,
+                "family_at_8": 6273
+              }
+            },
+            "de": {
+              "leaf_tokens": {
+                "records": 6229,
+                "with_candidates": 6229,
+                "full_menu": 4842,
+                "eligible": 6229,
+                "exact_at_1": 5106,
+                "exact_at_8": 6177,
+                "family_at_8": 6215
+              },
+              "leaf_and_parent_tokens": {
+                "records": 6229,
+                "with_candidates": 6229,
+                "full_menu": 5515,
+                "eligible": 6229,
+                "exact_at_1": 5799,
+                "exact_at_8": 6219,
+                "family_at_8": 6229
+              }
+            }
+          },
+          "paired_changes": {
+            "gained_at_8": 267,
+            "lost_at_8": 8
+          },
+          "group_weighted_exact_at_8": {
+            "leaf_tokens": 0.9928650000992715,
+            "leaf_and_parent_tokens": 0.9980932633306935
+          },
+          "verified_classification_targets": 25000
+        },
+        "dirtyinput": {
+          "records": 25000,
+          "planned": 25000,
+          "groups": 25000,
+          "seconds": 46.91367387515493,
+          "policies": {
+            "leaf_tokens": {
+              "records": 25000,
+              "with_candidates": 25000,
+              "full_menu": 25000
+            },
+            "leaf_and_parent_tokens": {
+              "records": 25000,
+              "with_candidates": 25000,
+              "full_menu": 25000
+            }
+          },
+          "languages": {
+            "und": {
+              "leaf_tokens": {
+                "records": 4151,
+                "with_candidates": 4151,
+                "full_menu": 4151
+              },
+              "leaf_and_parent_tokens": {
+                "records": 4151,
+                "with_candidates": 4151,
+                "full_menu": 4151
+              }
+            },
+            "fr": {
+              "leaf_tokens": {
+                "records": 10531,
+                "with_candidates": 10531,
+                "full_menu": 10531
+              },
+              "leaf_and_parent_tokens": {
+                "records": 10531,
+                "with_candidates": 10531,
+                "full_menu": 10531
+              }
+            },
+            "nl": {
+              "leaf_tokens": {
+                "records": 8730,
+                "with_candidates": 8730,
+                "full_menu": 8730
+              },
+              "leaf_and_parent_tokens": {
+                "records": 8730,
+                "with_candidates": 8730,
+                "full_menu": 8730
+              }
+            },
+            "en": {
+              "leaf_tokens": {
+                "records": 1587,
+                "with_candidates": 1587,
+                "full_menu": 1587
+              },
+              "leaf_and_parent_tokens": {
+                "records": 1587,
+                "with_candidates": 1587,
+                "full_menu": 1587
+              }
+            },
+            "de": {
+              "leaf_tokens": {
+                "records": 1,
+                "with_candidates": 1,
+                "full_menu": 1
+              },
+              "leaf_and_parent_tokens": {
+                "records": 1,
+                "with_candidates": 1,
+                "full_menu": 1
+              }
+            }
+          },
+          "paired_changes": {},
+          "group_weighted_exact_at_8": {},
+          "verified_classification_targets": 0
+        }
+      },
+      "diagnostics": {
+        "catalog_synthetic": {
+          "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/scale-retrieval-catalog_synthetic.jsonl.gz",
+          "sha256": "f97164c90df801a0e701f6fd8b7de9c95b4d680d37ac89d0002589616aaf3d8a"
+        },
+        "dirtyinput": {
+          "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/scale-retrieval-dirtyinput.jsonl.gz",
+          "sha256": "997ce41e9a993799d5e364127078905c8e60178a24169b40043f61c24a618294"
+        }
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 88.609,
+      "review": {
+        "id": "teacher-30m-20261123-03-scale-retrieval",
+        "decision": "Keep the parent-weighted index for the model throughput pilot",
+        "assessment": "The two policies generated paired menus for all 50,000 records in 88.609 worker seconds (33,857 records per minute). On 25,000 catalog-caption variants across 1,733 families, 8,547 leaves and 30 branches, exact candidate recall increased from 24,660 to 24,919. The parent-weighted index gained 267 and lost eight exact candidates. Both policies supplied eight valid candidates for each of 25,000 unique native groups. Their real labels remain unreviewed. Model throughput is the principal bottleneck before a 25,000-record end-to-end run.",
+        "examples": [
+          "The parent terms recovered the catalog leaf for mouth protection.",
+          "A promotional-group term overrode the expected tweezers leaf, which disappeared from the first eight."
+        ]
+      }
+    },
+    {
+      "id": "teacher-30m-20261123-04-batch-pilot",
+      "hypothesis": "Right-padded batches can preserve sequential LFM3 decisions while reducing model time per development case.",
+      "status": "completed",
+      "phase": "Saved the matched model inference pilot",
+      "batch_pilot": {
+        "scope": "model_inference_throughput_pilot",
+        "device": "mps",
+        "records": 4,
+        "target": 12,
+        "batch_width": 4,
+        "matching_status_and_leaf": 4,
+        "matching_top_option": 3,
+        "maximum_margin_drift": 0.078125,
+        "sequential_seconds": 3.772420250577852,
+        "batch_seconds": 6.08450199989602,
+        "sequential_correct": 0,
+        "batch_correct": 0
+      },
+      "device": "mps",
+      "run_status": "completed",
+      "elapsed_seconds": 129.802,
+      "pilot_details": {
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/scale-batch-result.json",
+        "sha256": "19a18320c2d36dee83d2955b4a43a265c6b57cabbf13916d0f7085f419f4b451"
+      },
+      "review": {
+        "id": "teacher-30m-20261123-04-batch-pilot",
+        "decision": "Keep model batching experimental and close the remaining authorized interval",
+        "assessment": "The partial inference timing pilot covered 4 unique catalog families and compared 4/4 matching statuses and leaves. Sequential and batched model scoring took 3.77 and 6.08 seconds. These timings are from a small captured development subset and exclude setup. The 25,000-record model evaluation still needs to run.",
+        "examples": [
+          "Record DEV25K-05292 selected review sequentially and review in a batch."
+        ]
+      }
+    }
+  ],
+  "updated_at": "2026-11-23T08:30:56.503083+00:00",
+  "pause": {
+    "reason": "User requested a pause until explicit resumption",
+    "requested_at": "2026-11-23T07:57:10.946214+00:00",
+    "status": "paused",
+    "run": "teacher-30m-20261123-02-fit",
+    "original_deadline": "2026-11-23T08:01:28.003017+00:00",
+    "seconds_until_original_deadline": 257.056803,
+    "next_action": "Wait for explicit user resumption. Review the saved partial run before any new experiment. The original wall deadline has passed.",
+    "reached_review_at": "2026-11-23T08:21:23.992345+00:00",
+    "persisted_at": "2026-11-23T08:22:36.928611+00:00",
+    "completed_confirmation_pairs": 5,
+    "run_status": "wall_deadline_reached",
+    "remaining_worker_budget_seconds": 308.18
+  },
+  "pending_development_manifests": {
+    "native_development": "datasets/checkdata/dirty-development-25000.manifest.json",
+    "catalog_development": "datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json"
+  },
+  "resume": {
+    "at": "2026-11-23T08:25:41.775558+00:00",
+    "reason": "User explicitly resumed the paused Teacher session",
+    "original_deadline": "2026-11-23T08:01:28.003017+00:00",
+    "remaining_worker_budget_seconds": 308.18,
+    "deadline": "2026-11-23T08:30:49.955558+00:00"
+  },
+  "finished_at": "2026-11-23T08:30:56.493165+00:00",
+  "final": {
+    "report": [
+      "The user-authored task definition was committed as 67b1b85 before experimentation. The task version was recorded as 1.1.0. Source preparation verified nine input exports and four publisher workbooks.",
+      "The initial synthetic training corpus contains 312,968 catalog-grounded records. The fitted adapter completed 33 updates over 33 distinct catalog families across all 32 branches.",
+      "The complementary retrieval pilot on 25 authored development products offered 19 of 20 exact labels and correctly reviewed all five controls. Compared with lexical retrieval, exact outcomes stayed five of 20 and wrong labels stayed three.",
+      "The LoRA run reached the original deadline with five paired confirmation outputs. Both models had one exact choice and four abstentions on that partial scope.",
+      "The resumed session measured candidate lists for 25,000 labeled catalog-caption variants and 25,000 real DirtyInput product groups. Exact top-eight candidate recall changed from 24,660/25,000 to 24,919/25,000. Both indices supplied eight candidates for all 25,000 native groups. No verified native classification accuracy is available.",
+      "The partial inference timing pilot covered 4 unique catalog families and compared 4/4 matching statuses and leaves. Sequential and batched model scoring took 3.77 and 6.08 seconds. These timings are from a small captured development subset and exclude setup. The 25,000-record model evaluation still needs to run.",
+      "The full 25,000-record model comparison, verification of native labels and confidence reliability validation are pending. The session retained the research checkpoint and the frozen sets."
+    ],
+    "datasets": {
+      "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
+      "golden_synthetic": "datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json",
+      "catalog_development_25000": "datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
+      "dirtyinput_development_25000": "datasets/checkdata/dirty-development-25000.manifest.json"
+    },
+    "checkpoints": [
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-033",
+        "steps": 33,
+        "files": {
+          "adapter_model.safetensors": "d631a01d2c735eb76c3d888bf84bd7c9965a3c111ef26341536db3e587169190",
+          "training.json": "e9324921c403f6ea585046bb928b7fa853a381bfeb71c10c6f6a20df25af27bd",
+          "optimizer.pt": "e34de24a069eb25752ea7a5517febc2761053b83ad70f75412057229cda0763a",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      }
+    ],
+    "known_problems": [
+      "Candidate recall at eight is distinct from model classification accuracy.",
+      "The real DirtyInput pool contains unreviewed outcomes. Calibrated numeric confidence remains unverified.",
+      "The pilot checkpoint has only a partial small confirmation result. The newer catalog-caption evaluation families and equivalent captions must be excluded before drawing any further training examples.",
+      "Private source exports, scaled datasets, diagnostic traces and checkpoints use checksum-pinned local artifact paths."
+    ],
+    "next_steps": [
+      "Profile alternative batching settings on the same prompts and verify parity before starting the 25,000-record incremental model evaluation.",
+      "Apply a family and multilingual caption overlap filter before future training using the retained 312,968-record corpus.",
+      "Build a sufficiently broad independently reviewed reference partition over the 25,000 real groups. Keep the 5,000 reserved native groups separate.",
+      "Validate confidence and confirm class accuracy on held-out examples before proposing a release."
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "teacher-30m-20261123-02-fit",
+  "hypothesis": "A branch-balanced eight-option LoRA objective improves supported model selection without hurting explicit review.",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "config_version": "1",
+  "seed": 20261123,
+  "policy": "complementary",
+  "threshold": 1.0,
+  "steps": 160,
+  "fit_seconds": 505,
+  "learning_rate": 0.0002,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "checkpoint_every": 24,
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json": "fe44e7f25156d36470c98e7ec762b580052ad4b9791d384034b7c388f1b18f7f",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-curriculum-v1.manifest.json": "d68448c1f35eb27e07d2c24dbf6eb6056691a84d360be0a9ec0c90bc9be179e6",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690"
+  },
+  "implementations": {
+    "tools/teacher.py": "128b0e63ecc6aec916c6688d22a0ffc237ccf481e8c34e5e1ca34607a9d9a7c9",
+    "tools/fit.py": "723100d6a4f7df2846ca2dea386d43860df17e5257d8bb1283d01d47e6ff5c08",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/scale.py": "db726a1aa9315f49d603e2d1e8b542cee6c2698617c2a5fe64077c3570e3fb8d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/fit.py",
+    "--config",
+    "experiments/configs/teacher-30m-20261123-02-fit.json"
+  ],
+  "session_id": "teacher-30m-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 853,
+  "started_at": "2026-11-23T07:47:14.225961+00:00",
+  "status": "wall_deadline_reached",
+  "elapsed_seconds": 809.687,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T08:01:28.003017+00:00",
+  "finished_at": "2026-11-23T08:21:23.928849+00:00"
+}

@@ -1,0 +1,280 @@
+"""Operate one reviewed experiment at a time for the EZ-base classification task."""
+
+from datetime import datetime, timedelta, timezone
+from html import escape
+from itertools import islice
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+from framework.experiments.runner import now, run
+from framework.methodology.state import ROOT, digest, git, prepare, read_json, write_json
+from framework.release_management.releases import verify
+from framework.reporting.html import bullets, chart, render, table
+
+TASK = ROOT / "tasks/ezbaseclassification"
+STATE = TASK / "TASK_STATE.json"
+INDEX = ROOT / "PROJECT_INDEX.json"
+SESSION = "teacher-30m-20261123"
+FOLDER = ROOT / ".artifacts/ezbaseclassification" / SESSION
+ARCHIVE = TASK / f"experiments/evaluations/{SESSION}.json"
+INPUT = TASK / "input/DirtyInputData"
+SOURCE_TASK = ROOT / "tasks/product-classification"
+RELEASE = ROOT / ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2"
+RELEASE_HASH = "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e"
+CATALOG = TASK / "references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz"
+PROFILE_RECEIPT = SOURCE_TASK / "experiments/sessions/teacher-eight-hour-20261123-start.json"
+PROGRESS = FOLDER / "progress.json"
+
+
+def render_session(progress):
+    state = read_json(STATE)
+    phases = progress["runs"] + ([progress["current"]] if progress.get("current") else [])
+    sections = [("Session", table(("Measure", "Value"), [
+        ("Status", progress["status"]), ("Current activity", progress["phase"]),
+        ("Task definition", state["task_version"]), ("Framework", state["framework_version"]),
+        ("Model", progress["model"]["id"]), ("Scheduled end (UTC)", progress["deadline"]),
+        ("Thirty-minute session", "Manual review between runs of up to fifteen minutes"),
+        ("Stable release", state["stable_release"] or "Pending"),
+    ])), ("DirtyInput inventory", table(("Archive", "Articles", "Source groups", "Format", "Declared language",
+                                        "Fresh identifiers"), [
+        (name, f"{row['articles']:,}", f"{row['groups']:,}", row["format"], row["declared_language"],
+         f"{row['identified_sample']}/{row['ingestion_sample']}")
+        for name, row in progress["source_profile"].items()
+    ]) + "<p>Full counts come from fingerprint-matched previous parsing. Fresh samples verify each file can be read.</p>")]
+    if phases:
+        sections.append(("Runs", table(("Run", "Hypothesis", "Status", "Seconds", "Teacher decision"), [
+            (entry["id"], entry["hypothesis"], entry["status"], entry.get("elapsed_seconds", "—"),
+             entry.get("review", {}).get("decision", "Awaiting Teacher review")) for entry in phases
+        ])))
+    builds = [entry["dataset"] for entry in phases if "dataset" in entry]
+    if builds:
+        data = builds[-1]
+        sections.append(("Generated training dataset", table(("Measure", "Value"), [
+            ("Synthetic records", f"{data['records']:,}"), ("Initial article-based target", f"{data['target']:,}"),
+            ("Independent catalog families", f"{data['families']:,}"), ("Catalog leaves", f"{data['leaves']:,}"),
+            ("Level-1 branches", data["branches"]),
+            ("Languages", ", ".join(f"{key} · {count:,}" for key, count in data["languages"].items())),
+        ]) + "<p>These are catalog-grounded synthetic variants. Actual model updates are reported separately.</p>"))
+    scaled = next((entry["retrieval_scale"] for entry in reversed(phases) if "retrieval_scale" in entry), {})
+    if scaled:
+        metrics = []
+        for cohort, result in scaled.items():
+            for method, scores in result["policies"].items():
+                total = scores.get("eligible", 0)
+                recall = (f"{scores['exact_at_8']:,} / {total:,} · {scores['exact_at_8'] / total:.2%}"
+                          if total else "Unreviewed references")
+                metrics.append((cohort.replace("_", " "), method.replace("_", " "), f"{result['records']:,}",
+                                f"{result['groups']:,}", f"{scores['with_candidates']:,}", recall))
+        sections.append(("25,000-record development panels", table(
+            ("Scope", "Candidate index", "Records measured", "Groups", "Candidate list produced", "Exact candidate recall at 8"),
+            metrics,
+        ) + "<p>The synthetic panel uses catalog-caption variants. The DirtyInput panel measures menu availability. "
+            "These results describe candidate retrieval before model classification.</p>"))
+    batches = next((entry["batch_pilot"] for entry in reversed(phases) if "batch_pilot" in entry), {})
+    if batches:
+        sections.append(("Model inference throughput pilot", table(("Measure", "Value"), [
+            ("Paired evaluated products", f"{batches['records']} / {batches['target']}"),
+            ("Batch width", batches["batch_width"]),
+            ("Matching status and exact label", f"{batches['matching_status_and_leaf']} / {batches['records']}"),
+            ("Sequential scoring seconds", round(batches["sequential_seconds"], 2)),
+            ("Batched scoring seconds", round(batches["batch_seconds"], 2)),
+        ])))
+    measurements = []
+    for entry in phases:
+        status = entry.get("scores", {})
+        for panel, arms in status.items():
+            for method, metric in arms.items():
+                eligible, correct = metric.get("eligible", 0), metric.get("correct", 0)
+                if eligible:
+                    measurements.append((f"{panel} · {method}", eligible, correct, metric))
+    if measurements:
+        sections.append(("Measured classification quality", chart([
+            (name, correct / eligible, f"{correct}/{eligible}")
+            for name, eligible, correct, _ in measurements
+        ]) + table(("Evaluation panel and policy", "Exact", "Wrong", "Issued", "Exact offered",
+                    "Appropriate review", "Median seconds"), [
+            (name, f"{correct}/{eligible}", metric.get("wrong", 0), metric.get("issued", 0),
+             metric.get("eligible_candidate", 0), f"{metric.get('reviewed', 0)}/{metric.get('controls', 0)}",
+             metric.get("median_seconds", "—"))
+            for name, eligible, correct, metric in measurements
+        ]) + "<p>Golden Synthetic uses authored catalog references. Native samples describe provisional evidence where available.</p>"))
+    if fits := [entry["training"] for entry in phases if "training" in entry]:
+        fit = fits[-1]
+        sections.append(("Model training", table(("Measure", "Value"), list(fit.items()))))
+    if reviews := [entry["review"] for entry in phases if entry.get("review")]:
+        sections.append(("Teacher review", bullets([
+            item for review in reviews for item in (review["decision"], review["assessment"], *review["examples"])
+        ])))
+    if progress.get("final"):
+        sections.append(("Session outcome", bullets(progress["final"]["report"])))
+    report = TASK / f"deliverables/CurrentState/session-{SESSION}.html"
+    link = f"<a href='{escape(report.name)}'>Open the session report</a>"
+    for path in (report, report.parent / "index.html"):
+        view = [("Session report", link), *sections] if path.name == "index.html" else sections
+        draft = path.with_suffix(".tmp")
+        render(draft, "EZ-base classification", progress["phase"], view)
+        if progress["status"] not in {"completed", "stopped", "paused"}:
+            draft.write_text(draft.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
+        draft.replace(path)
+
+
+def save(progress, archive=False):
+    progress["updated_at"] = now()
+    write_json(PROGRESS, progress)
+    if archive:
+        write_json(ARCHIVE, progress)
+    render_session(progress)
+
+
+def update_current(**values):
+    progress = read_json(PROGRESS)
+    progress["current"].update(values)
+    if "phase" in values:
+        progress["phase"] = values["phase"]
+    save(progress)
+
+
+def start():
+    if PROGRESS.exists():
+        raise FileExistsError(PROGRESS)
+    initial = prepare(TASK)
+    state = initial["state"]
+    if initial["spec_changed"] or state.get("active_session"):
+        raise ValueError("The task specification must be versioned and any active session reviewed")
+    if digest(RELEASE / "manifest.json") != RELEASE_HASH:
+        raise ValueError("The sealed parser and model reference changed")
+    reference = verify(RELEASE)["models"][0]
+    source = read_json(CATALOG.with_suffix("").with_suffix(".source.json"))
+    if source["snapshot_sha256"] != digest(CATALOG):
+        raise ValueError("The normalized official catalog has changed")
+    for locale, code in {"nl-NL": "NL", "de": "DE", "en": "EN", "fr": "FR"}.items():
+        if digest(TASK / "references/raw" / f"{code}.xlsx") != source["sources"][locale]["sha256"]:
+            raise ValueError("An official source workbook changed after normalization")
+
+    sys.path.insert(0, str(RELEASE))
+    from runtime.supplier_input import iter_file_products
+
+    inventory = read_json(PROFILE_RECEIPT)["source_profile"]
+    current = initial["input_fingerprints"]
+    if set(current) != {f"DirtyInputData/{name}" for name in inventory}:
+        raise ValueError("The new inputs need a full recount before using earlier aggregate counts")
+    for name, profile in inventory.items():
+        path = INPUT / name
+        if current[f"DirtyInputData/{name}"] != profile["sha256"]:
+            raise ValueError(f"The source requires a fresh full count: {name}")
+        stream = iter_file_products(path, path.suffix.lower())
+        try:
+            products = list(islice(stream, 8))
+        finally:
+            stream.close()
+        profile.update(ingestion_sample=len(products),
+                       identified_sample=sum(bool(item.product_id) and not item.reason for item in products),
+                       observed_languages=sorted({item.language for item in products}),
+                       normalized_bytes=path.stat().st_size)
+    total = sum(row["articles"] for row in inventory.values())
+    memory = subprocess.run(["/usr/sbin/sysctl", "-n", "hw.memsize"], text=True, capture_output=True).stdout.strip()
+    opened = datetime.now(timezone.utc)
+    progress = {
+        "session": SESSION, "task": state["task_id"], "task_version": state["task_version"],
+        "framework_version": state["framework_version"], "spec_sha256": state["spec_sha256"],
+        "specification_commit": "67b1b85", "starting_commit": git("rev-parse", "HEAD"),
+        "source_profile_origin": PROFILE_RECEIPT.relative_to(ROOT).as_posix(),
+        "source_profile_origin_sha256": digest(PROFILE_RECEIPT), "source_profile": inventory,
+        "input_fingerprints": current, "changes": initial["changes"], "source_articles": total,
+        "synthetic_target": (total + 9) // 10, "catalog": source, "model": reference,
+        "stable_at_start": state["stable_release"], "budget_seconds": 1800, "review_interval_seconds": 900,
+        "started_at": opened.isoformat(), "deadline": (opened + timedelta(minutes=30)).isoformat(),
+        "phase": "Teacher reviewing the freshly verified source inventory", "status": "ready",
+        "environment": {"machine": platform.machine(), "cpu_threads": os.cpu_count(), "ram_bytes": int(memory) if memory else None,
+                        "platform": platform.platform(), "python": platform.python_version(),
+                        "free_disk_bytes": shutil.disk_usage(TASK).free, "acceleration": "Apple MPS tested in the previous task",
+                        "network": "Four publisher downloads verified"},
+        "runs": [],
+    }
+    FOLDER.mkdir(exist_ok=False, parents=True)
+    write_json(TASK / f"experiments/sessions/{SESSION}-start.json", progress)
+    state["active_session"] = {"id": SESSION, "deadline": progress["deadline"],
+                               "evaluation": ARCHIVE.relative_to(TASK).as_posix(),
+                               "report": f"deliverables/CurrentState/session-{SESSION}.html"}
+    write_json(STATE, state)
+    save(progress, archive=True)
+    print("Deadline (UTC)", progress["deadline"], "articles", total, "target", progress["synthetic_target"])
+
+
+def launch(config_path):
+    progress = read_json(PROGRESS)
+    if progress["status"] != "ready" or any("review" not in entry for entry in progress["runs"]):
+        raise ValueError("Review the preceding run before launching another")
+    config = read_json(config_path)
+    deadline = datetime.fromisoformat(progress["deadline"])
+    remaining = (deadline - datetime.now(timezone.utc)).total_seconds()
+    if remaining < 25:
+        raise TimeoutError("The authorized session cannot fit another run")
+    progress.update(status="running", phase=config["hypothesis"], current={
+        "id": config["id"], "hypothesis": config["hypothesis"], "status": "running"
+    })
+    save(progress)
+    try:
+        run(TASK, config, SESSION, budget_seconds=1800, run_limit_seconds=min(895, int(remaining)),
+            wall_deadline=deadline)
+    finally:
+        progress = read_json(PROGRESS)
+        journal = read_json(TASK / "experiments/runs" / f"{config['id']}.json")
+        progress["runs"].append({**progress.pop("current"), "run_status": journal["status"],
+                                 "status": "awaiting_review", "elapsed_seconds": journal["elapsed_seconds"]})
+        progress.update(status="awaiting_review", phase="Teacher review checkpoint")
+        save(progress, archive=True)
+
+
+def review(path):
+    progress = read_json(PROGRESS)
+    decision = read_json(path)
+    if progress["status"] != "awaiting_review" or progress["runs"][-1]["id"] != decision["id"]:
+        raise ValueError("Review must address the last completed run")
+    progress["runs"][-1].update(review=decision, status=progress["runs"][-1]["run_status"])
+    progress.update(status="ready", phase=decision["decision"])
+    save(progress, archive=True)
+
+
+def finish(path):
+    progress = read_json(PROGRESS)
+    if progress["status"] != "ready" or any("review" not in entry for entry in progress["runs"]):
+        raise ValueError("Review all experiments before closing")
+    final = read_json(path)
+    progress.update(status="completed", phase="Session completed at a Teacher review checkpoint",
+                    finished_at=now(), final=final)
+    state = read_json(STATE)
+    state.pop("active_session")
+    state.update(input_fingerprints=progress["input_fingerprints"],
+                 reference_fingerprints={CATALOG.relative_to(TASK / "references").as_posix(): digest(CATALOG)},
+                 experiments=[f"experiments/runs/{item['id']}.json" for item in progress["runs"]],
+                 evaluations=[ARCHIVE.relative_to(TASK).as_posix()],
+                 datasets=final["datasets"], checkpoints=final.get("checkpoints", []),
+                 known_problems=final["known_problems"], next_steps=final["next_steps"])
+    state["dataset_manifest_fingerprints"] = {
+        Path(location).relative_to("datasets").as_posix(): digest(TASK / location)
+        for location in final["datasets"].values() if location.endswith(".manifest.json")
+    }
+    state["sessions"].append({
+        "id": SESSION, "started_at": progress["started_at"], "finished_at": progress["finished_at"],
+        "evaluation": ARCHIVE.relative_to(TASK).as_posix(),
+        "report": f"deliverables/CurrentState/session-{SESSION}.html",
+        "experimental_seconds": sum(item["elapsed_seconds"] for item in progress["runs"]), "status": "completed"
+    })
+    write_json(STATE, state)
+    index = read_json(INDEX)
+    index["tasks"][state["task_id"]].update(status="experimental", latest_session=SESSION)
+    write_json(INDEX, index)
+    save(progress, archive=True)
+
+
+if __name__ == "__main__":
+    action = sys.argv[1]
+    if action == "start":
+        start()
+    else:
+        {"launch": launch, "review": review, "finish": finish}[action](Path(sys.argv[2]))
