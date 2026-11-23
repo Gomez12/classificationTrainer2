@@ -8,7 +8,7 @@ from pathlib import Path
 from resource import RUSAGE_SELF, getrusage
 from statistics import fmean, median
 import sys
-from time import monotonic
+from time import monotonic, perf_counter
 
 from archive_trial import reader
 from breadth_trial import load_panel
@@ -20,8 +20,8 @@ from long_trial import TASK, page
 from source_route_replay_trial import count_outcome
 
 
-def ranked_choice(model, conversation, candidates):
-    scores, duration = model.choose(conversation, len(candidates))
+def ranked_choice(score, conversation, candidates):
+    scores, duration = score(conversation, len(candidates))
     first, second = sorted(scores, key=scores.get, reverse=True)[:2]
     return (None if first == "X" else candidates[ord(first) - ord("A")],
             scores[first] - scores[second], duration, scores)
@@ -32,6 +32,31 @@ def aligned_scores(comparisons, key):
     return {"original": fmean((first["A"], reverse["B"])),
             "alternative": fmean((first["B"], reverse["A"])),
             "review": fmean((first["X"], reverse["X"]))}
+
+
+def answer_prefix_scorer(model, prefix):
+    """Score the single continuations of a completed assistant answer prefix."""
+    letters = "ABX"
+    continuations = [model.tokenizer.encode(f" {letter}", add_special_tokens=False) for letter in letters]
+    if any(len(tokens) != 1 for tokens in continuations):
+        raise ValueError("The pinned tokenizer must encode all three continuations as single tokens")
+    indices = [tokens[0] for tokens in continuations]
+
+    def score(conversation, count):
+        if count != 2:
+            raise ValueError("This controlled answer prefix supports exactly two choices")
+        request = [*conversation, {"role": "assistant", "content": prefix}]
+        encoded = model.tokenizer.apply_chat_template(
+            request, tokenize=True, continue_final_message=True, enable_thinking=False,
+            return_dict=True, return_tensors="pt",
+        ).to(model.device)
+        started = perf_counter()
+        with model.torch.inference_mode():
+            logits = model.model(**encoded, use_cache=False, logits_to_keep=1).logits[0, -1]
+            values = logits[indices].tolist()
+        return dict(zip(letters, values, strict=True)), perf_counter() - started
+
+    return score
 
 
 def main():
@@ -45,6 +70,7 @@ def main():
     session = read_json(folder / "progress.json")
     controls = spec["pair_adjudication"]
     balance_positions = controls.get("balance_positions", False)
+    neutral_control = balance_positions and controls.get("neutral_control", True)
     source = controls["source_round"]
     prior = session["rounds"][source - 1]
     paths = prior["diagnostics"]
@@ -57,6 +83,11 @@ def main():
     prior_config = read_json(selection)
     if any(prior_config[key] != spec[key] for key in ("panels", "models", "sample_seed", "catalog_version")):
         raise ValueError("Adjudication requires the original model and matched sources")
+    observed_lock = prior_config.get("predeclared_adjudication")
+    if observed_lock and (observed_lock["method"] != "order_balanced" or not balance_positions
+                          or neutral_control or observed_lock["minimum_gap"] != "sealed_runtime_policy"
+                          or any(observed_lock[key] != controls[key] for key in ("prompt", "answer_prefix"))):
+        raise ValueError("Confirmation requires the predeclared prompt, answer prefix, and score-gap policy")
     proof = (TASK / controls["prompt"]["path"]).resolve()
     if not proof.is_relative_to(TASK / "experiments/candidates") or digest(proof) != controls["prompt"]["sha256"]:
         raise ValueError("The experimental contrast instruction differs from its descriptor")
@@ -76,6 +107,8 @@ def main():
     engine = import_module(f"{prefix}.classifier").Classifier(bundle, args.model_dir)
     engine.warm()
     messages = import_module(f"{prefix}.semantic").messages
+    prefill = controls.get("answer_prefix")
+    score = answer_prefix_scorer(engine.model, prefill) if prefill else engine.model.choose
     if engine.model.device != prior["device"]:
         raise ValueError("Adjudication needs the same execution device")
 
@@ -116,7 +149,9 @@ def main():
                 chosen = base
                 comparisons = []
                 blank = []
-                replay = {"order_balanced": base, "evidence_effect": base}
+                replay = {"order_balanced": base}
+                if neutral_control:
+                    replay["evidence_effect"] = base
                 measurements = None
                 if (preferred and preferred != base["prediction"] and rival and base["model_seconds"] is not None
                         and role["model_seconds"] is not None and base["status"] in {"classified", "needs_review"}):
@@ -124,10 +159,10 @@ def main():
                         raise ValueError("The focused choices must be valid and offered in the original experiment")
                     product = products[item["id"]]
                     for options in ((rival, preferred), (preferred, rival)):
-                        comparisons.append(ranked_choice(engine.model, messages(
+                        comparisons.append(ranked_choice(score, messages(
                             instructions, product.evidence, engine.catalog, options), options))
-                        if balance_positions:
-                            blank.append(ranked_choice(engine.model, messages(
+                        if neutral_control:
+                            blank.append(ranked_choice(score, messages(
                                 instructions, "Product evidence unavailable.", engine.catalog, options), options))
                     times.append(sum(value[2] for value in comparisons + blank))
                     if all(leaf == preferred and margin >= engine.config["minimum_model_margin"]
@@ -141,25 +176,28 @@ def main():
                         status = "insufficient_pair_agreement"
                     if balance_positions:
                         observed = aligned_scores(comparisons, 3)
-                        neutral = aligned_scores(blank, 3)
                         delta = observed["alternative"] - observed["original"]
-                        effect = delta - (neutral["alternative"] - neutral["original"])
                         review_gap = observed["alternative"] - observed["review"]
                         minimum = engine.config["minimum_model_margin"]
                         position_bias["real_first_both_orders"] += all(
                             max(values[3], key=values[3].get) == "A" for values in comparisons)
-                        position_bias["neutral_first_both_orders"] += all(
-                            max(values[3], key=values[3].get) == "A" for values in blank)
                         position_bias["balanced_prefers_alternative"] += delta > 0
-                        position_bias["evidence_effect_prefers_alternative"] += effect > 0
-                        for name, advantage in (("order_balanced", delta), ("evidence_effect", effect)):
+                        advantages = {"order_balanced": delta}
+                        measurements = {"observed": observed, "balanced_difference": delta,
+                                        "review_difference": review_gap}
+                        if neutral_control:
+                            neutral = aligned_scores(blank, 3)
+                            effect = delta - (neutral["alternative"] - neutral["original"])
+                            position_bias["neutral_first_both_orders"] += all(
+                                max(values[3], key=values[3].get) == "A" for values in blank)
+                            position_bias["evidence_effect_prefers_alternative"] += effect > 0
+                            advantages["evidence_effect"] = effect
+                            measurements.update(neutral=neutral, evidence_difference=effect)
+                        for name, advantage in advantages.items():
                             if min(advantage, review_gap) >= minimum:
                                 replay[name] = role
                                 position_bias[f"{name}_issued_alternative"] += 1
-                        measurements = {"observed": observed, "neutral": neutral,
-                                        "balanced_difference": delta, "evidence_difference": effect,
-                                        "review_difference": review_gap,
-                                        "predictions": {name: value["prediction"] for name, value in replay.items()}}
+                        measurements["predictions"] = {name: value["prediction"] for name, value in replay.items()}
                 routes[status] += 1
                 outcomes = {"reference": base, "role": role, "adjudicated": chosen}
                 if balance_positions:
@@ -168,7 +206,7 @@ def main():
                     count_outcome(totals[name], row)
                     count_outcome(by_panel[panel][name], row)
                 output.write(json.dumps({"suite": panel, "id": item["id"], "group": item["group"],
-                    "expected": item["expected"], "validation_status": item["validation_status"],
+                    "expected": item["expected"], "validation_status": item.get("validation_status"),
                     "base_prediction": base["prediction"], "alternative": preferred,
                     "final_prediction": chosen["prediction"], "route": status,
                     "candidate_pair": [rival, preferred], "model_choices": [row[:3] for row in comparisons],

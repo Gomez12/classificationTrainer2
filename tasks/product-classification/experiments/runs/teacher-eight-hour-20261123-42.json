@@ -1,0 +1,134 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-42",
+  "round": 42,
+  "python_hash_seed": 0,
+  "worker": "source_pair_adjudication_trial.py",
+  "max_run_seconds": 595,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230438,
+  "hypothesis": "Averaging both answer orders and subtracting neutral option preference reveals an evidence-dependent difference otherwise hidden by the strong first-position bias.",
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Unmodified recommendation on the new masked native development cohort"
+  },
+  "challenger": {
+    "id": "position-balanced-pair-evidence",
+    "changes": "Compare mean aligned scores across the two orders and quantify changes relative to a neutral-evidence control."
+  },
+  "panels": {
+    "eight_hour_draw_37_development_01": {
+      "count": 13,
+      "label": "New blinded source development · Bär.txt",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-01.json",
+        "sha256": "5ebbe90f068c4febadb0aaa8d0660dff6d39283a7bea563cd5eaf4140455e9d2"
+      }
+    },
+    "eight_hour_draw_37_development_02": {
+      "count": 24,
+      "label": "New blinded source development · Dump-English-webshopxml3.1.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-02.json",
+        "sha256": "3d7fae8dddeac925d30d85f87f8e3af5a0e1d84379c05516c72375a543650f54"
+      }
+    },
+    "eight_hour_draw_37_development_03": {
+      "count": 46,
+      "label": "New blinded source development · Dump-dutch-webshop.txt.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-03.json",
+        "sha256": "aa53c9b23ab60262799fe5cb77d3a7d516715c88882ad12794bf59ac1a90d2ae"
+      }
+    },
+    "eight_hour_draw_37_development_04": {
+      "count": 21,
+      "label": "New blinded source development · Makita.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-04.json",
+        "sha256": "99f5cad2c54ee62f589c21cfc89ac259af904191f20016e0de3977b8d5c3d0d7"
+      }
+    },
+    "eight_hour_draw_37_development_05": {
+      "count": 15,
+      "label": "New blinded source development · asf-fischer.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-05.json",
+        "sha256": "d96e4d94724c58f65300b3a4fb6402093befc8690e214141bb81482f58aac095"
+      }
+    },
+    "eight_hour_draw_37_development_06": {
+      "count": 46,
+      "label": "New blinded source development · dump-french-webshopxml.xml.zip",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-06.json",
+        "sha256": "0e0aee63167df5fe56424cfd9468b31cd3a76ad37349b58e4d5991d8c0b4734f"
+      }
+    },
+    "eight_hour_draw_37_development_07": {
+      "count": 14,
+      "label": "New blinded source development · mascot.xml",
+      "native_review": {
+        "file": "teacher-eight-hour-20261123-draw-37-development-source-07.json",
+        "sha256": "4aae1481e5086e534cef970c52713989903e5a4e86042a7d5d78c461a51a03c4"
+      }
+    }
+  },
+  "pair_adjudication": {
+    "source_round": 39,
+    "config_sha256": "171474ffd0610f721d5ed9bc1eae80aead98bca848117bb8d598e46d901f7df0",
+    "prompt": {
+      "path": "experiments/candidates/role-comparison/compare-two-options.md",
+      "sha256": "5f8f70505d115fe43a6eec94fefa0a65b4947c985bef03e32d2bcf62b22d1a0b"
+    },
+    "balance_positions": true
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "3883529a6508d82909edab4b84f54076449962205ab0d88f9bc01b2b5d7ef894",
+    "tools/source_pair_adjudication_trial.py": "048621e99f44d44fd7d6f28b6d8000aa7fbfb23720665a78597f63775fbf17e0",
+    "tools/source_route_replay_trial.py": "715964acd35b1d292c86d26358d7bb65dd96c305c2c0252f9e740527c4866a0d",
+    "tools/source_failure_partition_trial.py": "52d7fc6b2f1c106b928a3fbd1c29049ddba8bd67401482b230a17aa5f744e875",
+    "tools/record_teacher_review.py": "9127f12153f395353d7080c9e3d0ad7c42b19cbfb6e88a8bee25f6cb045713b8",
+    "tools/breadth_trial.py": "6d7cb60f26b9afb4e5a798805ad903f4ca65b10ab9c5f132f1b24e3b6d6a223e",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "experiments/candidates/role-comparison/compare-two-options.md": "5f8f70505d115fe43a6eec94fefa0a65b4947c985bef03e32d2bcf62b22d1a0b"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/source_pair_adjudication_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-42.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1598248.731873041"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 595,
+  "started_at": "2026-11-23T02:54:55.451684+00:00",
+  "status": "completed",
+  "elapsed_seconds": 274.025,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T03:04:50.440761+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T02:59:29.517699+00:00"
+}
