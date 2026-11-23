@@ -444,7 +444,9 @@
     "experiments/artifacts/scale-transfer-matched-entailment-v3-step-270/manifest.json",
     "experiments/artifacts/scale-transfer-matched-entailment-v3-step-510/manifest.json",
     "experiments/artifacts/eight-hour-role-shortlist-v1-step-198/manifest.json",
-    "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json"
+    "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json",
+    "experiments/artifacts/eight-hour-paired-review-v1-step-138/manifest.json",
+    "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -2624,25 +2626,26 @@
     }
   },
   "latest_training": {
-    "run": "teacher-eight-hour-20261123-09",
+    "run": "teacher-eight-hour-20261123-14",
     "session": "teacher-eight-hour-20261123",
     "objective": "candidate_choice",
-    "steps": 393,
+    "steps": 279,
+    "cumulative_optimizer_updates_across_objectives": 672,
     "status": "partial",
     "device": "mps",
     "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
-    "progress": "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/training-progress.json",
-    "outcome": "First role-shortlist checkpoint. Held-out evaluation pending.",
+    "progress": "experiments/artifacts/eight-hour-paired-review-v1-step-279/training-progress.json",
+    "outcome": "Matched candidate-present and candidate-absent continuation. Independent comparison pending.",
     "checkpoints": [
       {
-        "manifest": "experiments/artifacts/eight-hour-role-shortlist-v1-step-198/manifest.json",
-        "sha256": "cb1571bc41eea88f68e8291c5c14572b6f97614e6c76cd070a8c5553d03adeb1",
-        "steps": 198
+        "manifest": "experiments/artifacts/eight-hour-paired-review-v1-step-138/manifest.json",
+        "sha256": "dcf250d54108fd7f6fc86b45c0d27e1169f7ca3abeb3f3c4fe8884f8bd9567d8",
+        "steps": 138
       },
       {
-        "manifest": "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json",
-        "sha256": "d81651533f6870c320b9a0781b5f81424da58f89f81cbe12d732fb2c6f217fee",
-        "steps": 393
+        "manifest": "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json",
+        "sha256": "9651f7c0efa36bf8b9fcb5742ba820f923415e94dfa009fdd8a469bafc89412f",
+        "steps": 279
       }
     ]
   },
@@ -2843,6 +2846,6 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 13
+    "reviewed_runs": 14
   }
 }

@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T23:52:10.613697+00:00",
   "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 13",
-  "updated_at": "2026-11-23T00:39:06.790017+00:00",
+  "phase": "Teacher reviewed run 14",
+  "updated_at": "2026-11-23T00:54:35.986138+00:00",
   "rounds": [
     {
       "round": 1,
@@ -2574,6 +2574,85 @@
           "Validated that the trainer now exposes the optional matched review weight. Existing experiments retain their earlier default behavior."
         ],
         "next_experiment": "Run the same bounded fit on novel training groups, using the validated launcher and the same checkpoint, targets and optimizer choice."
+      }
+    },
+    {
+      "round": 14,
+      "hypothesis": "Matched supervised abstention on the same item with and without a valid candidate gives better coverage and fewer unsupported issues than the existing distinct withheld choice training.",
+      "status": "partial",
+      "started_at": "2026-11-23T00:39:07.275074+00:00",
+      "metrics": {},
+      "resumed_from": {
+        "adapter": {
+          "path": ".artifacts/teacher-eight-hour-20261123/adapter-09/step-393",
+          "files": {
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+            "adapter_model.safetensors": "1b967c9a0a1e0b8d8e496892920e1f917489093e9c355fa6789ff8607c4565f9",
+            "training-state.pt": "8d69910564eb1a7253d1de1a9be2e985a9f9b190f9151d1058aea879e0b171f1"
+          },
+          "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+          "steps": 393
+        },
+        "training_offset": 393,
+        "optimizer": "fresh"
+      },
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-23T00:53:55.233395+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 340,
+        "completed": 279,
+        "first_loss": 1.22265625,
+        "last_loss": 1.8805196285247803,
+        "records": 1507,
+        "parameters": 53248,
+        "targets": {
+          "supported": 258,
+          "authored": 11,
+          "paired_review_labels": 132,
+          "counterfactual_pairs": 132,
+          "insufficient": 21
+        },
+        "training_offset": 393,
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-eight-hour-20261123/adapter-14/step-279",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "5e7a82f50d78c49db3f2ab5f51d75f01d9bb6f5360379e1b19807c29be607be1",
+          "training-state.pt": "d1cef3a7cd44653f1818fc0fa0a97ddd4a507b5eee774b030a034736cf616005"
+        },
+        "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+        "steps": 279
+      },
+      "finished_at": "2026-11-23T00:53:55.233377+00:00",
+      "peak_process_rss_bytes": 1939963904,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "lfm3-role-shortlist-paired-review-v1",
+        "changes": "Resume the real learned weights on new audited groups, with candidate-matched review cross-entropy."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 888.121,
+      "journal_status": "completed",
+      "decision": "Measure the paired review objective on the same untouched-by-training development records",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T00:54:35.985974+00:00",
+        "assessment": "Completed 279 additional Apple Metal updates over 279 new training groups in 888.121 seconds (18.85 updates per minute), peak RSS 1.94 GB. The fresh segment includes 132 matched missing-option reviews and 21 insufficient-evidence groups. No new evaluation groups or paired evaluation outcomes in the fit. The offset and seed verify zero repeated training groups between the two segments.",
+        "examples": [
+          "Saved finite nonzero LoRA weights at 138 and 279 new updates, with optimizer state. Median missing-option review loss on the first and last groups of 30 pairs was 2.278 and 0.640. Different training rows make this a fit trace.",
+          "A matched pair preserves the same article and seven catalog choices. The eighth choice removes the supported leaf and adds a distinct alternative."
+        ],
+        "next_experiment": "Compare unchanged unadapted LFM3 and the continued fit on the exact same 113 provisional real and 24 authored evaluation records. Inspect errors and apply the frozen confirmation gate only if worthwhile."
       }
     }
   ],
