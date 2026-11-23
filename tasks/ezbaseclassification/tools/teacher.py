@@ -14,6 +14,7 @@ from framework.experiments.runner import now, run
 from framework.methodology.state import ROOT, digest, git, identifier, inventory as file_inventory, prepare, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, chart, render, table
+from quality_history import render_quality_history
 
 TASK = ROOT / "tasks/ezbaseclassification"
 STATE = TASK / "TASK_STATE.json"
@@ -30,7 +31,7 @@ PROFILE_RECEIPT = SOURCE_TASK / "experiments/sessions/teacher-eight-hour-2026112
 PROGRESS = FOLDER / "progress.json"
 
 
-def render_session(progress):
+def render_session(progress, *, dashboard_only=False):
     state = read_json(STATE)
     phases = progress["runs"] + ([progress["current"]] if progress.get("current") else [])
     sections = [("Session", table(("Measure", "Value"), [
@@ -121,10 +122,19 @@ def render_session(progress):
             sections.append((label, table(("Run", "Measure", "Value"), measured)))
     if progress.get("final"):
         sections.append(("Session outcome", bullets(progress["final"]["report"])))
-    report = TASK / f"deliverables/CurrentState/session-{SESSION}.html"
+    session = identifier(progress["session"])
+    report = TASK / f"deliverables/CurrentState/session-{session}.html"
     link = f"<a href='{escape(report.name)}'>Open the session report</a>"
-    for path in (report, report.parent / "index.html"):
-        view = [("Session report", link), *sections] if path.name == "index.html" else sections
+    dashboard = report.parent / "index.html"
+    for path in (dashboard,) if dashboard_only else (report, dashboard):
+        view = sections
+        if path.name == "index.html":
+            try:
+                history = render_quality_history(TASK, state, progress)
+            except (KeyError, OSError, ValueError) as error:
+                print(f"Dashboard quality history could not be rendered: {error}", file=sys.stderr)
+                history = "<p>The archived model comparisons could not be loaded.</p>"
+            view = ([("Model progress", history)] if history else []) + [("Session report", link), *sections]
         draft = path.with_suffix(".tmp")
         render(draft, "EZ-base classification", progress["phase"], view)
         if progress["status"] not in {"completed", "stopped", "paused"}:
@@ -296,5 +306,11 @@ if __name__ == "__main__":
     action = sys.argv[1]
     if action == "start":
         start(int(sys.argv[2]) if len(sys.argv) > 2 else 1800, Path(sys.argv[3]) if len(sys.argv) > 3 else None)
+    elif action == "dashboard":
+        state = read_json(STATE)
+        active = state.get("active_session")
+        path = (FOLDER.parent / identifier(active["id"]) / "progress.json" if active
+                else TASK / state["sessions"][-1]["evaluation"])
+        render_session(read_json(path), dashboard_only=True)
     else:
         {"launch": launch, "review": review, "finish": finish}[action](Path(sys.argv[2]))
