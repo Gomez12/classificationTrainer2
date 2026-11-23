@@ -101,6 +101,21 @@ def prepared_panel(task, state):
     )
 
 
+def prepared_training_panel(task, state):
+    path = state["datasets"].get("million_training_ready")
+    if not path:
+        return ""
+    data = read_json(task / path)
+    return (
+        "<aside class='quality-prepared'>"
+        f"<p><strong>{data['records']:,} source-grounded synthetic training examples ready</strong></p>"
+        f"<p>{data['exact']:,} exact labels · {data['review_controls']:,} review controls · "
+        f"{data['families']:,} catalog families · {data['leaves']:,} level-4 categories</p>"
+        f"<p>{len(data['shards']):,} training shards · "
+        f"<a href='../../{escape(path, quote=True)}'>Training dataset manifest</a></p></aside>"
+    )
+
+
 def render_quality_history(task, state, progress):
     registry = task / "experiments/quality-history.json"
     runs = archived_runs(task, state, progress)
@@ -124,7 +139,7 @@ def render_quality_history(task, state, progress):
                        key=lambda entry: chronology[entry["id"]])
             latest = max(latest, (chronology[last["id"]], next(reversed(measurements))))
         panels.append(content)
-    prepared = prepared_panel(task, state)
+    prepared = prepared_training_panel(task, state) + prepared_panel(task, state)
     if not panels:
         return STYLE + prepared if prepared else ""
     status = f"<p><strong>Latest measured model · {escape(latest[1])}</strong></p>" if latest[1] else ""

@@ -1,0 +1,116 @@
+{
+  "id": "teacher-million-20261123-05-remove-evidence-collisions",
+  "hypothesis": "Reusing uniquely worded cases and filling the gap under the strict evidence rule preserves scope and reaches the exact target.",
+  "scope": "strict_deduplicated_training_release",
+  "config_version": "1",
+  "models": [],
+  "run_limit_seconds": 875,
+  "input_scope": ".artifacts/ezbaseclassification/teacher-million-20261123/training-scope.json",
+  "seed": 65118,
+  "exact_target": 1000000,
+  "review_target": 50000,
+  "shard_size": 50000,
+  "reuse_parent": true,
+  "publish": true,
+  "parent": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-long-evidence-curriculum-v1-combined.jsonl.gz",
+    "sha256": "f6874b28b929f77b030959db8244bfeea47d5b3cc8371dfa0308c22a9f945fbf",
+    "records": 362968
+  },
+  "evaluation_manifests": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-provisional-dirty-v1.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json"
+  ],
+  "evaluation_evidence": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-development-25000.jsonl.gz",
+      "sha256": "afcfc2545aaced71720a5266693437a8939d2dbede554a4f38f8aa839c067c34"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz",
+      "sha256": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-confirmation.jsonl.gz",
+      "sha256": "2b2eb8db7a2147cc2bb75aabc9e22eecf4efd504a7b77ed5bf80454140bc8c3f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+      "records": 1196,
+      "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+      "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/dirtyinput-grounded-golden-55k-v1-normalized.jsonl.gz",
+      "records": 55000,
+      "sha256": "ac5d62cff08281153c3bfb9dc3a942d35a4b28e2ed51e720709573808394f914",
+      "payload_sha256": "a4f27b79ef77bfe94110dd5bbba7ddd9f2e29c5a0e7bdd33bb554274d67ff779"
+    }
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json": "af8c24502a5430d0df6a319834f9b9b8be0c21aa5dfbde9e76fcb34ea02c34fb",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json": "fe44e7f25156d36470c98e7ec762b580052ad4b9791d384034b7c388f1b18f7f",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json": "47ca667fd8fdbf3d34ad952aa4e2e485a9b3996a4271d563c60341f290fb9fa5",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json": "66ab2dddac9fb793023e20ae50217b5b357d93e38bbe33fa58a7a33963550446",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json": "0d4735a216872b59a7605aa2991f6b4ad659ac8d7c22d496b9b2793a485264be",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json": "52f94dae9c14d51c2d8fb31147b3a2ce0ae6273c1d1c28ab0cec5720715b05ed",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-development-25000.jsonl.gz": "afcfc2545aaced71720a5266693437a8939d2dbede554a4f38f8aa839c067c34",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-development.jsonl.gz": "e7de546931cce1fa3a5f4e73a731b2df60f9595344b8d9e28131b6d5a0a99e28",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-confirmation.jsonl.gz": "2b2eb8db7a2147cc2bb75aabc9e22eecf4efd504a7b77ed5bf80454140bc8c3f",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/dirtyinput-grounded-golden-55k-v1-normalized.jsonl.gz": "ac5d62cff08281153c3bfb9dc3a942d35a4b28e2ed51e720709573808394f914",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-long-evidence-curriculum-v1-combined.jsonl.gz": "f6874b28b929f77b030959db8244bfeea47d5b3cc8371dfa0308c22a9f945fbf",
+    ".artifacts/ezbaseclassification/teacher-million-20261123/training-scope.json": "0d5826413d1ae1eedd42487edee76f32b1ebc23f096a0bb6e4c8eb4117c1374f",
+    "tasks/product-classification/tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    ".artifacts/ezbaseclassification/teacher-million-20261123/teacher-million-20261123-02-pilot.json": "46fe94eb81f981d140ffa6afe1902d73f923087770a49839b1c73fdf6070e53e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-million-20261123/teacher-million-20261123-04-verify-million.json": "2aff9383808da5e0890f6362084298d35cebf4fc9cea6fef52807a76926ec7a3",
+    ".artifacts/ezbaseclassification/teacher-million-20261123/teacher-million-20261123-03-million-build.json": "efb08f7c9a6e25ea80d3b8091950aa28a0a326602f31bf4fa65cb73f979b523f",
+    "tasks/ezbaseclassification/experiments/snapshots/teacher-million-20261123/training-candidate-before-strict-dedup.manifest.json": "bdef055f9a896bb3ad46e61189914cbef15ea93c15433361f8f86fe5ef421d24"
+  },
+  "implementations": {
+    "tools/training_scale_build.py": "62fc30d59a1d0f2dead8380669a42a080bc32837853b233b46fafa7b132a0680",
+    "tools/training_scale_scope.py": "1fd3c90cecaa5a5577b34c361523faf7c6e7e126ac56eead038f2ac9b2ec96ec",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "1a9f9382a5d993bbd0bb92d5fc9162c713969ac678f07f3ed07c2838111df25c",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/training_scale_build.py",
+    "--config",
+    "experiments/configs/teacher-million-20261123-05-remove-evidence-collisions.json"
+  ],
+  "resume_receipt": ".artifacts/ezbaseclassification/teacher-million-20261123/teacher-million-20261123-03-million-build.json",
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "clean_resume": true,
+  "publication_version": "2",
+  "session_id": "teacher-million-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 2700,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T13:28:33.805481+00:00",
+  "status": "completed",
+  "elapsed_seconds": 65.734,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T14:00:39.686109+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T13:29:39.550099+00:00"
+}

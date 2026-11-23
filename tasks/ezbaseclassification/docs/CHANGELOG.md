@@ -2,6 +2,7 @@
 
 ## Task definition 1.1.0
 
+- Published 1,050,000 deduplicated synthetic training examples. The set contains one million exact EZ-base labels and 50,000 review cases, spans 692 input-supported catalog families and preserves the registered evaluation exclusions.
 - Prepared 55,000 input-grounded Golden Synthetic records from all nine source profiles. Verified 50,000 exact references and 5,000 review controls through the six source formats, with 220 frozen batches ready for matched model evaluation.
 - Expanded the source-shaped curriculum to 362,968 verified training records. Froze 25,000 development and 5,000 confirmation records with disjoint catalog families.
 - Compared evidence retention on 25,000 physical stress variants and checked the complete 267,521 articles from seven DirtyInput exports for count and identity consistency.
