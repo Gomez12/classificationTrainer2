@@ -32,7 +32,10 @@
     "experiments/runs/teacher-hill-20261123-19-protected-confirmation.json",
     "experiments/runs/teacher-hill-20261123-20-dirtyinput-comparison.json",
     "experiments/runs/teacher-hill-20261123-21-native-retrieval.json",
-    "experiments/runs/teacher-hill-20261123-22-menu-width.json"
+    "experiments/runs/teacher-hill-20261123-22-menu-width.json",
+    "experiments/runs/teacher-golden-scale-20261123-01-source-scope.json",
+    "experiments/runs/teacher-golden-scale-20261123-02-build-golden.json",
+    "experiments/runs/teacher-golden-scale-20261123-03-freeze-batches.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -43,7 +46,8 @@
     "source_shaped_long_evidence_curriculum_v1": "datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json",
     "source_shaped_golden_development_v2": "datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json",
     "source_shaped_golden_confirmation_v2": "datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json",
-    "teacher_provisional_dirty_v1": "datasets/checkdata/teacher-provisional-dirty-v1.manifest.json"
+    "teacher_provisional_dirty_v1": "datasets/checkdata/teacher-provisional-dirty-v1.manifest.json",
+    "golden_scale_ready": "datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -84,9 +88,13 @@
   ],
   "evaluations": [
     "experiments/evaluations/teacher-30m-20261123.json",
-    "experiments/evaluations/teacher-hill-20261123.json"
+    "experiments/evaluations/teacher-hill-20261123.json",
+    "experiments/evaluations/teacher-golden-scale-20261123.json"
   ],
   "known_problems": [
+    "The 55,000-case panel has verified reference labels and is pending matched model scoring.",
+    "Case composition follows usable input-derived category anchors. Results will describe synthetic coverage, with small samples for certain languages and suppliers.",
+    "Forty-seven exact references fall outside the fixed eight-candidate shortlist.",
     "Native label confidence and release-level classification quality remain provisional.",
     "The adapted model issues unsupported classifications on supplier inputs where the correct catalog option was omitted.",
     "The protected confirmation has 5,000 frozen menus and 491 completed paired model predictions.",
@@ -95,6 +103,8 @@
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Score batches on the same model settings and retain each completed product ID before continuing. Use the full joined batch results for an enlarged dashboard comparison.",
+    "Exclude the new panel's reserved families from any upcoming optimizer draw, including the earlier full catalog curriculum.",
     "Compare ten- and twelve-option menus with fixed model weights on independently scoped supplier labels, including missing-menu controls.",
     "Generate training-only negatives for unsupported candidate menus using the noisier supplier shape profiles.",
     "Evaluate multilingual menu descriptions for tabular inputs whose input language is unknown.",
@@ -117,6 +127,15 @@
       "evaluation": "experiments/evaluations/teacher-hill-20261123.json",
       "report": "deliverables/CurrentState/session-teacher-hill-20261123.html",
       "experimental_seconds": 5738.114,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-golden-scale-20261123",
+      "started_at": "2026-11-23T13:00:28.888674+00:00",
+      "finished_at": "2026-11-23T13:09:26.098753+00:00",
+      "evaluation": "experiments/evaluations/teacher-golden-scale-20261123.json",
+      "report": "deliverables/CurrentState/session-teacher-golden-scale-20261123.html",
+      "experimental_seconds": 54.085,
       "status": "completed"
     }
   ],
@@ -148,7 +167,8 @@
     "syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json": "52f94dae9c14d51c2d8fb31147b3a2ce0ae6273c1d1c28ab0cec5720715b05ed",
     "checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json": "47ca667fd8fdbf3d34ad952aa4e2e485a9b3996a4271d563c60341f290fb9fa5",
     "checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json": "66ab2dddac9fb793023e20ae50217b5b357d93e38bbe33fa58a7a33963550446",
-    "checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc"
+    "checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc",
+    "checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json": "0d4735a216872b59a7605aa2991f6b4ad659ac8d7c22d496b9b2793a485264be"
   },
   "task_history": [
     {

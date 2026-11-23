@@ -2,6 +2,7 @@
 
 ## Task definition 1.1.0
 
+- Prepared 55,000 input-grounded Golden Synthetic records from all nine source profiles. Verified 50,000 exact references and 5,000 review controls through the six source formats, with 220 frozen batches ready for matched model evaluation.
 - Expanded the source-shaped curriculum to 362,968 verified training records. Froze 25,000 development and 5,000 confirmation records with disjoint catalog families.
 - Compared evidence retention on 25,000 physical stress variants and checked the complete 267,521 articles from seven DirtyInput exports for count and identity consistency.
 - Measured unadapted LFM3 and the 216-update adapter on 200 independent families. Exact outcomes increased from 42 to 105 on 166 eligible cases, and wrong issued outcomes increased from 11 to 15.

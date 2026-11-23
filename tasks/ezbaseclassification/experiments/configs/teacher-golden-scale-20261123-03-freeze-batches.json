@@ -1,0 +1,30 @@
+{
+  "id": "teacher-golden-scale-20261123-03-freeze-batches",
+  "hypothesis": "Frozen menus and family-first batches avoid repeating input parsing and retrieval in later model runs, and keep all evaluations matched.",
+  "scope": "inference_ready_candidate_lists",
+  "config_version": "1",
+  "models": [],
+  "run_limit_seconds": 690,
+  "batch_size": 250,
+  "seed": 61571,
+  "dataset": ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/golden-scale-dataset.json",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/golden-scale-dataset.json": "94fe96ab7cf2a46423ab2c789319d5d409add1d1273facb9856091e677029888",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/dirtyinput-grounded-golden-55k-v1-normalized.jsonl.gz": "ac5d62cff08281153c3bfb9dc3a942d35a4b28e2ed51e720709573808394f914"
+  },
+  "implementations": {
+    "tools/golden_scale_menus.py": "92c715d8f3dab1a1aade1ac367049f4a193fcc8c6736876d1c5d849998b73663",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "1a9f9382a5d993bbd0bb92d5fc9162c713969ac678f07f3ed07c2838111df25c"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/golden_scale_menus.py",
+    "--config",
+    "experiments/configs/teacher-golden-scale-20261123-03-freeze-batches.json"
+  ]
+}

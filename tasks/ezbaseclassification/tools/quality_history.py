@@ -7,6 +7,10 @@ from framework.methodology.state import read_json
 
 STYLE = """
 <style>
+.quality-prepared{background:var(--wash);border:1px solid var(--line);border-radius:8px;
+padding:14px 16px;margin:0 0 18px}
+.quality-prepared p{margin:0 0 4px}
+.quality-prepared p:last-child{margin:0;font-size:.88rem}
 .quality-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .quality-history>:first-child,.quality-history details{grid-column:1/-1}
 .quality-panel+.quality-panel{padding-top:20px;border-top:1px solid var(--line)}
@@ -82,6 +86,21 @@ def outcome_row(version, metric):
     )
 
 
+def prepared_panel(task, state):
+    path = state["datasets"].get("golden_scale_ready")
+    if not path:
+        return ""
+    data = read_json(task / path)
+    return (
+        "<aside class='quality-prepared'>"
+        f"<p><strong>{data['records']:,} input-grounded Golden Synthetic products ready for evaluation</strong></p>"
+        f"<p>{data['exact']:,} exact references · {data['review_controls']:,} review controls · "
+        f"{data['independent_families']:,} catalog families · {len(data['sources'])} supplier profiles</p>"
+        f"<p>{len(data['batches']):,} batches with frozen shortlists · "
+        f"<a href='../../{escape(path, quote=True)}'>Dataset manifest</a></p></aside>"
+    )
+
+
 def render_quality_history(task, state, progress):
     registry = task / "experiments/quality-history.json"
     runs = archived_runs(task, state, progress)
@@ -105,15 +124,16 @@ def render_quality_history(task, state, progress):
                        key=lambda entry: chronology[entry["id"]])
             latest = max(latest, (chronology[last["id"]], next(reversed(measurements))))
         panels.append(content)
+    prepared = prepared_panel(task, state)
     if not panels:
-        return ""
+        return STYLE + prepared if prepared else ""
     status = f"<p><strong>Latest measured model · {escape(latest[1])}</strong></p>" if latest[1] else ""
     legend = "".join(
         f"<span><span class='quality-key quality-{kind}' aria-hidden='true'></span>{label}</span>"
         for kind, label in (("exact", "Exact level 4"), ("wrong", "Wrong"), ("review", "Abstained"))
     )
     return (
-        STYLE + status + "<p>Each chart compares models on the same products. Percentages use all products "
+        STYLE + prepared + status + "<p>Each chart compares models on the same products. Percentages use all products "
         "with an exact reference. Review controls track correct abstentions on separate cases.</p>"
         f"<div class='quality-legend'>{legend}</div><div class='quality-history'>{''.join(panels)}</div>"
     )

@@ -1,0 +1,93 @@
+{
+  "id": "teacher-golden-scale-20261123-01-source-scope",
+  "hypothesis": "Evidence-backed occurrence in the actual nine source exports provides a narrower and more relevant Golden Synthetic scope than unrestricted catalog sampling.",
+  "scope": "source_constrained_golden_scope",
+  "config_version": "1",
+  "models": [],
+  "run_limit_seconds": 585,
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "blocked_family_manifests": [
+    "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json"
+  ],
+  "checkpoints": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-30m-20261123/catalog-choice-step-033",
+      "steps": 33,
+      "files": {
+        "adapter_model.safetensors": "d631a01d2c735eb76c3d888bf84bd7c9965a3c111ef26341536db3e587169190",
+        "training.json": "e9324921c403f6ea585046bb928b7fa853a381bfeb71c10c6f6a20df25af27bd",
+        "optimizer.pt": "e34de24a069eb25752ea7a5517febc2761053b83ad70f75412057229cda0763a",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-09-fit-step-0216",
+      "steps": 216,
+      "examples": 216,
+      "files": {
+        "adapter_model.safetensors": "86cc8af80f4a658978154eba4446637bd95a0d4def6115478211de552705aece",
+        "training.json": "73db3aaeea0404182b61b39bfd65eecb1a4a8cba59fb968d8db82ac0a0c20f54",
+        "optimizer.pt": "5b8daf80eb06ab597bdd539f7abc6daa975f0b6f9df4325790b46ad26680b90c",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+      "steps": 696,
+      "examples": 696,
+      "files": {
+        "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+        "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+        "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    }
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "inputs": {
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json": "52f94dae9c14d51c2d8fb31147b3a2ce0ae6273c1d1c28ab0cec5720715b05ed",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json": "66ab2dddac9fb793023e20ae50217b5b357d93e38bbe33fa58a7a33963550446",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b"
+  },
+  "implementations": {
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_inventory.py": "dd5c88693f5604d525433b3b133b2db552847f29d671963b8371cee238104d58",
+    "tools/teacher.py": "1a9f9382a5d993bbd0bb92d5fc9162c713969ac678f07f3ed07c2838111df25c"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/golden_input_scope.py",
+    "--config",
+    "experiments/configs/teacher-golden-scale-20261123-01-source-scope.json"
+  ],
+  "session_id": "teacher-golden-scale-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 1800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T13:00:52.858354+00:00",
+  "status": "completed",
+  "elapsed_seconds": 15.138,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T13:30:28.888674+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T13:01:08.002012+00:00"
+}
