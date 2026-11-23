@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T23:52:10.613697+00:00",
   "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 8",
-  "updated_at": "2026-11-23T00:10:08.456950+00:00",
+  "phase": "Teacher reviewed run 10",
+  "updated_at": "2026-11-23T00:26:22.184553+00:00",
   "rounds": [
     {
       "round": 1,
@@ -1296,6 +1296,161 @@
           "A glove with explicitly different variant metadata was verified against the offered hard alternatives. A French example names only compatible equipment and has an explicit review target. Missing exact labels caused the largest prior coverage ceiling."
         ],
         "next_experiment": "Fit on the same eight-way options as the upcoming evaluation, randomize positions, and use distinct controlled omissions to teach review when no supported leaf is offered. Save full optimizer state."
+      }
+    },
+    {
+      "round": 9,
+      "hypothesis": "Training the choice scorer on hard audited role candidates and a fixed rate of missing-exact controls improves useful exact product labels without promoting unrelated alternatives.",
+      "status": "partial",
+      "started_at": "2026-11-23T00:10:09.109260+00:00",
+      "metrics": {},
+      "phase": "Saved the weight-training results for Teacher review",
+      "updated_at": "2026-11-23T00:24:55.775402+00:00",
+      "device": "mps",
+      "training_progress": {
+        "steps": 650,
+        "completed": 393,
+        "first_loss": 9.722049713134766,
+        "last_loss": 0.1816016137599945,
+        "records": 1507,
+        "parameters": 53248,
+        "targets": {
+          "supported": 279,
+          "authored": 19,
+          "withholding_attempts": 89,
+          "missing_expected": 89,
+          "insufficient": 25
+        },
+        "training_offset": 0,
+        "withhold_expected_every": 4,
+        "unique_examples": 393,
+        "unique_groups": 393,
+        "withhold_distinct": true,
+        "lora_geometry": {
+          "rank": 8,
+          "attention_layers": [
+            22
+          ]
+        },
+        "fit_state": "retained"
+      },
+      "exit_code": 0,
+      "adapter": {
+        "path": ".artifacts/teacher-eight-hour-20261123/adapter-09/step-393",
+        "files": {
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+          "adapter_model.safetensors": "1b967c9a0a1e0b8d8e496892920e1f917489093e9c355fa6789ff8607c4565f9",
+          "training-state.pt": "8d69910564eb1a7253d1de1a9be2e985a9f9b190f9151d1058aea879e0b171f1"
+        },
+        "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+        "steps": 393
+      },
+      "finished_at": "2026-11-23T00:24:55.775374+00:00",
+      "peak_process_rss_bytes": 1963130880,
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "lfm3-role-shortlist-fit-v1",
+        "changes": "Fresh single-layer rank-eight LoRA. Position randomization and distinct withholding."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 886.749,
+      "journal_status": "completed",
+      "decision": "Archive the genuine fit and freeze one more independently authored evaluation panel",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T00:25:26.087765+00:00",
+        "assessment": "The bounded Apple Metal fit completed 393 actual optimizer updates over 393 groups in 886.749 seconds (26.6 updates per minute), with peak RSS about 1.96 GB. There were 279 supported cases, 89 distinct withheld-option cases and 25 insufficient cases. The held-out comparison has not been scored and introduces no paired evaluation outcomes. The complete 650-update target reached the planned review boundary.",
+        "examples": [
+          "The supported-choice median training loss was 0.438 on the first 100 and 0.182 on the last 100 examples. Missing-option medians were 2.522 and 3.632 on different groups. The two archived weight states have nonzero LoRA updates and original optimizer and random state."
+        ],
+        "next_experiment": "Freeze and parse the additional manually authored development and confirmation cases before comparing the fitted and unadapted model on unseen article groups."
+      }
+    },
+    {
+      "round": 10,
+      "hypothesis": "Independent role, technical variant, and missing-evidence cases in native-shaped formats provide a broader validation signal for the fitted eight-way classifier.",
+      "status": "measured",
+      "started_at": "2026-11-23T00:25:26.759166+00:00",
+      "metrics": {},
+      "device": "cpu",
+      "synthetic_inventory": {
+        "development": {
+          "records": 24,
+          "positives": 24,
+          "groups": 24,
+          "families": 24,
+          "branches": 8,
+          "formats": {
+            "xml": 5,
+            "zip": 6,
+            "xlsx": 7,
+            "json": 6
+          },
+          "languages": {
+            "nl-NL": 6,
+            "fr": 7,
+            "en": 5,
+            "de": 6
+          },
+          "verified_parsing": 24,
+          "path": ".artifacts/teacher-eight-hour-20261123/variant-corpus-10/dirtyinput-decision-evidence-v1-development.jsonl",
+          "sha256": "2bdd0b0a1464a071e4bf2f8ffc75d4e11e6bbe99622b07c221cccd26b101119c",
+          "manifest_sha256": "3e76fb248c4aa9f44c2d4c25e1e67df75e320fa0ee44eebe00d30832c4d407e0"
+        },
+        "confirmation": {
+          "records": 36,
+          "positives": 24,
+          "groups": 24,
+          "families": 24,
+          "branches": 8,
+          "formats": {
+            "xlsx": 9,
+            "json": 11,
+            "xml": 9,
+            "zip": 7
+          },
+          "languages": {
+            "en": 9,
+            "de": 9,
+            "nl-NL": 9,
+            "fr": 9
+          },
+          "verified_parsing": 36,
+          "path": ".artifacts/teacher-eight-hour-20261123/variant-corpus-10/dirtyinput-decision-evidence-v1-confirmation.jsonl",
+          "sha256": "aaa8097405e46988330bf2c6a150f563f31b9c8edd75fb78ac0bcdf598579687",
+          "manifest_sha256": "7a1787dd1d27de529df4900bf46a4cc5d6edf63cd8cf04405bb0433a2481aaa2"
+        }
+      },
+      "phase": "Saved synthetic coverage and parser checks for Teacher review",
+      "updated_at": "2026-11-23T00:25:27.535972+00:00",
+      "peak_process_rss_bytes": 92012544,
+      "finished_at": "2026-11-23T00:25:27.535965+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "dirtyinput-decision-evidence-v1",
+        "changes": "Freeze 48 independently authored product families and twelve same-group controls."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.993,
+      "journal_status": "completed",
+      "decision": "Evaluate the fitted model on new source and synthetic development while keeping confirmation untouched",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T00:26:22.184191+00:00",
+        "assessment": "All 60 new authored examples parsed correctly in 0.993 seconds, with 48 distinct new families across eight branches. Development has 24 exact groups and confirmation has 24 other groups and twelve compatibility-only controls. The generator assigned all controls to confirmation from the source ordering. Existing native development supplies 21 missing-evidence controls, so the development stage retains a separate review test. There are no paired quality predictions yet.",
+        "examples": [
+          "Examples distinguish an automatically fed drain-cleaner replacement from the full machine and identify a radiator elbow by explicit connection and material. The protected split contains all four languages and all four serialized formats."
+        ],
+        "next_experiment": "Pair the unadapted and fitted LFM3 on the exact same independent-role candidates over newly reviewed native and authored development groups. Use sealed original model and adapter provenance."
       }
     }
   ],

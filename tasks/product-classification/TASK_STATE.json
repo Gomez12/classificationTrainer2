@@ -373,7 +373,9 @@
     "source-evidence-boundaries-v1-confirmation": "datasets/checkdata/goldensynthetic/source-evidence-boundaries-v1-confirmation.manifest.json",
     "source-scale-matched-entailment-v3": "datasets/syntheticdata/source-scale-matched-entailment-v3.manifest.json",
     "explicit-catalog-scope-query-v1-train": "datasets/syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json",
-    "role-shortlist-synthetic-curriculum-v1": "datasets/syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json"
+    "role-shortlist-synthetic-curriculum-v1": "datasets/syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json",
+    "dirtyinput-decision-evidence-v1-development": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-development.manifest.json",
+    "dirtyinput-decision-evidence-v1-confirmation": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -440,7 +442,9 @@
     "experiments/artifacts/scale-transfer-entailment-v2-step-240/manifest.json",
     "experiments/artifacts/scale-transfer-entailment-v2-step-500/manifest.json",
     "experiments/artifacts/scale-transfer-matched-entailment-v3-step-270/manifest.json",
-    "experiments/artifacts/scale-transfer-matched-entailment-v3-step-510/manifest.json"
+    "experiments/artifacts/scale-transfer-matched-entailment-v3-step-510/manifest.json",
+    "experiments/artifacts/eight-hour-role-shortlist-v1-step-198/manifest.json",
+    "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -886,7 +890,9 @@
     "checkdata/goldensynthetic/source-evidence-boundaries-v1-confirmation.manifest.json": "1334cac43f998e14eccb26c1b17bcc5992612e510d8fd4f5b979b207f6769d6d",
     "syntheticdata/source-scale-matched-entailment-v3.manifest.json": "b9a1cc182250160c489f5a888b0cc1eb98f19212aa5fce67ea7bc5fde3773a2b",
     "syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json": "92df7ae8735ca395f032a7892a4279ac3752c82292a7d0f2d1a880575c2d63ef",
-    "syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json": "19f4f2f56414955a731e03000d65cedd725dfec4b0c7028e4e802a74e545d155"
+    "syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json": "19f4f2f56414955a731e03000d65cedd725dfec4b0c7028e4e802a74e545d155",
+    "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-development.manifest.json": "3e76fb248c4aa9f44c2d4c25e1e67df75e320fa0ee44eebe00d30832c4d407e0",
+    "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json": "7a1787dd1d27de529df4900bf46a4cc5d6edf63cd8cf04405bb0433a2481aaa2"
   },
   "task_history": [],
   "session_summary": {
@@ -2618,34 +2624,27 @@
     }
   },
   "latest_training": {
-    "run": "teacher-scale-transfer-20261122-27",
-    "objective": "sold_item_query",
-    "steps": 420,
-    "status": "measured",
-    "dataset_sha256": "226565154714c7c4a0b81cff6a684e5908c60d829284dcbedc0c9979c97ff5cc",
-    "targets": {
-      "unidentified": 103,
-      "authored": 70,
-      "authored_scope": 140,
-      "catalogue_phrase": 317
-    },
+    "run": "teacher-eight-hour-20261123-09",
+    "session": "teacher-eight-hour-20261123",
+    "objective": "candidate_choice",
+    "steps": 393,
+    "status": "partial",
+    "device": "mps",
+    "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+    "progress": "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/training-progress.json",
+    "outcome": "First role-shortlist checkpoint. Held-out evaluation pending.",
     "checkpoints": [
       {
-        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-210/manifest.json",
-        "sha256": "732ec572d5c8864138ce10d01cd0378136c8b7dc379ea951ccbb6454a5d36246",
-        "steps": 210
+        "manifest": "experiments/artifacts/eight-hour-role-shortlist-v1-step-198/manifest.json",
+        "sha256": "cb1571bc41eea88f68e8291c5c14572b6f97614e6c76cd070a8c5553d03adeb1",
+        "steps": 198
       },
       {
-        "manifest": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/manifest.json",
-        "sha256": "a1d5d772a12bcd0a7249159da662361cfa9f4257494a8fe3b654c320007ce026",
-        "steps": 420
+        "manifest": "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json",
+        "sha256": "d81651533f6870c320b9a0781b5f81424da58f89f81cbe12d732fb2c6f217fee",
+        "steps": 393
       }
-    ],
-    "runtime_seconds": 547.088,
-    "device": "mps",
-    "session": "teacher-scale-transfer-20261122",
-    "progress": "experiments/artifacts/scale-transfer-catalog-scope-query-v1-step-420/training-progress.json",
-    "outcome": "Step 210 improved native shortlist recall from 19/27 to 20/27. The subsequent classifier retry added zero correct outputs."
+    ]
   },
   "fabric_qualifier_experiment": {
     "run": "teacher-confirmation-20261119-34",
@@ -2844,6 +2843,6 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 8
+    "reviewed_runs": 10
   }
 }
