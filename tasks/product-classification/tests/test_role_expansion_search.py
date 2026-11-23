@@ -1,6 +1,7 @@
 """Protect the fixed inference width of the experimental training search."""
 
 from pathlib import Path
+from random import Random
 import sys
 from types import SimpleNamespace
 import unittest
@@ -8,6 +9,7 @@ import unittest
 TASK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TASK / "tools"))
 from role_expansion_search import ROLE_REPLACEMENT_MODE, RoleExpansionSearch
+from train import ranking_example
 
 
 class RoleExpansionSearchTest(unittest.TestCase):
@@ -37,6 +39,25 @@ class RoleExpansionSearchTest(unittest.TestCase):
     def test_preserves_the_base_when_too_few_role_candidates_exist(self):
         self.role = self.role[:5]
         self.assertEqual(self.engine().retrieve_product(self.product, 8), self.baseline[:8])
+
+    def test_matches_training_lists_with_only_the_exact_slot_replaced(self):
+        candidate = self.role[3][0]
+        catalog = SimpleNamespace(nodes={path: {"en": path} for path, _ in self.role})
+        model = SimpleNamespace(tokens={code: [i] for i, code in enumerate("ABCDEFGHX")})
+        knobs = {"hybrid_limit": 8, "fusion_lexical_weight": 1.0,
+                 "fusion_abstain_bias_cap": 0.3, "fusion_abstain_bias_scale": 0.1}
+        classifier = SimpleNamespace(config=knobs, catalog=catalog, model=model, search=None, instructions="")
+        render = lambda _instruction, _evidence, _catalog, paths: paths.copy()
+        initial, _, target, _, purpose, missing = ranking_example(
+            classifier, self.product, {"expected": candidate}, self.engine(training_tail=True),
+            Random(5), render, require_supported=True, prepare_pair=True,
+        )
+        self.assertEqual(purpose, "supported")
+        self.assertEqual(initial[target], candidate)
+        self.assertEqual(len(initial), 8)
+        self.assertEqual(len(missing), 8)
+        self.assertNotIn(candidate, missing)
+        self.assertEqual([i for i, (a, b) in enumerate(zip(initial, missing)) if a != b], [target])
 
 
 if __name__ == "__main__":

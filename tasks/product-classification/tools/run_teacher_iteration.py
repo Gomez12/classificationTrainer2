@@ -122,7 +122,7 @@ def main():
                       "open_query_retrieval_trial.py", "open_query_rescue_trial.py",
                       "binary_shortlist_rerank_trial.py", "qualified_query_data_trial.py", "binary_prefill_trial.py",
                       "source_failure_partition_trial.py", "source_retrieval_ceiling_trial.py",
-                      "native_review_freeze_trial.py"}:
+                      "native_review_freeze_trial.py", "learned_review_threshold_trial.py"}:
         raise ValueError(f"Unknown Teacher experiment worker: {worker}")
     hash_seed = config.get("python_hash_seed", 0)
     if type(hash_seed) is not int or not 0 <= hash_seed < 2 ** 32:

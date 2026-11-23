@@ -1,0 +1,81 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-12",
+  "round": 12,
+  "python_hash_seed": 0,
+  "worker": "learned_review_threshold_trial.py",
+  "max_run_seconds": 180,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230137,
+  "hypothesis": "A fixed development-domain margin threshold and shortlist rank cap can retain some correct fit-specific labels while keeping existing issues and rejecting unsupported promotions.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "role-loRA-selective-decision-replay",
+    "changes": "Test rank and margin caps for unchanged decisions plus supported review recovery"
+  },
+  "threshold_replay": {
+    "paired_run": 11,
+    "diagnostics_sha256": "942731a3e35388667f1bfb43fc3866545075cd9ad996558a078f1acea59e9e12",
+    "margins": [
+      0.0,
+      0.8,
+      1.2,
+      1.6,
+      2.0,
+      2.5,
+      3.0,
+      4.0
+    ],
+    "ranks": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "7486bed317c4de71d3e91596c6d4cbf8e7f8c2330f017935945d4d5548975bf7",
+    "tools/learned_review_threshold_trial.py": "6ef02abfde8eb199204b4cdd4c4a17dbc3699fbea371047ec0e77a96406a3452",
+    "tools/breadth_trial.py": "b696f26e59dd544482b5f38f913b23c7d25777da68c04b67d5dfc533fe255ecc",
+    "tools/role_expansion_search.py": "635b3d47b18db4b86f120ae91316beb55ec75e82ef77a4d0611d9d7283a34605"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/learned_review_threshold_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-12.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1589578.98802275"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 180,
+  "started_at": "2026-11-23T00:37:20.362883+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.198,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T00:40:20.359095+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T00:37:20.597473+00:00"
+}

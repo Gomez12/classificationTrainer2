@@ -232,6 +232,7 @@ def main():
     parser.add_argument("--positive-target-gap", type=float, default=1.5)
     parser.add_argument("--abstain-target-gap", type=float, default=2.0)
     parser.add_argument("--counterfactual-weight", type=float, default=0.0)
+    parser.add_argument("--counterfactual-review-weight", type=float, default=0.0)
     parser.add_argument("--counterfactual-gap", type=float, default=1.75)
     parser.add_argument("--counterfactual-every", type=int, default=2)
     parser.add_argument("--role-every", type=int, default=0)
@@ -262,6 +263,7 @@ def main():
                              or not isfinite(args.matched_entailment_weight) or args.matched_entailment_weight < 0):
         parser.error("Matched entailment needs a fresh binary fit and a valid review interval, gap and weight")
     counterfactual = args.counterfactual_weight > 0
+    review_pair_weight = args.counterfactual_review_weight
     role_controls = None
     if args.role_every:
         if (args.role_every < 2 or args.deployment_search != "sealed_machine" or binary or branch
@@ -283,9 +285,11 @@ def main():
         parser.error("Target gaps require finite positive choice margins and a nonnegative penalty weight")
     if binary and args.deployment_search:
         parser.error("Candidate entailment uses the predeclared candidate pairs")
+    if not isfinite(review_pair_weight) or review_pair_weight < 0 or (review_pair_weight and not counterfactual):
+        parser.error("A matched review loss requires counterfactual choice training and a finite weight")
     if (not isfinite(args.counterfactual_weight) or not isfinite(args.counterfactual_gap)
             or args.counterfactual_weight < 0 or args.counterfactual_gap <= 0 or args.counterfactual_every < 1
-            or counterfactual and (binary or branch or args.deployment_search != "sealed_machine"
+            or counterfactual and (binary or branch or args.deployment_search not in {"sealed_machine", "sealed_role"}
                                    or args.withhold_expected_every or args.target_gap_weight)):
         parser.error("Counterfactual pairing needs an independent sealed choice-training recipe and valid controls")
     if branch and (args.deployment_search != "sealed_machine" or args.withhold_expected_every):
@@ -383,6 +387,8 @@ def main():
         fit_recipe["counterfactual"] = {
             "weight": args.counterfactual_weight, "gap": args.counterfactual_gap, "every": args.counterfactual_every,
         }
+    if review_pair_weight:
+        fit_recipe["counterfactual_review_weight"] = review_pair_weight
     if role_controls:
         fit_recipe["role_contrast"] = role_controls
     if order_fit:
@@ -519,6 +525,12 @@ def main():
                 false_gap = alternative[0, :-1].max() - alternative[0, -1]
                 delta = true_gap - false_gap
                 loss = loss + args.counterfactual_weight * torch.relu(args.counterfactual_gap - delta)
+                if review_pair_weight:
+                    paired_weights = alternative + (weights - raw)
+                    review_target = torch.tensor([paired_weights.size(-1) - 1], device=weights.device)
+                    review_loss = torch.nn.functional.cross_entropy(paired_weights, review_target)
+                    loss = (loss + review_pair_weight * review_loss) / (1.0 + review_pair_weight)
+                    targets["paired_review_labels"] += 1
                 targets["counterfactual_pairs"] += 1
         if args.target_gap_weight:
             opposing = torch.cat((weights[0, :index], weights[0, index + 1:]))
@@ -534,6 +546,8 @@ def main():
                 event["option_order_loss"] = float(consistency.detach())
             else:
                 event["counterfactual_delta"] = float(delta.detach())
+                if review_pair_weight:
+                    event["counterfactual_review_loss"] = float(review_loss.detach())
         if role_group:
             event["role_margins"] = role_margins
         if entailment_unit:

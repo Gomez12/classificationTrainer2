@@ -147,11 +147,14 @@ def main():
                         "--positive-target-gap", str(target_gap["supported"]),
                         "--abstain-target-gap", str(target_gap["abstain"])))
     if paired := controls.get("counterfactual"):
-        if objective != "candidate_choice" or set(paired) != {"weight", "gap", "every"}:
-            raise ValueError("Counterfactual training requires all three supervised choice controls")
+        required = {"weight", "gap", "every"}
+        if objective != "candidate_choice" or not required <= paired.keys() or paired.keys() - required - {"review_weight"}:
+            raise ValueError("Counterfactual training requires supervised choice controls")
         command.extend(("--counterfactual-weight", str(paired["weight"]),
                         "--counterfactual-gap", str(paired["gap"]),
                         "--counterfactual-every", str(paired["every"])))
+        if "review_weight" in paired:
+            command.extend(("--counterfactual-review-weight", str(paired["review_weight"])))
     if role := controls.get("role_contrast"):
         if objective != "candidate_choice" or set(role) != {"weight", "gap", "every"}:
             raise ValueError("Role contrast fitting requires supervised choices and all three controls")
