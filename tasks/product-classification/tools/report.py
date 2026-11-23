@@ -88,6 +88,10 @@ def training_inventory(state):
     if shortlisted := dataset_manifest(state, "shortlisted_choice_training"):
         rows.append(("Shortlisted product choices", shortlisted["records"],
                      f"Training split · {shortlisted['groups']} groups after the overlap audit"))
+    if reviewed := dataset_manifest(state, "reviewed_natural_choice_mix_v1"):
+        rows.append(("Reviewed DirtyInput mixed choice training", reviewed["records"],
+                     f"{reviewed['natural_records']:,} independently reviewed source groups · "
+                     f"{reviewed['synthetic_records']:,} synthetic groups · training split"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],

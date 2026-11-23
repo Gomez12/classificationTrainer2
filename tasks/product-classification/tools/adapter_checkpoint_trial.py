@@ -15,12 +15,13 @@ from time import monotonic
 
 from adapter_trials import load_adapter, verified_adapter_directory
 from archive_trial import reader
-from breadth_trial import load_panel, recorded_predictions
+from breadth_trial import load_panel, predict, recorded_predictions
 from framework.datasets.registry import read_jsonl
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
 from framework.release_management.releases import verify
 from long_trial import ROOT, TASK, page
+from role_expansion_search import ROLE_REPLACEMENT_MODE, RoleExpansionSearch
 from title_trial import predicted, quality
 
 
@@ -42,9 +43,12 @@ def matched_recipes(spec, session):
     by_withholding = spec.get("compare_distinct_withholding", False)
     by_roles = spec.get("compare_role_curriculum", False)
     by_continuation = spec.get("compare_optimizer_continuation", False)
-    if sum((by_rate, by_margin, by_geometry, by_withholding, by_roles, by_continuation)) > 1:
+    by_natural = spec.get("compare_reviewed_natural_curriculum", False)
+    if sum((by_rate, by_margin, by_geometry, by_withholding, by_roles, by_continuation, by_natural)) > 1:
         raise ValueError("Isolate one training recipe change in a comparison")
-    if by_continuation:
+    if by_natural:
+        variants = ("synthetic_recipe", "reviewed_natural_recipe")
+    elif by_continuation:
         variants = ("original_recipe", "continued_recipe")
     elif by_roles:
         variants = ("original_recipe", "role_recipe")
@@ -62,14 +66,30 @@ def matched_recipes(spec, session):
         raise ValueError("Recipe checkpoints must have the same optimizer update count")
     directories = {}
     by_run = {row["round"]: row for row in session["rounds"]}
-    if by_rate or by_margin or by_geometry or by_withholding or by_roles or by_continuation:
+    if by_rate or by_margin or by_geometry or by_withholding or by_roles or by_continuation or by_natural:
         settings = []
         for name in variants:
             config = TASK / "experiments/configs" / f"{identifier(spec['session'])}-{requested[name]:02}.json"
             settings.append(read_json(config)["training"])
         lower, higher = settings
-        if not by_roles and len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
+        if not (by_roles or by_natural) and len({checkpoints[name]["dataset_sha256"] for name in variants}) != 1:
             raise ValueError("The training recipe comparison requires one audited dataset")
+        if by_natural:
+            natural_run = by_run[requested["reviewed_natural_recipe"]]
+            local = (ROOT / natural_run["adapter"]["path"]).resolve().parents[1]
+            dataset = local / Path(higher["dataset"]).name
+            manifest = dataset.with_suffix(".manifest.json")
+            changed = {"dataset", "sha256", "steps", "reviewed_natural_mix", "natural_every",
+                       "inventory_round", "manifest_sha256"}
+            if (not dataset.is_relative_to(ROOT / ".artifacts")
+                    or digest(manifest) != higher["manifest_sha256"]
+                    or digest(dataset) != higher["sha256"]
+                    or read_json(manifest)["synthetic_parent"]["sha256"] != lower["sha256"]
+                    or lower.get("reviewed_natural_mix") or higher.get("reviewed_natural_mix") is not True
+                    or lower["deployment_search"] != "sealed_role" or higher.get("natural_every", 0) < 2
+                    or {k: value for k, value in lower.items() if k not in changed}
+                    != {k: value for k, value in higher.items() if k not in changed}):
+                raise ValueError("The natural fit must use the matching original choice recipe and audited parent")
         if by_continuation:
             parent_run, continuation_run = (by_run[requested[name]] for name in variants)
             resume = higher.get("resume", {})
@@ -255,6 +275,11 @@ def main():
     parse = reader(bundle, "checkpoint_trial_runtime")
     classifier = import_module("checkpoint_trial_runtime.classifier").Classifier(bundle, args.model_dir)
     classifier.warm()
+    natural_pilot = spec.get("compare_reviewed_natural_curriculum", False)
+    if natural_pilot:
+        if not classifier.article_series_review or classifier.config["hybrid_limit"] != 8:
+            raise ValueError("The natural pilot requires the fixed independent role shortlist")
+        classifier.search = RoleExpansionSearch(classifier.catalog, classifier.search, ROLE_REPLACEMENT_MODE)
     model = classifier.model
     first, second = methods[1:]
     model.model = load_adapter(ROOT, model.model, checkpoints[first], first)
@@ -312,7 +337,8 @@ def main():
                         if method != "reference":
                             model.model.set_adapter(method, inference_mode=True)
                         with context:
-                            result, info = classifier.classify(product)
+                            result, info = (predict(classifier, product, None) if natural_pilot
+                                            else classifier.classify(product))
                         if (result["ProductId"], result["Source"]["Locator"]) != (product.product_id, product.location):
                             raise ValueError("The classifier changed the input product identity or locator")
                         status, leaf = predicted(result)

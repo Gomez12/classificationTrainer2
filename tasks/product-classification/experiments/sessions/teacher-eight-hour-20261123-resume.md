@@ -8,6 +8,15 @@ Read the session progress reference in [Task State](../../TASK_STATE.json) and i
 
 Complete the outstanding review before choosing another hypothesis. The active worker exits at the review checkpoint. Do not dispatch another worker before recording the outcome, reviewed examples, and the reason for the next experiment. The session wall deadline remains the one stored in the start record.
 
+Use the versioned [review command](../../tools/record_teacher_review.py) to save the decision against the current checkpoint. A selection JSON contains the next `round` number and a `review` with `decision`, `assessment`, representative `examples`, and `next_experiment`. Include `spec` and `implementations` to seal the next run, or pass `--review-only` to save the review without a run configuration.
+
+```bash
+PYTHONPATH="$PWD" .venv/bin/python tasks/product-classification/tools/record_teacher_review.py \
+  teacher-eight-hour-20261123 /path/to/teacher-selection.json
+```
+
+The review command records the decision and refreshes the reports. Launch the configuration named in its output explicitly with [run_teacher_iteration.py](../../tools/run_teacher_iteration.py).
+
 ## Independent source evidence
 
 The third blind draw checks all 30,000 reserved DirtyInput keys and excludes 203 previously reviewed keys. It contains 160 articles across seven exports and 158 independent evaluation groups after grouping near-identical evidence. Teacher reviews were prepared from normalized article information and official catalog entries before model inference. Supplier outcomes remained masked. The 113-record development split comprises 62 provisional exact outcomes, 21 insufficient-evidence controls, and 30 unresolved labels. The 47-record confirmation split comprises 27 provisional exact outcomes, seven controls, and 13 unresolved outcomes. Their family coverage is 55 and 26 respectively, with 77 families total. Original normalized inputs and input exports remain in local storage under the registered fingerprints.
@@ -46,3 +55,5 @@ Three blinded training audits reviewed 315 source groups. The second audit yield
 The expanded inventory retained 158 groups and 136 product families after the evaluation split checks, versus 34 groups and 31 families in the first inventory. An eight-option role search offers the exact leaf for 152 of the 158 groups. The signed inventory checks cover evaluation families, native group and evidence fingerprints, source snapshots, and the sealed catalog. The selected French export supplies 101 of the 152 candidates.
 
 The [natural curriculum manifest](../../datasets/naturaldata/reviewed-dirtyinput-choice-v1.manifest.json) records 152 natural groups in 132 families and 1,507 audited synthetic groups. The raw, normalized text and blinded judgments are stored under the private local session artifact paths with recorded hashes. The pilot replaces every third scheduled synthetic example with a distinct, independently reviewed natural example. It keeps the seed, model revision, optimizer settings, LoRA geometry, shortlisted choice objective, and withholding cadence of the original 393-update fit. The natural pilot uses a fresh adapter. Compare the actual recorded checkpoints on exactly matching held-out development records before deciding whether to collect more natural examples or promote any candidate.
+
+The bounded mixed recipe completed 356 optimizer updates in 888.873 seconds. The update trace confirms 118 different reviewed native groups, 238 synthetic groups, 86 withholding targets and 14 insufficient-evidence controls. The accelerator was Apple Metal and peak child RSS was 1.93 GB. The [step 356 manifest](../artifacts/eight-hour-reviewed-native-mix-v1-step-356/manifest.json) records the final checkpoint. The [mixed step 354](../artifacts/eight-hour-reviewed-native-mix-v1-step-354/manifest.json) and [synthetic step 354](../artifacts/eight-hour-role-shortlist-v1-step-354/manifest.json) permit comparison at the same update count. Evaluation keeps the eight independent role candidates fixed across the base model and both trained adapters.

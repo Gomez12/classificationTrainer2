@@ -375,7 +375,8 @@
     "explicit-catalog-scope-query-v1-train": "datasets/syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json",
     "role-shortlist-synthetic-curriculum-v1": "datasets/syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json",
     "dirtyinput-decision-evidence-v1-development": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-development.manifest.json",
-    "dirtyinput-decision-evidence-v1-confirmation": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json"
+    "dirtyinput-decision-evidence-v1-confirmation": "datasets/checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json",
+    "reviewed_natural_choice_mix_v1": "datasets/naturaldata/reviewed-dirtyinput-choice-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -446,7 +447,10 @@
     "experiments/artifacts/eight-hour-role-shortlist-v1-step-198/manifest.json",
     "experiments/artifacts/eight-hour-role-shortlist-v1-step-393/manifest.json",
     "experiments/artifacts/eight-hour-paired-review-v1-step-138/manifest.json",
-    "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json"
+    "experiments/artifacts/eight-hour-paired-review-v1-step-279/manifest.json",
+    "experiments/artifacts/eight-hour-role-shortlist-v1-step-354/manifest.json",
+    "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-354/manifest.json",
+    "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-356/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -894,7 +898,8 @@
     "syntheticdata/explicit-catalog-scope-query-v1-train.manifest.json": "92df7ae8735ca395f032a7892a4279ac3752c82292a7d0f2d1a880575c2d63ef",
     "syntheticdata/role-shortlist-synthetic-curriculum-v1.manifest.json": "19f4f2f56414955a731e03000d65cedd725dfec4b0c7028e4e802a74e545d155",
     "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-development.manifest.json": "3e76fb248c4aa9f44c2d4c25e1e67df75e320fa0ee44eebe00d30832c4d407e0",
-    "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json": "7a1787dd1d27de529df4900bf46a4cc5d6edf63cd8cf04405bb0433a2481aaa2"
+    "checkdata/goldensynthetic/dirtyinput-decision-evidence-v1-confirmation.manifest.json": "7a1787dd1d27de529df4900bf46a4cc5d6edf63cd8cf04405bb0433a2481aaa2",
+    "naturaldata/reviewed-dirtyinput-choice-v1.manifest.json": "50694c66f3b09699aedf2bd173debd2c2e5d108d6edb9b8b0b3faa9fb419eb26"
   },
   "task_history": [],
   "session_summary": {
@@ -2635,7 +2640,7 @@
     "device": "mps",
     "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
     "progress": "experiments/artifacts/eight-hour-paired-review-v1-step-279/training-progress.json",
-    "outcome": "Matched candidate-present and candidate-absent continuation. Independent comparison pending.",
+    "outcome": "Matched review continuation. Native exact went from 18 to 11 of 62 and wrong outputs from 26 to 18. Golden Synthetic exact moved from four to zero of 24.",
     "checkpoints": [
       {
         "manifest": "experiments/artifacts/eight-hour-paired-review-v1-step-138/manifest.json",
@@ -2846,6 +2851,6 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 14
+    "reviewed_runs": 28
   }
 }

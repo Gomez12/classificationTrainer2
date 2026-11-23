@@ -1,0 +1,85 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-28",
+  "round": 28,
+  "python_hash_seed": 0,
+  "worker": "train_adapter_trial.py",
+  "max_run_seconds": 895,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230109,
+  "use_bundle_model": true,
+  "hypothesis": "A fresh LFM3 rank-eight adapter exposed to one third real independently reviewed articles improves generalization versus the 393-update synthetic-only fit under identical role choices.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "lfm3-verified-native-mix-v1",
+    "changes": "Substitute audited source evidence every third update. Keep fresh initialization, the baseline synthetic positions and alternate withheld exact options."
+  },
+  "training": {
+    "dataset": "reviewed-dirtyinput-choice-v1.jsonl",
+    "sha256": "43d3bd755818ec1c59b974afde4fc68e780c61a34fd7605e85bc8e95e45a65a3",
+    "objective": "candidate_choice",
+    "retrieval": "semantic-fusion",
+    "deployment_search": "sealed_role",
+    "steps": 393,
+    "seed": 202611230109,
+    "learning_rate": 5e-05,
+    "withhold_expected_every": 4,
+    "withhold_distinct": true,
+    "retain_fit_state": true,
+    "natural_every": 3,
+    "reviewed_natural_mix": true,
+    "inventory_round": 27,
+    "manifest_sha256": "50694c66f3b09699aedf2bd173debd2c2e5d108d6edb9b8b0b3faa9fb419eb26"
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "a6dbdee5b409f0bd3e72b03fabb21e89cb1fa96c1c363a9bae99db393018d8c3",
+    "tools/train_adapter_trial.py": "f808fb64fb0274fc03c3c88771cb18720d4cad771899628becc04b618b8a3f0b",
+    "tools/train.py": "49e73d5d14a0c88ace46567ea95f1390002bb3abfb38fd6b90a019e9a00b7a3a",
+    "tools/role_expansion_search.py": "635b3d47b18db4b86f120ae91316beb55ec75e82ef77a4d0611d9d7283a34605",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/choice_fit_state.py": "cbe7f7e60efa2c46c549a5236ac3a17b74357c018df667da19af2461840f0cef",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8",
+    "tools/reviewed_training_mix.py": "52deace4edab3eedc415bbc3577452c3de0bb4241f1dbeced3c5388ab99a4ce4"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/train_adapter_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-28.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1594060.309097333"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 895,
+  "started_at": "2026-11-23T01:40:06.824584+00:00",
+  "status": "completed",
+  "elapsed_seconds": 888.873,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T01:55:01.817621+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T01:54:55.757408+00:00"
+}
