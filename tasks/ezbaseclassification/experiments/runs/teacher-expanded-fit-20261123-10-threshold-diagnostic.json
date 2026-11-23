@@ -1,0 +1,82 @@
+{
+  "id": "teacher-expanded-fit-20261123-10-threshold-diagnostic",
+  "scope": "frozen_score_margin_tradeoff_diagnostic",
+  "hypothesis": "A stricter decision margin on the incumbent might explain the native error reduction without changing weights.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "panels": {
+    "development": {
+      "label": "Native development · fixed-score threshold diagnostic",
+      "records": 276,
+      "trace": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-04-retest-dirtyinput.jsonl"
+    },
+    "native": {
+      "label": "Additional DirtyInput families · fixed-score threshold diagnostic",
+      "records": 200,
+      "trace": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-09-fresh-dirtyinput.jsonl"
+    },
+    "synthetic": {
+      "label": "Source-grounded Golden Synthetic · fixed-score threshold diagnostic",
+      "records": 300,
+      "trace": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-08-frozen-synthetic.jsonl"
+    }
+  },
+  "thresholds": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-04-retest-dirtyinput.json": "db179936f4e493c7f48edd6386ade04fce4f3256f828595507ea006a51dd30dc",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-04-retest-dirtyinput.jsonl": "4f165336263c9498d2dce16b55918c215515555a001e09dfd724607a80e9bc0b",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-09-fresh-dirtyinput.json": "d2b55fc957fc5a9ee944f424bbf9742dc1e0cc054daddc0aceadfe56f2d62a84",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-09-fresh-dirtyinput.jsonl": "b9764267e946da54effcfc9bc2edeb254fce76a971f9be3286c673f15322181b",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-08-frozen-synthetic.json": "702c21691c28bcb906ffbee7f87f03fb507d430b8407b6605e7dd876a9cd910f",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-08-frozen-synthetic.jsonl": "c9915855da0378aff738e42c86b8046c2abe8e7a97d64dba58f4855d7ba3dfcb"
+  },
+  "implementations": {
+    "tools/hill_threshold_diagnostic.py": "09d4f98a78f4fd5b3df361e1788d54aed125a74f50ca82f953f7728ff4670e14",
+    "tools/hill_evaluate.py": "d44e70e1ed622a1c9d3e3f5cc424e655194194f4f1e8e97fd8c27974e345e391",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_threshold_diagnostic.py",
+    "--config",
+    "experiments/configs/teacher-expanded-fit-20261123-10-threshold-diagnostic.json"
+  ],
+  "session_id": "teacher-expanded-fit-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T16:16:39.376094+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.203,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T16:24:02.731323+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T16:16:39.591686+00:00"
+}

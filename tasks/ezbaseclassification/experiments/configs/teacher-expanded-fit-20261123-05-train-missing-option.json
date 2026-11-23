@@ -1,0 +1,85 @@
+{
+  "id": "teacher-expanded-fit-20261123-05-train-missing-option",
+  "scope": "expanded_lora_missing_option_control",
+  "hypothesis": "Training on plausible menus that omit the true label teaches appropriate abstention on missing-option cases and retains supported classifications.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz",
+    "sha256": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    "records": 1058237
+  },
+  "training_manifest": "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json",
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "seed": 90277,
+  "target_examples": 1626,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 0.0002,
+  "checkpoint_every": 60,
+  "metal_probe": {
+    "ready": true,
+    "recommended_memory_bytes": 12713115648,
+    "torch": "2.15.0",
+    "peft": "0.21.3",
+    "transformers": "5.23.0"
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit.json": "4956a433a5776b10ee99280256a84eb873d4a34a279420f0c49bd10ea87409f2",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit-step-0103/adapter_model.safetensors": "aab4aebf68d5c8c149ed2012944e38cb7064e37d27777e96e521933b2f12e4e5",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit-step-0103/training.json": "1102f8a7142fdad9c988a4e8a68cf051f3f442f458c31e4ee21f166f838d4f58",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit-step-0103/optimizer.pt": "2bf15e9a2d8d659ea738b0e4948712a312f83d53f6afd7b4d232fa1ad25719d1",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit-step-0103/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit-step-0103/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example.json": "2e5bba5958b9569fe212e5db42eb32da1245da607816d67812d07df62f16af56",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/adapter_model.safetensors": "f45125efaac54cf2fc7562c735df11b003d949278983fd5ab694efb40e36a1ca",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/training.json": "bcf852944bf04bf9156ad05dcacd814903f82c95d07f4766acf42dc26768a2cd",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/optimizer.pt": "5f13ede0b6d6c3f40d9b100b6a7397044e2375d37acce43cdf7ba55c4710271c",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "7b8aa1702bca99aa9f1cee5d8c99b48c49c19cb568a0303f31c56c3f4dc4de98",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/retrieval_batch_trial.py": "c8d1a72e2926748bbddeff8bdbb66ba9283a1eb151ed70d655f6cb4dc4167899"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-expanded-fit-20261123-05-train-missing-option.json"
+  ],
+  "resume": {
+    "path": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579",
+    "steps": 579,
+    "examples": 888,
+    "files": {
+      "adapter_model.safetensors": "f45125efaac54cf2fc7562c735df11b003d949278983fd5ab694efb40e36a1ca",
+      "training.json": "bcf852944bf04bf9156ad05dcacd814903f82c95d07f4766acf42dc26768a2cd",
+      "optimizer.pt": "5f13ede0b6d6c3f40d9b100b6a7397044e2375d37acce43cdf7ba55c4710271c",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "missing_option_fraction": 0.2
+}

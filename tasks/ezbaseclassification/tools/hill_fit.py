@@ -89,9 +89,17 @@ def make_choices(row, catalog, index, family_index, tokenize, target, rng):
     rng.shuffle(menu)
     if target != "X":
         menu.insert(LETTERS.index(target), expected)
-    if len(set(menu)) != 8 or any(leaf not in menu for leaf in candidates):
+    if (len(set(menu)) != 8 or any(leaf not in menu for leaf in candidates)
+            or (target == "X" and expected in menu)):
         raise ValueError("Invalid adapter training options")
     return menu
+
+
+def withhold_expected_option(row, seed, fraction):
+    if not row["expected"] or not fraction:
+        return False
+    value = sha256(f"{seed}|missing-option|{row['id']}".encode()).digest()[:8]
+    return int.from_bytes(value, "big") < fraction * (1 << 64)
 
 
 def selected_logits(model, adapted, encoded):
@@ -118,6 +126,9 @@ def main():
     entry = monotonic()
     config = read_json(parser.parse_args().config)
     assert_inputs(config)
+    missing_option_fraction = config.get("missing_option_fraction", 0)
+    if not 0 <= missing_option_fraction < 1:
+        raise ValueError("The missing-option training fraction must be in [0, 1)")
     progress = read_json(PROGRESS)
     stop = bounded_stop(entry, config, progress, reserve=45)
     source = config["training"]
@@ -196,7 +207,7 @@ def main():
     events, losses = [], []
     fit_progress = Counter()
     checkpoints = {}
-    positives = sum(bool(row.get("expected")) for row in original_events)
+    positives = sum(bool(row.get("expected")) and row.get("answer") != "X" for row in original_events)
     offset = prior.get("optimizer_steps", 0)
     run_name = config["id"]
     started = monotonic()
@@ -222,14 +233,17 @@ def main():
         cohort = schedule[position:position + batch_size]
         encoded, records, targets = [], [], []
         for row in cohort:
-            target = cycle[positives % len(cycle)] if row["expected"] else "X"
-            positives += bool(row["expected"])
+            withheld = withhold_expected_option(row, config["seed"], missing_option_fraction)
+            target = cycle[positives % len(cycle)] if row["expected"] and not withheld else "X"
+            positives += target != "X"
             menu = make_choices(row, catalog, index, family_index, evidence_terms, target, rng)
             encoded.append(model.encode(conversation(row, menu, instruction, product_type, catalog)))
             targets.append(letters.index(target))
             records.append({key: row[key] for key in ("id", "group", "expected", "format", "fixture_language")}
                            | {"answer": target, "options": menu, "tokens": encoded[-1]["input_ids"].size(1),
                               "training_variant": row.get("training_variant", "source-shaped")})
+            if withheld:
+                records[-1]["training_variant"] = "missing expected option"
         optimizer.zero_grad(set_to_none=True)
         logits = selected_logits(model, adapted, encoded)
         grouped = logits[:, option_indices.flatten()].reshape(-1, len(letters), token_width).amax(dim=-1).float()

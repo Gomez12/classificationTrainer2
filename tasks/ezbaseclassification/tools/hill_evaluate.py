@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict, deque
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -43,6 +43,24 @@ def verify_checkpoint(checkpoint):
         if (folder / name).parent != folder or digest(folder / name) != checksum:
             raise ValueError("A fitted checkpoint file did not verify")
     return folder
+
+
+def verify_panel_exposure(source, checkpoint):
+    training = read_json(checkpoint / "training.json")
+    trained = {row["group"] for row in training["events"]}
+    if any(row["group"] in trained or (row["expected"] and row["expected"].rpartition("/")[0] in trained)
+           for row in source.values()):
+        raise ValueError("The evaluation and fitted families overlap")
+
+
+@contextmanager
+def active_adapter(model, name):
+    previous = model.active_adapter
+    model.set_adapter(name)
+    try:
+        yield
+    finally:
+        model.set_adapter(previous)
 
 
 def balanced_panel(rows, seed, target):
@@ -100,12 +118,14 @@ def main():
     stop = bounded_stop(entry, config, progress, reserve=25)
     source = {row["id"]: row for row in normalized_rows(config["panel"])}
     checkpoint = verify_checkpoint(config["adapter"])
-    training = read_json(checkpoint / "training.json")
-    trained = {row["group"] for row in training["events"]}
-    if any(row["group"] in trained or (row["expected"] and row["expected"].rpartition("/")[0] in trained)
-           for row in source.values()):
-        raise ValueError("The evaluation and fitted families overlap")
+    verify_panel_exposure(source, checkpoint)
     archived = config.get("baseline")
+    comparison = config.get("comparison_adapter")
+    if archived and comparison:
+        raise ValueError("Choose one live or cached comparison arm")
+    comparison_folder = verify_checkpoint(comparison) if comparison else None
+    if comparison_folder:
+        verify_panel_exposure(source, comparison_folder)
     if archived:
         path = ROOT / archived["path"]
         if digest(path) != archived["sha256"]:
@@ -127,6 +147,14 @@ def main():
     instruction = PROMPT.read_text()
     update_current(phase=f"Opening verified adapter and {len(tasks)} matched family cases")
     catalog, product_type, model = load_components(progress, adapter=checkpoint.as_posix())
+    comparison_mode = model.model.disable_adapter
+    if comparison_folder:
+        model.model.load_adapter(comparison_folder.as_posix(), adapter_name="comparison", local_files_only=True)
+        model.model.eval()
+
+        def comparison_mode():
+            return active_adapter(model.model, "comparison")
+
     cases = []
     trace = FOLDER / f"{config['id']}.jsonl"
     started = monotonic()
@@ -155,9 +183,9 @@ def main():
                     raise ValueError("A cached outcome refers to a different article")
                 fitted = evaluate(nullcontext())
             elif len(cases) % 2 == 0:
-                baseline, fitted = evaluate(model.model.disable_adapter()), evaluate(nullcontext())
+                baseline, fitted = evaluate(comparison_mode()), evaluate(nullcontext())
             else:
-                fitted, baseline = evaluate(nullcontext()), evaluate(model.model.disable_adapter())
+                fitted, baseline = evaluate(nullcontext()), evaluate(comparison_mode())
             if "source" in row:
                 baseline["source"] = fitted["source"] = row["source"]
             cases.append((baseline, fitted))
@@ -177,6 +205,7 @@ def main():
     report = {"methods": methods, "pairs": len(cases), "target_families": len(tasks),
               "paired": paired_measures(cases), "diagnostics": receipt, "threshold": cutoff,
               "checkpoint": config["adapter"], "device": model.device, "cached_baseline": bool(archived),
+              "comparison_adapter": comparison,
               "frozen_order_range": [first, first + len(cases)],
               "groups": len({row[0]["group"] for row in cases}),
               "group_weighted_exact": {arm: data[1] for arm, data in summaries.items()},

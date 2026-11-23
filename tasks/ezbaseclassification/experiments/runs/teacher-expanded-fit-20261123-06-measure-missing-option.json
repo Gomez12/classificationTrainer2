@@ -1,0 +1,75 @@
+{
+  "id": "teacher-expanded-fit-20261123-06-measure-missing-option",
+  "scope": "matched_native_missing_option_followup",
+  "hypothesis": "The targeted missing-option curriculum reduces wrong outputs on omitted-label products without erasing the recovered exact native matches.",
+  "run_limit_seconds": 850,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+    "records": 1196,
+    "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+  },
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-05-train-missing-option-step-1070",
+    "steps": 1070,
+    "examples": 1379,
+    "files": {
+      "adapter_model.safetensors": "0b4493e955343f199b705768f7e431c8dc1527f7083223e81ec0edaa43ccca13",
+      "training.json": "03dc4abef2fd198768f9bc80dd746781109b7066bda1dd86576e59d112528eac",
+      "optimizer.pt": "1607b846490ac1005f5d5814afd461ed88cc7a97c6d88f41723188b32afeb46a",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-20-dirtyinput-comparison.jsonl",
+    "sha256": "a3f2920541d0960c8ed28e8a3bdc6ffa10e6983fbd31629dd75948fd2910508f"
+  },
+  "baseline_arm": "fitted",
+  "threshold": 1.0,
+  "panel_label": "DirtyInput provisional supplier comparison · LoRA 696 versus expanded 1070",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/ezbaseclassification/experiments/configs/teacher-hill-20261123-20-dirtyinput-comparison.json": "f6b7dcd2709abac589f5c2e669c30bbc40f669eba38fd8f040e63234809a12bb",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-20-dirtyinput-comparison.json": "4397de7df31a972c0499561a53f469a0a9f19d90d0191403c5effa44ab106dc5",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-20-dirtyinput-comparison.jsonl": "a3f2920541d0960c8ed28e8a3bdc6ffa10e6983fbd31629dd75948fd2910508f",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-01-fresh-expanded-fit.json": "4956a433a5776b10ee99280256a84eb873d4a34a279420f0c49bd10ea87409f2",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example.json": "2e5bba5958b9569fe212e5db42eb32da1245da607816d67812d07df62f16af56",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-05-train-missing-option.json": "ec9522b46f2bb2f4768038426f3c502c99512b1075bb28af56c23f2871ebdc5e"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "e1c4bea7045bb4bfd1b4b1a0fbbae550afb72fbf33d5f739b655667bae22ddd2",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-expanded-fit-20261123-06-measure-missing-option.json"
+  ],
+  "session_id": "teacher-expanded-fit-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-23T15:29:28.897147+00:00",
+  "status": "completed",
+  "elapsed_seconds": 510.105,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T16:24:02.731323+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T15:37:59.037733+00:00"
+}

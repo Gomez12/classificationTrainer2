@@ -1,0 +1,80 @@
+{
+  "id": "teacher-expanded-fit-20261123-08-frozen-synthetic",
+  "scope": "fresh_family_held_out_golden_synthetic_comparison",
+  "hypothesis": "Expanded LoRA 579 may generalize better on never-scored source-shaped synthetic families at the fixed prompt and decision threshold.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/dirtyinput-grounded-golden-55k-v1-normalized.jsonl.gz",
+    "records": 55000,
+    "sha256": "ac5d62cff08281153c3bfb9dc3a942d35a4b28e2ed51e720709573808394f914",
+    "payload_sha256": "a4f27b79ef77bfe94110dd5bbba7ddd9f2e29c5a0e7bdd33bb554274d67ff779"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/golden-scale-menus.jsonl.gz",
+    "records": 55000,
+    "sha256": "9c3f1ad34f3634595c07b6241c865d1df7e903b7cc66cb75ae8fb636b1ffe0ad",
+    "payload_sha256": "7f2e0249a9d4da581ffb646a622dc85bf787e4bc31f54558b70eaeffeb9afc1e"
+  },
+  "retrieval_policy": "first_four_preserved",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579",
+    "steps": 579,
+    "examples": 888,
+    "files": {
+      "adapter_model.safetensors": "f45125efaac54cf2fc7562c735df11b003d949278983fd5ab694efb40e36a1ca",
+      "training.json": "bcf852944bf04bf9156ad05dcacd814903f82c95d07f4766acf42dc26768a2cd",
+      "optimizer.pt": "5f13ede0b6d6c3f40d9b100b6a7397044e2375d37acce43cdf7ba55c4710271c",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "comparison_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "seed": 13687,
+  "target_records": 300,
+  "panel_label": "Source-grounded Golden Synthetic · LoRA 696 versus expanded 579",
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json": "0d4735a216872b59a7605aa2991f6b4ad659ac8d7c22d496b9b2793a485264be",
+    ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/dirtyinput-grounded-golden-55k-v1-normalized.jsonl.gz": "ac5d62cff08281153c3bfb9dc3a942d35a4b28e2ed51e720709573808394f914",
+    ".artifacts/ezbaseclassification/teacher-golden-scale-20261123/golden-scale-menus.jsonl.gz": "9c3f1ad34f3634595c07b6241c865d1df7e903b7cc66cb75ae8fb636b1ffe0ad",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/adapter_model.safetensors": "f45125efaac54cf2fc7562c735df11b003d949278983fd5ab694efb40e36a1ca",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-03-continue-single-example-step-0579/training.json": "bcf852944bf04bf9156ad05dcacd814903f82c95d07f4766acf42dc26768a2cd",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "d44e70e1ed622a1c9d3e3f5cc424e655194194f4f1e8e97fd8c27974e345e391",
+    "tools/hill_model.py": "f769d29a8d01975b1a7443e3badf86a536e34977dcfdd839db0ecc3165f03fea",
+    "tools/baseline.py": "f765cc17852381292d4656b06f3e294482c039f51b3705225bf83b5570faec28"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-expanded-fit-20261123-08-frozen-synthetic.json"
+  ]
+}

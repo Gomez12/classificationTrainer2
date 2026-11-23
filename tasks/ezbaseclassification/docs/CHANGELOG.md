@@ -2,6 +2,8 @@
 
 ## Task definition 1.1.0
 
+- Trained an expanded-corpus LoRA across 1,379 distinct families in 1,070 updates. Tested three training phases and compared saved checkpoints on matched provisional supplier data and held-out Golden Synthetic data.
+- Retained LoRA 696 as the comparison reference after it scored 232 of 251 exact labels on the new held-out synthetic sample. A retrospective margin of 2.5 yielded 54 exact and 54 wrong outcomes across 167 additional provisional supplier references.
 - Verified 51,868 Golden Synthetic records covering all 25,934 EZ-base leaves. Each leaf has two supplier-shaped records and an exact catalog reference. Official punctuation distinguishes technical labels that collide under word-only normalization.
 - Expanded the training corpus to 1,058,237 records with 8,237 new examples and 2,893 additional leaf labels. The corpus covers all 7,916 admissible leaves under the existing family and alias exclusions.
 - Published 1,050,000 deduplicated synthetic training examples. The set contains one million exact EZ-base labels and 50,000 review cases, spans 692 input-supported catalog families and preserves the registered evaluation exclusions.
