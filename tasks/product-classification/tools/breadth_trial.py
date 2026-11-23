@@ -49,6 +49,7 @@ from label_coverage_search import LabelCoverageSearch
 from legacy_article_options import LegacyArticleOptions, focused_article_evidence
 from legacy_article_search import LegacyArticleSearch
 from localized_workwear import LocalizedWorkwear
+from locale_compact_options import LocaleCompactOptions
 from localized_catalog_options import FullCatalogOptions, LocalizedCatalogOptions
 from long_trial import page, select_synthetic_rows
 from machine_evidence import MachineEvidence
@@ -666,6 +667,12 @@ def main():
                     or legacy_options not in (True, "confirmed_alias", "confirmed_article")):
                 raise ValueError("Focused legacy evidence requires the same normalized shortlist")
             model_views[name] = LegacyArticleOptions(base_model, "all" if legacy_options is True else legacy_options)
+        if arm.get("locale_compact_options"):
+            if name in model_views:
+                raise ValueError("Compact localized options require one presentation policy")
+            model_views[name] = LocaleCompactOptions(base_model, include_abstention=(
+                arm["locale_compact_options"] != "implicit_review"
+            ))
         if arm.get("localized_catalog_options"):
             if name in model_views:
                 raise ValueError("Localized catalog paths require the original shortlist presentation")
@@ -996,7 +1003,7 @@ def main():
                         if isinstance(engine.model, (XMLContextOptions, StructuredEvidenceOptions, LegacyArticleOptions,
                                                      TabularMetadataOptions)):
                             engine.model.prepare(evaluated)
-                        if isinstance(engine.model, (CatalogAliasOptions, LocalizedCatalogOptions, RepeatedLeafOptions,
+                        if isinstance(engine.model, (CatalogAliasOptions, LocalizedCatalogOptions, LocaleCompactOptions, RepeatedLeafOptions,
                                                      OptionEvidenceTerms)):
                             engine.model.prepare(engine, evaluated)
                         if isinstance(engine.search, FamilySearch):
@@ -1359,6 +1366,11 @@ def main():
             output.flush()
             if not all_paired:
                 break
+    compact_counts = {name: {"calls": view.calls, "before_characters": view.before_characters,
+                            "after_characters": view.after_characters}
+                      for name, view in model_views.items() if isinstance(view, LocaleCompactOptions)}
+    if compact_counts:
+        current["locale_compact_options"] = compact_counts
     current.update(status="measured" if all_paired else "partial", finished_at=now())
     publish("Saved paired breadth and regression measurements", True)
 

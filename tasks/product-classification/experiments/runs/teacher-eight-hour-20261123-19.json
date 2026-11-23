@@ -1,0 +1,89 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-19",
+  "round": 19,
+  "python_hash_seed": 0,
+  "worker": "batch_choice_benchmark_trial.py",
+  "max_run_seconds": 540,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230211,
+  "use_bundle_model": true,
+  "hypothesis": "Right-padding short LFM3 article prompts and projecting only the last real token can improve exact-choice training throughput at a practical memory cost.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "lfm3-padded-choice-backward-profile",
+    "changes": "Matched sequential and padded training passes without weight mutation"
+  },
+  "adapter": {
+    "path": ".artifacts/teacher-eight-hour-20261123/adapter-14/step-279",
+    "files": {
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+      "adapter_model.safetensors": "5e7a82f50d78c49db3f2ab5f51d75f01d9bb6f5360379e1b19807c29be607be1",
+      "training-state.pt": "d1cef3a7cd44653f1818fc0fa0a97ddd4a507b5eee774b030a034736cf616005"
+    },
+    "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+    "steps": 279
+  },
+  "batch_controls": {
+    "dataset": "role-shortlist-synthetic-curriculum-v1",
+    "dataset_sha256": "911dcaf14b11b6475aa26e299b39f0fb7ba5f110f623e37cc871b9c6cf5df4f1",
+    "articles": 20,
+    "batch_sizes": [
+      2,
+      4,
+      5
+    ],
+    "gradient_probe": true
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "b00db51857b8400566fb76e74e2084e393df8091aa11603420a565d1f1516990",
+    "tools/batch_choice_benchmark_trial.py": "d4fd5b49241f8eef1b99a41017a5ac297089da11e59254e5b0a9f684846f04fa",
+    "tools/train.py": "93a8563372604af267edd1b4660e8ef61dfb8b60d0ed5c2415e5be77bd38e0a9",
+    "tools/role_expansion_search.py": "635b3d47b18db4b86f120ae91316beb55ec75e82ef77a4d0611d9d7283a34605",
+    "tools/role_retrieval.py": "c9f4387ecf93f1c2d894c3e678d5624d65515182b2890a2dba7ab73d66b383dc",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/batch_choice_benchmark_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-19.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1591897.685894458"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 540,
+  "started_at": "2026-11-23T01:09:59.132054+00:00",
+  "status": "completed",
+  "elapsed_seconds": 220.49,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T01:18:59.126834+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T01:13:39.659087+00:00"
+}

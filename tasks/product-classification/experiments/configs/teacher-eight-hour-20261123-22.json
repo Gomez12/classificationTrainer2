@@ -1,0 +1,53 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-22",
+  "round": 22,
+  "python_hash_seed": 0,
+  "worker": "source_training_calibration_trial.py",
+  "max_run_seconds": 220,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230226,
+  "hypothesis": "Independent records from the title-plus-parent evidence route validate coarse-family supervision at a higher agreement rate than exact leaf supervision.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "second-blind-family-supervision-audit",
+    "changes": "Focus on the independently corroborated parent route while excluding all earlier training calibration articles"
+  },
+  "calibration_draw": {
+    "source_review": {
+      "session": "teacher-scale-20261122",
+      "round": 2,
+      "archive_sha256": "5afe2d06ec9eb6e8726800145257d648007dd52458d40c2282c082a7a80aad7e"
+    },
+    "by_route": {
+      "head_and_parent": 100
+    },
+    "by_source": {
+      "dump-french-webshopxml.xml.zip": 48,
+      "Dump-dutch-webshop.txt.zip": 40,
+      "Dump-English-webshopxml3.1.xml.zip": 12
+    },
+    "exclude_draw_rounds": [
+      16
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "b00db51857b8400566fb76e74e2084e393df8091aa11603420a565d1f1516990",
+    "tools/source_training_calibration_trial.py": "63a158bd359f277527941598e8ddfefbc8550e5ad25dcd7cc19faef58fc8faf9",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55"
+  }
+}

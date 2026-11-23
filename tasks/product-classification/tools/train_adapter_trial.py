@@ -11,6 +11,7 @@ from choice_fit_state import FIT_STATE
 from long_trial import ROOT, TASK, page
 from framework.experiments.runner import now
 from framework.methodology.state import digest, identifier, read_json, write_json
+from reviewed_training_mix import private_training_dataset
 
 
 def main():
@@ -24,15 +25,19 @@ def main():
     name = controls["dataset"]
     if Path(name).name != name or Path(name).suffix != ".jsonl":
         raise ValueError("Invalid training dataset filename")
-    dataset = TASK / "datasets/syntheticdata" / name
+    folder = args.spec.parent
+    progress = read_json(folder / "progress.json")
+    private = controls.get("reviewed_natural_mix")
+    if private:
+        dataset = private_training_dataset(folder, controls, progress)
+    else:
+        dataset = TASK / "datasets/syntheticdata" / name
     if digest(dataset) != controls["sha256"]:
         raise ValueError("Training dataset fingerprint changed")
 
-    folder = args.spec.parent
     number = spec["round"]
     output = folder / f"adapter-{number:02}"
     file = output / "progress.json"
-    progress = read_json(folder / "progress.json")
     report = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
     result = {
         "round": number, "hypothesis": spec["hypothesis"], "status": "running",
@@ -72,6 +77,8 @@ def main():
                 result["training_progress"]["matched_entailment"] = stats["matched_entailment"]
             if stats.get("query_scope"):
                 result["training_progress"]["query_scope"] = stats["query_scope"]
+            if private:
+                result["training_progress"]["reviewed_natural_examples"] = stats["reviewed_natural_examples"]
         write_json(folder / f"result-{number:02}.json", result)
         page(report, progress, result)
 
@@ -81,6 +88,8 @@ def main():
     objective = controls.get("objective", "candidate_choice")
     if objective not in objectives:
         raise ValueError("Unknown experimental training objective")
+    if private and (objective != "candidate_choice" or controls.get("deployment_search") != "sealed_role"):
+        raise ValueError("Reviewed source evidence is registered only for the sealed role choice experiment")
     if objective == "catalog_branch" and controls.get("deployment_search") != "sealed_machine":
         raise ValueError("A branch fit requires the sealed parser and catalog")
     command = [
@@ -89,6 +98,8 @@ def main():
         "--learning-rate", str(controls["learning_rate"]), "--retrieval", controls["retrieval"],
         "--deadline", str(args.deadline), "--wall-deadline", spec["wall_deadline"],
     ]
+    if private:
+        command.extend(("--reviewed-natural-manifest-sha256", controls["manifest_sha256"]))
     if objective == "sold_item_query":
         command.extend(("--natural-every", str(controls.get("natural_every", 2))))
         if scope_every := controls.get("authored_scope_every"):

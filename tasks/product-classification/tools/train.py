@@ -1,4 +1,4 @@
-"""Train a small LoRA adapter on synthetic catalogue option ranking."""
+"""Train a small LoRA adapter on registered catalog option ranking."""
 
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -23,6 +23,7 @@ from binary_options import binary_messages, token_ids
 from catalog_branch import BranchChoices
 from choice_fit_state import restore_fit_state, save_fit_state
 from native_review import registered_native_annotations
+from reviewed_training_mix import NATURAL_PROFILE, reviewed_row
 from role_training import role_loss, role_schedule
 from runtime.classifier import Classifier
 from runtime.ingest import normalized
@@ -45,10 +46,18 @@ def adapter_targets(layers, feed_forward_layers=()):
     return rf".*layers\.(?:{attention}|(?:{feed_forward})\.feed_forward\.(?:w1|w2|w3))"
 
 
-def training_inventory(dataset):
-    metadata = read_json(dataset.with_suffix(".manifest.json"))
+def training_inventory(dataset, private_manifest_sha256=None):
+    manifest = dataset.with_suffix(".manifest.json")
+    metadata = read_json(manifest)
     if metadata["split"] != "train" or metadata["sha256"] != digest(dataset):
         raise ValueError("Training data differ from the registered training split")
+    if private_manifest_sha256 and (
+            not dataset.resolve().is_relative_to(ROOT / ".artifacts")
+            or not manifest.resolve().is_relative_to(ROOT / ".artifacts")
+            or digest(manifest) != private_manifest_sha256
+            or metadata.get("storage") != "private_local"
+            or metadata.get("local_path") != dataset.resolve().relative_to(ROOT).as_posix()):
+        raise ValueError("The private training manifest must match the sealed local artifact")
     rows = read_jsonl(dataset)
     validation = read_jsonl(TASK / "datasets/checkdata/goldensynthetic/v1.jsonl")
     protected_path = TASK / "datasets/checkdata/golden/verified.jsonl"
@@ -71,8 +80,18 @@ def training_inventory(dataset):
 
         if families(rows) & families(evaluation + protected + native_labels):
             raise ValueError("Alternate training examples overlap reserved evaluation families")
-    if any(row["label_status"] != "synthetic" for row in rows):
-        raise ValueError("This training recipe accepts reviewed synthetic training records")
+        if private_manifest_sha256:
+            native_keys = {key for row in native_labels
+                           for name in ("group_sha256", "evidence_sha256", "evaluation_group") if (key := row.get(name))}
+            if any({row["group"], row["evidence_key"]} & native_keys for row in rows):
+                raise ValueError("Natural training evidence overlaps registered native evaluation")
+    non_synthetic = [row for row in rows if row["label_status"] != "synthetic"]
+    if non_synthetic and (not private_manifest_sha256 or any(not reviewed_row(row) for row in non_synthetic)):
+        raise ValueError("Natural evidence requires an explicit private training receipt")
+    if private_manifest_sha256 and (
+            len(rows) != metadata["records"] or len(non_synthetic) != metadata["natural_records"]
+            or any(len({row[key] for row in rows}) != len(rows) for key in ("group", "id", "evidence_key"))):
+        raise ValueError("Natural curriculum counts or group identities changed")
     return rows, metadata
 
 
@@ -179,7 +198,16 @@ def sealed_runtime(args, rows):
             or classifier.method != "semantic-fusion"):
         raise ValueError("Expected the sealed series release and its production search recipe")
     with TemporaryDirectory(dir=args.output.parent) as folder:
-        products = supplier_products(rows, Path(folder), parse_file)
+        products = supplier_products([row for row in rows if row["label_status"] == "synthetic"],
+                                     Path(folder), parse_file)
+    if args.reviewed_natural_manifest_sha256:
+        product_type = import_module(f"{package}.ingest").Product
+        for row in rows:
+            if reviewed_row(row):
+                if row["expected"] not in classifier.catalog.nodes:
+                    raise ValueError("The reviewed natural label is outside the official catalog")
+                products[row["id"]] = product_type(row["source"], f"group:{row['group']}", row["group"], None,
+                                                   row["model_evidence"], row["language"])
     formatter = import_module(f"{package}.semantic").messages
     if args.deployment_search in {"sealed_machine", "sealed_role"}:
         machine_search = import_module(f"{package}.machine_function_search").MachineFunctionSearch
@@ -223,6 +251,7 @@ def main():
     parser.add_argument("--retrieval", choices=("semantic-fuzzy", "semantic-fusion"), default="semantic-fuzzy")
     parser.add_argument("--deployment-search", choices=("baseline", "role_keep4", "sealed_series", "sealed_xml", "sealed_machine", "sealed_role"))
     parser.add_argument("--natural-every", type=int, default=0)
+    parser.add_argument("--reviewed-natural-manifest-sha256")
     parser.add_argument("--matched-entailment-controls", type=int, default=0)
     parser.add_argument("--matched-entailment-gap", type=float, default=1.5)
     parser.add_argument("--matched-entailment-weight", type=float, default=0.35)
@@ -310,7 +339,12 @@ def main():
         parser.error("This resumable choice recipe requires a distinct next training sample")
     import torch
     from peft import LoraConfig, PeftModel, get_peft_model
-    rows, metadata = training_inventory(args.dataset)
+    natural_manifest = args.reviewed_natural_manifest_sha256
+    if natural_manifest and (
+            args.objective != "candidate_choice" or args.deployment_search != "sealed_role"
+            or args.natural_every < 2 or args.adapter_path or role_controls or repeats_withheld):
+        parser.error("Reviewed natural choice training requires a new sealed-role fit with distinct sampling")
+    rows, metadata = training_inventory(args.dataset, natural_manifest)
     if any(row.get("role_contrast") for row in rows) != bool(role_controls):
         parser.error("Use the matched role objective only with its audited role curriculum")
     if args.deployment_search == "sealed_role" and metadata.get("ranking") != "sealed_role":
@@ -327,7 +361,7 @@ def main():
         classifier, products, formatter, search_type = sealed_runtime(args, rows)
     else:
         classifier = Classifier(args.bundle, args.model_dir, args.device, method=args.retrieval, policy=args.policy)
-    if (binary or branch) and (metadata["catalog_version"] != classifier.catalog.version
+    if (binary or branch or natural_manifest) and (metadata["catalog_version"] != classifier.catalog.version
                                or metadata["catalog_sha256"] != classifier.manifest["catalog"]["sha256"]):
         raise ValueError("Training labels belong to a different official catalog")
     if role_controls:
@@ -366,9 +400,16 @@ def main():
     # Start with one variant per product, then shuffle additional formatting variants.
     key = "pair_id" if binary else "evidence_key"
     unique = list({row[key]: row for row in reversed(schedule_rows)}.values())
-    rng.shuffle(unique)
-    natural = [row for row in unique if row.get("source_profile") == "teacher-authored-natural-training"]
-    ordinary = [row for row in unique if row.get("source_profile") != "teacher-authored-natural-training"]
+    natural_profile = NATURAL_PROFILE if natural_manifest else "teacher-authored-natural-training"
+    if not natural_manifest:
+        rng.shuffle(unique)
+    natural = [row for row in unique if row.get("source_profile") == natural_profile]
+    ordinary = [row for row in unique if row.get("source_profile") != natural_profile]
+    if natural_manifest:
+        rng.shuffle(ordinary)
+        random.Random(args.seed + 9).shuffle(natural)
+        if args.steps // args.natural_every > len(natural) or args.steps > len(ordinary):
+            parser.error("The mixed pilot needs unique reviewed and synthetic examples for all scheduled steps")
     if args.natural_every and (not natural or not ordinary):
         parser.error("The training inventory needs both authored and catalog-derived examples")
     matched_entailment = None
@@ -381,6 +422,8 @@ def main():
         "deployment_search": args.deployment_search, "learning_rate": args.learning_rate,
         "natural_every": args.natural_every, "target_gap_controls": gap_controls,
     }
+    if natural_manifest:
+        fit_recipe["reviewed_natural_manifest_sha256"] = natural_manifest
     if args.withhold_distinct:
         fit_recipe["distinct_withhold_interval"] = args.withhold_expected_every
     if counterfactual:
@@ -423,6 +466,7 @@ def main():
     encountered = set()
     encountered_groups = set()
     paired_role_groups = set()
+    natural_encountered = set()
     for step in range(1, args.steps + 1):
         elapsed_limit = args.deadline is not None and monotonic() >= args.deadline - 12
         wall_limit = (args.wall_deadline is not None
@@ -448,6 +492,9 @@ def main():
                 stratum_index -= role_count
             if role_group or entailment_unit:
                 row = None
+            elif natural_manifest:
+                natural_step, remainder = divmod(stratum_index, args.natural_every)
+                row = ordinary[stratum_index - 1] if remainder else natural[natural_step - 1]
             elif args.natural_every:
                 authored_steps = stratum_index // args.natural_every
                 is_authored = stratum_index % args.natural_every == 0
@@ -489,6 +536,8 @@ def main():
         if row is not None:
             targets[purpose] += 1
             targets["authored"] += row.get("source_profile") == "teacher-authored-natural-training"
+            if row.get("source_profile") == NATURAL_PROFILE:
+                natural_encountered.add(row["group"])
         if args.withhold_expected_every:
             targets["withholding_attempts"] += withheld
             if purpose == "supported" and not withheld:
@@ -541,6 +590,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(trainable, 1.0)
         optimizer.step()
         event = {"step": step, "loss": float(loss.detach()), "elapsed_seconds": perf_counter() - start}
+        if natural_manifest:
+            event["evidence_origin"] = "reviewed-natural" if row.get("source_profile") == NATURAL_PROFILE else "synthetic"
         if paired is not None:
             if order_fit:
                 event["option_order_loss"] = float(consistency.detach())
@@ -567,6 +618,7 @@ def main():
             "objective": args.objective,
             "deployment_search": args.deployment_search, "natural_every": args.natural_every, "targets": dict(targets),
             "bundle_sha256": args.bundle_sha256, "training_offset": args.training_offset,
+            **({"reviewed_natural_examples": len(natural_encountered)} if natural_manifest else {}),
             **({"fit_state": "resumed" if args.restore_fit_state else "retained"} if args.retain_fit_state else {}),
             **({"lora_geometry": geometry} if not args.adapter_path else {}),
             **({"target_gap": {"weight": args.target_gap_weight, "supported": args.positive_target_gap,

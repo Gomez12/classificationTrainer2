@@ -1,0 +1,67 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-26",
+  "round": 26,
+  "python_hash_seed": 0,
+  "worker": "source_training_receipt_trial.py",
+  "max_run_seconds": 180,
+  "bundle": "v0.4.44-verified-tool-function-rc.1",
+  "sample_seed": 202611230313,
+  "hypothesis": "Excluding reserved evaluation families during sampling makes a substantially larger set of independently annotated training cases available while preserving the ability to distinguish exact and coarse proposal agreement.",
+  "reference": {
+    "release": "v0.4.44-verified-tool-function-rc.1",
+    "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+    "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+  },
+  "challenger": {
+    "id": "training-only-blinded-agreement",
+    "changes": "Audit five raw exports with prescreened nominated families and record the source and role distribution."
+  },
+  "receipt_verification": {
+    "draw_round": 25,
+    "annotation_sha256": "e924d12ff187cae5c9e1208fce3fe01ce6c6c8d0aa163ea6cc3962d64e084766",
+    "catalog_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "previous_review_round": 23
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "a6dbdee5b409f0bd3e72b03fabb21e89cb1fa96c1c363a9bae99db393018d8c3",
+    "tools/source_training_receipt_trial.py": "93a061c4db5589757b716e9932757b630f3eed3242cf8b20e582abc153a70862",
+    "tools/source_training_calibration_trial.py": "c48c333e5aacf1dae4b8d22392060d5784fcc4ba71828921d324d534ea2c7533",
+    "tools/native_review.py": "0722728f45b186592d2ced7c8f9c9feb34327146e01925cd12372f1a05066d55"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/source_training_receipt_trial.py",
+    "--spec",
+    "/Users/christiaansiebeling/Dev/Trainers/classificationTrainer2/.artifacts/teacher-eight-hour-20261123/spec-26.json",
+    "--model-dir",
+    "{root}/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "--deadline",
+    "1593125.710494041"
+  ],
+  "session_id": "teacher-eight-hour-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.0.0",
+  "spec_sha256": "10e2176614f6513d7770ce3ef79bc684fea8dfb9bb74c7efd23cda3c41a23361",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "run_limit_seconds": 180,
+  "started_at": "2026-11-23T01:36:27.182903+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.246,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T01:39:27.176421+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T01:36:27.461026+00:00"
+}
