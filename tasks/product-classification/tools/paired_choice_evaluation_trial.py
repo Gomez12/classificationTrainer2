@@ -186,7 +186,7 @@ def main():
                         transitions[name]["gained"] += after and not before
                         transitions[name]["lost"] += before and not after
                 trace.write(json.dumps({"suite": panel, "id": row["id"], "group": row["group"],
-                    "expected": row["expected"], "validation_status": row["validation_status"],
+                    "expected": row["expected"], "validation_status": saved["validation_status"],
                     "choices": saved["candidate_pair"], "scoring": comparative,
                     "outputs": {name: {k: output[k] for k in ("status", "prediction")} for name, output in outcomes.items()}}) + "\n")
                 if monotonic() - last >= 15:

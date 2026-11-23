@@ -1,0 +1,43 @@
+{
+  "path": ".artifacts/teacher-eight-hour-20261123/paired-choice-fit-68/step-180",
+  "steps": 180,
+  "dataset_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+  "files": {
+    "adapter_model.safetensors": "99d8583fdb101cfc9bda4afb403cac9e58fe3be5933ef9f2e0792e250ab02a03",
+    "training-progress.json": "717f1cea3bcab5dfc1ed2b09359258167140402372a237bd5d387093fd36b410",
+    "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+    "training-state.pt": "70bfbc977e6a952e475dd516dbad87697e414476f2f8f46024db3dfba7ad5b5c"
+  },
+  "archive": "experiments/artifacts/eight-hour-paired-assistant-withholding-v1-step-180",
+  "status": "experimental_checkpoint",
+  "origin": {
+    "session": "teacher-eight-hour-20261123",
+    "round": 68,
+    "training_config": "experiments/configs/teacher-eight-hour-20261123-68.json",
+    "training_config_sha256": "033318d7848091ae685f887c2c6090449c26f03a646f2e2139679a09015794de"
+  },
+  "model": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+  "model_revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "recipe": {
+    "training": {
+      "steps": 600,
+      "seed": 202611230463,
+      "review_every": 7,
+      "native_every": 4,
+      "learning_rate": 0.0002,
+      "rank": 8,
+      "attention_layers": [
+        22
+      ],
+      "checkpoint_every": 45,
+      "withhold_every": 3
+    },
+    "bundle_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "device": "mps",
+    "dataset_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+    "prefix": "Selected option:",
+    "objective": "paired_assistant_prefix"
+  },
+  "license_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+}

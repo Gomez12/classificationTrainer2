@@ -1,0 +1,64 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-68",
+  "round": 68,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "sample_seed": 202611230462,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "worker": "paired_choice_fit_trial.py",
+  "max_run_seconds": 890,
+  "hypothesis": "Changing only every third supported group to a missing-candidate review target can improve justified two-option review without sacrificing real exact classifications.",
+  "challenger": {
+    "id": "paired-assistant-withholding-lora-v1",
+    "changes": "Use a fresh otherwise identical 180-update fit with the same prompts, groups, order, model and optimizer. The measured negative variant changes only 48 targets."
+  },
+  "paired_fit": {
+    "curriculum_round": 67,
+    "curriculum_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+    "candidate": {
+      "release_id": "v0.4.49-position-balanced-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+      "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+      "files": 102
+    },
+    "training": {
+      "steps": 600,
+      "seed": 202611230463,
+      "review_every": 7,
+      "native_every": 4,
+      "learning_rate": 0.0002,
+      "rank": 8,
+      "attention_layers": [
+        22
+      ],
+      "checkpoint_every": 45,
+      "withhold_every": 3
+    },
+    "maximum_segment_updates": 180
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "9edaba53dd109f7e0b7fa3ef96b9df8317c2e647d7fec9d3b2c35c0aab43ae27",
+    "tools/paired_choice_fit_trial.py": "949a1b909a60f5de1732b5f24dbfef828240838828522d846852c74360601d94",
+    "tools/choice_fit_state.py": "cbe7f7e60efa2c46c549a5236ac3a17b74357c018df667da19af2461840f0cef",
+    "tools/adapter_trials.py": "d8b21c09a69931b7d117d25b2d59d932f00de335ec3975951d8fcde9594884b1",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/train.py": "49e73d5d14a0c88ace46567ea95f1390002bb3abfb38fd6b90a019e9a00b7a3a",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  }
+}

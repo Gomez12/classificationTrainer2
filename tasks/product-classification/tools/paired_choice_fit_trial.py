@@ -70,6 +70,11 @@ def validate_rows(rows, catalog):
                 or row["target"] != ("B" if expected else "X") or expected and expected != paths[1]
                 or sha256(row["evidence"].encode()).hexdigest() != row["sha256_evidence"]):
             raise ValueError("Invalid verified comparison or catalog target")
+        if without_leaf := row.get("withheld_options"):
+            if (not expected or without_leaf[0] != paths[0] or len(set(without_leaf)) != 2
+                    or len(without_leaf) != 2 or expected in without_leaf
+                    or any(leaf.count("/") != 3 or leaf not in catalog.nodes for leaf in without_leaf)):
+                raise ValueError("A withholding target must retain the same group and omit the exact leaf")
 
 
 def main():
@@ -113,6 +118,10 @@ def main():
     torch = model.torch
     seed, steps = training["seed"], training["steps"]
     schedule = ordered_examples(rows, seed, steps, training["review_every"], training["native_every"])
+    withhold_every = training.get("withhold_every", 0)
+    if withhold_every and (type(withhold_every) is not int or withhold_every < 2
+                           or not data.get("review_contrasts") or not data.get("parent_sha256")):
+        raise ValueError("Matched withholding requires a checked derivative of the comparison inventory")
     rate = training["learning_rate"]
     rank = training["rank"]
     if not isfinite(rate) or rate <= 0 or rank <= 0:
@@ -187,13 +196,16 @@ def main():
     for step, row in enumerate(schedule[offset:offset + segment], offset + 1):
         if monotonic() >= args.deadline - 18:
             break
-        options = row["options"]
+        position = step - step // training["review_every"]
+        withheld = bool(withhold_every and row["expected"] and position % withhold_every == 0
+                        and row.get("withheld_options"))
+        options = row["withheld_options"] if withheld else row["options"]
         first, reversed_order = [messages(instructions, row["evidence"], engine.catalog, paths)
                                  for paths in (options, options[::-1])]
         optimizer.zero_grad(set_to_none=True)
         left = scores(model, adapted, first, choice_indices)
         right = scores(model, adapted, reversed_order, choice_indices)[[1, 0, 2]]
-        index = 1 if row["target"] == "B" else 2
+        index = 1 if row["target"] == "B" and not withheld else 2
         target = torch.tensor([index], device=model.device)
         average = (left + right) / 2
         individual = (torch.nn.functional.cross_entropy(left.unsqueeze(0), target)
@@ -206,8 +218,10 @@ def main():
         optimizer.step()
         counts[row["origin"]] += 1
         counts["review" if index == 2 else "supported"] += 1
+        counts["withheld_review"] += withheld
         events.append({"step": step, "loss": float(loss.detach()), "elapsed": monotonic() - started,
-                       "origin": row["origin"], "target": row["target"]})
+                       "origin": row["origin"], "target": "X" if index == 2 else row["target"],
+                       "withheld": withheld})
         if step % training["checkpoint_every"] == 0:
             checkpoint()
         if monotonic() - last >= 10:

@@ -1,0 +1,49 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-67",
+  "round": 67,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "sample_seed": 202611230462,
+  "worker": "paired_option_withholding_trial.py",
+  "max_run_seconds": 875,
+  "hypothesis": "Training groups can be reused for a controlled comparison with the exact option deliberately withheld and both substitutes still plausible and officially distinct.",
+  "challenger": {
+    "id": "paired-choice-withholding-v1",
+    "changes": "Generate matched reject-both targets on supported groups by removing the known correct option."
+  },
+  "paired_withholding": {
+    "curriculum_round": 62,
+    "curriculum_sha256": "b1f8fc30c5053896206ed32c2ae64a61b5c3dde6576515d54bf9b7e0948104cf",
+    "candidate": {
+      "release_id": "v0.4.49-position-balanced-rc.2",
+      "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+      "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+      "files": 102
+    }
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "9edaba53dd109f7e0b7fa3ef96b9df8317c2e647d7fec9d3b2c35c0aab43ae27",
+    "tools/paired_option_withholding_trial.py": "3d51fc0432fbb300bf84fde702c71bcbb402233081e16d2b1903adc71e4cfffd",
+    "tools/paired_choice_curriculum_trial.py": "938ab89bba1de681d62279696bc23853cc5c8df374868724f620597d4414c65b",
+    "tools/source_shaped_curriculum_trial.py": "3f5f77feede861aec37985a25216b9434cb4762efcad52e896d27199fa844114",
+    "tools/archive_trial.py": "6ddf0fb9eca8f37daae2c6479addef97ad3067fc97b9e6cce6b9375917aee7ca",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  }
+}

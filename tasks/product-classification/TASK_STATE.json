@@ -379,7 +379,8 @@
     "reviewed_natural_choice_mix_v1": "datasets/naturaldata/reviewed-dirtyinput-choice-v1.manifest.json",
     "independent_dirtyinput_v2_development": "datasets/checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-development.manifest.json",
     "independent_dirtyinput_v2_confirmation": "datasets/checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json",
-    "paired_assistant_choice_v1": "datasets/naturaldata/paired-assistant-choice-v1.manifest.json"
+    "paired_assistant_choice_v1": "datasets/naturaldata/paired-assistant-choice-v1.manifest.json",
+    "paired_assistant_choice_withholding_v1": "datasets/naturaldata/paired-assistant-choice-withholding-v1.manifest.json"
   },
   "checkpoints": [
     "experiments/artifacts/lora-r8/manifest.json",
@@ -455,7 +456,8 @@
     "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-354/manifest.json",
     "experiments/artifacts/eight-hour-reviewed-native-mix-v1-step-356/manifest.json",
     "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-090/manifest.json",
-    "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/manifest.json"
+    "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/manifest.json",
+    "experiments/artifacts/eight-hour-paired-assistant-withholding-v1-step-180/manifest.json"
   ],
   "evaluations": [
     "experiments/evaluations/fuzzy.json",
@@ -907,7 +909,8 @@
     "naturaldata/reviewed-dirtyinput-choice-v1.manifest.json": "50694c66f3b09699aedf2bd173debd2c2e5d108d6edb9b8b0b3faa9fb419eb26",
     "checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-development.manifest.json": "1b4c54a7c840f8286d0cfb609199cff80536d671900be4876e22c15e247dda4f",
     "checkdata/goldensynthetic/independent-dirtyinput-evidence-v2-confirmation.manifest.json": "23fa8f144825a942408e2e824a57d44fb7a6144e3facb2f4f563cd60c4402017",
-    "naturaldata/paired-assistant-choice-v1.manifest.json": "91b0156cb078170c3a1abd58777f3360e09c0c46cfc4f06c9d461057b29505b8"
+    "naturaldata/paired-assistant-choice-v1.manifest.json": "91b0156cb078170c3a1abd58777f3360e09c0c46cfc4f06c9d461057b29505b8",
+    "naturaldata/paired-assistant-choice-withholding-v1.manifest.json": "e006051b17568f997af67b25ebce6bec26ac11fa591fcdad750d49c01a3d1453"
   },
   "task_history": [],
   "session_summary": {
@@ -2665,12 +2668,11 @@
     "steps": 180,
     "status": "experimental_checkpoint",
     "device": "mps",
-    "dataset_sha256": "b1f8fc30c5053896206ed32c2ae64a61b5c3dde6576515d54bf9b7e0948104cf",
-    "progress": "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/progress.json",
-    "outcome": "Matched evaluation of the 90- and 180-update checkpoints is in progress.",
+    "dataset_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+    "progress": "experiments/artifacts/eight-hour-paired-assistant-withholding-v1-step-180/progress.json",
+    "outcome": "Matched evaluation of the withheld-category recipe is in progress. It used 48 deliberately withheld and 25 explicit review targets.",
     "checkpoints": [
-      "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-090/manifest.json",
-      "experiments/artifacts/eight-hour-paired-assistant-choice-v1-step-180/manifest.json"
+      "experiments/artifacts/eight-hour-paired-assistant-withholding-v1-step-180/manifest.json"
     ]
   },
   "fabric_qualifier_experiment": {
@@ -2870,7 +2872,7 @@
     "budget_seconds": 28800,
     "review_interval_seconds": 900,
     "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
-    "reviewed_runs": 64
+    "reviewed_runs": 71
   },
   "latest_position_balanced_native_comparison": "experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json"
 }

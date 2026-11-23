@@ -77,6 +77,29 @@ For protected evaluation, put independently reviewed examples in `datasets/check
 
 Candidate status and the release decision are recorded with the bundle manifest. The generic release manager was tested with a two-release install, promotion and rollback fixture. A task-specific stable pointer will be created only after that task's release gates pass.
 
+## Run the position-balanced experimental package
+
+With the verified base bundle and pinned model available in the local artifact
+store, reconstruct the position-balanced package from its reviewed session.
+The wrapper and Pi extension can use the resulting bundle. The standalone
+tests, catalog checks, offline CLI and Pi 1.5.2 smoke test passed.
+[Package manifest](experiments/candidates/role-comparison/v0.4.49-position-balanced-rc.2.manifest.json)
+
+```sh
+task=tasks/product-classification
+export PYTHONPATH="$PWD:$PWD/$task/tools"
+bundle=$(.venv/bin/python -B "$task/tools/build_position_balanced_candidate.py" teacher-eight-hour-20261123 45)
+model="$PWD/.artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871"
+export AGENTTRAINED_BUNDLE="$bundle"
+export AGENTTRAINED_MODEL_DIR="$model"
+.venv/bin/python -B "$bundle/classify.py" --input "$bundle/examples/synthetic-products.json"
+```
+
+On 264 matched DirtyInput articles across nine exports, this package increased
+exact level-four results from 55 to 60 of 173 provisional Teacher references.
+Median Apple MPS processing time changed from 1.59 to 3.48 seconds per article.
+The package remains experimental. [Matched benchmark](experiments/evaluations/teacher-eight-hour-20261123-position-balanced-native-53.json)
+
 ## Run the experimental evidence candidate
 
 Rebuild the independently tested bundle and invoke its own CLI from the

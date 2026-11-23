@@ -1,0 +1,67 @@
+{
+  "session": "teacher-eight-hour-20261123",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "configuration_version": "1.0",
+  "synthetic": null,
+  "audit": null,
+  "id": "teacher-eight-hour-20261123-71",
+  "round": 71,
+  "python_hash_seed": 0,
+  "bundle": "v0.4.49-position-balanced-rc.2",
+  "sample_seed": 202611230438,
+  "use_bundle_model": true,
+  "reference": {
+    "release": "v0.4.49-position-balanced-rc.2",
+    "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    "changes": "Use the frozen two-stage candidate and role retrieval for the experiment."
+  },
+  "worker": "paired_review_gate_trial.py",
+  "max_run_seconds": 90,
+  "hypothesis": "A clearly stronger review decision can withdraw unsupported published labels while keeping the previously correct outputs.",
+  "challenger": {
+    "id": "paired-explicit-review-gate",
+    "changes": "When fitted A/B/X review exceeds each offered category by the existing 1.0 replacement margin, return explicit needs_review."
+  },
+  "paired_review_gate": {
+    "threshold": 1.0,
+    "comparison_margin": 1.0,
+    "adapter": "step_180",
+    "checkpoint": {
+      "path": ".artifacts/teacher-eight-hour-20261123/paired-choice-fit-68/step-180",
+      "steps": 180,
+      "dataset_sha256": "09631455f10dd907b1d8b96d4992df4f527354686dfeecfe554c6ff31b8d291e",
+      "files": {
+        "adapter_model.safetensors": "99d8583fdb101cfc9bda4afb403cac9e58fe3be5933ef9f2e0792e250ab02a03",
+        "training-progress.json": "717f1cea3bcab5dfc1ed2b09359258167140402372a237bd5d387093fd36b410",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "9ae3dad87ef025eacf717f2102cb25d6cc224a53dc5a400366f9283c90aa8cea",
+        "training-state.pt": "70bfbc977e6a952e475dd516dbad87697e414476f2f8f46024db3dfba7ad5b5c"
+      }
+    },
+    "source_rounds": [
+      {
+        "round": 69,
+        "label": "development",
+        "trace_sha256": "6236b2cb0ccfad55474ed4a58340a5584c040b3b625fdd5ab5ab7d242efedbd5"
+      },
+      {
+        "round": 70,
+        "label": "confirmation_replay",
+        "trace_sha256": "1d1ee51dedbf4df349860ac410638448c0a57b605cb82d00f2d6500e60e6d88d"
+      }
+    ]
+  },
+  "implementations": {
+    "tools/run_teacher_iteration.py": "241b40ab06b72479f62d498d5b004cb84506ca7d811df186f1a8f3174d1277b8",
+    "tools/paired_review_gate_trial.py": "2d4a45c4cb221a3ae0ef594874b3fe85db144c90df6342ea9aa67854834a4a77",
+    "tools/position_balanced_fidelity_trial.py": "f4f08004d82b6c8577c7ba2446fe9e02de2a25401691cc287686ca1246dd5690",
+    "tools/source_route_replay_trial.py": "715964acd35b1d292c86d26358d7bb65dd96c305c2c0252f9e740527c4866a0d",
+    "tools/long_trial.py": "44e0588c458bf9a00bea416266fee42cb8ba271738ab4d31298efcda38e12756"
+  }
+}

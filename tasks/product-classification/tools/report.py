@@ -97,6 +97,9 @@ def training_inventory(state):
         rows.append(("A/B/X product comparison training", paired["records"],
                      f"{counts['native']:,} reviewed DirtyInput groups · {counts['synthetic']:,} synthetic groups · "
                      f"{counts['review']:,} review targets · {paired['branches']} catalog branches"))
+    if withheld := dataset_manifest(state, "paired_assistant_choice_withholding_v1"):
+        rows.append(("Missing-category training contrasts", withheld["review_contrasts"],
+                     f"Alternative supervision within the same {withheld['records']:,} registered product groups"))
     rows.append(("Golden Synthetic sample v3", sample_total, split_detail))
     if breadth:
         rows.append(("Golden Synthetic breadth panel", breadth["records"],
