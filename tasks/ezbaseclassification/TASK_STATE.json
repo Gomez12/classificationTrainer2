@@ -41,7 +41,13 @@
     "experiments/runs/teacher-million-20261123-03-million-build.json",
     "experiments/runs/teacher-million-20261123-04-verify-million.json",
     "experiments/runs/teacher-million-20261123-05-remove-evidence-collisions.json",
-    "experiments/runs/teacher-million-20261123-06-final-verification.json"
+    "experiments/runs/teacher-million-20261123-06-final-verification.json",
+    "experiments/runs/teacher-all-categories-20261123-01-source-scope.json",
+    "experiments/runs/teacher-all-categories-20261123-02-golden-build.json",
+    "experiments/runs/teacher-all-categories-20261123-03-preserve-label-symbols.json",
+    "experiments/runs/teacher-all-categories-20261123-04-extend-training.json",
+    "experiments/runs/teacher-all-categories-20261123-05-recover-rating-classes.json",
+    "experiments/runs/teacher-all-categories-20261123-06-verify-archives.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -55,7 +61,9 @@
     "teacher_provisional_dirty_v1": "datasets/checkdata/teacher-provisional-dirty-v1.manifest.json",
     "golden_scale_ready": "datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json",
     "million_training_ready": "datasets/syntheticdata/dirtyinput-grounded-training-million-v2.manifest.json",
-    "million_training_exclusions": "datasets/checkdata/million-training-exclusions-v1.manifest.json"
+    "million_training_exclusions": "datasets/checkdata/million-training-exclusions-v1.manifest.json",
+    "all_catalog_golden_coverage": "datasets/checkdata/goldensynthetic/all-catalog-golden-coverage-v2.manifest.json",
+    "catalog_expanded_training": "datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -98,12 +106,13 @@
     "experiments/evaluations/teacher-30m-20261123.json",
     "experiments/evaluations/teacher-hill-20261123.json",
     "experiments/evaluations/teacher-golden-scale-20261123.json",
-    "experiments/evaluations/teacher-million-20261123.json"
+    "experiments/evaluations/teacher-million-20261123.json",
+    "experiments/evaluations/teacher-all-categories-20261123.json"
   ],
   "known_problems": [
-    "The million-case training corpus has verified synthetic references. Effects of fitting on it await matched model evaluation.",
-    "The current sampler selects independent families before additional variants. A future fit should explicitly size and balance its draw across the prepared shards.",
-    "The workbook and the maintenance XML supplied no eligible unprotected label anchor during the training scope scan.",
+    "Effects on classification quality await a fit and matched evaluation using the expanded training archive.",
+    "Full-catalog fixtures use official hierarchy cues. Independent family-held-out measurements require an exposure check for the selected checkpoint.",
+    "Technical punctuation affects official labels. Model performance on the word-only collision groups remains unmeasured.",
     "The 55,000-case panel has verified reference labels and is pending matched model scoring.",
     "Case composition follows usable input-derived category anchors. Results will describe synthetic coverage, with small samples for certain languages and suppliers.",
     "Forty-seven exact references fall outside the fixed eight-candidate shortlist.",
@@ -115,6 +124,8 @@
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Use the expanded training archive with the existing fit guard. Review the candidate menus for symbol-sensitive labels and newly represented families.",
+    "Score a frozen, matched evaluation panel after the next checkpoint to measure correctness, coverage and unsupported outputs.",
     "Use the validated training archive and its registered exclusion guard in the next authorized fit.",
     "Evaluate baseline and adapted weights on the separate frozen 55,000-product comparison panel.",
     "Score batches on the same model settings and retain each completed product ID before continuing. Use the full joined batch results for an enlarged dashboard comparison.",
@@ -160,6 +171,15 @@
       "report": "deliverables/CurrentState/session-teacher-million-20261123.html",
       "experimental_seconds": 396.0969999999999,
       "status": "completed"
+    },
+    {
+      "id": "teacher-all-categories-20261123",
+      "started_at": "2026-11-23T13:36:47.690346+00:00",
+      "finished_at": "2026-11-23T13:49:21.969711+00:00",
+      "evaluation": "experiments/evaluations/teacher-all-categories-20261123.json",
+      "report": "deliverables/CurrentState/session-teacher-all-categories-20261123.html",
+      "experimental_seconds": 216.719,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -193,7 +213,9 @@
     "checkdata/teacher-provisional-dirty-v1.manifest.json": "ccb5643e0dcc336ec5575e133eb79b2550cbcb8b647a760a3623c636f58db8fc",
     "checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json": "0d4735a216872b59a7605aa2991f6b4ad659ac8d7c22d496b9b2793a485264be",
     "syntheticdata/dirtyinput-grounded-training-million-v2.manifest.json": "e78cd37e65fdcf9e4acf602814ec63ac8e9d0f68f7f3454536a7fe123ede1736",
-    "checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828"
+    "checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "checkdata/goldensynthetic/all-catalog-golden-coverage-v2.manifest.json": "0130b3656c9227aa0ec95941a2d136f585398285c0434d746798c45c12b46f8c",
+    "syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1"
   },
   "task_history": [
     {

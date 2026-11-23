@@ -1,0 +1,30 @@
+{
+  "id": "teacher-all-categories-20261123-03-preserve-label-symbols",
+  "hypothesis": "Preserving the official technical symbols will yield two verifiable exact cases per leaf, including star ratings and other punctuation-dependent categories.",
+  "scope": "golden_synthetic_catalog_coverage",
+  "config_version": "1",
+  "models": [],
+  "run_limit_seconds": 640,
+  "input_scope": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/catalog-coverage-scope.json",
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "split": "golden",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/catalog-coverage-scope.json": "a37c6f533f9c87efc683076dbbd9c7bad2d2261c9c490a3cc20e6bb5dfc29c44",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/product-classification/tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  },
+  "implementations": {
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/catalog_coverage.py",
+    "--config",
+    "experiments/configs/teacher-all-categories-20261123-03-preserve-label-symbols.json"
+  ]
+}

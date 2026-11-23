@@ -1,0 +1,31 @@
+{
+  "id": "teacher-all-categories-20261123-06-verify-archives",
+  "hypothesis": "The complete Golden Synthetic panel and the independent expanded training archive preserve their identities and remain readable by the existing fit loader.",
+  "scope": "catalog_coverage_dataset_verification",
+  "config_version": "1",
+  "models": [],
+  "run_limit_seconds": 480,
+  "stage": "verify",
+  "golden_receipt": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-build.json",
+  "training_receipt": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1-build.json",
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1-build.json": "e0448d0d03d283336bcf7578908186955fe5444eccb96a18b6ce4ed1fd207cae",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-build.json": "aea9fbe6b0d24f05925ff80d8df772ba6b28a2807be29cad31ec6bdd6b4caac7",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/catalog_training_extension.py": "e08bf89bfc3670d50e8959d3fa545d2d4420ba1c3f6665e5bc2a62006a2c01bd",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "tools/hill_fit.py": "e6c997cc531f148c40b080baf689fff975d208fdc452df4aa37f89c2ebc560cd"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/catalog_training_extension.py",
+    "--config",
+    "experiments/configs/teacher-all-categories-20261123-06-verify-archives.json"
+  ]
+}

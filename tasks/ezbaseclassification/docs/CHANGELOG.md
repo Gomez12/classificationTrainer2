@@ -2,6 +2,8 @@
 
 ## Task definition 1.1.0
 
+- Verified 51,868 Golden Synthetic records covering all 25,934 EZ-base leaves. Each leaf has two supplier-shaped records and an exact catalog reference. Official punctuation distinguishes technical labels that collide under word-only normalization.
+- Expanded the training corpus to 1,058,237 records with 8,237 new examples and 2,893 additional leaf labels. The corpus covers all 7,916 admissible leaves under the existing family and alias exclusions.
 - Published 1,050,000 deduplicated synthetic training examples. The set contains one million exact EZ-base labels and 50,000 review cases, spans 692 input-supported catalog families and preserves the registered evaluation exclusions.
 - Prepared 55,000 input-grounded Golden Synthetic records from all nine source profiles. Verified 50,000 exact references and 5,000 review controls through the six source formats, with 220 frozen batches ready for matched model evaluation.
 - Expanded the source-shaped curriculum to 362,968 verified training records. Froze 25,000 development and 5,000 confirmation records with disjoint catalog families.
