@@ -9,6 +9,7 @@ The Teacher develops and evaluates task-specific AgentTrained bundles. Each bund
 
 The framework CLI runs on Python 3.11 or newer. Start a session with `python -m framework prepare <task-id>` and review the task state and recorded source changes. Task guides document their own training and runtime dependencies.
 
-## Active task
+## Tasks
 
-[Multilingual Product Classification](tasks/product-classification/README.md) has a runnable, offline EZ-base release candidate. See the [dashboard](tasks/product-classification/deliverables/CurrentState/index.html) and [bootstrap session report](tasks/product-classification/deliverables/CurrentState/session-bootstrap.html) for the synthetic comparisons and release decision.
+- [Multilingual Product Classification](tasks/product-classification/README.md) has a runnable, offline EZ-base release candidate. See the [dashboard](tasks/product-classification/deliverables/CurrentState/index.html) and [bootstrap session report](tasks/product-classification/deliverables/CurrentState/session-bootstrap.html) for the synthetic comparisons and release decision.
+- [ezbaseclassification](tasks/ezbaseclassification/README.md) is an independent task initialized for user-supplied DirtyInput files.
