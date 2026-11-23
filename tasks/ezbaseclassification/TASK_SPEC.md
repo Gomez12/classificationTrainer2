@@ -22,20 +22,7 @@ The Teacher must persist this specification as the active task's `TASK_SPEC.md`.
 
 Develop an AgentTrained capable of analyzing unknown or partially unstructured product information and assigning the most appropriate valid classification from a requested classification system.
 
-The system must operate efficiently using its permitted small model and supporting runtime.
-
-The primary goal is maximum reliable classification quality, with coverage and efficiency as important secondary goals.
-
-The task should support future extensions without requiring changes to the Teacher Framework.
-
-Possible future extensions include:
-
-- Additional classification systems.
-- Additional languages.
-- New product input formats.
-- More detailed classification hierarchies.
-- Improved classification strategies.
-- Additional output requirements.
+The primary goal is broad good reliable classification quality, with maximum reliability and efficiency as secondary goals.
 
 These changes should be handled through versioned Task Definition updates.
 
@@ -44,15 +31,10 @@ These changes should be handled through versioned Task Definition updates.
 # B2. Input Requirements
 
 The input consists of product/article information with an unknown structure.
-
 Input may be structured, semi-structured, or relatively unstructured.
-
 Every valid product record is expected to contain an identifiable equivalent of a `ProductId`.
-
 The identifier may have an unexpected field name or representation.
-
 A `SupplierId` may or may not be available.
-
 The system must not assume that product data uses a fixed field structure.
 
 ## Input Directories
@@ -72,8 +54,11 @@ The Teacher should use these files to identify required ingestion capabilities.
 Every supported file in this directory must be processable by AgentTrained.
 
 Processing means that the runtime can read the file, identify relevant records, and return a classification result or an explicit reason why classification was not possible.
+Reading files and identifying relevant records is something that can be best expressed in deterministic program files, while returning a classification result should probable be mostly done with training the model, as it is just a really broad input set.
 
 It does not mean that every article must receive a classification.
+
+It is the Teachers job to create synthetic golden data examples for this kind of input. This synthetic data must be broad and representative of the dirtyinput data so the training does not go into a small focussed niche where it can't come out of.
 
 ### GoldenInputData
 
@@ -227,7 +212,8 @@ Potential methods include:
 
 No method is mandatory unless required for correctness.
 
-The Teacher must experimentally determine which combination performs best.
+The Teacher must experimentally determine which combination performs best and keep notes on what did and didn't work so we don't retry earlier failed attempts.
+
 
 ## Classification Validity
 
@@ -284,7 +270,7 @@ The following illustrates the required structure using non-real placeholder clas
 ```json
 {
   "SchemaVersion": "1.0.0",
-  "SupplierId": null,
+  "SupplierId": "Supplier-Id",
   "ProductId": "EXAMPLE-001",
   "Classification": [
     {
@@ -292,7 +278,7 @@ The following illustrates the required structure using non-real placeholder clas
       "ClassificationVersion": "catalog-version",
       "ModelVersion": "model-version",
       "Status": "classified",
-      "Confidence": null,
+      "Confidence": 0.98,
       "EzBaseClassification": {
         "DescriptionLanguage": "nl-NL",
         "Classification1Description": "Example level 1",
@@ -349,7 +335,6 @@ When source identity is unavailable because extraction failed, `ProductId` may b
 `Confidence` must either be:
 
 - A validated, meaningful confidence value between 0 and 1.
-- `null` when trustworthy calibration is unavailable.
 
 ## Formal Schema
 
@@ -379,7 +364,7 @@ Avoid requiring changes to generic output handling when new classification syste
 
 # B8. Task-Specific Evaluation
 
-The primary objective is **reliable classification quality on representative unseen products**.
+The primary objective is **broad reliable classification quality on representative unseen products**.
 
 ## Primary Metrics
 
@@ -490,6 +475,7 @@ Synthetic data must not duplicate or closely reproduce protected golden evaluati
 
 The actual supplied DirtyInputData examples are especially important when determining realistic input distributions.
 
+The teacher should generate synthetic data in amounts appropriate to the DirtyInputData because the input directory define the broadness of the task, so don't produce 200 synthetic products in there are 1 million input records, aim for at least 10% to start as the teacher.
 ---
 
 # B10. AgentTrained Deliverables
@@ -549,7 +535,7 @@ The initial product-classification MVP is considered functionally complete when:
 4. The EZ-base sources have been normalized into a versioned catalog.
 5. The required input examples can be processed.
 6. The system extracts individual products and their identifiers.
-7. The small model participates in semantic product classification.
+7. The small model produces semantic product classification.
 8. The system returns only valid catalog identifiers.
 9. Explicit non-classification is supported.
 10. Output follows a validated JSON Schema.
