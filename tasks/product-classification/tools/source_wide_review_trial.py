@@ -74,7 +74,10 @@ def main():
     family_index = CatalogFamilyRetrieval(engine.catalog, engine.search, "catalog_family_reserve")
     expanded = module.MachineFunctionSearch(engine.catalog, engine.search)
     engine.series_search = expanded
-    engine.config["hybrid_limit"] = 12
+    width = settings.get("retry_width", 12)
+    if width not in {8, 12}:
+        raise ValueError("Compare at the original or expanded verified option width")
+    engine.config["hybrid_limit"] = width
 
     counts = defaultdict(Counter)
     metrics = defaultdict(lambda: defaultdict(list))
@@ -124,9 +127,10 @@ def main():
                     started = monotonic()
                     additions = extra_choices(product, options, lexical, role.roles, family_index)
                     if additions:
-                        offered = [*options, *additions]
+                        retained = min(len(options), width - len(additions))
+                        offered = [*options[:retained], *additions]
                         expanded.retrieve_product = lambda _product, _limit: [
-                            *ranked, *((candidate, ranked[-1][1]) for candidate in additions)]
+                            *ranked[:retained], *((candidate, ranked[-1][1]) for candidate in additions)]
                         with engine.model.model.disable_adapter():
                             output_record, info = engine.classify(product)
                         retry_status, retry_leaf = predicted(output_record)

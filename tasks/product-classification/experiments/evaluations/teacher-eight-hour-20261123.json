@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T23:52:10.613697+00:00",
   "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 34",
-  "updated_at": "2026-11-23T02:18:30.080473+00:00",
+  "phase": "Teacher reviewed run 38",
+  "updated_at": "2026-11-23T02:38:37.700118+00:00",
   "rounds": [
     {
       "round": 1,
@@ -7703,6 +7703,643 @@
           "Added plastic air grille, recess saw blade for wood and metal, polyester/cotton pilot jacket and bib overalls, plus a synthetic induction charger. The bib overall was already issued with a different category, so a review-only policy cannot correct that case."
         ],
         "next_experiment": "Retry only already observed eight-option semantic reviews with the same unadapted LFM3 and add up to four fingerprint-matched catalog alternatives. Keep all base outputs otherwise. Issue a retry classification only if the selected valid leaf comes from the newly added options."
+      }
+    },
+    {
+      "round": 35,
+      "hypothesis": "Four independent catalog options allow LFM3 to recover correct level-four decisions on previously reviewed articles without generating unsupported assignments.",
+      "status": "measured",
+      "started_at": "2026-11-23T02:18:56.665581+00:00",
+      "device": "mps",
+      "release_eligible": false,
+      "phase": "Saved the matched impact of wider review-only semantic choices",
+      "updated_at": "2026-11-23T02:23:15.225579+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 24,
+            "classified": 10,
+            "eligible": 24,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 9,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 14
+          },
+          "native": {
+            "cases": 83,
+            "needs_review": 39,
+            "eligible": 62,
+            "eligible_classified": 37,
+            "correct": 16,
+            "shortlist_hits": 41,
+            "level1_correct": 32,
+            "level2_correct": 28,
+            "level3_correct": 25,
+            "classified": 44,
+            "ambiguous": 21,
+            "appropriate_abstentions": 14
+          }
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 24,
+            "classified": 22,
+            "eligible": 24,
+            "eligible_classified": 22,
+            "correct": 3,
+            "shortlist_hits": 10,
+            "level1_correct": 7,
+            "level2_correct": 6,
+            "level3_correct": 3,
+            "needs_review": 2
+          },
+          "native": {
+            "cases": 83,
+            "classified": 77,
+            "eligible": 62,
+            "eligible_classified": 57,
+            "correct": 17,
+            "shortlist_hits": 44,
+            "level1_correct": 37,
+            "level2_correct": 32,
+            "level3_correct": 27,
+            "needs_review": 6,
+            "ambiguous": 21,
+            "appropriate_abstentions": 1
+          }
+        }
+      },
+      "wide_review": {
+        "counts": {
+          "dirtyinput": {
+            "paired": 113,
+            "retried": 62,
+            "added_expected": 3,
+            "issued_new_option": 52,
+            "no_new_supported_choice": 10,
+            "preserved": 51,
+            "issued_unresolved": 19
+          },
+          "golden_synthetic": {
+            "paired": 24,
+            "preserved": 10,
+            "retried": 14,
+            "added_expected": 1,
+            "issued_new_option": 12,
+            "no_new_supported_choice": 2
+          }
+        },
+        "scores": {
+          "dirtyinput": {
+            "reference": {
+              "cases": 83,
+              "needs_review": 39,
+              "eligible": 62,
+              "eligible_classified": 37,
+              "correct": 16,
+              "shortlist_hits": 41,
+              "level1_correct": 32,
+              "level2_correct": 28,
+              "level3_correct": 25,
+              "classified": 44,
+              "ambiguous": 21,
+              "appropriate_abstentions": 14
+            },
+            "challenger": {
+              "cases": 83,
+              "classified": 77,
+              "eligible": 62,
+              "eligible_classified": 57,
+              "correct": 17,
+              "shortlist_hits": 44,
+              "level1_correct": 37,
+              "level2_correct": 32,
+              "level3_correct": 27,
+              "needs_review": 6,
+              "ambiguous": 21,
+              "appropriate_abstentions": 1
+            }
+          },
+          "golden_synthetic": {
+            "reference": {
+              "cases": 24,
+              "classified": 10,
+              "eligible": 24,
+              "eligible_classified": 10,
+              "correct": 3,
+              "shortlist_hits": 9,
+              "level1_correct": 5,
+              "level2_correct": 5,
+              "level3_correct": 3,
+              "needs_review": 14
+            },
+            "challenger": {
+              "cases": 24,
+              "classified": 22,
+              "eligible": 24,
+              "eligible_classified": 22,
+              "correct": 3,
+              "shortlist_hits": 10,
+              "level1_correct": 7,
+              "level2_correct": 6,
+              "level3_correct": 3,
+              "needs_review": 2
+            }
+          }
+        },
+        "median_retry_seconds": 3.1832672494929284
+      },
+      "peak_process_rss_bytes": 1615233024,
+      "finished_at": "2026-11-23T02:23:15.225238+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "lfm3-wide-semantic-review-retry",
+        "changes": "When the same eight-option role inference asks for review, append up to four validated choices and retry once with the unchanged model and prompt."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 279.566,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-eight-hour-20261123/diagnostics-35.jsonl",
+        "sha256": "19525428c5529a7b65016d436c1b7c3f2505c27ae224a23e50c000e4b8a6b742"
+      },
+      "decision": "Keep the changed option set within eight response letters before testing any release",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T02:24:05.608491+00:00",
+        "assessment": "Round 35 compared 137 articles in 279.566 seconds, 29.4 paired cases per minute, with 76 fresh review-only calls and a 3.183-second median retry. No new evaluation groups or families. A single extra native exact classification raised the total from 16/62 to 17/62, while incorrect native assignments rose from 21 to 40 and appropriate reviews fell from 14 to one of 21. Synthetic exact remained 3/24 while wrong labels increased from seven to 19. All 64 newly issued labels selected the ninth option, letter I. No release change.",
+        "examples": [
+          "The plastic air grille was the only correct new output. The first extra option also produced a wheelchair for a table-and-chairs set and a stainless T-piece for a core drilling set. The model chose an unrelated crossbar holder instead of the included induction charger."
+        ],
+        "next_experiment": "Reuse exactly the same semantic reviews and four extra candidates. Use eight positions by retaining only the first four initial options and replacing the tail during the second pass. The base outcome stays unchanged unless the model chooses one of the additional labels."
+      }
+    },
+    {
+      "round": 36,
+      "hypothesis": "Keeping the reviewed-only alternative search within eight standard option positions reduces the ninth-letter bias of the twelve-option retry while retaining any justified recoveries.",
+      "status": "measured",
+      "started_at": "2026-11-23T02:24:31.938206+00:00",
+      "device": "mps",
+      "release_eligible": false,
+      "phase": "Saved the matched impact of wider review-only semantic choices",
+      "updated_at": "2026-11-23T02:28:00.854789+00:00",
+      "metrics": {
+        "reference": {
+          "synthetic": {
+            "cases": 24,
+            "classified": 10,
+            "eligible": 24,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 9,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 14
+          },
+          "native": {
+            "cases": 83,
+            "needs_review": 39,
+            "eligible": 62,
+            "eligible_classified": 37,
+            "correct": 16,
+            "shortlist_hits": 41,
+            "level1_correct": 32,
+            "level2_correct": 28,
+            "level3_correct": 25,
+            "classified": 44,
+            "ambiguous": 21,
+            "appropriate_abstentions": 14
+          }
+        },
+        "challenger": {
+          "synthetic": {
+            "cases": 24,
+            "classified": 10,
+            "eligible": 24,
+            "eligible_classified": 10,
+            "correct": 3,
+            "shortlist_hits": 8,
+            "level1_correct": 5,
+            "level2_correct": 5,
+            "level3_correct": 3,
+            "needs_review": 14
+          },
+          "native": {
+            "cases": 83,
+            "needs_review": 39,
+            "eligible": 62,
+            "eligible_classified": 37,
+            "correct": 16,
+            "shortlist_hits": 41,
+            "level1_correct": 32,
+            "level2_correct": 28,
+            "level3_correct": 25,
+            "classified": 44,
+            "ambiguous": 21,
+            "appropriate_abstentions": 14
+          }
+        }
+      },
+      "wide_review": {
+        "counts": {
+          "dirtyinput": {
+            "paired": 113,
+            "retried": 62,
+            "added_expected": 3,
+            "no_new_supported_choice": 62,
+            "preserved": 51,
+            "issued_unresolved": 0
+          },
+          "golden_synthetic": {
+            "paired": 24,
+            "preserved": 10,
+            "retried": 14,
+            "added_expected": 1,
+            "no_new_supported_choice": 14
+          }
+        },
+        "scores": {
+          "dirtyinput": {
+            "reference": {
+              "cases": 83,
+              "needs_review": 39,
+              "eligible": 62,
+              "eligible_classified": 37,
+              "correct": 16,
+              "shortlist_hits": 41,
+              "level1_correct": 32,
+              "level2_correct": 28,
+              "level3_correct": 25,
+              "classified": 44,
+              "ambiguous": 21,
+              "appropriate_abstentions": 14
+            },
+            "challenger": {
+              "cases": 83,
+              "needs_review": 39,
+              "eligible": 62,
+              "eligible_classified": 37,
+              "correct": 16,
+              "shortlist_hits": 41,
+              "level1_correct": 32,
+              "level2_correct": 28,
+              "level3_correct": 25,
+              "classified": 44,
+              "ambiguous": 21,
+              "appropriate_abstentions": 14
+            }
+          },
+          "golden_synthetic": {
+            "reference": {
+              "cases": 24,
+              "classified": 10,
+              "eligible": 24,
+              "eligible_classified": 10,
+              "correct": 3,
+              "shortlist_hits": 9,
+              "level1_correct": 5,
+              "level2_correct": 5,
+              "level3_correct": 3,
+              "needs_review": 14
+            },
+            "challenger": {
+              "cases": 24,
+              "classified": 10,
+              "eligible": 24,
+              "eligible_classified": 10,
+              "correct": 3,
+              "shortlist_hits": 8,
+              "level1_correct": 5,
+              "level2_correct": 5,
+              "level3_correct": 3,
+              "needs_review": 14
+            }
+          }
+        },
+        "median_retry_seconds": 2.485368457972072
+      },
+      "peak_process_rss_bytes": 1959919616,
+      "finished_at": "2026-11-23T02:28:00.853754+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "lfm3-eight-option-review-retry",
+        "changes": "Preserve base labels and replace the final candidate slots in eligible review-only retries rather than adding response letters."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 231.197,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-eight-hour-20261123/diagnostics-36.jsonl",
+        "sha256": "70980853cfc43fe8f105cf4c549e8c50fbc66f6c345f6992577fc97c92ac0dcf"
+      },
+      "decision": "Broaden independent evaluation because expanded review options did not produce useful incremental decisions",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T02:28:56.721619+00:00",
+        "assessment": "Round 36 completed 137 matched comparisons in 231.197 seconds, or 35.6 pairs per minute, with 76 additional LFM3 calls and a 2.485-second median retry. It used the same 111 native groups and 24 Golden Synthetic groups. The 64 position-I assignments from the wide prompt disappeared. No additional classifications were issued. Of 76 retries, 73 returned no leaf and three selected retained original candidates. New exact labels, wrong assignments, and review quality remained unchanged. No new groups or families. Missing catalog evidence and poor response to additional candidates now warrant a broader measurement.",
+        "examples": [
+          "The added plastic air grille, recess saw blade, pilot jacket and induction charger were all still deferred in the normal-width prompt. Their recorded margins were 0.715, 0.570, 0.616, and 0.199. Those margins are not calibrated confidence."
+        ],
+        "next_experiment": "Extend blinded DirtyInput sampling much beyond the original 160 records and explicitly exclude all previous observations. Include the single reserved workbook group when it is still available. Review only normalized evidence and official catalog context before running classifiers."
+      }
+    },
+    {
+      "round": 37,
+      "hypothesis": "A larger independent far-side draw from the sealed 30,000 group holdout broadens evaluation across real source structures and product families before the next classification design change.",
+      "status": "measured",
+      "metrics": {},
+      "updated_at": "2026-11-23T02:28:57.595814+00:00",
+      "device": "cpu",
+      "release_eligible": false,
+      "phase": "Independent masked review sample is ready",
+      "private_source_snapshots": {
+        "Bär.txt": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-01.json",
+          "sha256": "0886d79c293cd5a6a01c5e96c044b78c10724d0a067028616748631e0570d15d"
+        },
+        "Dump-English-webshopxml3.1.xml.zip": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-02.json",
+          "sha256": "6615aa5edeaa524747d9b8b15282ca9c3258b3a7e66693fa27592f668fb35bdf"
+        },
+        "Dump-dutch-webshop.txt.zip": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-03.json",
+          "sha256": "a09caf9f51676e993eb21121e3de0e911636d4ca727dba7e17f944c1d321d0aa"
+        },
+        "Makita.xml": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-04.json",
+          "sha256": "6e88d815e71ad31e94ab8aae3073f6f30fae0c28b6a1dfbe8b02d779f9f8dbe1"
+        },
+        "asf-fischer.xml": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-05.json",
+          "sha256": "98c92faf0989e7887bc857ec01a296934188609191fb83ed442280973b44d8e2"
+        },
+        "dump-french-webshopxml.xml.zip": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-06.json",
+          "sha256": "bf88cb060f8d39a872627d68c11a53445e6e3263f34357642db90ce786d7856a"
+        },
+        "mascot.xml": {
+          "path": ".artifacts/teacher-eight-hour-20261123/holdout-draw-37-07.json",
+          "sha256": "2787e52410caa4f33ba5f77a1a72ca89eb567b6a57ba502fc67fdf5c604749e8"
+        }
+      },
+      "source_pool_holdout": {
+        "groups_examined": 30000,
+        "previously_reviewed": 363,
+        "by_source_language": {
+          "Makita.xml": {
+            "nl": 5264
+          },
+          "mascot.xml": {
+            "nl": 72,
+            "und": 62
+          },
+          "Dump-English-webshopxml3.1.xml.zip": {
+            "en": 1888
+          },
+          "Bär.txt": {
+            "nl": 1311,
+            "und": 412
+          },
+          "247jeans.xlsx": {
+            "nl": 1
+          },
+          "dump-french-webshopxml.xml.zip": {
+            "fr": 12662
+          },
+          "asf-fischer.xml": {
+            "nl": 204,
+            "und": 263
+          },
+          "Dump-dutch-webshop.txt.zip": {
+            "und": 4219,
+            "nl": 3641,
+            "de": 1
+          }
+        },
+        "selected": {
+          "Bär.txt": 18,
+          "Dump-English-webshopxml3.1.xml.zip": 35,
+          "Dump-dutch-webshop.txt.zip": 65,
+          "Makita.xml": 30,
+          "asf-fischer.xml": 22,
+          "dump-french-webshopxml.xml.zip": 66,
+          "mascot.xml": 20
+        },
+        "references_before_inference": 0
+      },
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "larger-blind-source-development-draw",
+        "changes": "Mask source labels and exclude all earlier reviewed groups. Increase source quotas with support for the available XLSX case."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.432,
+      "journal_status": "completed",
+      "decision": "Freeze the independent reference expansion before any model classifies the new raw inputs",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T02:38:02.196236+00:00",
+        "assessment": "Round 37 verified the same 30,000 reserved identities and excluded 363 previously reviewed raw group keys in 0.432 seconds. It selected 256 new raw groups across seven DirtyInput exports. The blind Teacher assigned 168 provisional exact labels, nine insufficient-evidence controls and 79 unresolved outcomes. The XLSX reserve is already covered by the preceding reviews. No model predictions were seen or scored. Sparse spare parts and catalog alternatives without sufficient variant evidence explain many unresolved rows.",
+        "examples": [
+          "Two same-series pilot jackets differ by colour and size only. Several industrial steel lockers differ by compartment layout. A second core drill set is materially equivalent to a previously evaluated sample and will be excluded from the new paired metrics."
+        ],
+        "next_experiment": "Verify every independent annotation and source checksum. Exclude repeated or already evaluated evidence, keep equivalent groups together, and reserve a seed-determined confirmation split before model inference."
+      }
+    },
+    {
+      "round": 38,
+      "hypothesis": "A sealed larger raw source evaluation improves the precision and breadth of later matched model comparisons while protecting a new group-disjoint confirmation set.",
+      "metrics": {},
+      "status": "measured",
+      "updated_at": "2026-11-23T02:38:02.912212+00:00",
+      "device": "cpu",
+      "release_eligible": false,
+      "phase": "Saved reviewed article manifests and a group-disjoint confirmation panel",
+      "native_review_freeze": {
+        "splits": {
+          "development": {
+            "unresolved": 53,
+            "records": 179,
+            "related_variants": 7,
+            "provisional_exact": 119,
+            "evidence_control": 7,
+            "groups": 175,
+            "families": 107,
+            "families_absent_from_prior_native": 40
+          },
+          "confirmation": {
+            "provisional_exact": 48,
+            "records": 76,
+            "related_variants": 0,
+            "unresolved": 26,
+            "evidence_control": 2,
+            "groups": 76,
+            "families": 47,
+            "families_absent_from_prior_native": 18
+          }
+        },
+        "panels": {
+          "development": {
+            "eight_hour_draw_37_development_01": {
+              "count": 13,
+              "label": "New blinded source development · Bär.txt",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-01.json",
+                "sha256": "5ebbe90f068c4febadb0aaa8d0660dff6d39283a7bea563cd5eaf4140455e9d2"
+              }
+            },
+            "eight_hour_draw_37_development_02": {
+              "count": 24,
+              "label": "New blinded source development · Dump-English-webshopxml3.1.xml.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-02.json",
+                "sha256": "3d7fae8dddeac925d30d85f87f8e3af5a0e1d84379c05516c72375a543650f54"
+              }
+            },
+            "eight_hour_draw_37_development_03": {
+              "count": 46,
+              "label": "New blinded source development · Dump-dutch-webshop.txt.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-03.json",
+                "sha256": "aa53c9b23ab60262799fe5cb77d3a7d516715c88882ad12794bf59ac1a90d2ae"
+              }
+            },
+            "eight_hour_draw_37_development_04": {
+              "count": 21,
+              "label": "New blinded source development · Makita.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-04.json",
+                "sha256": "99f5cad2c54ee62f589c21cfc89ac259af904191f20016e0de3977b8d5c3d0d7"
+              }
+            },
+            "eight_hour_draw_37_development_05": {
+              "count": 15,
+              "label": "New blinded source development · asf-fischer.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-05.json",
+                "sha256": "d96e4d94724c58f65300b3a4fb6402093befc8690e214141bb81482f58aac095"
+              }
+            },
+            "eight_hour_draw_37_development_06": {
+              "count": 46,
+              "label": "New blinded source development · dump-french-webshopxml.xml.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-06.json",
+                "sha256": "0e0aee63167df5fe56424cfd9468b31cd3a76ad37349b58e4d5991d8c0b4734f"
+              }
+            },
+            "eight_hour_draw_37_development_07": {
+              "count": 14,
+              "label": "New blinded source development · mascot.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-development-source-07.json",
+                "sha256": "4aae1481e5086e534cef970c52713989903e5a4e86042a7d5d78c461a51a03c4"
+              }
+            }
+          },
+          "confirmation": {
+            "eight_hour_draw_37_confirmation_01": {
+              "count": 5,
+              "label": "New blinded source confirmation · Bär.txt",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-01.json",
+                "sha256": "423f885de904ecfce73ce7ec6553bb4f416a7f75021cdc23cfbdf9bfa7c43c24"
+              }
+            },
+            "eight_hour_draw_37_confirmation_02": {
+              "count": 10,
+              "label": "New blinded source confirmation · Dump-English-webshopxml3.1.xml.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-02.json",
+                "sha256": "165473d6a4f6a41d277457dd87872602f66a57c96ff0b7e55e8e9c5effecf9cb"
+              }
+            },
+            "eight_hour_draw_37_confirmation_03": {
+              "count": 19,
+              "label": "New blinded source confirmation · Dump-dutch-webshop.txt.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-03.json",
+                "sha256": "49ccfb81ec84990ce41640d218a20a3f4027d174622b0b1b7661f2e2d1274bdc"
+              }
+            },
+            "eight_hour_draw_37_confirmation_04": {
+              "count": 9,
+              "label": "New blinded source confirmation · Makita.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-04.json",
+                "sha256": "367f68812002d18109ca781a7fb1afa74a515e6db61974d8482d4fef106c2c07"
+              }
+            },
+            "eight_hour_draw_37_confirmation_05": {
+              "count": 7,
+              "label": "New blinded source confirmation · asf-fischer.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-05.json",
+                "sha256": "6a36e2b2fbd97192e155d9819a2430e6d78bfd8b75ac3798fc9d285ff44e3361"
+              }
+            },
+            "eight_hour_draw_37_confirmation_06": {
+              "count": 20,
+              "label": "New blinded source confirmation · dump-french-webshopxml.xml.zip",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-06.json",
+                "sha256": "381670c8c317d54a9033d1247b0470ea2f0d8c237f62f393a031a2b7c565742f"
+              }
+            },
+            "eight_hour_draw_37_confirmation_07": {
+              "count": 6,
+              "label": "New blinded source confirmation · mascot.xml",
+              "native_review": {
+                "file": "teacher-eight-hour-20261123-draw-37-confirmation-source-07.json",
+                "sha256": "11e0e828e6f9a63d5ac1497896ba275131bf0fb593d731223710550db8818411"
+              }
+            }
+          }
+        },
+        "raw_groups": 256,
+        "groups": 251,
+        "families": 148,
+        "excluded_related": {
+          "manual_near_duplicate": 1
+        }
+      },
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Pinned independent LFM3 reference, prior development groups excluded"
+      },
+      "challenger": {
+        "id": "broader-native-development-and-confirmation",
+        "changes": "Bind 256 blind judgments to known source locators and group variants before independent splitting."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 0.267,
+      "journal_status": "completed",
+      "decision": "Test standalone reference and independent role search on the complete wider DirtyInput development panel",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T02:38:37.700034+00:00",
+        "assessment": "The freeze checked 256 annotated records in 0.267 seconds. It excluded one near-duplicate of an earlier development group and grouped other same-product variants, leaving 255 records and 251 independent groups across 148 families. New development includes 179 articles in 175 groups, 119 provisional exact labels, seven insufficient controls and 53 unresolved articles across 107 exact families (40 new to reviewed DirtyInput). New confirmation includes 76 groups, 48 exact labels, two controls and 26 unresolved across 47 exact families (18 new). No model calls were made.",
+        "examples": [
+          "Three steel locker variants remain in the same partition. Two same-series Timon pilot jackets are one evaluation group despite different colours. The larger snapshot also distinguishes exact high-visibility and non-safety labels from unresolved shoes without a declared safety grade."
+        ],
+        "next_experiment": "Compare the unchanged standalone recommendation with the experimental article-role top eight on all new development articles. Protect both prior and newly reserved confirmation panels. Record quality, source spread, catalog options, appropriate reviews and timing."
       }
     }
   ],

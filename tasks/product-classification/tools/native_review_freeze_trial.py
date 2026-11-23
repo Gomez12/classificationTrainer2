@@ -29,19 +29,21 @@ def main():
     spec = read_json(args.spec)
     folder = args.spec.parent
     progress = read_json(folder / "progress.json")
-    draw = progress["rounds"][0]
+    controls = spec["frozen_review"]
+    draw_round = controls.get("draw_round", 1)
+    draw = progress["rounds"][draw_round - 1]
     if draw["status"] != "measured" or not draw.get("teacher_review"):
         raise ValueError("The earlier blinded draw requires a completed Teacher review")
     dashboard = TASK / "deliverables/CurrentState" / f"session-{spec['session']}.html"
-    controls = spec["frozen_review"]
     catalog = TASK / "references/catalogs" / f"{identifier(spec['catalog_version'])}.json.gz"
     if digest(catalog) != controls["catalog_sha256"]:
         raise ValueError("The official catalog differs from the reviewed version")
     with gzip.open(catalog, "rt", encoding="utf-8") as stream:
         nodes = json.load(stream)["nodes"]
     leaves = {leaf.rsplit("/", 1)[-1]: leaf for leaf in nodes if leaf.count("/") == 3}
-    old_families = {record["expected"].rsplit("/", 1)[0] for record in registered_native_annotations(TASK)
-                    if record["expected"]}
+    known = list(registered_native_annotations(TASK))
+    old_families = {record["expected"].rsplit("/", 1)[0] for record in known if record["expected"]}
+    earlier_evidence = {record.get("evidence_sha256") for record in known}
     seed = spec["sample_seed"]
     candidates = TASK / "experiments/candidates/native"
     counts = defaultdict(Counter)
@@ -49,9 +51,12 @@ def main():
     inventories = {"development": {}, "confirmation": {}}
     group_splits = {}
     original_groups = set()
+    excluded = Counter()
+    seen_evidence = set()
     receipts = []
     for key, descriptor in sorted(controls["annotation_files"].items()):
-        review_path = folder / f"annotations-{int(key):02}.tsv"
+        prefix = f"annotations-{draw_round:02}" if draw_round != 1 else "annotations"
+        review_path = folder / f"{prefix}-{int(key):02}.tsv"
         if digest(review_path) != descriptor["sha256"]:
             raise ValueError("The independently authored annotations changed")
         annotations = {}
@@ -60,7 +65,7 @@ def main():
             if ordinal in annotations or not rationale.strip() or (answer not in STATUSES and answer not in leaves):
                 raise ValueError("Invalid or repeated source annotation")
             annotations[ordinal] = (answer, rationale)
-        snapshot_path = folder / f"holdout-draw-01-{int(key):02}.json"
+        snapshot_path = folder / f"holdout-draw-{draw_round:02}-{int(key):02}.json"
         reviewed_snapshot = read_json(snapshot_path)
         source = reviewed_snapshot["source"]
         archive = draw["private_source_snapshots"][source]
@@ -68,13 +73,25 @@ def main():
                 or len(annotations) != len(reviewed_snapshot["articles"])):
             raise ValueError("Reviewed inputs differ from the blinded draw")
         source_groups = defaultdict(dict)
+        related = controls.get("related_records", {}).get(key, {})
+        excluded_related = controls.get("exclude_related_records", {}).get(key, {})
+        if not (related.keys() | excluded_related.keys()) <= annotations.keys():
+            raise ValueError("Every declared variant relationship must reference a reviewed article")
         for ordinal, item in enumerate(reviewed_snapshot["articles"], 1):
             article = item["normalized"]
             group = item["group_sha256"]
             if group in original_groups or item["source_label"] != "masked":
                 raise ValueError("Repeated or unmasked held-out product group")
             original_groups.add(group)
-            alias = controls.get("related_records", {}).get(key, {}).get(str(ordinal))
+            evidence_key = hashed(article["evidence"])
+            if draw_round != 1:
+                reason = ("manual_near_duplicate" if str(ordinal) in excluded_related else
+                          "repeated_evidence" if evidence_key in earlier_evidence or evidence_key in seen_evidence else None)
+                if reason:
+                    excluded[reason] += 1
+                    continue
+                seen_evidence.add(evidence_key)
+            alias = related.get(str(ordinal))
             evaluation_group = hashed(f"{source}/{alias}") if alias else group
             answer, rationale = annotations[str(ordinal)]
             leaf = leaves.get(answer)
@@ -82,7 +99,7 @@ def main():
             source_groups[evaluation_group][article["location"]] = {
                 "expected": leaf, "validation_status": "provisional_exact" if leaf else STATUSES[answer],
                 "rationale": rationale, "stratum": item["stratum"], "group_sha256": group,
-                "evaluation_group": evaluation_group, "evidence_sha256": hashed(article["evidence"]),
+                "evaluation_group": evaluation_group, "evidence_sha256": evidence_key,
                 "family_seen_in_prior_data": family in old_families if family else None,
             }
         order = sorted(source_groups, key=lambda group: hashed(f"{seed}/{group}"))
@@ -104,7 +121,8 @@ def main():
                 counts[split]["related_variants"] += item["evaluation_group"] != item["group_sha256"]
                 if item["expected"]:
                     families[split].add(item["expected"].rsplit("/",1)[0])
-            name = f"{spec['session']}-{split}-source-{int(key):02}"
+            wave = f"{spec['session']}-draw-{draw_round:02}" if draw_round != 1 else spec["session"]
+            name = f"{wave}-{split}-source-{int(key):02}"
             manifest_path = candidates / f"{name}.json"
             if manifest_path.exists():
                 raise FileExistsError(manifest_path)
@@ -123,7 +141,8 @@ def main():
             receipts.append((manifest_path, manifest, split, source))
     for path, manifest, split, source in receipts:
         write_json(path, manifest)
-        inventories[split][f"eight_hour_{split}_{len(inventories[split]) + 1:02}"] = {
+        panel_prefix = f"eight_hour_draw_{draw_round:02}" if draw_round != 1 else "eight_hour"
+        inventories[split][f"{panel_prefix}_{split}_{len(inventories[split]) + 1:02}"] = {
             "count": len(manifest["records"]), "label": f"New blinded source {split} · {source}",
             "native_review": {"file": path.name, "sha256": digest(path)},
         }
@@ -136,7 +155,7 @@ def main():
               "phase": "Saved reviewed article manifests and a group-disjoint confirmation panel",
               "native_review_freeze": {"splits": counts, "panels": inventories,
                                        "raw_groups": len(original_groups), "groups": len(group_splits),
-                                       "families": len(set.union(*families.values()))}}
+                                       "families": len(set.union(*families.values())), "excluded_related": excluded}}
     write_json(folder / f"result-{spec['round']:02}.json", result)
     page(dashboard, progress, result)
 
