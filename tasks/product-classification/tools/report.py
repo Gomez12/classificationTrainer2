@@ -192,11 +192,20 @@ def report(session_id=None):
         headline = f"Experimental package · {recommended}" if recommended else "Experimental package evaluation"
         live = None
         overview = []
+        position_balanced = state.get("latest_position_balanced_native_comparison")
+        if position_balanced:
+            latest = read_json(TASK / position_balanced)
+            headline = "Matched evaluation on actual DirtyInput"
+            overview.append(("position-balanced-native", "Current classification quality", matched_native_evidence(latest)))
         receipt = metadata.get("matched_native_comparison")
         if receipt:
             comparison = read_json(TASK / receipt)
             headline = "Matched evaluation on actual DirtyInput"
-            overview.append(("matched-native", "Current classification quality", matched_native_evidence(comparison)))
+            previous = matched_native_evidence(comparison)
+            if position_balanced:
+                layout.append(("Earlier matched DirtyInput comparison", previous))
+            else:
+                overview.append(("matched-native", "Current classification quality", previous))
             seen = {receipt}
             while (earlier := comparison.get("previous_comparison")) and earlier not in seen:
                 seen.add(earlier)
@@ -204,9 +213,6 @@ def report(session_id=None):
                 heading = "<p>Earlier comparison on its own matched DirtyInput panels.</p>"
                 layout.append(("Earlier matched DirtyInput comparison", heading + matched_native_evidence(historic)))
                 comparison = historic
-        if position_balanced := state.get("latest_position_balanced_native_comparison"):
-            comparison = read_json(TASK / position_balanced)
-            overview.append(("position-balanced-native", comparison["title"], matched_native_evidence(comparison)))
         if retraining := state.get("latest_retraining_native_comparison"):
             overview.append(("retraining-native", "Retraining on the same DirtyInput benchmark",
                              trained_model_comparison(read_json(TASK / retraining))))

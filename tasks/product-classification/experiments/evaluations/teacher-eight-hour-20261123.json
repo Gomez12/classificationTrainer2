@@ -6,8 +6,8 @@
   "started_at": "2026-11-22T23:52:10.613697+00:00",
   "scheduled_end": "2026-11-23T07:52:10.613697+00:00",
   "status": "awaiting_teacher_review",
-  "phase": "Teacher reviewed run 54",
-  "updated_at": "2026-11-23T04:05:45.055867+00:00",
+  "phase": "Teacher reviewed run 57",
+  "updated_at": "2026-11-23T04:25:16.864983+00:00",
   "rounds": [
     {
       "round": 1,
@@ -12220,6 +12220,222 @@
           "Pi showed the pinned release version and leaf 55009 for the copper rainwater pipe, and reason insufficient_information for the identifier-only inline record."
         ],
         "next_experiment": "Measure primary search and scoring, alternative search and scoring, and two-order scoring separately on 48 established DirtyInput articles. Confirm article decisions replay and measure exact token overlap to guide any reuse."
+      }
+    },
+    {
+      "round": 55,
+      "hypothesis": "Duplicated model prefill or candidate retrieval explains the added runtime. Isolating stages and measuring identical token prefixes can identify a fidelity-preserving optimization.",
+      "status": "measured",
+      "started_at": "2026-11-23T04:06:01.567813+00:00",
+      "metrics": {},
+      "standalone_bundle": {
+        "release_id": "v0.4.49-position-balanced-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e"
+      },
+      "device": "mps",
+      "release_eligible": false,
+      "phase": "Saved complete shortlist, retrieval and pair-scoring timings",
+      "updated_at": "2026-11-23T04:10:37.943586+00:00",
+      "profile": {
+        "counts": {
+          "products": 48,
+          "needs_review": 21,
+          "matches_benchmark": 48,
+          "alternative_calls": 42,
+          "comparison_calls": 18,
+          "comparison_unavailable": 0,
+          "classified": 27
+        },
+        "median_seconds": {
+          "primary_retrieval_seconds": 0.012977374950423837,
+          "primary_seconds": 2.219909895560704,
+          "primary_model": 2.222121604019776,
+          "alternative_retrieval_seconds": 0.11436929204501212,
+          "alternative_seconds": 2.2772217709571123,
+          "alternative_model": 2.1186111045535654,
+          "article": 4.983422541874461,
+          "paired_model": 3.580408728448674
+        },
+        "shared_tokens": {
+          "shortlists": 355.5,
+          "shortlist_minimum": 708.0,
+          "shortlist_fraction": 0.4817003664516919,
+          "answer_orders": 412.5,
+          "answer_order_minimum": 502.0,
+          "answer_order_fraction": 0.8150180045922903
+        }
+      },
+      "peak_process_rss_bytes": 2770698240,
+      "finished_at": "2026-11-23T04:10:37.943563+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Unmodified recommendation on the new masked native development cohort"
+      },
+      "challenger": {
+        "id": "v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+        "changes": "Only the verified guarded alternative comparison is enabled."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 294.425,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-eight-hour-20261123/diagnostics-55.jsonl",
+        "sha256": "3ce31e6939eeb651ab75b43261a3d2a42c531a81e1b84f45086211b54e9fb898"
+      },
+      "decision": "Test exact prefix reuse on every existing candidate replacement comparison",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T04:11:21.572136+00:00",
+        "assessment": "Round 55 profiled all 48 articles in 294.425 seconds (9.8 articles/minute), spanning 48 known groups from four export panels. Every status and leaf matched the earlier package benchmark. No new labels. The alternative route ran on 42 and the two-order scorer on 18. Median primary and secondary model times were 2.22 and 2.12 seconds, compared with 0.013 and 0.114 seconds for retrieval. The comparison alone took 3.58 seconds when invoked. Primary and alternative lists shared a median 48.2% of initial tokens; the two answer orders shared 81.5%. Repeated model computation dominates the cost.",
+        "examples": [
+          "A long French item took 5.77 seconds on alternative model scoring versus 0.08 seconds for alternative retrieval. Another French item shared 653 of 762 initial answer-order tokens. A long fastener record spent 3.09 seconds in its alternative model call versus 0.74 seconds on search."
+        ],
+        "next_experiment": "Compare the actual plain and shared-cache logits for all 26 earlier two-order decisions across seven DirtyInput panels and independent Golden Synthetic. Measure raw precision drift, decision parity, median time, and the cost of a near-threshold fallback."
+      }
+    },
+    {
+      "round": 56,
+      "hypothesis": "Forking the exact shared product and instruction state across the two answer orders reduces repeated prefill, with small enough score drift for the existing precision guard to preserve the earlier decisions.",
+      "status": "measured",
+      "started_at": "2026-11-23T04:11:37.626520+00:00",
+      "metrics": {},
+      "candidate": {
+        "release_id": "v0.4.49-position-balanced-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+        "files": 102
+      },
+      "device": "mps",
+      "release_eligible": false,
+      "phase": "Saved paired cache timing, score drift, and decision parity",
+      "updated_at": "2026-11-23T04:16:05.187903+00:00",
+      "prefill": {
+        "pairs": {
+          "cases": 26,
+          "plain_decision_matches": 26,
+          "guarded_decision_matches": 26,
+          "fallbacks": 5,
+          "closer_than_observed_error": 0,
+          "faster": 26
+        },
+        "median_seconds": {
+          "plain": 3.264106624526903,
+          "shared": 2.2286473545245826,
+          "with_safety_fallback": 2.3299425840377808
+        },
+        "maximum_deltas": {
+          "max_logit_delta": 0.0625,
+          "decision_gap_delta": 0.015625
+        }
+      },
+      "finished_at": "2026-11-23T04:16:05.187878+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Unmodified recommendation on the new masked native development cohort"
+      },
+      "challenger": {
+        "id": "v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+        "changes": "Only the verified guarded alternative comparison is enabled."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 285.121,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-eight-hour-20261123/diagnostics-56.jsonl",
+        "sha256": "7fa8c345723eac71c865335fb6cd1eb0362b04f931c9578fa4c06d4f6a1557b2"
+      },
+      "decision": "Test the guarded cache in the full classifier with alternated execution order",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T04:16:48.462163+00:00",
+        "assessment": "Round 56 replayed all 26 prior comparisons from 26 known groups in eight panels, including 21 native and five Golden Synthetic. It took 285.121 seconds (5.47 paired cases/minute). Both numeric methods produced identical acceptance decisions on every case. Largest logit change was 0.0625 and largest aligned gap change 0.015625. Five score gaps within 0.125 of the cutoff require ordinary execution. With fallback cost estimated from the matched ordinary call, median comparison time dropped from 3.264 to 2.330 seconds and summed time from 88.684 to 78.779 seconds. The estimated saving is confined to the two-order stage. No new family labels were evaluated.",
+        "examples": [
+          "An English article scored 0.9805 in the verified route, 0.9844 with shared prefill; both require the original evaluation near 1.0. A French article scored 1.0625 in both routes and also uses the fallback. The two-order decisions remained equal overall."
+        ],
+        "next_experiment": "Measure full structured output equality and actual fallback time, including no-comparison controls, with alternating reference/challenger order on the same local model and source groups."
+      }
+    },
+    {
+      "round": 57,
+      "hypothesis": "The measured shared prefill preserves full structured outputs under normal inference while reducing total time on articles requiring the two-order route.",
+      "status": "measured",
+      "started_at": "2026-11-23T04:17:08.097823+00:00",
+      "metrics": {},
+      "device": "mps",
+      "candidate": {
+        "release_id": "v0.4.49-position-balanced-rc.2",
+        "path": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+        "files": 102
+      },
+      "release_eligible": false,
+      "phase": "Saved the guarded cache output parity and observed end-to-end timing",
+      "updated_at": "2026-11-23T04:24:41.519145+00:00",
+      "cached_runtime": {
+        "counts": {
+          "pairs": 34,
+          "reproduced": 34,
+          "structured_matches": 34,
+          "status_leaf_matches": 34,
+          "unchanged_decisions": 34,
+          "fallbacks": 5,
+          "cache_unavailable": 0,
+          "classified": 24
+        },
+        "routes": {
+          "precision_fallback": 5,
+          "no_comparison": 8,
+          "shared": 21
+        },
+        "median_seconds": {
+          "plain_all": 7.003450707998127,
+          "guarded_all": 6.727557374513708,
+          "plain_comparison": 3.0972279369598255,
+          "plain_compared_article": 7.586717521422543,
+          "guarded_comparison": 2.2221836870303378,
+          "guarded_compared_article": 6.877526104566641
+        },
+        "total_seconds": {
+          "plain_all": 230.48972854344174,
+          "guarded_all": 220.7199239989277,
+          "plain_comparison": 83.49746512854472,
+          "plain_compared_article": 196.389134418685,
+          "guarded_comparison": 70.39473962271586,
+          "guarded_compared_article": 186.60863620601594
+        }
+      },
+      "finished_at": "2026-11-23T04:24:41.519108+00:00",
+      "reference": {
+        "release": "v0.4.44-verified-tool-function-rc.1",
+        "manifest_sha256": "1dd51c63be25d8f8035c7afdb90c8b30b98ee7a75ab8af21833be28d32e6d816",
+        "changes": "Unmodified recommendation on the new masked native development cohort"
+      },
+      "challenger": {
+        "id": "v0.4.49-position-balanced-rc.2",
+        "manifest_sha256": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+        "changes": "Only the verified guarded alternative comparison is enabled."
+      },
+      "synthetic": null,
+      "audit": null,
+      "runtime_seconds": 475.507,
+      "journal_status": "completed",
+      "diagnostics": {
+        "path": ".artifacts/teacher-eight-hour-20261123/diagnostics-57.jsonl",
+        "sha256": "fd345b972a13cd378504a2e670b2cebbcf5486cca71652f66b5a9c6a3c1dd97e"
+      },
+      "decision": "Preserve the modest speed experiment and test the primary choice bottleneck on broad source data",
+      "teacher_review": {
+        "reviewed_at": "2026-11-23T04:25:16.864613+00:00",
+        "assessment": "Round 57 completed 34 paired full pipeline outputs in 475.507 seconds (4.29 pairs/minute), across 34 previously measured groups in eight panels. All structured JSON, statuses and leaf outcomes matched. Five near-cutoff decisions required fallback, 21 used shared prefill and eight skipped comparison. Summed end-to-end time fell from 230.49 to 220.72 seconds (4.24%) on this comparison-heavy sample, with median 7.003 versus 6.728 seconds. The 26 compared items had median two-order time 3.097 versus 2.222 seconds. Keep this experimental as its broad runtime benefit is unverified. A more consequential quality limitation remains: on round 39, 65 of 67 model-scored issued reference results selected the first candidate, and 28 eligible reviews plus 14 wrong predictions occurred despite the exact option being offered.",
+        "examples": [
+          "All eight no-comparison controls preserved the full result. On a near-cutoff French article the fallback added about 2.85 seconds end to end. Several ordinary decisions omitted the exact option altogether, which the next measurement deliberately leaves unchanged."
+        ],
+        "next_experiment": "Use deterministic source quotas and include all seven evidence controls. Compare the existing recorded decisions versus exact assistant continuations in one and two answer orders on 70 DirtyInput articles with unchanged option IDs, prior, and margin."
       }
     }
   ],
