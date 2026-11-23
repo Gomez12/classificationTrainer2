@@ -165,6 +165,23 @@
           "base": "LoRA 696 · fused eight",
           "fitted": "Warm LoRA 354 · fused eight"
         }
+      },
+      {
+        "id": "teacher-native-recall-4h-20261123-22-difficult-fit-matched",
+        "panel": "DirtyInput · fused eight with LoRA 696 versus targeted adapter 310",
+        "versions": {
+          "base": "LoRA 696 · fused eight",
+          "fitted": "Targeted LoRA 310 · fused eight"
+        }
+      },
+      {
+        "id": "teacher-native-recall-4h-20261123-23-compare-weight-policy",
+        "panel": "Matched supplier weights · fixed rank-aware rule",
+        "versions": {
+          "incumbent": "LoRA 696 · ranked margin",
+          "broad_354": "Warm LoRA 354 · ranked margin",
+          "targeted_310": "Targeted LoRA 310 · ranked margin"
+        }
       }
     ]
   },
@@ -208,6 +225,72 @@
         "versions": {
           "base": "LoRA 696 · original eight",
           "fitted": "LoRA 696 · fused eight"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Prospective complete candidate stack",
+    "note": "289 independently selected supplier families with provisional text-supported labels.",
+    "runs": [
+      {
+        "id": "teacher-native-recall-4h-20261123-18-prospective-rank-margin",
+        "panel": "Fresh remaining suppliers · fused eight uniform versus rank-aware margin",
+        "versions": {
+          "base": "LoRA 696 · fused eight",
+          "fitted": "LoRA 696 · fused eight, ranked margin"
+        }
+      },
+      {
+        "id": "teacher-native-recall-4h-20261123-24-stack-confirmation-native",
+        "panel": "Prospective suppliers · complete candidate stack versus original",
+        "versions": {
+          "base": "LoRA 696 · fused eight, ranked margin",
+          "fitted": "LoRA 696 · original eight"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Protected synthetic families",
+    "note": "287 held-out families, primarily French. A separate robustness panel measures Dutch, English and German.",
+    "runs": [
+      {
+        "id": "teacher-native-recall-4h-20261123-15-synthetic-reference",
+        "panel": "Protected synthetic families · original eight at margins 1.0 and 2.5",
+        "versions": {
+          "base": "LoRA 696 · original eight",
+          "fitted": "LoRA 696 · original eight, margin 2.5"
+        }
+      },
+      {
+        "id": "teacher-native-recall-4h-20261123-16-synthetic-fused-eight",
+        "panel": "Protected synthetic families · original eight versus fused eight",
+        "versions": {
+          "base": "LoRA 696 · original eight",
+          "fitted": "LoRA 696 · fused eight"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Dutch, English and German stress",
+    "note": "174 localized synthetic cases with 50 exact and eight review references per authored language.",
+    "runs": [
+      {
+        "id": "teacher-native-recall-4h-20261123-26-localized-original",
+        "panel": "Localized stress · original eight at margins 1.0 and 2.5",
+        "versions": {
+          "base": "LoRA 696 · original eight",
+          "fitted": "LoRA 696 · original eight, margin 2.5"
+        }
+      },
+      {
+        "id": "teacher-native-recall-4h-20261123-27-localized-final-candidate",
+        "panel": "Localized stress · original eight versus complete candidate",
+        "versions": {
+          "base": "LoRA 696 · original eight",
+          "fitted": "LoRA 696 · fused eight, ranked margin"
         }
       }
     ]

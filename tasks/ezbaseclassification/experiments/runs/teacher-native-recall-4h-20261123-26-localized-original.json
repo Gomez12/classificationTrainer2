@@ -1,0 +1,76 @@
+{
+  "id": "teacher-native-recall-4h-20261123-26-localized-original",
+  "scope": "matched_localized_stress_reference_scoring",
+  "hypothesis": "The original shortlist and decision rule provide the reference for language and unknown-language stress cases.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz",
+    "records": 174,
+    "sha256": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+    "payload_sha256": "de0fca22d1c0fc5cc02261abcb157dadf18370f623ef439c96270ed494e835d0"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-menus.jsonl.gz",
+    "records": 174,
+    "sha256": "d105f5b99813addb6c7cbfe2597a91a3a1d1aee398806bbd7d59ee822b5fc7c2",
+    "payload_sha256": "6a2ca83e8954cf88893ce8e2db71db9c083e3795c8b989e8dc16829a20854426"
+  },
+  "retrieval_policy": "reference_eight",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 2.5,
+  "shared_score_baseline_threshold": 1.0,
+  "seed": 44102,
+  "target_records": 174,
+  "panel_label": "Localized stress · original eight at margins 1.0 and 2.5",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress.json": "bbea0b84024957f84c51d3d9107afbffdf9dd22ea54c7fb0109b7fb4388334f6",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-menus.jsonl.gz": "d105f5b99813addb6c7cbfe2597a91a3a1d1aee398806bbd7d59ee822b5fc7c2"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "62b26d10f359f87532a674b852a54adfcd07fcea9ccbfe695cda69202d7eef68",
+    "tools/hill_model.py": "615bc522a0cdc8a13bc64d9ddc4148f10773d1a7dec16e3a13593379732c0866",
+    "tools/baseline.py": "4e49b04b542fef91d6f67a9ab062c04f94f0f292b8ffb99396a7b426014aac4d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-26-localized-original.json"
+  ],
+  "session_id": "teacher-native-recall-4h-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "started_at": "2026-11-23T21:25:57.290492+00:00",
+  "status": "completed",
+  "elapsed_seconds": 287.674,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T21:55:41.865030+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T21:30:45.009786+00:00"
+}

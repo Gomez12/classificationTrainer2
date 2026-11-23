@@ -1,0 +1,90 @@
+{
+  "id": "teacher-native-recall-4h-20261123-29-native-unknown-options",
+  "scope": "independent_native_unknown_language_alias_check",
+  "hypothesis": "Official option aliases improve the selected system on actual tabular products with unknown detected language.",
+  "run_limit_seconds": 420,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+    "records": 289,
+    "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+  },
+  "retrieval_policy": "fused_eight",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "seed": 77103,
+  "target_records": 27,
+  "panel_label": "Prospective unknown-language supplier products · official aliases",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-confirmation.json": "e04c67a0a89cc9f6a622b3f7a032024165829dfc94c1a2e03aaaca6a1bc01a30",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-17-rank-margin-diagnostic.json": "a3f2b87983de161ed37b39b908bd13f44c8f64ad87ff33b2bca76d87d015a60a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-menus.jsonl.gz": "963ad8a20933568834d40c2e40a59396053c5c550e8b3f6ea741bd0afacb5fad",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-13-fresh-fused-eight.jsonl": "544eb3b5a284c04c1504fa1174170a925dd23486b04e5957ab00d057c236c253",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-18-prospective-rank-margin.json": "13e4e463f59a2ebd02e5b9b2a91398782482bf97d37cf86f614ad0ceb4db6042",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-28-unknown-language-options.json": "73f5b28c8865c4dea4bf5bee5e6cb934f5d65049b220624e82ce20e901d1a3ee",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-18-prospective-rank-margin.jsonl": "8953a5a5d5574c79d628b969ca81c22b7fe668ae066922e6fad4fff894afee36"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "a0464203d0ab60ec1ba7730ed241f849a1ea99c2e07341063d9b8698f4c93e2d",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "experiments/snapshots/teacher-native-recall-4h-20261123/freeze_rank_margin_confirmation.py": "7c7e65fda30db3bcc6f09be0ef569a6f15f578e0d33811f4bb9a355569a6df3d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-29-native-unknown-options.json"
+  ],
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-18-prospective-rank-margin.jsonl",
+    "sha256": "8953a5a5d5574c79d628b969ca81c22b7fe668ae066922e6fad4fff894afee36"
+  },
+  "baseline_arm": "fitted",
+  "detected_language_filter": "und",
+  "unknown_choice_locales": [
+    "en",
+    "de"
+  ],
+  "session_id": "teacher-native-recall-4h-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "started_at": "2026-11-23T21:41:14.448699+00:00",
+  "status": "completed",
+  "elapsed_seconds": 78.169,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T21:55:41.865030+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T21:42:32.647555+00:00"
+}

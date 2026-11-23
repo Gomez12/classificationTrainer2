@@ -1,0 +1,78 @@
+{
+  "id": "teacher-native-recall-4h-20261123-22-difficult-fit-matched",
+  "scope": "matched_native_targeted_curriculum_warm_fit",
+  "hypothesis": "Selected harder training families can recover more correct choices than the earlier broad fit at a comparable exposure scale.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+    "records": 339,
+    "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-menus.jsonl.gz",
+    "records": 339,
+    "sha256": "888d70741928d994f3ef68eaa7f0fa89db28dbf32ab8e42107f72416ff54b187",
+    "payload_sha256": "6bceff484a6b13dd9838355d9e8af1b48df6821b7ae53c2d5cdf847db2780d2b"
+  },
+  "retrieval_policy": "first_four_preserved",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-21-fit-difficult-families-step-0310",
+    "steps": 310,
+    "examples": 1006,
+    "files": {
+      "adapter_model.safetensors": "c02be0338b18104ee1453397ecfc1d18005e3b4366ed99d748b3f323bfb3612f",
+      "training.json": "8684e6e7280d34940283a4fd8281ff9855a860ef9788e105de0128b9763f3251",
+      "optimizer.pt": "84cef6b358f6f2f89c00dee60c15abfa79050e788ab88936a586ac5d040970f2",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "seed": 75193,
+  "target_records": 339,
+  "panel_label": "DirtyInput · fused eight with LoRA 696 versus targeted adapter 310",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native.json": "247084b700baf4e03cb4735da333a22df27082ccf66c4a7ecf3e1aee68a0f461",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-menus.jsonl.gz": "888d70741928d994f3ef68eaa7f0fa89db28dbf32ab8e42107f72416ff54b187",
+    ".artifacts/ezbaseclassification/teacher-expanded-fit-20261123/teacher-expanded-fit-20261123-09-fresh-dirtyinput.jsonl": "b9764267e946da54effcfc9bc2edeb254fce76a971f9be3286c673f15322181b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-01-prospective-margin.json": "a7d491f54366d34b46e58d138bb9cc7ae41765ca9e4b700f79471da58ffa7230",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval.json": "6e89f2fb8aa1750051127fccb38ac58093a7051b708ba5f91634c8ee014aaa7c",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-01-prospective-margin.jsonl": "99b29b4e7bfab5eb0c6a95589b7a51e70042d76f968eedd7a99cf1226a1ffaed",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-04-warm-fit-fused-eight.json": "0e97962e9b734c6df8caf7255476c4d90dc5336e93e581bed3b5bd3bd5108f7a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.json": "af4054f0d52938726e49248a60babe455c8b39dfe8ff15bfe7cf469e73a73e6b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-21-fit-difficult-families.json": "f2aa44bd39d77e79999fed12915d7935273d5a835e9e1435621753b149adac0c"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "62b26d10f359f87532a674b852a54adfcd07fcea9ccbfe695cda69202d7eef68",
+    "tools/hill_model.py": "615bc522a0cdc8a13bc64d9ddc4148f10773d1a7dec16e3a13593379732c0866",
+    "tools/baseline.py": "4e49b04b542fef91d6f67a9ab062c04f94f0f292b8ffb99396a7b426014aac4d",
+    "tools/teacher.py": "6c3652d486ae5322e881d6e335e53796280a45043af7b55447a509f13673c7e6",
+    "experiments/snapshots/teacher-native-recall-4h-20261123/freeze_prospective_native.py": "928b00955c008a5006d94c69dcf25ad7fca961c32d19539140b2f7cfafc9457a"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-22-difficult-fit-matched.json"
+  ],
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl",
+    "sha256": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004"
+  },
+  "baseline_arm": "fitted"
+}

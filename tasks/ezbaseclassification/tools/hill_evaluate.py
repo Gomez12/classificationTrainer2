@@ -14,6 +14,7 @@ from breadth_retrieval import normalized_rows
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from hill_model import (OPTION_SYMBOLS, assert_inputs, bounded_stop, breakdown, conversation, diversity_order,
                         load_components, model_scores, top_result)
+from hill_rank_margin import choose as ranked_decision
 from teacher import FOLDER, PROGRESS, update_current
 
 
@@ -123,6 +124,8 @@ def main():
     comparison = config.get("comparison_adapter")
     shared_threshold = config.get("shared_score_baseline_threshold")
     challenger_menus = config.get("challenger_menus")
+    rank_policy = config.get("rank_margin_policy")
+    unknown_choice_locales = config.get("unknown_choice_locales", ())
     width = config.get("menu_width", 8)
     if not 1 <= width <= len(OPTION_SYMBOLS):
         raise ValueError("The requested shortlist width is outside the supported option symbols")
@@ -131,6 +134,8 @@ def main():
         raise ValueError("Choose one comparison arm")
     if challenger_menus and not archived:
         raise ValueError("A changed shortlist comparison requires a frozen reference arm")
+    if rank_policy and shared_threshold is None and not archived:
+        raise ValueError("A rank-margin comparison requires a cached or shared-score reference rule")
     comparison_folder = verify_checkpoint(comparison) if comparison else None
     if comparison_folder:
         verify_panel_exposure(source, comparison_folder)
@@ -155,6 +160,8 @@ def main():
             raise ValueError("The frozen menu and input panels have different identities")
         panel = balanced_panel(list(source.values()), config["seed"], config["target_records"])
         tasks = [(row, menu_index[row["id"]], None) for row in panel]
+    if language := config.get("detected_language_filter"):
+        tasks = [task for task in tasks if task[0]["language"] == language]
     first = config.get("start_at", 0)
     tasks = tasks[first:][:config.get("comparison_limit")]
     instruction = PROMPT.read_text()
@@ -182,7 +189,8 @@ def main():
         for row, menu, baseline in tasks:
             if monotonic() >= stop:
                 break
-            encoded = model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols))
+            encoded = model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols,
+                                                unknown_choice_locales=unknown_choice_locales))
 
             def evaluate(mode):
                 if not menu:
@@ -207,6 +215,8 @@ def main():
                 baseline, fitted = evaluate(comparison_mode()), evaluate(nullcontext())
             else:
                 fitted, baseline = evaluate(nullcontext()), evaluate(comparison_mode())
+            if rank_policy:
+                fitted = ranked_decision(fitted, rank_policy)
             if "source" in row:
                 baseline["source"] = fitted["source"] = row["source"]
             cases.append((baseline, fitted))
@@ -226,7 +236,8 @@ def main():
     report = {"methods": methods, "pairs": len(cases), "target_families": len(tasks),
               "paired": paired_measures(cases), "diagnostics": receipt, "threshold": cutoff,
               "checkpoint": config["adapter"], "device": model.device, "cached_baseline": bool(archived),
-              "comparison_adapter": comparison, "shared_score_baseline_threshold": shared_threshold, "menu_width": width,
+              "comparison_adapter": comparison, "shared_score_baseline_threshold": shared_threshold,
+              "rank_margin_policy": rank_policy, "menu_width": width, "unknown_choice_locales": unknown_choice_locales,
               "frozen_order_range": [first, first + len(cases)],
               "groups": len({row[0]["group"] for row in cases}),
               "group_weighted_exact": {arm: data[1] for arm, data in summaries.items()},

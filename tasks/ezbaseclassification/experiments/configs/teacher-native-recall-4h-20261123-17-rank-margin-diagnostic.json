@@ -1,0 +1,66 @@
+{
+  "id": "teacher-native-recall-4h-20261123-17-rank-margin-diagnostic",
+  "scope": "fused_eight_rank_conditional_margin_selection",
+  "hypothesis": "Rank-aware margins can reduce wrong classifications while retaining the exact coverage of the fused eight on the harder native development cohort.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "panels": {
+    "development": {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl",
+      "sha256": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+      "arm": "fitted",
+      "records": 339
+    },
+    "native_check": {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-13-fresh-fused-eight.jsonl",
+      "sha256": "544eb3b5a284c04c1504fa1174170a925dd23486b04e5957ab00d057c236c253",
+      "arm": "fitted",
+      "records": 300
+    },
+    "synthetic_check": {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.jsonl",
+      "sha256": "d34190aab028402ffe8a3a7851173bf5a3016f02b023b9b93ed0fe76f0f2d760",
+      "arm": "fitted",
+      "records": 287
+    }
+  },
+  "retained_exact_fraction": 0.95,
+  "margins": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.json": "af4054f0d52938726e49248a60babe455c8b39dfe8ff15bfe7cf469e73a73e6b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-13-fresh-fused-eight.json": "59551a6f2df3c665e4cdf99d3c01eaf1f305cdbfdb51b215eb690289f1ccf980",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-13-fresh-fused-eight.jsonl": "544eb3b5a284c04c1504fa1174170a925dd23486b04e5957ab00d057c236c253",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.json": "5d3a778aff853aafae4e0bb9855eeb6f036725feb2276788fe3c5382ff95bbf0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.jsonl": "d34190aab028402ffe8a3a7851173bf5a3016f02b023b9b93ed0fe76f0f2d760"
+  },
+  "implementations": {
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_model.py": "615bc522a0cdc8a13bc64d9ddc4148f10773d1a7dec16e3a13593379732c0866",
+    "tools/baseline.py": "4e49b04b542fef91d6f67a9ab062c04f94f0f292b8ffb99396a7b426014aac4d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_rank_margin.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-17-rank-margin-diagnostic.json"
+  ]
+}

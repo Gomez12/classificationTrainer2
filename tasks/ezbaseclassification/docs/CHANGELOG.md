@@ -2,6 +2,9 @@
 
 ## Task definition 1.1.0
 
+- Verified eight-option rank fusion and an option-position decision margin in a four-hour Teacher session. On 289 additional provisional supplier references, the candidate scored 211 exact and 31 wrong versus 203 exact and 56 wrong for the original recipe.
+- Measured three warm fits across 493 additional distinct families. Retained the earlier LoRA 696 as the model reference and recorded the retrieval and decision policy as the leading experimental recipe.
+- Registered 589 additional provisional supplier references, 287 protected synthetic cases, 174 localized stress fixtures and 520 existing training records selected for difficult distinctions.
 - Trained an expanded-corpus LoRA across 1,379 distinct families in 1,070 updates. Tested three training phases and compared saved checkpoints on matched provisional supplier data and held-out Golden Synthetic data.
 - Retained LoRA 696 as the comparison reference after it scored 232 of 251 exact labels on the new held-out synthetic sample. A retrospective margin of 2.5 yielded 54 exact and 54 wrong outcomes across 167 additional provisional supplier references.
 - Verified 51,868 Golden Synthetic records covering all 25,934 EZ-base leaves. Each leaf has two supplier-shaped records and an exact catalog reference. Official punctuation distinguishes technical labels that collide under word-only normalization.

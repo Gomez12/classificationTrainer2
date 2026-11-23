@@ -1,0 +1,77 @@
+{
+  "id": "teacher-native-recall-4h-20261123-31-final-catalog-audit",
+  "scope": "matched_original_and_final_catalog_hierarchy_verification",
+  "hypothesis": "The selected experimental policy preserves valid catalog outputs and its result tradeoffs are reproducible from the pinned matched traces.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "panels": {
+    "hard_native": {
+      "trace": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl",
+      "records": 339,
+      "original": "base",
+      "candidate": "fitted",
+      "apply_rank_policy": true
+    },
+    "prospective_native": {
+      "trace": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl",
+      "records": 289,
+      "original": "fitted",
+      "candidate": "base",
+      "apply_rank_policy": false
+    },
+    "protected_synthetic": {
+      "trace": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.jsonl",
+      "records": 287,
+      "original": "base",
+      "candidate": "fitted",
+      "apply_rank_policy": true
+    },
+    "localized_stress": {
+      "trace": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-27-localized-final-candidate.jsonl",
+      "records": 174,
+      "original": "base",
+      "candidate": "fitted",
+      "apply_rank_policy": false
+    }
+  },
+  "policy": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-17-rank-margin-diagnostic.json",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.json": "af4054f0d52938726e49248a60babe455c8b39dfe8ff15bfe7cf469e73a73e6b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.json": "cec97b467b09f13ddccaa8fae94bc76824540ae55867a9a4759fb6e68896f29f",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl": "9a612561b5c124c57ea5c0f1d157d9dee92f2eb20fdf55762a69304d70127259",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.json": "5d3a778aff853aafae4e0bb9855eeb6f036725feb2276788fe3c5382ff95bbf0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-16-synthetic-fused-eight.jsonl": "d34190aab028402ffe8a3a7851173bf5a3016f02b023b9b93ed0fe76f0f2d760",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-27-localized-final-candidate.json": "05f237af4a29c72e86055c6e7090b489ad32b44e637863287e4e76e43e80a52b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-27-localized-final-candidate.jsonl": "af3c5daf02670d1920ac89c4fe9a0c1b18f5eb83cf89fed9635e58428c3f3d11",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-17-rank-margin-diagnostic.json": "a3f2b87983de161ed37b39b908bd13f44c8f64ad87ff33b2bca76d87d015a60a"
+  },
+  "implementations": {
+    "tools/hill_final_catalog_audit.py": "652984e65862a760a4a166619eef8a464ac4243eb96c47c9ab5a9c1943fc4530",
+    "tools/hill_weight_policy_compare.py": "223053c1e83874caacbcd0043d2540d0682a35cecaeac089535128f603bbb5ac",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_evaluate.py": "a0464203d0ab60ec1ba7730ed241f849a1ea99c2e07341063d9b8698f4c93e2d"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_final_catalog_audit.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-31-final-catalog-audit.json"
+  ],
+  "session_id": "teacher-native-recall-4h-20261123",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 14400,
+  "authorized_budget_seconds": 14400,
+  "started_at": "2026-11-23T21:47:56.951645+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.339,
+  "reviews": [],
+  "wall_deadline": "2026-11-23T21:55:41.865030+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-23T21:47:57.314981+00:00"
+}

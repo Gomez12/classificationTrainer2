@@ -1,0 +1,76 @@
+{
+  "id": "teacher-native-recall-4h-20261123-27-localized-final-candidate",
+  "scope": "matched_localized_stress_final_selection_policy",
+  "hypothesis": "The selected candidate preserves localized exact classification and review behavior, including products with unknown detected language.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz",
+    "records": 174,
+    "sha256": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+    "payload_sha256": "de0fca22d1c0fc5cc02261abcb157dadf18370f623ef439c96270ed494e835d0"
+  },
+  "retrieval_policy": "reference_eight",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "seed": 44102,
+  "target_records": 174,
+  "panel_label": "Localized stress · original eight versus complete candidate",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress.json": "bbea0b84024957f84c51d3d9107afbffdf9dd22ea54c7fb0109b7fb4388334f6",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-menus.jsonl.gz": "d105f5b99813addb6c7cbfe2597a91a3a1d1aee398806bbd7d59ee822b5fc7c2",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-26-localized-original.json": "9b3605dd3925b032c3a344dbb3111e5fe74ee491356a2e7ccd5ec7eae48cabba",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-17-rank-margin-diagnostic.json": "a3f2b87983de161ed37b39b908bd13f44c8f64ad87ff33b2bca76d87d015a60a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-26-localized-original.jsonl": "3ca5d796012b49bb87451a0a8f960c41e139561e707cb7cc45e308107e6a4f7c"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "f61b332fb5bd0a1f9b53422f8bc092aafcf4bb2bc53ee800adc2bbd33643072a",
+    "tools/hill_model.py": "615bc522a0cdc8a13bc64d9ddc4148f10773d1a7dec16e3a13593379732c0866",
+    "tools/baseline.py": "4e49b04b542fef91d6f67a9ab062c04f94f0f292b8ffb99396a7b426014aac4d",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-27-localized-final-candidate.json"
+  ],
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-26-localized-original.jsonl",
+    "sha256": "3ca5d796012b49bb87451a0a8f960c41e139561e707cb7cc45e308107e6a4f7c"
+  },
+  "baseline_arm": "base",
+  "challenger_menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-menus.jsonl.gz",
+    "records": 174,
+    "sha256": "d105f5b99813addb6c7cbfe2597a91a3a1d1aee398806bbd7d59ee822b5fc7c2",
+    "payload_sha256": "6a2ca83e8954cf88893ce8e2db71db9c083e3795c8b989e8dc16829a20854426"
+  },
+  "challenger_retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  }
+}

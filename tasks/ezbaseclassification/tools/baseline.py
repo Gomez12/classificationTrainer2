@@ -43,14 +43,19 @@ def choices(lexical, role, product, policy):
     return selected[:WIDTH]
 
 
-def prompt(product, catalog, menu, instruction, *, symbols=LETTERS):
+def prompt(product, catalog, menu, instruction, *, symbols=LETTERS, unknown_choice_locales=()):
     options = {}
     if len(menu) > len(symbols):
         raise ValueError("The candidate list exceeds the available option symbols")
     for letter, leaf in zip(symbols, menu):
         tag = catalog.language(product.language if product.language != "und" else "nl-NL", leaf)
         names = catalog.labels(leaf, tag)
-        options[letter] = " > ".join(names[1:])
+        label = " > ".join(names[1:])
+        if product.language == "und" and unknown_choice_locales:
+            alternatives = dict.fromkeys(catalog.nodes[leaf][locale] for locale in unknown_choice_locales
+                                         if locale in catalog.nodes[leaf] and catalog.nodes[leaf][locale] != names[-1])
+            label = " | ".join([label, *alternatives])
+        options[letter] = label
     body = json.dumps({"article": product.evidence, "choices": options}, ensure_ascii=False)
     body = body.replace("<", "\\u003c").replace(">", "\\u003e")
     return [{"role": "system", "content": instruction}, {"role": "user", "content": body}]

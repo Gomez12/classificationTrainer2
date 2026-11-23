@@ -75,9 +75,9 @@ def diversity_order(source, limit, seed, excluded=()):
     return result
 
 
-def conversation(row, menu, instruction, product_type, catalog, *, symbols=LETTERS):
+def conversation(row, menu, instruction, product_type, catalog, *, symbols=LETTERS, unknown_choice_locales=()):
     product = product_type("synthetic", row["id"], row["id"], None, row["evidence"], row["language"])
-    return prompt(product, catalog, menu, instruction, symbols=symbols)
+    return prompt(product, catalog, menu, instruction, symbols=symbols, unknown_choice_locales=unknown_choice_locales)
 
 
 def option_token_ids(model, symbols):
