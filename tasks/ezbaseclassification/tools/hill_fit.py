@@ -13,7 +13,8 @@ from time import monotonic
 from baseline import LETTERS, PROMPT
 from breadth_retrieval import WeightedIndex, normalized_rows, query_weights
 from framework.methodology.state import ROOT, digest, read_json, write_json
-from hill_model import assert_inputs, bounded_stop, conversation, load_components
+from hill_evaluate import verify_checkpoint
+from hill_model import OPTION_SYMBOLS, assert_inputs, bounded_stop, conversation, load_components, option_token_ids
 from teacher import FOLDER, PROGRESS, update_current
 
 
@@ -68,9 +69,9 @@ def training_order(rows, seed, excluded, blocked, limit):
                       "active_cells": len(cells), "planned_families": len(schedule)}
 
 
-def make_choices(row, catalog, index, family_index, tokenize, target, rng):
+def make_choices(row, catalog, index, family_index, tokenize, target, rng, *, menu_for=None, symbols=LETTERS):
     evidence = row["evidence"]
-    ranked = index.weighted(query_weights(evidence, tokenize), row["language"])
+    ranked = menu_for(row) if menu_for else index.weighted(query_weights(evidence, tokenize), row["language"])
     expected = row["expected"]
     candidates = row["possible_leaves"] if not expected else []
     forbidden = {text.casefold() for text in catalog.nodes[expected].values()} if expected else set()
@@ -81,18 +82,40 @@ def make_choices(row, catalog, index, family_index, tokenize, target, rng):
     siblings = [leaf for leaf in family_index[row["group"]] if is_distractor(leaf)]
     ranked = [leaf for leaf in ranked if is_distractor(leaf)]
     rng.shuffle(siblings)
-    needed = 8 if target == "X" else 7
+    width = len(symbols)
+    needed = width if target == "X" else width - 1
     menu = list(dict.fromkeys(candidates + siblings[:2] + ranked + siblings))[:needed]
     if len(menu) < needed:
         remaining = [leaf for leaf in catalog.leaves if leaf not in menu and is_distractor(leaf)]
         menu.extend(rng.sample(remaining, needed - len(menu)))
     rng.shuffle(menu)
     if target != "X":
-        menu.insert(LETTERS.index(target), expected)
-    if (len(set(menu)) != 8 or any(leaf not in menu for leaf in candidates)
+        menu.insert(symbols.index(target), expected)
+    if (len(set(menu)) != width or any(leaf not in menu for leaf in candidates)
             or (target == "X" and expected in menu)):
         raise ValueError("Invalid adapter training options")
     return menu
+
+
+def candidate_builder(style, catalog, exact_index, terms, evidence_terms):
+    if style == "weighted":
+        return None
+    if style not in {"fused_eight", "fused_twelve"}:
+        raise ValueError(f"Unknown fit candidate style: {style}")
+
+    from hill_multiview_menus import candidate_menus
+    from hill_panels import menu_views
+    from runtime.retrieval import ProductSearch
+    from runtime.role_retrieval import RoleRetrieval, product_fields
+
+    lexical = ProductSearch(catalog)
+    roles = RoleRetrieval(catalog, lexical, "role_chars")
+
+    def build(row):
+        frozen = menu_views(exact_index, row, terms, evidence_terms)
+        return candidate_menus(row, frozen, lexical, roles, product_fields)[style]
+
+    return build
 
 
 def withhold_expected_option(row, seed, fraction):
@@ -129,6 +152,10 @@ def main():
     missing_option_fraction = config.get("missing_option_fraction", 0)
     if not 0 <= missing_option_fraction < 1:
         raise ValueError("The missing-option training fraction must be in [0, 1)")
+    width = config.get("menu_width", 8)
+    if not 2 <= width <= len(OPTION_SYMBOLS):
+        raise ValueError("The fit width is outside the supported option symbols")
+    symbols = OPTION_SYMBOLS[:width]
     progress = read_json(PROGRESS)
     stop = bounded_stop(entry, config, progress, reserve=45)
     source = config["training"]
@@ -137,17 +164,18 @@ def main():
         manifest = read_json(ROOT / protected)
         blocked.update(manifest["family_ids"] if "family_ids" in manifest else manifest["reserved_families"])
     restored = config.get("resume")
+    initializer = config.get("initialize_adapter")
+    if restored and initializer:
+        raise ValueError("Choose either optimizer continuation or adapter initialization")
+    inherited = restored or initializer
     prior = {}
-    if restored:
-        directory = ROOT / restored["path"]
-        for filename, expected in restored["files"].items():
-            if digest(directory / filename) != expected:
-                raise ValueError("A resumed adapter checkpoint changed")
+    if inherited:
+        directory = verify_checkpoint(inherited)
         prior = read_json(directory / "training.json")
         if prior["model_revision"] != progress["model"]["revision"]:
-            raise ValueError("Requested optimizer state uses different model weights")
+            raise ValueError("The inherited adapter uses a different base model revision")
         previous_settings = prior["config"]
-        if prior["training_sha256"] != source["sha256"]:
+        if restored and prior["training_sha256"] != source["sha256"]:
             parent = previous_settings["training"]
             extension = config.get("curriculum_extension")
             if not extension:
@@ -156,10 +184,13 @@ def main():
             if (registered["parent_normalized"] != parent or parent["sha256"] != prior["training_sha256"]
                     or any(registered[key] != source[key] for key in ("path", "sha256", "records"))):
                 raise ValueError("The new curriculum does not identify the checkpoint's exact training parent")
-        for setting in ("rank", "attention_layers", "learning_rate"):
+        expected_settings = ("rank", "attention_layers", "learning_rate") if restored else ("rank", "attention_layers")
+        for setting in expected_settings:
             if config[setting] != previous_settings[setting]:
                 raise ValueError(f"Resumed adapter geometry or curriculum changed: {setting}")
     excluded = {row["group"] for row in prior.get("events", [])}
+    if initializer and excluded & blocked:
+        raise ValueError("The initialized adapter has seen protected evaluation families")
     schedule, pool = training_order(normalized_rows(source), config["seed"], excluded, blocked,
                                     config["target_examples"])
     if pool["pool_rows"] != source["records"] or not schedule:
@@ -180,7 +211,7 @@ def main():
     target_modules = r".*layers\.(?:" + "|".join(map(str, layers)) + r")\.self_attn\.(q_proj|v_proj)"
     if sum(bool(re.fullmatch(target_modules, name)) for name, _ in model.model.named_modules()) != 2 * len(layers):
         raise ValueError("The pinned model attention targets changed")
-    if restored:
+    if inherited:
         adapted = PeftModel.from_pretrained(model.model, directory, is_trainable=True, local_files_only=True)
     else:
         rank = config["rank"]
@@ -193,22 +224,25 @@ def main():
         optimizer.load_state_dict(torch.load(directory / "optimizer.pt", weights_only=True, map_location="cpu"))
     instruction = PROMPT.read_text()
     index = WeightedIndex(catalog, terms)
+    menu_for = candidate_builder(config.get("candidate_style", "weighted"), catalog, index, terms, evidence_terms)
     family_index = defaultdict(list)
     for leaf in catalog.leaves:
         family_index[leaf.rpartition("/")[0]].append(leaf)
 
-    letters = LETTERS + "X"
+    letters = symbols + "X"
     rng = Random(config["seed"])
-    cycle = "".join(rng.sample(list(LETTERS), len(LETTERS)))
-    token_width = max(len(model.tokens[letter]) for letter in letters)
+    cycle = "".join(rng.sample(list(symbols), width))
+    token_ids = option_token_ids(model, letters)
+    token_width = max(map(len, token_ids))
     option_indices = torch.tensor([ids + ids[:1] * (token_width - len(ids)) for ids in
-                                  (model.tokens[letter] for letter in letters)], device=model.device)
+                                  token_ids], device=model.device)
     original_events = prior.get("events", [])
     events, losses = [], []
     fit_progress = Counter()
     checkpoints = {}
     positives = sum(bool(row.get("expected")) and row.get("answer") != "X" for row in original_events)
-    offset = prior.get("optimizer_steps", 0)
+    offset = prior.get("optimizer_steps", 0) if restored else 0
+    inherited_steps = (prior["optimizer_steps"] if initializer else prior.get("initialized_from_steps", 0))
     run_name = config["id"]
     started = monotonic()
     last_report = started
@@ -220,7 +254,7 @@ def main():
         torch.save(optimizer.state_dict(), path / "optimizer.pt")
         write_json(path / "training.json", {"config": config, "model_revision": progress["model"]["revision"],
                    "training_sha256": source["sha256"], "optimizer_steps": step, "events": original_events + events,
-                   "run_losses": losses})
+                   "initialized_from_steps": inherited_steps, "run_losses": losses})
         checkpoints[str(step)] = {"path": path.relative_to(ROOT).as_posix(), "steps": step,
                                   "examples": len(original_events) + len(events),
                                   "files": {file.name: digest(file) for file in path.iterdir() if file.is_file()}}
@@ -236,8 +270,9 @@ def main():
             withheld = withhold_expected_option(row, config["seed"], missing_option_fraction)
             target = cycle[positives % len(cycle)] if row["expected"] and not withheld else "X"
             positives += target != "X"
-            menu = make_choices(row, catalog, index, family_index, evidence_terms, target, rng)
-            encoded.append(model.encode(conversation(row, menu, instruction, product_type, catalog)))
+            menu = make_choices(row, catalog, index, family_index, evidence_terms, target, rng,
+                                menu_for=menu_for, symbols=symbols)
+            encoded.append(model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols)))
             targets.append(letters.index(target))
             records.append({key: row[key] for key in ("id", "group", "expected", "format", "fixture_language")}
                            | {"answer": target, "options": menu, "tokens": encoded[-1]["input_ids"].size(1),
@@ -273,6 +308,7 @@ def main():
     total = monotonic() - started
     receipt = {"training": {**pool, "examples_this_run": len(events), "examples_total": len(events) + len(original_events),
                "completed_updates": int(final_step), "updates_this_run": len(losses),
+               "initialized_from_steps": inherited_steps,
                "trainable_parameters": sum(parameter.numel() for parameter in parameters),
                "first_updates_mean_loss": fmean(losses[:10]), "last_updates_mean_loss": fmean(losses[-10:]),
                "seconds": round(total, 3), "examples_per_minute": 60 * len(events) / total,

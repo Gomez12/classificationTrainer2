@@ -12,7 +12,7 @@ from time import monotonic
 from baseline import PROMPT, summarize
 from breadth_retrieval import normalized_rows
 from framework.methodology.state import ROOT, digest, read_json, write_json
-from hill_model import (assert_inputs, bounded_stop, breakdown, conversation, diversity_order,
+from hill_model import (OPTION_SYMBOLS, assert_inputs, bounded_stop, breakdown, conversation, diversity_order,
                         load_components, model_scores, top_result)
 from teacher import FOLDER, PROGRESS, update_current
 
@@ -121,8 +121,16 @@ def main():
     verify_panel_exposure(source, checkpoint)
     archived = config.get("baseline")
     comparison = config.get("comparison_adapter")
-    if archived and comparison:
-        raise ValueError("Choose one live or cached comparison arm")
+    shared_threshold = config.get("shared_score_baseline_threshold")
+    challenger_menus = config.get("challenger_menus")
+    width = config.get("menu_width", 8)
+    if not 1 <= width <= len(OPTION_SYMBOLS):
+        raise ValueError("The requested shortlist width is outside the supported option symbols")
+    symbols = OPTION_SYMBOLS[:width]
+    if sum((bool(archived), bool(comparison), shared_threshold is not None)) > 1:
+        raise ValueError("Choose one comparison arm")
+    if challenger_menus and not archived:
+        raise ValueError("A changed shortlist comparison requires a frozen reference arm")
     comparison_folder = verify_checkpoint(comparison) if comparison else None
     if comparison_folder:
         verify_panel_exposure(source, comparison_folder)
@@ -134,7 +142,12 @@ def main():
             outcomes = map(json.loads, handle)
             if name := config.get("baseline_arm"):
                 outcomes = (row[name] for row in outcomes)
-            tasks = [(source[row["id"]], row["menu"], row) for row in outcomes]
+            if challenger_menus:
+                menu_index = {row["id"]: row["menus"][config["challenger_retrieval_policy"]]
+                              for row in normalized_rows(challenger_menus)}
+                tasks = [(source[row["id"]], menu_index[row["id"]], row) for row in outcomes]
+            else:
+                tasks = [(source[row["id"]], row["menu"], row) for row in outcomes]
     else:
         menu_index = {row["id"]: row["menus"][config["retrieval_policy"]]
                       for row in normalized_rows(config["menus"])}
@@ -143,10 +156,14 @@ def main():
         panel = balanced_panel(list(source.values()), config["seed"], config["target_records"])
         tasks = [(row, menu_index[row["id"]], None) for row in panel]
     first = config.get("start_at", 0)
-    tasks = tasks[first:]
+    tasks = tasks[first:][:config.get("comparison_limit")]
     instruction = PROMPT.read_text()
     update_current(phase=f"Opening verified adapter and {len(tasks)} matched family cases")
     catalog, product_type, model = load_components(progress, adapter=checkpoint.as_posix())
+    if challenger_menus:
+        leaves = set(catalog.leaves)
+        if any(len(menu) > width or len(set(menu)) != len(menu) or set(menu) - leaves for _, menu, _ in tasks):
+            raise ValueError("A new shortlist contains duplicates, unknown choices or too many options")
     comparison_mode = model.model.disable_adapter
     if comparison_folder:
         model.model.load_adapter(comparison_folder.as_posix(), adapter_name="comparison", local_files_only=True)
@@ -165,7 +182,7 @@ def main():
         for row, menu, baseline in tasks:
             if monotonic() >= stop:
                 break
-            encoded = model.encode(conversation(row, menu, instruction, product_type, catalog))
+            encoded = model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols))
 
             def evaluate(mode):
                 if not menu:
@@ -173,7 +190,7 @@ def main():
                                ("id", "group", "expected", "format", "language", "fixture_language", "kind")},
                             "prediction": None, "answer": "X", "gap": None, "menu": [], "scores": {}, "seconds": 0}
                 with mode:
-                    scores, seconds = model_scores(model, [encoded], [menu])
+                    scores, seconds = model_scores(model, [encoded], [menu], symbols=symbols)
                 return top_result(row, menu, scores[0], cutoff, seconds)
 
             if baseline:
@@ -182,6 +199,10 @@ def main():
                 ):
                     raise ValueError("A cached outcome refers to a different article")
                 fitted = evaluate(nullcontext())
+            elif shared_threshold is not None:
+                fitted = evaluate(nullcontext())
+                baseline = (top_result(row, menu, fitted["scores"], shared_threshold, fitted["seconds"])
+                            if menu else dict(fitted))
             elif len(cases) % 2 == 0:
                 baseline, fitted = evaluate(comparison_mode()), evaluate(nullcontext())
             else:
@@ -205,7 +226,7 @@ def main():
     report = {"methods": methods, "pairs": len(cases), "target_families": len(tasks),
               "paired": paired_measures(cases), "diagnostics": receipt, "threshold": cutoff,
               "checkpoint": config["adapter"], "device": model.device, "cached_baseline": bool(archived),
-              "comparison_adapter": comparison,
+              "comparison_adapter": comparison, "shared_score_baseline_threshold": shared_threshold, "menu_width": width,
               "frozen_order_range": [first, first + len(cases)],
               "groups": len({row[0]["group"] for row in cases}),
               "group_weighted_exact": {arm: data[1] for arm, data in summaries.items()},

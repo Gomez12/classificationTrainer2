@@ -1,0 +1,46 @@
+{
+  "id": "teacher-native-recall-4h-20261123-02-multiview-retrieval",
+  "scope": "native_candidate_recall_and_family_diversity",
+  "hypothesis": "Independent title and description matching and family diversity increase provisional EZ-base recall while preserving the strongest existing offers.",
+  "run_limit_seconds": 430,
+  "config_version": "1",
+  "models": [],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+    "records": 1196,
+    "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-menus.jsonl.gz",
+    "records": 1196,
+    "sha256": "001d72b9c82f77f79c73b7b8a43c2f1988ca8bd1ba15b2380bb3e3ec27e0ff82",
+    "payload_sha256": "ba832b9352ae79ce9ca868034e556baa3f08179c115948f0c1cf8d64db43ded2"
+  },
+  "cohorts": {
+    "prospective_supplier": {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+      "records": 339,
+      "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+      "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-menus.jsonl.gz": "001d72b9c82f77f79c73b7b8a43c2f1988ca8bd1ba15b2380bb3e3ec27e0ff82",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0"
+  },
+  "implementations": {
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_multiview_menus.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-02-multiview-retrieval.json"
+  ]
+}

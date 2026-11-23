@@ -158,7 +158,9 @@ def update_current(**values):
     save(progress)
 
 
-def start(budget=1800, refresh=None):
+def start(budget=1800, refresh=None, *, authorized_budget_seconds=None):
+    if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
+        raise ValueError("A session beyond three hours requires the matching user-authorized budget")
     if PROGRESS.exists():
         raise FileExistsError(PROGRESS)
     initial = prepare(TASK)
@@ -210,6 +212,7 @@ def start(budget=1800, refresh=None):
         "input_fingerprints": current, "changes": initial["changes"], "source_articles": total,
         "synthetic_target": (total + 9) // 10, "catalog": source, "catalog_refresh": refreshed, "model": reference,
         "stable_at_start": state["stable_release"], "budget_seconds": budget, "review_interval_seconds": 900,
+        "authorized_budget_seconds": authorized_budget_seconds,
         "started_at": opened.isoformat(), "deadline": (opened + timedelta(seconds=budget)).isoformat(),
         "phase": "Teacher reviewing the freshly verified source inventory", "status": "ready",
         "environment": {"machine": platform.machine(), "cpu_threads": os.cpu_count(), "ram_bytes": int(memory) if memory else None,
@@ -247,6 +250,7 @@ def launch(config_path):
     save(progress)
     try:
         run(TASK, config, SESSION, budget_seconds=progress["budget_seconds"],
+            authorized_budget_seconds=progress.get("authorized_budget_seconds"),
             run_limit_seconds=min(config.get("run_limit_seconds", 895), 895, int(remaining)),
             wall_deadline=deadline)
     finally:
@@ -305,7 +309,14 @@ def finish(path):
 if __name__ == "__main__":
     action = sys.argv[1]
     if action == "start":
-        start(int(sys.argv[2]) if len(sys.argv) > 2 else 1800, Path(sys.argv[3]) if len(sys.argv) > 3 else None)
+        from argparse import ArgumentParser
+
+        parser = ArgumentParser(description="Start a manually reviewed Teacher session")
+        parser.add_argument("budget", nargs="?", type=int, default=1800)
+        parser.add_argument("refresh", nargs="?", type=Path)
+        parser.add_argument("--authorized-budget-seconds", type=int)
+        options = parser.parse_args(sys.argv[2:])
+        start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds)
     elif action == "dashboard":
         state = read_json(STATE)
         active = state.get("active_session")

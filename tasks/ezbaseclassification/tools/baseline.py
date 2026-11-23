@@ -43,9 +43,11 @@ def choices(lexical, role, product, policy):
     return selected[:WIDTH]
 
 
-def prompt(product, catalog, menu, instruction):
+def prompt(product, catalog, menu, instruction, *, symbols=LETTERS):
     options = {}
-    for letter, leaf in zip(LETTERS, menu):
+    if len(menu) > len(symbols):
+        raise ValueError("The candidate list exceeds the available option symbols")
+    for letter, leaf in zip(symbols, menu):
         tag = catalog.language(product.language if product.language != "und" else "nl-NL", leaf)
         names = catalog.labels(leaf, tag)
         options[letter] = " > ".join(names[1:])

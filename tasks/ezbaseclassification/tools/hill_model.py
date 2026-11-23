@@ -18,6 +18,9 @@ from retrieval_batch_trial import run_batch
 from teacher import CATALOG, FOLDER, PROGRESS, RELEASE, update_current
 
 
+OPTION_SYMBOLS = "ABCDEFGHIJKL"
+
+
 def assert_inputs(config):
     for path, checksum in config["inputs"].items():
         if digest(ROOT / path) != checksum:
@@ -72,17 +75,30 @@ def diversity_order(source, limit, seed, excluded=()):
     return result
 
 
-def conversation(row, menu, instruction, product_type, catalog):
+def conversation(row, menu, instruction, product_type, catalog, *, symbols=LETTERS):
     product = product_type("synthetic", row["id"], row["id"], None, row["evidence"], row["language"])
-    return prompt(product, catalog, menu, instruction)
+    return prompt(product, catalog, menu, instruction, symbols=symbols)
 
 
-def model_scores(model, encoded, menus, batch=False):
+def option_token_ids(model, symbols):
+    for symbol in symbols:
+        if symbol in model.tokens:
+            continue
+        forms = (symbol, " " + symbol, "\n" + symbol)
+        tokens = [ids[0] for text in forms if len(ids := model.tokenizer.encode(text, add_special_tokens=False)) == 1]
+        if not tokens:
+            raise ValueError(f"No single-token encoding for choice {symbol}")
+        model.tokens[symbol] = tokens
+    return [model.tokens[symbol] for symbol in symbols]
+
+
+def model_scores(model, encoded, menus, batch=False, *, symbols=LETTERS):
     torch = model.torch
-    all_symbols = LETTERS + "X"
-    token_width = max(len(model.tokens[symbol]) for symbol in all_symbols)
+    all_symbols = symbols + "X"
+    options = option_token_ids(model, all_symbols)
+    token_width = max(map(len, options))
     indices = torch.tensor([ids + ids[:1] * (token_width - len(ids)) for ids in
-                            (model.tokens[symbol] for symbol in all_symbols)], device=model.device)
+                            options], device=model.device)
     started = monotonic()
     with torch.inference_mode():
         if batch:
@@ -97,7 +113,7 @@ def model_scores(model, encoded, menus, batch=False):
 
 
 def prediction(scores, menu, threshold):
-    known = LETTERS[:len(menu)]
+    known = OPTION_SYMBOLS[:len(menu)]
     order = sorted(known + "X", key=scores.__getitem__, reverse=True)
     margin = scores[order[0]] - scores[order[1]]
     leaf = menu[known.index(order[0])] if order[0] in known and margin >= threshold else None

@@ -1,0 +1,32 @@
+{
+  "id": "teacher-native-recall-4h-20261123-11-qualify-new-native",
+  "scope": "new_native_role_audit_and_frozen_shortlists",
+  "hypothesis": "Screening product-role contradictions can reduce apparent reference errors without sacrificing the diversity of the new native panel.",
+  "run_limit_seconds": 420,
+  "config_version": "1",
+  "models": [],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-10-freeze-new-native-retry-evidence.jsonl.gz",
+    "records": 600,
+    "sha256": "e6e866431c7ca404463a67ff99a595050c2b8b38d7b3a19575d8b88cb1cbc0a3",
+    "payload_sha256": "51d4ae7ec32e995ff0620acaa63b31c0138a0ffc4a5a34e7a5e1b89e434fedb4"
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-10-freeze-new-native-retry.json": "f896caee1f26a264232ab38e99c82ee1dcf6c97fb8029dfab31581fb181d6a5e",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-10-freeze-new-native-retry-evidence.jsonl.gz": "e6e866431c7ca404463a67ff99a595050c2b8b38d7b3a19575d8b88cb1cbc0a3"
+  },
+  "implementations": {
+    "tools/hill_native_qualifiers.py": "f76280c784ea232e8bdff75cf5bcc799e4a93ea723e11f487c606a477994b1ca",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_qualifiers.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-4h-20261123-11-qualify-new-native.json"
+  ]
+}
