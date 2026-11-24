@@ -1,0 +1,93 @@
+{
+  "id": "teacher-breadth-reference-5h-20261124-11-extend-native-bank",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Increase the remaining level-four training breadth with corroborated supplier evidence on distinct articles while preserving the immutable parent bank and protected family exclusions.",
+  "run_limit_seconds": 600,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_training_breadth.py",
+    "--config",
+    "experiments/configs/teacher-breadth-reference-5h-20261124-11-extend-native-bank.json"
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "require_additional_description": true,
+  "combine_with_original": true,
+  "protected_evidence": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+      "records": 1196,
+      "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+      "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+      "records": 51868,
+      "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+      "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+      "records": 51868,
+      "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+      "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+    }
+  ],
+  "synthetic_bank": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-12-expand-native-views-combined-training.jsonl.gz",
+    "sha256": "feab604e014a6a08c3ca4c135ab979c9ef88e9fce1263a1acd5ac798da580603",
+    "records": 17327,
+    "payload_sha256": "967f669838db50d23a1a3e6b1f4872baa510727b6b0545e68a1001a19b658fec"
+  },
+  "seed": 127391,
+  "max_views_per_source_leaf": 8,
+  "max_views_per_leaf": 16,
+  "inputs": {
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v1/training_pool.jsonl.gz": "2a2fabb7b843dbdce6770337d271909e09b7f8a9c1a45f99c767baad856be7de",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v2/training_pool.jsonl.gz": "217f66329e110db2ecc34ce7c8a7ff73499c5bf699c9c86a4c737080120cf2f7",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v3/training_pool.jsonl.gz": "c52aec7cd0df7e015c062a1c1763e2ce618b2f648cd87309c50115056809306d",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/runtime/direct_title.py": "3bb931d5271f2428adf7db6786b8b482dff3e1a7217c530dc5989df75d3b8671",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-12-expand-native-views-combined-training.jsonl.gz": "feab604e014a6a08c3ca4c135ab979c9ef88e9fce1263a1acd5ac798da580603",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v2.manifest.json": "6d26aead00fb601f65d9e72a449e9898d3fa2cb06018145bcca4ded83a145528"
+  },
+  "implementations": {
+    "tools/hill_native_training_breadth.py": "55a2e4552cf88f985c3de401dcfc6691344df6542cf9708c793d1725c957b2b7",
+    "tools/hill_native_role_inventory.py": "758bd995021f0d85d70d8cb2d31518b1b468f65fa78397407542d915c316e39f",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/training_scale_scope.py": "1fd3c90cecaa5a5577b34c361523faf7c6e7e126ac56eead038f2ac9b2ec96ec",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6",
+    "tools/hill_training_breadth.py": "439380872bce126a57f70e749342e545f5fb6cf87e4264b87bff108f5a5a3f3e"
+  },
+  "session_id": "teacher-breadth-reference-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T18:59:08.143328+00:00",
+  "status": "completed",
+  "elapsed_seconds": 20.46,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T22:24:09.889590+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T18:59:28.668849+00:00"
+}

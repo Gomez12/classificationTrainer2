@@ -15,7 +15,7 @@ from breadth_retrieval import WeightedIndex, normalized_rows, query_weights
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from hill_evaluate import verify_checkpoint
 from hill_model import OPTION_SYMBOLS, assert_inputs, bounded_stop, conversation, load_components, option_token_ids
-from hill_training_schedule import actual_breadth, breadth_order
+from hill_training_schedule import actual_breadth, breadth_order, is_native
 from teacher import FOLDER, PROGRESS, update_current
 
 
@@ -236,6 +236,7 @@ def main():
     instruction = PROMPT.read_text()
     index = WeightedIndex(catalog, terms)
     menu_for = candidate_builder(config.get("candidate_style", "weighted"), catalog, index, terms, evidence_terms)
+    weighted_synthetic = config.get("weighted_synthetic_menus", False)
     family_index = defaultdict(list)
     for leaf in catalog.leaves:
         family_index[leaf.rpartition("/")[0]].append(leaf)
@@ -250,6 +251,7 @@ def main():
     original_events = prior.get("events", [])
     events, losses = [], []
     fit_progress = Counter()
+    stage_seconds = Counter()
     checkpoints = {}
     positives = sum(bool(row.get("expected")) and row.get("answer") != "X" for row in original_events)
     offset = prior.get("optimizer_steps", 0) if restored else 0
@@ -259,6 +261,7 @@ def main():
     last_report = started
 
     def save_checkpoint():
+        checkpoint_started = monotonic()
         step = offset + len(losses)
         path = FOLDER / f"{run_name}-step-{step:04d}"
         adapted.save_pretrained(path, safe_serialization=True)
@@ -269,20 +272,23 @@ def main():
         checkpoints[str(step)] = {"path": path.relative_to(ROOT).as_posix(), "steps": step,
                                   "examples": len(original_events) + len(events),
                                   "files": {file.name: digest(file) for file in path.iterdir() if file.is_file()}}
+        stage_seconds["checkpoint"] += monotonic() - checkpoint_started
         return checkpoints[str(step)]
 
     batch_size = config["batch_size"]
     for position in range(0, len(schedule), batch_size):
         if monotonic() >= stop:
             break
+        preparation_started = monotonic()
         cohort = schedule[position:position + batch_size]
         encoded, records, targets = [], [], []
         for row in cohort:
             withheld = withhold_expected_option(row, config["seed"], missing_option_fraction)
             target = cycle[positives % len(cycle)] if row["expected"] and not withheld else "X"
             positives += target != "X"
+            retrieve = None if weighted_synthetic and not is_native(row) else menu_for
             menu = make_choices(row, catalog, index, family_index, evidence_terms, target, rng,
-                                menu_for=menu_for, symbols=symbols)
+                                menu_for=retrieve, symbols=symbols)
             encoded.append(model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols)))
             targets.append(letters.index(target))
             records.append({key: row[key] for key in ("id", "group", "expected", "format", "fixture_language")}
@@ -291,6 +297,8 @@ def main():
                               "source": row.get("source", "Earlier source-shaped curriculum")})
             if withheld:
                 records[-1]["training_variant"] = "missing expected option"
+        update_started = monotonic()
+        stage_seconds["prepare_evidence"] += update_started - preparation_started
         optimizer.zero_grad(set_to_none=True)
         logits = selected_logits(model, adapted, encoded)
         grouped = logits[:, option_indices.flatten()].reshape(-1, len(letters), token_width).amax(dim=-1).float()
@@ -301,6 +309,7 @@ def main():
         torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
         optimizer.step()
         losses.append(round(float(loss.detach()), 6))
+        stage_seconds["model_update"] += monotonic() - update_started
         events.extend(records)
         for record in records:
             fit_progress.update([("root", branch(record)), ("format", record["format"]),
@@ -327,6 +336,7 @@ def main():
                "first_updates_mean_loss": fmean(losses[:10]), "last_updates_mean_loss": fmean(losses[-10:]),
                "seconds": round(total, 3), "examples_per_minute": 60 * len(events) / total,
                "mean_prompt_tokens": fmean(row["tokens"] for row in events),
+               "stage_seconds": {stage: round(seconds, 3) for stage, seconds in stage_seconds.items()},
                "rss_bytes": getrusage(RUSAGE_SELF).ru_maxrss},
                "coverage": {kind: {key: count for (dimension, key), count in fit_progress.items() if dimension == kind}
                             for kind in ("root", "format", "language", "answer", "variant")},

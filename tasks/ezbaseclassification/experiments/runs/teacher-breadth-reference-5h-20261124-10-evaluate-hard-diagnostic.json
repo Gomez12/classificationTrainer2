@@ -1,0 +1,86 @@
+{
+  "id": "teacher-breadth-reference-5h-20261124-10-evaluate-hard-diagnostic",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Measure the broader checkpoint against the selected reference on a retrospective set of difficult and near-boundary Golden Synthetic examples.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-breadth-reference-5h-20261124-10-evaluate-hard-diagnostic.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+    "records": 660,
+    "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+  },
+  "threshold": 1,
+  "target_records": 200,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/synthetic-hard-reference-scores.jsonl",
+    "sha256": "63af5429eb8d64473222322a64c8e7e95c094ee9737793b07c131ce51be84fd3"
+  },
+  "baseline_arm": null,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030",
+    "steps": 6030,
+    "examples": 6912,
+    "files": {
+      "adapter_model.safetensors": "e18b18736604f1507116edc97a5b7e1194b65ff0d0b3c01d13134e0b1de4b120",
+      "training.json": "d5f9f0356e18d4f8f78b8801a23ccfb8338c31b28c90543f558938bf5a04ffa4",
+      "optimizer.pt": "0819382e2785915d216850d0ada54087119ed63a6838a373f919930f69568205",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Protected Golden Synthetic · difficult retrospective diagnostic",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/synthetic-hard-reference-scores.jsonl": "63af5429eb8d64473222322a64c8e7e95c094ee9737793b07c131ce51be84fd3",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030/adapter_model.safetensors": "e18b18736604f1507116edc97a5b7e1194b65ff0d0b3c01d13134e0b1de4b120",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030/training.json": "d5f9f0356e18d4f8f78b8801a23ccfb8338c31b28c90543f558938bf5a04ffa4",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030/optimizer.pt": "0819382e2785915d216850d0ada54087119ed63a6838a373f919930f69568205",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-09-fit-weighted-synthetic-menus-step-6030/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-breadth-reference-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T18:52:30.338102+00:00",
+  "status": "completed",
+  "elapsed_seconds": 371.409,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T22:24:09.889590+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T18:58:41.816351+00:00"
+}

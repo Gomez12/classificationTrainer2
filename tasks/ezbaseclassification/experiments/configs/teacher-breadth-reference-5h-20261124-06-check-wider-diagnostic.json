@@ -1,0 +1,74 @@
+{
+  "id": "teacher-breadth-reference-5h-20261124-06-check-wider-diagnostic",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Evaluate the new 5058-leaf checkpoint on the same protected diagnostic and fixed menus to detect drift after 705 fresh optimizer updates.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-breadth-reference-5h-20261124-06-check-wider-diagnostic.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+    "records": 660,
+    "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+  },
+  "threshold": 1,
+  "target_records": 220,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/synthetic660-incumbent-scores.jsonl",
+    "sha256": "39324ce5b404def4bd0b0cd0f1abb8abbde1b0775aee9f3b0539556cb6a7bae5"
+  },
+  "baseline_arm": null,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128",
+    "steps": 5128,
+    "examples": 6010,
+    "files": {
+      "adapter_model.safetensors": "d234d2b6b9ed43ed15f7d28fb2eb34cfa432e81567ec12dd3acd319487c6e777",
+      "training.json": "b23fed7e1c6e5b9533524527618676257193b0aaf0aeec28dbc0385cb227e8e4",
+      "optimizer.pt": "54f7d615233fc1b5d458221e7b228a69e273f6c35537d5499d8f3fc16cdba116",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Protected Golden Synthetic · resume diagnostic",
+  "comparison_limit": 220,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/synthetic660-incumbent-scores.jsonl": "39324ce5b404def4bd0b0cd0f1abb8abbde1b0775aee9f3b0539556cb6a7bae5",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128/adapter_model.safetensors": "d234d2b6b9ed43ed15f7d28fb2eb34cfa432e81567ec12dd3acd319487c6e777",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128/training.json": "b23fed7e1c6e5b9533524527618676257193b0aaf0aeec28dbc0385cb227e8e4",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128/optimizer.pt": "54f7d615233fc1b5d458221e7b228a69e273f6c35537d5499d8f3fc16cdba116",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-05-fit-additional-leaves-step-5128/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}
