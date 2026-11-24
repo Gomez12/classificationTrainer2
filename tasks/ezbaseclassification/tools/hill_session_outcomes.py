@@ -84,6 +84,7 @@ def main():
     output = FOLDER / f"{config['id']}-validated-results.jsonl"
     with output.open("x", encoding="utf-8") as stream:
         for label, descriptor in config["panels"].items():
+            serializer.reference = {"id": descriptor.get("model_identifier", config["model_identifier"])}
             rows, scored, strata = panel_results(descriptor, config["rank_margin_policy"])
             payloads = validate_outputs(scored, catalog, leaves)
             statuses = Counter()

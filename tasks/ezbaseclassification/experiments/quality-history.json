@@ -1,5 +1,32 @@
 [
   {
+    "title": "PoC · independent Golden Synthetic",
+    "input": "synthetic",
+    "note": "448 newly measured, family-held-out products in six supplier layouts. The 400 exact targets include 70 reference-only product contexts. All 48 intended review controls were recognized by both checkpoints.",
+    "runs": [
+      {
+        "id": "teacher-breadth-reference-5h-20261124-24-audit-poc-classifications",
+        "panel": "Proof of concept · Breadth LoRA 4223",
+        "versions": {
+          "ranked": "Breadth LoRA 4223"
+        }
+      },
+      {
+        "id": "teacher-breadth-reference-5h-20261124-24-audit-poc-classifications",
+        "panel": "Proof of concept · Breadth LoRA 8810",
+        "versions": {
+          "ranked": "Breadth LoRA 8810"
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "version": "Breadth LoRA 8810",
+        "title": "Wide training on the protected PoC benchmark"
+      }
+    ]
+  },
+  {
     "title": "Golden Synthetic development",
     "note": "200 products from 200 distinct catalog families.",
     "runs": [
@@ -297,13 +324,21 @@
         "versions": {
           "fitted": "Breadth LoRA 4223"
         }
+      },
+      {
+        "id": "teacher-breadth-reference-5h-20261124-25-check-original-supplier-scope",
+        "panel": "DirtyInput · original 289-group PoC diagnostic",
+        "versions": {
+          "fitted": "Breadth LoRA 8810"
+        }
       }
     ],
     "input": "dirty",
     "compare_to": {
       "Role-trained LoRA 286": "LoRA 696 · fused eight, ranked margin",
       "Breadth LoRA 400": "LoRA 696 · fused eight, ranked margin",
-      "Breadth LoRA 4223": "LoRA 696 · fused eight, ranked margin"
+      "Breadth LoRA 4223": "LoRA 696 · fused eight, ranked margin",
+      "Breadth LoRA 8810": "Breadth LoRA 4223"
     },
     "reference": "LoRA 696 · original eight",
     "highlights": [
@@ -427,6 +462,13 @@
         "versions": {
           "fitted": "Breadth LoRA 4223"
         }
+      },
+      {
+        "id": "teacher-breadth-reference-5h-20261124-31-audit-supplemental-output",
+        "panel": "DirtyInput · broader 381 groups",
+        "versions": {
+          "ranked": "Breadth LoRA 8810"
+        }
       }
     ],
     "input": "dirty",
@@ -442,7 +484,8 @@
     ],
     "compare_to": {
       "Breadth LoRA 986": "LoRA 696 · rank-aware margin",
-      "Breadth LoRA 4223": "LoRA 696 · rank-aware margin"
+      "Breadth LoRA 4223": "LoRA 696 · rank-aware margin",
+      "Breadth LoRA 8810": "Breadth LoRA 4223"
     }
   },
   {

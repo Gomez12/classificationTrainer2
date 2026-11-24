@@ -1,0 +1,79 @@
+{
+  "id": "teacher-breadth-reference-5h-20261124-16-fit-single-example-resume",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Resume the useful batch checkpoint with faster single-example optimizer updates, prioritizing unseen exact leaves.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-breadth-reference-5h-20261124-16-fit-single-example-resume.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz",
+    "sha256": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    "records": 17718,
+    "payload_sha256": "abecd563af8128dd7639608d6f4d2b7ab5a39d4551e3df26d226e00e50cb8d7c"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 71531,
+  "target_examples": 960,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 2.5e-05,
+  "checkpoint_every": 80,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.07,
+  "missing_option_fraction": 0,
+  "resume": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751",
+    "steps": 6751,
+    "examples": 7748,
+    "files": {
+      "adapter_model.safetensors": "a37e729ed879157902536a67e80e7d6e9dbd27eacf0810e74fe93e9967183970",
+      "training.json": "051a53d33fc211989787126a6377f654838d62914f4dc890eee0676c04101a75",
+      "optimizer.pt": "84bdf826abecf63ad54f418c57f052588d62747718b3ef18e4aeb36049211f54",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "curriculum_extension": "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v3.manifest.json",
+  "native_fraction": 0.18,
+  "weighted_synthetic_menus": true,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v3.manifest.json": "1436e42d2dad560815c2828dc9982bc2cdcce66868a7e593a7c3fdf215e096e7",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751/adapter_model.safetensors": "a37e729ed879157902536a67e80e7d6e9dbd27eacf0810e74fe93e9967183970",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751/training.json": "051a53d33fc211989787126a6377f654838d62914f4dc890eee0676c04101a75",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751/optimizer.pt": "84bdf826abecf63ad54f418c57f052588d62747718b3ef18e4aeb36049211f54",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-14-fit-batched-novel-leaves-step-6751/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "257935187550c5b7103f680a3116120e2e28a6be129ace3f98485e022615e656",
+    "tools/hill_training_schedule.py": "7b0354c39f9cf99b19849d9b4386fff71457a039265c108ec96e6af9ecacd45b",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "teacher-breadth-reference-5h-20261124-26-measure-role-stress",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Measure checkpoint 8810 on the existing protected role-contrast fixture family set before changing any evidence handling.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-breadth-reference-5h-20261124-26-measure-role-stress.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz",
+    "records": 220,
+    "sha256": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+    "payload_sha256": "060e46b00b93b6f7b9ae66ffaebba1651a17d868bacb0c9baca8f51f763ec56c"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-menus.jsonl.gz",
+    "records": 220,
+    "sha256": "815c30e17e9b1f4b451334b85739641468336a4e9913079fd9a9d846e4370903",
+    "payload_sha256": "551540cca6b477b7ca64c5687377e72276224359243661de1b59f5fa2d0697be"
+  },
+  "target_records": 220,
+  "threshold": 1,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "comparison_adapter": null,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810",
+    "steps": 8810,
+    "examples": 9807,
+    "files": {
+      "adapter_model.safetensors": "7e29b0125c4b258f3265b2c6b3374de07d8cc641c683cef05394a6f5e73c3147",
+      "training.json": "c69f4ad0c2ee5e7ceeb039859bab9093f9dc97e65db3d24dab5b52aee1ae3213",
+      "optimizer.pt": "da29f1b5d3f7252eee08cafe4200dd2e0652577a09280f04f29175ff260a773e",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 110423,
+  "panel_label": "Golden Synthetic · reference-role stress",
+  "shared_score_baseline_threshold": 1,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-menus.jsonl.gz": "815c30e17e9b1f4b451334b85739641468336a4e9913079fd9a9d846e4370903",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/adapter_model.safetensors": "7e29b0125c4b258f3265b2c6b3374de07d8cc641c683cef05394a6f5e73c3147",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/training.json": "c69f4ad0c2ee5e7ceeb039859bab9093f9dc97e65db3d24dab5b52aee1ae3213",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/optimizer.pt": "da29f1b5d3f7252eee08cafe4200dd2e0652577a09280f04f29175ff260a773e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-breadth-reference-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T21:40:06.932710+00:00",
+  "status": "completed",
+  "elapsed_seconds": 321.295,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T22:24:09.889590+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T21:45:28.278836+00:00"
+}
