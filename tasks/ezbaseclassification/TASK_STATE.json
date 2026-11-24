@@ -1,9 +1,9 @@
 {
   "task_id": "ezbaseclassification",
   "title": "ezbaseclassification",
-  "task_version": "1.1.0",
+  "task_version": "1.2.0",
   "framework_version": "2.0.1",
-  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
   "stable_release": null,
   "candidate": null,
   "experiments": [
@@ -530,7 +530,6 @@
   "unfinished_work": [],
   "next_steps": [
     "Resume breadth training from the 4,423-update checkpoint with the registered training bank and protected-family exclusions. Prioritize previously unseen level-4 categories.",
-    "Continue breadth training and matched evaluation with protected Golden Synthetic whenever independently verified supplier records are unavailable. Expand that benchmark from observed DirtyInput formats and underrepresented catalog families as coverage gaps emerge.",
     "Compare broader checkpoints against Breadth LoRA 4223 on matched protected Golden Synthetic families. Use supplier diagnostics to prioritize coverage gaps and inspect errors.",
     "Measure retrieval coverage where the reference category is absent from supplier shortlists. Apply the task release gates for deployment decisions."
   ],
@@ -669,18 +668,20 @@
     {
       "version": "1.0.0",
       "spec_sha256": "7e0c36073926768dcd4ca5e572308151e0e5c8d5f4320ca60f5c3fbcaf7494c6"
+    },
+    {
+      "version": "1.1.0",
+      "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1"
     }
   ],
   "evolution_decision": {
-    "specification_commit": "67b1b85",
     "affected_components": [
-      "Broad dataset coverage and initial 10% synthetic volume",
-      "Model-led classification",
-      "Validated numeric confidence and evaluation"
+      "Teacher training reference selection",
+      "Continuation and evaluation on protected Golden Synthetic"
     ],
-    "dataset_compatibility": "This task has no established datasets. Existing parser and catalog resources may be reused after fingerprint verification.",
-    "evaluation_comparability": "Prior-task accuracy claims are separate. This task requires a new baseline on frozen, disjoint panels.",
-    "reuse": "Use the shared framework, permitted local LFM3 revision, and unchanged catalog and parser resources by content fingerprint."
+    "dataset_compatibility": "Existing training and evaluation datasets remain compatible. Use the registered protected split and extend its coverage as gaps emerge.",
+    "evaluation_comparability": "Existing matched panel results remain directly comparable on identically fingerprinted inputs, catalog, and evaluation policy. The new specification formalizes which evidence guides the Teacher reference.",
+    "reuse": "Keep Breadth LoRA 4223 as the measured reference and Breadth LoRA 4423 as the training resume checkpoint. Retain the previous checkpoints and registered evaluations."
   },
   "model_selection": {
     "reference_checkpoint": {

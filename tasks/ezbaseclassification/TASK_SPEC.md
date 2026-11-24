@@ -14,7 +14,7 @@ The Teacher must persist this specification as the active task's `TASK_SPEC.md`.
 
 **Task ID:** `ezbaseclassification`  
 **Task name:** ezbaseclassification  
-**Task version:** `1.1.0`  
+**Task version:** `1.2.0`\
 **Initial target classification:** EZ-base  
 **Initial target language:** `nl-NL`
 
@@ -442,6 +442,14 @@ Prioritize:
 Do not sacrifice a substantial amount of classification quality merely to obtain marginal speed improvements.
 
 Preserve Pareto-optimal candidates when they offer different useful trade-offs.
+
+### Teacher Training Reference
+
+Use protected, catalog-verified Golden Synthetic examples as the primary benchmark for selecting the checkpoint that guides further training. Compare the current reference and each candidate on the same frozen examples with held-out product families. Evaluate exact level-4 matches together with incorrect classifications, coverage, and appropriate review.
+
+Continue broadening training and evaluating checkpoints even when independently verified supplier records are unavailable or insufficient. Expand Golden Synthetic around the observed DirtyInput formats, languages, and underrepresented product families while keeping its evaluation examples protected from training.
+
+Use supplier annotations and model disagreements to investigate errors and prioritize coverage gaps. Separately verified real examples supplement the benchmark as they become available. Apply the task's release criteria when publishing a stable release.
 
 ---
 

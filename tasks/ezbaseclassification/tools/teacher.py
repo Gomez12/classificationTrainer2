@@ -247,7 +247,9 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
     progress = {
         "session": SESSION, "task": state["task_id"], "task_version": state["task_version"],
         "framework_version": state["framework_version"], "spec_sha256": state["spec_sha256"],
-        "specification_commit": "67b1b85", "starting_commit": git("rev-parse", "HEAD"),
+        "specification_commit": git("log", "-1", "--format=%H", "--",
+                                    (TASK / "TASK_SPEC.md").relative_to(ROOT).as_posix()),
+        "starting_commit": git("rev-parse", "HEAD"),
         "source_profile_origin": PROFILE_RECEIPT.relative_to(ROOT).as_posix(),
         "source_profile_origin_sha256": digest(PROFILE_RECEIPT), "source_profile": inventory,
         "input_fingerprints": current, "changes": initial["changes"], "source_articles": total,

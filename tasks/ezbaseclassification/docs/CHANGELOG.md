@@ -1,5 +1,9 @@
 # Task history
 
+## Task definition 1.2.0
+
+- Defined protected Golden Synthetic as the primary benchmark for selecting the Teacher's training reference. Continued breadth training and evaluation use this benchmark when independently verified supplier records are unavailable.
+
 ## Task definition 1.1.0
 
 - Selected Breadth LoRA 4223 as the Teacher reference for further training. It matched 598 of 612 eligible protected Golden Synthetic labels versus 590 for LoRA 696, issued seven wrong classifications versus nine, and correctly reviewed all 48 controls. Supplier comparisons guide error analysis. Breadth LoRA 4423 is the resume checkpoint for further expansion and LoRA 696 remains available as the historical comparator.
