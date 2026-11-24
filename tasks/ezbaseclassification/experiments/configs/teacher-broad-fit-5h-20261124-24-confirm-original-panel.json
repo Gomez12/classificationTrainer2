@@ -1,0 +1,73 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-24-confirm-original-panel",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Quantify the effect of wider training on the original 289 independent supplier groups using the same provisional references, candidate menus and decision policy.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-24-confirm-original-panel.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+    "records": 289,
+    "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+  },
+  "threshold": 1,
+  "target_records": 289,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl",
+    "sha256": "9a612561b5c124c57ea5c0f1d157d9dee92f2eb20fdf55762a69304d70127259"
+  },
+  "baseline_arm": "base",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223",
+    "steps": 4223,
+    "examples": 5105,
+    "files": {
+      "adapter_model.safetensors": "fca87e5509b417665ce76dd2b2d661d7274b4e2f43779ccd7e84e8cb409319d0",
+      "training.json": "ce526bcec3f68ca31210307557f4097b8af2eead9fd2078c601dbfac5c668079",
+      "optimizer.pt": "424913d653841b2e40547ce7b7dd133e58a69120fd68294e22623e7679bb48a6",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Prospective DirtyInput · final breadth confirmation",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl": "9a612561b5c124c57ea5c0f1d157d9dee92f2eb20fdf55762a69304d70127259",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223/adapter_model.safetensors": "fca87e5509b417665ce76dd2b2d661d7274b4e2f43779ccd7e84e8cb409319d0",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223/training.json": "ce526bcec3f68ca31210307557f4097b8af2eead9fd2078c601dbfac5c668079",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223/optimizer.pt": "424913d653841b2e40547ce7b7dd133e58a69120fd68294e22623e7679bb48a6",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-18-evaluate-lower-native-breadth",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Compare identical supplier groups to determine whether the higher fraction of new leaves with 12 percent native examples preserves the recovered quality.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-18-evaluate-lower-native-breadth.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+    "records": 381,
+    "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+  },
+  "threshold": 1,
+  "target_records": 177,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/native-diagnostic-incumbent-scores.jsonl",
+    "sha256": "a705ab8039c01824e472fba4fd32644ab884bf0fdb8aedb0b1bd5130d31f12e6",
+    "records": 177
+  },
+  "baseline_arm": null,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520",
+    "steps": 3520,
+    "examples": 4402,
+    "files": {
+      "adapter_model.safetensors": "c5125fe1bf2e6b9129b962d3857912b05ea092ff7083b4b4b2fb5e1f7f730f9f",
+      "training.json": "c339d2433d8d0c0d15c80a69aa53e1b999cdc92cb8bd039797e20c338bf4c3d1",
+      "optimizer.pt": "6cdeee5eed3e36f5305ee165ad1949c34932a7ce7086fa44a23b35be9701ab39",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Stratified DirtyInput · 177 matched diagnostic groups",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/native-diagnostic-incumbent-scores.jsonl": "a705ab8039c01824e472fba4fd32644ab884bf0fdb8aedb0b1bd5130d31f12e6",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/adapter_model.safetensors": "c5125fe1bf2e6b9129b962d3857912b05ea092ff7083b4b4b2fb5e1f7f730f9f",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/training.json": "c339d2433d8d0c0d15c80a69aa53e1b999cdc92cb8bd039797e20c338bf4c3d1",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/optimizer.pt": "6cdeee5eed3e36f5305ee165ad1949c34932a7ce7086fa44a23b35be9701ab39",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-broad-fit-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T13:22:03.927942+00:00",
+  "status": "completed",
+  "elapsed_seconds": 291.624,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T15:27:33.695114+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T13:33:25.239901+00:00"
+}

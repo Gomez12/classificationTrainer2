@@ -42,8 +42,9 @@ def supported_label(index, direct, article, product_type, named_fields, require_
 
 def select_views(candidates, limit):
     by_leaf = defaultdict(list)
-    for rank, row in candidates.values():
-        by_leaf[row["expected"]].append((rank, row))
+    for views in candidates.values():
+        for rank, row in views:
+            by_leaf[row["expected"]].append((rank, row))
     return [row for leaf in sorted(by_leaf)
             for _, row in sorted(by_leaf[leaf], key=lambda entry: entry[0])[:limit]]
 
@@ -62,6 +63,10 @@ def main():
     from runtime.ingest import Product
     from runtime.product_names import named_fields
 
+    def signature(row):
+        names, descriptions = named_fields(row["evidence"])
+        return tuple(sorted(names)), tuple(sorted(descriptions))
+
     catalog = Catalog(CATALOG)
     caption = CaptionIndex(catalog)
     direct = DirectTitle(catalog)
@@ -70,8 +75,13 @@ def main():
     protected_families = set(guard["family_ids"])
     excluded_evidence = {training_evidence_key(row)
                          for descriptor in config["protected_evidence"] for row in normalized_rows(descriptor)}
-    bank_evidence = {training_evidence_key(row) for row in normalized_rows(config["synthetic_bank"])}
-    best, counts, sources = {}, Counter(), defaultdict(Counter)
+    bank = list(normalized_rows(config["synthetic_bank"]))
+    bank_evidence = {training_evidence_key(row) for row in bank}
+    native_signatures = {signature(row) for row in bank if row.get("training_variant") == "native caption corroborated"}
+    best, counts, sources = defaultdict(list), Counter(), defaultdict(Counter)
+    views_per_slot = config.get("max_views_per_source_leaf", 1)
+    if views_per_slot < 1:
+        raise ValueError("The per-source view count must be positive")
     seen = set()
     last = started
     for stream in (pool_records(config, progress), complete_small_sources(config, progress)):
@@ -97,7 +107,7 @@ def main():
                     counts["protected_label_or_alias"] += 1
                     continue
                 identity = training_evidence_key(article)
-                if identity in excluded_evidence or identity in bank_evidence:
+                if identity in excluded_evidence or identity in bank_evidence or signature(article) in native_signatures:
                     counts["existing_or_protected_evidence"] += 1
                     continue
                 if role_conflicts({"evidence": evidence}, catalog.nodes[leaf].values()):
@@ -119,8 +129,9 @@ def main():
                 }
                 priority = sha256(f"{config['seed']}|{location}".encode()).digest()
                 slot = leaf, source, lang
-                if slot not in best or priority < best[slot][0]:
-                    best[slot] = (priority, row)
+                best[slot].append((priority, row))
+                best[slot].sort(key=lambda value: value[0])
+                del best[slot][views_per_slot:]
             if monotonic() - last >= 25:
                 last = monotonic()
                 update_current(phase=f"Audited {len(seen):,} actual supplier groups for admissible training evidence",
@@ -131,8 +142,7 @@ def main():
     for row in selected:
         identity = training_evidence_key(row)
         if config.get("require_additional_description"):
-            names, descriptions = named_fields(row["evidence"])
-            identity = (tuple(sorted(names)), tuple(sorted(descriptions)))
+            identity = signature(row)
         if identity not in unique:
             unique[identity] = row
     retained = list(unique.values())
@@ -146,8 +156,7 @@ def main():
     }
     if config.get("combine_with_original"):
         original = config["synthetic_bank"]
-        combined = persist(FOLDER / f"{config['id']}-combined-training.jsonl.gz",
-                           (*normalized_rows(original), *retained))
+        combined = persist(FOLDER / f"{config['id']}-combined-training.jsonl.gz", (*bank, *retained))
         report["combined"] = {**combined, "parent_normalized": original}
     write_json(output, report)
     update_current(phase=f"Found {len(retained):,} corroborated native training examples across {report['families']:,} families",

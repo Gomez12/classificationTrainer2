@@ -2,6 +2,10 @@
 
 ## Task definition 1.1.0
 
+- Ran the five-hour breadth Teacher session with 12 reviewed LoRA intervals and 4,609 new examples across six supplier formats. The final resume checkpoint covers 4,527 distinct level-4 leaves and 1,626 level-3 families.
+- Audited 1,330 outputs from the evaluated breadth checkpoint. On 660 held-out Golden Synthetic families exact increased from 590 to 598 of 612 eligible cases. On 381 provisional supplier groups exact increased from 118 to 123 and wrong increased from 146 to 158.
+- Recorded the measured breadth checkpoint, the separate resume checkpoint, and matched progress on both supplier panels. Retained the original experimental reference.
+
 - Ran the three-hour robustness Teacher session with manual reviews between bounded experiments.
 - Trained and retained a 286-update role-contrast LoRA across 286 previously unexposed families. On 289 prospective supplier references it scored 186 exact and 36 wrong against the incumbent's 211 exact and 31 wrong. The incumbent remains the leading model.
 - Verified the scoped reference filter on 100 independent confirmation families. Exact outcomes rose from 135 to 168 of 200 eligible synthetic products and wrong decisions fell from 26 to 5. The filter's strict trigger did not occur in the audited 300,085 supplier groups.

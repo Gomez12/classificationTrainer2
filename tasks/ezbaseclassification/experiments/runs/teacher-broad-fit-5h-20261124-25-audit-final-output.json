@@ -1,0 +1,109 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-25-audit-final-output",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Join the final frozen measures and validate the broader checkpoint's issued level-four hierarchies and every serialized result on the matched benchmarks.",
+  "run_limit_seconds": 75,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_session_outcomes.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-25-audit-final-output.json"
+  ],
+  "panels": {
+    "Broad Golden Synthetic · 660 independent families": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+        "records": 660,
+        "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+        "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-22-confirm-frozen-families-first.jsonl",
+          "sha256": "de4e8b23c87853d7e5e08557f4234679df2a8f881717fb66600fa34251fab090",
+          "arm": "fitted",
+          "records": 330
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-23-confirm-frozen-families-final.jsonl",
+          "sha256": "3aa1da008fddd9ed91e338c566af8e302f21dbe65b99a9126c2bad247cb2732a",
+          "arm": "fitted",
+          "records": 330
+        }
+      ],
+      "require_complete": true
+    },
+    "Broad DirtyInput · 381 independent groups": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-21-confirm-broad-supplier.jsonl",
+          "sha256": "0acf4f5d30ad13c65cfa367e1b385581f4bdd2470646ce9bd2b25024f93a5a83",
+          "arm": "fitted",
+          "records": 381
+        }
+      ],
+      "require_complete": true
+    },
+    "Original DirtyInput · 289 independent groups": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+        "records": 289,
+        "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+        "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-24-confirm-original-panel.jsonl",
+          "sha256": "e25ba5562d04509020ca22e8089ea6637f86d3885f20e53e0ae8a371aae1bb4e",
+          "arm": "fitted",
+          "records": 289
+        }
+      ],
+      "require_complete": true
+    }
+  },
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "model_identifier": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871+breadth-lora4223",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-22-confirm-frozen-families-first.jsonl": "de4e8b23c87853d7e5e08557f4234679df2a8f881717fb66600fa34251fab090",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-23-confirm-frozen-families-final.jsonl": "3aa1da008fddd9ed91e338c566af8e302f21dbe65b99a9126c2bad247cb2732a",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-21-confirm-broad-supplier.jsonl": "0acf4f5d30ad13c65cfa367e1b385581f4bdd2470646ce9bd2b25024f93a5a83",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-24-confirm-original-panel.jsonl": "e25ba5562d04509020ca22e8089ea6637f86d3885f20e53e0ae8a371aae1bb4e",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1"
+  },
+  "implementations": {
+    "tools/hill_session_outcomes.py": "0c41cdfe7ce73a814a397f69ae22951333200b75259fa49c557ae3f8b0e17d63",
+    "tools/hill_final_catalog_audit.py": "652984e65862a760a4a166619eef8a464ac4243eb96c47c9ab5a9c1943fc4530",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  },
+  "session_id": "teacher-broad-fit-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T15:17:31.230248+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.85,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T15:27:33.695114+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T15:17:32.121069+00:00"
+}

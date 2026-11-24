@@ -1,0 +1,78 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-19-fit-return-native-mixture",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Restore the more effective supplier mixture while continuing to add unseen categories through the same optimizer state, avoiding duplication of earlier training.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-19-fit-return-native-mixture.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-12-expand-native-views-combined-training.jsonl.gz",
+    "sha256": "feab604e014a6a08c3ca4c135ab979c9ef88e9fce1263a1acd5ac798da580603",
+    "records": 17327,
+    "payload_sha256": "967f669838db50d23a1a3e6b1f4872baa510727b6b0545e68a1001a19b658fec"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 71531,
+  "target_examples": 640,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 2.5e-05,
+  "checkpoint_every": 80,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.07,
+  "missing_option_fraction": 0,
+  "resume": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520",
+    "steps": 3520,
+    "examples": 4402,
+    "files": {
+      "adapter_model.safetensors": "c5125fe1bf2e6b9129b962d3857912b05ea092ff7083b4b4b2fb5e1f7f730f9f",
+      "training.json": "c339d2433d8d0c0d15c80a69aa53e1b999cdc92cb8bd039797e20c338bf4c3d1",
+      "optimizer.pt": "6cdeee5eed3e36f5305ee165ad1949c34932a7ce7086fa44a23b35be9701ab39",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "curriculum_extension": "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v2.manifest.json",
+  "native_fraction": 0.18,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-12-expand-native-views-combined-training.jsonl.gz": "feab604e014a6a08c3ca4c135ab979c9ef88e9fce1263a1acd5ac798da580603",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v2.manifest.json": "6d26aead00fb601f65d9e72a449e9898d3fa2cb06018145bcca4ded83a145528",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/adapter_model.safetensors": "c5125fe1bf2e6b9129b962d3857912b05ea092ff7083b4b4b2fb5e1f7f730f9f",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/training.json": "c339d2433d8d0c0d15c80a69aa53e1b999cdc92cb8bd039797e20c338bf4c3d1",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/optimizer.pt": "6cdeee5eed3e36f5305ee165ad1949c34932a7ce7086fa44a23b35be9701ab39",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-17-fit-more-distinct-leaves-step-3520/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "b752587ea4b2be34bd16b84ea99736dcbc3e9498b3f99fce146687cd4727214d",
+    "tools/hill_training_schedule.py": "7b0354c39f9cf99b19849d9b4386fff71457a039265c108ec96e6af9ecacd45b",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  }
+}

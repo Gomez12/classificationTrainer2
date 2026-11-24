@@ -1,0 +1,78 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-12-expand-native-views",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Add more genuinely distinct source products per admissible category while retaining the prior 471 and excluding repeated core evidence.",
+  "run_limit_seconds": 600,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_training_breadth.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-12-expand-native-views.json"
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "protected_evidence": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+      "records": 1196,
+      "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+      "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+      "records": 51868,
+      "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+      "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+      "records": 51868,
+      "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+      "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+    }
+  ],
+  "require_additional_description": true,
+  "combine_with_original": true,
+  "seed": 127391,
+  "max_views_per_source_leaf": 4,
+  "max_views_per_leaf": 8,
+  "synthetic_bank": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-06-native-corroborated-bank-combined-training.jsonl.gz",
+    "records": 16725,
+    "sha256": "3f455a0fa4555617fa2af63d701e27c32c45883f89b541a53b0d74c43b6a6c13",
+    "payload_sha256": "6ec55c2ebd132bc1b009b599b4dc8f251b820119d56efec06e4f9073bd5529c0"
+  },
+  "inputs": {
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v1/training_pool.jsonl.gz": "2a2fabb7b843dbdce6770337d271909e09b7f8a9c1a45f99c767baad856be7de",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v2/training_pool.jsonl.gz": "217f66329e110db2ecc34ce7c8a7ff73499c5bf699c9c86a4c737080120cf2f7",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v3/training_pool.jsonl.gz": "c52aec7cd0df7e015c062a1c1763e2ce618b2f648cd87309c50115056809306d",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/runtime/direct_title.py": "3bb931d5271f2428adf7db6786b8b482dff3e1a7217c530dc5989df75d3b8671",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-06-native-corroborated-bank-combined-training.jsonl.gz": "3f455a0fa4555617fa2af63d701e27c32c45883f89b541a53b0d74c43b6a6c13"
+  },
+  "implementations": {
+    "tools/hill_native_training_breadth.py": "55a2e4552cf88f985c3de401dcfc6691344df6542cf9708c793d1725c957b2b7",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/hill_fresh_native.py": "20098d74c3a2990d3f6928f6d3048d63bdbe134598013a86a3ec188537f1699b",
+    "tools/hill_native_qualifiers.py": "f76280c784ea232e8bdff75cf5bcc799e4a93ea723e11f487c606a477994b1ca",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20"
+  }
+}
