@@ -1,0 +1,76 @@
+{
+  "id": "teacher-robustness-3h-20261124-13-fit-reference-contrast",
+  "scope": "warm_lora_reference_roles_bounded_training",
+  "hypothesis": "Fit the option adapter on training-only contrasts with real same-family distractors, keeping the supported baseline model, architecture, and output symbols.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-13-fit-reference-contrast.json"
+  ],
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "candidate_style": "fused_eight",
+  "missing_option_fraction": 0,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 7e-05,
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-12-stage-reference-retry-training.jsonl.gz",
+    "records": 890,
+    "sha256": "d3f8ca2db15de7f21552ead7d5e3e66f117f416a76f344405166b338b7991042",
+    "payload_sha256": "bed161486726c9b1c27ce5cd28f9c51fb43dd846e972e983b50dd43f6780d376"
+  },
+  "seed": 39071,
+  "target_examples": 375,
+  "checkpoint_every": 64,
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-12-stage-reference-retry-training.jsonl.gz": "d3f8ca2db15de7f21552ead7d5e3e66f117f416a76f344405166b338b7991042",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-12-stage-reference-retry.json": "6d2d54d08ba64a448bd6a569cbfc1a2d6ab28393ddc9468b9cc87d63a99abcf3"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "625071eba6be1bb5dfae75dea1f19816408f20a72b9afcabafdfdb93f6a56931",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_reference_training.py": "aa62da5a338ddc9200e303fdbd9a5da4c791b4578dc8a42b2a1cf17977e0e29e"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "teacher-robustness-3h-20261124-05-native-rating-notations",
+  "scope": "observed_supplier_skg_notation_replay",
+  "hypothesis": "Observed SKU descriptions and rating fields use trademark and compact rating notation. Recognizing those forms restores valid decisions with no additional errors.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "panels": {
+    "Protected SKG ratings · model and catalog constraint": {
+      "evidence": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz",
+        "records": 66,
+        "sha256": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+        "payload_sha256": "eac2fc4e74d6b3b0a32902187d9fcbd6c23d345851cb36771bac1b84679cc3ed"
+      },
+      "results": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.jsonl",
+        "sha256": "d9d5d21036f711047a3decbbed6a6e4c5d38731405ccb1bfe3aa78a23f33fa60",
+        "arm": "fitted",
+        "records": 66
+      }
+    },
+    "Difficult native supplier groups · rating guard regression": {
+      "evidence": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+        "records": 339,
+        "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+        "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+      },
+      "results": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl",
+        "sha256": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+        "arm": "fitted",
+        "records": 339
+      },
+      "rank_margin_policy": {
+        "first": 0.75,
+        "later": 3.5
+      }
+    },
+    "Prospective native supplier groups · rating guard regression": {
+      "evidence": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+        "records": 289,
+        "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+        "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+      },
+      "results": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl",
+        "sha256": "9a612561b5c124c57ea5c0f1d157d9dee92f2eb20fdf55762a69304d70127259",
+        "arm": "base",
+        "records": 289
+      }
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.json": "aa983cf1fe721327e66cd2db6d778f08b0423a7a97ffb934b6792de30abd5e97",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.jsonl": "d9d5d21036f711047a3decbbed6a6e4c5d38731405ccb1bfe3aa78a23f33fa60",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.json": "af4054f0d52938726e49248a60babe455c8b39dfe8ff15bfe7cf469e73a73e6b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-03-fused-eight-weights-fixed.jsonl": "e872d52e2093dbd227557cf103da011d10107a7d190d8ea90aa7d88df43e0004",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.json": "cec97b467b09f13ddccaa8fae94bc76824540ae55867a9a4759fb6e68896f29f",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-24-stack-confirmation-native.jsonl": "9a612561b5c124c57ea5c0f1d157d9dee92f2eb20fdf55762a69304d70127259",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1"
+  },
+  "implementations": {
+    "tools/hill_rating_decision.py": "10479f88babf6e2490fb4a5c1db8d764a844e6669346d42649899210367b7b25",
+    "tools/hill_rating_panel.py": "245087413360051c6b34f903cf29d690f1eacbbc2a29a4c0c9f1a3f821697890",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_rating_decision.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-05-native-rating-notations.json"
+  ]
+}

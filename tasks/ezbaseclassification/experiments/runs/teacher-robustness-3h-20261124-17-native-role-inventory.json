@@ -1,0 +1,52 @@
+{
+  "id": "teacher-robustness-3h-20261124-17-native-role-inventory",
+  "scope": "full_fingerprinted_native_role_signals",
+  "hypothesis": "Measure which explicit role and technical qualifier patterns occur across the complete sampled supplier group inventory before generalizing the synthetic improvement.",
+  "run_limit_seconds": 680,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_role_inventory.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-17-native-role-inventory.json"
+  ],
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "seed": 71993,
+  "examples_per_signal_source": 12,
+  "inputs": {
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v1/training_pool.jsonl.gz": "2a2fabb7b843dbdce6770337d271909e09b7f8a9c1a45f99c767baad856be7de",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v2/training_pool.jsonl.gz": "217f66329e110db2ecc34ce7c8a7ff73499c5bf699c9c86a4c737080120cf2f7",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v3/training_pool.jsonl.gz": "c52aec7cd0df7e015c062a1c1763e2ce618b2f648cd87309c50115056809306d",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9"
+  },
+  "implementations": {
+    "tools/hill_native_role_inventory.py": "758bd995021f0d85d70d8cb2d31518b1b468f65fa78397407542d915c316e39f",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T05:17:59.297795+00:00",
+  "status": "completed",
+  "elapsed_seconds": 29.256,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T05:18:28.578163+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "teacher-robustness-3h-20261124-15-reference-confirmation-incumbent",
+  "scope": "frozen_reference_context_independent_confirmation",
+  "hypothesis": "Establish the incumbent reference on the untouched 100-family confirmation cohort before evaluating any scoped filtering.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-15-reference-confirmation-incumbent.json"
+  ],
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "retrieval_policy": "fused_eight",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz",
+    "records": 220,
+    "sha256": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+    "payload_sha256": "060e46b00b93b6f7b9ae66ffaebba1651a17d868bacb0c9baca8f51f763ec56c"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-menus.jsonl.gz",
+    "records": 220,
+    "sha256": "815c30e17e9b1f4b451334b85739641468336a4e9913079fd9a9d846e4370903",
+    "payload_sha256": "551540cca6b477b7ca64c5687377e72276224359243661de1b59f5fa2d0697be"
+  },
+  "seed": 49917,
+  "target_records": 220,
+  "shared_score_baseline_threshold": 1,
+  "panel_label": "Reference context confirmation · incumbent",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry.json": "f626cd8442067395b34f912f6b74b911c9c2c63409001835f496c7ae1955c52d",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-menus.jsonl.gz": "815c30e17e9b1f4b451334b85739641468336a4e9913079fd9a9d846e4370903"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

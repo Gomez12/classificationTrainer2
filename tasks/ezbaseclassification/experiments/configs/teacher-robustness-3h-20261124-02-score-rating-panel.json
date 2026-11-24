@@ -1,0 +1,68 @@
+{
+  "id": "teacher-robustness-3h-20261124-02-score-rating-panel",
+  "scope": "protected_rating_selection_with_shared_model_scores",
+  "hypothesis": "The current decision rule may confuse SKG qualifiers even when all appropriate variants are in the shortlist.",
+  "run_limit_seconds": 470,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz",
+    "records": 66,
+    "sha256": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    "payload_sha256": "eac2fc4e74d6b3b0a32902187d9fcbd6c23d345851cb36771bac1b84679cc3ed"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-menus.jsonl.gz",
+    "records": 66,
+    "sha256": "262566ed3f7d6695e77160d0fb3e540823a4c5aa1bb65d5ac76b821c4245f5bf",
+    "payload_sha256": "5f8cc4a21838b9e18d1de1ea6773f09a83ce3fac758fff65b946849940879cae"
+  },
+  "retrieval_policy": "fused_eight",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1.0,
+  "shared_score_baseline_threshold": 1.0,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "seed": 30961,
+  "target_records": 66,
+  "panel_label": "Protected SKG variants · uniform versus rank-aware",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel.json": "82f1f19eb0dccea0d56b3dbecb2596e0eca79908caf5c0df541d23ff686105bb",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-menus.jsonl.gz": "262566ed3f7d6695e77160d0fb3e540823a4c5aa1bb65d5ac76b821c4245f5bf"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "a0464203d0ab60ec1ba7730ed241f849a1ea99c2e07341063d9b8698f4c93e2d",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-02-score-rating-panel.json"
+  ]
+}

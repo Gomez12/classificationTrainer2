@@ -79,6 +79,11 @@ def make_choices(row, catalog, index, family_index, tokenize, target, rng, *, me
     def is_distractor(leaf):
         return leaf != expected and forbidden.isdisjoint(text.casefold() for text in catalog.nodes[leaf].values())
 
+    required = list(row.get("required_distractors", ()))
+    if any(leaf not in catalog.nodes or leaf.rpartition("/")[0] != row["group"] or not is_distractor(leaf)
+           for leaf in required):
+        raise ValueError("A required distractor is not a distinct leaf in the training family")
+    candidates = list(dict.fromkeys(candidates + required))
     siblings = [leaf for leaf in family_index[row["group"]] if is_distractor(leaf)]
     ranked = [leaf for leaf in ranked if is_distractor(leaf)]
     rng.shuffle(siblings)

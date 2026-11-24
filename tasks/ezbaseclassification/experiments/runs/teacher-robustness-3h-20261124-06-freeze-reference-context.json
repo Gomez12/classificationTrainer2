@@ -1,0 +1,96 @@
+{
+  "id": "teacher-robustness-3h-20261124-06-freeze-reference-context",
+  "scope": "protected_multilingual_sold_item_reference_contrast",
+  "hypothesis": "Reference-only descriptions may outrank the actual supplied article. Keep products fixed while changing only the adjacent evidence, and reserve disjoint confirmation groups.",
+  "run_limit_seconds": 420,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reference_context.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-06-freeze-reference-context.json"
+  ],
+  "source": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+    "records": 51868,
+    "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+  },
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz",
+      "sha256": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+      "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-14-freeze-synthetic-confirmation-evidence.jsonl.gz",
+      "sha256": "b43173e9fc4c53116a452c7738bfc8b1de93b516246a450224a72b6b6b5c0ff9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+      "records": 339,
+      "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+      "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+      "records": 289,
+      "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+      "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz",
+      "records": 174,
+      "sha256": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+      "payload_sha256": "de0fca22d1c0fc5cc02261abcb157dadf18370f623ef439c96270ed494e835d0"
+    }
+  ],
+  "seed": 49917,
+  "split_families": {
+    "development": 100,
+    "confirmation": 100
+  },
+  "language_units": {
+    "nl-NL": 50,
+    "en-GB": 20,
+    "fr-FR": 15,
+    "de-DE": 15
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/all-catalog-golden-coverage-v2.manifest.json": "0130b3656c9227aa0ec95941a2d136f585398285c0434d746798c45c12b46f8c",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-14-freeze-synthetic-confirmation-evidence.jsonl.gz": "b43173e9fc4c53116a452c7738bfc8b1de93b516246a450224a72b6b6b5c0ff9",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f"
+  },
+  "implementations": {
+    "tools/hill_reference_context.py": "6e3cfca0baef9ddb135474241dc74586cb994c1600c40256ce4b7e7416b735db",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T04:30:18.732202+00:00",
+  "status": "failed",
+  "elapsed_seconds": 0.825,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-24T04:30:19.580698+00:00"
+}

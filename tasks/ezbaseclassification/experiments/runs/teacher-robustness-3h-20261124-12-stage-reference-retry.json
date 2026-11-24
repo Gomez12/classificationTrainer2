@@ -1,0 +1,62 @@
+{
+  "id": "teacher-robustness-3h-20261124-12-stage-reference-retry",
+  "scope": "training_only_reference_role_curriculum",
+  "hypothesis": "A multilingual contrast curriculum across unexposed, supplier-shaped families can teach the adapter to identify separately sold siblings and optional articles.",
+  "run_limit_seconds": 540,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reference_training.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-12-stage-reference-retry.json"
+  ],
+  "source": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz",
+    "records": 1058237,
+    "sha256": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca"
+  },
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "initial_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 39071,
+  "target_families": 890,
+  "contrast_buckets": 195,
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_reference_training.py": "aa62da5a338ddc9200e303fdbd9a5da4c791b4578dc8a42b2a1cf17977e0e29e",
+    "tools/hill_fit.py": "625071eba6be1bb5dfae75dea1f19816408f20a72b9afcabafdfdb93f6a56931",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T04:44:43.122591+00:00",
+  "status": "completed",
+  "elapsed_seconds": 7.285,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T04:44:50.423980+00:00"
+}

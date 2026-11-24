@@ -1,0 +1,80 @@
+{
+  "id": "teacher-robustness-3h-20261124-19-native-standard-menus",
+  "scope": "native_technical_designation_shortlist_ablation",
+  "hypothesis": "A validated catalog standard and matching article role can add candidates omitted by lexical fusion while retaining strong incumbent choices.",
+  "run_limit_seconds": 620,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_standard_menus.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-19-native-standard-menus.json"
+  ],
+  "cohorts": {
+    "archived_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+        "records": 1196,
+        "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+        "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz",
+        "records": 1196,
+        "sha256": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+        "payload_sha256": "067eb4f604eb1333593a6530c07b1ebbec1b5425cbdf015da228835d09a9d3ee"
+      }
+    },
+    "caption_anchored_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      }
+    },
+    "unreviewed_scope": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-17-native-role-inventory-unreviewed.jsonl.gz",
+        "records": 341,
+        "sha256": "163bef7af3aa772bbb03c2d3b7f59dbfceb0c52969c5c0bc29dc06a496cf3a7f",
+        "payload_sha256": "0cc89f73e742cbca40c71111f68f172ecffa4460e33ee6dc05db2e2e5994b44d"
+      }
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-17-native-role-inventory-unreviewed.jsonl.gz": "163bef7af3aa772bbb03c2d3b7f59dbfceb0c52969c5c0bc29dc06a496cf3a7f",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_standard_menus.py": "e38e46dfbd3deb86bb5ca03926dde0dcc11a891c7a451468010120081b266bac",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T05:21:24.068011+00:00",
+  "status": "completed",
+  "elapsed_seconds": 17.899,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T05:21:41.992486+00:00"
+}

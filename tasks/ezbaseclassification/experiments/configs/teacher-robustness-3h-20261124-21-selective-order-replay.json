@@ -1,0 +1,51 @@
+{
+  "id": "teacher-robustness-3h-20261124-21-selective-order-replay",
+  "scope": "cached_development_order_sensitivity_tradeoffs",
+  "hypothesis": "Selective reverse-order scoring can reduce unsupported decisions without removing well-supported first-ranked choices. Require unchanged exact and control floors and bounded extra forwards.",
+  "run_limit_seconds": 165,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_selective_order.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-21-selective-order-replay.json"
+  ],
+  "trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-20-native-option-order.jsonl",
+    "sha256": "ec6cda9d47f47ecc284453d28566af43c7572049318041f0d32919b0e8df1a70",
+    "records": 335
+  },
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "extra_forward_fraction": 0.65,
+  "grid": {
+    "triggers": [
+      "reviews",
+      "later_if_close",
+      "later_or_review"
+    ],
+    "reverse_weights": [
+      0.15,
+      0.25,
+      0.35,
+      0.5
+    ],
+    "guard_new": [
+      true,
+      false
+    ]
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-20-native-option-order.jsonl": "ec6cda9d47f47ecc284453d28566af43c7572049318041f0d32919b0e8df1a70"
+  },
+  "implementations": {
+    "tools/hill_selective_order.py": "deb9be502d6efcf70ec79904cdcdd68dac1f4f402393bc130b4e1a88c4dd75c5",
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

@@ -294,5 +294,40 @@
         }
       }
     ]
+  },
+  {
+    "title": "Reference-only context · development",
+    "note": "100 independent product families. Each has two eligible products, with and without an explicit excluded sibling. The 20 review controls are tracked separately.",
+    "runs": [
+      {
+        "id": "teacher-robustness-3h-20261124-10-reference-evidence-retry",
+        "panel": "Reference context development · prompt scope",
+        "versions": {
+          "base": "LoRA 696 on original evidence",
+          "fitted": "LoRA 696 with reference-only text filtered"
+        }
+      },
+      {
+        "id": "teacher-robustness-3h-20261124-14-reference-fit-matched",
+        "panel": "Reference context development · unfiltered LoRA comparison",
+        "versions": {
+          "fitted": "Role-trained LoRA 286 on original evidence"
+        }
+      }
+    ]
+  },
+  {
+    "title": "Reference-only context · frozen confirmation",
+    "note": "100 further families in four languages, with exactly matched input pairs. The scope is synthetic and enriched for explicit reference fields.",
+    "runs": [
+      {
+        "id": "teacher-robustness-3h-20261124-16-reference-confirmation-filtered",
+        "panel": "Reference context confirmation · prompt scope",
+        "versions": {
+          "base": "LoRA 696 on original evidence",
+          "fitted": "LoRA 696 with reference-only text filtered"
+        }
+      }
+    ]
   }
 ]

@@ -1,0 +1,47 @@
+{
+  "id": "teacher-robustness-3h-20261124-01-freeze-rating-panel",
+  "scope": "protected_catalog_rating_signal_and_ambiguous_counterfactuals",
+  "hypothesis": "The existing shortlist may lose distinctions between official SKG-rated variants. A matched panel can separate retrieval omissions from model decisions.",
+  "run_limit_seconds": 400,
+  "config_version": "1",
+  "models": [],
+  "source": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+    "records": 51868,
+    "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+  },
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "seed": 30961,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/all-catalog-golden-coverage-v2.manifest.json": "0130b3656c9227aa0ec95941a2d136f585398285c0434d746798c45c12b46f8c",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4"
+  },
+  "implementations": {
+    "tools/hill_rating_panel.py": "245087413360051c6b34f903cf29d690f1eacbbc2a29a4c0c9f1a3f821697890",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_rating_panel.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-01-freeze-rating-panel.json"
+  ],
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T04:17:54.751256+00:00",
+  "status": "completed",
+  "elapsed_seconds": 21.977,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T04:18:16.754768+00:00"
+}

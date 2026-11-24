@@ -1,0 +1,88 @@
+{
+  "id": "teacher-robustness-3h-20261124-14-reference-fit-matched",
+  "scope": "fixed_shortlist_after_role_contrast_lora",
+  "hypothesis": "Role-contrast adaptation may learn to separate supplied and merely referenced products when both are presented unfiltered, without degrading unaffected products or review behavior.",
+  "run_limit_seconds": 860,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-14-reference-fit-matched.json"
+  ],
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+    "steps": 286,
+    "examples": 982,
+    "files": {
+      "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+      "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+      "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "retrieval_policy": "fused_eight",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz",
+    "records": 220,
+    "sha256": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+    "payload_sha256": "8c8d38f7a0dd8bcd0912c858a0c06799857ef82368043cf1692eb539a3cfceb0"
+  },
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-08-reference-incumbent.jsonl",
+    "sha256": "2d752ad1b66d2bfcacf8814ee948ea41b870dcb39e69836fdc69561a1cd0366e"
+  },
+  "baseline_arm": "fitted",
+  "seed": 49917,
+  "target_records": 220,
+  "panel_label": "Reference context development · unfiltered LoRA comparison",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry.json": "f626cd8442067395b34f912f6b74b911c9c2c63409001835f496c7ae1955c52d",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast.json": "e99ed8d45f0c97791072fea172d6df074ed98b4019acfd8e10ba30b419a46a68",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-08-reference-incumbent.jsonl": "2d752ad1b66d2bfcacf8814ee948ea41b870dcb39e69836fdc69561a1cd0366e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286/adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286/training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286/optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T04:59:53.362556+00:00",
+  "status": "completed",
+  "elapsed_seconds": 389.753,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T05:06:23.211530+00:00"
+}

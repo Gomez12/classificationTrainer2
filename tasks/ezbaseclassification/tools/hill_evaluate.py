@@ -65,17 +65,25 @@ def active_adapter(model, name):
 
 
 def balanced_panel(rows, seed, target):
+    if target <= 0:
+        return []
     families = len({row["group"] for row in rows})
     by_source = defaultdict(list)
     for row in rows:
         if "source" in row:
             by_source[row["source"]].append(row)
-    first = [
-        min(items, key=lambda row: (not bool(row["expected"]), sha256(f"{seed}|{row['id']}".encode()).digest()))
-        for _, items in sorted(by_source.items())
-    ][:target]
-    first += diversity_order(rows, min(target, families) - len(first), seed,
-                             excluded={row["group"] for row in first})
+    first = []
+    represented = set()
+    for _, items in sorted(by_source.items()):
+        available = (row for row in items if row["group"] not in represented)
+        candidate = min(available, key=lambda row: (not bool(row["expected"]),
+                                                   sha256(f"{seed}|{row['id']}".encode()).digest()), default=None)
+        if candidate is not None:
+            first.append(candidate)
+            represented.add(candidate["group"])
+            if len(first) == target:
+                return first
+    first += diversity_order(rows, min(target, families) - len(first), seed, excluded=represented)
     if len(first) >= target:
         return first
     sampled = {row["id"] for row in first}
@@ -125,6 +133,16 @@ def main():
     shared_threshold = config.get("shared_score_baseline_threshold")
     challenger_menus = config.get("challenger_menus")
     rank_policy = config.get("rank_margin_policy")
+    evidence_policy = config.get("evidence_policy")
+    if evidence_policy and (evidence_policy != "explicit_reference_only" or not archived or challenger_menus):
+        raise ValueError("Evidence-role comparison requires a cached reference on identical menus")
+    if evidence_policy:
+        reference = read_json(ROOT / config["baseline_report"])
+        if (reference["diagnostics"] != archived or reference["checkpoint"] != config["adapter"]
+                or reference["rank_margin_policy"] != rank_policy
+                or reference["unknown_choice_locales"] != config.get("unknown_choice_locales", [])
+                or config.get("baseline_arm") != "fitted"):
+            raise ValueError("Reusing unchanged evidence requires the same adapter, instructions and decision policy")
     unknown_choice_locales = config.get("unknown_choice_locales", ())
     width = config.get("menu_width", 8)
     if not 1 <= width <= len(OPTION_SYMBOLS):
@@ -179,6 +197,11 @@ def main():
         def comparison_mode():
             return active_adapter(model.model, "comparison")
 
+    changed_evidence = 0
+    reused_unchanged = 0
+    if evidence_policy:
+        from hill_reference_roles import evidence_without_reference
+
     cases = []
     trace = FOLDER / f"{config['id']}.jsonl"
     started = monotonic()
@@ -189,7 +212,14 @@ def main():
         for row, menu, baseline in tasks:
             if monotonic() >= stop:
                 break
-            encoded = model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols,
+            changed = False
+            if evidence_policy:
+                evidence = evidence_without_reference(row["evidence"])
+                changed = evidence != row["evidence"]
+                if changed:
+                    row = {**row, "evidence": evidence}
+                    changed_evidence += 1
+            encoded = None if evidence_policy and not changed else model.encode(conversation(row, menu, instruction, product_type, catalog, symbols=symbols,
                                                 unknown_choice_locales=unknown_choice_locales))
 
             def evaluate(mode):
@@ -206,7 +236,11 @@ def main():
                     row["group"], row["expected"], row["format"]
                 ):
                     raise ValueError("A cached outcome refers to a different article")
-                fitted = evaluate(nullcontext())
+                if evidence_policy and not changed:
+                    fitted = dict(baseline)
+                    reused_unchanged += 1
+                else:
+                    fitted = evaluate(nullcontext())
             elif shared_threshold is not None:
                 fitted = evaluate(nullcontext())
                 baseline = (top_result(row, menu, fitted["scores"], shared_threshold, fitted["seconds"])
@@ -238,6 +272,8 @@ def main():
               "checkpoint": config["adapter"], "device": model.device, "cached_baseline": bool(archived),
               "comparison_adapter": comparison, "shared_score_baseline_threshold": shared_threshold,
               "rank_margin_policy": rank_policy, "menu_width": width, "unknown_choice_locales": unknown_choice_locales,
+              "evidence_policy": evidence_policy, "changed_evidence": changed_evidence,
+              "cached_unchanged": reused_unchanged,
               "frozen_order_range": [first, first + len(cases)],
               "groups": len({row[0]["group"] for row in cases}),
               "group_weighted_exact": {arm: data[1] for arm, data in summaries.items()},
