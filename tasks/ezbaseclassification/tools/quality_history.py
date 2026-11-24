@@ -236,18 +236,26 @@ def catalog_coverage_panel(task, state):
 
 
 def selected_version(state):
-    recipe = state.get("model_selection", {}).get("experimental_recipe") or {}
+    selection = state.get("model_selection", {})
+    recipe = selection.get("experimental_recipe") or {}
     steps = recipe.get("checkpoint", {}).get("steps")
     if steps is None:
         return ""
-    components = [f"LoRA {steps}"]
+    components = [recipe.get("label") or f"LoRA {steps}"]
     if retrieval := recipe.get("retrieval"):
         components.append(retrieval.replace("_", " "))
     if recipe.get("rank_margins"):
         components.append("rank-aware decision rule")
+    evidence = ""
+    if basis := selection.get("selection_basis"):
+        metric = basis["metrics"]
+        evidence = (
+            f"<small>{escape(basis['benchmark'])} · "
+            f"{metric['correct']:,}/{metric['eligible']:,} exact level-4 matches</small>"
+        )
     return (
-        "<aside class='quality-selected'><p><strong>Selected experimental version</strong></p>"
-        f"<small>{escape(' · '.join(components))}</small></aside>"
+        "<aside class='quality-selected'><p><strong>Current Teacher reference</strong></p>"
+        f"<small>{escape(' · '.join(components))}</small>{evidence}</aside>"
     )
 
 
@@ -289,8 +297,8 @@ def render_quality_history(task, state, progress):
     overview = selected_version(state)
     if highlights:
         overview += (
-            "<p>These comparisons use the same supplier products on both sides and provisional reference labels. "
-            "Exact means the level-4 label matched, with abstentions included in the denominator. "
+            "<p>Each comparison uses the same products and reference labels for both versions. "
+            "Exact level-4 match rates include abstentions in the denominator. "
             "Changes in exact rate are shown in percentage points (pp).</p>"
             f"<div class='quality-highlights'>{''.join(highlights)}</div>"
         )

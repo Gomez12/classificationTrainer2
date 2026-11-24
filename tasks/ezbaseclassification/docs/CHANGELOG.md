@@ -2,6 +2,8 @@
 
 ## Task definition 1.1.0
 
+- Selected Breadth LoRA 4223 as the Teacher reference for further training. It matched 598 of 612 eligible protected Golden Synthetic labels versus 590 for LoRA 696, issued seven wrong classifications versus nine, and correctly reviewed all 48 controls. Supplier comparisons guide error analysis. Breadth LoRA 4423 is the resume checkpoint for further expansion and LoRA 696 remains available as the historical comparator.
+
 - Ran the five-hour breadth Teacher session with 12 reviewed LoRA intervals and 4,609 new examples across six supplier formats. The final resume checkpoint covers 4,527 distinct level-4 leaves and 1,626 level-3 families.
 - Audited 1,330 outputs from the evaluated breadth checkpoint. On 660 held-out Golden Synthetic families exact increased from 590 to 598 of 612 eligible cases. On 381 provisional supplier groups exact increased from 118 to 123 and wrong increased from 146 to 158.
 - Recorded the measured breadth checkpoint, the separate resume checkpoint, and matched progress on both supplier panels. Retained the original experimental reference.

@@ -517,9 +517,9 @@
     "experiments/evaluations/teacher-broad-fit-5h-20261124.json"
   ],
   "known_problems": [
-    "Exact scores on supplier data use provisional annotations. The 381-group board contains 38 caption-corroborated rows and 19 rows that name a competing catalog caption.",
-    "The frozen retrieval menus offer the expected category for 242 of 381 broad supplier groups. The wider adapter produced additional correct and wrong answers on the provisional evidence.",
-    "The 4,223-update breadth checkpoint is evaluated. Quality of the later resume checkpoint is pending. The existing experimental reference remains the leading deployment baseline.",
+    "The broad supplier diagnostic contains 38 caption-corroborated records and 19 records with a competing catalog caption. These groups have different levels of reference support.",
+    "The frozen retrieval menus offer the reference category for 242 of 381 broad supplier groups, limiting what the model can select.",
+    "The 4,423-update resume checkpoint has 151 additional training leaves. Its quality comparison against the 4,223-update reference is pending.",
     "The newer publisher catalog moves one protected leaf. Adoption needs a versioned migration and compatibility review.",
     "Training banks, prediction traces and model checkpoints use the local artifact store. Descriptors and content hashes are in Git.",
     "Candidate availability still constrains the difficult supplier panel. The localized stress panel exposes gaps in English and unknown-language inputs.",
@@ -529,9 +529,9 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Resume the final breadth checkpoint with the registered training-only bank and exact evidence exclusions. Continue across unused leaves and compare against the validated 4,223-update checkpoint.",
-    "Investigate missing exact candidates on difficult supplier groups and improve the corroboration of conflicting annotations.",
-    "Use the fixed model-quality panels and output-contract audit for promotion decisions."
+    "Resume breadth training from the 4,423-update checkpoint with the registered training bank and protected-family exclusions. Prioritize previously unseen level-4 categories.",
+    "Compare broader checkpoints against Breadth LoRA 4223 on matched protected Golden Synthetic families. Use supplier diagnostics to prioritize coverage gaps and inspect errors.",
+    "Measure retrieval coverage where the reference category is absent from supplier shortlists. Apply the task release gates for deployment decisions."
   ],
   "sessions": [
     {
@@ -683,30 +683,30 @@
   },
   "model_selection": {
     "reference_checkpoint": {
-      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
-      "steps": 696,
-      "examples": 696,
+      "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223",
+      "steps": 4223,
+      "examples": 5105,
       "files": {
-        "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
-        "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
-        "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+        "adapter_model.safetensors": "fca87e5509b417665ce76dd2b2d661d7274b4e2f43779ccd7e84e8cb409319d0",
+        "training.json": "ce526bcec3f68ca31210307557f4097b8af2eead9fd2078c601dbfac5c668079",
+        "optimizer.pt": "424913d653841b2e40547ce7b7dd133e58a69120fd68294e22623e7679bb48a6",
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
       }
     },
-    "reference_margin": 1.0,
-    "prospective_margin": 2.5,
-    "selection_status": "experimental_native_provisional_validation_complete",
-    "evidence": "experiments/runs/teacher-expanded-fit-20261123-10-threshold-diagnostic.json",
+    "reference_margin": 1,
+    "selection_status": "experimental_reference_selected_on_protected_golden_synthetic",
+    "evidence": "experiments/evaluations/teacher-broad-fit-5h-20261124.json",
     "experimental_recipe": {
+      "label": "Breadth LoRA 4223",
       "checkpoint": {
-        "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
-        "steps": 696,
-        "examples": 696,
+        "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223",
+        "steps": 4223,
+        "examples": 5105,
         "files": {
-          "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
-          "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
-          "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+          "adapter_model.safetensors": "fca87e5509b417665ce76dd2b2d661d7274b4e2f43779ccd7e84e8cb409319d0",
+          "training.json": "ce526bcec3f68ca31210307557f4097b8af2eead9fd2078c601dbfac5c668079",
+          "optimizer.pt": "424913d653841b2e40547ce7b7dd133e58a69120fd68294e22623e7679bb48a6",
           "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
           "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
         }
@@ -716,13 +716,15 @@
         "first": 0.75,
         "later": 3.5
       },
-      "catalog_option_aliases_for_unknown_language": [],
+      "catalog_option_aliases_for_unknown_language": [
+        "nl-NL"
+      ],
       "decision_status": "experimental",
-      "native_comparison": "experiments/runs/teacher-native-recall-4h-20261123-24-stack-confirmation-native.json",
-      "audit": "experiments/runs/teacher-native-recall-4h-20261123-31-final-catalog-audit.json"
+      "native_comparison": "experiments/runs/teacher-broad-fit-5h-20261124-21-confirm-broad-supplier.json",
+      "audit": "experiments/runs/teacher-broad-fit-5h-20261124-25-audit-final-output.json"
     },
     "breadth_challenger": {
-      "status": "evaluated_experimental",
+      "status": "selected_experimental_reference",
       "checkpoint": {
         "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-20-fit-final-breadth-step-4223",
         "steps": 4223,
@@ -854,6 +856,49 @@
       "train_positive_leaves": 4527,
       "train_level_3_families": 1626,
       "dataset": "datasets/syntheticdata/catalog-breadth-training-bank-native-v2.manifest.json"
+    },
+    "previous_reference": {
+      "experimental_recipe": {
+        "checkpoint": {
+          "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+          "steps": 696,
+          "examples": 696,
+          "files": {
+            "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+            "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+            "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "retrieval": "fused_eight",
+        "rank_margins": {
+          "first": 0.75,
+          "later": 3.5
+        },
+        "catalog_option_aliases_for_unknown_language": [],
+        "decision_status": "experimental",
+        "native_comparison": "experiments/runs/teacher-native-recall-4h-20261123-24-stack-confirmation-native.json",
+        "audit": "experiments/runs/teacher-native-recall-4h-20261123-31-final-catalog-audit.json"
+      },
+      "selection_status": "experimental_native_provisional_validation_complete",
+      "evidence": "experiments/runs/teacher-expanded-fit-20261123-10-threshold-diagnostic.json",
+      "reference_margin": 1.0,
+      "prospective_margin": 2.5
+    },
+    "selection_basis": {
+      "benchmark": "Protected Golden Synthetic",
+      "metrics": {
+        "records": 660,
+        "eligible": 612,
+        "correct": 598,
+        "wrong": 7,
+        "issued": 605,
+        "controls": 48,
+        "reviewed": 48,
+        "eligible_candidate": 612
+      },
+      "reason": "Use the strongest available protected catalog-grounded references for checkpoint selection. Supplier annotation comparisons guide error analysis and breadth priorities."
     }
   }
 }
