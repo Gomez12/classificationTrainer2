@@ -1,0 +1,42 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-01-stage-training-bank",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Draw a reproducible bank covering all admissible exact categories, with distinct supplier language and format views and protected groups excluded.",
+  "run_limit_seconds": 360,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_training_breadth.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-01-stage-training-bank.json"
+  ],
+  "source_manifest": "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json",
+  "seed": 71531,
+  "views_per_leaf": 4,
+  "inputs": {
+    "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_training_breadth.py": "439380872bce126a57f70e749342e545f5fb6cf87e4264b87bff108f5a5a3f3e",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc"
+  },
+  "session_id": "teacher-broad-fit-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T10:28:36.928937+00:00",
+  "status": "completed",
+  "elapsed_seconds": 8.071,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T15:27:33.695114+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T10:28:45.031459+00:00"
+}

@@ -1,8 +1,10 @@
 """Operate one reviewed experiment at a time for the EZ-base classification task."""
 
 from datetime import datetime, timedelta, timezone
+import gzip
 from html import escape
 from itertools import islice
+import json
 import os
 from pathlib import Path
 import platform
@@ -134,7 +136,15 @@ def render_session(progress, *, dashboard_only=False):
             except (KeyError, OSError, ValueError) as error:
                 print(f"Dashboard quality history could not be rendered: {error}", file=sys.stderr)
                 history = "<p>The archived model comparisons could not be loaded.</p>"
-            view = ([("Model progress", history)] if history else []) + [("Session report", link), *sections]
+            active = progress["status"] not in {"completed", "stopped", "paused"}
+            live = [item for item in sections if active and item[0] in {"Session", "Model training"}]
+            details = "".join(
+                f"<details><summary>{escape(heading)}</summary><div class='dashboard-section'>{content}</div></details>"
+                for heading, content in sections if (heading, content) not in live
+            )
+            view = ([("Model progress", history)] if history else []) + live + [
+                ("Session details", f"<div class='dashboard-details'>{link}{details}</div>"),
+            ]
         draft = path.with_suffix(".tmp")
         render(draft, "EZ-base classification", progress["phase"], view)
         if progress["status"] not in {"completed", "stopped", "paused"}:
@@ -158,7 +168,40 @@ def update_current(**values):
     save(progress)
 
 
-def start(budget=1800, refresh=None, *, authorized_budget_seconds=None):
+def catalog_refresh(refresh, source, state, retain_pinned):
+    refreshed = read_json(refresh) if refresh is not None else source
+    if (refreshed["version"], refreshed["snapshot_sha256"]) == (source["version"], source["snapshot_sha256"]):
+        return refreshed
+    if not retain_pinned:
+        raise ValueError("A new catalog revision needs review before selecting the session snapshot")
+    snapshot_name = f"{refreshed['version']}.json.gz"
+    if refreshed["snapshot"] != snapshot_name:
+        raise ValueError("The refreshed catalog manifest names an unexpected snapshot")
+    candidate = refresh.parent / snapshot_name
+    if digest(candidate) != refreshed["snapshot_sha256"]:
+        raise ValueError("The refreshed catalog snapshot changed")
+    with gzip.open(CATALOG, "rt", encoding="utf-8") as current, gzip.open(candidate, "rt", encoding="utf-8") as new:
+        pinned, latest = json.load(current), json.load(new)
+    if latest["languages"] != pinned["languages"] or latest["system"] != pinned["system"]:
+        raise ValueError("The refreshed catalog changed language or system contracts")
+    old, new = pinned["nodes"], latest["nodes"]
+    added, removed = new.keys() - old.keys(), old.keys() - new.keys()
+    renamed = {key for key in old.keys() & new.keys() if old[key] != new[key]}
+    affected = {"/".join(path.split("/")[:3]) for path in added | removed | renamed}
+    exclusions = read_json(TASK / state["datasets"]["million_training_exclusions"])
+    dataset = read_json(TASK / state["datasets"]["catalog_expanded_training"])
+    if not affected <= set(exclusions["family_ids"]) or affected & set(dataset["family_ids"]):
+        raise ValueError("Catalog changes overlap the admissible training curriculum")
+    return {**refreshed, "comparison": {
+        "retained_experimental_version": source["version"], "added_paths": sorted(added),
+        "removed_paths": sorted(removed), "changed_descriptions": sorted(renamed),
+        "protected_affected_families": sorted(affected),
+        "refresh_manifest": str(refresh.resolve().relative_to(ROOT)), "refresh_manifest_sha256": digest(refresh),
+        "comparison_scope": "The existing catalog remains pinned for reproducible experiments.",
+    }}
+
+
+def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False):
     if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
         raise ValueError("A session beyond three hours requires the matching user-authorized budget")
     if PROGRESS.exists():
@@ -176,9 +219,7 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None):
     for locale, code in {"nl-NL": "NL", "de": "DE", "en": "EN", "fr": "FR"}.items():
         if digest(TASK / "references/raw" / f"{code}.xlsx") != source["sources"][locale]["sha256"]:
             raise ValueError("An official source workbook changed after normalization")
-    refreshed = read_json(refresh) if refresh is not None else source
-    if refreshed["version"] != source["version"] or refreshed["snapshot_sha256"] != source["snapshot_sha256"]:
-        raise ValueError("A new catalog revision needs review before selecting the session snapshot")
+    refreshed = catalog_refresh(refresh, source, state, retain_pinned_catalog)
 
     sys.path.insert(0, str(RELEASE))
     from runtime.supplier_input import iter_file_products
@@ -315,8 +356,10 @@ if __name__ == "__main__":
         parser.add_argument("budget", nargs="?", type=int, default=1800)
         parser.add_argument("refresh", nargs="?", type=Path)
         parser.add_argument("--authorized-budget-seconds", type=int)
+        parser.add_argument("--retain-pinned-catalog", action="store_true")
         options = parser.parse_args(sys.argv[2:])
-        start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds)
+        start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds,
+              retain_pinned_catalog=options.retain_pinned_catalog)
     elif action == "dashboard":
         state = read_json(STATE)
         active = state.get("active_session")

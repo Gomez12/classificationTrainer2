@@ -1,0 +1,88 @@
+{
+  "id": "teacher-broad-fit-5h-20261124-02-fit-unseen-families",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Continue from LoRA 696 at a lower learning rate, exposing it to unseen catalog families and new exact labels across supplier shapes while matching the source review rate.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-broad-fit-5h-20261124-02-fit-unseen-families.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz",
+    "records": 16254,
+    "sha256": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    "payload_sha256": "b642e6f06f9db3ec21d9a8a19a03f103f3103e6a3f32a2e514a5cdae0ff1e74f"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 71531,
+  "target_examples": 640,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 2.5e-05,
+  "checkpoint_every": 80,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.05,
+  "missing_option_fraction": 0,
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "3b327bff127e1fc3d207114d6e2ea85842ac00422e8fdf81864f366d20f3de68",
+    "tools/hill_training_schedule.py": "5fdcbeed9f5a1ef5c1d80778d3ac72aa0653988e8b8abce733796ec141b60de5",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  },
+  "session_id": "teacher-broad-fit-5h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "started_at": "2026-11-24T10:30:26.036741+00:00",
+  "status": "completed",
+  "elapsed_seconds": 852.207,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T15:27:33.695114+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T10:44:38.277371+00:00"
+}

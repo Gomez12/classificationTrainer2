@@ -19,7 +19,11 @@
           "fitted": "LoRA 696"
         }
       }
-    ]
+    ],
+    "input": "synthetic",
+    "compare_to": {
+      "LoRA 696": "LoRA 216"
+    }
   },
   {
     "title": "Protected Golden Synthetic confirmation",
@@ -33,7 +37,8 @@
           "fitted": "LoRA 696"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   },
   {
     "title": "Real DirtyInput",
@@ -79,7 +84,14 @@
           "fitted": "Expanded LoRA 699"
         }
       }
-    ]
+    ],
+    "input": "dirty",
+    "compare_to": {
+      "Expanded LoRA 103": "LoRA 696",
+      "Expanded LoRA 579": "LoRA 696",
+      "Expanded LoRA 1070": "LoRA 696",
+      "Expanded LoRA 699": "LoRA 696"
+    }
   },
   {
     "title": "Earlier Golden Synthetic pilot",
@@ -94,7 +106,8 @@
           "fitted": "LoRA 33"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   },
   {
     "title": "Additional DirtyInput families",
@@ -115,7 +128,8 @@
           "incumbent_adjusted": "LoRA 696 · margin 2.5"
         }
       }
-    ]
+    ],
+    "input": "dirty"
   },
   {
     "title": "Source-grounded Golden Synthetic",
@@ -136,7 +150,8 @@
           "incumbent_adjusted": "LoRA 696 · margin 2.5"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   },
   {
     "title": "Prospective DirtyInput families",
@@ -183,7 +198,15 @@
           "targeted_310": "Targeted LoRA 310 · ranked margin"
         }
       }
-    ]
+    ],
+    "input": "dirty",
+    "compare_to": {
+      "Warm LoRA 354 · fused eight": "LoRA 696 · fused eight",
+      "Targeted LoRA 310 · fused eight": "LoRA 696 · fused eight",
+      "LoRA 696 · ranked margin": "LoRA 696 · fused eight",
+      "Warm LoRA 354 · ranked margin": "LoRA 696 · ranked margin",
+      "Targeted LoRA 310 · ranked margin": "LoRA 696 · ranked margin"
+    }
   },
   {
     "title": "Eight versus twelve option training",
@@ -205,7 +228,11 @@
           "fitted": "Warm LoRA 249 · fused twelve"
         }
       }
-    ]
+    ],
+    "input": "dirty",
+    "compare_to": {
+      "Warm LoRA 249 · fused twelve": "LoRA 696 · fused twelve"
+    }
   },
   {
     "title": "New caption-anchored DirtyInput",
@@ -227,7 +254,8 @@
           "fitted": "LoRA 696 · fused eight"
         }
       }
-    ]
+    ],
+    "input": "dirty"
   },
   {
     "title": "Prospective complete candidate stack",
@@ -255,6 +283,29 @@
         "versions": {
           "fitted": "Role-trained LoRA 286"
         }
+      },
+      {
+        "id": "teacher-broad-fit-5h-20261124-03-evaluate-first-breadth",
+        "panel": "Prospective DirtyInput · expanded training evaluation",
+        "versions": {
+          "fitted": "Breadth LoRA 400"
+        }
+      }
+    ],
+    "input": "dirty",
+    "compare_to": {
+      "Role-trained LoRA 286": "LoRA 696 · fused eight, ranked margin",
+      "Breadth LoRA 400": "LoRA 696 · fused eight, ranked margin"
+    },
+    "reference": "LoRA 696 · original eight",
+    "highlights": [
+      {
+        "version": "LoRA 696 · fused eight, ranked margin",
+        "title": "Search and decision update"
+      },
+      {
+        "version": "Role-trained LoRA 286",
+        "title": "Role-focused retraining"
       }
     ]
   },
@@ -278,7 +329,8 @@
           "fitted": "LoRA 696 · fused eight"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   },
   {
     "title": "Dutch, English and German stress",
@@ -300,7 +352,8 @@
           "fitted": "LoRA 696 · fused eight, ranked margin"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   },
   {
     "title": "Reference-only context · development",
@@ -322,7 +375,8 @@
         }
       }
     ],
-    "diagnostic": true
+    "diagnostic": true,
+    "input": "synthetic"
   },
   {
     "title": "Reference-only context · frozen confirmation",
@@ -337,7 +391,8 @@
         }
       }
     ],
-    "diagnostic": true
+    "diagnostic": true,
+    "input": "synthetic"
   },
   {
     "title": "Newly measured supplier groups",
@@ -350,6 +405,13 @@
           "uniform": "LoRA 696 · uniform margin 1.0",
           "ranked": "LoRA 696 · rank-aware margin"
         }
+      }
+    ],
+    "input": "dirty",
+    "highlights": [
+      {
+        "version": "LoRA 696 · rank-aware margin",
+        "title": "Stricter decision rule"
       }
     ]
   },
@@ -366,6 +428,7 @@
           "ranked": "LoRA 696 · rank-aware margin"
         }
       }
-    ]
+    ],
+    "input": "synthetic"
   }
 ]

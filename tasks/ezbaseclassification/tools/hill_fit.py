@@ -15,6 +15,7 @@ from breadth_retrieval import WeightedIndex, normalized_rows, query_weights
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from hill_evaluate import verify_checkpoint
 from hill_model import OPTION_SYMBOLS, assert_inputs, bounded_stop, conversation, load_components, option_token_ids
+from hill_training_schedule import actual_breadth, breadth_order
 from teacher import FOLDER, PROGRESS, update_current
 
 
@@ -196,11 +197,16 @@ def main():
     excluded = {row["group"] for row in prior.get("events", [])}
     if initializer and excluded & blocked:
         raise ValueError("The initialized adapter has seen protected evaluation families")
-    schedule, pool = training_order(normalized_rows(source), config["seed"], excluded, blocked,
-                                    config["target_examples"])
+    breadth = config.get("training_order") == "catalog_breadth"
+    source_rows = normalized_rows(source)
+    if breadth:
+        schedule, pool = breadth_order(source_rows, config["seed"], prior.get("events", []), blocked,
+                                       config["target_examples"], config["review_fraction"], config.get("native_fraction"))
+    else:
+        schedule, pool = training_order(source_rows, config["seed"], excluded, blocked, config["target_examples"])
     if pool["pool_rows"] != source["records"] or not schedule:
         raise ValueError("The registered full curriculum could not supply the bounded schedule")
-    update_current(phase=f"Selected {len(schedule)} distinct training families from {pool['pool_rows']:,} examples",
+    update_current(phase=f"Selected {len(schedule)} training examples from {pool['pool_rows']:,} eligible examples",
                    training=pool)
 
     catalog, product_type, model = load_components(progress)
@@ -281,7 +287,8 @@ def main():
             targets.append(letters.index(target))
             records.append({key: row[key] for key in ("id", "group", "expected", "format", "fixture_language")}
                            | {"answer": target, "options": menu, "tokens": encoded[-1]["input_ids"].size(1),
-                              "training_variant": row.get("training_variant", "source-shaped")})
+                              "training_variant": row.get("training_variant", "source-shaped"),
+                              "source": row.get("source", "Earlier source-shaped curriculum")})
             if withheld:
                 records[-1]["training_variant"] = "missing expected option"
         optimizer.zero_grad(set_to_none=True)
@@ -302,16 +309,18 @@ def main():
         checkpoint = save_checkpoint() if len(losses) % config["checkpoint_every"] == 0 else None
         if checkpoint or monotonic() - last_report >= 20:
             last_report = monotonic()
-            update_current(phase=f"Fitted {len(events)} distinct product families in {len(losses)} optimizer updates",
+            coverage = actual_breadth(original_events, events) if breadth else {}
+            update_current(phase=f"Fitted {len(events)} products in {len(losses)} optimizer updates",
                            training={**pool, "completed_updates": offset + len(losses),
-                                     "examples_this_run": len(events), "latest_loss": losses[-1]},
+                                     "examples_this_run": len(events), "latest_loss": losses[-1], **coverage},
                            checkpoints=checkpoints, device=model.device)
     if not events:
         raise TimeoutError("The fit did not finish an optimizer update")
     final_step = str(offset + len(losses))
     checkpoint = checkpoints.get(final_step) or save_checkpoint()
     total = monotonic() - started
-    receipt = {"training": {**pool, "examples_this_run": len(events), "examples_total": len(events) + len(original_events),
+    coverage = actual_breadth(original_events, events) if breadth else {}
+    receipt = {"training": {**pool, **coverage, "examples_this_run": len(events), "examples_total": len(events) + len(original_events),
                "completed_updates": int(final_step), "updates_this_run": len(losses),
                "initialized_from_steps": inherited_steps,
                "trainable_parameters": sum(parameter.numel() for parameter in parameters),
