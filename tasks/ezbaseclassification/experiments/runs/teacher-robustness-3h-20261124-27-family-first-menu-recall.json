@@ -1,0 +1,87 @@
+{
+  "id": "teacher-robustness-3h-20261124-27-family-first-menu-recall",
+  "scope": "independent_catalog_level_three_family_recall",
+  "hypothesis": "An explicitly indexed level-three parent view can recover missing families and their most supported leaves while protecting six or seven original choices.",
+  "run_limit_seconds": 620,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_family_menus.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-27-family-first-menu-recall.json"
+  ],
+  "cohorts": {
+    "archived_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+        "records": 1196,
+        "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+        "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz",
+        "records": 1196,
+        "sha256": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+        "payload_sha256": "067eb4f604eb1333593a6530c07b1ebbec1b5425cbdf015da228835d09a9d3ee"
+      }
+    },
+    "caption_anchored_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      }
+    },
+    "broad_synthetic_holdout": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+        "records": 660,
+        "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+        "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-menus.jsonl.gz",
+        "records": 660,
+        "sha256": "11c387bef094352a7e259e4e65d65b339fc26918df1d77f8d099fa02e9cc248c",
+        "payload_sha256": "6abeb259b53af96bafc3110979f7b44687127c8e901a2cdc279960571593a3d4"
+      }
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-menus.jsonl.gz": "11c387bef094352a7e259e4e65d65b339fc26918df1d77f8d099fa02e9cc248c",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_family_menus.py": "13ae0423cc16496eb44ae7d4d1c1a5ea280c1bf2bcf10f9e8cf55f85577d5c63",
+    "tools/retrieval_scale_trial.py": "921afb5af823a17ce2ceb133b8019b356b42f8706ac03736c59e76c63d339be5",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T06:28:02.323159+00:00",
+  "status": "completed",
+  "elapsed_seconds": 8.987,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T06:28:11.343004+00:00"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "teacher-robustness-3h-20261124-34-joined-outcomes-audit",
+  "scope": "complete_synthetic_and_native_joined_results_audit",
+  "hypothesis": "Validate coverage, exact and wrong outcomes by provenance, and verify that each preserved decision produces a valid catalog payload and schema-valid result.",
+  "run_limit_seconds": 630,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_session_outcomes.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-34-joined-outcomes-audit.json"
+  ],
+  "panels": {
+    "New DirtyInput · provisional references": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-32-new-native-baseline.jsonl",
+          "sha256": "d978c75e0cd364fa837b0e347a62f73889117b340ab8c57a45c2ecdfbdf4a9e8",
+          "arm": "fitted",
+          "records": 215
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-33-new-native-completion.jsonl",
+          "sha256": "6b5d12314a7e15a4110323daa5bd45214a4a5f6ae586a06887c82217cbc233bd",
+          "arm": "fitted",
+          "records": 166
+        }
+      ]
+    },
+    "Broad Golden Synthetic · 660 independent families": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+        "records": 660,
+        "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+        "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-25-broad-fit-matched.jsonl",
+          "sha256": "8e24efcaaa5b9f951a033d6c21d1d304efb003c0f637badb3bb114abfd1e813c",
+          "arm": "base",
+          "records": 180
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.jsonl",
+          "sha256": "7995fa4efde2a6428897344e6cf6157a93563403f538ec233c7e4792c889e8a7",
+          "arm": "fitted",
+          "records": 240
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-30-broad-incumbent-completion.jsonl",
+          "sha256": "2d2e9d791d246159720f3b1964683f07c82efa35ff383e0514bb4f7305a04ff6",
+          "arm": "fitted",
+          "records": 240
+        }
+      ]
+    }
+  },
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "model_identifier": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871+lora696",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-25-broad-fit-matched.jsonl": "8e24efcaaa5b9f951a033d6c21d1d304efb003c0f637badb3bb114abfd1e813c",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.jsonl": "7995fa4efde2a6428897344e6cf6157a93563403f538ec233c7e4792c889e8a7",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-30-broad-incumbent-completion.jsonl": "2d2e9d791d246159720f3b1964683f07c82efa35ff383e0514bb4f7305a04ff6",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-32-new-native-baseline.jsonl": "d978c75e0cd364fa837b0e347a62f73889117b340ab8c57a45c2ecdfbdf4a9e8",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-33-new-native-completion.jsonl": "6b5d12314a7e15a4110323daa5bd45214a4a5f6ae586a06887c82217cbc233bd",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/runtime/classifier.py": "09b3086ff257a03d1f4f0decfc6066a01b7cb59ec38488d3f137f915570832dc",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_session_outcomes.py": "0c41cdfe7ce73a814a397f69ae22951333200b75259fa49c557ae3f8b0e17d63",
+    "tools/hill_final_catalog_audit.py": "652984e65862a760a4a166619eef8a464ac4243eb96c47c9ab5a9c1943fc4530",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T07:04:33.617263+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.723,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T07:04:34.377359+00:00"
+}

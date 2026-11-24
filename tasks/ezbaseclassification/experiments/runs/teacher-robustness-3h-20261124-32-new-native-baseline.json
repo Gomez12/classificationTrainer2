@@ -1,0 +1,86 @@
+{
+  "id": "teacher-robustness-3h-20261124-32-new-native-baseline",
+  "scope": "unmeasured_real_supplier_groups_matched_replay",
+  "hypothesis": "Measure the chosen adapter on newly scored supplier groups before reporting native results by strength of the provisional reference.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-32-new-native-baseline.json"
+  ],
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+    "steps": 696,
+    "examples": 696,
+    "files": {
+      "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+      "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+      "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "threshold": 1,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "retrieval_policy": "fused_eight",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+    "records": 381,
+    "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+    "records": 381,
+    "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+  },
+  "seed": 33027,
+  "target_records": 381,
+  "start_at": 0,
+  "comparison_limit": 215,
+  "shared_score_baseline_threshold": 1,
+  "panel_label": "Newly scored DirtyInput · candidate and uniform margins",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board.json": "e65bb925b1a4104109c462f5529463dabec33e308fa27987e431a2babbba36e6",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T06:46:49.098737+00:00",
+  "status": "completed",
+  "elapsed_seconds": 553.643,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T06:56:02.839282+00:00"
+}

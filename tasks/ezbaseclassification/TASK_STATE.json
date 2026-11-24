@@ -88,7 +88,42 @@
     "experiments/runs/teacher-native-recall-4h-20261123-28-unknown-language-options.json",
     "experiments/runs/teacher-native-recall-4h-20261123-29-native-unknown-options.json",
     "experiments/runs/teacher-native-recall-4h-20261123-30-hard-native-unknown.json",
-    "experiments/runs/teacher-native-recall-4h-20261123-31-final-catalog-audit.json"
+    "experiments/runs/teacher-native-recall-4h-20261123-31-final-catalog-audit.json",
+    "experiments/runs/teacher-robustness-3h-20261124-01-freeze-rating-panel.json",
+    "experiments/runs/teacher-robustness-3h-20261124-02-score-rating-panel.json",
+    "experiments/runs/teacher-robustness-3h-20261124-03-score-rating-panel-retry.json",
+    "experiments/runs/teacher-robustness-3h-20261124-04-rating-constraint-replay.json",
+    "experiments/runs/teacher-robustness-3h-20261124-05-native-rating-notations.json",
+    "experiments/runs/teacher-robustness-3h-20261124-06-freeze-reference-context.json",
+    "experiments/runs/teacher-robustness-3h-20261124-07-freeze-reference-retry.json",
+    "experiments/runs/teacher-robustness-3h-20261124-08-reference-incumbent.json",
+    "experiments/runs/teacher-robustness-3h-20261124-09-reference-evidence-only.json",
+    "experiments/runs/teacher-robustness-3h-20261124-10-reference-evidence-retry.json",
+    "experiments/runs/teacher-robustness-3h-20261124-11-stage-reference-curriculum.json",
+    "experiments/runs/teacher-robustness-3h-20261124-12-stage-reference-retry.json",
+    "experiments/runs/teacher-robustness-3h-20261124-13-fit-reference-contrast.json",
+    "experiments/runs/teacher-robustness-3h-20261124-14-reference-fit-matched.json",
+    "experiments/runs/teacher-robustness-3h-20261124-15-reference-confirmation-incumbent.json",
+    "experiments/runs/teacher-robustness-3h-20261124-16-reference-confirmation-filtered.json",
+    "experiments/runs/teacher-robustness-3h-20261124-17-native-role-inventory.json",
+    "experiments/runs/teacher-robustness-3h-20261124-18-native-host-context-menus.json",
+    "experiments/runs/teacher-robustness-3h-20261124-19-native-standard-menus.json",
+    "experiments/runs/teacher-robustness-3h-20261124-20-native-option-order.json",
+    "experiments/runs/teacher-robustness-3h-20261124-21-selective-order-replay.json",
+    "experiments/runs/teacher-robustness-3h-20261124-22-compact-prompt-matched.json",
+    "experiments/runs/teacher-robustness-3h-20261124-23-guarded-prefix-parity.json",
+    "experiments/runs/teacher-robustness-3h-20261124-24-broad-family-freeze.json",
+    "experiments/runs/teacher-robustness-3h-20261124-25-broad-fit-matched.json",
+    "experiments/runs/teacher-robustness-3h-20261124-26-native-role-adapter-confirmation.json",
+    "experiments/runs/teacher-robustness-3h-20261124-27-family-first-menu-recall.json",
+    "experiments/runs/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.json",
+    "experiments/runs/teacher-robustness-3h-20261124-29-corroborated-title-replay.json",
+    "experiments/runs/teacher-robustness-3h-20261124-30-broad-incumbent-completion.json",
+    "experiments/runs/teacher-robustness-3h-20261124-31-freeze-new-native-board.json",
+    "experiments/runs/teacher-robustness-3h-20261124-32-new-native-baseline.json",
+    "experiments/runs/teacher-robustness-3h-20261124-33-new-native-completion.json",
+    "experiments/runs/teacher-robustness-3h-20261124-34-joined-outcomes-audit.json",
+    "experiments/runs/teacher-robustness-3h-20261124-35-native-prefix-confirmation.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -108,7 +143,13 @@
     "qualified_native_589": "datasets/checkdata/dirtyinput-caption-anchors-589-v1.manifest.json",
     "protected_fused_confirmation_287": "datasets/checkdata/goldensynthetic/fused-retrieval-confirmation-287-v1.manifest.json",
     "localized_choice_stress_174": "datasets/checkdata/goldensynthetic/localized-choice-stress-174-v1.manifest.json",
-    "difficult_warm_training_520": "datasets/syntheticdata/verified-difficult-families-520-v1.manifest.json"
+    "difficult_warm_training_520": "datasets/syntheticdata/verified-difficult-families-520-v1.manifest.json",
+    "skg_technical_contrast": "datasets/checkdata/goldensynthetic/skg-variant-contrast-v1.manifest.json",
+    "reference_context_contrast": "datasets/checkdata/goldensynthetic/reference-context-contrast-v1.manifest.json",
+    "reference_role_curriculum": "datasets/syntheticdata/reference-role-curriculum-v1.manifest.json",
+    "native_role_coverage": "datasets/checkdata/native-role-coverage-300085-v1.manifest.json",
+    "broad_family_holdout_660": "datasets/checkdata/goldensynthetic/broad-family-holdout-660-v1.manifest.json",
+    "native_unmeasured_381": "datasets/checkdata/native-unmeasured-references-381-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -229,6 +270,66 @@
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
       }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0064",
+      "steps": 64,
+      "examples": 760,
+      "files": {
+        "adapter_model.safetensors": "6a4af870192233a8a8faaf9f9053c3f2b83896714d5519cac2ec6f261bcbff44",
+        "training.json": "e3abfe42199b0fdc1c523ea603ce8f73db66b572be186ba121514cf92e761e58",
+        "optimizer.pt": "cc61015b8e293d6decb41b38bc4dabb685a01670c0bdf5a5d6b7ed22ae1d2c00",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0128",
+      "steps": 128,
+      "examples": 824,
+      "files": {
+        "adapter_model.safetensors": "a2c80373f2dafdc88f06440ea1719a5d0b83d6b62a3ec89dc33855a8a9ef26b2",
+        "training.json": "498597e8b220914b4e7fd6b4136c257a156e5d6ef6abff12459a10faf4d0ae92",
+        "optimizer.pt": "ea7e2a9006ef4292396ad316a80ce2cc6b7170b822db7e18b8aafff5946a520c",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0192",
+      "steps": 192,
+      "examples": 888,
+      "files": {
+        "adapter_model.safetensors": "1bc2a79c6f71403da9b1e921f1a61e1e89bf3751e070cae9af938343f8663a2e",
+        "training.json": "e41c85d9069fec11f5dee60c4d35d420be29e4a5bbbd0c5baea0c1bbb5c78caf",
+        "optimizer.pt": "62477e63b96f228b26b41d8c37ec5b57795b7016615e538c82f8d472e5d1195c",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0256",
+      "steps": 256,
+      "examples": 952,
+      "files": {
+        "adapter_model.safetensors": "dc48bb0f33e08b718d5b87f0a1afdf36bb188e47f6ee97fac84c0e648d4b9d2a",
+        "training.json": "2b4a381c5ab00f60305d01f9fd1e79bdbbd6e4abd4d7ab823184218ce36c7c68",
+        "optimizer.pt": "0290bf6b599b6d3c994ca3a61c1d3835d6488e372464e5204e8d60fdf934f2e5",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+      "steps": 286,
+      "examples": 982,
+      "files": {
+        "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+        "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+        "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
     }
   ],
   "evaluations": [
@@ -238,7 +339,8 @@
     "experiments/evaluations/teacher-million-20261123.json",
     "experiments/evaluations/teacher-all-categories-20261123.json",
     "experiments/evaluations/teacher-expanded-fit-20261123.json",
-    "experiments/evaluations/teacher-native-recall-4h-20261123.json"
+    "experiments/evaluations/teacher-native-recall-4h-20261123.json",
+    "experiments/evaluations/teacher-robustness-3h-20261124.json"
   ],
   "known_problems": [
     "Native labels are provisional. Caption-anchored confirmation selects products with recognizable official wording.",
@@ -246,13 +348,17 @@
     "The selected recipe remains experimental. A release requires an independent integration and output-contract gate.",
     "Full-catalog fixtures use official hierarchy cues. Independent family-held-out measurements require an exposure check for the selected checkpoint.",
     "Technical punctuation affects official labels. Model performance on the word-only collision groups remains unmeasured.",
-    "Workbook choices remain weaker than other formats, and the two largest archives have pending complete paired reader verification."
+    "Workbook choices remain weaker than other formats, and the two largest archives have pending complete paired reader verification.",
+    "The real supplier benchmark uses provisional labels. Only 38 references on the new 381-group board have an independent caption match, and 19 carry a different catalog caption.",
+    "The exact supplied-item reference gate activated on the synthetic challenge and did not activate across the sampled 300,085 native groups.",
+    "All recorded model, panel, and output artifacts reside in the local versioned artifact structure. The artifact hashes and paths are tracked in Git. Large binaries and confidential records use local retrieval."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Confirm the fused eight and rank-aware rule on verified raw products with little literal catalog wording and broader locale coverage.",
-    "Compare qualitative role and variant errors on native cases with omitted or indistinguishable choices before expanding the menu.",
-    "Retain the warm and twelve-option checkpoints for future controlled comparisons."
+    "Expand native label corroboration across groups whose documented product and supplier references disagree. Keep the existing real scopes comparable and continue on protected synthetic data.",
+    "Investigate broad candidate recovery beyond textual caption matches. Use group-weighted recall and paired model outcomes.",
+    "Use the retained incumbent as the calibration reference and preserve the objective coverage and error trade-offs for different input evidence grades.",
+    "Carry the guarded exact-prefix experiment forward only within its verified backend and decision policy."
   ],
   "sessions": [
     {
@@ -317,6 +423,15 @@
       "report": "deliverables/CurrentState/session-teacher-native-recall-4h-20261123.html",
       "experimental_seconds": 11855.866,
       "status": "completed"
+    },
+    {
+      "id": "teacher-robustness-3h-20261124",
+      "started_at": "2026-11-24T04:16:58.145328+00:00",
+      "finished_at": "2026-11-24T07:14:14.925737+00:00",
+      "evaluation": "experiments/evaluations/teacher-robustness-3h-20261124.json",
+      "report": "deliverables/CurrentState/session-teacher-robustness-3h-20261124.html",
+      "experimental_seconds": 8539.991,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -356,7 +471,13 @@
     "checkdata/dirtyinput-caption-anchors-589-v1.manifest.json": "0893f096e023ef2b66e02a9a170915891cce2eb5b7af37c726e4c739c8f2af38",
     "checkdata/goldensynthetic/fused-retrieval-confirmation-287-v1.manifest.json": "e241fabf0406207b0f36a0b2cb246648a50d5a9449247247c5e03d8357cc92a8",
     "checkdata/goldensynthetic/localized-choice-stress-174-v1.manifest.json": "a6f97fef2da632a9d74349742c3d12dcb617a769e6842a5977ae1ea25b5a99a7",
-    "syntheticdata/verified-difficult-families-520-v1.manifest.json": "dd9ab8a7184cc42ce10403cc6d504aa211be3136a276aabb892620692fe5ce0b"
+    "syntheticdata/verified-difficult-families-520-v1.manifest.json": "dd9ab8a7184cc42ce10403cc6d504aa211be3136a276aabb892620692fe5ce0b",
+    "checkdata/goldensynthetic/skg-variant-contrast-v1.manifest.json": "006a15b14e82807b6f52106356c32a0c2398e3ac0ec4ba33ede9b2127ac0ce17",
+    "checkdata/goldensynthetic/reference-context-contrast-v1.manifest.json": "f87f24d071aeb6ae071ba86ee410617b8fe5db0f29c43cb4123c14ace472966c",
+    "syntheticdata/reference-role-curriculum-v1.manifest.json": "246f5586ebdbde25e6f3349525625caf57397baf94e70dead412be778eaa9170",
+    "checkdata/native-role-coverage-300085-v1.manifest.json": "18c3fd0338c88250215eb31b044cf2c7239adde0596ec943589fb43c17b82902",
+    "checkdata/goldensynthetic/broad-family-holdout-660-v1.manifest.json": "73cb926976609fdf4f58aa87174af2e04a8a0f36e79efda9fe7ed03f7fc09fe8",
+    "checkdata/native-unmeasured-references-381-v1.manifest.json": "cc5ffc489d038e3f731b0e9defc74555d11aef43dcfb28423052ca035d65ad3a"
   },
   "task_history": [
     {

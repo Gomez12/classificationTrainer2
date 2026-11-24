@@ -151,6 +151,10 @@ def render_quality_history(task, state, progress):
         if panel.get("pilot"):
             total = next(iter(measurements.values()))["records"]
             content = f"<details><summary>Earlier pilot · {total:,} products</summary>{content}</details>"
+        elif panel.get("diagnostic"):
+            total = next(iter(measurements.values()))["records"]
+            title = escape(panel["title"])
+            content = f"<details><summary>{title} · {total:,} products</summary>{content}</details>"
         else:
             last = max((entry for entry in panel["runs"] if runs.get(entry["id"], {}).get("review")),
                        key=lambda entry: chronology[entry["id"]])

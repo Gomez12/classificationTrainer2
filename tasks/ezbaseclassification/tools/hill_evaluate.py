@@ -152,8 +152,8 @@ def main():
         raise ValueError("Choose one comparison arm")
     if challenger_menus and not archived:
         raise ValueError("A changed shortlist comparison requires a frozen reference arm")
-    if rank_policy and shared_threshold is None and not archived:
-        raise ValueError("A rank-margin comparison requires a cached or shared-score reference rule")
+    if rank_policy and shared_threshold is None and not (archived or comparison):
+        raise ValueError("A rank-margin comparison requires an explicit reference arm")
     comparison_folder = verify_checkpoint(comparison) if comparison else None
     if comparison_folder:
         verify_panel_exposure(source, comparison_folder)
@@ -251,6 +251,8 @@ def main():
                 fitted, baseline = evaluate(nullcontext()), evaluate(comparison_mode())
             if rank_policy:
                 fitted = ranked_decision(fitted, rank_policy)
+                if comparison:
+                    baseline = ranked_decision(baseline, rank_policy)
             if "source" in row:
                 baseline["source"] = fitted["source"] = row["source"]
             cases.append((baseline, fitted))

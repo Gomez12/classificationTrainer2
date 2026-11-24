@@ -1,0 +1,105 @@
+{
+  "id": "teacher-robustness-3h-20261124-29-corroborated-title-replay",
+  "scope": "strict_catalog_title_and_model_agreement_replay",
+  "hypothesis": "A narrow clean title match could restore incorrectly withheld decisions when it independently agrees with the model top choice and its margin is positive.",
+  "run_limit_seconds": 340,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_title_corroboration.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-29-corroborated-title-replay.json"
+  ],
+  "cohorts": {
+    "Hard DirtyInput · clear-title corroboration": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+        "records": 339,
+        "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+        "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-20-native-option-order.jsonl",
+          "sha256": "ec6cda9d47f47ecc284453d28566af43c7572049318041f0d32919b0e8df1a70",
+          "arm": "original",
+          "records": 335
+        }
+      ]
+    },
+    "Prospective DirtyInput · clear-title corroboration": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+        "records": 289,
+        "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+        "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-26-native-role-adapter-confirmation.jsonl",
+          "sha256": "2b453aec502b8000d4d4b8869e700f9c56f3745a9653563fbae2318d4a020e9b",
+          "arm": "base",
+          "records": 289
+        }
+      ]
+    },
+    "Broad protected Golden Synthetic · clear-title corroboration": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+        "records": 660,
+        "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+        "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-25-broad-fit-matched.jsonl",
+          "sha256": "8e24efcaaa5b9f951a033d6c21d1d304efb003c0f637badb3bb114abfd1e813c",
+          "arm": "base",
+          "records": 180
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.jsonl",
+          "sha256": "7995fa4efde2a6428897344e6cf6157a93563403f538ec233c7e4792c889e8a7",
+          "arm": "fitted",
+          "records": 240
+        }
+      ]
+    },
+    "SKG stress · clear-title corroboration": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz",
+        "records": 66,
+        "sha256": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+        "payload_sha256": "eac2fc4e74d6b3b0a32902187d9fcbd6c23d345851cb36771bac1b84679cc3ed"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.jsonl",
+          "sha256": "d9d5d21036f711047a3decbbed6a6e4c5d38731405ccb1bfe3aa78a23f33fa60",
+          "arm": "fitted",
+          "records": 66
+        }
+      ]
+    }
+  },
+  "minimum_gap": 0.35,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.jsonl": "d9d5d21036f711047a3decbbed6a6e4c5d38731405ccb1bfe3aa78a23f33fa60",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-20-native-option-order.jsonl": "ec6cda9d47f47ecc284453d28566af43c7572049318041f0d32919b0e8df1a70",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-25-broad-fit-matched.jsonl": "8e24efcaaa5b9f951a033d6c21d1d304efb003c0f637badb3bb114abfd1e813c",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-26-native-role-adapter-confirmation.jsonl": "2b453aec502b8000d4d4b8869e700f9c56f3745a9653563fbae2318d4a020e9b",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.jsonl": "7995fa4efde2a6428897344e6cf6157a93563403f538ec233c7e4792c889e8a7",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/runtime/direct_title.py": "3bb931d5271f2428adf7db6786b8b482dff3e1a7217c530dc5989df75d3b8671"
+  },
+  "implementations": {
+    "tools/hill_title_corroboration.py": "9c16c336f7b849ca73a8ac20ed50119e50439aefc298d5fcf9b4011a3a0bcd6c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  }
+}

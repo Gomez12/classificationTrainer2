@@ -1,0 +1,134 @@
+{
+  "id": "teacher-robustness-3h-20261124-24-broad-family-freeze",
+  "scope": "wide_family_held_out_golden_synthetic_confirmation",
+  "hypothesis": "Compare weight generalization across hundreds of new catalog families, while keeping source anchors, layout-only fixtures and ambiguous controls explicit.",
+  "run_limit_seconds": 640,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_broad_confirmation.py",
+    "--config",
+    "experiments/configs/teacher-robustness-3h-20261124-24-broad-family-freeze.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+    "records": 51868,
+    "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+  },
+  "fit_guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "exclude": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz",
+      "sha256": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+      "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-14-freeze-synthetic-confirmation-evidence.jsonl.gz",
+      "sha256": "b43173e9fc4c53116a452c7738bfc8b1de93b516246a450224a72b6b6b5c0ff9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz",
+      "records": 339,
+      "sha256": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+      "payload_sha256": "34bd8862ae887b33cd3ff82648cea7615fa909bb4c5d0b2e2fed8aca4a30912e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+      "records": 289,
+      "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+      "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz",
+      "records": 174,
+      "sha256": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+      "payload_sha256": "de0fca22d1c0fc5cc02261abcb157dadf18370f623ef439c96270ed494e835d0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+      "records": 1196,
+      "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+      "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz",
+      "records": 220,
+      "sha256": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+      "payload_sha256": "8c8d38f7a0dd8bcd0912c858a0c06799857ef82368043cf1692eb539a3cfceb0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz",
+      "records": 220,
+      "sha256": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+      "payload_sha256": "060e46b00b93b6f7b9ae66ffaebba1651a17d868bacb0c9baca8f51f763ec56c"
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-15-continue-fit-step-0696",
+      "steps": 696,
+      "examples": 696,
+      "files": {
+        "adapter_model.safetensors": "316396a08f9cf2488b3052142bc390aa9388135f530c6125e88e3d9cfcd1dc07",
+        "training.json": "fcba96b13ee522a6a919de2b015e2eadaf51d4eaf207a723923124baff39de03",
+        "optimizer.pt": "73de398785755e2aba5bbf81fb88cb0896d34fe8e9be2eb1af898ce8dc9347e1",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+      "steps": 286,
+      "examples": 982,
+      "files": {
+        "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+        "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+        "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    }
+  ],
+  "seed": 99121,
+  "exact_target": 612,
+  "review_target": 48,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel-evidence.jsonl.gz": "a7abcdc2f42e2da9c31ad54479450c1a2916e8d1510a2b7de8c2309f9d62fddc",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-14-freeze-synthetic-confirmation-evidence.jsonl.gz": "b43173e9fc4c53116a452c7738bfc8b1de93b516246a450224a72b6b6b5c0ff9",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123-preparation/prospective-native-evidence.jsonl.gz": "2b304d61dc47a1a35d124cbe6205ad3937101d2218085802edee879f652017c0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-25-freeze-localized-stress-evidence.jsonl.gz": "0f999617bfc07eaae14c77cda0c17b5f6781eb49cc39bbff58e6c6dc0cac4f6f",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68"
+  },
+  "implementations": {
+    "tools/hill_broad_confirmation.py": "dc18829ef3787b0ce61e1d1fe384dd23e50b7c41b5b0e49db5e17bb3b6277a8b",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_evaluate.py": "1968af853afdd1f5bbe2195bca64428073f219b807cc0a082b6645f3687f9a2c"
+  },
+  "session_id": "teacher-robustness-3h-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.1.0",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "session_budget_seconds": 10800,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T06:01:18.426622+00:00",
+  "status": "completed",
+  "elapsed_seconds": 95.614,
+  "reviews": [],
+  "wall_deadline": "2026-11-24T07:16:58.145328+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T06:02:54.072418+00:00"
+}

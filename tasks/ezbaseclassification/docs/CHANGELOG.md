@@ -2,6 +2,14 @@
 
 ## Task definition 1.1.0
 
+- Ran the three-hour robustness Teacher session with manual reviews between bounded experiments.
+- Trained and retained a 286-update role-contrast LoRA across 286 previously unexposed families. On 289 prospective supplier references it scored 186 exact and 36 wrong against the incumbent's 211 exact and 31 wrong. The incumbent remains the leading model.
+- Verified the scoped reference filter on 100 independent confirmation families. Exact outcomes rose from 135 to 168 of 200 eligible synthetic products and wrong decisions fell from 26 to 5. The filter's strict trigger did not occur in the audited 300,085 supplier groups.
+- Compared the incumbent across all 660 new protected synthetic families. It scored 590 of 612 eligible exact outcomes with nine wrong decisions and all 48 ambiguity controls in review.
+- Added a guarded prefix-cache comparator. The initial 96 cases preserved all selected leaves and review statuses while measured model time fell from 204.599 to 183.311 seconds.
+- Verified 381 newly scored real supplier groups with explicit reference grades. Both decision rules matched 31 of 38 caption-corroborated annotations. The rank-aware rule differed from 146 of all provisional labels versus 192 with the uniform rule.
+- Audited all 1,041 structured results and verified all issued Dutch catalog hierarchies. The independent 78-case prefix test preserved each decision and reduced measured model time from 213.524 to 209.600 seconds.
+
 - Verified eight-option rank fusion and an option-position decision margin in a four-hour Teacher session. On 289 additional provisional supplier references, the candidate scored 211 exact and 31 wrong versus 203 exact and 56 wrong for the original recipe.
 - Measured three warm fits across 493 additional distinct families. Retained the earlier LoRA 696 as the model reference and recorded the retrieval and decision policy as the leading experimental recipe.
 - Registered 589 additional provisional supplier references, 287 protected synthetic cases, 174 localized stress fixtures and 520 existing training records selected for difficult distinctions.

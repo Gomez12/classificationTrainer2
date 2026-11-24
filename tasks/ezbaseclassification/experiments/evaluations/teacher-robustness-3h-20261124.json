@@ -1,0 +1,2986 @@
+{
+  "session": "teacher-robustness-3h-20261124",
+  "task": "ezbaseclassification",
+  "task_version": "1.1.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "0f958ce2bfecec37336e769d5573b414ffd87f8717bf26039ec51c17900c0eb1",
+  "specification_commit": "67b1b85",
+  "starting_commit": "9bc45876f372faa14d7144632d15c5ccb66bf2e2",
+  "source_profile_origin": "tasks/product-classification/experiments/sessions/teacher-eight-hour-20261123-start.json",
+  "source_profile_origin_sha256": "2169722574203711b88d2bf50687fa6174510c2dc8b10a77630d4394454901f0",
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 281768
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 756199076
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 372001
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 249978317
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl"
+      ],
+      "normalized_bytes": 289904265
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 68204583
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "en"
+      ],
+      "normalized_bytes": 25282885
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "fr"
+      ],
+      "normalized_bytes": 414786654
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 115978134
+    }
+  },
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "source_articles": 3129680,
+  "synthetic_target": 312968,
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-23T07:28:43.147354+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "catalog_refresh": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-24T04:15:18.499390+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "stable_at_start": null,
+  "budget_seconds": 10800,
+  "review_interval_seconds": 900,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T04:16:58.145328+00:00",
+  "deadline": "2026-11-24T07:16:58.145328+00:00",
+  "phase": "Session completed at a Teacher review checkpoint",
+  "status": "completed",
+  "environment": {
+    "machine": "arm64",
+    "cpu_threads": 8,
+    "ram_bytes": null,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "free_disk_bytes": 30017589248,
+    "acceleration": "Apple MPS tested in the previous task",
+    "network": "Four publisher downloads verified"
+  },
+  "runs": [
+    {
+      "id": "teacher-robustness-3h-20261124-01-freeze-rating-panel",
+      "hypothesis": "The existing shortlist may lose distinctions between official SKG-rated variants. A matched panel can separate retrieval omissions from model decisions.",
+      "status": "completed",
+      "phase": "Froze 66 protected SKG rating cases and verified matching candidates",
+      "breadth_datasets": {
+        "SKG rating challenge cases": 66
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-01-freeze-rating-panel.json",
+        "sha256": "82f1f19eb0dccea0d56b3dbecb2596e0eca79908caf5c0df541d23ff686105bb"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 21.977,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-01-freeze-rating-panel",
+        "assessment": "Prepared 66 protected cases across 23 families and six supplier formats, with 40 exact labels and 26 controls where the only discriminating rating was removed. Fused eight offered every exact label and all clustered rating alternatives in every case. No paired model decisions have been measured.",
+        "examples": [
+          "A stainless lever/push plate and a striker with faceplate have distinct official SKG options. In several cases the fused list placed the correct higher rating directly after a lower one. Half of the exact labels ranked first."
+        ],
+        "decision": "Measure LoRA 696 at the configured rank-aware margin and again at uniform 1.0 on shared scores. Determine whether the model distinguishes ratings and withholds a decision when that signal is missing."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-02-score-rating-panel",
+      "hypothesis": "The current decision rule may confuse SKG qualifiers even when all appropriate variants are in the shortlist.",
+      "status": "failed",
+      "run_status": "failed",
+      "elapsed_seconds": 0.237,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-02-score-rating-panel",
+        "assessment": "The model comparison failed before loading weights because the existing source-first sampler allowed the same family to seed the variant queue multiple times.",
+        "examples": [
+          "Shared catalog families occur across multiple supplier layouts in the rating panel. Their repeated queue entries could exhaust the same deque."
+        ],
+        "decision": "Require distinct catalog families in the source-first pass and run the same model comparison again."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-03-score-rating-panel-retry",
+      "hypothesis": "The current decision rule may confuse SKG qualifiers even when all appropriate variants are in the shortlist.",
+      "status": "completed",
+      "phase": "Completed the comparison for 66 products across 23 groups",
+      "hill_metrics": {
+        "records": 66,
+        "issued": 63,
+        "eligible": 40,
+        "correct": 22,
+        "wrong": 16,
+        "eligible_candidate": 40,
+        "controls": 26,
+        "reviewed": 1,
+        "first_option_top": 62,
+        "exact_at_1": 20,
+        "median_seconds": 1.678
+      },
+      "scores": {
+        "Protected SKG variants · uniform versus rank-aware": {
+          "base": {
+            "records": 66,
+            "issued": 64,
+            "eligible": 40,
+            "correct": 23,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "fitted": {
+            "records": 66,
+            "issued": 63,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          }
+        }
+      },
+      "pairs": 66,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 1,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 0
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 66,
+        "issued": 64,
+        "eligible": 40,
+        "correct": 23,
+        "wrong": 16,
+        "eligible_candidate": 40,
+        "controls": 26,
+        "reviewed": 1,
+        "first_option_top": 62,
+        "exact_at_1": 20,
+        "median_seconds": 1.678
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-03-score-rating-panel-retry.jsonl",
+        "sha256": "d9d5d21036f711047a3decbbed6a6e4c5d38731405ccb1bfe3aa78a23f33fa60"
+      },
+      "resource_usage": {
+        "seconds": 111.9982900840696,
+        "rss_bytes": 745848832
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 131.735,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-03-score-rating-panel-retry",
+        "assessment": "Scored all 66 rating cases across 23 families at 35.36 paired decisions per minute. The rank-aware rule selected 22 of 40 exact ratings and issued 16 wrong. It reviewed just one of 26 missing-rating controls. Every wrong exact choice was another rating within the correct variant group.",
+        "examples": [
+          "The wrong choices included SKG** instead of SKG*** for a PVD knob plate and the reverse ranks for a striker with faceplate. All 25 issued controls selected a rated alternative without a visible rating."
+        ],
+        "decision": "Replay model decisions with two deterministic guard variants. Compare review on a contradiction against using a uniquely catalog-equivalent, offered variant with the explicit rating. Inspect native regression on both archived supplier panels."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-04-rating-constraint-replay",
+      "hypothesis": "Catalog-equivalent alternatives and explicit supplier rating evidence can eliminate incorrect rating decisions without changing unrelated native products.",
+      "status": "completed",
+      "phase": "Audited rating-aware decisions with the catalog and saved model scores",
+      "scores": {
+        "Protected SKG ratings · model and catalog constraint": {
+          "baseline": {
+            "records": 66,
+            "issued": 63,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "review_mismatch": {
+            "records": 66,
+            "issued": 22,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 0,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 26,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "match_catalog_rating": {
+            "records": 66,
+            "issued": 37,
+            "eligible": 40,
+            "correct": 37,
+            "wrong": 0,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 26,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          }
+        },
+        "Difficult native supplier groups · rating guard regression": {
+          "baseline": {
+            "records": 339,
+            "issued": 232,
+            "eligible": 327,
+            "correct": 119,
+            "wrong": 107,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          },
+          "review_mismatch": {
+            "records": 339,
+            "issued": 225,
+            "eligible": 327,
+            "correct": 118,
+            "wrong": 102,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 7,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          },
+          "match_catalog_rating": {
+            "records": 339,
+            "issued": 226,
+            "eligible": 327,
+            "correct": 119,
+            "wrong": 102,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 7,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          }
+        },
+        "Prospective native supplier groups · rating guard regression": {
+          "baseline": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "review_mismatch": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "match_catalog_rating": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          }
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-04-rating-constraint-replay.json",
+        "sha256": "8be697db56f8c22fdc1e751af9f3827ca157c41a6b1e66e4e8def08473aef0f0"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 0.945,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-04-rating-constraint-replay",
+        "assessment": "The catalog-equivalent rating rule reached 37 exact, zero wrong and 26 appropriate reviews. In the 339 difficult supplier cases it retained 119 net exact and lowered wrong to 102 from 107. On 289 additional suppliers every decision stayed identical. The run reused three archived score traces.",
+        "examples": [
+          "The rule repaired a hinge recorded with visible SKG**. It withdrew a correct sliding-door security classification because the normalized evidence uses the literal trademark spelling SKG®**. Two hinge records use compact SKG2 or the explicit SKG: SKG 2 field."
+        ],
+        "decision": "Handle these observed literal notations and rerun the matched comparison. Keep spaced numbers outside named rating fields conservative."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-05-native-rating-notations",
+      "hypothesis": "Observed SKU descriptions and rating fields use trademark and compact rating notation. Recognizing those forms restores valid decisions with no additional errors.",
+      "status": "completed",
+      "phase": "Audited rating-aware decisions with the catalog and saved model scores",
+      "scores": {
+        "Protected SKG ratings · model and catalog constraint": {
+          "baseline": {
+            "records": 66,
+            "issued": 63,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "review_mismatch": {
+            "records": 66,
+            "issued": 22,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 0,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 26,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "match_catalog_rating": {
+            "records": 66,
+            "issued": 37,
+            "eligible": 40,
+            "correct": 37,
+            "wrong": 0,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 26,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          }
+        },
+        "Difficult native supplier groups · rating guard regression": {
+          "baseline": {
+            "records": 339,
+            "issued": 232,
+            "eligible": 327,
+            "correct": 119,
+            "wrong": 107,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          },
+          "review_mismatch": {
+            "records": 339,
+            "issued": 227,
+            "eligible": 327,
+            "correct": 119,
+            "wrong": 103,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 7,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          },
+          "match_catalog_rating": {
+            "records": 339,
+            "issued": 229,
+            "eligible": 327,
+            "correct": 121,
+            "wrong": 103,
+            "eligible_candidate": 213,
+            "controls": 12,
+            "reviewed": 7,
+            "first_option_top": 173,
+            "exact_at_1": 124,
+            "median_seconds": 1.291
+          }
+        },
+        "Prospective native supplier groups · rating guard regression": {
+          "baseline": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "review_mismatch": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "match_catalog_rating": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          }
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-05-native-rating-notations.json",
+        "sha256": "21b6b77cdc20518178f00e76df559d3fbfbabf9c31e89901222c159353e8bbff"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 0.984,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-05-native-rating-notations",
+        "assessment": "Recognizing the observed supplier forms restored the correct sliding-door category. The scoped guard now rises to 121 exact and 103 wrong from 119 exact and 107 wrong on the hard 339 native groups. The separate 289-group replay remained identical. This is a narrow rating rule with few affected actual products.",
+        "examples": [
+          "SKG®** now retains the earlier correct rating. Numeric named fields such as SKG: SKG 2 correctly repair a same-product hinge with a lower selected rating. An unrelated hinge prediction is withheld instead of being converted to a different product type."
+        ],
+        "decision": "Continue beyond rating-specific labels. Create matched multi-locale fixtures whose supplied article stays fixed while reference-only wording names a nearby alternative. Freeze disjoint development and confirmation families."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-06-freeze-reference-context",
+      "hypothesis": "Reference-only descriptions may outrank the actual supplied article. Keep products fixed while changing only the adjacent evidence, and reserve disjoint confirmation groups.",
+      "status": "failed",
+      "run_status": "failed",
+      "elapsed_seconds": 0.825,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-06-freeze-reference-context",
+        "assessment": "The fixture initializer stopped before producing data. Ingestion had not started.",
+        "examples": [
+          "The normalized catalog stores English as en. The configuration asked for the unrecognized key en-GB. French and German need their catalog language keys as well."
+        ],
+        "decision": "Correct the three configuration keys to the official catalog and run the same fixture hypothesis again."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-07-freeze-reference-retry",
+      "hypothesis": "Repeat the matched comparison with official description language keys.",
+      "status": "completed",
+      "phase": "Froze 440 round-tripped sold-item and compatibility fixtures",
+      "breadth_datasets": {
+        "reference-context fixtures": 440
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry.json",
+        "sha256": "f626cd8442067395b34f912f6b74b911c9c2c63409001835f496c7ae1955c52d"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 67.165,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-07-freeze-reference-retry",
+        "assessment": "Supplier ingestion preserved all 440 products across 200 independently assigned protected families. On development, the exact leaf remained offered 100/100 with and without the negative context, but correct first position fell from 59 to 13 and distractor availability rose from 62 to 100.",
+        "examples": [
+          "A source-shaped TSV supplies a brass espagnolette in a distinct field while its description names a related pump espagnolette as a reference. The XML fixtures likewise retain both clauses."
+        ],
+        "decision": "Score the unchanged LoRA checkpoint and shortlist on all 220 development products. Keep confirmation model outputs sealed."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-08-reference-incumbent",
+      "hypothesis": "The incumbent LoRA may switch to the reference-only sibling despite retaining the delivered item in its eight candidates.",
+      "status": "completed",
+      "phase": "Completed the comparison for 220 products across 100 groups",
+      "hill_metrics": {
+        "records": 220,
+        "issued": 180,
+        "eligible": 200,
+        "correct": 155,
+        "wrong": 24,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 19,
+        "first_option_top": 86,
+        "exact_at_1": 72,
+        "median_seconds": 1.624
+      },
+      "scores": {
+        "Reference context development · incumbent": {
+          "base": {
+            "records": 220,
+            "issued": 193,
+            "eligible": 200,
+            "correct": 163,
+            "wrong": 27,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 17,
+            "first_option_top": 86,
+            "exact_at_1": 72,
+            "median_seconds": 1.624
+          },
+          "fitted": {
+            "records": 220,
+            "issued": 180,
+            "eligible": 200,
+            "correct": 155,
+            "wrong": 24,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 19,
+            "first_option_top": 86,
+            "exact_at_1": 72,
+            "median_seconds": 1.624
+          }
+        }
+      },
+      "pairs": 220,
+      "paired": {
+        "eligible": {
+          "correct_gains": 1,
+          "correct_regressions": 9,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 3
+        },
+        "review_controls": {
+          "new_correct_reviews": 2,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 220,
+        "issued": 193,
+        "eligible": 200,
+        "correct": 163,
+        "wrong": 27,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 17,
+        "first_option_top": 86,
+        "exact_at_1": 72,
+        "median_seconds": 1.624
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-08-reference-incumbent.jsonl",
+        "sha256": "2d752ad1b66d2bfcacf8814ee948ea41b870dcb39e69836fdc69561a1cd0366e"
+      },
+      "resource_usage": {
+        "seconds": 366.5066591249779,
+        "rss_bytes": 1856372736
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 383.022,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-08-reference-incumbent",
+        "assessment": "The candidate scored all 220 products in 100 families at 36.02 pairs/minute. Explicitly mentioning an excluded alternative drops exact decisions from 93/100 without it to 62/100 with it. The model chooses the reference-only sibling 21 times. All expected leaves remained accessible. The rank rule reviewed 19 of 20 ambiguous controls.",
+        "examples": [
+          "The reference-only right-angle nail plate replaces the explicitly supplied flat zinc-coated nail plate. A stainless hinge with a reference to topcoat instead becomes an abstention."
+        ],
+        "decision": "Isolate the effect of prompt evidence from retrieval. Remove only explicitly labeled reference-only description text when a single separate supplied-item field exists. Reuse the identical options and unchanged prompts."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-09-reference-evidence-only",
+      "hypothesis": "Exclude explicit reference-only prose from the classification prompt when a distinct supplied-item field is present. Keep model, shortlist and margins fixed.",
+      "status": "failed",
+      "run_status": "failed",
+      "elapsed_seconds": 0.195,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-09-reference-evidence-only",
+        "assessment": "The replay failed prior to model loading. The evidence hook rejected the absent cached reference.",
+        "examples": [
+          "The registered config used baseline_predictions where the evaluator reads baseline. No output, model score or cached comparison changed."
+        ],
+        "decision": "Use the existing baseline config key and rerun the unchanged prompt-only hypothesis."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-10-reference-evidence-retry",
+      "hypothesis": "Exclude explicit reference-only prose from the classification prompt when a distinct supplied-item field is present. Keep model, shortlist and margins fixed.",
+      "status": "completed",
+      "phase": "Completed the comparison for 220 products across 100 groups",
+      "hill_metrics": {
+        "records": 220,
+        "issued": 191,
+        "eligible": 200,
+        "correct": 186,
+        "wrong": 4,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 19,
+        "first_option_top": 74,
+        "exact_at_1": 72,
+        "median_seconds": 1.589
+      },
+      "scores": {
+        "Reference context development · prompt scope": {
+          "base": {
+            "records": 220,
+            "issued": 180,
+            "eligible": 200,
+            "correct": 155,
+            "wrong": 24,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 19,
+            "first_option_top": 86,
+            "exact_at_1": 72,
+            "median_seconds": 1.624
+          },
+          "fitted": {
+            "records": 220,
+            "issued": 191,
+            "eligible": 200,
+            "correct": 186,
+            "wrong": 4,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 19,
+            "first_option_top": 74,
+            "exact_at_1": 72,
+            "median_seconds": 1.589
+          }
+        }
+      },
+      "pairs": 220,
+      "paired": {
+        "eligible": {
+          "correct_gains": 31,
+          "correct_regressions": 0,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 20
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 220,
+        "issued": 180,
+        "eligible": 200,
+        "correct": 155,
+        "wrong": 24,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 19,
+        "first_option_top": 86,
+        "exact_at_1": 72,
+        "median_seconds": 1.624
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-10-reference-evidence-retry.jsonl",
+        "sha256": "d6d7e09dbb0a33e7363adfa67d0f254164b5a0e55c8ef102f154d979f0b1a8dc"
+      },
+      "resource_usage": {
+        "seconds": 159.20902362512425,
+        "rss_bytes": 1418772480
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 174.854,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-10-reference-evidence-retry",
+        "assessment": "Fixed model and menus improved from 155/200 to 186/200 eligible exact, with 24 to 4 wrong decisions and 19/20 appropriate reviews unchanged. All 31 gains lie in the 100 reference variants, with no exact regression. Processing 220 pairs in 159.2 seconds reused 120 identical prompts and required 100 new forwards.",
+        "examples": [
+          "A reference to topcoat no longer suppresses the stainless hinge. The right-angle nail plate remains the one reference-only wrong choice despite filtering, because the model can still prefer rank or near-synonymous options."
+        ],
+        "decision": "Preserve this scoped preprocessor candidate. Stage a supervised role-contrast curriculum from the full admissible training archive, excluding protected and previously fitted families. Target broader roles and phrase variation so the fit can be judged on original evidence."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-11-stage-reference-curriculum",
+      "hypothesis": "A multilingual contrast curriculum across unexposed, supplier-shaped families can teach the adapter to identify separately sold siblings and optional articles.",
+      "status": "failed",
+      "phase": "Scanning the full admissible archive for unexposed reference-context families",
+      "device": "cpu",
+      "run_status": "failed",
+      "elapsed_seconds": 7.424,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-11-stage-reference-curriculum",
+        "assessment": "The complete archive scan and family selection reached the final audit step. Source counting failed because 32,861 retained source-shaped rows do not store an originating export filename. They retain normalized format, locale and earlier curriculum provenance.",
+        "examples": [
+          "An older French ZIP/XML training row carries verified earlier curriculum as its source scope. Auditing it as one of the native export filenames would misrepresent its provenance."
+        ],
+        "decision": "Keep these rows admissible, explicitly count the unavailable source filenames, preserve all protected-family checks and rerun the same curriculum audit."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-12-stage-reference-retry",
+      "hypothesis": "A multilingual contrast curriculum across unexposed, supplier-shaped families can teach the adapter to identify separately sold siblings and optional articles.",
+      "status": "completed",
+      "phase": "Staged supervised examples for 890 admissible families",
+      "device": "cpu",
+      "breadth_datasets": {
+        "eligible pool scanned": 1058237,
+        "new curriculum families": 890,
+        "explicit separately supplied sibling": 363,
+        "ambiguous variant": 111,
+        "unchanged positive": 416
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-12-stage-reference-retry.json",
+        "sha256": "6d2d54d08ba64a448bd6a569cbfc1a2d6ab28393ddc9468b9cc87d63a99abcf3"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 7.285,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-12-stage-reference-retry",
+        "assessment": "Scanned all 1,058,237 eligible synthetic rows from 1,626 families. Selected 890 unique previously unexposed families across 20 branches, with 363 contrast examples, 416 clean positives and 111 review controls. The archive preserves six input formats and three fixture languages.",
+        "examples": [
+          "A French XML fixture explicitly marks a nearby catalog sibling as separately sold. The underlying positive evidence is unchanged and the fit menu must retain the distractor. 118 staged older records retain their format but explicitly lack a source filename."
+        ],
+        "decision": "Warm-start the existing LoRA with a bounded Metal fit. Fix the learning rate, geometry, abstention policy and option width. Retain intermediate weights and compare the new adapter against the same unfiltered development evidence."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-13-fit-reference-contrast",
+      "hypothesis": "Fit the option adapter on training-only contrasts with real same-family distractors, keeping the supported baseline model, architecture, and output symbols.",
+      "status": "completed",
+      "phase": "Saved the fitted adapter after 286 real optimizer updates",
+      "training": {
+        "pool_rows": 890,
+        "pool_families": 890,
+        "previously_exposed_families": 0,
+        "active_cells": 77,
+        "planned_families": 375,
+        "examples_this_run": 286,
+        "examples_total": 982,
+        "completed_updates": 286,
+        "updates_this_run": 286,
+        "initialized_from_steps": 696,
+        "trainable_parameters": 53248,
+        "first_updates_mean_loss": 0.2477698,
+        "last_updates_mean_loss": 0.1883628,
+        "seconds": 825.023,
+        "examples_per_minute": 20.799412459681044,
+        "mean_prompt_tokens": 441.5839160839161,
+        "rss_bytes": 1527185408
+      },
+      "checkpoints": {
+        "64": {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0064",
+          "steps": 64,
+          "examples": 760,
+          "files": {
+            "adapter_model.safetensors": "6a4af870192233a8a8faaf9f9053c3f2b83896714d5519cac2ec6f261bcbff44",
+            "training.json": "e3abfe42199b0fdc1c523ea603ce8f73db66b572be186ba121514cf92e761e58",
+            "optimizer.pt": "cc61015b8e293d6decb41b38bc4dabb685a01670c0bdf5a5d6b7ed22ae1d2c00",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "128": {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0128",
+          "steps": 128,
+          "examples": 824,
+          "files": {
+            "adapter_model.safetensors": "a2c80373f2dafdc88f06440ea1719a5d0b83d6b62a3ec89dc33855a8a9ef26b2",
+            "training.json": "498597e8b220914b4e7fd6b4136c257a156e5d6ef6abff12459a10faf4d0ae92",
+            "optimizer.pt": "ea7e2a9006ef4292396ad316a80ce2cc6b7170b822db7e18b8aafff5946a520c",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "192": {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0192",
+          "steps": 192,
+          "examples": 888,
+          "files": {
+            "adapter_model.safetensors": "1bc2a79c6f71403da9b1e921f1a61e1e89bf3751e070cae9af938343f8663a2e",
+            "training.json": "e41c85d9069fec11f5dee60c4d35d420be29e4a5bbbd0c5baea0c1bbb5c78caf",
+            "optimizer.pt": "62477e63b96f228b26b41d8c37ec5b57795b7016615e538c82f8d472e5d1195c",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "256": {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0256",
+          "steps": 256,
+          "examples": 952,
+          "files": {
+            "adapter_model.safetensors": "dc48bb0f33e08b718d5b87f0a1afdf36bb188e47f6ee97fac84c0e648d4b9d2a",
+            "training.json": "2b4a381c5ab00f60305d01f9fd1e79bdbbd6e4abd4d7ab823184218ce36c7c68",
+            "optimizer.pt": "0290bf6b599b6d3c994ca3a61c1d3835d6488e372464e5204e8d60fdf934f2e5",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "286": {
+          "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+          "steps": 286,
+          "examples": 982,
+          "files": {
+            "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+            "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+            "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        }
+      },
+      "device": "mps",
+      "coverage": {
+        "root": {
+          "14938": 19,
+          "10838": 20,
+          "16219": 20,
+          "6129": 20,
+          "17148": 20,
+          "1": 20,
+          "7819": 19,
+          "6952": 19,
+          "18438": 20,
+          "20323": 20,
+          "9065": 20,
+          "2508": 20,
+          "4632": 19,
+          "20876": 19,
+          "7685": 1,
+          "47598": 5,
+          "50641": 1,
+          "4141": 2,
+          "6751": 1,
+          "2203": 1
+        },
+        "format": {
+          "webshop-xml": 33,
+          "webshop-zip-xml": 126,
+          "supplier-zip-tsv": 32,
+          "supplier-tsv": 32,
+          "legacy-xml": 32,
+          "supplier-xlsx": 31
+        },
+        "language": {
+          "nl-NL": 159,
+          "en": 63,
+          "fr": 64
+        },
+        "answer": {
+          "G": 30,
+          "X": 48,
+          "B": 30,
+          "E": 30,
+          "D": 30,
+          "F": 30,
+          "A": 30,
+          "C": 29,
+          "H": 29
+        },
+        "variant": {
+          "unchanged positive": 118,
+          "ambiguous variant": 48,
+          "explicit separately supplied sibling": 120
+        }
+      },
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+        "steps": 286,
+        "examples": 982,
+        "files": {
+          "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+          "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+          "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 851.334,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-13-fit-reference-contrast",
+        "assessment": "The bounded Metal fit finished 286 new updates across 286 unexposed families, 20 branches, six formats and three languages. The 286-update ledger contains 120 explicit sibling contrasts, 118 unchanged positives and 48 ambiguity controls. Actual fit throughput was 20.80 families/minute; the model forward/backward step was the bottleneck.",
+        "examples": [
+          "The option-building check required the separately sold sibling in every contrast menu. Position tracking retained cycle-balanced correct choices. Retained steps 64, 128, 192, 256 and 286 with immutable member hashes."
+        ],
+        "decision": "Use the final checkpoint on the full 220-product reference development panel. Compare with its initializer at the same threshold, original evidence, option ordering and labels. Measure both exact gains and controls before deciding whether further optimization is justified."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-14-reference-fit-matched",
+      "hypothesis": "Role-contrast adaptation may learn to separate supplied and merely referenced products when both are presented unfiltered, without degrading unaffected products or review behavior.",
+      "status": "completed",
+      "phase": "Completed the comparison for 220 products across 100 groups",
+      "hill_metrics": {
+        "records": 220,
+        "issued": 173,
+        "eligible": 200,
+        "correct": 157,
+        "wrong": 16,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 73,
+        "exact_at_1": 72,
+        "median_seconds": 1.66
+      },
+      "scores": {
+        "Reference context development · unfiltered LoRA comparison": {
+          "base": {
+            "records": 220,
+            "issued": 180,
+            "eligible": 200,
+            "correct": 155,
+            "wrong": 24,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 19,
+            "first_option_top": 86,
+            "exact_at_1": 72,
+            "median_seconds": 1.624
+          },
+          "fitted": {
+            "records": 220,
+            "issued": 173,
+            "eligible": 200,
+            "correct": 157,
+            "wrong": 16,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 73,
+            "exact_at_1": 72,
+            "median_seconds": 1.66
+          }
+        }
+      },
+      "pairs": 220,
+      "paired": {
+        "eligible": {
+          "correct_gains": 7,
+          "correct_regressions": 5,
+          "extra_wrong_issues": 2,
+          "fewer_wrong_issues": 10
+        },
+        "review_controls": {
+          "new_correct_reviews": 1,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 220,
+        "issued": 180,
+        "eligible": 200,
+        "correct": 155,
+        "wrong": 24,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 19,
+        "first_option_top": 86,
+        "exact_at_1": 72,
+        "median_seconds": 1.624
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-14-reference-fit-matched.jsonl",
+        "sha256": "a81cfd187c77214d83e4ddbe775815269556d1356065d9c46dde167e4a2736d7"
+      },
+      "resource_usage": {
+        "seconds": 374.2632466251962,
+        "rss_bytes": 1852227584
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 389.753,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-14-reference-fit-matched",
+        "assessment": "The warm adapter adds 2 net correct on 200 eligible products, with 7 gains and 5 regressions, and reduces wrong issues from 24 to 16. Appropriate controls move from 19/20 to 20/20. On reference-only positives exact goes from 62/100 to 66/100, with sibling confusions falling from 21 to 12. On clean positives exact drops from 93/100 to 91/100. Throughput was 35.27 pairs/minute.",
+        "examples": [
+          "The same flat versus right-angle nail plate stays wrong on raw evidence. The fit recovered some assembly cases while abstaining more often on correctly described clean variants."
+        ],
+        "decision": "Freeze the stronger prompt-scope change with the incumbent adapter. Record the trained checkpoint as a comparator. Open the independent 100-family confirmation benchmark using the incumbent's existing raw evidence, eight candidates and rank margins."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-15-reference-confirmation-incumbent",
+      "hypothesis": "Establish the incumbent reference on the untouched 100-family confirmation cohort before evaluating any scoped filtering.",
+      "status": "completed",
+      "phase": "Completed the comparison for 220 products across 100 groups",
+      "hill_metrics": {
+        "records": 220,
+        "issued": 161,
+        "eligible": 200,
+        "correct": 135,
+        "wrong": 26,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 79,
+        "exact_at_1": 73,
+        "median_seconds": 1.721
+      },
+      "scores": {
+        "Reference context confirmation · incumbent": {
+          "base": {
+            "records": 220,
+            "issued": 183,
+            "eligible": 200,
+            "correct": 146,
+            "wrong": 37,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 79,
+            "exact_at_1": 73,
+            "median_seconds": 1.721
+          },
+          "fitted": {
+            "records": 220,
+            "issued": 161,
+            "eligible": 200,
+            "correct": 135,
+            "wrong": 26,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 79,
+            "exact_at_1": 73,
+            "median_seconds": 1.721
+          }
+        }
+      },
+      "pairs": 220,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 11,
+          "extra_wrong_issues": 2,
+          "fewer_wrong_issues": 13
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 220,
+        "issued": 183,
+        "eligible": 200,
+        "correct": 146,
+        "wrong": 37,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 79,
+        "exact_at_1": 73,
+        "median_seconds": 1.721
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-15-reference-confirmation-incumbent.jsonl",
+        "sha256": "aa3d155d0f838b51fc2391c0aecd0bd57f5d0a656c75ce9bc81aca42c683173d"
+      },
+      "resource_usage": {
+        "seconds": 390.949200083036,
+        "rss_bytes": 1634140160
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 406.377,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-15-reference-confirmation-incumbent",
+        "assessment": "All 220 products across 100 new groups were scored. The incumbent rank policy produces 83/100 exact clean decisions and 52/100 with a reference. It issues 26 wrong positive results and reviews all 20 ambiguous controls. The expected leaf is always in the menu. 20 reference cases select the excluded sibling. Observed throughput was approximately 34 pairs/minute.",
+        "examples": [
+          "German XML compatibility prose leads the model to select a stainless pressure-gauge damper over the supplied brass damper. A socket ratchet head with an excluded ring spanner becomes a review."
+        ],
+        "decision": "Apply the filter selected on development without changing its scope, model, options or margins. Keep unchanged prompts cached. Compare on this confirmation cohort and retain all corresponding score traces."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-16-reference-confirmation-filtered",
+      "hypothesis": "The frozen role filter should reduce sibling confusions across independent families and leave the unchanged clean and review clauses intact.",
+      "status": "completed",
+      "phase": "Completed the comparison for 220 products across 100 groups",
+      "hill_metrics": {
+        "records": 220,
+        "issued": 173,
+        "eligible": 200,
+        "correct": 168,
+        "wrong": 5,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 71,
+        "exact_at_1": 73,
+        "median_seconds": 1.687
+      },
+      "scores": {
+        "Reference context confirmation · prompt scope": {
+          "base": {
+            "records": 220,
+            "issued": 161,
+            "eligible": 200,
+            "correct": 135,
+            "wrong": 26,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 79,
+            "exact_at_1": 73,
+            "median_seconds": 1.721
+          },
+          "fitted": {
+            "records": 220,
+            "issued": 173,
+            "eligible": 200,
+            "correct": 168,
+            "wrong": 5,
+            "eligible_candidate": 200,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 71,
+            "exact_at_1": 73,
+            "median_seconds": 1.687
+          }
+        }
+      },
+      "pairs": 220,
+      "paired": {
+        "eligible": {
+          "correct_gains": 36,
+          "correct_regressions": 3,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 21
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 220,
+        "issued": 161,
+        "eligible": 200,
+        "correct": 135,
+        "wrong": 26,
+        "eligible_candidate": 200,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 79,
+        "exact_at_1": 73,
+        "median_seconds": 1.721
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-16-reference-confirmation-filtered.jsonl",
+        "sha256": "9698480a3a0b649ffc284b5c4a69cbde237cbfd8eeffdcf7d65a86086de0826e"
+      },
+      "resource_usage": {
+        "seconds": 173.08259029197507,
+        "rss_bytes": 1522171904
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 189.859,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-16-reference-confirmation-filtered",
+        "assessment": "The frozen filter improves the confirmation result from 135/200 to 168/200 exact and cuts wrong outcomes from 26 to 5. On reference positives alone, 52/100 exact rises to 85/100, with 36 gains, 3 regressions and no remaining excluded-sibling predictions in these positives. All 20 ambiguity controls and all clean prompts are unchanged. Reusing 120 unchanged prompts yielded 76.26 matched products/minute.",
+        "examples": [
+          "The brass gauge damper is no longer confused with the referenced stainless product. A hard-foam corner panel still abstains after filtering, even though its original clean control succeeded."
+        ],
+        "decision": "Audit applicability on all available fingerprinted native pool groups. Count explicit negative roles, more general compatibility and kit context, and the current activation gate without assuming those labels qualify as verified ground truth."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-17-native-role-inventory",
+      "hypothesis": "Measure which explicit role and technical qualifier patterns occur across the complete sampled supplier group inventory before generalizing the synthetic improvement.",
+      "status": "completed",
+      "phase": "Audited the role and standard inventory across 300,085 native supplier groups",
+      "hill_metrics": {
+        "groups": 300085,
+        "technical_designation": 24581,
+        "kit_contents": 495,
+        "compatibility": 26853,
+        "explicit_reference_only": 278,
+        "optional_or_sold_separately": 318,
+        "skg": 2283
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-17-native-role-inventory.json",
+        "sha256": "4b678fd421b9bfd1631ddef552c6c8a56317ee395245b8c0f77b96d706a97ba4"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 29.256,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-17-native-role-inventory",
+        "assessment": "Audited nine original source profiles covering 300,085 unique sampled native groups. There were 26,853 compatibility signals, 24,581 technical designations, 2,283 SKG mentions, 278 explicit negatives, 318 optional/sold-separately mentions, and zero strict synthetic treatment activations. This was a corpus coverage measurement, with no supervised labels.",
+        "examples": [
+          "A cooling-related belt includes a dedicated Fits on model field naming the Huvema machine. French hardware data uses Adapté à for compatible codes. Dutch suitable for outdoor use describes a legitimate article trait and must remain available. The drill supply note places Batteries non fournies in a mixed kit field."
+        ],
+        "decision": "Introduce a conservative alternative shortlist view for dedicated host-product fields and explicitly unsupplied parenthetical content, with a named supplied item present. Measure changes on all native reference cohorts and inspect preserved data and controls before proposing model scoring."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-18-native-host-context-menus",
+      "hypothesis": "Suppress dedicated host-model fields and clearly excluded components as an alternate retrieval view while preserving the incumbent for comparison.",
+      "status": "completed",
+      "phase": "Measured host-model and excluded component effects on shortlist coverage",
+      "hill_metrics": {
+        "archived_native scope changes": 1,
+        "caption_anchored_native scope changes": 4,
+        "unreviewed_scope scope changes": 8
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-18-native-host-context-menus.json",
+        "sha256": "25a05458692be8f8255166a6fd0a293c332cb9009cba93466ec93e159f520095"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 13.389,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-18-native-host-context-menus",
+        "assessment": "Compared all 1,785 previous labeled native records and 341 unreviewed diagnostic samples. The scoped retrieval changed 1/1,196 archived and 4/589 caption-anchored menus, with zero gains or losses in exact offers. The unreviewed enriched sample changed 8/35 affected menus and supplied no accuracy evidence. Rule applicability and candidate effect are both narrow.",
+        "examples": [
+          "A cooling belt retains its named host separately and keeps the offered product class. An English angle sander drops an unsupplied hose field instead of treating the hose as the item. In the native archive the expected label remained in the same candidate set regardless."
+        ],
+        "decision": "Do not select the host-field view. Technical designations are a separate broad, explicit signal. Measure a guarded catalog standard retrieval view using existing official standard-key parsing, product role overlap and bounded shortlist diversification."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-19-native-standard-menus",
+      "hypothesis": "A validated catalog standard and matching article role can add candidates omitted by lexical fusion while retaining strong incumbent choices.",
+      "status": "completed",
+      "phase": "Compared exact technical-standard options with the frozen shortlist",
+      "hill_metrics": {
+        "archived_native extra options": 24,
+        "caption_anchored_native extra options": 5,
+        "unreviewed_scope extra options": 5
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-19-native-standard-menus.json",
+        "sha256": "b9834dce490c6d207653e5700b88dfdc7c577495a9e86f2da8df2228b0c02ff8"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 17.899,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-19-native-standard-menus",
+        "assessment": "Across 1,785 provisional records, the technical view recognized 148 unambiguous marked groups and found eligible product-role candidates in 40. In 29 records these changed the shortlist, but neither tested ordering gained or lost an exact offer. Available standards sometimes identify a sibling with a different finish rather than the expected variant.",
+        "examples": [
+          "A galvanized DIN 931 hex bolt obtains another metric grade leaf, while the referenced grade remains offered. A French DIN 6916 washer obtains alternatives from named standard compatibility without recovering an absent reference."
+        ],
+        "decision": "Do not promote the technical boost. Check whether option position drives residual selection error on the hard native development panel with the exact same eight options and model. Retain complete aligned score traces for review before choosing any composite rule."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-20-native-option-order",
+      "hypothesis": "The LoRA decision may depend on an option position. Score the identical menu in reverse and align the option logits before testing averaging and agreement.",
+      "status": "completed",
+      "phase": "Recorded counterbalanced model choices for 335 products",
+      "pairs": 335,
+      "scores": {
+        "Hard DirtyInput · option order comparison": {
+          "original": {
+            "records": 335,
+            "issued": 229,
+            "eligible": 323,
+            "correct": 117,
+            "wrong": 106,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 123,
+            "median_seconds": 1.287
+          },
+          "reversed": {
+            "records": 335,
+            "issued": 186,
+            "eligible": 323,
+            "correct": 87,
+            "wrong": 97,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 10,
+            "first_option_top": 81,
+            "exact_at_1": 123,
+            "median_seconds": 2.399
+          },
+          "mean": {
+            "records": 335,
+            "issued": 183,
+            "eligible": 323,
+            "correct": 98,
+            "wrong": 82,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 9,
+            "first_option_top": 136,
+            "exact_at_1": 123,
+            "median_seconds": 3.752
+          },
+          "agreement": {
+            "records": 335,
+            "issued": 88,
+            "eligible": 323,
+            "correct": 61,
+            "wrong": 27,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 12,
+            "first_option_top": 136,
+            "exact_at_1": 123,
+            "median_seconds": 3.752
+          }
+        }
+      },
+      "device": "mps",
+      "hill_metrics": {
+        "reordered model choices": 206
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-20-native-option-order.json",
+        "sha256": "4af65b11dc2eac1b532849da8bedf025356c464b2d630d9b8fbc1e7e17df56cf"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 869.615,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-20-native-option-order",
+        "assessment": "The bounded run completed 335/339 matched cases at roughly 24 paired products/minute before its stopping reserve. Uniform score averaging reduces wrong issues from 106 to 82 but loses exact coverage, 117 to 98. Agreement-only is more conservative still. This reads provisional native references on a fixed 335-row subset.",
+        "examples": [
+          "A correctly top-ranked cavity-wall tie and a hose clamp become abstentions under global averaging. A French sanding backing pad abstention is recovered, and a hand soap is redirected to its supported variant."
+        ],
+        "decision": "Test a small prespecified grid of selective second-pass policies on the saved dev logits. Preserve the exact and review-control floors and report triggered fraction and erroneous decisions. Proceed to untouched cases only if a rule has a useful measured trade-off."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-21-selective-order-replay",
+      "hypothesis": "Selective reverse-order scoring can reduce unsupported decisions without removing well-supported first-ranked choices. Require unchanged exact and control floors and bounded extra forwards.",
+      "status": "completed",
+      "phase": "Measured selective option-order policies on fixed development decisions",
+      "scores": {
+        "Hard DirtyInput · recorded selective options": {
+          "incumbent": {
+            "records": 335,
+            "issued": 229,
+            "eligible": 323,
+            "correct": 117,
+            "wrong": 106,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 123,
+            "median_seconds": 1.287
+          },
+          "selection": {
+            "records": 335,
+            "issued": 228,
+            "eligible": 323,
+            "correct": 118,
+            "wrong": 104,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 171,
+            "exact_at_1": 123,
+            "median_seconds": 1.699
+          }
+        }
+      },
+      "hill_metrics": {
+        "rules measured": 24,
+        "paired products": 335
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-21-selective-order-replay.json",
+        "sha256": "f7b758d23f29c47a7c96efef5c4a5d93ba4aafefe114d93bbfa299f96cb2faea"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 0.316,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-21-selective-order-replay",
+        "assessment": "The selected policy gains one exact and removes two wrong outcomes on 335 matched cases while triggering an extra model forward for 132 (39.4 percent). Other declared policies gained at most a few net correct after the quality floor while incurring a similar or larger cost. Controls do not warrant the compute increase.",
+        "examples": [
+          "A lower reverse weight preserves most useful incumbent choices. Two originally correct later-ranked choices still regress, in exchange for three correct recoveries."
+        ],
+        "decision": "Do not advance this global second pass. Test a smaller, information-preserving prompt representation to lower inference cost and support broader matched coverage. Compare unchanged captions, article evidence, option identity, and the same inference thresholds."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-22-compact-prompt-matched",
+      "hypothesis": "Compact JSON and a short hierarchy separator carry identical evidence and official captions, potentially improving throughput without material loss of accuracy.",
+      "status": "completed",
+      "phase": "Measured complete paired prompts for 164 product groups",
+      "scores": {
+        "Hard DirtyInput · compact prompt": {
+          "original": {
+            "records": 117,
+            "issued": 77,
+            "eligible": 105,
+            "correct": 34,
+            "wrong": 37,
+            "eligible_candidate": 71,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 55,
+            "exact_at_1": 38,
+            "median_seconds": 2.418,
+            "median_tokens": 532,
+            "model_seconds": 294.647
+          },
+          "compact": {
+            "records": 117,
+            "issued": 43,
+            "eligible": 105,
+            "correct": 21,
+            "wrong": 21,
+            "eligible_candidate": 71,
+            "controls": 12,
+            "reviewed": 11,
+            "first_option_top": 35,
+            "exact_at_1": 38,
+            "median_seconds": 2.118,
+            "median_tokens": 466,
+            "model_seconds": 258.978
+          }
+        },
+        "Protected Golden Synthetic · compact prompt": {
+          "original": {
+            "records": 47,
+            "issued": 36,
+            "eligible": 38,
+            "correct": 36,
+            "wrong": 0,
+            "eligible_candidate": 38,
+            "controls": 9,
+            "reviewed": 9,
+            "first_option_top": 36,
+            "exact_at_1": 37,
+            "median_seconds": 1.785,
+            "median_tokens": 417,
+            "model_seconds": 84.376
+          },
+          "compact": {
+            "records": 47,
+            "issued": 30,
+            "eligible": 38,
+            "correct": 30,
+            "wrong": 0,
+            "eligible_candidate": 38,
+            "controls": 9,
+            "reviewed": 9,
+            "first_option_top": 32,
+            "exact_at_1": 37,
+            "median_seconds": 1.58,
+            "median_tokens": 351,
+            "model_seconds": 73.753
+          }
+        }
+      },
+      "pairs": 164,
+      "device": "mps",
+      "paired": {
+        "Hard DirtyInput · compact prompt": {
+          "eligible": {
+            "correct_gains": 2,
+            "correct_regressions": 15,
+            "extra_wrong_issues": 5,
+            "fewer_wrong_issues": 21
+          },
+          "review_controls": {
+            "new_correct_reviews": 5,
+            "lost_correct_reviews": 0
+          }
+        },
+        "Protected Golden Synthetic · compact prompt": {
+          "eligible": {
+            "correct_gains": 1,
+            "correct_regressions": 7,
+            "extra_wrong_issues": 0,
+            "fewer_wrong_issues": 0
+          },
+          "review_controls": {
+            "new_correct_reviews": 0,
+            "lost_correct_reviews": 0
+          }
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-22-compact-prompt-matched.json",
+        "sha256": "550d46f04361b5d8e2bc1eb7bd8c129715697c3860064f9c3b4856ed136b0e39"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 737.652,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-22-compact-prompt-matched",
+        "assessment": "Completed 164 matched product pairs at 13.60/minute while computing both arms. Compact formatting saved exactly 66 median tokens in both cohorts and approximately 12 percent model time, but lost 13 net correct native decisions and 6 net correct synthetic decisions. The experiment improves appropriate review of native controls at a substantial eligible coverage cost.",
+        "examples": [
+          "A carpentry axe moves from a supported first option to an ambiguous second option. A French installation cable similarly crosses from an exact issuance to review even while all text and menu identities are preserved."
+        ],
+        "decision": "Retain the original prompt representation. Try the previously shipped exact-prefix implementation with the adapted model in isolation, guard sensitive margins, and compare both arms freshly to establish speed and decision parity."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-23-guarded-prefix-parity",
+      "hypothesis": "The same input tokens can reuse the fixed system-message computation. Guard borderline decisions and test exact semantic parity and paired speed on two cohorts.",
+      "status": "completed",
+      "phase": "Measured guarded prefix reuse for 96 product groups",
+      "scores": {
+        "Hard DirtyInput · guarded prefix": {
+          "original": {
+            "records": 58,
+            "issued": 36,
+            "eligible": 46,
+            "correct": 16,
+            "wrong": 14,
+            "eligible_candidate": 31,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 26,
+            "exact_at_1": 15,
+            "median_seconds": 2.289,
+            "total_model_seconds": 136.096
+          },
+          "cached": {
+            "records": 58,
+            "issued": 36,
+            "eligible": 46,
+            "correct": 16,
+            "wrong": 14,
+            "eligible_candidate": 31,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 26,
+            "exact_at_1": 15,
+            "median_seconds": 1.884,
+            "total_model_seconds": 127.44
+          }
+        },
+        "Protected Golden Synthetic · guarded prefix": {
+          "original": {
+            "records": 38,
+            "issued": 29,
+            "eligible": 30,
+            "correct": 28,
+            "wrong": 1,
+            "eligible_candidate": 30,
+            "controls": 8,
+            "reviewed": 8,
+            "first_option_top": 29,
+            "exact_at_1": 30,
+            "median_seconds": 1.77,
+            "total_model_seconds": 68.503
+          },
+          "cached": {
+            "records": 38,
+            "issued": 29,
+            "eligible": 30,
+            "correct": 28,
+            "wrong": 1,
+            "eligible_candidate": 30,
+            "controls": 8,
+            "reviewed": 8,
+            "first_option_top": 29,
+            "exact_at_1": 30,
+            "median_seconds": 1.329,
+            "total_model_seconds": 55.871
+          }
+        }
+      },
+      "pairs": 96,
+      "hill_metrics": {
+        "records": 96,
+        "identical leaf or review": 96,
+        "identical top option": 96,
+        "filled": 1,
+        "guard recomputation": 10,
+        "hit": 95
+      },
+      "device": "mps",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-23-guarded-prefix-parity.json",
+        "sha256": "a5137d58526de743804cf36851e43aca5662dfdfbbdd755be54eb72c75c276f8"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 410.532,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-23-guarded-prefix-parity",
+        "assessment": "Matched all 96 exact prompts with identical leaf/review and top option. The fixed 104-token prefix was filled once and hit 95 times. Ten sensitive margins were recomputed without reuse. Total measured model time fell from 204.599 to 183.311 seconds, about 10.4 percent after the guard. Raw float16 score differences remained small; results cover two measured cohorts.",
+        "examples": [
+          "A close native choice received a full recomputation while retaining the incumbent result. The cached run left all 8 synthetic ambiguity controls in review."
+        ],
+        "decision": "Record caching as a bounded throughput candidate. To decide whether the new role-trained model helps beyond the role stress test, freeze a larger, independent guarded Golden Synthetic panel spanning supplier shapes and catalog families."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-24-broad-family-freeze",
+      "hypothesis": "Compare weight generalization across hundreds of new catalog families, while keeping source anchors, layout-only fixtures and ambiguous controls explicit.",
+      "status": "completed",
+      "phase": "Froze 660 independently held-out quality references",
+      "hill_metrics": {
+        "broad protected candidate lists": 524
+      },
+      "device": "cpu",
+      "breadth_datasets": {
+        "new exact product references": 612,
+        "new ambiguous controls": 48
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze.json",
+        "sha256": "3a002f7b0b73dd0445f1a01a1fddfebb2597e0fb01f49e39f25c6e4400395e08"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 95.614,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-24-broad-family-freeze",
+        "assessment": "Froze 660 unique protected families from 1,314 eligible after exclusions, across 32 catalog branches, six supplier formats and nine source profiles. There are exactly 612 eligible leaves and 48 round-tripped ambiguity controls. All 612 correct labels are offered. Only 51 positive references have direct category or observed family provenance; the remainder are official-catalog examples in observed layouts.",
+        "examples": [
+          "A separately shaped ambiguity fixture contains two distinct official sibling captions and an unresolved ordered variant. Evidence and family lineage remain available for proof checks."
+        ],
+        "decision": "Evaluate the initial 180 matched families with both adapters live, using identical original prompts and rank margins. Record source-anchor breakdown and concrete regressions before deciding whether more paired scoring is useful."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-25-broad-fit-matched",
+      "hypothesis": "Test the new role-adapted LoRA on the initial breadth tranche using the exact same catalog options and decision thresholds as the incumbent.",
+      "status": "completed",
+      "phase": "Completed the comparison for 180 products across 180 groups",
+      "hill_metrics": {
+        "records": 180,
+        "issued": 148,
+        "eligible": 152,
+        "correct": 146,
+        "wrong": 2,
+        "eligible_candidate": 152,
+        "controls": 28,
+        "reviewed": 28,
+        "first_option_top": 145,
+        "exact_at_1": 146,
+        "median_seconds": 1.763
+      },
+      "scores": {
+        "Broad family holdout · matched weight comparison": {
+          "base": {
+            "records": 180,
+            "issued": 149,
+            "eligible": 152,
+            "correct": 147,
+            "wrong": 2,
+            "eligible_candidate": 152,
+            "controls": 28,
+            "reviewed": 28,
+            "first_option_top": 148,
+            "exact_at_1": 146,
+            "median_seconds": 1.773
+          },
+          "fitted": {
+            "records": 180,
+            "issued": 148,
+            "eligible": 152,
+            "correct": 146,
+            "wrong": 2,
+            "eligible_candidate": 152,
+            "controls": 28,
+            "reviewed": 28,
+            "first_option_top": 145,
+            "exact_at_1": 146,
+            "median_seconds": 1.763
+          }
+        }
+      },
+      "pairs": 180,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 1,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 0
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 180,
+        "issued": 149,
+        "eligible": 152,
+        "correct": 147,
+        "wrong": 2,
+        "eligible_candidate": 152,
+        "controls": 28,
+        "reviewed": 28,
+        "first_option_top": 148,
+        "exact_at_1": 146,
+        "median_seconds": 1.773
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-25-broad-fit-matched.jsonl",
+        "sha256": "8e24efcaaa5b9f951a033d6c21d1d304efb003c0f637badb3bb114abfd1e813c"
+      },
+      "resource_usage": {
+        "seconds": 653.0666618749965,
+        "rss_bytes": 1687158784
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 667.72,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-25-broad-fit-matched",
+        "assessment": "On 180 new families, the incumbent scored 147 of 152 exact with two wrong and 28/28 controls. The role adapter scored 146 exact with the same wrong and control counts. On the 11 source-anchored families both matched every label. A full two-adapter pair ran at 16.54/minute.",
+        "examples": [
+          "The adapter declines a correctly offered heater hose that the incumbent classifies. This is the only different outcome in the first 180 broad fresh cases."
+        ],
+        "decision": "Run the new weights on the complete previously frozen 289-group prospective native cohort against the archived incumbent decision arm. The earlier role contrast improvement is insufficient to select the adapter if real group performance regresses."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-26-native-role-adapter-confirmation",
+      "hypothesis": "Test whether the role-trained checkpoint changes genuine supplier classification quality on all 289 prospectively selected and caption-qualified groups.",
+      "status": "completed",
+      "phase": "Completed the comparison for 289 products across 289 groups",
+      "hill_metrics": {
+        "records": 289,
+        "issued": 222,
+        "eligible": 289,
+        "correct": 186,
+        "wrong": 36,
+        "eligible_candidate": 286,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 189,
+        "exact_at_1": 243,
+        "median_seconds": 2.241
+      },
+      "scores": {
+        "Prospective DirtyInput · role-trained LoRA": {
+          "base": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "fitted": {
+            "records": 289,
+            "issued": 222,
+            "eligible": 289,
+            "correct": 186,
+            "wrong": 36,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 189,
+            "exact_at_1": 243,
+            "median_seconds": 2.241
+          }
+        }
+      },
+      "pairs": 289,
+      "paired": {
+        "eligible": {
+          "correct_gains": 1,
+          "correct_regressions": 26,
+          "extra_wrong_issues": 12,
+          "fewer_wrong_issues": 7
+        },
+        "review_controls": {}
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 289,
+        "issued": 242,
+        "eligible": 289,
+        "correct": 211,
+        "wrong": 31,
+        "eligible_candidate": 286,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 221,
+        "exact_at_1": 243,
+        "median_seconds": 2.096
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-26-native-role-adapter-confirmation.jsonl",
+        "sha256": "2b453aec502b8000d4d4b8869e700f9c56f3745a9653563fbae2318d4a020e9b"
+      },
+      "resource_usage": {
+        "seconds": 687.290811000159,
+        "rss_bytes": 1797423104
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 701.22,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-26-native-role-adapter-confirmation",
+        "assessment": "The adapted model scored 186/289 versus 211 for the incumbent and issued 36 wrong versus 31. The paired result has 1 gain and 26 regressions, including 25 new abstentions. Only seven regressions keep the correct top choice below threshold, while 11 favor another leaf and eight favor review directly. All 289 ran at 25.23 pairs/minute from an immutable archived reference.",
+        "examples": [
+          "The chainsaw file remains the leading option below the issuance margin. Several correctly selected surface preparation and electrical variants receive altered raw choices. Native labels are caption-supported provisional references."
+        ],
+        "decision": "Retain the incumbent weights. On the historical difficult supplier cohort, 100 of 114 missing exact offers also lack the target level-3 family. Measure a family-first candidate view using official parent labels and child evidence to see whether this structural recall gap is addressable."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-27-family-first-menu-recall",
+      "hypothesis": "An explicitly indexed level-three parent view can recover missing families and their most supported leaves while protecting six or seven original choices.",
+      "status": "completed",
+      "phase": "Measured family reserve recall for 2,445 matched products",
+      "device": "cpu",
+      "hill_metrics": {
+        "family options compared": 2445
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-27-family-first-menu-recall.json",
+        "sha256": "1399ecb7b1272927027b90be35ad9e4a6cb6728394eec5269949157bd92165f8"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 8.987,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-27-family-first-menu-recall",
+        "assessment": "Compared 2,445 matches across two real-input reference cohorts and the broad synthetic holdout. One family reserve gained seven archived labels but lost 20. Two reserves gained 11 and lost 38. Exact availability fell by 2 or 4 on caption-anchored native and by one on broad synthetic. The policy adds candidates often and with insufficient precision.",
+        "examples": [
+          "A saw-blade leaf and a grease-adapter leaf enter the suspect historical menus, but the reserve removes more correct leaves elsewhere. The broader catalog family option is not strong enough as a default diversion."
+        ],
+        "decision": "Preserve fused eight. Complete a larger measured incumbent coverage slice on the 660 locked families to reduce dependence on the first 180 and establish broader quality and throughput at the selected rank margins."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-28-broad-incumbent-continuation",
+      "hypothesis": "Measure additional held-out families using the selected LoRA, original prompt and eight-option geometry.",
+      "status": "completed",
+      "phase": "Completed the comparison for 240 products across 240 groups",
+      "hill_metrics": {
+        "records": 240,
+        "issued": 216,
+        "eligible": 220,
+        "correct": 213,
+        "wrong": 3,
+        "eligible_candidate": 220,
+        "controls": 20,
+        "reviewed": 20,
+        "first_option_top": 210,
+        "exact_at_1": 212,
+        "median_seconds": 1.791
+      },
+      "scores": {
+        "Broad family holdout · incumbent coverage": {
+          "base": {
+            "records": 240,
+            "issued": 217,
+            "eligible": 220,
+            "correct": 213,
+            "wrong": 3,
+            "eligible_candidate": 220,
+            "controls": 20,
+            "reviewed": 19,
+            "first_option_top": 210,
+            "exact_at_1": 212,
+            "median_seconds": 1.791
+          },
+          "fitted": {
+            "records": 240,
+            "issued": 216,
+            "eligible": 220,
+            "correct": 213,
+            "wrong": 3,
+            "eligible_candidate": 220,
+            "controls": 20,
+            "reviewed": 20,
+            "first_option_top": 210,
+            "exact_at_1": 212,
+            "median_seconds": 1.791
+          }
+        }
+      },
+      "pairs": 240,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 0,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 0
+        },
+        "review_controls": {
+          "new_correct_reviews": 1,
+          "lost_correct_reviews": 0
+        }
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 240,
+        "issued": 217,
+        "eligible": 220,
+        "correct": 213,
+        "wrong": 3,
+        "eligible_candidate": 220,
+        "controls": 20,
+        "reviewed": 19,
+        "first_option_top": 210,
+        "exact_at_1": 212,
+        "median_seconds": 1.791
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-28-broad-incumbent-continuation.jsonl",
+        "sha256": "7995fa4efde2a6428897344e6cf6157a93563403f538ec233c7e4792c889e8a7"
+      },
+      "resource_usage": {
+        "seconds": 443.26284104189835,
+        "rss_bytes": 1217544192
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 459.893,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-28-broad-incumbent-continuation",
+        "assessment": "Completed the ordered 180–419 slice with 240 independent groups. The selected rank rule scored 213/220 exact, 3 wrong, and reviewed all 20 controls. It withheld one inappropriate control issue relative to uniform margin 1.0. The 420 covered identities remain disjoint across traces.",
+        "examples": [
+          "The rank policy avoids a speculative later option on an ambiguous review case while assigning the same eligible leaves. Four other eligible cases abstain."
+        ],
+        "decision": "Use the remaining work to check whether strict corroboration can safely rescue narrow under-margin decisions. Replay the frozen official catalog exact-title resolver only when the same known leaf is the unissued top model choice. Do not introduce new menus or override a model's review choice."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-29-corroborated-title-replay",
+      "hypothesis": "A narrow clean title match could restore incorrectly withheld decisions when it independently agrees with the model top choice and its margin is positive.",
+      "status": "completed",
+      "phase": "Audited independent catalog-title corroboration of model decisions",
+      "scores": {
+        "Hard DirtyInput · clear-title corroboration": {
+          "original": {
+            "records": 335,
+            "issued": 229,
+            "eligible": 323,
+            "correct": 117,
+            "wrong": 106,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 123,
+            "median_seconds": 1.287
+          },
+          "candidate": {
+            "records": 335,
+            "issued": 229,
+            "eligible": 323,
+            "correct": 117,
+            "wrong": 106,
+            "eligible_candidate": 210,
+            "controls": 12,
+            "reviewed": 6,
+            "first_option_top": 173,
+            "exact_at_1": 123,
+            "median_seconds": 1.287
+          }
+        },
+        "Prospective DirtyInput · clear-title corroboration": {
+          "original": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          },
+          "candidate": {
+            "records": 289,
+            "issued": 242,
+            "eligible": 289,
+            "correct": 211,
+            "wrong": 31,
+            "eligible_candidate": 286,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 221,
+            "exact_at_1": 243,
+            "median_seconds": 2.096
+          }
+        },
+        "Broad protected Golden Synthetic · clear-title corroboration": {
+          "original": {
+            "records": 420,
+            "issued": 365,
+            "eligible": 372,
+            "correct": 360,
+            "wrong": 5,
+            "eligible_candidate": 372,
+            "controls": 48,
+            "reviewed": 48,
+            "first_option_top": 358,
+            "exact_at_1": 358,
+            "median_seconds": 1.781
+          },
+          "candidate": {
+            "records": 420,
+            "issued": 365,
+            "eligible": 372,
+            "correct": 360,
+            "wrong": 5,
+            "eligible_candidate": 372,
+            "controls": 48,
+            "reviewed": 48,
+            "first_option_top": 358,
+            "exact_at_1": 358,
+            "median_seconds": 1.781
+          }
+        },
+        "SKG stress · clear-title corroboration": {
+          "original": {
+            "records": 66,
+            "issued": 63,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          },
+          "candidate": {
+            "records": 66,
+            "issued": 63,
+            "eligible": 40,
+            "correct": 22,
+            "wrong": 16,
+            "eligible_candidate": 40,
+            "controls": 26,
+            "reviewed": 1,
+            "first_option_top": 62,
+            "exact_at_1": 20,
+            "median_seconds": 1.678
+          }
+        }
+      },
+      "hill_metrics": {
+        "corroborated decisions": 0
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-29-corroborated-title-replay.json",
+        "sha256": "3cb2a90970d47b4ceed54dbe184e76186d0e7f99abbe077d1521e9c8de380402"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 0.652,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-29-corroborated-title-replay",
+        "assessment": "The strict gate changed zero of 1,110 stored decisions. Across 134 low-margin candidate checks, the inherited resolver independently found a different leaf five times and declined the rest. No valid matching recovery was established.",
+        "examples": [
+          "The Dutch flenshaak title and flenswinkelhaak description use different words. The correct concrete anchor under the drying-products branch illustrates why a generic title alone cannot safely resolve hierarchy."
+        ],
+        "decision": "Retain the rank rule and complete the remaining frozen 240-family slice. Join all 660 protected identities against their source provenance and distinguish performance on exact and ambiguous references."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-30-broad-incumbent-completion",
+      "hypothesis": "Complete the matched evidence for all 660 protected independent families under the selected adapter and original prompt.",
+      "status": "completed",
+      "phase": "Completed the comparison for 240 products across 240 groups",
+      "hill_metrics": {
+        "records": 240,
+        "issued": 234,
+        "eligible": 240,
+        "correct": 230,
+        "wrong": 4,
+        "eligible_candidate": 240,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 231,
+        "exact_at_1": 230,
+        "median_seconds": 1.706
+      },
+      "scores": {
+        "Broad family holdout · incumbent coverage": {
+          "base": {
+            "records": 240,
+            "issued": 237,
+            "eligible": 240,
+            "correct": 231,
+            "wrong": 6,
+            "eligible_candidate": 240,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 231,
+            "exact_at_1": 230,
+            "median_seconds": 1.706
+          },
+          "fitted": {
+            "records": 240,
+            "issued": 234,
+            "eligible": 240,
+            "correct": 230,
+            "wrong": 4,
+            "eligible_candidate": 240,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 231,
+            "exact_at_1": 230,
+            "median_seconds": 1.706
+          }
+        }
+      },
+      "pairs": 240,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 1,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 2
+        },
+        "review_controls": {}
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 240,
+        "issued": 237,
+        "eligible": 240,
+        "correct": 231,
+        "wrong": 6,
+        "eligible_candidate": 240,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 231,
+        "exact_at_1": 230,
+        "median_seconds": 1.706
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-30-broad-incumbent-completion.jsonl",
+        "sha256": "2d2e9d791d246159720f3b1964683f07c82efa35ff383e0514bb4f7305a04ff6"
+      },
+      "resource_usage": {
+        "seconds": 415.4930552919395,
+        "rss_bytes": 1831829504
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 430.423,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-30-broad-incumbent-completion",
+        "assessment": "Finished the final 240 identities of the frozen panel at roughly 35 cases/minute. That slice scored 230 exact and 4 wrong. Across all three disjoint slices the incumbent has 590/612 exact, 9 wrong, and 48/48 reviewed controls. The benchmark is predominantly catalog captions presented in observed supplier shapes.",
+        "examples": [
+          "In this slice the rank rule withholds two additional unsupported choices and one earlier correct choice relative to margin 1.0. The exact same catalog leaf options remain available."
+        ],
+        "decision": "Freeze the previously unscored part of the existing supplier reference archive, using only the available score logs to define novelty. Grade text corroboration without consulting any current model output. Preserve provisional records and counts in separate quality strata."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-31-freeze-new-native-board",
+      "hypothesis": "Broaden actual input evaluation to existing supplier groups without a recorded score and quantify independent textual support before current model inference.",
+      "status": "completed",
+      "phase": "Froze 381 unmeasured supplier references with explicit evidence grade",
+      "breadth_datasets": {
+        "unmeasured native references": 381,
+        "provisional annotation only": 324,
+        "different catalog caption in evidence": 19,
+        "exact caption corroborates annotation": 38
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board.json",
+        "sha256": "e65bb925b1a4104109c462f5529463dabec33e308fa27987e431a2babbba36e6"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 0.806,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-31-freeze-new-native-board",
+        "assessment": "Of 1,196 archived supplier references, available traces showed 815 previously scored identities. The remaining 381 distinct groups span eight supplier profiles, five formats and three detected languages plus und. Independent caption checks corroborate 38 annotations, surface a different caption in 19, and leave 324 as provisional annotation only.",
+        "examples": [
+          "A suction lifter title matches a generic leaf while explicitly named plastic supports the more specific historical reference. A named polyamide fixed wheel shows why an alternate caption is a reason for adjudication and cannot automatically replace its annotation."
+        ],
+        "decision": "Score the first 215 ordered groups with the incumbent fused-eight model and unchanged rank policy. Save uniform-margin comparisons from the same scores and retain the preregistered evidence-grade strata."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-32-new-native-baseline",
+      "hypothesis": "Measure the chosen adapter on newly scored supplier groups before reporting native results by strength of the provisional reference.",
+      "status": "completed",
+      "phase": "Completed the comparison for 215 products across 215 groups",
+      "hill_metrics": {
+        "records": 215,
+        "issued": 142,
+        "eligible": 215,
+        "correct": 66,
+        "wrong": 76,
+        "eligible_candidate": 136,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 113,
+        "exact_at_1": 65,
+        "median_seconds": 2.382
+      },
+      "scores": {
+        "Newly scored DirtyInput · candidate and uniform margins": {
+          "base": {
+            "records": 215,
+            "issued": 181,
+            "eligible": 215,
+            "correct": 74,
+            "wrong": 107,
+            "eligible_candidate": 136,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 113,
+            "exact_at_1": 65,
+            "median_seconds": 2.382
+          },
+          "fitted": {
+            "records": 215,
+            "issued": 142,
+            "eligible": 215,
+            "correct": 66,
+            "wrong": 76,
+            "eligible_candidate": 136,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 113,
+            "exact_at_1": 65,
+            "median_seconds": 2.382
+          }
+        }
+      },
+      "pairs": 215,
+      "paired": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 8,
+          "extra_wrong_issues": 3,
+          "fewer_wrong_issues": 34
+        },
+        "review_controls": {}
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 215,
+        "issued": 181,
+        "eligible": 215,
+        "correct": 74,
+        "wrong": 107,
+        "eligible_candidate": 136,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 113,
+        "exact_at_1": 65,
+        "median_seconds": 2.382
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-32-new-native-baseline.jsonl",
+        "sha256": "d978c75e0cd364fa837b0e347a62f73889117b340ab8c57a45c2ecdfbdf4a9e8"
+      },
+      "resource_usage": {
+        "seconds": 538.5372112500481,
+        "rss_bytes": 1942142976
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 553.643,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-32-new-native-baseline",
+        "assessment": "Scored 215 new native reference groups in about nine minutes. Rank-aware versus uniform gives 66 versus 74 exact and 76 versus 107 wrong. Both give 16 correct and 2 wrong on the 20 caption-corroborated records. The trade-off is entirely in the provisional-only stratum of 184 for this slice.",
+        "examples": [
+          "The stricter margin withholds a point chisel with a wrong provisional choice and a correctly supported countersink. Both are in the annotation-only stratum."
+        ],
+        "decision": "Proceed with the remaining 166 frozen native groups using exactly the same model, choices and thresholds. Do not adjust thresholds using these preliminary results."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-33-new-native-completion",
+      "hypothesis": "Complete the frozen native board to compare accuracy, coverage, and error counts by reference grade without changing the selected recipe.",
+      "status": "completed",
+      "phase": "Completed the comparison for 166 products across 166 groups",
+      "hill_metrics": {
+        "records": 166,
+        "issued": 122,
+        "eligible": 166,
+        "correct": 52,
+        "wrong": 70,
+        "eligible_candidate": 106,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 96,
+        "exact_at_1": 54,
+        "median_seconds": 2.6
+      },
+      "scores": {
+        "Newly scored DirtyInput · candidate and uniform margins": {
+          "base": {
+            "records": 166,
+            "issued": 137,
+            "eligible": 166,
+            "correct": 52,
+            "wrong": 85,
+            "eligible_candidate": 106,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 96,
+            "exact_at_1": 54,
+            "median_seconds": 2.6
+          },
+          "fitted": {
+            "records": 166,
+            "issued": 122,
+            "eligible": 166,
+            "correct": 52,
+            "wrong": 70,
+            "eligible_candidate": 106,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 96,
+            "exact_at_1": 54,
+            "median_seconds": 2.6
+          }
+        }
+      },
+      "pairs": 166,
+      "paired": {
+        "eligible": {
+          "correct_gains": 2,
+          "correct_regressions": 2,
+          "extra_wrong_issues": 2,
+          "fewer_wrong_issues": 17
+        },
+        "review_controls": {}
+      },
+      "device": "mps",
+      "baseline_metrics": {
+        "records": 166,
+        "issued": 137,
+        "eligible": 166,
+        "correct": 52,
+        "wrong": 85,
+        "eligible_candidate": 106,
+        "controls": 0,
+        "reviewed": 0,
+        "first_option_top": 96,
+        "exact_at_1": 54,
+        "median_seconds": 2.6
+      },
+      "diagnostics": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-33-new-native-completion.jsonl",
+        "sha256": "6b5d12314a7e15a4110323daa5bd45214a4a5f6ae586a06887c82217cbc233bd"
+      },
+      "resource_usage": {
+        "seconds": 450.88551295921206,
+        "rss_bytes": 1595293696
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 465.405,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-33-new-native-completion",
+        "assessment": "Completed all 166 remaining identities in about seven minutes. The final native board gives 118 of 381 exact and 146 wrong against provisional labels at the rank-aware rule, versus 126 exact and 192 wrong at the uniform rule. Both score 31 exact and four wrong on the 38 caption-corroborated items. The expected category was offered for 242 of all 381 references.",
+        "examples": [
+          "A diamond cutting disc loses a wrong issue under the conservative rule. A street broom loses a correct issue, balanced in this slice by correct recoveries from the lower first-position margin."
+        ],
+        "decision": "Join exactly matching model score slices for the 381 native and 660 synthetic records. Audit duplicate groups, held-out coverage, catalog validity, classification hierarchy, and structured JSON generation. Report each evidence stratum separately."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-34-joined-outcomes-audit",
+      "hypothesis": "Validate coverage, exact and wrong outcomes by provenance, and verify that each preserved decision produces a valid catalog payload and schema-valid result.",
+      "status": "completed",
+      "phase": "Verified joined measurements and official result payloads",
+      "scores": {
+        "New DirtyInput · provisional references": {
+          "uniform": {
+            "records": 381,
+            "issued": 318,
+            "eligible": 381,
+            "correct": 126,
+            "wrong": 192,
+            "eligible_candidate": 242,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 209,
+            "exact_at_1": 119,
+            "median_seconds": 2.466,
+            "eligible_issued": 318,
+            "eligible_abstained": 63,
+            "eligible_coverage": 0.8346456692913385,
+            "exact_rate_among_eligible_issued": 0.39622641509433965,
+            "eligible_overall_exact": 0.33070866141732286
+          },
+          "ranked": {
+            "records": 381,
+            "issued": 264,
+            "eligible": 381,
+            "correct": 118,
+            "wrong": 146,
+            "eligible_candidate": 242,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 209,
+            "exact_at_1": 119,
+            "median_seconds": 2.466,
+            "eligible_issued": 264,
+            "eligible_abstained": 117,
+            "eligible_coverage": 0.6929133858267716,
+            "exact_rate_among_eligible_issued": 0.44696969696969696,
+            "eligible_overall_exact": 0.30971128608923887
+          }
+        },
+        "Broad Golden Synthetic · 660 independent families": {
+          "uniform": {
+            "records": 660,
+            "issued": 604,
+            "eligible": 612,
+            "correct": 592,
+            "wrong": 11,
+            "eligible_candidate": 612,
+            "controls": 48,
+            "reviewed": 47,
+            "first_option_top": 589,
+            "exact_at_1": 588,
+            "median_seconds": 1.755,
+            "eligible_issued": 603,
+            "eligible_abstained": 9,
+            "eligible_coverage": 0.9852941176470589,
+            "exact_rate_among_eligible_issued": 0.9817578772802653,
+            "eligible_overall_exact": 0.9673202614379085
+          },
+          "ranked": {
+            "records": 660,
+            "issued": 599,
+            "eligible": 612,
+            "correct": 590,
+            "wrong": 9,
+            "eligible_candidate": 612,
+            "controls": 48,
+            "reviewed": 48,
+            "first_option_top": 589,
+            "exact_at_1": 588,
+            "median_seconds": 1.755,
+            "eligible_issued": 599,
+            "eligible_abstained": 13,
+            "eligible_coverage": 0.9787581699346405,
+            "exact_rate_among_eligible_issued": 0.9849749582637729,
+            "eligible_overall_exact": 0.9640522875816994
+          }
+        }
+      },
+      "hill_metrics": {
+        "schema-validated records": 1041,
+        "invalid catalog paths": 0
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-34-joined-outcomes-audit.json",
+        "sha256": "52cc37e7cf7ca943e0f31b2ff3f16bdb0712fb8151efd171f7b774b95b250506"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 0.723,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-34-joined-outcomes-audit",
+        "assessment": "Joined 660 synthetic and 381 native independent and nonduplicate identities. All 1,041 selected results serialized against the official output schema. All 863 classified payloads carry legitimate Dutch level-four hierarchies. The board supplies direct evidence of retrieval and decision limitations, with no claimed full-population accuracy.",
+        "examples": [
+          "The corroborated native subset scores 31/38 with either rule. The 51 source-anchored Golden Synthetic exact references score 50/51, separate from 540/561 on the layout-only exact references."
+        ],
+        "decision": "Use the last inference window to retest guarded exact-prefix caching on a new native subset that is disjoint from the first 96 timing comparisons. Keep the fixed buffer and complete the reporting and state update after the checkpoint."
+      }
+    },
+    {
+      "id": "teacher-robustness-3h-20261124-35-native-prefix-confirmation",
+      "hypothesis": "Repeat exact-prompt caching with the frozen numerical guard on other real supplier articles and measure fresh timing and decision parity.",
+      "status": "completed",
+      "phase": "Measured guarded prefix reuse for 78 product groups",
+      "scores": {
+        "Newly scored DirtyInput · guarded prefix": {
+          "original": {
+            "records": 78,
+            "issued": 61,
+            "eligible": 78,
+            "correct": 22,
+            "wrong": 39,
+            "eligible_candidate": 49,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 45,
+            "exact_at_1": 23,
+            "median_seconds": 2.69,
+            "total_model_seconds": 213.524
+          },
+          "cached": {
+            "records": 78,
+            "issued": 61,
+            "eligible": 78,
+            "correct": 22,
+            "wrong": 39,
+            "eligible_candidate": 49,
+            "controls": 0,
+            "reviewed": 0,
+            "first_option_top": 45,
+            "exact_at_1": 23,
+            "median_seconds": 2.326,
+            "total_model_seconds": 209.6
+          }
+        }
+      },
+      "pairs": 78,
+      "hill_metrics": {
+        "records": 78,
+        "identical leaf or review": 78,
+        "identical top option": 78,
+        "filled": 1,
+        "hit": 77,
+        "guard recomputation": 11
+      },
+      "device": "mps",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-35-native-prefix-confirmation.json",
+        "sha256": "80c1603375996aba97c06e2ab863a072b7aed92547fa6f2158d6e3dcb4d5662a"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 442.275,
+      "review": {
+        "id": "teacher-robustness-3h-20261124-35-native-prefix-confirmation",
+        "assessment": "The independent native run preserved all 78 exact selected leaf/review statuses and all 78 top options. Measured model time was 213.524 seconds without cache and 209.600 with the 0.35 decision guard. Eleven borderline cases required a full recomputation. The net 1.84 percent speedup is much smaller than the first 96-case estimate.",
+        "examples": [
+          "A long native supplier prompt reuses the fixed 104-token prefix. Near-margin native cases consume both the cached score and a full forward, reducing bandwidth gains while preserving output."
+        ],
+        "decision": "Keep guarded prefix reuse as an experimental throughput option and leave the incumbent weight and retrieval recipe selected. Close and verify the session without requesting an experimental time extension."
+      }
+    }
+  ],
+  "updated_at": "2026-11-24T07:14:14.946131+00:00",
+  "finished_at": "2026-11-24T07:14:14.925737+00:00",
+  "final": {
+    "report": [
+      "The incumbent LFM3-1.7B LoRA 696 remains the leading experimental model. The selected recipe uses fused eight and the existing rank-aware margins.",
+      "The session scanned 1,058,237 eligible training records and staged 890 independent families. The role-focused warm fit performed 286 Metal optimizer updates in six supplier shapes and three languages. Five verified checkpoints were retained.",
+      "The role adapter gained two exact outcomes on the 200 eligible reference development records. It regressed to 186 of 289 exact on the prospective supplier references, versus 211 for the incumbent. It remains experimental.",
+      "The synthetic reference filter moved the independent confirmation result from 135 to 168 of 200 eligible exact decisions. Wrong issues fell from 26 to five. Its strict trigger did not occur in the 300,085 audited raw supplier groups.",
+      "An explicit SKG rating guard produced 37 of 40 correct outcomes and reviewed all 26 omissions on the protected rating contrast. Two additional exact decisions were recovered on the hard provisional native replay with four fewer wrong outcomes.",
+      "Across the full 660-family synthetic board, the selected recipe issued 590 exact and nine wrong classifications on 612 eligible records and reviewed all 48 designated controls. It scored 50 of 51 among the records with a direct category or observed family anchor.",
+      "On 381 newly scored real supplier groups the selected rule matches 118 provisional labels, differs on 146, and reviews 117. The uniform rule matches 126, differs on 192, and reviews 63. Both match 31 of 38 annotations independently corroborated by a catalog caption.",
+      "The shortlist contained the provisional target in 242 of 381 newly scored supplier groups. Provisional references and omitted candidates limit conclusions about accuracy on the complete source population.",
+      "The final audit reproduced 1,041 unique, schema-valid results and verified all 863 issued Dutch catalog payloads. The audit represents benchmark serialization in the reused runtime contract.",
+      "Component experiments compared host-context filtering, standards, family-first search, option ordering, compact prompts, and narrow title corroboration. Their accepted coverage, quality, or compute trade-offs did not justify selection for this recipe.",
+      "The Teacher personally reviewed 35 bounded runs. 31 completed and 4 failed before recovery. Recorded run time was 142 minutes, with the rest of the session used for analysis, preparation, and verification.",
+      "Guarded prefix caching matched every model decision on both disjoint cohorts, 96 and 78 records respectively. Net measured model-time improvement was 10.4 percent on the first cohort and 1.84 percent on the independent native cohort.",
+      "The three final verification suites passed, with 82 tests for the sealed reference bundle, eight task tests, and five framework tests. The exact task and framework specifications, the central model allowlist, and all input hashes matched the starting inventory."
+    ],
+    "datasets": {
+      "skg_technical_contrast": "datasets/checkdata/goldensynthetic/skg-variant-contrast-v1.manifest.json",
+      "reference_context_contrast": "datasets/checkdata/goldensynthetic/reference-context-contrast-v1.manifest.json",
+      "reference_role_curriculum": "datasets/syntheticdata/reference-role-curriculum-v1.manifest.json",
+      "native_role_coverage": "datasets/checkdata/native-role-coverage-300085-v1.manifest.json",
+      "broad_family_holdout_660": "datasets/checkdata/goldensynthetic/broad-family-holdout-660-v1.manifest.json",
+      "native_unmeasured_381": "datasets/checkdata/native-unmeasured-references-381-v1.manifest.json"
+    },
+    "checkpoints": [
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0064",
+        "steps": 64,
+        "examples": 760,
+        "files": {
+          "adapter_model.safetensors": "6a4af870192233a8a8faaf9f9053c3f2b83896714d5519cac2ec6f261bcbff44",
+          "training.json": "e3abfe42199b0fdc1c523ea603ce8f73db66b572be186ba121514cf92e761e58",
+          "optimizer.pt": "cc61015b8e293d6decb41b38bc4dabb685a01670c0bdf5a5d6b7ed22ae1d2c00",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0128",
+        "steps": 128,
+        "examples": 824,
+        "files": {
+          "adapter_model.safetensors": "a2c80373f2dafdc88f06440ea1719a5d0b83d6b62a3ec89dc33855a8a9ef26b2",
+          "training.json": "498597e8b220914b4e7fd6b4136c257a156e5d6ef6abff12459a10faf4d0ae92",
+          "optimizer.pt": "ea7e2a9006ef4292396ad316a80ce2cc6b7170b822db7e18b8aafff5946a520c",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0192",
+        "steps": 192,
+        "examples": 888,
+        "files": {
+          "adapter_model.safetensors": "1bc2a79c6f71403da9b1e921f1a61e1e89bf3751e070cae9af938343f8663a2e",
+          "training.json": "e41c85d9069fec11f5dee60c4d35d420be29e4a5bbbd0c5baea0c1bbb5c78caf",
+          "optimizer.pt": "62477e63b96f228b26b41d8c37ec5b57795b7016615e538c82f8d472e5d1195c",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0256",
+        "steps": 256,
+        "examples": 952,
+        "files": {
+          "adapter_model.safetensors": "dc48bb0f33e08b718d5b87f0a1afdf36bb188e47f6ee97fac84c0e648d4b9d2a",
+          "training.json": "2b4a381c5ab00f60305d01f9fd1e79bdbbd6e4abd4d7ab823184218ce36c7c68",
+          "optimizer.pt": "0290bf6b599b6d3c994ca3a61c1d3835d6488e372464e5204e8d60fdf934f2e5",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-13-fit-reference-contrast-step-0286",
+        "steps": 286,
+        "examples": 982,
+        "files": {
+          "adapter_model.safetensors": "00ebf6f1643dccd91a1e7c07b1df300263d38a7e7607377d0c21aa7b56e82f14",
+          "training.json": "6eefac07784dac49c430c660b191c9c9c3b891bae6fe551a57adf4cd69930d39",
+          "optimizer.pt": "f8e42557baba87e092141d0e5527c98366bea395c8542dac7dc26241210dd3df",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      }
+    ],
+    "known_problems": [
+      "Native labels are provisional. Caption-anchored confirmation selects products with recognizable official wording.",
+      "Candidate availability still constrains the difficult supplier panel. The localized stress panel exposes gaps in English and unknown-language inputs.",
+      "The selected recipe remains experimental. A release requires an independent integration and output-contract gate.",
+      "Full-catalog fixtures use official hierarchy cues. Independent family-held-out measurements require an exposure check for the selected checkpoint.",
+      "Technical punctuation affects official labels. Model performance on the word-only collision groups remains unmeasured.",
+      "Workbook choices remain weaker than other formats, and the two largest archives have pending complete paired reader verification.",
+      "The real supplier benchmark uses provisional labels. Only 38 references on the new 381-group board have an independent caption match, and 19 carry a different catalog caption.",
+      "The exact supplied-item reference gate activated on the synthetic challenge and did not activate across the sampled 300,085 native groups.",
+      "All recorded model, panel, and output artifacts reside in the local versioned artifact structure. The artifact hashes and paths are tracked in Git. Large binaries and confidential records use local retrieval."
+    ],
+    "next_steps": [
+      "Expand native label corroboration across groups whose documented product and supplier references disagree. Keep the existing real scopes comparable and continue on protected synthetic data.",
+      "Investigate broad candidate recovery beyond textual caption matches. Use group-weighted recall and paired model outcomes.",
+      "Use the retained incumbent as the calibration reference and preserve the objective coverage and error trade-offs for different input evidence grades.",
+      "Carry the guarded exact-prefix experiment forward only within its verified backend and decision policy."
+    ]
+  }
+}
