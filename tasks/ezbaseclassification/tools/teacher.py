@@ -190,14 +190,17 @@ def catalog_refresh(refresh, source, state, retain_pinned):
     affected = {"/".join(path.split("/")[:3]) for path in added | removed | renamed}
     exclusions = read_json(TASK / state["datasets"]["million_training_exclusions"])
     dataset = read_json(TASK / state["datasets"]["catalog_expanded_training"])
-    if not affected <= set(exclusions["family_ids"]) or affected & set(dataset["family_ids"]):
-        raise ValueError("Catalog changes overlap the admissible training curriculum")
+    protected = affected & set(exclusions["family_ids"])
+    training_overlap = affected & set(dataset["family_ids"])
     return {**refreshed, "comparison": {
         "retained_experimental_version": source["version"], "added_paths": sorted(added),
         "removed_paths": sorted(removed), "changed_descriptions": sorted(renamed),
-        "protected_affected_families": sorted(affected),
+        "protected_affected_families": sorted(protected),
+        "affected_training_families": sorted(training_overlap),
+        "affected_families": sorted(affected),
         "refresh_manifest": str(refresh.resolve().relative_to(ROOT)), "refresh_manifest_sha256": digest(refresh),
-        "comparison_scope": "The existing catalog remains pinned for reproducible experiments.",
+        "comparison_scope": "The existing catalog remains pinned for reproducible experiments. "
+                            "Any affected training or evaluation data requires review before migration.",
     }}
 
 

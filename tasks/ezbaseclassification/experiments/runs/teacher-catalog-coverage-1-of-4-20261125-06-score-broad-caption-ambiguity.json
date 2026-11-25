@@ -1,0 +1,112 @@
+{
+  "id": "teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Compare a conservative ambiguity guard against the incumbent model on a large independent set of current catalog leaves, separating genuine abstention from shortlist and model errors.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_scale_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-05-map-catalog-evidence-ambiguity-reduced-panel.jsonl.gz",
+    "records": 51863,
+    "sha256": "e8e4bac036fd5aa046603c9616cf17882e9e9423d56201d873430bc89389e35d",
+    "payload_sha256": "d84c96bb78b1c9da892f282fb0d0c988b26a837a127c84889ba56beb313eef8e"
+  },
+  "exclude": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families-panel.jsonl.gz",
+      "records": 390,
+      "sha256": "d2854931d97b73fbcf43725606532899ebe5d3c2a3d5aeb7afb229e603aed627",
+      "payload_sha256": "94051de12b3ee09315a3caad52fe6addd0202a3fdfd1f901b74ee29b80725cc9"
+    }
+  ],
+  "native": {
+    "corroborated": {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+      "records": 589,
+      "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+      "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+    },
+    "heterogeneous": {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+      "records": 381,
+      "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+      "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+    }
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "target_records": 820,
+  "controls_target": 110,
+  "seed": 892453,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-05-map-catalog-evidence-ambiguity-reduced-panel.jsonl.gz": "e8e4bac036fd5aa046603c9616cf17882e9e9423d56201d873430bc89389e35d",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families-panel.jsonl.gz": "d2854931d97b73fbcf43725606532899ebe5d3c2a3d5aeb7afb229e603aed627",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_catalog_scale_evaluate.py": "fa8ee9eee0049637b7f670acbe9318c5143dc1a4f92ffb1942898c3d280b2e64",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/catalog_ambiguity.py": "cd93d8b3be842023152b1c399537f12eb95a45b5e6a0770980a17eb57d359227",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-coverage-1-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T10:24:56.954060+00:00",
+  "status": "completed",
+  "elapsed_seconds": 843.078,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T11:15:31.055127+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T11:08:56.309459+00:00"
+}

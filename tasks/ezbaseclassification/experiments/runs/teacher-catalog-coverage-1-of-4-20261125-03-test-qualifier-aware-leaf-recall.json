@@ -1,0 +1,85 @@
+{
+  "id": "teacher-catalog-coverage-1-of-4-20261125-03-test-qualifier-aware-leaf-recall",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "A candidate supported by both the text naming the sold object and distinct qualifiers in occupied detail fields may recover leaf variation lost in generic captions, without training on protected classes.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_qualified_leaf_recall.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-1-of-4-20261125-03-test-qualifier-aware-leaf-recall.json"
+  ],
+  "cohorts": {
+    "heterogeneous": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      }
+    },
+    "corroborated": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      }
+    },
+    "catalog_without_path": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+        "records": 51868,
+        "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+        "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+      },
+      "sample_modulus": 19
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4"
+  },
+  "implementations": {
+    "tools/hill_qualified_leaf_recall.py": "3966c8f52b93e881927a730c6e01a52723288da8d11d6d36650a59bc46402b43",
+    "tools/hill_catalog_wide_coverage.py": "42601d03dfb923e2524eac5ec071feea9f9f3b2e33b9e0e49953e31dfe46fb40",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-coverage-1-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T09:23:14.519674+00:00",
+  "status": "completed",
+  "elapsed_seconds": 37.93,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T11:15:31.055127+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T09:23:52.523619+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "teacher-catalog-coverage-1-of-4-20261125-01-measure-all-catalog-leaves",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "A full-leaf measured inventory will identify catalog categories reachable through weighted retrieval and explicit hierarchy corroboration, including labels absent from the fitted model's own training examples.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_wide_coverage.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-1-of-4-20261125-01-measure-all-catalog-leaves.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+    "records": 51868,
+    "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "checkpoint": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_catalog_wide_coverage.py": "42601d03dfb923e2524eac5ec071feea9f9f3b2e33b9e0e49953e31dfe46fb40",
+    "tools/retrieval_scale_trial.py": "921afb5af823a17ce2ceb133b8019b356b42f8706ac03736c59e76c63d339be5",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

@@ -272,7 +272,14 @@
     "experiments/runs/teacher-poc-followup-4-of-4-20261125-20-check-prioritized-sold-fields-original-native.json",
     "experiments/runs/teacher-poc-followup-4-of-4-20261125-21-audit-native-sold-field-order-reach.json",
     "experiments/runs/teacher-poc-followup-4-of-4-20261125-22-audit-final-series-classifications.json",
-    "experiments/runs/teacher-poc-followup-4-of-4-20261125-23-verify-final-audit-model-provenance.json"
+    "experiments/runs/teacher-poc-followup-4-of-4-20261125-23-verify-final-audit-model-provenance.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-01-measure-all-catalog-leaves.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-02-test-sold-caption-without-assortment.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-03-test-qualifier-aware-leaf-recall.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-05-map-catalog-evidence-ambiguity.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity.json",
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-07-verify-all-current-json-paths.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -312,7 +319,8 @@
     "protected_device_variant_568": "datasets/checkdata/goldensynthetic/protected-device-variant-568-v1.manifest.json",
     "source_shaped_device_variant_curriculum": "datasets/syntheticdata/source-shaped-device-variant-curriculum-v1.manifest.json",
     "source_shaped_device_variant_with_replay": "datasets/syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json",
-    "native_compatibility_variant_profile": "datasets/checkdata/native-compatibility-variant-profile-v1.manifest.json"
+    "native_compatibility_variant_profile": "datasets/checkdata/native-compatibility-variant-profile-v1.manifest.json",
+    "current_catalog_coverage": "datasets/checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -905,20 +913,19 @@
     "experiments/evaluations/teacher-poc-followup-1-of-4-20261124.json",
     "experiments/evaluations/teacher-poc-followup-2-of-4-20261125.json",
     "experiments/evaluations/teacher-poc-followup-3-of-4-20261125.json",
-    "experiments/evaluations/teacher-poc-followup-4-of-4-20261125.json"
+    "experiments/evaluations/teacher-poc-followup-4-of-4-20261125.json",
+    "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json"
   ],
   "known_problems": [
-    "Wide native classification remains limited by missing level-four options on 139 of 381 matched groups, and native reference agreement remains substantially below the protected PoC outcome.",
-    "The candidate reduces wrong outcomes on both supplier boards but loses two exact labels on the broader one.",
-    "The sold-field ordering experiment has strong scoped protected evidence and only 12 matched native activations with validated outcomes.",
-    "The publisher catalog moved a protected leaf between groups. Comparisons still use a pinned prior catalog for consistency.",
-    "Local weights, score traces, indexes and dataset bodies require the artifact store or reconstruction from pinned manifests."
+    "The real supplier reference needles are heterogeneous. The eight choices omit the expected leaf for 139 of 381 supplier groups and combined qualifiers rescue only four records.",
+    "The official snapshot moved one class and removed another. The latter overlaps an admissible training family. Check migration before packaging a release using the updated snapshot.",
+    "Reduced official captions are often easier than supplier product prose. Results with these fixtures cannot establish broad real-data classification accuracy.",
+    "The reduced historical fixture extractor treats an item named Assortment as a field when the field separator is absent. A second variant retains that leaf. German is sparse in the evaluated model panels."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Use the context LoRA 912 as the experimental training reference for later sessions.",
-    "Expand measured level-four option recovery on representative unseen supplier products before considering changes to the standard eight-choice menu.",
-    "Keep the validated input-order candidate available and evaluate a larger triggered native cohort before integrating it into a default runtime."
+    "Compare semantic retrieval at the exact leaf level on supplier candidates that lack the target instead of relying on family vectors followed by lexical ranking.",
+    "Prioritize exact-leaf support across new families and languages while preserving the catalog-grounded caption ambiguity improvements. Test catalog changes against the existing release and all recorded hashes."
   ],
   "sessions": [
     {
@@ -1046,6 +1053,15 @@
       "report": "deliverables/CurrentState/session-teacher-poc-followup-4-of-4-20261125.html",
       "experimental_seconds": 6071.064,
       "status": "completed"
+    },
+    {
+      "id": "teacher-catalog-coverage-1-of-4-20261125",
+      "started_at": "2026-11-25T09:15:31.055127+00:00",
+      "finished_at": "2026-11-25T11:11:03.632061+00:00",
+      "evaluation": "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json",
+      "report": "deliverables/CurrentState/session-teacher-catalog-coverage-1-of-4-20261125.html",
+      "experimental_seconds": 1289.3149999999998,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -1106,7 +1122,8 @@
     "checkdata/goldensynthetic/protected-device-variant-568-v1.manifest.json": "ef5db09b204b4c891c25e3aad2dc053917bfa4102a94e60aab1574e070fb7ecb",
     "syntheticdata/source-shaped-device-variant-curriculum-v1.manifest.json": "e48f2d2cc0453d92ea5a93c15a9f8c8b7ddb7ded10c9f1676285c8aa8292ea4b",
     "syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json": "ead4a47c52a7994549ff309d58cd00c63094557a438c5b26fbc629ff3cd0dd2b",
-    "checkdata/native-compatibility-variant-profile-v1.manifest.json": "6d018c14abf1e039be80cb5bfd340205e909ba6af8a572f74334f05c60235aa5"
+    "checkdata/native-compatibility-variant-profile-v1.manifest.json": "6d018c14abf1e039be80cb5bfd340205e909ba6af8a572f74334f05c60235aa5",
+    "checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json": "1cda0e7922375b2c5b41d7d5340caa51a6e80d649d238484640441e709f8fafe"
   },
   "task_history": [
     {
@@ -1703,5 +1720,13 @@
       "teacher-poc-followup-4-of-4-20261125"
     ],
     "status": "complete"
+  },
+  "teacher_catalog_coverage_series": {
+    "requested_sessions": 4,
+    "budget_per_session_seconds": 7200,
+    "completed_sessions": [
+      "teacher-catalog-coverage-1-of-4-20261125"
+    ],
+    "status": "in_progress"
   }
 }

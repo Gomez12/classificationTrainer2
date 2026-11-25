@@ -1,0 +1,100 @@
+"""Check evidence boundaries and the explicit pinned-catalog refresh path."""
+
+import gzip
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from framework.methodology.state import digest, write_json
+from hill_catalog_wide_coverage import CatalogAnchor
+from hill_qualified_leaf_recall import reduced_evidence
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_ambiguity import ambiguous_literal
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_evidence import CaptionAgreement
+from teacher import catalog_refresh
+
+
+class CatalogCoverageTest(unittest.TestCase):
+    def test_literal_ambiguity_keeps_real_attributes_available_to_the_model(self):
+        paths = ("1/2/3/4", "9/8/7/6")
+        title_fields = {"name"}
+        description_fields = {"description"}
+        order_fields = {"ordered variant"}
+        localized_titles = {"item description"}
+        self.assertTrue(ambiguous_literal("Name: Case | Item description: Case",
+                                          paths, title_fields, description_fields, order_fields, localized_titles))
+        for evidence in ("Name: Case | Material: polymer", "Name: Case | Description: closed steel transport case",
+                         "Name: Case | Description: Ordered variant: Case | Rated load: 80 kg"):
+            self.assertFalse(ambiguous_literal(evidence, paths, title_fields, description_fields, order_fields,
+                                               localized_titles))
+
+    def test_caption_agreement_intersects_translated_paths_and_rejects_conflict(self):
+        leaves = ("1/2/3/4", "1/2/3/5")
+        names = {
+            leaves[0]: {"en": ("A", "B", "C", "Spring clip"), "de": ("D", "E", "F", "Klammer")},
+            leaves[1]: {"en": ("A", "B", "C", "Safety clip"), "de": ("D", "E", "F", "Klammer")},
+        }
+        catalog = SimpleNamespace(leaves=leaves, languages=("en", "de"), labels=lambda path, lang: names[path][lang])
+        check = CaptionAgreement(catalog, {"name"}, {"description"})
+        evidence = "Name: F | Bestellte Ausführung: Klammer | Sortiment: D / E / F"
+        unspecific = check.inspect(evidence)
+        self.assertEqual(unspecific.paths, leaves)
+        self.assertIsNone(unspecific.corroborated)
+        precise = check.inspect(f"{evidence} | Lieferantenspezifikation (en): A / B / C / Spring clip")
+        self.assertEqual(precise.corroborated, leaves[0])
+        conflicting = check.inspect(f"{evidence} | Lieferantenspezifikation (en): A / B / C / Other part")
+        self.assertEqual(conflicting.reason, "translations disagree")
+
+    def test_hierarchy_corroborates_a_unique_item_and_rejects_conflicting_items(self):
+        paths = {"10/20/30/40": ("Fasteners", "Chemical anchors", "Installation tools", "Case"),
+                 "11/21/31/41": ("Tools", "Hand tools", "Storage", "Case"),
+                 "10/20/30/42": ("Fasteners", "Chemical anchors", "Installation tools", "Nozzle")}
+        nodes = {"/".join(path.split("/")[:i + 1]): {"en": label}
+                 for path, labels in paths.items() for i, label in enumerate(labels)}
+        source = SimpleNamespace(leaves=tuple(paths), nodes=nodes,
+                                 labels=lambda path, language: paths[path])
+        anchor = CatalogAnchor(source, {"Name"}, {"Description"})
+        assortment = "Assortment: Fasteners / Chemical anchors / Installation tools"
+        self.assertEqual(anchor.match(f"Name: Case | {assortment}"), "10/20/30/40")
+        self.assertEqual(anchor.match(f"Name: Installation tools | Description: Ordered variant: Case | {assortment}"),
+                         "10/20/30/40")
+        self.assertIsNone(anchor.match(f"Name: Nozzle | Description: Ordered variant: Case | {assortment}"))
+        self.assertIsNone(anchor.match("Name: Case"))
+
+    def test_removing_catalog_context_preserves_product_names_with_slashes(self):
+        evidence = ("Name: Connector A / B / C / D | Description: Assortment: Branch / Section / Group"
+                    " | Supplier specification (en): Branch / Section / Group / Item"
+                    " | Specification: A / B / C / D")
+        self.assertEqual(reduced_evidence(evidence),
+                         "Name: Connector A / B / C / D | Specification: A / B / C / D")
+
+    def test_explicit_pinning_records_changes_to_admitted_training_families(self):
+        with TemporaryDirectory() as directory:
+            workspace = Path(directory).resolve()
+            pinned = workspace / "previous.json.gz"
+            new = workspace / "latest.json.gz"
+            base = {"languages": ["en"], "system": "EZ-base"}
+            with gzip.open(pinned, "wt", encoding="utf-8") as out:
+                json.dump({**base, "nodes": {"1/2/3/4": {"en": "Retired"}}}, out)
+            with gzip.open(new, "wt", encoding="utf-8") as out:
+                json.dump({**base, "nodes": {"1/2/5/4": {"en": "Moved"}}}, out)
+            refresh = workspace / "latest.source.json"
+            write_json(refresh, {"version": "latest", "snapshot": new.name, "snapshot_sha256": digest(new)})
+            write_json(workspace / "guard.json", {"family_ids": ["1/2/5"]})
+            write_json(workspace / "training.json", {"family_ids": ["1/2/3"]})
+            source = {"version": "previous", "snapshot_sha256": digest(pinned)}
+            state = {"datasets": {"million_training_exclusions": "guard.json",
+                                  "catalog_expanded_training": "training.json"}}
+            with (patch("teacher.ROOT", workspace), patch("teacher.TASK", workspace),
+                  patch("teacher.CATALOG", pinned)):
+                with self.assertRaisesRegex(ValueError, "needs review"):
+                    catalog_refresh(refresh, source, state, False)
+                result = catalog_refresh(refresh, source, state, True)
+            comparison = result["comparison"]
+            self.assertEqual(comparison["retained_experimental_version"], "previous")
+            self.assertEqual(comparison["affected_training_families"], ["1/2/3"])
+            self.assertEqual(comparison["protected_affected_families"], ["1/2/5"])
+            self.assertEqual(comparison["added_paths"], ["1/2/5/4"])
+            self.assertEqual(comparison["removed_paths"], ["1/2/3/4"])
