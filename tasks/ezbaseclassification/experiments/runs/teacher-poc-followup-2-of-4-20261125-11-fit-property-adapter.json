@@ -1,0 +1,88 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Low-rate adaptation on a broad physical-format property curriculum should improve recognition of subtype evidence when the first option is a generic distractor.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-10-build-product-property-curriculum-training.jsonl.gz",
+    "records": 4479,
+    "sha256": "059dac8a38ec1725f966607ec07689495afdb406156608587be3abb3f1a83709",
+    "payload_sha256": "3b35b35471ca133f0c1481d0c8e3b3aa6c4561d4584798b296c253a82907b74b"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 981523,
+  "target_examples": 1700,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 1e-05,
+  "checkpoint_every": 75,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.1,
+  "missing_option_fraction": 0,
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715",
+    "steps": 715,
+    "examples": 10522,
+    "files": {
+      "adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+      "training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+      "optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-10-build-product-property-curriculum-training.jsonl.gz": "059dac8a38ec1725f966607ec07689495afdb406156608587be3abb3f1a83709",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "257935187550c5b7103f680a3116120e2e28a6be129ace3f98485e022615e656",
+    "tools/hill_training_schedule.py": "7b0354c39f9cf99b19849d9b4386fff71457a039265c108ec96e6af9ecacd45b",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  },
+  "session_id": "teacher-poc-followup-2-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T00:48:02.882797+00:00",
+  "status": "completed",
+  "elapsed_seconds": 850.671,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T02:19:07.738693+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T01:02:13.632452+00:00"
+}

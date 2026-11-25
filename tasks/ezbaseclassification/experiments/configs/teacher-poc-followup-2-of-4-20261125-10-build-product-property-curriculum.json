@@ -1,0 +1,55 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-10-build-product-property-curriculum",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Finalize the same broad property bank using the verified availability of independent unused review controls and retain the fixed ordinary replay quota.",
+  "run_limit_seconds": 720,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_property_curriculum.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-10-build-product-property-curriculum.json"
+  ],
+  "checkpoint": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715",
+    "steps": 715,
+    "examples": 10522,
+    "files": {
+      "adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+      "training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+      "optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz",
+    "sha256": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    "payload_sha256": "b642e6f06f9db3ec21d9a8a19a03f103f3103e6a3f32a2e514a5cdae0ff1e74f",
+    "records": 16254
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "replay": 700,
+  "review": 140,
+  "minimum_property_cases": 1800,
+  "seed": 981522,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-fit-5h-20261124/teacher-broad-fit-5h-20261124-01-stage-training-bank-training.jsonl.gz": "c6a663fb28390abe1b77d9967249dd67c34a8661758ad6742c4da22565d7bcac",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_property_curriculum.py": "276285e865b1230cd6cdec7dc16ffc741b7374776c127ee55e0e7c5fc189d268",
+    "tools/hill_split_evidence_benchmark.py": "c6ff7bc2ee755ad777a1da7c33d2e7a6fb154997b627542815ccd3524909ddff",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  }
+}

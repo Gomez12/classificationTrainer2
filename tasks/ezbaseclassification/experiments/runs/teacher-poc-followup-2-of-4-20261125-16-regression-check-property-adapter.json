@@ -1,0 +1,86 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-16-regression-check-property-adapter",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Check that a property-focused warm fit retains correctness on the previous broad held-out Golden Synthetic panel beyond the specialized split task.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-16-regression-check-property-adapter.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+    "records": 448,
+    "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+  },
+  "threshold": 1,
+  "target_records": 448,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-19-regression-check-broad-poc.jsonl",
+    "sha256": "5fb00874194c18733d5bb2844001d9bba23d1fbb38319d6e53979f3d385a2c0a"
+  },
+  "baseline_arm": "fitted",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736",
+    "steps": 736,
+    "examples": 11258,
+    "files": {
+      "adapter_model.safetensors": "43e35110ee54132fa65882bb527a590b7e47cae396dd9c513b8fb5134fcdd0d4",
+      "training.json": "6995d36297ae691223f2193ebd5cab7b1f088552ddcb3e8a32072a8b02dd849a",
+      "optimizer.pt": "bb145c4e9d445df7f2d498981b4b8d72d3972c12c31b01b304f6b6067c311095",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Golden Synthetic · broad PoC regression (224 groups)",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-19-regression-check-broad-poc.jsonl": "5fb00874194c18733d5bb2844001d9bba23d1fbb38319d6e53979f3d385a2c0a",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736/adapter_model.safetensors": "43e35110ee54132fa65882bb527a590b7e47cae396dd9c513b8fb5134fcdd0d4",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736/training.json": "6995d36297ae691223f2193ebd5cab7b1f088552ddcb3e8a32072a8b02dd849a",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736/optimizer.pt": "bb145c4e9d445df7f2d498981b4b8d72d3972c12c31b01b304f6b6067c311095",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-14-fit-property-continuation-step-0736/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-poc-followup-2-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T01:31:43.672971+00:00",
+  "status": "completed",
+  "elapsed_seconds": 402.156,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T02:19:07.738693+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T01:38:25.901845+00:00"
+}

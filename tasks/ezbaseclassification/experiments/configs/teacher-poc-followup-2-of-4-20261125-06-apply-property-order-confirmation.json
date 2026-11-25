@@ -1,0 +1,42 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-06-apply-property-order-confirmation",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Apply the unchanged joint title-and-property ordering rule to the independent confirmation cases and check that recall is unchanged.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_property_order.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-06-apply-property-order-confirmation.json"
+  ],
+  "cohorts": {
+    "confirmation": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-evidence.jsonl.gz",
+        "records": 186,
+        "sha256": "c17fb945805edc6b0bedc34b6cd9e1bdc9e1d881d506ada19dde4909c475733d",
+        "payload_sha256": "4cbe12b0a67d42a9806f73fc5de590403c9c4d976f0e29993c864abf752c7a06"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-menus.jsonl.gz",
+        "records": 186,
+        "sha256": "23e688a230844da1838b07a8f63ba9babcede048ab12833af6ec754dbc008422",
+        "payload_sha256": "e4302d488ee67ea41fd44156647b980df2f25689575f1380dd3efc91cb5f0271"
+      }
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-evidence.jsonl.gz": "c17fb945805edc6b0bedc34b6cd9e1bdc9e1d881d506ada19dde4909c475733d",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-menus.jsonl.gz": "23e688a230844da1838b07a8f63ba9babcede048ab12833af6ec754dbc008422"
+  },
+  "implementations": {
+    "tools/hill_property_order.py": "e1af0943090a92d9c391e375dcb127154850d8552bfc3528240a51ac3500b9f5",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-13-confirm-property-adapter",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Determine whether the 368-step variant property fit improves exact classification on the independent confirmation families under identical menus and instructions.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-13-confirm-property-adapter.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-evidence.jsonl.gz",
+    "records": 186,
+    "sha256": "c17fb945805edc6b0bedc34b6cd9e1bdc9e1d881d506ada19dde4909c475733d",
+    "payload_sha256": "4cbe12b0a67d42a9806f73fc5de590403c9c4d976f0e29993c864abf752c7a06"
+  },
+  "threshold": 1,
+  "target_records": 186,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-05-score-split-confirmation.jsonl",
+    "sha256": "78574b94a3e052280f53cd458650d9a8914be3034bcbf2ead957d69902e8db3f"
+  },
+  "baseline_arm": "fitted",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368",
+    "steps": 368,
+    "examples": 10890,
+    "files": {
+      "adapter_model.safetensors": "8e5fd46bcb5ea7b3f304dde063658b3c34086bb305fa8e01831cd97970fcae83",
+      "training.json": "d9bcf97fb6eeab66d27d25f84a2ec0374f3e80c34eba23ee8a4948ef12378d11",
+      "optimizer.pt": "fd6ea4b128e0917cde9be592a4bb81dacdde37ffbeff2a0be7f064bc41c67907",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Golden Synthetic · split evidence confirmation (186 groups)",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-confirmation-evidence.jsonl.gz": "c17fb945805edc6b0bedc34b6cd9e1bdc9e1d881d506ada19dde4909c475733d",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-05-score-split-confirmation.jsonl": "78574b94a3e052280f53cd458650d9a8914be3034bcbf2ead957d69902e8db3f",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368/adapter_model.safetensors": "8e5fd46bcb5ea7b3f304dde063658b3c34086bb305fa8e01831cd97970fcae83",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368/training.json": "d9bcf97fb6eeab66d27d25f84a2ec0374f3e80c34eba23ee8a4948ef12378d11",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368/optimizer.pt": "fd6ea4b128e0917cde9be592a4bb81dacdde37ffbeff2a0be7f064bc41c67907",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-11-fit-property-adapter-step-0368/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  },
+  "session_id": "teacher-poc-followup-2-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T01:06:19.284323+00:00",
+  "status": "completed",
+  "elapsed_seconds": 289.099,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T02:19:07.738693+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T01:11:08.469942+00:00"
+}

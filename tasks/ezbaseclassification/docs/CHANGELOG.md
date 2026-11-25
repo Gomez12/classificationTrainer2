@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the second two-hour follow-up Teacher session. Added a 310-family protected split-evidence benchmark and 4,479-record fit curriculum. Exact title/property ordering increased confirmation exactness from 113 to 127 of 150, with 19 to nine wrong. Retained the role adapter after a 736-step property fit and widened-hint shortlist both regressed on held-out supplier products. Validated 2,121 structured outputs.
+
 - Completed the first follow-up session with protected title-role and compatibility benchmarks and 715 role-focused adaptation updates. Selected Role LoRA 715 from 8810 on protected evaluation evidence and preserved the supplier coverage trade-off.
 
 - Completed the breadth PoC with 7,916 positively exposed categories across all 1,626 admissible training families and a 448-family independent Golden Synthetic benchmark. Selected Breadth LoRA 8810 with 350 of 400 exact references and 48 of 48 review controls.

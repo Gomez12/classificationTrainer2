@@ -1,0 +1,58 @@
+{
+  "id": "teacher-poc-followup-2-of-4-20261125-03-audit-explicit-property-order",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "A globally unique caption formed by exact title plus a selected product property can improve the shortlist order without excluding valid alternatives.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_property_order.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-2-of-4-20261125-03-audit-explicit-property-order.json"
+  ],
+  "cohorts": {
+    "development": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-development-evidence.jsonl.gz",
+        "records": 124,
+        "sha256": "2c672df3613b96e7c0a8175c558c3b9fc37dc1b351b4eb8a581f07c4119c56a0",
+        "payload_sha256": "31caa2d3f2fcbc4abecc73850939a674ad806b6d3609972943e9ed54efbfad8f"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-development-menus.jsonl.gz",
+        "records": 124,
+        "sha256": "38508daccf6cbb212e2090b30569c86c53cc2b83fd70e2fd0c8076b40c2cd51a",
+        "payload_sha256": "01046b6a53b0322a38eae6bc02499ae07078f79c7593012a3a0c317a5a71ce9f"
+      }
+    },
+    "native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      }
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-development-evidence.jsonl.gz": "2c672df3613b96e7c0a8175c558c3b9fc37dc1b351b4eb8a581f07c4119c56a0",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-01-freeze-split-evidence-development-menus.jsonl.gz": "38508daccf6cbb212e2090b30569c86c53cc2b83fd70e2fd0c8076b40c2cd51a",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7"
+  },
+  "implementations": {
+    "tools/hill_property_order.py": "e1af0943090a92d9c391e375dcb127154850d8552bfc3528240a51ac3500b9f5",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  }
+}
