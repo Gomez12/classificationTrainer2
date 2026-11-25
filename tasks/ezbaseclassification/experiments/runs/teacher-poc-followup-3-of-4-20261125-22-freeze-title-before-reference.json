@@ -1,0 +1,89 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-22-freeze-title-before-reference",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "A unique sold-item title placed before explicit reference prose may help the model distinguish item and accessory roles while preserving evidence.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_title_before_reference.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-22-freeze-title-before-reference.json"
+  ],
+  "cohorts": {
+    "golden_poc": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+        "records": 448,
+        "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+        "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-19-regression-check-broad-poc.jsonl",
+          "sha256": "5fb00874194c18733d5bb2844001d9bba23d1fbb38319d6e53979f3d385a2c0a",
+          "records": 224,
+          "arm": "fitted"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-20-complete-role-model-protected-poc.jsonl",
+          "sha256": "325532fa0b776dda06bfae45f635344b3aa99ccac340a4cc52abeb6155a40552",
+          "records": 224,
+          "arm": "fitted"
+        }
+      ]
+    },
+    "native_broad": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-13-score-role-model-broad-suppliers-first.jsonl",
+          "sha256": "0b1f6b033ca2d27fe3b50efdc751c4f61138307d847060c9b3efd65fb1007e49",
+          "records": 190,
+          "arm": "fitted"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-14-score-role-model-broad-suppliers-rest.jsonl",
+          "sha256": "d874ad5b405bcc81f683947a20b2a4aea60ae86d61c82088e6a05f93f22c8a6a",
+          "records": 191,
+          "arm": "fitted"
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-19-regression-check-broad-poc.jsonl": "5fb00874194c18733d5bb2844001d9bba23d1fbb38319d6e53979f3d385a2c0a",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-20-complete-role-model-protected-poc.jsonl": "325532fa0b776dda06bfae45f635344b3aa99ccac340a4cc52abeb6155a40552",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-13-score-role-model-broad-suppliers-first.jsonl": "0b1f6b033ca2d27fe3b50efdc751c4f61138307d847060c9b3efd65fb1007e49",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-14-score-role-model-broad-suppliers-rest.jsonl": "d874ad5b405bcc81f683947a20b2a4aea60ae86d61c82088e6a05f93f22c8a6a"
+  },
+  "implementations": {
+    "tools/hill_title_before_reference.py": "e342ea152bdfc15dd227907e573ef0173b3f17f90876717dc91548cb2d9dd435",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6",
+    "tools/hill_selective_family_retry.py": "56fd9f336d866dcdfb676ae812ab4069a661efead62fece7dd9b4fe01585e124",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  },
+  "session_id": "teacher-poc-followup-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T03:58:47.460553+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.625,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T04:13:02.179269+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T03:58:48.097090+00:00"
+}

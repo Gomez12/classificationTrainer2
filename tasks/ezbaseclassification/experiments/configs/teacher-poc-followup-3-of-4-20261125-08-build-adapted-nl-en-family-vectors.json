@@ -1,0 +1,53 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Build Dutch and English catalog family representations with the fitted retrieval checkpoint to enable one-to-one comparison against the base model.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_family_index.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors.json"
+  ],
+  "locales": [
+    "nl-NL",
+    "en"
+  ],
+  "batch_width": 32,
+  "middle_layer": 12,
+  "max_tokens": 80,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261",
+    "steps": 261,
+    "examples": 1566,
+    "files": {
+      "adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+      "training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+      "optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+  },
+  "implementations": {
+    "tools/hill_semantic_family_index.py": "92f9ab9a965d62f576c5d5270d42e8a3313e7e06a5b49d9b757ad384c9e62242",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  }
+}

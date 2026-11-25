@@ -1,0 +1,72 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-12-reconcile-family-and-leaf-evidence",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Deep lexical evidence combined with adapted semantic family ranks should recover leaf options overlooked by direct family-only candidate building.",
+  "run_limit_seconds": 560,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_family_leaf.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-12-reconcile-family-and-leaf-evidence.json"
+  ],
+  "cohorts": {
+    "native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "rankings": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-11-compare-adapted-family-recall-native-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "ba087de66e6922ab0f155a593acabe0338d59afed48e27052bfd7981036cf778",
+        "payload_sha256": "2b32acefe8fae401ce75d7fcd3d1b0e33dee531007d6cc28cb845431e101eb63"
+      }
+    },
+    "golden": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+        "records": 448,
+        "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+        "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+      },
+      "rankings": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-11-compare-adapted-family-recall-golden-menus.jsonl.gz",
+        "records": 448,
+        "sha256": "6c0dbfe946d3a3ac4ec8c2ffa30fa5acff39d907be63fd520af4a637ea446b8f",
+        "payload_sha256": "4511baeb38b0307d6bfeb288439003f0e1ff7e04e2850cd6ce67e5677ac6f9b8"
+      }
+    }
+  },
+  "semantic_view": "final",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-11-compare-adapted-family-recall-native-menus.jsonl.gz": "ba087de66e6922ab0f155a593acabe0338d59afed48e27052bfd7981036cf778",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-11-compare-adapted-family-recall-golden-menus.jsonl.gz": "6c0dbfe946d3a3ac4ec8c2ffa30fa5acff39d907be63fd520af4a637ea446b8f"
+  },
+  "implementations": {
+    "tools/hill_semantic_family_leaf.py": "49dcbb08e4a8ce7cf9b1fca5a1027fb033dfc10b8319b3f765a1b5554a4cf7df",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f"
+  },
+  "session_id": "teacher-poc-followup-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T03:22:26.714162+00:00",
+  "status": "completed",
+  "elapsed_seconds": 9.125,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T04:13:02.179269+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T03:22:35.898510+00:00"
+}

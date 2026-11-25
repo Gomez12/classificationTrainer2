@@ -222,7 +222,34 @@
     "experiments/runs/teacher-poc-followup-2-of-4-20261125-18-semantic-query-supplier-recall.json",
     "experiments/runs/teacher-poc-followup-2-of-4-20261125-19-native-family-field-view.json",
     "experiments/runs/teacher-poc-followup-2-of-4-20261125-20-check-hint-append-suppliers.json",
-    "experiments/runs/teacher-poc-followup-2-of-4-20261125-21-audit-session-two-results.json"
+    "experiments/runs/teacher-poc-followup-2-of-4-20261125-21-audit-session-two-results.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-01-build-semantic-family-index.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-02-compare-semantic-family-recall.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-03-build-fr-de-family-vectors.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-04-merge-family-vector-index.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-05-compare-multilingual-family-recall.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-06-fit-family-retrieval-adapter.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-09-build-adapted-fr-de-family-vectors.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-10-merge-adapted-family-index.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-11-compare-adapted-family-recall.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-12-reconcile-family-and-leaf-evidence.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-13-score-role-model-broad-suppliers-first.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-14-score-role-model-broad-suppliers-rest.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-15-freeze-native-review-retries.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-16-score-native-review-retries.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-17-validate-review-retry-outcomes.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-18-score-base-broad-family-retrieval.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-19-score-adapted-broad-family-retrieval.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-20-complete-role-model-protected-poc.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-21-attribute-representative-classification-errors.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-22-freeze-title-before-reference.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-23-score-title-before-reference.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-24-freeze-title-order-independent-board.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-25-confirm-title-before-reference.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-26-audit-native-title-and-reference-reach.json",
+    "experiments/runs/teacher-poc-followup-3-of-4-20261125-27-audit-session-three-classification-results.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -799,6 +826,18 @@
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
       }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261",
+      "steps": 261,
+      "examples": 1566,
+      "files": {
+        "adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+        "training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+        "optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+      }
     }
   ],
   "evaluations": [
@@ -813,20 +852,21 @@
     "experiments/evaluations/teacher-broad-fit-5h-20261124.json",
     "experiments/evaluations/teacher-breadth-reference-5h-20261124.json",
     "experiments/evaluations/teacher-poc-followup-1-of-4-20261124.json",
-    "experiments/evaluations/teacher-poc-followup-2-of-4-20261125.json"
+    "experiments/evaluations/teacher-poc-followup-2-of-4-20261125.json",
+    "experiments/evaluations/teacher-poc-followup-3-of-4-20261125.json"
   ],
   "known_problems": [
-    "Catalog-caption-derived property cases retain vocabulary found verbatim in official captions. Native formatted inputs may use supplier terminology, and the confirmed rule is rarely activated on the audited native sample.",
-    "The held-out confirmation split had 173 French, 12 Dutch and one English input. Its 84.7% exact accuracy with property ordering describes this specific population.",
-    "Native missing families remain the main retrieval gap in the broader diagnostic. Free query reformulation and unconditionally widening eight choices did not give a practical improvement.",
-    "The publisher catalog moves one protected leaf. Experimental comparisons still use the prior pinned catalog snapshot.",
-    "The local artifact store contains the training bodies, weights and raw traces. Git retains source, reports, provenance and integrity hashes."
+    "Broad supplier reference agreement remains limited, with 139 expected leaves absent from the original fused menu on 381 heterogeneous products.",
+    "Semantic family improvements do not yet yield consistently better level-4 options. Expanded and selectively retried variants increased unsupported classifications.",
+    "The positive title-order result covers explicit catalog-title synthetic fixtures. The strict pattern did not occur in this native sample.",
+    "The current fitted release reference is experimental, and local training bodies, model weights, raw traces and indexes require the local artifact store or regeneration from pinned inputs.",
+    "One publisher catalog leaf moves between families. No experimental checkpoint was silently rebased onto the refreshed catalog."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Start the third Teacher session from the retained role reference and eight-option selection.",
-    "Test an independent semantic representation of catalog families from the allowed LFM3 base model on broad supplier and protected data. Preserve the safe shortlist unless an alternative improves paired outcomes.",
-    "Keep the property checkpoints and ordered property rule available for explicit-field regression coverage."
+    "Continue with the role checkpoint and fused eight options. Address evidence roles and variant selection using broader forms of compatibility, scope and technical qualifiers observed in the supplier data.",
+    "Use protected matched confirmation to choose whether a new adapter can retain the widened PoC results and reduce wrong sibling decisions across families.",
+    "Explain the final series outcome at a reviewed checkpoint after the fourth session."
   ],
   "sessions": [
     {
@@ -936,6 +976,15 @@
       "report": "deliverables/CurrentState/session-teacher-poc-followup-2-of-4-20261125.html",
       "experimental_seconds": 5833.249000000001,
       "status": "completed"
+    },
+    {
+      "id": "teacher-poc-followup-3-of-4-20261125",
+      "started_at": "2026-11-25T02:13:02.179269+00:00",
+      "finished_at": "2026-11-25T04:04:43.544140+00:00",
+      "evaluation": "experiments/evaluations/teacher-poc-followup-3-of-4-20261125.json",
+      "report": "deliverables/CurrentState/session-teacher-poc-followup-3-of-4-20261125.html",
+      "experimental_seconds": 5695.808000000001,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -955,7 +1004,8 @@
     "raw/DE.xlsx": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
     "raw/EN.xlsx": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
     "raw/FR.xlsx": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
-    "raw/NL.xlsx": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f"
+    "raw/NL.xlsx": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+    "semantic-family-vectors-v1.manifest.json": "c4846402a00c618eb73355c8343c787b4b1e1dd2df567e4d7172c4c4ced9baf1"
   },
   "dataset_manifest_fingerprints": {
     "syntheticdata/catalog-curriculum-v1.manifest.json": "d68448c1f35eb27e07d2c24dbf6eb6056691a84d360be0a9ec0c90bc9be179e6",
@@ -1449,6 +1499,56 @@
         "path": ".artifacts/ezbaseclassification/teacher-poc-followup-2-of-4-20261125/teacher-poc-followup-2-of-4-20261125-17-check-property-adapter-suppliers.json",
         "sha256": "cd3e678dd27ee83037a5c7c4dff98213e98428f1e9f610694d08f9573b4619b8"
       }
+    },
+    "semantic_family_retrieval": {
+      "status": "retained_experimental_resource",
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261",
+        "steps": 261,
+        "examples": 1566,
+        "files": {
+          "adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+          "training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+          "optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+        }
+      },
+      "index_manifest": "references/semantic-family-vectors-v1.manifest.json",
+      "broader_recall": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-19-score-adapted-broad-family-retrieval.json",
+        "sha256": "b6d8134298049cd63f116b7f05a0c425655b96d14b6a717e3ff0f2e0eec2f69f"
+      },
+      "rejected_retry": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-17-validate-review-retry-outcomes.json",
+        "sha256": "19cf26d35e78bd38d7cd7b456121e20b4d653f8ff9e3de433cec4d45a4fe885b"
+      }
+    },
+    "title_before_reference_candidate": {
+      "status": "confirmed_synthetic_scoped_experiment",
+      "poc": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-23-score-title-before-reference.json",
+        "sha256": "4d1b21f7fc271681dab5628671c8290e8839a45e9e131b0fb11b36dc9f95329a"
+      },
+      "independent": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-25-confirm-title-before-reference.json",
+        "sha256": "a6c016c9953adf49e7aa19f88ba7f8a8cf9e0d517404048abddc512f4f05f8a6"
+      },
+      "native_reach": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-26-audit-native-title-and-reference-reach.json",
+        "sha256": "08881d458bfefbd3adc42415395daf74333050cd8cd8eebcb0650481ac938181"
+      }
+    },
+    "full_protected_reference": {
+      "records": 448,
+      "eligible": 400,
+      "exact": 358,
+      "wrong": 29,
+      "review_controls": 48,
+      "structured_audit": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-27-audit-session-three-classification-results.json",
+        "sha256": "1c1eeaff7879aceda64df773a096f184c9d29d941dd2128bf06cd79486616b0c"
+      }
     }
   },
   "teacher_followup_series": {
@@ -1456,7 +1556,8 @@
     "budget_per_session_seconds": 7200,
     "completed_sessions": [
       "teacher-poc-followup-1-of-4-20261124",
-      "teacher-poc-followup-2-of-4-20261125"
+      "teacher-poc-followup-2-of-4-20261125",
+      "teacher-poc-followup-3-of-4-20261125"
     ],
     "status": "in_progress"
   }

@@ -1,0 +1,44 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-24-freeze-title-order-independent-board",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Freeze the same title priority transform on separate role stress families whose prior 8810 predictions are already registered.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_title_before_reference.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-24-freeze-title-order-independent-board.json"
+  ],
+  "cohorts": {
+    "title_role": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-confirmation-evidence.jsonl.gz",
+        "records": 256,
+        "sha256": "8deb1d881b1684381e361a9d31dd70477722a48aaf68c8bf78351e19a0e6eee6",
+        "payload_sha256": "8c277730b0c994486a22757c00edb0be9473192f053ebdac570f338cf8e38113"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-06-score-title-role-confirmation.jsonl",
+          "sha256": "9cadfbc674f6f689348676ff50ebd5c427275bbdc04de5962eba9c722679a497",
+          "records": 256,
+          "arm": "fitted"
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-confirmation-evidence.jsonl.gz": "8deb1d881b1684381e361a9d31dd70477722a48aaf68c8bf78351e19a0e6eee6",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-06-score-title-role-confirmation.jsonl": "9cadfbc674f6f689348676ff50ebd5c427275bbdc04de5962eba9c722679a497"
+  },
+  "implementations": {
+    "tools/hill_title_before_reference.py": "e342ea152bdfc15dd227907e573ef0173b3f17f90876717dc91548cb2d9dd435",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6",
+    "tools/hill_selective_family_retry.py": "56fd9f336d866dcdfb676ae812ab4069a661efead62fece7dd9b4fe01585e124",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  }
+}

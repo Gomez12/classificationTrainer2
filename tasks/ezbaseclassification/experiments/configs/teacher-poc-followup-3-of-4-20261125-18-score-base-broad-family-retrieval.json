@@ -1,0 +1,90 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-18-score-base-broad-family-retrieval",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Measure the four-language untuned embedding baseline across broader archival supplier references and protected Golden Synthetic groups before measuring generalization.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_family_recall.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-18-score-base-broad-family-retrieval.json"
+  ],
+  "index_descriptor": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-04-merge-family-vector-index.json",
+  "batch_width": 16,
+  "vector_views": [
+    "final"
+  ],
+  "cohorts": {
+    "archived_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz",
+        "records": 1196,
+        "sha256": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+        "payload_sha256": "8aacb4708a6c973030b309fc64e018aa2b70f140ba3d491a5041564eb566dd5f"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz",
+        "records": 1196,
+        "sha256": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+        "payload_sha256": "067eb4f604eb1333593a6530c07b1ebbec1b5425cbdf015da228835d09a9d3ee"
+      }
+    },
+    "caption_anchored_native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      }
+    },
+    "broad_synthetic_holdout": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+        "records": 660,
+        "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+        "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-menus.jsonl.gz",
+        "records": 660,
+        "sha256": "11c387bef094352a7e259e4e65d65b339fc26918df1d77f8d099fa02e9cc248c",
+        "payload_sha256": "6abeb259b53af96bafc3110979f7b44687127c8e901a2cdc279960571593a3d4"
+      }
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-04-merge-family-vector-index.json": "e686f46fa097116d91a6bebf09086c722928c4a82c249b34e6c1333afbcd28d7",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-04-merge-family-vector-index-vectors.npz": "e496a39036ebee78e2f6c141a05245384afcea1175f10d0518b699ad3c9bb4ac",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/teacher-hill-20261123-18-freeze-panels-native-evidence.jsonl.gz": "d04292c7ea9ea49c7a8f4244a3adef8d790e8a723681ac57c2860b10eaadb24d",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-02-multiview-retrieval-menus.jsonl.gz": "492f91ad201bf4c6c7d1cf98bfb31a72382546a0773d033e961fb6066a8c072a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-menus.jsonl.gz": "11c387bef094352a7e259e4e65d65b339fc26918df1d77f8d099fa02e9cc248c"
+  },
+  "implementations": {
+    "tools/hill_semantic_family_recall.py": "85002a691cfcf92c71346f3bdecf9a26353b0db7fbea0a0d1bd29db02612cc60",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_semantic_family_index.py": "92f9ab9a965d62f576c5d5270d42e8a3313e7e06a5b49d9b757ad384c9e62242",
+    "tools/hill_family_menus.py": "13ae0423cc16496eb44ae7d4d1c1a5ea280c1bf2bcf10f9e8cf55f85577d5c63",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  }
+}

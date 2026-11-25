@@ -1,0 +1,48 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-03-build-fr-de-family-vectors",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "French and German captions for the same official families will improve matching for French supplier inputs whose lexical baseline is missing a family.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_family_index.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-03-build-fr-de-family-vectors.json"
+  ],
+  "locales": [
+    "fr",
+    "de"
+  ],
+  "batch_width": 32,
+  "middle_layer": 12,
+  "max_tokens": 80,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_semantic_family_index.py": "dd1f25b993d2d28025e346d7b7c8ae73183fd55e6866ca7b576ebf32b52e27b5",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  },
+  "session_id": "teacher-poc-followup-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T02:25:57.246319+00:00",
+  "status": "completed",
+  "elapsed_seconds": 572.852,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T04:13:02.179269+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T02:35:30.173629+00:00"
+}

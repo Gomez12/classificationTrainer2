@@ -1,0 +1,36 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-10-merge-adapted-family-index",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Combine the four checkpoint-matched locale vectors with no changes to the verified catalog or row identities.",
+  "run_limit_seconds": 150,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_merge_family_index.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-10-merge-adapted-family-index.json"
+  ],
+  "descriptors": [
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors.json",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-09-build-adapted-fr-de-family-vectors.json"
+  ],
+  "locales": [
+    "nl-NL",
+    "en",
+    "fr",
+    "de"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors.json": "358bb7a879b94baa0cd44c25f2333a5e6799f1cb5d6f6caef7e3b18f72b38dbb",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-09-build-adapted-fr-de-family-vectors.json": "01dc88e008d772fd2d4ea1add5f702fef96c88ced70ea492a244d3798daa37cc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-08-build-adapted-nl-en-family-vectors-vectors.npz": "12abfbc5cd1d9f18514287c4dae4cd768e6c9207d91f312128a1199ade196820",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-09-build-adapted-fr-de-family-vectors-vectors.npz": "8a0433c791c16e10d38c6b91897cc6f7029577e93c450f010f82e2e1ea12c02a"
+  },
+  "implementations": {
+    "tools/hill_merge_family_index.py": "20fdaa55fe82da2a87e24a539a8f0afc27df57b6c749fc9211e8fb08cf99e908",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  }
+}

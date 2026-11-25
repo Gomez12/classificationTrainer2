@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the third follow-up Teacher session. Fitted a 261-update retrieval LoRA across 1,566 catalog families and confirmed broader family recall without a level-4 improvement. Rejected an unsafe selective shortlist fallback. Completed the full protected PoC comparison at 358 of 400 exact with 29 wrong for the retained role checkpoint. Verified two title-order trials and 2,367 structured results.
+
 - Completed the second two-hour follow-up Teacher session. Added a 310-family protected split-evidence benchmark and 4,479-record fit curriculum. Exact title/property ordering increased confirmation exactness from 113 to 127 of 150, with 19 to nine wrong. Retained the role adapter after a 736-step property fit and widened-hint shortlist both regressed on held-out supplier products. Validated 2,121 structured outputs.
 
 - Completed the first follow-up session with protected title-role and compatibility benchmarks and 715 role-focused adaptation updates. Selected Role LoRA 715 from 8810 on protected evaluation evidence and preserved the supplier coverage trade-off.

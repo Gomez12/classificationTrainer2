@@ -1,0 +1,89 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-02-compare-semantic-family-recall",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Model representations learned for text may recover distinct catalog families missed by lexical shortlist fusion. Compare raw and centered middle and final hidden states on protected and supplier inputs.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_family_recall.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-02-compare-semantic-family-recall.json"
+  ],
+  "index_descriptor": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-01-build-semantic-family-index.json",
+  "batch_width": 16,
+  "vector_views": [
+    "middle",
+    "final",
+    "middle_raw",
+    "final_raw"
+  ],
+  "cohorts": {
+    "native": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      }
+    },
+    "golden": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+        "records": 448,
+        "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+        "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-menus.jsonl.gz",
+        "records": 448,
+        "sha256": "22b86cef96c2407cc9c576a084e04cf432a0b519880a70193b7cf5b2bd5b37aa",
+        "payload_sha256": "209f0fdc1006f07c80e5e7c59554d963bf2a589a4cf3d1db27896704c865c826"
+      }
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-01-build-semantic-family-index.json": "d33ed9960badb37fb1967f2020213e1b4e931b7fcdd1911d17520a17cbab5333",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-01-build-semantic-family-index-vectors.npz": "c9dc4ef6bcf4226671082893360c24aec0bcf6b295e3ac69644f4488b0697c44",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-menus.jsonl.gz": "22b86cef96c2407cc9c576a084e04cf432a0b519880a70193b7cf5b2bd5b37aa"
+  },
+  "implementations": {
+    "tools/hill_semantic_family_recall.py": "e457b1677b3ad7ab7d8ee5b23a2c8a0169d66609f103c2c31c93cd933582d500",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_semantic_family_index.py": "dd1f25b993d2d28025e346d7b7c8ae73183fd55e6866ca7b576ebf32b52e27b5",
+    "tools/hill_family_menus.py": "13ae0423cc16496eb44ae7d4d1c1a5ea280c1bf2bcf10f9e8cf55f85577d5c63",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f"
+  },
+  "session_id": "teacher-poc-followup-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T02:22:50.472948+00:00",
+  "status": "completed",
+  "elapsed_seconds": 153.354,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T04:13:02.179269+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T02:25:23.888721+00:00"
+}

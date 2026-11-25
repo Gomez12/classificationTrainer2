@@ -1,0 +1,67 @@
+{
+  "id": "teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Retry the scoped contrastive fit with validated locale aliases for the supplier input and catalog family evidence.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit_family_retriever.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz",
+    "records": 17718,
+    "sha256": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    "payload_sha256": "abecd563af8128dd7639608d6f4d2b7ab5a39d4551e3df26d226e00e50cb8d7c"
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "seed": 881123,
+  "target_families": 1620,
+  "batch_width": 6,
+  "temperature": 0.07,
+  "max_tokens": 80,
+  "rank": 8,
+  "attention_layers": [
+    18,
+    22
+  ],
+  "learning_rate": 3e-05,
+  "checkpoint_every": 35,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v3.manifest.json": "1436e42d2dad560815c2828dc9982bc2cdcce66868a7e593a7c3fdf215e096e7",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7"
+  },
+  "implementations": {
+    "tools/hill_fit_family_retriever.py": "90202026b553482aca37082f870b03268aecd793fe214089a478cb9f7ebb1fc0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_semantic_family_index.py": "dd1f25b993d2d28025e346d7b7c8ae73183fd55e6866ca7b576ebf32b52e27b5",
+    "tools/hill_semantic_family_recall.py": "e457b1677b3ad7ab7d8ee5b23a2c8a0169d66609f103c2c31c93cd933582d500",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "session_id": "teacher-poc-followup-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T02:42:22.580154+00:00",
+  "status": "completed",
+  "elapsed_seconds": 850.852,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T04:13:02.179269+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T02:56:33.515714+00:00"
+}
