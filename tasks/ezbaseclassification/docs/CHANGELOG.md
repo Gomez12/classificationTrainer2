@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the first follow-up session with protected title-role and compatibility benchmarks and 715 role-focused adaptation updates. Selected Role LoRA 715 from 8810 on protected evaluation evidence and preserved the supplier coverage trade-off.
+
 - Completed the breadth PoC with 7,916 positively exposed categories across all 1,626 admissible training families and a 448-family independent Golden Synthetic benchmark. Selected Breadth LoRA 8810 with 350 of 400 exact references and 48 of 48 review controls.
 - Audited both arms under the Dutch catalog and JSON Schema. The original supplier diagnostic rose from 213 to 235 exact matches on 289 groups.
 - Preserved the full-width checkpoint, the historical training reference and the new Golden Synthetic and training-bank manifest versions.

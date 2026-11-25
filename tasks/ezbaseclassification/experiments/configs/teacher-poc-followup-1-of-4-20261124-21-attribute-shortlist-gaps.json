@@ -1,0 +1,46 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-21-attribute-shortlist-gaps",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Distinguish missing catalog families, within-family leaf gaps and usable technical number cues on the stable broader supplier shortlist.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_shortlist_gap.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-21-attribute-shortlist-gaps.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+    "records": 381,
+    "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+  },
+  "traces": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-28-check-broader-supplier-scope.jsonl",
+      "sha256": "ed41e97dfdc2d8de4b25e984460fa3a03f35848110adbd24ca95f5f0d077ac09",
+      "arm": "fitted",
+      "records": 345
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-29-finish-broader-supplier-scope.jsonl",
+      "sha256": "c5695291bb1d8f71c4b0d12a128b17e91bc674913722bc633b9b12139026556f",
+      "arm": "fitted",
+      "records": 36
+    }
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-28-check-broader-supplier-scope.jsonl": "ed41e97dfdc2d8de4b25e984460fa3a03f35848110adbd24ca95f5f0d077ac09",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-29-finish-broader-supplier-scope.jsonl": "c5695291bb1d8f71c4b0d12a128b17e91bc674913722bc633b9b12139026556f"
+  },
+  "implementations": {
+    "tools/hill_shortlist_gap.py": "2a50de0cdd5ee211809b014a9f4207bab7c5ee1fc7faf6911120285c4504f471",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

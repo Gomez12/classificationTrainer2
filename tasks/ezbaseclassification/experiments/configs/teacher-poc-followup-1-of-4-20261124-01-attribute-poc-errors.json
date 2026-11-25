@@ -1,0 +1,104 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-01-attribute-poc-errors",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Separate shortlist omissions, wrong catalog families, wrong sibling choices and review thresholds across the exact held-out outputs of the selected 8810 checkpoint.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_error_attribution.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-01-attribute-poc-errors.json"
+  ],
+  "scopes": {
+    "protected_poc": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+        "records": 448,
+        "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+        "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-22-confirm-poc-first-half.jsonl",
+          "sha256": "0995bdfb6ca337590adef937b9d014925cac22c99e34e22534c97de235587f73",
+          "arm": "fitted",
+          "records": 224
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-23-confirm-poc-second-half.jsonl",
+          "sha256": "d81f40ff6557ffdec06a664a3b1b79567a5f9e4336585b855fc146babba28a3e",
+          "arm": "fitted",
+          "records": 224
+        }
+      ]
+    },
+    "supplier_original": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz",
+        "records": 289,
+        "sha256": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+        "payload_sha256": "a72f5099eeefe37fba60112e0dd6b44b379cf0de705a9779090f3337e5fd9154"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-25-check-original-supplier-scope.jsonl",
+          "sha256": "30b143a5b4db6e4a339850d0a5f3bb97ba003f010ed42d143360cd0722cfc426",
+          "arm": "fitted",
+          "records": 289
+        }
+      ]
+    },
+    "supplier_broad": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-28-check-broader-supplier-scope.jsonl",
+          "sha256": "ed41e97dfdc2d8de4b25e984460fa3a03f35848110adbd24ca95f5f0d077ac09",
+          "arm": "fitted",
+          "records": 345
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-29-finish-broader-supplier-scope.jsonl",
+          "sha256": "c5695291bb1d8f71c4b0d12a128b17e91bc674913722bc633b9b12139026556f",
+          "arm": "fitted",
+          "records": 36
+        }
+      ]
+    }
+  },
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-22-confirm-poc-first-half.jsonl": "0995bdfb6ca337590adef937b9d014925cac22c99e34e22534c97de235587f73",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-22-confirm-poc-first-half.json": "125603dd26608c0d17625bcc7195791180ae0a5220001374c96a94a7f908b656",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-23-confirm-poc-second-half.jsonl": "d81f40ff6557ffdec06a664a3b1b79567a5f9e4336585b855fc146babba28a3e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-23-confirm-poc-second-half.json": "ecbc31fc8c42ca2292949a98cc93b778ea9232790e692cf8c3e707140fa4dd50",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-25-check-original-supplier-scope.jsonl": "30b143a5b4db6e4a339850d0a5f3bb97ba003f010ed42d143360cd0722cfc426",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-25-check-original-supplier-scope.json": "341e35e9069ac9e4640f261e21f889c367af9263c4f88cd8ea0f3f838b7ab0a2",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/rank-margin-unscored-evidence.jsonl.gz": "e886681686561d42715d2d3ecde8f82411b2005d53ea5ee010c2e121ed5fe2e1",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-28-check-broader-supplier-scope.jsonl": "ed41e97dfdc2d8de4b25e984460fa3a03f35848110adbd24ca95f5f0d077ac09",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-28-check-broader-supplier-scope.json": "0cfa5b95aed503860d835aeefe17211396cc1f3ff0daf12f7e84f1bfb6fabed1",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-29-finish-broader-supplier-scope.jsonl": "c5695291bb1d8f71c4b0d12a128b17e91bc674913722bc633b9b12139026556f",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-29-finish-broader-supplier-scope.json": "5352be9edc5dd487c13693bab67ee9a3c35e72807c341537f9ac4d35751fbdcc",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5"
+  },
+  "implementations": {
+    "tools/hill_error_attribution.py": "ca2c2d0d320ceac1519c99124db48e5ef964835082144db07424f98681223459",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_native_role_inventory.py": "758bd995021f0d85d70d8cb2d31518b1b468f65fa78397407542d915c316e39f"
+  }
+}

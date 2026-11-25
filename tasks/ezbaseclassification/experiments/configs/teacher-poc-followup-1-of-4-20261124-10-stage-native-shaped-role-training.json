@@ -1,0 +1,56 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-10-stage-native-shaped-role-training",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Build broad protected-split-safe role training with source-shaped compatibility and separately supplied counterparts while replaying ordinary catalog examples.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_shaped_role_curriculum.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-10-stage-native-shaped-role-training.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz",
+    "sha256": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    "records": 17718,
+    "payload_sha256": "abecd563af8128dd7639608d6f4d2b7ab5a39d4551e3df26d226e00e50cb8d7c"
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "checkpoint": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810",
+    "steps": 8810,
+    "examples": 9807,
+    "files": {
+      "adapter_model.safetensors": "7e29b0125c4b258f3265b2c6b3374de07d8cc641c683cef05394a6f5e73c3147",
+      "training.json": "c69f4ad0c2ee5e7ceeb039859bab9093f9dc97e65db3d24dab5b52aee1ae3213",
+      "optimizer.pt": "da29f1b5d3f7252eee08cafe4200dd2e0652577a09280f04f29175ff260a773e",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 441925,
+  "role_target": 900,
+  "replay_target": 420,
+  "review_target": 120,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/adapter_model.safetensors": "7e29b0125c4b258f3265b2c6b3374de07d8cc641c683cef05394a6f5e73c3147",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/training.json": "c69f4ad0c2ee5e7ceeb039859bab9093f9dc97e65db3d24dab5b52aee1ae3213",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/optimizer.pt": "da29f1b5d3f7252eee08cafe4200dd2e0652577a09280f04f29175ff260a773e",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-21-fit-final-unseen-categories-step-8810/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_native_shaped_role_curriculum.py": "a569beca28ffd2e63c0df9e97cbadbcd4ca4a6fea42364e18837aaf3f47019d7",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/hill_reference_training.py": "aa62da5a338ddc9200e303fdbd9a5da4c791b4578dc8a42b2a1cf17977e0e29e",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  }
+}

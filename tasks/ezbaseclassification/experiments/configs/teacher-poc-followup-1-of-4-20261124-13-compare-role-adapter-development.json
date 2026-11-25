@@ -1,0 +1,73 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-13-compare-role-adapter-development",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Test how the new role-trained adapter changes semantic decisions on the unchanged supplier-format development evidence.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-13-compare-role-adapter-development.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz",
+    "records": 144,
+    "sha256": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+    "payload_sha256": "948da32a55e6a2851bb4b01d7324a68544bfbb3b90849f186c0e073b5cf7ed1d"
+  },
+  "threshold": 1,
+  "target_records": 144,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "seed": 77103,
+  "baseline": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-03-score-title-role-development.jsonl",
+    "sha256": "269e1e682f5064df610228c0a2b37e970ec47761ede10c97481670e52fe7865e"
+  },
+  "baseline_arm": "fitted",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330",
+    "steps": 330,
+    "examples": 10137,
+    "files": {
+      "adapter_model.safetensors": "0267be29f17cb03afc953b9efd00cc8c285b23f5e646524cd1e79601714c2e31",
+      "training.json": "02a32e62f1858608599bb0a433c6d2dfeb47d8a85a905793ac304012d81c0ed0",
+      "optimizer.pt": "83ee588666cc6b35aac773370f7bd182ec8fdbc6c13316d0ed94db9bb4c31b09",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel_label": "Golden Synthetic · role adapter development",
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-03-score-title-role-development.jsonl": "269e1e682f5064df610228c0a2b37e970ec47761ede10c97481670e52fe7865e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/adapter_model.safetensors": "0267be29f17cb03afc953b9efd00cc8c285b23f5e646524cd1e79601714c2e31",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/training.json": "02a32e62f1858608599bb0a433c6d2dfeb47d8a85a905793ac304012d81c0ed0",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/optimizer.pt": "83ee588666cc6b35aac773370f7bd182ec8fdbc6c13316d0ed94db9bb4c31b09",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

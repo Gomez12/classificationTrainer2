@@ -1,0 +1,39 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-04-prepare-title-role-filter",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Prepare a conservative evidence-only intervention for exact contrasting titled catalog items on the development set.",
+  "run_limit_seconds": 180,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_title_role_filter.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-04-prepare-title-role-filter.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz",
+    "records": 144,
+    "sha256": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+    "payload_sha256": "948da32a55e6a2851bb4b01d7324a68544bfbb3b90849f186c0e073b5cf7ed1d"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-menus.jsonl.gz",
+    "records": 144,
+    "sha256": "470bd91fd607b56a152cc5e4f335eeae885ab0b300953c32465fd9eaa562cbb1",
+    "payload_sha256": "72c6987d04c7c40e2cf8d074a970ce1e55f23e108a897c0295c7b057ca5ce5f9"
+  },
+  "retrieval_policy": "fused_eight",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-menus.jsonl.gz": "470bd91fd607b56a152cc5e4f335eeae885ab0b300953c32465fd9eaa562cbb1",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_title_role_filter.py": "9d0980f0f539deef4ee29add3900a4fe2757ae91911deefd14c8966a8b3a943e",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  }
+}

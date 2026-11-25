@@ -1,0 +1,89 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Build on the first adaptation improvements through unused supplier-shaped role and ordinary examples under the same optimizer.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-11-stage-native-shaped-role-training-retry-training.jsonl.gz",
+    "records": 1440,
+    "sha256": "868625007a3b6a10982e3bcd6dd4b1879287b0a8827a8c170dfa97a05615ff34",
+    "payload_sha256": "a14cb2722750e91693d84b92a19a72e22550208a327e142ee7b08af3e6c4c342"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 71531,
+  "target_examples": 640,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 1e-05,
+  "checkpoint_every": 80,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.08,
+  "missing_option_fraction": 0,
+  "resume": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330",
+    "steps": 330,
+    "examples": 10137,
+    "files": {
+      "adapter_model.safetensors": "0267be29f17cb03afc953b9efd00cc8c285b23f5e646524cd1e79601714c2e31",
+      "training.json": "02a32e62f1858608599bb0a433c6d2dfeb47d8a85a905793ac304012d81c0ed0",
+      "optimizer.pt": "83ee588666cc6b35aac773370f7bd182ec8fdbc6c13316d0ed94db9bb4c31b09",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "weighted_synthetic_menus": true,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-11-stage-native-shaped-role-training-retry-training.jsonl.gz": "868625007a3b6a10982e3bcd6dd4b1879287b0a8827a8c170dfa97a05615ff34",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/adapter_model.safetensors": "0267be29f17cb03afc953b9efd00cc8c285b23f5e646524cd1e79601714c2e31",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/training.json": "02a32e62f1858608599bb0a433c6d2dfeb47d8a85a905793ac304012d81c0ed0",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/optimizer.pt": "83ee588666cc6b35aac773370f7bd182ec8fdbc6c13316d0ed94db9bb4c31b09",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-12-fit-native-shaped-roles-step-0330/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "257935187550c5b7103f680a3116120e2e28a6be129ace3f98485e022615e656",
+    "tools/hill_training_schedule.py": "7b0354c39f9cf99b19849d9b4386fff71457a039265c108ec96e6af9ecacd45b",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  },
+  "session_id": "teacher-poc-followup-1-of-4-20261124",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-24T23:24:16.158755+00:00",
+  "status": "completed",
+  "elapsed_seconds": 849.59,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T00:23:00.843280+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-24T23:38:25.824587+00:00"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "teacher-poc-followup-1-of-4-20261124-16-freeze-compatibility-confirmation",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Freeze a fresh confirmation set for common supplier compatibility-reference fields and descriptions, with unambiguous catalog labels and ambiguity controls.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_title_role_benchmark.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-1-of-4-20261124-16-freeze-compatibility-confirmation.json"
+  ],
+  "checkpoint": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715",
+    "steps": 715,
+    "examples": 10522,
+    "files": {
+      "adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+      "training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+      "optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "pool": {
+    "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+    "records": 51868,
+    "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "exclude": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz",
+      "records": 448,
+      "sha256": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+      "payload_sha256": "c4d514f6d7cd4cf98737f11f73a53b2df88da9216e0aef05ed3c7303fc0ec61c"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz",
+      "records": 660,
+      "sha256": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+      "payload_sha256": "f0db3a7d33571394b9b633883e72b359db54c7dfdcbe310a4065235cd91a92ee"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz",
+      "records": 220,
+      "sha256": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+      "payload_sha256": "8c8d38f7a0dd8bcd0912c858a0c06799857ef82368043cf1692eb539a3cfceb0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz",
+      "records": 220,
+      "sha256": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+      "payload_sha256": "060e46b00b93b6f7b9ae66ffaebba1651a17d868bacb0c9baca8f51f763ec56c"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-golden-development-v2.jsonl.gz",
+      "sha256": "5054c5acfe9b317c4529b6e2d19c9bdb81387fa9481884a7064e783164d270bb",
+      "records": 25000,
+      "payload_sha256": "35a4aac880b350759f1550b69554d0c6b8b35f98fcf3abc265c0c141718e38f3"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz",
+      "records": 144,
+      "sha256": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+      "payload_sha256": "948da32a55e6a2851bb4b01d7324a68544bfbb3b90849f186c0e073b5cf7ed1d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-confirmation-evidence.jsonl.gz",
+      "records": 256,
+      "sha256": "8deb1d881b1684381e361a9d31dd70477722a48aaf68c8bf78351e19a0e6eee6",
+      "payload_sha256": "8c277730b0c994486a22757c00edb0be9473192f053ebdac570f338cf8e38113"
+    }
+  ],
+  "reference_style": "compatibility",
+  "seed": 441951,
+  "splits": {
+    "confirmation": {
+      "reference": 144,
+      "clean": 48,
+      "review": 32
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-04-freeze-fresh-protected-families-evidence.jsonl.gz": "bd7fe809719292e6c039c68b4281ec2e7b3efb87bc619d4ec6d860d033209135",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-24-broad-family-freeze-evidence.jsonl.gz": "099e00345daea36bea2811cf933d4237cdc847ccad0ccd710ff32831ccc076fe",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-development-evidence.jsonl.gz": "233417f36b594c18bc74806fa34f3fe8c1b5a20c1968a262e85b3410413e4174",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-07-freeze-reference-retry-confirmation-evidence.jsonl.gz": "10df49c964f4fd529ec4266ff768d7afee64f4b5dcd17a2d5bb9413d69314a68",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-golden-development-v2.jsonl.gz": "5054c5acfe9b317c4529b6e2d19c9bdb81387fa9481884a7064e783164d270bb",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-development-evidence.jsonl.gz": "786cfb45ec494c4f5c0704b788d31c16ddfedc0f4aaaa25441a8e3b60e328e1f",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-02-freeze-title-role-benchmark-confirmation-evidence.jsonl.gz": "8deb1d881b1684381e361a9d31dd70477722a48aaf68c8bf78351e19a0e6eee6",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_title_role_benchmark.py": "c8a4a065c28af8ac85dd3a6c35be805a6bd879d063d237d7c55ef171113d427a",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/catalog_coverage.py": "24542cda2d067f84b9597191fb354bab581891161f92a86e08c6ffd629ad0696",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a"
+  }
+}
