@@ -1,0 +1,113 @@
+{
+  "id": "teacher-catalog-coverage-2-of-4-20261125-03-mine-independent-supplier-vocabulary",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Admissible product groups with the same catalog-grounded phrase can reveal recurring supplier wording differences that transfer to withheld families without copying test products.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_supplier_vocabulary.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-2-of-4-20261125-03-mine-independent-supplier-vocabulary.json"
+  ],
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "expected_groups": 300085,
+  "protected": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz",
+      "records": 51868,
+      "sha256": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+      "payload_sha256": "df58a47d30ac579ad1ad2d3def575f1425da04c1a3587e2b3fda2157e099efc9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz",
+      "records": 930,
+      "sha256": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3",
+      "payload_sha256": "e1ff7b936153377bd1fad05a9d03b9e8549c3599e5e2f6c66d9b7a1a29422459"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+      "records": 381,
+      "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+      "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+      "records": 589,
+      "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+      "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+    }
+  ],
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "minimum_groups": 5,
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "cohorts": {
+    "heterogeneous": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      },
+      "menu_key": "fused_eight"
+    },
+    "corroborated": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      },
+      "menu_key": "fused_eight"
+    }
+  },
+  "inputs": {
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v1/training_pool.jsonl.gz": "2a2fabb7b843dbdce6770337d271909e09b7f8a9c1a45f99c767baad856be7de",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v2/training_pool.jsonl.gz": "217f66329e110db2ecc34ce7c8a7ff73499c5bf699c9c86a4c737080120cf2f7",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v3/training_pool.jsonl.gz": "c52aec7cd0df7e015c062a1c1763e2ce618b2f648cd87309c50115056809306d",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/all-catalog-golden-coverage-v2-normalized.jsonl.gz": "13c798b47ba45142b74f1460b6eedce1b40f4ebfbcb55605776845cae4a278e4",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c"
+  },
+  "implementations": {
+    "tools/hill_supplier_vocabulary.py": "323e6013d0c33fadb8b32fbec56c22153f2beb27b38c6af15695a7e1fe38d751",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_reference_roles.py": "c4e62a3a4427381cb91e63b340139a610d1cb54768b34ccadbb0a502d9df08b6",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

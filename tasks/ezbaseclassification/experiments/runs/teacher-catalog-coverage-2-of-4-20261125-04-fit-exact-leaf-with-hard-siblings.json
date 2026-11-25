@@ -1,0 +1,88 @@
+{
+  "id": "teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "A supervised retrieval update against similar allowed level-four siblings can preserve coarse product matching while improving exact leaf rank for unseen products.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit_leaf_retriever.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "initial_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261",
+    "steps": 261,
+    "examples": 1566,
+    "files": {
+      "adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+      "training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+      "optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+    }
+  },
+  "training": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz",
+      "records": 17718,
+      "sha256": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz",
+      "records": 1058237,
+      "sha256": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca"
+    }
+  ],
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "seed": 251121,
+  "checkpoint_every": 40,
+  "learning_rate": 2.5e-05,
+  "temperature": 0.07,
+  "max_tokens": 68,
+  "batch_width": 8,
+  "maximum_updates": 310,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    ".artifacts/ezbaseclassification/teacher-all-categories-20261123/training-recovery/dirtyinput-grounded-training-catalog-expanded-v1.jsonl.gz": "181e51eb3281f73493f0c5b946eca7e5951f30f0fbaeab326c4384b1c55039ca",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/adapter_model.safetensors": "24392ff1c03063ac66f757554e0e23e2792f8f5da5d23c38e23901d0df2a3d4a",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/training.json": "9a09e57e1aa9bd3e178844480f741d86e65696dd62e88259b46ec6a86f4610b2",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/optimizer.pt": "c5ec2e0d85b493614264120e66e01aa91ee91271d7c705e0d1e434097714e6ec",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-3-of-4-20261125/teacher-poc-followup-3-of-4-20261125-07-fit-family-adapter-resolved-locales-step-0261/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+  },
+  "implementations": {
+    "tools/hill_fit_leaf_retriever.py": "b4bd07d2674a66dafcd5f1a759982cc5dd076b82b431578989a342ad83dbf23b",
+    "tools/hill_fit_family_retriever.py": "90202026b553482aca37082f870b03268aecd793fe214089a478cb9f7ebb1fc0",
+    "tools/hill_semantic_family_recall.py": "85002a691cfcf92c71346f3bdecf9a26353b0db7fbea0a0d1bd29db02612cc60",
+    "tools/hill_semantic_leaf_index.py": "b7307c18752f3fad387035d1a7638b61e117c4830a46fc40f71fb4d1e51b20c9",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-coverage-2-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T11:33:44.804311+00:00",
+  "status": "completed",
+  "elapsed_seconds": 858.904,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T13:12:06.102026+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T11:48:03.767698+00:00"
+}

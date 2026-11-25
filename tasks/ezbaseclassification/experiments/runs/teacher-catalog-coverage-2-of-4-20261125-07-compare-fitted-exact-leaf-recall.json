@@ -1,0 +1,108 @@
+{
+  "id": "teacher-catalog-coverage-2-of-4-20261125-07-compare-fitted-exact-leaf-recall",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Compare the leaf-specific and original family retrieval adapters on the same indexed leaves, input rows and frozen shortlist policies.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_leaf_recall.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-2-of-4-20261125-07-compare-fitted-exact-leaf-recall.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "slices": [
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-05-encode-fitted-exact-leaf-pilot.json",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot.json"
+  ],
+  "cohorts": {
+    "heterogeneous": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      },
+      "menu_key": "fused_eight"
+    },
+    "corroborated": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      },
+      "menu_key": "fused_eight"
+    },
+    "synthetic_catalog": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz",
+        "records": 930,
+        "sha256": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3",
+        "payload_sha256": "e1ff7b936153377bd1fad05a9d03b9e8549c3599e5e2f6c66d9b7a1a29422459"
+      },
+      "menu_key": "reduced_catalog_eight"
+    }
+  },
+  "batch_width": 32,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-05-encode-fitted-exact-leaf-pilot.json": "685dcdfd135809181f35a61eb633bbd63008c29b712608da0676ef5a883aa7c0",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot.json": "1a2eab46b0801d603dd301543d4956997f858889e25c4a0fbafeb1994dd6b5dc",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-05-encode-fitted-exact-leaf-pilot-vectors.npz": "20471fdfc2b730b444a6d4275907671304b75aeb56df0916ed50faf1748918b3",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot-vectors.npz": "d0f49d93098481630482ff366331b3e43e502b5c7ee001c994a72505a3b9dc57",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/adapter_model.safetensors": "17befe91ecc7923ecdab32c700a400bb0c232bdcad687830e44679dd2331c16e",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/training.json": "ecc517fa92572efd15a502d4796eb237f64b2a854090fa482acf8d4b609c23d4",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/optimizer.pt": "1da385d91cf1d80755bb4bfad63fa6842fcd52cd6590ba8f427fd97c823a4a5d",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3"
+  },
+  "implementations": {
+    "tools/hill_semantic_leaf_recall.py": "0a0e51e167a0a0683c53097c024d633e41a448bde8dc98b3ede40088b00166c2",
+    "tools/hill_semantic_leaf_index.py": "b7307c18752f3fad387035d1a7638b61e117c4830a46fc40f71fb4d1e51b20c9",
+    "tools/hill_semantic_family_index.py": "92f9ab9a965d62f576c5d5270d42e8a3313e7e06a5b49d9b757ad384c9e62242",
+    "tools/hill_semantic_family_recall.py": "85002a691cfcf92c71346f3bdecf9a26353b0db7fbea0a0d1bd29db02612cc60",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-coverage-2-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T12:06:31.542291+00:00",
+  "status": "completed",
+  "elapsed_seconds": 361.515,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T13:12:06.102026+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T12:12:33.122825+00:00"
+}

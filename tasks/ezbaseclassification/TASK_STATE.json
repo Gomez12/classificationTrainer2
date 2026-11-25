@@ -279,7 +279,20 @@
     "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families.json",
     "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-05-map-catalog-evidence-ambiguity.json",
     "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity.json",
-    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-07-verify-all-current-json-paths.json"
+    "experiments/runs/teacher-catalog-coverage-1-of-4-20261125-07-verify-all-current-json-paths.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-01-encode-semantic-leaf-pilot.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-02-measure-semantic-leaf-supplier-recall.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-03-mine-independent-supplier-vocabulary.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-05-encode-fitted-exact-leaf-pilot.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-07-compare-fitted-exact-leaf-recall.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-08-measure-shortlist-breadth-frontier.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-09-score-twelve-choice-supplier-candidate.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-10-fit-supplier-twelve-choice-classifier.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-11-confirm-fitted-twelve-choice-classifier.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-12-audit-scoped-wide-menu-fallback.json",
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-13-attribute-remaining-category-gaps.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -897,6 +910,30 @@
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
       }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184",
+      "steps": 184,
+      "examples": 1472,
+      "files": {
+        "adapter_model.safetensors": "17befe91ecc7923ecdab32c700a400bb0c232bdcad687830e44679dd2331c16e",
+        "training.json": "ecc517fa92572efd15a502d4796eb237f64b2a854090fa482acf8d4b609c23d4",
+        "optimizer.pt": "1da385d91cf1d80755bb4bfad63fa6842fcd52cd6590ba8f427fd97c823a4a5d",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-10-fit-supplier-twelve-choice-classifier-step-0048",
+      "steps": 48,
+      "examples": 11626,
+      "files": {
+        "adapter_model.safetensors": "89806b0f9ad5ec6ae2ea82a863e4e9ab91ef0eaf45c97012e67632df43f2cce4",
+        "training.json": "b77050902ce2a7f7c15042f4a6c7be3f5d0fbf309232b6e31924fcbcff4e54d3",
+        "optimizer.pt": "4ee70d83231c6a9caa6ae151555dbea4ae3b2562a02df2d73f485175684ae3d7",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
     }
   ],
   "evaluations": [
@@ -914,18 +951,19 @@
     "experiments/evaluations/teacher-poc-followup-2-of-4-20261125.json",
     "experiments/evaluations/teacher-poc-followup-3-of-4-20261125.json",
     "experiments/evaluations/teacher-poc-followup-4-of-4-20261125.json",
-    "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json"
+    "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json",
+    "experiments/evaluations/teacher-catalog-coverage-2-of-4-20261125.json"
   ],
   "known_problems": [
-    "The real supplier reference needles are heterogeneous. The eight choices omit the expected leaf for 139 of 381 supplier groups and combined qualifiers rescue only four records.",
-    "The official snapshot moved one class and removed another. The latter overlaps an admissible training family. Check migration before packaging a release using the updated snapshot.",
-    "Reduced official captions are often easier than supplier product prose. Results with these fixtures cannot establish broad real-data classification accuracy.",
-    "The reduced historical fixture extractor treats an item named Assortment as a field when the field separator is absent. A second variant retains that leaf. German is sparse in the evaluated model panels."
+    "More candidates alone have not improved reliable final decisions. Native model evidence remains weaker than the 25,933-category contract and the protected synthetic caption results.",
+    "Current Dutch direct semantic vectors cover only the 10,000-leaf matched pilot. Scaling the same ranking to the entire catalog is not supported by measured marginal breadth.",
+    "The heterogeneous benchmark includes nineteen conflicting label cues and 324 references unresolved by literal caption evidence. Report paired annotations and corroborated benchmarks with their distinct scopes.",
+    "Most articles with an absent family need improved input understanding before retrieval. Available local training protection still admits 7,915 current comparable exact leaves."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Compare semantic retrieval at the exact leaf level on supplier candidates that lack the target instead of relying on family vectors followed by lexical ranking.",
-    "Prioritize exact-leaf support across new families and languages while preserving the catalog-grounded caption ambiguity improvements. Test catalog changes against the existing release and all recorded hashes."
+    "Try a concise model-generated description of the actual sold item before candidate retrieval. Produce no taxonomy identifiers at this stage and compare structured natively grounded signals with unchanged evidence.",
+    "Verify any candidate on held-out broader Golden Synthetic and supplier cases using the original eight-choice model. Keep coverage, exact categories and wrong decisions visible."
   ],
   "sessions": [
     {
@@ -1062,6 +1100,15 @@
       "report": "deliverables/CurrentState/session-teacher-catalog-coverage-1-of-4-20261125.html",
       "experimental_seconds": 1289.3149999999998,
       "status": "completed"
+    },
+    {
+      "id": "teacher-catalog-coverage-2-of-4-20261125",
+      "started_at": "2026-11-25T11:12:06.102026+00:00",
+      "finished_at": "2026-11-25T13:06:00.615132+00:00",
+      "evaluation": "experiments/evaluations/teacher-catalog-coverage-2-of-4-20261125.json",
+      "report": "deliverables/CurrentState/session-teacher-catalog-coverage-2-of-4-20261125.html",
+      "experimental_seconds": 5920.669999999999,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -1082,7 +1129,8 @@
     "raw/EN.xlsx": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
     "raw/FR.xlsx": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
     "raw/NL.xlsx": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
-    "semantic-family-vectors-v1.manifest.json": "c4846402a00c618eb73355c8343c787b4b1e1dd2df567e4d7172c4c4ced9baf1"
+    "semantic-family-vectors-v1.manifest.json": "c4846402a00c618eb73355c8343c787b4b1e1dd2df567e4d7172c4c4ced9baf1",
+    "semantic-leaf-vectors-v1.manifest.json": "cafc7cbc5a721bca1ddc153844ad41977eb8faa903e3fbdd31a7bdc463a62049"
   },
   "dataset_manifest_fingerprints": {
     "syntheticdata/catalog-curriculum-v1.manifest.json": "d68448c1f35eb27e07d2c24dbf6eb6056691a84d360be0a9ec0c90bc9be179e6",
@@ -1708,6 +1756,43 @@
         "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-21-audit-native-sold-field-order-reach.json",
         "sha256": "49487e29349d1b6b0393a1fbd98482a19c221ed577daa951706c5d691c425622"
       }
+    },
+    "experimental_exact_leaf_retriever": {
+      "status": "retained_experimental",
+      "resources": "references/semantic-leaf-vectors-v1.manifest.json",
+      "fit": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings.json",
+        "sha256": "b9f515fb6f256e067aed01a52fc96bb70315dcd77ce435c318d6ad7c5dbf7c3c"
+      },
+      "recall": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-07-compare-fitted-exact-leaf-recall.json",
+        "sha256": "8d690f42feaa50f036bcdd8e4735806a9b4fbd150fe440b1500b9b62238d730f"
+      }
+    },
+    "experimental_wide_choice": {
+      "status": "rejected_for_promotion",
+      "fit": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-10-fit-supplier-twelve-choice-classifier.json",
+        "sha256": "f25ad0214c1aa3064ab169d2c614c9cebd84ae3c4386f61c25ece58b55e74a1c"
+      },
+      "comparison": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-11-confirm-fitted-twelve-choice-classifier.json",
+        "sha256": "3ade8a2d72119cc1d02fd1adec0b9c6993cfc2692c7b54dd43899b27e95371c7"
+      },
+      "fallback_audit": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-12-audit-scoped-wide-menu-fallback.json",
+        "sha256": "42fa12f3f7054ab85daf82a9dcea8602253086af1da671f6b55c77bd8e415f94"
+      }
+    },
+    "latest_shortlist_breadth": {
+      "width_frontier": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-08-measure-shortlist-breadth-frontier.json",
+        "sha256": "fc8ac8c81c9b144b9a5e381a0167b6a2f13be39874b1f8dc9f7450dc81749631"
+      },
+      "remaining_gaps": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-13-attribute-remaining-category-gaps.json",
+        "sha256": "68f226256d1ce895306d0da38367ca7adc4c46d46db234e4050c87c25832a3d0"
+      }
     }
   },
   "teacher_followup_series": {
@@ -1725,7 +1810,8 @@
     "requested_sessions": 4,
     "budget_per_session_seconds": 7200,
     "completed_sessions": [
-      "teacher-catalog-coverage-1-of-4-20261125"
+      "teacher-catalog-coverage-1-of-4-20261125",
+      "teacher-catalog-coverage-2-of-4-20261125"
     ],
     "status": "in_progress"
   }

@@ -1,0 +1,55 @@
+{
+  "id": "teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Complete the exact same catalog population using the bounded remainder of the leaf-specific model's Dutch slice.",
+  "run_limit_seconds": 320,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_semantic_leaf_index.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-2-of-4-20261125-06-finish-fitted-leaf-pilot.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184",
+    "steps": 184,
+    "examples": 1472,
+    "files": {
+      "adapter_model.safetensors": "17befe91ecc7923ecdab32c700a400bb0c232bdcad687830e44679dd2331c16e",
+      "training.json": "ecc517fa92572efd15a502d4796eb237f64b2a854090fa482acf8d4b609c23d4",
+      "optimizer.pt": "1da385d91cf1d80755bb4bfad63fa6842fcd52cd6590ba8f427fd97c823a4a5d",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+    }
+  },
+  "locale": "nl-NL",
+  "start": 8688,
+  "count": 1312,
+  "batch_width": 48,
+  "middle_layer": 12,
+  "max_tokens": 64,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/adapter_model.safetensors": "17befe91ecc7923ecdab32c700a400bb0c232bdcad687830e44679dd2331c16e",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/training.json": "ecc517fa92572efd15a502d4796eb237f64b2a854090fa482acf8d4b609c23d4",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/optimizer.pt": "1da385d91cf1d80755bb4bfad63fa6842fcd52cd6590ba8f427fd97c823a4a5d",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-04-fit-exact-leaf-with-hard-siblings-step-0184/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+  },
+  "implementations": {
+    "tools/hill_semantic_leaf_index.py": "b7307c18752f3fad387035d1a7638b61e117c4830a46fc40f71fb4d1e51b20c9",
+    "tools/hill_semantic_family_index.py": "92f9ab9a965d62f576c5d5270d42e8a3313e7e06a5b49d9b757ad384c9e62242",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}
