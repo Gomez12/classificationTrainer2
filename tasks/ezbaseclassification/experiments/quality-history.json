@@ -523,6 +523,14 @@
         "versions": {
           "ranked": "Breadth LoRA 8810"
         }
+      },
+      {
+        "id": "teacher-poc-followup-4-of-4-20261125-14-check-context-adapter-broad-suppliers",
+        "panel": "DirtyInput · broader matched supplier diagnostic (381 groups)",
+        "versions": {
+          "base": "Role LoRA 715",
+          "fitted": "Context LoRA 912"
+        }
       }
     ],
     "input": "dirty",
@@ -534,12 +542,18 @@
       {
         "version": "Breadth LoRA 4223",
         "title": "Wider model training"
+      },
+      {
+        "version": "Context LoRA 912",
+        "title": "Current contextual training reference"
       }
     ],
     "compare_to": {
       "Breadth LoRA 986": "LoRA 696 · rank-aware margin",
       "Breadth LoRA 4223": "LoRA 696 · rank-aware margin",
-      "Breadth LoRA 8810": "Breadth LoRA 4223"
+      "Breadth LoRA 8810": "Breadth LoRA 4223",
+      "Role LoRA 715": "Breadth LoRA 8810",
+      "Context LoRA 912": "Role LoRA 715"
     }
   },
   {
@@ -567,5 +581,54 @@
     "compare_to": {
       "Breadth LoRA 4223": "LoRA 696 · rank-aware margin"
     }
+  },
+  {
+    "title": "Full protected PoC · follow-up series",
+    "input": "synthetic",
+    "note": "The complete held-out scope contains 448 families in six supplier layouts. Exactly 400 are eligible for a leaf classification.",
+    "reference": "Breadth LoRA 8810",
+    "compare_to": {
+      "Role LoRA 715": "Breadth LoRA 8810",
+      "Context LoRA 912": "Role LoRA 715"
+    },
+    "runs": [
+      {
+        "id": "teacher-poc-followup-3-of-4-20261125-27-audit-session-three-classification-results",
+        "panel": "golden_poc LFM3-1.7B-LoRA-8810",
+        "versions": {
+          "ranked": "Breadth LoRA 8810"
+        }
+      },
+      {
+        "id": "teacher-poc-followup-4-of-4-20261125-13-check-context-adapter-full-poc",
+        "panel": "Golden Synthetic · full protected PoC regression (448 groups)",
+        "versions": {
+          "base": "Role LoRA 715",
+          "fitted": "Context LoRA 912"
+        }
+      }
+    ],
+    "highlights": [
+      {
+        "version": "Context LoRA 912",
+        "title": "Current model on all protected PoC families"
+      }
+    ]
+  },
+  {
+    "title": "Protected device and variant confirmation",
+    "input": "synthetic",
+    "note": "280 disjoint supplier-shaped families with independent device context, sold item and ordered attributes. Both models used identical inputs and menus.",
+    "reference": "Role LoRA 715",
+    "runs": [
+      {
+        "id": "teacher-poc-followup-4-of-4-20261125-12-confirm-context-variant-adapter",
+        "panel": "Golden Synthetic · contextual variant confirmation (280 groups)",
+        "versions": {
+          "base": "Role LoRA 715",
+          "fitted": "Context LoRA 912"
+        }
+      }
+    ]
   }
 ]

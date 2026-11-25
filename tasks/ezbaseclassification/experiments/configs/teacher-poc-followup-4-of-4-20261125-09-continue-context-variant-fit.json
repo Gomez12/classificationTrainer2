@@ -1,0 +1,76 @@
+{
+  "id": "teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "More diverse context and native replay updates may improve the moderate development gain while retaining the established model's willingness to abstain.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_fit.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-06-add-registered-native-replay-training.jsonl.gz",
+    "records": 27554,
+    "sha256": "1f83f1edc26e27953e125412df024e52e5f657d8371383e0781370a7ad99017e",
+    "payload_sha256": "ef7d0620df620471183cdd2cfac25515fbeff3271c87b966320ecdac14bf2abd"
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "candidate_style": "fused_eight",
+  "seed": 591127,
+  "target_examples": 1170,
+  "rank": 8,
+  "attention_layers": [
+    22
+  ],
+  "batch_size": 1,
+  "learning_rate": 1.1e-05,
+  "checkpoint_every": 75,
+  "training_order": "catalog_breadth",
+  "review_fraction": 0.1,
+  "missing_option_fraction": 0,
+  "resume": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474",
+    "steps": 474,
+    "examples": 10996,
+    "files": {
+      "adapter_model.safetensors": "b9e987c364c8bc3c33ef45f60a7471e84efa01cb721f678fea165ddb562dd741",
+      "training.json": "4616cdf844634e7309f468f1add775e96cab47c3c78766b37f9cc4ec1b385ad0",
+      "optimizer.pt": "46c82357a8df3b1977d50e5ea23e3868d1cf0e8d424b86996d46016bfccfa52b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "native_fraction": 0.15,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-06-add-registered-native-replay-training.jsonl.gz": "1f83f1edc26e27953e125412df024e52e5f657d8371383e0781370a7ad99017e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474/adapter_model.safetensors": "b9e987c364c8bc3c33ef45f60a7471e84efa01cb721f678fea165ddb562dd741",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474/training.json": "4616cdf844634e7309f468f1add775e96cab47c3c78766b37f9cc4ec1b385ad0",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474/optimizer.pt": "46c82357a8df3b1977d50e5ea23e3868d1cf0e8d424b86996d46016bfccfa52b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-07-fit-context-variant-adapter-step-0474/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_fit.py": "257935187550c5b7103f680a3116120e2e28a6be129ace3f98485e022615e656",
+    "tools/hill_training_schedule.py": "7b0354c39f9cf99b19849d9b4386fff71457a039265c108ec96e6af9ecacd45b",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  }
+}

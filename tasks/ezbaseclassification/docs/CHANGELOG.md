@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the fourth two-hour follow-up session and selected the 912-step context variant LoRA. The broad protected PoC increased from 350 to 359 of 400 exact over the series, while wrong issues fell from 33 to 26. Added 568 protected device and variant cases and a 27,554-record guarded curriculum. Verified the sold-field order as a scoped candidate and audited 3,776 structured outputs.
+
 - Completed the third follow-up Teacher session. Fitted a 261-update retrieval LoRA across 1,566 catalog families and confirmed broader family recall without a level-4 improvement. Rejected an unsafe selective shortlist fallback. Completed the full protected PoC comparison at 358 of 400 exact with 29 wrong for the retained role checkpoint. Verified two title-order trials and 2,367 structured results.
 
 - Completed the second two-hour follow-up Teacher session. Added a 310-family protected split-evidence benchmark and 4,479-record fit curriculum. Exact title/property ordering increased confirmation exactness from 113 to 127 of 150, with 19 to nine wrong. Retained the role adapter after a 736-step property fit and widened-hint shortlist both regressed on held-out supplier products. Validated 2,121 structured outputs.

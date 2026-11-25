@@ -1,0 +1,71 @@
+{
+  "id": "teacher-poc-followup-4-of-4-20261125-05-build-broad-context-variant-curriculum",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Generate broad admitted role contrasts across catalog leaves and supplier formats while replaying real caption-supported examples and review controls.",
+  "run_limit_seconds": 700,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_context_variant_curriculum.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-4-of-4-20261125-05-build-broad-context-variant-curriculum.json"
+  ],
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz",
+    "sha256": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    "payload_sha256": "abecd563af8128dd7639608d6f4d2b7ab5a39d4551e3df26d226e00e50cb8d7c",
+    "records": 17718
+  },
+  "checkpoint": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715",
+    "steps": 715,
+    "examples": 10522,
+    "files": {
+      "adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+      "training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+      "optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "guard": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "replay": 760,
+  "review": 130,
+  "minimum_context_variants": 10000,
+  "seed": 591125,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/datasets/syntheticdata/catalog-breadth-training-bank-native-v3.manifest.json": "1436e42d2dad560815c2828dc9982bc2cdcce66868a7e593a7c3fdf215e096e7",
+    ".artifacts/ezbaseclassification/teacher-breadth-reference-5h-20261124/teacher-breadth-reference-5h-20261124-11-extend-native-bank-combined-training.jsonl.gz": "492cb258210f285d6c658d0adeb236b493b425b8a125758c365a83621a55d2b7",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-01-profile-native-role-and-variant-fields.json": "004b89f0ae08cdbd7e0a89a3fd4a3e37a022e751347f8421a4936d94dfef187f",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_context_variant_curriculum.py": "6fc87709fbb3419b9de2325337cbbd98afd0cfe33f01c29b28c8b10889e0f018",
+    "tools/hill_context_variant_benchmark.py": "9804162d716401e6b5746523da63305c979b18078b89ac3f6564d64b28066a49",
+    "tools/hill_split_evidence_benchmark.py": "271ba072f0e63dba031f4eabe7a232af1accc969e185748301f564ebfb97d7e6",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  },
+  "session_id": "teacher-poc-followup-4-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T04:18:39.580960+00:00",
+  "status": "completed",
+  "elapsed_seconds": 5.017,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T06:05:33.605357+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-25T04:18:44.658694+00:00"
+}

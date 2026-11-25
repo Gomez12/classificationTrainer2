@@ -1,0 +1,76 @@
+{
+  "id": "teacher-poc-followup-4-of-4-20261125-04-score-context-variant-development",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Identify which native-shaped device and sold-variant patterns still confuse the selected role checkpoint on the protected development split.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-4-of-4-20261125-04-score-context-variant-development.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-03-freeze-reviewed-context-variant-benchmark-development-evidence.jsonl.gz",
+    "records": 288,
+    "sha256": "48fdf5cf5a0d26026dcaeb7305a4106ff2cc923db6f80552b32c52e87425c585",
+    "payload_sha256": "25b3bc80deaacdf7763ec9799925ab244ce2c209ad116851badb867e0407a605"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-03-freeze-reviewed-context-variant-benchmark-development-menus.jsonl.gz",
+    "records": 288,
+    "sha256": "378da95bcf007aa7e046c19e58f10f1411bc8e7641de97a103969a9386d8ceae",
+    "payload_sha256": "102b17d27e96098d009cc974a5533f95b41859ae65eeaabdccfd84950454fa75"
+  },
+  "target_records": 288,
+  "threshold": 1,
+  "retrieval_policy": "fused_eight",
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "comparison_adapter": null,
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715",
+    "steps": 715,
+    "examples": 10522,
+    "files": {
+      "adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+      "training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+      "optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 110423,
+  "panel_label": "Golden Synthetic · contextual variant development (288 groups)",
+  "shared_score_baseline_threshold": 1,
+  "inputs": {
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-03-freeze-reviewed-context-variant-benchmark-development-evidence.jsonl.gz": "48fdf5cf5a0d26026dcaeb7305a4106ff2cc923db6f80552b32c52e87425c585",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-03-freeze-reviewed-context-variant-benchmark-development-menus.jsonl.gz": "378da95bcf007aa7e046c19e58f10f1411bc8e7641de97a103969a9386d8ceae",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_model.safetensors": "1aea678e86e99847c179dcfbcee64bce9dca1536275a56a18a5102ec4ed49701",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/training.json": "5e21e42217c6d4c81f5a4bf415d091edc1f4a1511d4e2028cd2f0781bea3dba9",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/optimizer.pt": "09db2e44fa574a6f7dfa206a11e96c488b3a41719f2022581493e4c9066e685b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-1-of-4-20261124/teacher-poc-followup-1-of-4-20261124-14-fit-role-continuation-step-0715/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca"
+  }
+}

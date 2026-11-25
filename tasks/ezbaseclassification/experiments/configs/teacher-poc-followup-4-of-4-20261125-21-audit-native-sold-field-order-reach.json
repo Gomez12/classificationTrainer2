@@ -1,0 +1,43 @@
+{
+  "id": "teacher-poc-followup-4-of-4-20261125-21-audit-native-sold-field-order-reach",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Profile actual applicability of the validated field-prioritization transform across the fingerprinted real supplier groups.",
+  "run_limit_seconds": 160,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_title_reach.py",
+    "--config",
+    "experiments/configs/teacher-poc-followup-4-of-4-20261125-21-audit-native-sold-field-order-reach.json"
+  ],
+  "scope_pools": [
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json"
+  ],
+  "full_group_sources": [
+    "247jeans.xlsx",
+    "wd40.xml"
+  ],
+  "expected_groups": 300085,
+  "order": "sold_fields",
+  "inputs": {
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v1/training_pool.jsonl.gz": "2a2fabb7b843dbdce6770337d271909e09b7f8a9c1a45f99c767baad856be7de",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v2/training_pool.jsonl.gz": "217f66329e110db2ecc34ce7c8a7ff73499c5bf699c9c86a4c737080120cf2f7",
+    ".artifacts/source-pools/product-classification/dirty-group-pools-v3/training_pool.jsonl.gz": "c52aec7cd0df7e015c062a1c1763e2ce618b2f648cd87309c50115056809306d",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v1.manifest.json": "b1617b09a7e585e5c4116b25675715176ef9bbeb592ca33f447f66cbcff9f1fe",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v2.manifest.json": "f02435f6a596100235d9e01335344695f0d0db2c65e4683a548b25c3a30dbcd4",
+    "tasks/product-classification/datasets/source-pools/dirty-group-pools-v3.manifest.json": "d7dabd94e1aecfc9aedd88f72582f910c6739d338257d29d60f61a4d1159e8c9",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e"
+  },
+  "implementations": {
+    "tools/hill_native_title_reach.py": "ebbf16c931b51a008dc87cd3e0772ac100e5b38d6e8f471129bd413af67c61d2",
+    "tools/hill_prioritize_sold_fields.py": "ebda211f689201fc81f5b307f62755935acebbbb29c34bf3ae56b03e1bc338f6",
+    "tools/hill_native_compatibility_profile.py": "88de2e9ea9ca367d8f6156d74a06da2ababf16fd20d0567d568df576330286f7",
+    "tools/hill_title_before_reference.py": "e342ea152bdfc15dd227907e573ef0173b3f17f90876717dc91548cb2d9dd435",
+    "tools/golden_input_scope.py": "b22c28550a8ada71a0a5dfae8156802436e29e4e8c7410f7f3b35c399b2fdd6e",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c"
+  }
+}

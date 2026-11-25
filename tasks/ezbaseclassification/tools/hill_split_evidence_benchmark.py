@@ -41,7 +41,9 @@ def supported_templates(catalog, descriptor, protected):
         leaf, family, lang = row["expected"], row["group"], row["fixture_language"]
         if not leaf or family not in protected:
             continue
-        label = catalog.nodes[leaf][lang]
+        label = catalog.nodes[leaf].get(lang)
+        if not label:
+            continue
         head, delimiter, detail = label.partition(", ")
         if not delimiter and len(label.split()) >= 3:
             head, detail = label.split(maxsplit=1)

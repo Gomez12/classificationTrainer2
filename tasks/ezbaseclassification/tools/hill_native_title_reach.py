@@ -27,6 +27,13 @@ def main():
     from runtime.product_names import TITLE_FIELDS, normalized_name
 
     title_fields = {folding(key) for key in TITLE_FIELDS}
+    reorder = title_before_reference
+    measure = "explicit reference can be moved behind title"
+    if config.get("order") == "sold_fields":
+        from hill_prioritize_sold_fields import prioritize
+
+        reorder = prioritize
+        measure = "explicit sold fields can precede context"
     sources, languages = defaultdict(Counter), defaultdict(Counter)
     seen, examples = set(), []
     last_report = started
@@ -45,17 +52,17 @@ def main():
             valid = bool(article["product_id"]) and not article["reason"]
             before_title = bool(valid and title_position is not None and any(
                 COMPATIBILITY.search(value) for _, _, value in fields[:title_position]))
-            reordered = valid and title_before_reference(evidence, title_fields, normalized_name) != evidence
+            reordered = valid and reorder(evidence, title_fields, normalized_name) != evidence
             for metrics in (sources[source], languages[article["language"]]):
                 metrics["groups"] += 1
                 metrics["valid input"] += valid
                 metrics["identified title"] += bool(valid and title_position is not None)
                 metrics["compatibility before product title"] += before_title
-                metrics["explicit reference can be moved behind title"] += reordered
+                metrics[measure] += reordered
             if (before_title or reordered) and len(examples) < 16:
                 hashed = sha256(f"{source}|{group}".encode()).hexdigest()[:20]
                 examples.append({"id": hashed, "source": source, "compatibility_precedes_title": before_title,
-                                 "explicit_reference_reordered": reordered,
+                                 "field_order_changed": reordered,
                                  "title_field": fields[title_position][0] if title_position is not None else None})
             if monotonic() - last_report > 25:
                 last_report = monotonic()
