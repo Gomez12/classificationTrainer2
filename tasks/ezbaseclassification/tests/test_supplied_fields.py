@@ -5,6 +5,7 @@ import unittest
 
 from hill_dutch_sold_item_query import sanitized
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.assortment_fields import AssortmentFields
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_locale import CatalogChoiceLocale
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.supplied_fields import sold_item_projection
 
 
@@ -45,3 +46,14 @@ class SuppliedFieldsTest(unittest.TestCase):
     def test_generated_queries_cannot_add_numbers_absent_from_the_record(self):
         self.assertEqual(sanitized("Boor 12 mm", "Name: Boor | Diameter: 12 mm"), ("Boor 12 mm", "valid phrase"))
         self.assertEqual(sanitized("Boor 14 mm", "Name: Boor | Diameter: 12 mm"), (None, "unguarded number"))
+
+    def test_choice_locale_requires_known_consistent_typed_hierarchy(self):
+        catalog = SimpleNamespace(languages=("de",), nodes={
+            "1": {"de": "Geräte"}, "1/2": {"de": "Stationäre Maschinen"}, "1/2/3": {"de": "Kantbänke"},
+        })
+        resolver = CatalogChoiceLocale(catalog)
+        evidence = "Name: Kantbank | Abteilung: Geräte | Rubrik: Stationäre Maschinen | Artikelgruppe: Kantbänke"
+        self.assertEqual(resolver.match(evidence), "de")
+        self.assertIsNone(resolver.match("Name: Kantbank | Abteilung: Geräte | Artikelgruppe: Kantbänke"))
+        self.assertIsNone(resolver.match(evidence.replace("Kantbänke", "Others")))
+        self.assertIsNone(resolver.match(f"{evidence} | Department: Tools"))

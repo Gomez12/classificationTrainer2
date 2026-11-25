@@ -27,7 +27,7 @@ def assert_inputs(config):
             raise ValueError(f"Frozen model experiment input changed: {path}")
 
 
-def load_components(progress, adapter=None):
+def load_components(progress, adapter=None, *, device="auto"):
     sys.path.insert(0, str(RELEASE))
     from runtime.catalog import Catalog
     from runtime.ingest import Product
@@ -35,7 +35,7 @@ def load_components(progress, adapter=None):
 
     reference = progress["model"]
     return (Catalog(CATALOG), Product,
-            SemanticModel(ROOT / reference["download_path"], reference, adapter=adapter))
+            SemanticModel(ROOT / reference["download_path"], reference, device=device, adapter=adapter))
 
 
 def bounded_stop(entry, config, progress, reserve=20):

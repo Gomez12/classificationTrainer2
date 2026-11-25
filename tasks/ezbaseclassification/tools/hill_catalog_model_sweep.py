@@ -15,7 +15,7 @@ from framework.methodology.state import ROOT, digest, read_json, write_json
 from hill_evaluate import verify_checkpoint, verify_panel_exposure
 from hill_model import assert_inputs, bounded_stop, conversation, load_components, model_scores, top_result
 from hill_rank_margin import choose
-from teacher import FOLDER, PROGRESS, RELEASE, update_current
+from teacher import FOLDER, PROGRESS, RELEASE, TASK, update_current
 
 
 def priority(seed, identity):
@@ -83,7 +83,7 @@ def breadth_plan(config):
 def breakdown(results):
     subsets = defaultdict(list)
     for row in results:
-        for field in ("role", "fixture_language", "format", "source_basis"):
+        for field in ("role", "fixture_language", "format", "source_basis", "choice_locale"):
             subsets[f"{field}::{row[field]}"].append(row)
     return {key: summarize(rows) for key, rows in subsets.items()}
 
@@ -101,6 +101,13 @@ def main():
     from runtime.catalog import Catalog
 
     catalog = Catalog(ROOT / config["current_catalog"])
+    typed_locale = config.get("typed_choice_locale")
+    assortment = None
+    if typed_locale:
+        sys.path.insert(0, str(TASK / "deliverables"))
+        from agenttrained.runtime.catalog_locale import CatalogChoiceLocale
+
+        assortment = CatalogChoiceLocale(catalog)
     leaves = set(catalog.leaves)
     incoming = config.get("plan")
     if incoming:
@@ -118,9 +125,10 @@ def main():
     if any(len(row["menu"]) > 8 or set(row["menu"]) - leaves or len(set(row["menu"])) != len(row["menu"])
            or row["expected"] and row["expected"] not in leaves for row in rows):
         raise ValueError("The sweep contains an invalid current-catalog menu")
+    device = config.get("device", "auto")
     update_current(phase=f"Loaded a bounded slice from {plan_exact:,} protected exact catalog leaves",
-                   hill_metrics={"starting index": start, "planned models cases": len(rows)}, device="mps")
-    _, product_type, model = load_components(progress, adapter=checkpoint.as_posix())
+                   hill_metrics={"starting index": start, "planned models cases": len(rows)}, device=device)
+    _, product_type, model = load_components(progress, adapter=checkpoint.as_posix(), device=device)
     instruction = PROMPT.read_text()
     found, errors = [], defaultdict(list)
     decision_types = Counter()
@@ -131,8 +139,12 @@ def main():
             if monotonic() >= stop:
                 break
             menu = row["menu"]
+            choice_locale = row["language"]
+            if choice_locale == "und" and assortment and assortment.match(row["evidence"]) == typed_locale:
+                choice_locale = typed_locale
             if menu:
-                text = conversation(row, menu, instruction, product_type, catalog,
+                prompt_row = {**row, "language": choice_locale}
+                text = conversation(prompt_row, menu, instruction, product_type, catalog,
                                     unknown_choice_locales=config["unknown_choice_locales"])
                 encoded = model.encode(text)
                 scores, seconds = model_scores(model, [encoded], [menu])
@@ -142,7 +154,7 @@ def main():
                                                        "fixture_language")}, "prediction": None, "answer": "X",
                           "gap": None, "menu": [], "scores": {}, "seconds": 0}
             result.update(role=row["role"], source_basis=row["scope_evidence"], source=row["source"],
-                          case_index=start + len(found))
+                          case_index=start + len(found), choice_locale=choice_locale)
             found.append(result)
             output.write(json.dumps(result, ensure_ascii=False) + "\n")
             output.flush()
@@ -170,6 +182,9 @@ def main():
     result_path = FOLDER / f"{config['id']}.json"
     report = {"catalog": catalog.version, "model": config["adapter"], "plan": frozen_plan, "plan_exact": plan_exact,
               "range": [start, start + len(found)], "requested_in_slice": len(rows),
+              "device": model.device, "sweep_role": config.get("sweep_role", "coverage"),
+              "typed_choice_locale": typed_locale,
+              "typed_locale_cases": sum(row["choice_locale"] != row["language"] for row in found),
               "distinct_families": len({row["group"] for row in found}), "stats": summarize(found),
               "decisions": decision_types, "breakdowns": breakdown(found), "examples": errors,
               "trace": {"path": trace.relative_to(ROOT).as_posix(), "sha256": digest(trace)}, "seconds": monotonic() - started}
