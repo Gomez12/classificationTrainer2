@@ -1,0 +1,56 @@
+{
+  "id": "teacher-catalog-breadth-3h-20261125-10-attribute-supplier-errors-by-reference-evidence",
+  "scope": "catalog_breadth_fit",
+  "config_version": "1",
+  "run_limit_seconds": 150,
+  "hypothesis": "Separate shortlist omissions, model decisions and review causes by how independently the supplier evidence corroborates the annotation, without running model inference.",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_error_attribution.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-3h-20261125-10-attribute-supplier-errors-by-reference-evidence.json"
+  ],
+  "scopes": {
+    "broader_supplier_annotations": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-14-check-context-adapter-broad-suppliers.jsonl",
+          "sha256": "aefe6ff502cde84e2547f3190d323deb11961e6f31a0b008a5b8cb35099007e5",
+          "arm": "fitted",
+          "scope": "Broader supplier annotations",
+          "records": 381
+        }
+      ]
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-14-check-context-adapter-broad-suppliers.jsonl": "aefe6ff502cde84e2547f3190d323deb11961e6f31a0b008a5b8cb35099007e5"
+  },
+  "implementations": {
+    "tools/hill_error_attribution.py": "ca2c2d0d320ceac1519c99124db48e5ef964835082144db07424f98681223459",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_native_role_inventory.py": "758bd995021f0d85d70d8cb2d31518b1b468f65fa78397407542d915c316e39f",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

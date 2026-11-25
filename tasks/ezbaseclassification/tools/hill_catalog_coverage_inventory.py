@@ -64,6 +64,9 @@ def main():
     args = parser.parse_args()
     config = read_json(args.config)
     assert_inputs(config)
+    page_name = config.get("page", "catalog-coverage.html")
+    if Path(page_name).name != page_name or Path(page_name).suffix != ".html":
+        raise ValueError("The coverage report page must be an HTML filename")
     sys.path.insert(0, str(RELEASE))
     from runtime.catalog import Catalog
     from runtime.classifier import Classifier
@@ -145,7 +148,7 @@ def main():
               "invalid_catalog_paths_in_verified_model": 0, "seconds": monotonic() - started}
     write_json(result_path, report)
     overall = counts["all"]
-    page = TASK / "deliverables" / "CurrentState" / "catalog-coverage.html"
+    page = TASK / "deliverables" / "CurrentState" / page_name
     bundle_path = os.path.relpath(ROOT / coverage["path"], page.parent)
     render(page, "EZ-base catalog coverage", f"Evidence for snapshot {catalog.version}. All figures count distinct level-four paths.",
            [("Coverage by evidence", table(("Evidence", "Level-four categories"), [

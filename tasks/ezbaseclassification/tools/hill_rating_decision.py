@@ -90,6 +90,9 @@ def main():
 
     catalog = Catalog(CATALOG)
     rating = RatingCatalog(catalog)
+    policies = [("review_mismatch", False, False), ("match_catalog_rating", True, False)]
+    if config.get("compare_explicit_substitution"):
+        policies.append(("explicit_substitution", True, True))
     panels = {}
     for name, cohort in config["panels"].items():
         baseline = load_arm(cohort["results"])
@@ -98,14 +101,17 @@ def main():
         evidence = {row["id"]: row["evidence"] for row in normalized_rows(cohort["evidence"])}
         treatments = {"baseline": baseline}
         examples = []
-        for method, substitute in (("review_mismatch", False), ("match_catalog_rating", True)):
-            chosen = [{**row, "prediction": rating.decide(row, evidence[row["id"]], substitute=substitute)}
-                      for row in baseline]
+        for method, substitute, keep_unresolved in policies:
+            chosen = []
             treatments[method] = chosen
-            for before, after in zip(baseline, chosen):
-                if before["prediction"] != after["prediction"] and len(examples) < 24:
+            for before in baseline:
+                selected = rating.decide(before, evidence[before["id"]], substitute=substitute)
+                if keep_unresolved and selected is None:
+                    selected = before["prediction"]
+                chosen.append({**before, "prediction": selected})
+                if before["prediction"] != selected and len(examples) < 24:
                     examples.append({"id": before["id"], "method": method, "original": before["prediction"],
-                                     "selected": after["prediction"], "expected": before["expected"]})
+                                     "selected": selected, "expected": before["expected"]})
         panels[name] = {"scores": {method: summarize(rows) for method, rows in treatments.items()},
                         "paired": {method: paired_measures(zip(baseline, rows)) for method, rows in treatments.items()},
                         "groups": len({row["group"] for row in baseline}), "examples": examples}

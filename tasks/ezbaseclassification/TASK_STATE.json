@@ -317,7 +317,26 @@
     "experiments/runs/teacher-catalog-coverage-4-of-4-20261125-09-resume-unmeasured-catalog-paths.json",
     "experiments/runs/teacher-catalog-coverage-4-of-4-20261125-10-check-cpu-decision-parity.json",
     "experiments/runs/teacher-catalog-coverage-4-of-4-20261125-11-resume-catalog-sweep-on-cpu.json",
-    "experiments/runs/teacher-catalog-coverage-4-of-4-20261125-12-cover-final-unmeasured-catalog-paths.json"
+    "experiments/runs/teacher-catalog-coverage-4-of-4-20261125-12-cover-final-unmeasured-catalog-paths.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-01-continue-frozen-catalog-sweep.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-02-continue-frozen-catalog-sweep.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-03-check-cpu-batch-parity.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-04-extend-frozen-catalog-sweep.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-05-check-explicit-rating-on-new-cases.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-06-extend-frozen-path-evidence.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-07-compare-explicit-rating-substitution.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-08-continue-fixed-catalog-recipe.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-09-measure-additional-catalog-families.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-10-attribute-supplier-errors-by-reference-evidence.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-11-continue-exact-path-coverage.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-12-freeze-corroborated-supplier-cohort.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-13-qualify-reviewed-french-supplier-cases.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-14-score-reviewed-french-suppliers.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-15-extend-protected-catalog-coverage.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-16-evaluate-next-independent-catalog-slice.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-17-extend-to-more-unmeasured-leaves.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-18-measure-final-full-catalog-interval.json",
+    "experiments/runs/teacher-catalog-breadth-3h-20261125-19-cover-final-bounded-catalog-paths.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -359,7 +378,8 @@
     "source_shaped_device_variant_with_replay": "datasets/syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json",
     "native_compatibility_variant_profile": "datasets/checkdata/native-compatibility-variant-profile-v1.manifest.json",
     "current_catalog_coverage": "datasets/checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json",
-    "current_all_leaf_role": "datasets/checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json"
+    "current_all_leaf_role": "datasets/checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json",
+    "teacher_reviewed_french_supplier_29": "datasets/checkdata/teacher-reviewed-french-supplier-29-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -980,19 +1000,20 @@
     "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json",
     "experiments/evaluations/teacher-catalog-coverage-2-of-4-20261125.json",
     "experiments/evaluations/teacher-catalog-coverage-3-of-4-20261125.json",
-    "experiments/evaluations/teacher-catalog-coverage-4-of-4-20261125.json"
+    "experiments/evaluations/teacher-catalog-coverage-4-of-4-20261125.json",
+    "experiments/evaluations/teacher-catalog-breadth-3h-20261125.json"
   ],
   "known_problems": [
-    "The full-catalog structural proof applies when independent explicit fields corroborate an official category path.",
-    "The broader supplier comparison produced 120 exact agreements over 381 annotated products. Unstructured supplier inputs still require stronger title, variant and role evidence.",
-    "Apple Metal reported an unavailable local compiler during resume. CPU inference was validated on a small matched check and used for the bounded continuation.",
-    "The current model sweep passed only part of the catalog. It includes catalog-shaped protected synthetic examples and separate supplier diagnostics."
+    "The publisher comparison could not be refreshed during this session. The session used the verified frozen catalog version.",
+    "The independent frozen plan and the full official catalog contain additional unmeasured paths. The deterministic structured proof assumes explicit, compatible assortment fields.",
+    "Provisional supplier annotations include paths missing from the shortlist and titles that conflict with product-level evidence. The reviewed panel represents one French export and title-corroborated cases.",
+    "Many remaining exact misses concern identical or related captions under distinct parents and SKG variants. CPU inference is the throughput limit while the Metal compiler service is unavailable."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Resume the frozen protected model sweep at index 5323 when another session is authorized.",
-    "Review missing candidate paths and similarly named sibling categories on the wider supplier comparison. Test improvements on a distinct representative cohort.",
-    "Probe Metal once before future acceleration and validate any backend change on matched model outcomes."
+    "Continue the fixed protected catalog sweep from index 8541 after the next session is authorized.",
+    "Build source-balanced independently reviewed evidence beyond the French ZIP XML export. Confirm candidate gains on groups disjoint from the experimental traces.",
+    "Retain the fixed model and margins as the experimental reference. Evaluate explicit equivalent rating substitutions on additional genuinely activated, independently reviewed supplier cases."
   ],
   "sessions": [
     {
@@ -1156,6 +1177,15 @@
       "report": "deliverables/CurrentState/session-teacher-catalog-coverage-4-of-4-20261125.html",
       "experimental_seconds": 6687.714000000001,
       "status": "completed"
+    },
+    {
+      "id": "teacher-catalog-breadth-3h-20261125",
+      "started_at": "2026-11-25T20:00:46.486712+00:00",
+      "finished_at": "2026-11-25T23:00:55.417423+00:00",
+      "evaluation": "experiments/evaluations/teacher-catalog-breadth-3h-20261125.json",
+      "report": "deliverables/CurrentState/session-teacher-catalog-breadth-3h-20261125.html",
+      "experimental_seconds": 9104.502,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -1170,6 +1200,7 @@
     "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
   },
   "reference_fingerprints": {
+    "catalog-coverage-20261125-3h-v1.manifest.json": "72304e08c4f186d3da5aa6ee073f7cdf534bca02317ba84c793eea07b8d9d79a",
     "catalog-coverage-20261125-v1.manifest.json": "ffbb6e314fb09b48447354b022e4f5cbf6067638c27440007d94b678a3e6b7c4",
     "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
     "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "76ab02c281df6d66d82b8e9d295745f37297f6cac1b71547e614a656e94bc80d",
@@ -1220,7 +1251,8 @@
     "syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json": "ead4a47c52a7994549ff309d58cd00c63094557a438c5b26fbc629ff3cd0dd2b",
     "checkdata/native-compatibility-variant-profile-v1.manifest.json": "6d018c14abf1e039be80cb5bfd340205e909ba6af8a572f74334f05c60235aa5",
     "checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json": "1cda0e7922375b2c5b41d7d5340caa51a6e80d649d238484640441e709f8fafe",
-    "checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json": "39b85a292a6747960ecdbcb87a2548cf8fca5923a2f6834e9e8f63a958731e86"
+    "checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json": "39b85a292a6747960ecdbcb87a2548cf8fca5923a2f6834e9e8f63a958731e86",
+    "checkdata/teacher-reviewed-french-supplier-29-v1.manifest.json": "14159b7dbcbd06f1825bf820ce74724cd2707f8d9de3c558d805245edc85da10"
   },
   "task_history": [
     {
@@ -1851,7 +1883,7 @@
         "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
         "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
       },
-      "next_index": 5323,
+      "next_index": 8541,
       "state": "Single-forward grouped-by-family evaluation of distinct untested exact leaves.",
       "receipts": [
         {
@@ -1893,6 +1925,50 @@
         {
           "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-12-cover-final-unmeasured-catalog-paths.json",
           "sha256": "0fedb904f7538416880cf01297989aa2783dbe21d7ce613b38b9e11a0c39dd15"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-02-continue-frozen-catalog-sweep.json",
+          "sha256": "4bea31eb846c5c645017e9410980664b3cec0af7d552818591b7163eecb07edc"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-04-extend-frozen-catalog-sweep.json",
+          "sha256": "34fd0897a1ca33df3bd8ca9043fc963f4d2928bda6e105dc454b9bdd5f21c3e4"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-06-extend-frozen-path-evidence.json",
+          "sha256": "a5d809f1abb9d2bebe2da6aa1c2daf17e10242ba0c9d52b513cb8a7a225ec87d"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-08-continue-fixed-catalog-recipe.json",
+          "sha256": "fb6165f21637839df489db083dc309dd03c573dc76ab4278fa9a7f112aec3ade"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-09-measure-additional-catalog-families.json",
+          "sha256": "ecbfc9cbc4c71fc5751554d8ac3d6b6832413bcba4c2fea9c69935b4ec1dac3a"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-11-continue-exact-path-coverage.json",
+          "sha256": "0ede54fc5fe62ba2b89d84e4f8484ffa7ba9f8d19e18e2c5862813c8a74027e5"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-15-extend-protected-catalog-coverage.json",
+          "sha256": "1932b4e26e30d86f4fce01dd454f89a7a1ac3459e3285cf75bccf77d078a09e7"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-16-evaluate-next-independent-catalog-slice.json",
+          "sha256": "d93ccd159b3ead3a3d11683d714201b23293b21402b7d3848536fcdb988b068d"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-17-extend-to-more-unmeasured-leaves.json",
+          "sha256": "53cfcdc01d0a61190e0a2736cfc8bdee0711d06ba2db42c8543c0a4625ea9a35"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-18-measure-final-full-catalog-interval.json",
+          "sha256": "821a9d636636179401604d9b81de6ca3e2fd5731cdda6206a92dbce0ec3af44b"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-19-cover-final-bounded-catalog-paths.json",
+          "sha256": "20a86c719c30ffce7fc608e65a49aa9d26e17d59ec9680a2dc2609589b785582"
         }
       ],
       "parity": {
@@ -1900,8 +1976,8 @@
         "sha256": "cc637476a6ad9408c6eb76268fc851911c1ddf028c4b59d89633b866482e950e"
       },
       "coverage_summary": {
-        "path": "tasks/ezbaseclassification/references/catalog-coverage-20261125-v1.manifest.json",
-        "sha256": "ffbb6e314fb09b48447354b022e4f5cbf6067638c27440007d94b678a3e6b7c4"
+        "path": "tasks/ezbaseclassification/references/catalog-coverage-20261125-3h-v1.manifest.json",
+        "sha256": "72304e08c4f186d3da5aa6ee073f7cdf534bca02317ba84c793eea07b8d9d79a"
       }
     },
     "catalog_role_candidate": {
@@ -1939,8 +2015,16 @@
       }
     },
     "latest_catalog_coverage": {
-      "path": "tasks/ezbaseclassification/references/catalog-coverage-20261125-v1.manifest.json",
-      "sha256": "ffbb6e314fb09b48447354b022e4f5cbf6067638c27440007d94b678a3e6b7c4"
+      "path": "tasks/ezbaseclassification/references/catalog-coverage-20261125-3h-v1.manifest.json",
+      "sha256": "72304e08c4f186d3da5aa6ee073f7cdf534bca02317ba84c793eea07b8d9d79a"
+    },
+    "explicit_rating_substitution_candidate": {
+      "status": "retained_scoped_experiment",
+      "evidence": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-07-compare-explicit-rating-substitution.json",
+        "sha256": "523d304eccb46d058f9e74c7d7a61c6a24ff1b5b912256a7846e494c27c5b7a3"
+      },
+      "activation": "Explicit article rating supports one catalog-equivalent path within the existing prompt menu."
     }
   },
   "teacher_followup_series": {

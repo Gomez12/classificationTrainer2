@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the three-hour catalog breadth session. Tested 2,970 additional protected paths and classified 2,881 exactly. Reached 232 additional product families and moved the frozen sweep to index 8541. On the 29-case reviewed French supplier panel, the incumbent made 28 exact decisions and one review. Retained explicit equivalent rating substitution as a scoped experiment.
+
 - Completed catalog coverage session 4 of 4 after a reviewed pause and CPU recovery. Verified structured output paths across all 25,933 current categories and 6,132 exact model decisions across 6,317 distinct protected synthetic categories. Published full per-path evidence, retained the scoped German choice improvement, and archived the next frozen sweep index.
 
 - Completed catalog coverage session 3 of 4. Prepared 53,774 supplier-shaped role fixtures spanning all 25,933 current classes. Verified localized structured resolution and improved the protected role model comparison from 480 to 548 exact on 583 positives. Froze a resumable model coverage plan and scored 1,091 exact over 1,128 additional classes.
