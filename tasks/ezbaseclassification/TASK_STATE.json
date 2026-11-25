@@ -292,7 +292,20 @@
     "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-10-fit-supplier-twelve-choice-classifier.json",
     "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-11-confirm-fitted-twelve-choice-classifier.json",
     "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-12-audit-scoped-wide-menu-fallback.json",
-    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-13-attribute-remaining-category-gaps.json"
+    "experiments/runs/teacher-catalog-coverage-2-of-4-20261125-13-attribute-remaining-category-gaps.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-01-compare-dutch-sold-item-retrieval.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-02-compare-grounded-sold-spans.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-03-freeze-current-all-leaf-role-stress.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-04-measure-role-aware-retrieval-at-scale.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-05-complete-role-aware-retrieval-comparison.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-06-score-heldout-catalog-role-decisions.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-07-audit-native-supplied-field-reach.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-08-confirm-independent-catalog-role-gains.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-09-validate-distributed-catalog-outputs.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-10-confirm-localized-all-leaf-field-resolution.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-11-start-breadth-first-model-sweep.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-12-verify-batch-current-catalog-decisions.json",
+    "experiments/runs/teacher-catalog-coverage-3-of-4-20261125-13-extend-breadth-sweep-on-unseen-leaves.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -333,7 +346,8 @@
     "source_shaped_device_variant_curriculum": "datasets/syntheticdata/source-shaped-device-variant-curriculum-v1.manifest.json",
     "source_shaped_device_variant_with_replay": "datasets/syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json",
     "native_compatibility_variant_profile": "datasets/checkdata/native-compatibility-variant-profile-v1.manifest.json",
-    "current_catalog_coverage": "datasets/checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json"
+    "current_catalog_coverage": "datasets/checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json",
+    "current_all_leaf_role": "datasets/checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -952,18 +966,19 @@
     "experiments/evaluations/teacher-poc-followup-3-of-4-20261125.json",
     "experiments/evaluations/teacher-poc-followup-4-of-4-20261125.json",
     "experiments/evaluations/teacher-catalog-coverage-1-of-4-20261125.json",
-    "experiments/evaluations/teacher-catalog-coverage-2-of-4-20261125.json"
+    "experiments/evaluations/teacher-catalog-coverage-2-of-4-20261125.json",
+    "experiments/evaluations/teacher-catalog-coverage-3-of-4-20261125.json"
   ],
   "known_problems": [
-    "More candidates alone have not improved reliable final decisions. Native model evidence remains weaker than the 25,933-category contract and the protected synthetic caption results.",
-    "Current Dutch direct semantic vectors cover only the 10,000-leaf matched pilot. Scaling the same ranking to the entire catalog is not supported by measured marginal breadth.",
-    "The heterogeneous benchmark includes nineteen conflicting label cues and 324 references unresolved by literal caption evidence. Report paired annotations and corroborated benchmarks with their distinct scopes.",
-    "Most articles with an absent family need improved input understanding before retrieval. Available local training protection still admits 7,915 current comparable exact leaves."
+    "The structural all-catalog proof requires explicit current hierarchy and supported localized captions. Six individual synthetic variants abstain and have an independently verified companion for the same leaf.",
+    "Natural supplier evidence rarely supplies an explicit catalog-compatible role statement. The strict transform activated zero times in the fingerprinted 300,085-group sample.",
+    "Batches were numerically equivalent on the matched local test but processed fewer inputs than individual scoring. The frozen model breadth plan still has many unscored categories.",
+    "Earlier held-out caption and role panels are distinct for positive labels. Review cases may reappear in later tests and need unique-identity counts in aggregate."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Try a concise model-generated description of the actual sold item before candidate retrieval. Produce no taxonomy identifiers at this stage and compare structured natively grounded signals with unchanged evidence.",
-    "Verify any candidate on held-out broader Golden Synthetic and supplier cases using the original eight-choice model. Keep coverage, exact categories and wrong decisions visible."
+    "Continue the fixed protected breadth sweep at index 1222. Choose further intervals from actual measurement and review newly found errors.",
+    "Produce a per-leaf coverage inventory describing deterministic conformance, protected actual model decisions, and supplier evidence separately. Keep model results and all current classes traceable to the exact catalogue revision."
   ],
   "sessions": [
     {
@@ -1109,6 +1124,15 @@
       "report": "deliverables/CurrentState/session-teacher-catalog-coverage-2-of-4-20261125.html",
       "experimental_seconds": 5920.669999999999,
       "status": "completed"
+    },
+    {
+      "id": "teacher-catalog-coverage-3-of-4-20261125",
+      "started_at": "2026-11-25T13:06:43.300116+00:00",
+      "finished_at": "2026-11-25T15:07:03.511959+00:00",
+      "evaluation": "experiments/evaluations/teacher-catalog-coverage-3-of-4-20261125.json",
+      "report": "deliverables/CurrentState/session-teacher-catalog-coverage-3-of-4-20261125.html",
+      "experimental_seconds": 6037.226,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -1171,7 +1195,8 @@
     "syntheticdata/source-shaped-device-variant-curriculum-v1.manifest.json": "e48f2d2cc0453d92ea5a93c15a9f8c8b7ddb7ded10c9f1676285c8aa8292ea4b",
     "syntheticdata/source-shaped-device-variant-curriculum-v2.manifest.json": "ead4a47c52a7994549ff309d58cd00c63094557a438c5b26fbc629ff3cd0dd2b",
     "checkdata/native-compatibility-variant-profile-v1.manifest.json": "6d018c14abf1e039be80cb5bfd340205e909ba6af8a572f74334f05c60235aa5",
-    "checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json": "1cda0e7922375b2c5b41d7d5340caa51a6e80d649d238484640441e709f8fafe"
+    "checkdata/goldensynthetic/current-catalog-coverage-v1.manifest.json": "1cda0e7922375b2c5b41d7d5340caa51a6e80d649d238484640441e709f8fafe",
+    "checkdata/goldensynthetic/ezbase-current-all-leaf-role-v1.manifest.json": "39b85a292a6747960ecdbcb87a2548cf8fca5923a2f6834e9e8f63a958731e86"
   },
   "task_history": [
     {
@@ -1793,6 +1818,52 @@
         "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-2-of-4-20261125/teacher-catalog-coverage-2-of-4-20261125-13-attribute-remaining-category-gaps.json",
         "sha256": "68f226256d1ce895306d0da38367ca7adc4c46d46db234e4050c87c25832a3d0"
       }
+    },
+    "catalog_model_sweep": {
+      "status": "in_progress",
+      "plan": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+        "records": 16678,
+        "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+        "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+      },
+      "next_index": 1222,
+      "state": "Single-forward grouped-by-family evaluation of distinct untested exact leaves.",
+      "receipts": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-11-start-breadth-first-model-sweep.json",
+          "sha256": "da0a418e3e19d98682c6ffe9070f205a5ec1466b07f31279fc8c76f524b5a5bb"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-13-extend-breadth-sweep-on-unseen-leaves.json",
+          "sha256": "7ab7866e0595eb992f066db15320d87c2c68c18ae4a5b2b0bebf30cc7c69d764"
+        }
+      ],
+      "parity": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-12-verify-batch-current-catalog-decisions.json",
+        "sha256": "cc637476a6ad9408c6eb76268fc851911c1ddf028c4b59d89633b866482e950e"
+      }
+    },
+    "catalog_role_candidate": {
+      "status": "retained_scoped_experiment",
+      "benchmarks": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-06-score-heldout-catalog-role-decisions.json",
+          "sha256": "0447c11f3b6b01f53c1d66fe03008aa1ba7201da12153b1d2cdb17193a60b0ad"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-08-confirm-independent-catalog-role-gains.json",
+          "sha256": "ee46ff435d70a8c6bf286f1ff29f828bcc72c97c66662c9b8d0732dc5238e309"
+        }
+      ],
+      "native_applicability": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-07-audit-native-supplied-field-reach.json",
+        "sha256": "3743d2e52c96c82be76a65e4c6da5711f4496357ac104df8907939945b634726"
+      },
+      "distributed_json_validation": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-10-confirm-localized-all-leaf-field-resolution.json",
+        "sha256": "ec57aa9527b67a12efbbc960979a64b154389f1f247590a712defe50ae98fb3e"
+      }
     }
   },
   "teacher_followup_series": {
@@ -1811,7 +1882,8 @@
     "budget_per_session_seconds": 7200,
     "completed_sessions": [
       "teacher-catalog-coverage-1-of-4-20261125",
-      "teacher-catalog-coverage-2-of-4-20261125"
+      "teacher-catalog-coverage-2-of-4-20261125",
+      "teacher-catalog-coverage-3-of-4-20261125"
     ],
     "status": "in_progress"
   }

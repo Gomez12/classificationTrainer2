@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed catalog coverage session 3 of 4. Prepared 53,774 supplier-shaped role fixtures spanning all 25,933 current classes. Verified localized structured resolution and improved the protected role model comparison from 480 to 548 exact on 583 positives. Froze a resumable model coverage plan and scored 1,091 exact over 1,128 additional classes.
+
 - Completed catalog coverage session 2 of 4. Fit an exact-leaf retrieval adapter on 1,472 guarded leaves and compared 10,000 matched catalog vectors. Characterized the scope of supplier candidate pools from eight to eighty choices. Rejected twelve-choice model widening and the agreement retry after matched regressions. Retained the eight-choice Context 912 reference and local experimental checkpoints.
 
 - Completed catalog coverage session 1 of 4. Validated Dutch JSON results for all 25,933 current catalog classes and rejected the two retired paths. Measured 1,110 exact decisions across 1,170 newly tested catalog-caption families and added 96 correct reviews on 110 ambiguity controls without changing positive decisions. Retained Context 912 and recorded the remaining supplier shortlist gaps.

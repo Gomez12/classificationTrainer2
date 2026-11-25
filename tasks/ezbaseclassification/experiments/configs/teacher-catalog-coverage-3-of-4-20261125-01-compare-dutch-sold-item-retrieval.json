@@ -1,0 +1,56 @@
+{
+  "id": "teacher-catalog-coverage-3-of-4-20261125-01-compare-dutch-sold-item-retrieval",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Translate and restate the actual sold item in a short Dutch phrase before retrieval so supplier synonyms and compatible equipment no longer drown out the correct catalog family.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_dutch_sold_item_query.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-3-of-4-20261125-01-compare-dutch-sold-item-retrieval.json"
+  ],
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+    "records": 381,
+    "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+    "records": 381,
+    "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "instructions": "tasks/ezbaseclassification/experiments/instructions/describe-sold-item-nl.md",
+  "seed": 330672,
+  "target_records": 381,
+  "batch_width": 4,
+  "evidence_limit": 760,
+  "max_new_tokens": 18,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/experiments/instructions/describe-sold-item-nl.md": "514fec6ac478dcd6b99c2fc6f60432dd76705586c18c9542d841cdb359ba37aa",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7"
+  },
+  "implementations": {
+    "tools/hill_dutch_sold_item_query.py": "1efcf69e9fc57b6e6067a47f6b596d93efd6d480888d6f95246ebe69ce98314e",
+    "tools/hill_semantic_query.py": "f7a2480e8d898a94dda0f7e9e554d906c52a4634db3f9612399e7780eb639dc8",
+    "tools/hill_prioritize_sold_fields.py": "ebda211f689201fc81f5b307f62755935acebbbb29c34bf3ae56b03e1bc338f6",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

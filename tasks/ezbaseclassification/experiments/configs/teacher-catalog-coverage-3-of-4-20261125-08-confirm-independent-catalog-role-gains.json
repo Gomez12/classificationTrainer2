@@ -1,0 +1,102 @@
+{
+  "id": "teacher-catalog-coverage-3-of-4-20261125-08-confirm-independent-catalog-role-gains",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Confirm the scoped role-processing gain on catalog families disjoint from the original role comparison and all earlier caption panels.",
+  "run_limit_seconds": 890,
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_role_decisions.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-3-of-4-20261125-08-confirm-independent-catalog-role-gains.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/ezbase-current-all-leaf-role-v1-heldout.jsonl.gz",
+    "records": 34954,
+    "sha256": "d169b2bb713a1e6a5ccf1422ec35808ff7a9c8439ffabb60f321b8a050a76852",
+    "payload_sha256": "9256e84ef2249f59551ef596f9f39d53027dadba04ecc18e379733000a8f668b"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-05-complete-role-aware-retrieval-comparison-all_catalog-menus.jsonl.gz",
+    "records": 53774,
+    "sha256": "6c919f52674ca794e41a2e414c3c1582f1efe57f186514f0b35ad16a3590f8cb",
+    "payload_sha256": "edf4dfb5e92b14b049522af900d3a022cbc8d4722b4aa0ae63f611d6b9a16047"
+  },
+  "exclude": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families-panel.jsonl.gz",
+      "records": 390,
+      "sha256": "d2854931d97b73fbcf43725606532899ebe5d3c2a3d5aeb7afb229e603aed627",
+      "payload_sha256": "94051de12b3ee09315a3caad52fe6addd0202a3fdfd1f901b74ee29b80725cc9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz",
+      "records": 930,
+      "sha256": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3",
+      "payload_sha256": "e1ff7b936153377bd1fad05a9d03b9e8549c3599e5e2f6c66d9b7a1a29422459"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-06-score-heldout-catalog-role-decisions-panel.jsonl.gz",
+      "records": 430,
+      "sha256": "420c511850542cfdacefeeda6e132cca908aa7fe4b2b01d9644b70d632e8604f",
+      "payload_sha256": "30a72316a5c0070c4f9f6aa3de5c817289b3af1eaa3fe5c56a41c194cc8691d8"
+    }
+  ],
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 520416,
+  "quotas": {
+    "review": 50,
+    "explicit ordered detail": 125,
+    "explicit supplied and excluded roles": 235
+  },
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/ezbase-current-all-leaf-role-v1-heldout.jsonl.gz": "d169b2bb713a1e6a5ccf1422ec35808ff7a9c8439ffabb60f321b8a050a76852",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-05-complete-role-aware-retrieval-comparison-all_catalog-menus.jsonl.gz": "6c919f52674ca794e41a2e414c3c1582f1efe57f186514f0b35ad16a3590f8cb",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-04-score-unseen-catalog-families-panel.jsonl.gz": "d2854931d97b73fbcf43725606532899ebe5d3c2a3d5aeb7afb229e603aed627",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-1-of-4-20261125/teacher-catalog-coverage-1-of-4-20261125-06-score-broad-caption-ambiguity-panel.jsonl.gz": "0c91a043e3ecb948d0539d0adb53a42a516ac5f40956c925ef00be19ea4129e3",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-06-score-heldout-catalog-role-decisions-panel.jsonl.gz": "420c511850542cfdacefeeda6e132cca908aa7fe4b2b01d9644b70d632e8604f"
+  },
+  "implementations": {
+    "tools/hill_catalog_role_decisions.py": "d7908b28e1022cfd588650d26fef73e678e44a22b0853884bad32125c49b8ee6",
+    "tools/hill_model.py": "2b8ce493eeba4bf3d3a53c9ee99902d12856f42061da1b0a43f49ce186acba7c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

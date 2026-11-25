@@ -1,0 +1,87 @@
+{
+  "id": "teacher-catalog-coverage-3-of-4-20261125-04-measure-role-aware-retrieval-at-scale",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "Explicit distinction between an excluded reference and the supplied item can recover real catalog reach when product nouns and qualifiers arrive in separate fields.",
+  "run_limit_seconds": 880,
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_role_recall.py",
+    "--config",
+    "experiments/configs/teacher-catalog-coverage-3-of-4-20261125-04-measure-role-aware-retrieval-at-scale.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "cohorts": {
+    "all_catalog": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/ezbase-current-all-leaf-role-v1-normalized.jsonl.gz",
+        "records": 53774,
+        "sha256": "37fd0fc127ca33251edefcc23daed895bb1ee67479cca9dd5e6fd2ba375b33c5",
+        "payload_sha256": "9f29e03f4a60eaa88c9641cb1ed1dd8d8b559db2b9144a96620ed7bef43e9902"
+      }
+    },
+    "heterogeneous": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz",
+        "records": 381,
+        "sha256": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+        "payload_sha256": "1ccb99d5791318ce734b84778ff6ada78c1bba80a6b0a2d13398c9d00769bd49"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz",
+        "records": 381,
+        "sha256": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+        "payload_sha256": "290836efc70e2548235de4f0493096bd921ddcb6dab5dfb22ebd0e6a1550dcd0"
+      },
+      "target_records": 381
+    },
+    "corroborated": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz",
+        "records": 589,
+        "sha256": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+        "payload_sha256": "a00d15e60d62f3b87c25762d3221b495c00c7fcef6a3fca52c60b4557a9abcdd"
+      },
+      "menus": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz",
+        "records": 589,
+        "sha256": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c",
+        "payload_sha256": "5eaad666ca6a4640f8ade008d78770f156f53593c69a7608849994a08bf7d5df"
+      },
+      "target_records": 589
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-03-freeze-current-all-leaf-role-stress.json": "f70b9f9e6255d9c58604f8c665432c27a17a8571aede6ee910c015d27423e100",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/ezbase-current-all-leaf-role-v1-normalized.jsonl.gz": "37fd0fc127ca33251edefcc23daed895bb1ee67479cca9dd5e6fd2ba375b33c5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-evidence.jsonl.gz": "9e321a1e57b0adad5a18105fbb6c1f6d1603a67894cd2990483d668b8a544dc5",
+    ".artifacts/ezbaseclassification/teacher-robustness-3h-20261124/teacher-robustness-3h-20261124-31-freeze-new-native-board-menus.jsonl.gz": "92c2a17df5e77f9f48c414e9bf4f817682f85e96cde05317119319a02f671ba7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-evidence.jsonl.gz": "8cfa209e32d039d0a6c0ac0872fbbb00a0e4f9ab53c277dcfa4ad1a3d14afa7b",
+    ".artifacts/ezbaseclassification/teacher-native-recall-4h-20261123/teacher-native-recall-4h-20261123-11-qualify-new-native-menus.jsonl.gz": "215a3dff481df979c4d13c815cd2c8f2ea46f7bcc75e909382061484e1e4844c"
+  },
+  "implementations": {
+    "tools/hill_catalog_role_recall.py": "e0db2bb721a80e4af9fe3df6066caad42a912fe3c0a006b08219b034c8ab3520",
+    "deliverables/agenttrained/runtime/supplied_fields.py": "9a7566806e6cf57e316ef5f8c72fbe741779075d4b2d89213bdef61d567edee6",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-coverage-3-of-4-20261125",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-25T13:40:43.868797+00:00",
+  "status": "failed",
+  "elapsed_seconds": 43.033,
+  "reviews": [],
+  "wall_deadline": "2026-11-25T15:06:43.300116+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-25T13:41:26.982302+00:00"
+}
