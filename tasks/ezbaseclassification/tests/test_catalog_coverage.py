@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from framework.methodology.state import digest, write_json
+from hill_catalog_model_sweep import verify_catalog_diagnostic
 from hill_catalog_wide_coverage import CatalogAnchor
 from hill_qualified_leaf_recall import reduced_evidence
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_ambiguity import ambiguous_literal
@@ -17,6 +18,22 @@ from teacher import catalog_refresh
 
 
 class CatalogCoverageTest(unittest.TestCase):
+    def test_catalog_diagnostic_keeps_positive_fit_and_sibling_exposure_distinct(self):
+        with TemporaryDirectory() as directory:
+            checkpoint = Path(directory)
+            write_json(checkpoint / "training.json", {"events": [
+                {"group": "1/2/3", "expected": "1/2/3/4", "answer": "A"},
+                {"group": "1/2/3", "expected": "1/2/3/5", "answer": "X"},
+            ]})
+            fitted = {"group": "1/2/3", "expected": "1/2/3/4", "partition": "catalog conformance"}
+            sibling = {**fitted, "expected": "1/2/3/5"}
+            verify_catalog_diagnostic([fitted], checkpoint, True)
+            verify_catalog_diagnostic([sibling], checkpoint, False)
+            with self.assertRaisesRegex(ValueError, "fitting exposure"):
+                verify_catalog_diagnostic([fitted], checkpoint, False)
+            with self.assertRaisesRegex(ValueError, "fitting exposure"):
+                verify_catalog_diagnostic([{**sibling, "group": "9/8/7"}], checkpoint, False)
+
     def test_literal_ambiguity_keeps_real_attributes_available_to_the_model(self):
         paths = ("1/2/3/4", "9/8/7/6")
         title_fields = {"name"}

@@ -30,7 +30,7 @@ def apply_assortment(row, evidence, assortment, catalog, literal):
     return supported if supported in equivalent else issued
 
 
-def score_cohort(descriptor, assortment, catalog, literal):
+def score_cohort(descriptor, assortment, catalog, literal, *, full_assortment=False):
     evidence = {row["id"]: row for row in normalized_rows(descriptor["evidence"])}
     before, after, changes = [], [], []
     valid = set(catalog.leaves)
@@ -50,7 +50,13 @@ def score_cohort(descriptor, assortment, catalog, literal):
                     raise ValueError("The trace contains an invalid catalog path")
                 measured.add(row["id"])
                 count += 1
-                prediction = apply_assortment(row, case["evidence"], assortment, catalog, literal)
+                if full_assortment:
+                    evidence_text = case.get("original_evidence", case["evidence"])
+                    prediction = assortment.match(evidence_text) or row["prediction"]
+                else:
+                    prediction = apply_assortment(row, case["evidence"], assortment, catalog, literal)
+                if prediction is not None and prediction not in valid:
+                    raise ValueError("A corroborated assortment resolved outside the current catalog")
                 before.append(row)
                 after.append({**row, "prediction": prediction})
                 if prediction != row["prediction"]:
@@ -77,12 +83,14 @@ def main():
 
     catalog = Catalog(ROOT / config["current_catalog"])
     assortment = AssortmentFields(catalog, TITLE_FIELDS, DESCRIPTION_FIELDS)
-    panels = {name: score_cohort(descriptor, assortment, catalog, literal)
+    panels = {name: score_cohort(descriptor, assortment, catalog, literal,
+                                full_assortment=config.get("full_assortment", False))
               for name, descriptor in config["cohorts"].items()}
     path = FOLDER / f"{config['id']}.json"
     pairs = sum(panel["baseline"]["records"] for panel in panels.values())
     write_json(path, {"catalog": catalog.version, "records": pairs, "panels": panels, "seconds": monotonic() - started})
-    update_current(phase=f"Checked identical-caption decisions on {pairs:,} matched archived cases",
+    comparison = "fully corroborated assortment" if config.get("full_assortment") else "identical-caption"
+    update_current(phase=f"Checked {comparison} decisions on {pairs:,} matched archived cases",
                    scores={name: {"baseline": panel["baseline"], "challenger": panel["challenger"]}
                            for name, panel in panels.items()},
                    provenance={"path": path.relative_to(ROOT).as_posix(), "sha256": digest(path)}, device="cpu")

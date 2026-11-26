@@ -113,6 +113,16 @@ def main():
         heldout.update(scope)
         for identity, reviewed in reviews.items():
             controls[identity] = reviewed and controls.get(identity, True)
+    diagnostic_traces = config.get("diagnostic_model_traces", ())
+    diagnostic, diagnostic_proof = {}, {}
+    for descriptor in diagnostic_traces:
+        stats, scope, reviews = measure(compatible_model_rows(descriptor, catalog), descriptor, all_leaves, strict=True)
+        if (reviews or len(scope) != stats["eligible"] or heldout.keys() & scope.keys()
+                or diagnostic.keys() & scope.keys()
+                or any((leaf in trained) != descriptor["fitted_leaf"] for leaf in scope)):
+            raise ValueError("A diagnostic path repeats evidence or differs from the declared fitting exposure")
+        diagnostic.update(scope)
+        diagnostic_proof[descriptor["scope"]] = {**stats, "fitted_leaf": descriptor["fitted_leaf"]}
     supplier = defaultdict(Counter)
     supplier_proof = {}
     for descriptor in config["supplier_traces"]:
@@ -129,6 +139,7 @@ def main():
     def rows():
         for leaf in catalog.leaves:
             positive = heldout.get(leaf, {})
+            probe = diagnostic.get(leaf, {})
             observed = supplier.get(leaf, {})
             root = leaf.split("/", 1)[0]
             for key in ("all", root):
@@ -136,15 +147,22 @@ def main():
                 totals.update({"official leaves": 1, "structured conformance leaves": 1, "positive fitted leaves": leaf in trained,
                                "independent model tested leaves": bool(positive), "independent model exact leaves": bool(positive.get("exact")),
                                "supplier reference leaves": bool(observed), "supplier exact leaves": bool(observed.get("exact"))})
+                if diagnostic_traces:
+                    totals.update({"diagnostic model tested leaves": bool(probe),
+                                   "diagnostic model exact leaves": bool(probe.get("exact")),
+                                   "distinct model tested leaves": bool(positive or probe),
+                                   "distinct model exact leaves": bool(positive.get("exact") or probe.get("exact")),
+                                   "leaves model tested or positively fitted": bool(positive or probe or leaf in trained)})
             detail = catalog.result(leaf, "nl-NL")
-            if positive.get("exact"):
-                product = Product("protected-catalog-evaluation", leaf, leaf, None, "", "und")
+            if positive.get("exact") or probe.get("exact"):
+                product = Product("catalog-evaluation", leaf, leaf, None, "", "und")
                 output = serializer.finish(product, "classified", detail=detail)
                 if output["Classification"][0]["ClassificationVersion"] != catalog.version:
                     raise ValueError("A measured exact output contains a stale catalog version")
             yield {"path": leaf, "catalog": catalog.version, "hierarchy_nl": catalog.labels(leaf, "nl-NL"),
                    "structured_conformance": True, "positive_training": leaf in trained,
-                   "independent_model": dict(positive), "supplier_annotations": dict(observed)}
+                   "independent_model": dict(positive), "supplier_annotations": dict(observed),
+                   **({"diagnostic_model": dict(probe)} if diagnostic_traces else {})}
 
     coverage = persist(FOLDER / f"{config['id']}-per-leaf.jsonl.gz", rows())
     proof_totals = Counter()
@@ -168,6 +186,8 @@ def main():
               "unique_controls": len(controls), "unique_correct_reviews": sum(controls.values()),
               "per_leaf": coverage, "comparisons": comparisons,
               "invalid_catalog_paths_in_verified_model": 0, "seconds": monotonic() - started}
+    if diagnostic_traces:
+        report["diagnostic_model_proof"] = diagnostic_proof
     write_json(result_path, report)
     overall = counts["all"]
     page = TASK / "deliverables" / "CurrentState" / page_name
@@ -181,6 +201,11 @@ def main():
                  f"{data.get('correct reviews', 0)}/{data.get('review controls', 0)}")
                 for scope, data in proof.items()
             ]) + "<p>The protected fixtures use catalog-grounded product evidence and representative supplier file shapes.</p>"),
+            *([("Additional model diagnostics", table(("Scope", "Exact choices", "Wrong", "Eligible", "Path positively fitted"), [
+                (scope, data.get("exact", 0), data.get("wrong", 0), data["eligible"], "Yes" if data["fitted_leaf"] else "No")
+                for scope, data in diagnostic_proof.items()
+            ]) + "<p>These observations include paths in fitted product families and are recorded separately from the protected measurements.</p>")]
+              if diagnostic_traces else []),
             ("Supplier annotation comparisons", table(("Scope", "Exact choices", "Wrong", "Eligible", "Distinct exact classes"), [
                 (scope, data.get("exact", 0), data.get("wrong", 0), data["eligible"], data["distinct exact leaves"])
                 for scope, data in supplier_proof.items()

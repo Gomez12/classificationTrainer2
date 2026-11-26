@@ -1,0 +1,63 @@
+{
+  "id": "teacher-reviewed-schuil-20-v1",
+  "version": "1",
+  "session": "teacher-catalog-completion-4h-20261126",
+  "split": "protected_supplier_diagnostic",
+  "training_eligible": false,
+  "pinned_catalog": "ezbase-574510655b86489b2bfb",
+  "source": "Test-data/Schuil - webshopxml3.0 no class.xml",
+  "source_fingerprint": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591",
+  "articles": 20,
+  "source_groups": 10,
+  "catalog_families": 1,
+  "class_counts": {
+    "10838/12414/12435/12436": 9,
+    "10838/12414/12435/12438": 5,
+    "10838/12414/12435/12437": 1,
+    "10838/12414/12435/12440": 5
+  },
+  "evidence": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/schuil-reviewed-20-v1.jsonl.gz",
+    "records": 20,
+    "sha256": "6942c5bc3e971df48fd6e7011e27e90967b58f042dc291c11f4b5090fdcf4e95",
+    "payload_sha256": "6ae4cb8ffbb097ea040a6d20ba6e23db099a9e517e3a2e2c9f242eac1d9d41c9"
+  },
+  "provenance": "Teacher review of each item description and name against the official multilingual catalog.",
+  "scope": "One catalog family with real held-out supplier evidence. No product is eligible for adaptation from this panel.",
+  "runs": {
+    "schuil_through_cli": {
+      "review": {
+        "id": "teacher-catalog-completion-4h-20261126-21-score-schuil-through-existing-cli-policy",
+        "assessment": "The sealed CLI policy scored 15 of 20 Schuil articles exactly and issued five wrong decisions across one catalog family and ten supplier groups. The group-weighted result was 80%. All products returned structured classified output and all expected paths were in the menu. CLI throughput was about 4.9 confirmed evidence and prediction pairs per minute, with 12.0 seconds median per article.",
+        "examples": [
+          "Five wooden carpenter’s folding rules were assigned the ordinary wooden folding rule even though the correct category was in all five menus.",
+          "The five plastic and nine aluminium rules, and the single ordinary wooden rule, received their exact classes."
+        ],
+        "decision": "Compare Context 912 and its fused eight-choice shortlist on the identical reviewed input."
+      },
+      "receipt": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-21-score-schuil-through-existing-cli-policy.json",
+        "sha256": "455dfe05258cce111e995364f4b5d5e257da5bf382386c1beab6c3a4140eaecc"
+      }
+    },
+    "schuil_with_context_912": {
+      "review": {
+        "id": "teacher-catalog-completion-4h-20261126-22-score-schuil-with-context-912",
+        "assessment": "Context 912 with fused eight scored 20 of 20 exact across ten supplier groups in one catalog family, up from 15 of 20 on the sealed CLI policy. Group-weighted exact rose from 80% to 100%, with five gains and zero regressions. The expected class was offered by both recipes every time. The challenger scored about 11 paired cases per minute and its median model decision was 4.27 seconds. The comparison establishes a scoped improvement on native examples.",
+        "examples": [
+          "All five wooden carpenter’s folding rules changed from the generic wooden folding rule to the exact class.",
+          "Aluminium, plastic and ordinary wooden models remained correct on the same physical XML articles."
+        ],
+        "decision": "Record the narrow supplier improvement without a release promotion. Use the remaining inference budget to add direct evidence for more positively fitted level-four paths."
+      },
+      "receipt": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-22-score-schuil-with-context-912.json",
+        "sha256": "83f58fe026814b0b9d8934c574d5c10eda394bfb3772caa160557d4a756a20b7"
+      }
+    },
+    "schuil_matched_comparison": {
+      "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/schuil-matched-comparison.json",
+      "sha256": "1ca56d5aa26726b852e3397be49fe4d8b51295ee736d92e7115abd775a80a905"
+    }
+  }
+}

@@ -88,6 +88,15 @@ def breakdown(results):
     return {key: summarize(rows) for key, rows in subsets.items()}
 
 
+def verify_catalog_diagnostic(rows, checkpoint, fitted_paths):
+    events = read_json(checkpoint / "training.json")["events"]
+    positives = {event["expected"] for event in events if event.get("expected") and event.get("answer") != "X"}
+    if any(not row["expected"] or row["group"] != row["expected"].rpartition("/")[0]
+           or row.get("partition") != "catalog conformance"
+           or (row["expected"] in positives) != fitted_paths for row in rows):
+        raise ValueError("A catalog diagnostic contains a path outside its declared fitting exposure")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -121,12 +130,16 @@ def main():
     rows = ordered[start:start + config["target_records"]]
     if not rows or start < 0:
         raise ValueError("The requested sweep slice contains no eligible case")
-    verify_panel_exposure({row["id"]: row for row in rows}, checkpoint)
+    scope = config.get("sweep_role", "coverage")
+    if scope in {"unmeasured_leaf_catalog_diagnostic", "fitted_leaf_catalog_diagnostic"}:
+        verify_catalog_diagnostic(rows, checkpoint, scope == "fitted_leaf_catalog_diagnostic")
+    else:
+        verify_panel_exposure({row["id"]: row for row in rows}, checkpoint)
     if any(len(row["menu"]) > 8 or set(row["menu"]) - leaves or len(set(row["menu"])) != len(row["menu"])
            or row["expected"] and row["expected"] not in leaves for row in rows):
         raise ValueError("The sweep contains an invalid current-catalog menu")
     device = config.get("device", "auto")
-    update_current(phase=f"Loaded a bounded slice from {plan_exact:,} protected exact catalog leaves",
+    update_current(phase=f"Loaded a bounded slice from {plan_exact:,} exact catalog cases",
                    hill_metrics={"starting index": start, "planned models cases": len(rows)}, device=device)
     _, product_type, model = load_components(progress, adapter=checkpoint.as_posix(), device=device)
     cpu_threads = config.get("cpu_threads")
@@ -188,7 +201,7 @@ def main():
     report = {"catalog": catalog.version, "model": config["adapter"], "plan": frozen_plan, "plan_exact": plan_exact,
               "range": [start, start + len(found)], "requested_in_slice": len(rows),
               "device": model.device, "cpu_threads": model.torch.get_num_threads() if model.device == "cpu" else None,
-              "sweep_role": config.get("sweep_role", "coverage"),
+              "sweep_role": scope,
               "typed_choice_locale": typed_locale,
               "typed_locale_cases": sum(row["choice_locale"] != row["language"] for row in found),
               "distinct_families": len({row["group"] for row in found}), "stats": summarize(found),

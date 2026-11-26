@@ -49,6 +49,12 @@ def render_session(progress, *, dashboard_only=False):
          f"{row['identified_sample']}/{row['ingestion_sample']}")
         for name, row in progress["source_profile"].items()
     ]) + "<p>Full counts come from fingerprint-matched previous parsing. Fresh samples verify each file can be read.</p>")]
+    if extra := progress.get("additional_input_profiles"):
+        sections.append(("Additional input inventory", table(
+            ("Input", "Articles", "Source groups", "Format", "Declared language", "Ingestion failures"),
+            [(name, item["articles"], item["groups"], item["format"], item["declared_language"],
+              sum(item["failures"].values())) for name, item in extra.items()],
+        )))
     if phases:
         sections.append(("Runs", table(("Run", "Hypothesis", "Status", "Seconds", "Teacher decision"), [
             (entry["id"], entry["hypothesis"], entry["status"], entry.get("elapsed_seconds", "—"),
@@ -204,7 +210,8 @@ def catalog_refresh(refresh, source, state, retain_pinned):
     }}
 
 
-def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False):
+def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False,
+          additional_input_profiles=None):
     if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
         raise ValueError("A session beyond three hours requires the matching user-authorized budget")
     if PROGRESS.exists():
@@ -229,8 +236,12 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
 
     inventory = read_json(PROFILE_RECEIPT)["source_profile"]
     current = initial["input_fingerprints"]
-    if set(current) != {f"DirtyInputData/{name}" for name in inventory}:
+    dirty = {name for name in current if name.startswith("DirtyInputData/")}
+    if dirty != {f"DirtyInputData/{name}" for name in inventory}:
         raise ValueError("The new inputs need a full recount before using earlier aggregate counts")
+    extra = additional_input_profiles or {}
+    if set(extra) != current.keys() - dirty or any(profile["sha256"] != current[name] for name, profile in extra.items()):
+        raise ValueError("Additional test inputs need a current verified profile")
     for name, profile in inventory.items():
         path = INPUT / name
         if current[f"DirtyInputData/{name}"] != profile["sha256"]:
@@ -255,6 +266,7 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
         "starting_commit": git("rev-parse", "HEAD"),
         "source_profile_origin": PROFILE_RECEIPT.relative_to(ROOT).as_posix(),
         "source_profile_origin_sha256": digest(PROFILE_RECEIPT), "source_profile": inventory,
+        "additional_input_profiles": extra,
         "input_fingerprints": current, "changes": initial["changes"], "source_articles": total,
         "synthetic_target": (total + 9) // 10, "catalog": source, "catalog_refresh": refreshed, "model": reference,
         "stable_at_start": state["stable_release"], "budget_seconds": budget, "review_interval_seconds": 900,
@@ -362,9 +374,11 @@ if __name__ == "__main__":
         parser.add_argument("refresh", nargs="?", type=Path)
         parser.add_argument("--authorized-budget-seconds", type=int)
         parser.add_argument("--retain-pinned-catalog", action="store_true")
+        parser.add_argument("--additional-input-profiles", type=Path)
         options = parser.parse_args(sys.argv[2:])
         start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds,
-              retain_pinned_catalog=options.retain_pinned_catalog)
+              retain_pinned_catalog=options.retain_pinned_catalog,
+              additional_input_profiles=read_json(options.additional_input_profiles) if options.additional_input_profiles else None)
     elif action == "dashboard":
         state = read_json(STATE)
         active = state.get("active_session")
