@@ -26,17 +26,26 @@ def main():
     sys.path.insert(0, str(RELEASE))
     from runtime.catalog import Catalog
     from runtime.classifier import Classifier
+    from runtime.ingest import Product
     from runtime.supplier_input import iter_file_products
 
-    source = ROOT / config["source_path"]
-    expected = {case["source_product_id"]: case for case in normalized_rows(config["panel"])}
+    cases = list(normalized_rows(config["panel"]))
+    expected = {case["source_product_id"]: case for case in cases}
     if len(expected) != config["panel"]["records"]:
         raise ValueError("The reviewed panel contains repeated product identifiers")
+    if "source_path" in config:
+        source = ROOT / config["source_path"]
+        products = iter_file_products(source, source.suffix.lower())
+        input_scope = "supplier source file"
+    else:
+        products = (Product(case["source"], case["source_locator"], case["source_product_id"], None,
+                            case["evidence"], case["language"]) for case in cases)
+        input_scope = "fingerprinted supplier evidence after normalization"
     model = ROOT / progress["model"]["download_path"]
     baseline = Classifier(RELEASE, model, "cpu")
     reference = Catalog(ROOT / config["current_catalog"])
     for row in expected.values():
-        path=row["expected"]
+        path = row["expected"]
         if path not in baseline.catalog.leaves or any(
             baseline.catalog.labels(path, lang) != reference.labels(path, lang)
             for lang in reference.languages
@@ -44,7 +53,7 @@ def main():
             raise ValueError("The reviewed class changed between catalog revisions")
     rows = []
     trace = FOLDER / f"{config['id']}.jsonl"
-    with closing(iter_file_products(source, source.suffix.lower())) as stream, trace.open("x", encoding="utf-8") as out:
+    with closing(products) as stream, trace.open("x", encoding="utf-8") as out:
         for product in stream:
             if monotonic() >= stop:
                 break
@@ -72,7 +81,7 @@ def main():
     counts = summarize(rows)
     path = FOLDER / f"{config['id']}.json"
     report = {
-        "baseline": counts, "statuses": Counter(row["status"] for row in rows),
+        "baseline": counts, "statuses": Counter(row["status"] for row in rows), "input_scope": input_scope,
         "distinct_supplier_groups": len({row["group_hash"] for row in rows}),
         "distinct_catalog_families": len({row["group"] for row in rows}),
         "trace": {"path": trace.relative_to(ROOT).as_posix(), "sha256": digest(trace)},
@@ -80,7 +89,7 @@ def main():
     }
     write_json(path, report)
     update_current(phase=f"Scored {len(rows)} reviewed supplier products through the sealed CLI path",
-                   hill_metrics=counts,device="cpu")
+                   hill_metrics=counts, device="cpu")
 
 
 if __name__ == "__main__":

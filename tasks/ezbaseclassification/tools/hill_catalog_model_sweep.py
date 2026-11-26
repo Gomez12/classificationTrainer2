@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict, deque
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sys
 from time import monotonic
@@ -97,6 +98,27 @@ def verify_catalog_diagnostic(rows, checkpoint, fitted_paths):
         raise ValueError("A catalog diagnostic contains a path outside its declared fitting exposure")
 
 
+def cpu_checkpoint(progress, config):
+    descriptor = config.get("cpu_float32_checkpoint")
+    if descriptor is None:
+        return progress
+    path = (ROOT / descriptor).resolve()
+    if not path.is_relative_to(FOLDER) or config.get("device") != "cpu":
+        raise ValueError("The converted weight reference is restricted to this CPU experiment")
+    artifact = read_json(path)
+    model = artifact["model"]
+    base = progress["model"]
+    weight = "model.safetensors"
+    if (not (ROOT / model["download_path"]).resolve().is_relative_to(FOLDER)
+            or artifact["dtype"] != "float32" or artifact["original_weights_sha256"] != base["files"][weight]
+            or model["id"] != base["id"] or model["revision"] != base["revision"]
+            or {key: value for key,value in model["files"].items() if key != weight}
+            != {key: value for key,value in base["files"].items() if key != weight}):
+        raise ValueError("The Float32 reference requires the same approved weights and sidecars")
+    os.environ.setdefault("HF_MODULES_CACHE", str(FOLDER / "transformers-modules"))
+    return {**progress, "model": model}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -141,7 +163,7 @@ def main():
     device = config.get("device", "auto")
     update_current(phase=f"Loaded a bounded slice from {plan_exact:,} exact catalog cases",
                    hill_metrics={"starting index": start, "planned models cases": len(rows)}, device=device)
-    _, product_type, model = load_components(progress, adapter=checkpoint.as_posix(), device=device)
+    _, product_type, model = load_components(cpu_checkpoint(progress, config), adapter=checkpoint.as_posix(), device=device)
     cpu_threads = config.get("cpu_threads")
     if cpu_threads is not None:
         if model.device != "cpu" or type(cpu_threads) is not int or cpu_threads < 1:

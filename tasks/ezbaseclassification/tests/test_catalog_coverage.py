@@ -10,14 +10,32 @@ from unittest.mock import patch
 
 from framework.methodology.state import digest, write_json
 from hill_catalog_model_sweep import verify_catalog_diagnostic
+from hill_catalog_section_group import SectionGroupAssortment
 from hill_catalog_wide_coverage import CatalogAnchor
 from hill_qualified_leaf_recall import reduced_evidence
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.assortment_fields import AssortmentFields
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_ambiguity import ambiguous_literal
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_evidence import CaptionAgreement
 from teacher import catalog_refresh
 
 
 class CatalogCoverageTest(unittest.TestCase):
+    def test_section_and_group_require_one_official_department_and_corroborated_item(self):
+        paths = {
+            "1/2/3/4": ("Tools", "Measuring", "Indicators", "Stand"),
+            "1/2/3/5": ("Tools", "Measuring", "Indicators", "Dial"),
+            "5/6/7/8": ("Workshop", "Storage", "Cases", "Stand"),
+            "9/6/7/8": ("Transport", "Storage", "Cases", "Stand"),
+        }
+        catalog = SimpleNamespace(leaves=tuple(paths), languages=("en",), labels=lambda leaf, locale: paths[leaf])
+        matcher = SectionGroupAssortment(catalog, AssortmentFields(catalog, {"name"}, {"description"}))
+        known = "Name: Stand | Section: Measuring | Product group: Indicators"
+        self.assertEqual(matcher.match(known), "1/2/3/4")
+        self.assertIsNone(matcher.match("Name: Stand | Section: Storage | Product group: Cases"))
+        self.assertIsNone(matcher.match(f"{known} | Section: Storage"))
+        self.assertIsNone(matcher.match(f"{known} | Department: Workshop"))
+        self.assertIsNone(matcher.match("Name: Unknown | Section: Measuring | Product group: Indicators"))
+
     def test_catalog_diagnostic_keeps_positive_fit_and_sibling_exposure_distinct(self):
         with TemporaryDirectory() as directory:
             checkpoint = Path(directory)

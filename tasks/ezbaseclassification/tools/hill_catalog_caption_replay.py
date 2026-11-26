@@ -83,6 +83,10 @@ def main():
 
     catalog = Catalog(ROOT / config["current_catalog"])
     assortment = AssortmentFields(catalog, TITLE_FIELDS, DESCRIPTION_FIELDS)
+    if config.get("section_group_assortment"):
+        from hill_catalog_section_group import SectionGroupAssortment
+
+        assortment = SectionGroupAssortment(catalog, assortment)
     panels = {name: score_cohort(descriptor, assortment, catalog, literal,
                                 full_assortment=config.get("full_assortment", False))
               for name, descriptor in config["cohorts"].items()}

@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Extended direct model coverage by 1,208 previously fitting-only paths, with 1,194 exact choices. Added direct evidence in every one of the 1,067 families with remaining gaps at the start and saved the next index for the remaining 5,231 paths. Context 912 increased exact matches from 16 to 20 on 23 reviewed supplier records, with three regressions in the Bär export. Section and group corroboration increased the separate synthetic confirmation from 50 to 64 exact, with all 24 ambiguity reviews preserved.
+
 - Completed the four-hour catalog coverage session. Evaluated the 1,189 paths that previously had neither a direct model measurement nor positive fitting evidence, with 1,083 exact outcomes. Verified structured coverage across all 25,933 classes and recorded direct model measurements for 19,494 classes across all 4,687 catalog families. Explicit hierarchy corroboration raised the separate synthetic confirmation from 384 to 400 exact, with all 300 ambiguity reviews preserved. Context 912 raised the reviewed Schuil WebshopXML comparison from 15 to 20 exact on 20 articles.
 
 - Completed the eight-hour catalog breadth session and the full 16,678-case frozen sweep. Classified 6,734 of 6,886 newly measured paths exactly and reviewed all 1,251 ambiguity controls. Verified independent model evidence for 16,523 distinct current categories, including 350 archived cases with unchanged catalog labels. Confirmed scoped improvements on reviewed Dutch and French supplier products and on two disjoint synthetic English panels. A conservative review rule corrected all 163 unjustified outputs across two caption-only ambiguity panels.
