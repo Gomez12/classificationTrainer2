@@ -1,0 +1,64 @@
+{
+  "id": "teacher-catalog-breadth-8h-20261126-50-verify-margins-on-all-supplemental-catalog-paths",
+  "scope": "catalog_breadth_fit",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "hypothesis": "Verify the frozen synthetic margin candidate on all 306 supplemental official paths outside the margin development families.",
+  "run_limit_seconds": 150,
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-50-verify-margins-on-all-supplemental-catalog-paths-panel.jsonl.gz",
+    "records": 306,
+    "sha256": "0b7536137f6b9ecf5235dec8ef13fc1aa2f5dc089892fb0aeb0147be4956e83d",
+    "payload_sha256": "5d18015c4e6898c09bdb70a1cab741e1297bcdd357edecb562220c7b70eed2ea"
+  },
+  "reference_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_margin_replay.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-8h-20261126-50-verify-margins-on-all-supplemental-catalog-paths.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-47-confirm-decision-margins-on-frozen-families.json": "3ee7033d6d2c498516f4a0abf4f84da1b400e51d9768d381aef0be2ff9924000",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-partitions-263115.json": "a3ac7ed5fa93bb6d58a778187928d05900e62d0a9e3f8fc9ddc85d9ce4750302",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-47-confirm-decision-margins-on-frozen-families.json": "c39484dfcacd3b11e936bfe84a4f6556d3686ead34354a39be527f46016e5f8e",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.json": "b1ba0b22d75e9e78db3f76d23ea1e597a05ee65ea39380ad858a1a233201ad71",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.jsonl": "104e50f83b63aeb5b1c2b1a62b88824999168c5ee477ef5e0acc3af1ad403f06",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families-panel.jsonl.gz": "ec07f55e90748c4113d5a4f1858bded2e1d34f5818c7ffa1529237f6e45901f4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.json": "af1b92fc585882eef0bf35d6697770e4baeec119b4b3d5f38e4ee5bdd1a1140f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.jsonl": "87926bef6073bbca4c5cfa02d7090cc929c02fb2f78653c45e5c0744d14a8490",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure-panel.jsonl.gz": "7c75ba65a2c56c4887bb359743077f588df3dba818dae15c5cf5c07e3bc8dbd9",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.json": "f8275fe0cfec9487da4016fcd07d75f495cf91bb57278af475eb88a072b3f562",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.jsonl": "11a6927298f58f18b7f9177781a11fb56048f2ffa344bb8a344e8bda5ce3d134",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths-panel.jsonl.gz": "f57297cdbaa49f79394d67cfd35aeef5b5c4169c19a9cefba3afbff3cb8e7a6e",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-50-verify-margins-on-all-supplemental-catalog-paths-panel.jsonl.gz": "0b7536137f6b9ecf5235dec8ef13fc1aa2f5dc089892fb0aeb0147be4956e83d"
+  },
+  "implementations": {
+    "tools/hill_catalog_margin_replay.py": "bc255045cd855a1f97c6a51d7580e497cb44a9d09ff0c1291eefd8a4e5e8f5ee",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "candidate_policy": {
+    "first": 1.25,
+    "later": 2.5
+  },
+  "selection": {
+    "outside_original_frozen_model_scope": true,
+    "new_paths": 306,
+    "groups": 217
+  }
+}

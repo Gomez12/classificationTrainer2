@@ -1,0 +1,73 @@
+{
+  "id": "teacher-catalog-breadth-8h-20261126-55-confirm-review-policy-on-disjoint-caption-controls",
+  "scope": "catalog_breadth_fit",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "hypothesis": "Confirm the frozen conservative review policy on 76 fresh product controls with disjoint affected catalog groups.",
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "run_limit_seconds": 70,
+  "cohorts": {
+    "group_disjoint_caption_confirmation": {
+      "evidence": {
+        "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls-panel.jsonl.gz",
+        "records": 76,
+        "sha256": "dcf58ea5785f579328e39d66c93c870a743fdb09e949311938aae4fae92d4c45",
+        "payload_sha256": "700cec524ef25b27002b1df28b5a24faef40779d521b9172bf05b1f7f3581a27"
+      },
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls.jsonl",
+          "sha256": "0edbe62696100813099003e108b97983c7265057ea35eddd6dae32f22eb4afc4",
+          "records": 76
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls.json": "4ed1ff3303ec0ad6d6a23873fcd4f2040f467b70fa39addcf1e992a60c08cf02",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-52-measure-fresh-caption-only-ambiguity-controls.json": "e5bd2a05e50fdbaa590b7fb320a82a11ffd99f1aed7e0ea53319d7c8c3a33a3d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls.json": "c1ae1fe06e2befdb756f0b2483cf99c63e26fcd745b01de1ea05d5c320f129bc",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-53-replay-conservative-review-for-unqualified-captions.json": "562156080b630ab29fe819e766b0271b510cc4ee29b9daa7620e6230f4cff049",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls-panel.jsonl.gz": "dcf58ea5785f579328e39d66c93c870a743fdb09e949311938aae4fae92d4c45",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-54-score-disjoint-caption-only-controls.jsonl": "0edbe62696100813099003e108b97983c7265057ea35eddd6dae32f22eb4afc4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-52-measure-fresh-caption-only-ambiguity-controls-panel.jsonl.gz": "356d3b3388f13a91cc6fe824f2484bbfe90047097741b9758394fee1a760700a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_caption_only_review_replay.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-8h-20261126-55-confirm-review-policy-on-disjoint-caption-controls.json"
+  ],
+  "implementations": {
+    "tools/hill_caption_only_review_replay.py": "2e09bd00a72555e7d993f87f9d384432bd275f3a0c3165c8b05d79c47f046075",
+    "tools/hill_catalog_coverage_inventory.py": "6ce8e3938fad40b45c0feedbd4f698ae8dd257836578fa73af448db4d9749cb0",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  },
+  "session_id": "teacher-catalog-breadth-8h-20261126",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "started_at": "2026-11-26T07:44:04.514598+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.384,
+  "reviews": [],
+  "wall_deadline": "2026-11-26T07:45:54.883826+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-26T07:44:05.963847+00:00"
+}

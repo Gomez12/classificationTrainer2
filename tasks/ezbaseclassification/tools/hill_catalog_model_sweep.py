@@ -129,6 +129,11 @@ def main():
     update_current(phase=f"Loaded a bounded slice from {plan_exact:,} protected exact catalog leaves",
                    hill_metrics={"starting index": start, "planned models cases": len(rows)}, device=device)
     _, product_type, model = load_components(progress, adapter=checkpoint.as_posix(), device=device)
+    cpu_threads = config.get("cpu_threads")
+    if cpu_threads is not None:
+        if model.device != "cpu" or type(cpu_threads) is not int or cpu_threads < 1:
+            raise ValueError("The CPU thread count requires a positive integer on the CPU backend")
+        model.torch.set_num_threads(cpu_threads)
     instruction = PROMPT.read_text()
     found, errors = [], defaultdict(list)
     decision_types = Counter()
@@ -182,7 +187,8 @@ def main():
     result_path = FOLDER / f"{config['id']}.json"
     report = {"catalog": catalog.version, "model": config["adapter"], "plan": frozen_plan, "plan_exact": plan_exact,
               "range": [start, start + len(found)], "requested_in_slice": len(rows),
-              "device": model.device, "sweep_role": config.get("sweep_role", "coverage"),
+              "device": model.device, "cpu_threads": model.torch.get_num_threads() if model.device == "cpu" else None,
+              "sweep_role": config.get("sweep_role", "coverage"),
               "typed_choice_locale": typed_locale,
               "typed_locale_cases": sum(row["choice_locale"] != row["language"] for row in found),
               "distinct_families": len({row["group"] for row in found}), "stats": summarize(found),

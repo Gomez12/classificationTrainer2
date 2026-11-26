@@ -81,8 +81,9 @@ def main():
         reference[row["id"]] = item
     frozen = persist(FOLDER / f"{config['id']}-panel.jsonl.gz", selected)
     update_current(phase=f"Opening Context 912 for {len(selected):,} protected role-stress cases",
-                   hill_metrics={"paired products planned": len(selected)}, device="mps")
-    _, product_type, model = load_components(progress, adapter=checkpoint.as_posix())
+                   hill_metrics={"paired products planned": len(selected)})
+    device = config.get("device", "auto")
+    _, product_type, model = load_components(progress, adapter=checkpoint.as_posix(), device=device)
     instruction = PROMPT.read_text()
     old, new = [], []
     samples = defaultdict(list)
@@ -146,7 +147,8 @@ def main():
     if not new:
         raise RuntimeError("No paired role decisions were scored")
     output = FOLDER / f"{config['id']}.json"
-    report = {"catalog": catalog.version, "checkpoint": config["adapter"], "planned": len(selected), "paired": len(new),
+    report = {"catalog": catalog.version, "checkpoint": config["adapter"], "device": model.device,
+              "planned": len(selected), "paired": len(new),
               "baseline": summarize_arm(old), "challenger": summarize_arm(new), "changed": changes,
               "effects": paired_measures(zip(old, new, strict=True)), "examples": samples, "dataset": frozen,
               "trace": {"path": traced.relative_to(ROOT).as_posix(), "sha256": digest(traced)},

@@ -2,6 +2,8 @@
 
 import argparse
 from collections import Counter, defaultdict
+from contextlib import closing
+from dataclasses import replace
 import gzip
 from hashlib import sha256
 import json
@@ -92,18 +94,38 @@ def pool_records(config, progress):
             raise ValueError("The supplier archive is incomplete")
 
 
-def complete_small_sources(config, progress):
-    from runtime.supplier_adapters import records
+def full_source_records(path, format_name):
+    from runtime.supplier_adapters import records, xml_records
+    from runtime.supplier_archive import webshop_member
+    from runtime.tabular_supplier import archived_tabular_records
 
+    if format_name == "ZIP-supplier-TSV":
+        yield from archived_tabular_records(path)
+    elif format_name == "ZIP-WebshopXML":
+        with webshop_member(path) as payload:
+            if payload is None:
+                raise ValueError("Expected a supported ZIP WebshopXML source")
+            member, language = payload
+            with closing(xml_records(member, lambda _: None)) as articles:
+                for article in articles:
+                    if language:
+                        article = replace(article, product=replace(article.product, language=language))
+                    yield article
+    else:
+        yield from records(path, lambda _: None)
+
+
+def complete_small_sources(config, progress):
     for name in config["full_group_sources"]:
         path = INPUT / name
         if digest(path) != progress["input_fingerprints"][f"DirtyInputData/{name}"]:
             raise ValueError(f"Supplier export changed: {name}")
         seen = set()
-        for record in records(path, lambda _: None):
-            if record.group not in seen:
-                seen.add(record.group)
-                yield name, record.group, vars(record.product)
+        with closing(full_source_records(path, progress["source_profile"][name]["format"])) as source:
+            for record in source:
+                if record.group not in seen:
+                    seen.add(record.group)
+                    yield name, record.group, vars(record.product)
 
 
 def blocked_families(config, catalog):

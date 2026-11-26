@@ -1,0 +1,121 @@
+{
+  "id": "teacher-catalog-breadth-8h-20261126-46-check-decision-margins-on-frozen-development-families",
+  "scope": "catalog_breadth_fit",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "hypothesis": "Check whether small rank-aware margin changes recover exact eligible paths while retaining ambiguity and wrong-issue performance.",
+  "run_limit_seconds": 150,
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-development-263115.jsonl.gz",
+    "records": 4338,
+    "sha256": "cdf7d23df390f5b45b4cac48b3efe0a2c9294d032b94bf5b904740b6704c9c11",
+    "payload_sha256": "17435abfc1a20813b1871033e20bcc23667436edceddaf8dadc824f52478aed0"
+  },
+  "frozen_confirmation": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-confirmation-263115.jsonl.gz",
+    "records": 3799,
+    "sha256": "5748d97e032298a70c962bb29a900568bf750151c2d11c2fa14589e8b81f788b",
+    "payload_sha256": "f509c9e6afdc2c97d198d67b7220aacb981b085e4fc8258e19e860227bc43283"
+  },
+  "reference_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "grid": {
+    "first": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25
+    ],
+    "later": [
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5
+    ]
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_margin_replay.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-8h-20261126-46-check-decision-margins-on-frozen-development-families.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/session-coverage-summary.json": "f7365b3c50e7b3ab38e396b5b6195a6434fd7b6a8f859e6e5d236bf9441fb75c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-01-continue-frozen-catalog-sweep.json": "3cc4052a89fd42e84eb20ef8c689a78b80fe8b3cdbd09acc6d3f5172cc099676",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-01-continue-frozen-catalog-sweep.jsonl": "6f5aab1d11c04905c1404ecad3ae9e91291eeb39b15c6c60ebcd9f2776bc5676",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.json": "2459d46468639f0b1fc11ed0051749f86fea94ba963b44d234ba8e4358eb613c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.jsonl": "5fb1c0c13e6911517c2d7feb4b7cb208c4c7f4b9ab8d009bab67d8e65710efde",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.json": "3878fcc8d120cd71d59d2a2ca95769334065e804f4b4a2ab6bfeda6bc4a9cff0",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.jsonl": "fb35f0cdfde20e4029364034d2ca58ad22fa1a1f8e6a015361fd2d28ce079f0d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.json": "4a25812c39436d3f0b2608d1358cf9c392862876d430cc7b5c9fb755b67da250",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.jsonl": "b83ed7a185ec7771b00658b4f741708c2a754f21cab1823129a763eaa8414dab",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.json": "c2ae20bbf99324cb99837a665503c9dbfd513a5a6a4457d26cd616d83fc00cdb",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.jsonl": "2655e6499d70f1528a1fd5d297926002916dde43ce4413cf6a9ef075481ffcc9",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.json": "ec9d8f1786bd94b9e66ddb78513402e9174554599179495219a6f73c53cdfb22",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.jsonl": "3745971716360086de3820735b9b722d1d698b9d84a1deafa432caff77dcf4ff",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.json": "978c5c9f88a52c98df507d30f89c9dd330c66238d3e59f0d278e00aedf4ace30",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.jsonl": "d2fa0b0ee6caa7881d4ae8f7e88b5880cd22790d06791635ea9b9918f9db76d7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.json": "451485fd594e1cbb2d9f0d3fcb5aa62a4d3cb04719459d4ef0f13e65bd4da79e",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.jsonl": "75f0fb868a1121ab07965251463f69bde82fdc4c164df43d42eea8094978328d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.json": "3993f0ba748ae48c2a16b961332178bf2e298efda59308c322870ef50a285f0f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.jsonl": "8ff9cc13e21f911a24b7ee17022b87ca97482b4ae917bcd51b2d382601145cc6",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.json": "1ffa915972fc9365197636e0325da49d3c7127b50905692ccbc893127f321ba7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.jsonl": "3c27c9aff49f89d910bb0468b35f2e723820ce98bd2abba90f515554d89d5f3a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.json": "3c899ef04896ed5c6eb0c9332840c087b3544c7240e82263c27ebf2b57d232a8",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.jsonl": "83862af5e0577bdbc142f6fd4a09e606d446cc7dceb9809f075abf56f0e946eb",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.json": "1fa5ab4cfb47f936610c764b99898397ccce2ba3ad9108912bc74f39ff289c19",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.jsonl": "379b3b05abd6df4ab32cb8551a5eb1ecef6c90742fddea8484cbccf88a72a70d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.json": "81f5bd8d82cbc40cefb11b46f23adf1c057f4979b2c5e4af8e9d51be7af80c84",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.jsonl": "2987da29cf9444d3e6c119b5248a221d43808e1a7fdc3543813c1d4f1f5352ec",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.json": "a1ffa0acbbf3d467343df0b1dde2e6ab46834fe6220a78f93e8523654d927c87",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.jsonl": "ea61b8288ab58b250c19c2d9692ecce9bd31e63f8a30729c677bb14a951d5de7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.json": "5c73f2188043b4b1d4912a8c66068b931a86cf1c203d563a36078046091f61fc",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.jsonl": "785f782173f63fb88047ec5e2a1897584d19fda59d279a33c7190ee4ba30efd5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.json": "bf1f4e9d80197d52006ea1c944dee60150c792cf0f2408a84054317924428cff",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.jsonl": "a17607624bce2c91915c8ce2b1452e6e3b20ef48dae54a9043c9e45a417152c7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.json": "5152674046204acf1b5c90aba5f8d96972b2ebeffd75476a9a335e8d8bc7c484",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.jsonl": "3615006c5f968945ff2abe9861213b0fcdb41481ed5792b54a87402cbfc21aae",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.json": "8e1d8e240f8ceea0a41bd0f45c586345aa074abec243a6a1430e47df49a9a709",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.jsonl": "c282bc044326ea5c4d99eb472cd1c699062375f2d92af17204609c753dbf30ba",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.json": "b047a8fb8d2e90f063bb155edf95522b0b2ecc3fcfd6036c8d7cc6eabae7b361",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.jsonl": "788a970f1a7ef9f352d5e449a73946e66149e9c0f179e34d8c1d58c9cf32383a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.json": "2cec423585ebd1ad320baec884823ae96cfca309a28c95933f3bc35f59142fc4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.jsonl": "ced8ec7941675d0e08b48f812885c0f430b05f1ddfd08e1674f037dbb289acbf",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.json": "cea098f900a4b89bb10d8ac4651987ea87e5aa10566cb7420b59862bfa7304d2",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.jsonl": "6571d31774ba3159bab12a82d9438f38e726fc12cbcc9e1ffce1780228c7638c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.json": "b8dd781c3ac60ca52690aa5024b448095cdda48c05982a6be1bf1d1e75947650",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.jsonl": "081a5b7fbef121f68a8e67a5da397cfe2904c99426fbb255ebc4c95aa6232312",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.json": "db321f615e55144b35f0e4944cc4ee66bd909d585b34bc6d4d3e3d9a33266754",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.jsonl": "7364720b941682e792f9499e530284e77d114647071e684278f7557f17315bdf",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.json": "2657b3605e23d52e3a3136fb1c5ffe8849f11cb1d43207b228af4e5c3fcaa856",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.jsonl": "e6c6e7bfc173eb73f0fe58ea16d70ae25c89cf4069989c426f4fe17c9189a885",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.json": "98374e7b39a107d2b138b35a3b8ac7f538123acc5a448c45ba2e1544d8277139",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.jsonl": "e3b88dde46b8e8bd86a7639409fc2d1b00844da16624e5893a7fcbfd1e005bbe",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.json": "4674a56d5ff3824e63f87bfa342b2db1778d7add8aa3f9fe8fb8372a16dc7078",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.jsonl": "c13acbd0920ba2fc3edadc598732144e01baa732855ce1220ffebef6ec2214b4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-development-263115.jsonl.gz": "cdf7d23df390f5b45b4cac48b3efe0a2c9294d032b94bf5b904740b6704c9c11",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-confirmation-263115.jsonl.gz": "5748d97e032298a70c962bb29a900568bf750151c2d11c2fa14589e8b81f788b",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-partitions-263115.json": "a3ac7ed5fa93bb6d58a778187928d05900e62d0a9e3f8fc9ddc85d9ce4750302"
+  },
+  "implementations": {
+    "tools/hill_catalog_margin_replay.py": "bc255045cd855a1f97c6a51d7580e497cb44a9d09ff0c1291eefd8a4e5e8f5ee",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  }
+}

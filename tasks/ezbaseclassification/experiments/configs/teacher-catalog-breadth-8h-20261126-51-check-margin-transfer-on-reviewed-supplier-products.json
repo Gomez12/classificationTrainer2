@@ -1,0 +1,73 @@
+{
+  "id": "teacher-catalog-breadth-8h-20261126-51-check-margin-transfer-on-reviewed-supplier-products",
+  "scope": "catalog_breadth_fit",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "hypothesis": "Check the fixed candidate on 58 reviewed native supplier families disjoint from synthetic development.",
+  "run_limit_seconds": 150,
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-51-check-margin-transfer-on-reviewed-supplier-products-panel.jsonl.gz",
+    "records": 58,
+    "sha256": "00edd4241607a78673e5e4337e97aea0d47e66470b3c7af0e9aac863d3e6008c",
+    "payload_sha256": "0e6928a7cea6f966c11d295054029bc7e229034538713341c097b17458988e2a"
+  },
+  "reference_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_margin_replay.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-8h-20261126-51-check-margin-transfer-on-reviewed-supplier-products.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-47-confirm-decision-margins-on-frozen-families.json": "3ee7033d6d2c498516f4a0abf4f84da1b400e51d9768d381aef0be2ff9924000",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/decision-margin-partitions-263115.json": "a3ac7ed5fa93bb6d58a778187928d05900e62d0a9e3f8fc9ddc85d9ce4750302",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-47-confirm-decision-margins-on-frozen-families.json": "c39484dfcacd3b11e936bfe84a4f6556d3686ead34354a39be527f46016e5f8e",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.json": "b020c21027acf936e7cca1e80aed0fe87dbf1bd7ed0a237409fe51f589e8b3e5",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-reviewed-dutch-supplier-23-v1.manifest.json": "dac8e63f398077cb066efd1cb8994f9a8bc2d01e73d16e5dc4e4e9681385cc9f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-09-compare-dutch-fused-eight.json": "6927c46e11a7e20c099f6dd7f340c948812720b4010784e376e8c0738d01c72a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-09-compare-dutch-fused-eight.jsonl": "8823a1a9af38339a4ab8a862180222e1556c6d611cf779fccf7fb6cacffb6427",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-07-freeze-reviewed-dutch-supplier-menus-evidence.jsonl.gz": "16d5e169bf47f8f569184446baf3fca181bd55b1e39bc5b66d88ca935b28bb76",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-reviewed-dutch-french-confirmation-31-v1.manifest.json": "8dd8a70f60d4f90fc98b73c06f423c95f2150e85e08caf47c16af54e9508c809",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-39-confirm-fused-eight-on-independent-suppliers.json": "f163ec49becc3f6ed98416baa69dabad07deac23698b7a9a18c2dfd0c359a885",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-39-confirm-fused-eight-on-independent-suppliers.jsonl": "9c5a7863ee2239b6f702664cc2788f1e394a648b7fd3ac186c3f9bb5b615ae58",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers-evidence.jsonl.gz": "7e5a471b4fefedea90e6adb35cc6798fb13423b957f75aee644ca1fefb493814",
+    "tasks/ezbaseclassification/datasets/checkdata/teacher-reviewed-french-supplier-29-v1.manifest.json": "14159b7dbcbd06f1825bf820ce74724cd2707f8d9de3c558d805245edc85da10",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-14-score-reviewed-french-suppliers.json": "0125d29f0feab36b80e96d572c2d09eddab42dd27e0bc8e3c84285476552cbae",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-14-score-reviewed-french-suppliers.jsonl": "a1b62d5b3104d4cd661091f5c2c37286ffa47c743292e28aaf30d6f46307cce9",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-13-qualify-reviewed-french-supplier-cases-evidence.jsonl.gz": "dec57778536b3ed43267a675dc04bf555fddcbc820712024e4dec800a38eb46a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-51-check-margin-transfer-on-reviewed-supplier-products-panel.jsonl.gz": "00edd4241607a78673e5e4337e97aea0d47e66470b3c7af0e9aac863d3e6008c"
+  },
+  "implementations": {
+    "tools/hill_catalog_margin_replay.py": "bc255045cd855a1f97c6a51d7580e497cb44a9d09ff0c1291eefd8a4e5e8f5ee",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "candidate_policy": {
+    "first": 1.25,
+    "later": 2.5
+  },
+  "selection": {
+    "original_cases": 83,
+    "development_groups_excluded": 25,
+    "sources": {
+      "Dump-dutch-webshop.txt.zip": 28,
+      "dump-french-webshopxml.xml.zip": 30
+    }
+  }
+}

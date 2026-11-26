@@ -122,7 +122,7 @@ def main():
             if key not in candidates or order(config["seed"], row["id"]) < order(config["seed"], candidates[key]["id"]):
                 candidates[key] = row
     rows = list(balanced_families(candidates, config["seed"], config["target_families"]))
-    if not rows or len({row["id"] for row in rows}) != len(rows):
+    if (not rows and not config.get("allow_empty")) or len({row["id"] for row in rows}) != len(rows):
         raise ValueError("Missing or repeated native references")
     archive = persist(FOLDER / f"{config['id']}-evidence.jsonl.gz", rows)
     report = {"evidence": archive, "families": len(rows), "raw_scope_profiles": profiles,

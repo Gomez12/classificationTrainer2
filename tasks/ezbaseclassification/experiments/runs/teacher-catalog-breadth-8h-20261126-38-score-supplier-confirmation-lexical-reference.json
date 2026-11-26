@@ -1,0 +1,113 @@
+{
+  "id": "teacher-catalog-breadth-8h-20261126-38-score-supplier-confirmation-lexical-reference",
+  "scope": "group_disjoint_supplier_confirmation",
+  "config_version": "1",
+  "run_limit_seconds": 260,
+  "hypothesis": "Freeze rank-aware lexical eight decisions for the untouched Dutch and French family confirmation panel.",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers-evidence.jsonl.gz",
+    "records": 31,
+    "sha256": "7e5a471b4fefedea90e6adb35cc6798fb13423b957f75aee644ca1fefb493814",
+    "payload_sha256": "05f0cf57d09b23f435e8f18d69f78b9f1f2663c73ba53fba609c53ec7dda869b"
+  },
+  "menus": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers-menus.jsonl.gz",
+    "records": 31,
+    "sha256": "c3289423efa0a1a28ad01214ba657df972378b6977596b1c0cc6787f687f1a0f",
+    "payload_sha256": "bb95699227801eb16c597f35a6e2a02d4b2f9acd5ff357ff5a83de3679b00cba"
+  },
+  "target_records": 31,
+  "seed": 24142,
+  "retrieval_policy": "reference_eight",
+  "threshold": 1,
+  "shared_score_baseline_threshold": 1,
+  "rank_margin_policy": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "panel_label": "Independent Dutch and French confirmations (lexical eight)",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_evaluate.py",
+    "--config",
+    "experiments/configs/teacher-catalog-breadth-8h-20261126-38-score-supplier-confirmation-lexical-reference.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-12-cover-final-unmeasured-catalog-paths.json": "0fedb904f7538416880cf01297989aa2783dbe21d7ce613b38b9e11a0c39dd15",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261125-v1.manifest.json": "ffbb6e314fb09b48447354b022e4f5cbf6067638c27440007d94b678a3e6b7c4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-02-continue-frozen-catalog-sweep.json": "4bea31eb846c5c645017e9410980664b3cec0af7d552818591b7163eecb07edc",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-04-extend-frozen-catalog-sweep.json": "34fd0897a1ca33df3bd8ca9043fc963f4d2928bda6e105dc454b9bdd5f21c3e4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-05-check-explicit-rating-on-new-cases.json": "53b207b6c477b5fdf849471c2c98f645e425fec95d2fae9154a17e4edadfcd10",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-06-extend-frozen-path-evidence.json": "a5d809f1abb9d2bebe2da6aa1c2daf17e10242ba0c9d52b513cb8a7a225ec87d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-07-compare-explicit-rating-substitution.json": "523d304eccb46d058f9e74c7d7a61c6a24ff1b5b912256a7846e494c27c5b7a3",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-08-continue-fixed-catalog-recipe.json": "fb6165f21637839df489db083dc309dd03c573dc76ab4278fa9a7f112aec3ade",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-09-measure-additional-catalog-families.json": "ecbfc9cbc4c71fc5751554d8ac3d6b6832413bcba4c2fea9c69935b4ec1dac3a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-10-attribute-supplier-errors-by-reference-evidence.json": "343324dfa821faffabc6720089a1b4ce3eb1354a6922bd32d6fdea937e99a892",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-11-continue-exact-path-coverage.json": "0ede54fc5fe62ba2b89d84e4f8484ffa7ba9f8d19e18e2c5862813c8a74027e5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-14-score-reviewed-french-suppliers.json": "0125d29f0feab36b80e96d572c2d09eddab42dd27e0bc8e3c84285476552cbae",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-15-extend-protected-catalog-coverage.json": "1932b4e26e30d86f4fce01dd454f89a7a1ac3459e3285cf75bccf77d078a09e7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-16-evaluate-next-independent-catalog-slice.json": "d93ccd159b3ead3a3d11683d714201b23293b21402b7d3848536fcdb988b068d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-17-extend-to-more-unmeasured-leaves.json": "53cfcdc01d0a61190e0a2736cfc8bdee0711d06ba2db42c8543c0a4625ea9a35",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-18-measure-final-full-catalog-interval.json": "821a9d636636179401604d9b81de6ca3e2fd5731cdda6206a92dbce0ec3af44b",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261125-3h-v1.manifest.json": "72304e08c4f186d3da5aa6ee073f7cdf534bca02317ba84c793eea07b8d9d79a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-19-cover-final-bounded-catalog-paths.json": "20a86c719c30ffce7fc608e65a49aa9d26e17d59ec9680a2dc2609589b785582",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-01-continue-frozen-catalog-sweep.json": "3cc4052a89fd42e84eb20ef8c689a78b80fe8b3cdbd09acc6d3f5172cc099676",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-02-test-eight-cpu-threads.json": "86dcb5bdd5a2787530dea11f29e141891a5f9952687ce89d0abf6352fab3073c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers-evidence.jsonl.gz": "7e5a471b4fefedea90e6adb35cc6798fb13423b957f75aee644ca1fefb493814",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers-menus.jsonl.gz": "c3289423efa0a1a28ad01214ba657df972378b6977596b1c0cc6787f687f1a0f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-37-qualify-independent-dutch-and-french-suppliers.json": "8392891a317c9bce5fe516ec31542e856585c4b96d725d1b549bb57c36e6d308"
+  },
+  "implementations": {
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "6b9814d40fead0bd14621ab0eb86c4f4c27d6250407356b74f460248b8fe3432"
+  },
+  "session_id": "teacher-catalog-breadth-8h-20261126",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 28800,
+  "authorized_budget_seconds": 28800,
+  "started_at": "2026-11-26T06:28:25.772479+00:00",
+  "status": "completed",
+  "elapsed_seconds": 107.471,
+  "reviews": [],
+  "wall_deadline": "2026-11-26T07:45:54.883826+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-26T06:30:13.277346+00:00"
+}

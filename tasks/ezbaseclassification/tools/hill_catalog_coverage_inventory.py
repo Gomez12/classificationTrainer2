@@ -26,6 +26,28 @@ def source_rows(descriptor):
             yield row[descriptor["arm"]] if descriptor.get("arm") else row
 
 
+def compatible_model_rows(descriptor, catalog):
+    previous = descriptor.get("previous_catalog")
+    if previous is None:
+        yield from source_rows(descriptor)
+        return
+    path = ROOT / previous["path"]
+    if digest(path) != previous["sha256"]:
+        raise ValueError("The archived model catalog changed")
+    earlier = type(catalog)(path)
+    if earlier.languages != catalog.languages:
+        raise ValueError("The archived model used different catalog languages")
+    for row in source_rows(descriptor):
+        paths = set(row["menu"]) | {row["expected"], row["prediction"]}
+        for leaf in filter(None, paths):
+            parts = leaf.split("/")
+            for depth in range(1, len(parts) + 1):
+                prefix = "/".join(parts[:depth])
+                if prefix not in catalog.nodes or earlier.nodes.get(prefix) != catalog.nodes[prefix]:
+                    raise ValueError(f"The archived model used a changed catalog path: {prefix}")
+        yield row
+
+
 def measure(records, descriptor, leaves, *, strict):
     metrics = Counter()
     measurements = defaultdict(Counter)
@@ -83,7 +105,7 @@ def main():
     trained = {row["expected"] for row in fit_data["events"] if row.get("expected") and row.get("answer") != "X"}
     heldout, controls, proof = defaultdict(Counter), {}, {}
     for descriptor in config["model_traces"]:
-        stats, scope, reviews = measure(source_rows(descriptor), descriptor, all_leaves, strict=True)
+        stats, scope, reviews = measure(compatible_model_rows(descriptor, catalog), descriptor, all_leaves, strict=True)
         if trained & scope.keys() or heldout.keys() & scope.keys():
             raise ValueError("The confirmed model proof repeats a fitted or previously counted exact leaf")
         proof[descriptor["scope"]] = {**stats, "distinct eligible leaves": len(scope),
@@ -155,7 +177,7 @@ def main():
                 (label, f"{count:,}") for label, count in overall.items()
             ]) + "<p>Supplier figures describe measurements against recorded annotations.</p>"),
             ("Protected model evidence", table(("Scope", "Exact choices", "Wrong", "Eligible", "Appropriate review"), [
-                (scope, data.get("exact", 0), data.get("wrong", 0), data["eligible"],
+                (scope, data.get("exact", 0), data.get("wrong", 0), data.get("eligible", 0),
                  f"{data.get('correct reviews', 0)}/{data.get('review controls', 0)}")
                 for scope, data in proof.items()
             ]) + "<p>The protected fixtures use catalog-grounded product evidence and representative supplier file shapes.</p>"),

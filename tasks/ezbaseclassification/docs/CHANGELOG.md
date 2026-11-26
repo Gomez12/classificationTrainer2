@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the eight-hour catalog breadth session and the full 16,678-case frozen sweep. Classified 6,734 of 6,886 newly measured paths exactly and reviewed all 1,251 ambiguity controls. Verified independent model evidence for 16,523 distinct current categories, including 350 archived cases with unchanged catalog labels. Confirmed scoped improvements on reviewed Dutch and French supplier products and on two disjoint synthetic English panels. A conservative review rule corrected all 163 unjustified outputs across two caption-only ambiguity panels.
+
 - Completed the three-hour catalog breadth session. Tested 2,970 additional protected paths and classified 2,881 exactly. Reached 232 additional product families and moved the frozen sweep to index 8541. On the 29-case reviewed French supplier panel, the incumbent made 28 exact decisions and one review. Retained explicit equivalent rating substitution as a scoped experiment.
 
 - Completed catalog coverage session 4 of 4 after a reviewed pause and CPU recovery. Verified structured output paths across all 25,933 current categories and 6,132 exact model decisions across 6,317 distinct protected synthetic categories. Published full per-path evidence, retained the scoped German choice improvement, and archived the next frozen sweep index.
