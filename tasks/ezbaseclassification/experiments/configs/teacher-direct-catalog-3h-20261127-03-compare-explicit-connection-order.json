@@ -1,0 +1,1426 @@
+{
+  "id": "teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order",
+  "scope": "catalog_breadth_fit",
+  "hypothesis": "An explicitly excluded and supplied pair that differs only in connection order, with a corroborating full hierarchy, can correct a wrong sibling issue while preserving other decisions.",
+  "run_limit_seconds": 135,
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_connection_order.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order.json"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "seed": 572401,
+  "control_spacing": 12,
+  "start_at": 3049,
+  "target_records": 340,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "plan": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+    "records": 6439,
+    "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+    "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+  },
+  "device": "cpu",
+  "sweep_role": "fitted_leaf_catalog_diagnostic",
+  "typed_choice_locale": "de",
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-12-cover-final-unmeasured-catalog-paths.json": "0fedb904f7538416880cf01297989aa2783dbe21d7ce613b38b9e11a0c39dd15",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261125-v1.manifest.json": "ffbb6e314fb09b48447354b022e4f5cbf6067638c27440007d94b678a3e6b7c4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-02-continue-frozen-catalog-sweep.json": "4bea31eb846c5c645017e9410980664b3cec0af7d552818591b7163eecb07edc",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-04-extend-frozen-catalog-sweep.json": "34fd0897a1ca33df3bd8ca9043fc963f4d2928bda6e105dc454b9bdd5f21c3e4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-05-check-explicit-rating-on-new-cases.json": "53b207b6c477b5fdf849471c2c98f645e425fec95d2fae9154a17e4edadfcd10",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-06-extend-frozen-path-evidence.json": "a5d809f1abb9d2bebe2da6aa1c2daf17e10242ba0c9d52b513cb8a7a225ec87d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-07-compare-explicit-rating-substitution.json": "523d304eccb46d058f9e74c7d7a61c6a24ff1b5b912256a7846e494c27c5b7a3",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-08-continue-fixed-catalog-recipe.json": "fb6165f21637839df489db083dc309dd03c573dc76ab4278fa9a7f112aec3ade",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-09-measure-additional-catalog-families.json": "ecbfc9cbc4c71fc5751554d8ac3d6b6832413bcba4c2fea9c69935b4ec1dac3a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-10-attribute-supplier-errors-by-reference-evidence.json": "343324dfa821faffabc6720089a1b4ce3eb1354a6922bd32d6fdea937e99a892",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-11-continue-exact-path-coverage.json": "0ede54fc5fe62ba2b89d84e4f8484ffa7ba9f8d19e18e2c5862813c8a74027e5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-14-score-reviewed-french-suppliers.json": "0125d29f0feab36b80e96d572c2d09eddab42dd27e0bc8e3c84285476552cbae",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-15-extend-protected-catalog-coverage.json": "1932b4e26e30d86f4fce01dd454f89a7a1ac3459e3285cf75bccf77d078a09e7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-16-evaluate-next-independent-catalog-slice.json": "d93ccd159b3ead3a3d11683d714201b23293b21402b7d3848536fcdb988b068d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-17-extend-to-more-unmeasured-leaves.json": "53cfcdc01d0a61190e0a2736cfc8bdee0711d06ba2db42c8543c0a4625ea9a35",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-18-measure-final-full-catalog-interval.json": "821a9d636636179401604d9b81de6ca3e2fd5731cdda6206a92dbce0ec3af44b",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261125-3h-v1.manifest.json": "72304e08c4f186d3da5aa6ee073f7cdf534bca02317ba84c793eea07b8d9d79a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-19-cover-final-bounded-catalog-paths.json": "20a86c719c30ffce7fc608e65a49aa9d26e17d59ec9680a2dc2609589b785582",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.json": "b1ba0b22d75e9e78db3f76d23ea1e597a05ee65ea39380ad858a1a233201ad71",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.jsonl": "104e50f83b63aeb5b1c2b1a62b88824999168c5ee477ef5e0acc3af1ad403f06",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.json": "af1b92fc585882eef0bf35d6697770e4baeec119b4b3d5f38e4ee5bdd1a1140f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.jsonl": "87926bef6073bbca4c5cfa02d7090cc929c02fb2f78653c45e5c0744d14a8490",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.json": "f8275fe0cfec9487da4016fcd07d75f495cf91bb57278af475eb88a072b3f562",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.jsonl": "11a6927298f58f18b7f9177781a11fb56048f2ffa344bb8a344e8bda5ce3d134",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/ezbase-current-all-leaf-role-v1-normalized.jsonl.gz": "37fd0fc127ca33251edefcc23daed895bb1ee67479cca9dd5e6fd2ba375b33c5",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-05-complete-role-aware-retrieval-comparison-all_catalog-menus.jsonl.gz": "6c919f52674ca794e41a2e414c3c1582f1efe57f186514f0b35ad16a3590f8cb",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261126-8h-v1.manifest.json": "09dfbeb6a4031094b4fc01bae1109701d1cff87d9b0d2b2b466788097e54e4ac",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-final-inventory-per-leaf.jsonl.gz": "55be1ff72523f8d4b75f91e78be4510b8637385cafbb6f130b5712bc8f4e6259",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-03-freeze-current-all-leaf-role-stress.json": "f70b9f9e6255d9c58604f8c665432c27a17a8571aede6ee910c015d27423e100",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-coverage-3-of-4-20261125-11-start-breadth-first-model-sweep.json": "b325b196a33ee6cf7f4359b15ef4363237d10e29bf1d266951ddbfa462db20d1",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/initial-coverage.json": "f06647702a6b7c92fb84b69c1a4920e7b54eba406b5e3cdd13312e7cfdfb6fcc",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-01-probe-previously-unmeasured-level-four-paths.json": "4fdd1331b8fd56407e1adb83f2e1adaa7c54c64cb8a6743001293d308e91e9be",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-02-cover-remaining-first-family-probes.json": "3d56b0bb67d6d1500eea4bd9b175df9f3de5fa94f801ada5455917e0b124c95f",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-03-measure-uncovered-sibling-variants.json": "280d05e2cde250cc2db45411c41e5d300c5e3e7c36f5fd3c3175a88106255610",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-05-resume-canonical-coverage-after-cpu-pilot.json": "d479c99d7b8eb69d8bf56fbdfac2bc37d40d5e60244a5d29958f004af310ab23",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-07-extend-coverage-at-the-frozen-cursor.json": "cea92c2f040527c96d37796bd944d1aecbccc55acf581bb9fc2da55f9672c2ff",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-08-measure-remaining-unseen-variant-paths.json": "225869536fd43da405a6594cb22a1369c029e957918e2fd9ea4ed03665103adc",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-09-finish-last-unmeasured-level-four-paths.json": "26135f8b239e3911142d7c8aeac11dff006e4225a141becfc360f10e05b495ed",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-10-measure-first-fitted-family-probes.json": "b5c29e11e9d3558b6340f43e6dd49486425bf87eee7ae611046ccbb15cfa164a",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-11-measure-more-previously-fitted-families.json": "79887c38159d6d1fd8218b21153a4d7dcb2e124c8043309c00af86b3b3014156",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-12-add-separate-probes-for-fitted-families.json": "46a683f00319e5c5fd5e0e5e92a67551d97d38d6b4517d3e468e9225d88552cb",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-13-continue-first-probe-for-each-catalog-family.json": "265aa9dbc7ab3daaf697149f094e25a825e8a6c66160d8f88aeb03f55d815388",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-14-cover-further-fitted-family-gaps.json": "051345afa81a04ff779a6cf5f0b7a371937c3fad2ae5e72c8aad6504d7bec499",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-15-near-complete-first-probes-for-fitted-families.json": "3691691dc564de6b379e32ceab6dd728f8d8e9b1daaad3447acf9d7d384bd534",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-16-finish-first-model-probe-in-each-catalog-family.json": "0a15ba897682092367b6d94214b883ac298813ca9f0f95933c7fc394f95ac296",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/additional-fitted-path-probes.jsonl.gz": "fb8c97609ba142eaaa0c6c2ba97bc30a6b920eb0380640ffe6a510e79ffe13cd",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-17-measure-final-forty-seven-catalog-families.json": "a1bfc9cc2e2c7eb9aeb6f0958ce41e21248f2e1311e6751b5e2e7d495e26d743",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-23-measure-more-fitted-level-four-paths.json": "3c6de1106a70377020578d908c0885bcde300c69337f705688858d8b1e788397",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261126-4h-v1.manifest.json": "9cc7d56bb64ed22a53d90537a7ef8c1b8c284d0ca65820098e5ca59a713488b3",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-final-inventory-per-leaf.jsonl.gz": "59fce5b498cc46fba2449f3ef5afdaa727da0db39f0cfe7881558ab90b05f316",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-09-continue-direct-breadth-before-supplier-comparison.json": "ab25a08b01492a09669358539cab7cf455970adc5fd307c4c412f29174db0e43",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-18-approach-full-first-wave-coverage.json": "21cb30e7112bb96d3bf2f1132f2251e62f01874ac2e564103d6fc4a4bc392dfc",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-19-finish-group-first-direct-measurement-wave.json": "5f13c2548ef323271f6aa588fd8e82a03671569e964e274ac7616910fa710b6b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-20-extend-direct-evidence-to-more-sibling-paths.json": "9372cecb9fdd373ab23c8db9da9ec20bf8eb7228c9673e77281ab294739c14b0",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261126-direct-3h-v1.manifest.json": "de2065a96972f437af6b0e3cff66cb0da118786a69c3ef76bf371aab1d5d293f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-final-inventory-per-leaf.jsonl.gz": "1ea85e0d2f76ed61fac10a0c900dd461dea7857aa6e7986a0ffbd25061a70438",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-21-measure-final-sibling-paths-within-session-budget.json": "811e3266671cdefad0784313784b8f468a0bbef4f6eaf93c9b21592ae9ad149a",
+    "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-4h-v1.manifest.json": "246e9f54912145f7351fae6f8ea88bafcc6fd8e2e79627d5a080e683359344ae",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-final-inventory-per-leaf.jsonl.gz": "833646db4b3e317fea17f413cfd0bb7a57e9b839e0e36d2409f26ed507c758c6",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127-preparation/catalog/ezbase-574510655b86489b2bfb.source.json": "bfc00b31528eedccb32f76c92eef86d3aeb110511895137afe442551e0c54aa7",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-final-inventory.json": "014c08e7bab35016f5a07a785440904fd59871e45f6db11133abac70c928ab96",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json": "7141856f9c910f6fdabf5dd764f42048ef89ac6603080d641b0267501f0b0df7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.jsonl": "5fb1c0c13e6911517c2d7feb4b7cb208c4c7f4b9ab8d009bab67d8e65710efde",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.json": "ca5d595659294ca567bd9ab8e1cc9f8b94cb9fc31fdee9c6af81621699180136",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.jsonl": "fb35f0cdfde20e4029364034d2ca58ad22fa1a1f8e6a015361fd2d28ce079f0d",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.json": "307cbb5304e19a108b65909c33a194ae5dbba375c15e8f5f61afb498ef348244",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.jsonl": "b83ed7a185ec7771b00658b4f741708c2a754f21cab1823129a763eaa8414dab",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.json": "48a363a3eec77c115fa4915ec564cac20e4563a73a3a272743b077c822371bb5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.jsonl": "2655e6499d70f1528a1fd5d297926002916dde43ce4413cf6a9ef075481ffcc9",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.json": "0b746ea5aa0cdd8039ab595b23f82711c562ceb3ca98710fca2aee3e30b39f68",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.jsonl": "3745971716360086de3820735b9b722d1d698b9d84a1deafa432caff77dcf4ff",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.json": "874715ee514c997cd5edb5e4374874e9c9d71f22fcd200a2b9c90e12610bb861",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.jsonl": "d2fa0b0ee6caa7881d4ae8f7e88b5880cd22790d06791635ea9b9918f9db76d7",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.json": "0d7a0501ce33c8a942a29461cf0b54d279456ff884ab607f45b7eaf108861e87",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.jsonl": "75f0fb868a1121ab07965251463f69bde82fdc4c164df43d42eea8094978328d",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.json": "bfb898273eaddf4bc2b56a6ab471d0f834c70589f5fb0c8952cb13a7f80ac115",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.jsonl": "8ff9cc13e21f911a24b7ee17022b87ca97482b4ae917bcd51b2d382601145cc6",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.json": "54079000d5fd80d945e61033d2bdd87a390865fff8b6c7a1677c3a87a8fa0c33",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.jsonl": "3c27c9aff49f89d910bb0468b35f2e723820ce98bd2abba90f515554d89d5f3a",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.json": "cc72f43da814bbaea6547093f62157a7b6eca479b040218e958be6ff51766317",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.jsonl": "83862af5e0577bdbc142f6fd4a09e606d446cc7dceb9809f075abf56f0e946eb",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.json": "4152e034160a1125da5cd95cc6d61dd4a34bf1ccc336ca1462d7a1f8e23c248c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.jsonl": "379b3b05abd6df4ab32cb8551a5eb1ecef6c90742fddea8484cbccf88a72a70d",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.json": "2f2ffbce1d967c5f582eb9ee4333d1c5e30d50edc036f28db11e74314c49fe93",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.jsonl": "2987da29cf9444d3e6c119b5248a221d43808e1a7fdc3543813c1d4f1f5352ec",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.json": "ce2e45217089a5954fab6475db4459966e39d286313abb2310f37ac92d019596",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.jsonl": "ea61b8288ab58b250c19c2d9692ecce9bd31e63f8a30729c677bb14a951d5de7",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.json": "f792c3405770e69b528e5540278ebfcd140c04cac150d2c7561e0b2540c1ca75",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.jsonl": "785f782173f63fb88047ec5e2a1897584d19fda59d279a33c7190ee4ba30efd5",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.json": "c917e7512e3fd0d392a7d2c6bf3ffb03dad3c496dbf742b44d0724657ee8321b",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.jsonl": "a17607624bce2c91915c8ce2b1452e6e3b20ef48dae54a9043c9e45a417152c7",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.json": "3d09eac789b0cec121773ada76a54aa666f7a567127315f40e45582f8111aa9e",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.jsonl": "3615006c5f968945ff2abe9861213b0fcdb41481ed5792b54a87402cbfc21aae",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.json": "fc7397415e2dfeea3473b4f104c35757b2e17561e8f6a4af707ccddd6fc8758a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.jsonl": "c282bc044326ea5c4d99eb472cd1c699062375f2d92af17204609c753dbf30ba",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.json": "27a6ac7e8f79e97def75348147cd852a40b3a3dade27026933ff0b90de09a749",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.jsonl": "788a970f1a7ef9f352d5e449a73946e66149e9c0f179e34d8c1d58c9cf32383a",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.json": "7692aec1d3623826dd94daab9b35eb40f0648d04691cd720adfff62ebd58c09f",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.jsonl": "ced8ec7941675d0e08b48f812885c0f430b05f1ddfd08e1674f037dbb289acbf",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.json": "534cdad177209b1ebcf9fe03f42afdd641947305dc8f021449907627b903eb9e",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.jsonl": "6571d31774ba3159bab12a82d9438f38e726fc12cbcc9e1ffce1780228c7638c",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.json": "5aad3683e98e50d27bbc8c9a011949815249e049fd1ba889f9af20d127b7f95d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.jsonl": "081a5b7fbef121f68a8e67a5da397cfe2904c99426fbb255ebc4c95aa6232312",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.json": "36f85458b2efb8c18bf16e5d14b6177a32aabc4e5b5360a8ddbaf075d154fd88",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.jsonl": "7364720b941682e792f9499e530284e77d114647071e684278f7557f17315bdf",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.json": "c6ed6e5157a658a6c38d834b5ba01fdff90835ec0cfc7e200e9c06ec583788f7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.jsonl": "e6c6e7bfc173eb73f0fe58ea16d70ae25c89cf4069989c426f4fe17c9189a885",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.json": "571469e8c615847c394a589081ad197868a8bd9a84dd0ad2e4b406d4205445c4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.jsonl": "e3b88dde46b8e8bd86a7639409fc2d1b00844da16624e5893a7fcbfd1e005bbe",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.json": "6f52f4764507f76be264a4f765a47e80f70ad43b4e17579df49286722a9e0450",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.jsonl": "c13acbd0920ba2fc3edadc598732144e01baa732855ce1220ffebef6ec2214b4",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.json": "ea2b20f9a0fc92dab75753f98710f171590c6b5e9f83e46d56e1ba5e6f6566e4",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families-panel.jsonl.gz": "ec07f55e90748c4113d5a4f1858bded2e1d34f5818c7ffa1529237f6e45901f4",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.json": "b020c21027acf936e7cca1e80aed0fe87dbf1bd7ed0a237409fe51f589e8b3e5",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure-panel.jsonl.gz": "7c75ba65a2c56c4887bb359743077f588df3dba818dae15c5cf5c07e3bc8dbd9",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.json": "d49e4234643d0f3ddf730d695cab27f53d4a08aa7363bea3f524409dbdf99165",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths-panel.jsonl.gz": "f57297cdbaa49f79394d67cfd35aeef5b5c4169c19a9cefba3afbff3cb8e7a6e",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.json": "3a8e33109a53eb5d01076bcab606eca507287409ff4b27806284be50fc069fe1",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-01-probe-previously-unmeasured-level-four-paths.jsonl": "0650f08ac714b29cfb593d4be155dea54274db266647af5df38f535bffcf5965",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-01-probe-previously-unmeasured-level-four-paths.json": "7c527a685db9a6516c92595af254f1fc6bce54e621845df68034ac1ac8c54494",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-02-cover-remaining-first-family-probes.jsonl": "3356769f8a9933416176b203b60422ab4bea987e7aede90e46ec3a62e340cd4d",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-02-cover-remaining-first-family-probes.json": "90d5e3a9233574807b64f29f2f908d85a52b4bbe96118c7480bf36c7d6911767",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-03-measure-uncovered-sibling-variants.jsonl": "29daad6270b08e473b3071370c840275d870de96e4b308e75dd6d30194595cfa",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-03-measure-uncovered-sibling-variants.json": "96c4c847864fe1d38424e04430a2b45914e189b64a0a8c937bd8ecd285d560dd",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-05-resume-canonical-coverage-after-cpu-pilot.jsonl": "83acb8c75925bbb6735d681551a50158218ac1eabf0d3226b08f083960841c69",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-05-resume-canonical-coverage-after-cpu-pilot.json": "8e78bc7965b048a363e81632283b60f2aa6dd5dcb012bd26120c802ba02b75f4",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-07-extend-coverage-at-the-frozen-cursor.jsonl": "7329df46520dc9244e48f8f558925d9c12be2f45d306534f244eef2f63b3af23",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-07-extend-coverage-at-the-frozen-cursor.json": "e4d66bb5e9ef1144aecd740ce669840421382537d8e43d96ecf130325f497ea4",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-08-measure-remaining-unseen-variant-paths.jsonl": "5d6c716ad2bdffe623ff870f5b0e45f15c0ff653a43a546741d4fc8ecf40121f",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-08-measure-remaining-unseen-variant-paths.json": "21a6cb6f16fccf3632b2e9bde6ff96015cfccaeaa29ffc48c5140a9686140b8e",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-09-finish-last-unmeasured-level-four-paths.jsonl": "d8a7b96484e04c86ef289fb1ad4dbcb1be86cc141db8f6e680714e6e598cafbd",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-09-finish-last-unmeasured-level-four-paths.json": "aeda9ca2ae8150b63d5f3c4457b721345a83ba3b0765b8cf844b104e6808443e",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-10-measure-first-fitted-family-probes.jsonl": "a4cd10a48b08a3c8b3c661485ec3eabed3049fa832f73f5a1e42380f7ee871d6",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-10-measure-first-fitted-family-probes.json": "52470c0f63ab0f74fd23dc2c0cb1d74ed441e57d2f084ffbc30bb3ba9381ea67",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-11-measure-more-previously-fitted-families.jsonl": "79ce040a105f5b66a8e8092c52055cc5247e2ae2b1d5a4b2d6882fd0c16c3d2f",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-11-measure-more-previously-fitted-families.json": "11615ba333bbdbae30d4e11c7c6ff3b1396e5193c5e25ae3a3d2074d44d7e7c4",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-12-add-separate-probes-for-fitted-families.jsonl": "ed10022018b4bed45ee97066f6742ec48c548b5e50df1c6b44078819e2ea5c40",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-12-add-separate-probes-for-fitted-families.json": "e726ebad98e2d5bff390686f69888786a644506d2f3eda35262cabfeb8c57e27",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-13-continue-first-probe-for-each-catalog-family.jsonl": "ce567d8e11a4b1af569b74eade873e1ac2c600e1319bc3e1ad918cc4f18791d6",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-13-continue-first-probe-for-each-catalog-family.json": "62133b67530f4365e2e00efb83b3c05b0c08c22cd4f0129c0ce8a79efc8b32fc",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-14-cover-further-fitted-family-gaps.jsonl": "c112cfdffbfa7eab41155fb6a568ca745812e2893b0d0782e2e12ab41417adfb",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-14-cover-further-fitted-family-gaps.json": "812e5b84e3ffd4d3019e6823d8af3652f04f3edb1abc5ecbb860c9339882fb83",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-15-near-complete-first-probes-for-fitted-families.jsonl": "1a59d495ce0d4f1d42d364173b129b5efc277bbf25f861b9a050c03027a2c8b2",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-15-near-complete-first-probes-for-fitted-families.json": "73c6c66fd7c1e8f2184611c9ce23cd6839ffc8cba00225c190901c258728242a",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-16-finish-first-model-probe-in-each-catalog-family.jsonl": "87639633b1df0eea8e23a646a46cc07a527f536e9a16ecf040789b799193d1ed",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-16-finish-first-model-probe-in-each-catalog-family.json": "eccedcd4e30748cf012f00d800c4f9982e8f8645819a92c6a284b3903e0f438e",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-17-measure-final-forty-seven-catalog-families.jsonl": "3bb90cbe70d25c795092e10aa3ff9f3b2b4d26f8d6270f664dd0a3753f2a71ce",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-17-measure-final-forty-seven-catalog-families.json": "48547fffc20ae264ce86051a824792b50018861bbf5a81248063ee3ca2b4855c",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-23-measure-more-fitted-level-four-paths.jsonl": "53eea7c9bc0533448c661ef87726c78a5922a254ed4f9e6cd50f886e1fa63f58",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-23-measure-more-fitted-level-four-paths.json": "47af9c0a9ba57b519692ae5fef1bd4503ee729910c4eb4bd43884ce1b8751f8a",
+    ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-24-finish-supplemental-fitted-path-probes.jsonl": "33d4163e68447edaa88a62e55b4c926bc62fc6b9140468c76cc5955b73a6d754",
+    "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-24-finish-supplemental-fitted-path-probes.json": "1767bcfaad996c4155d90f01e3ecbb169902127cab52a17859a828184baeb483",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-01-start-direct-measurement-for-fitting-only-classes.jsonl": "4738b8c940833ba623f529e20f93c29a4d2d5f7ca75449736845c06e53e32e79",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-01-start-direct-measurement-for-fitting-only-classes.json": "ab7148a71943b7143775035be73abb0a8269b92986243688933e091df963fd8f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-03-expand-direct-evidence-in-more-product-families.jsonl": "a4e60888c29ffef51b1ef5f32c2890cbb7f4d7fe2d3cada3b3754b36047a373c",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-03-expand-direct-evidence-in-more-product-families.json": "9cac156d23b41fdeb241f1295b1e1528e593c2727e87da6496d461d252a28c2f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-04-continue-new-paths-across-distinct-families.jsonl": "321f568ff9a5caf45268e815d5dc0c59dd232523d2953dec408b3b946807ba19",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-04-continue-new-paths-across-distinct-families.json": "ceb070de8c4f9b4d54062d279b1fa560311e573df4f17d5805573fa9b0cf8b38",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-05-add-direct-probes-to-the-next-catalog-families.jsonl": "9cf276dacb71b0da45eb3ab668cd1df23ad2b60a1da45a47b9a6237e4559c53f",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-05-add-direct-probes-to-the-next-catalog-families.json": "6cb7dea508aff058258b52962250599c6229d07e7c87f348f0ad8936bc1b1803",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-08-resume-coverage-after-file-backed-cpu-check.jsonl": "55360012667e6e6f8130759076b8aa5cf2a92b9fb7d1c6d7be6af9240bdd3f56",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-08-resume-coverage-after-file-backed-cpu-check.json": "3dfebfe714a7634e19ef10a6e911c78e2229e897cf6d762573e35c0560a70bb7",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-09-continue-direct-breadth-before-supplier-comparison.jsonl": "a35df259679a60bd7bb8a8c91dc29b05282480b1e59b310d51fc76a1d73e3eef",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-09-continue-direct-breadth-before-supplier-comparison.json": "c9018a103a87ddecc57d0c5af657dfceef02e8207f3a92c87f742c72c20cd745",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-18-approach-full-first-wave-coverage.jsonl": "13a72bf013e463b507513b95059dea56926b7e5f17e398f5bbbf3007a36393b1",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-18-approach-full-first-wave-coverage.json": "f47e9967c74e562693d19a201a41a7b646ac152addeb6cb94d268f51f149afc2",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-19-finish-group-first-direct-measurement-wave.jsonl": "525b6df6764dd204775b752944ba7a3c7a5a41ff2d2b654b86be23b25eab926e",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-19-finish-group-first-direct-measurement-wave.json": "ede71ba588df86eb73d446f51bc646b22a58b8429d450c9bd7d769e64db38ffe",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-20-extend-direct-evidence-to-more-sibling-paths.jsonl": "f82b454ebc7e1b547d97066f0a8f807b61e365a059cdff6f83e271f3b05959c3",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-20-extend-direct-evidence-to-more-sibling-paths.json": "d48a042c116d5b60f3b1c1aaef55a2f495debc90fead24f5a0172a6c8f25f42b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-21-measure-final-sibling-paths-within-session-budget.jsonl": "1c43e796bae2cdb8c4f539e1ae11dc3c3b1d90ec89979706885d7994260fbe24",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-01-resume-frozen-direct-catalog-coverage.jsonl": "bd67c339c2776e0aebe797f818ed7d0a8b4db21f3c7fbbdb6f49e070dc888cc7",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-01-resume-frozen-direct-catalog-coverage.json": "bfea8af944bb56e31f5896d00894da466468459d2fc81e8f6bf1b9b1f58f4fcc",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-03-continue-direct-coverage-on-qualified-cpu.jsonl": "52106af58b211a00400293b5bd7387bc2d2dc5100ccffaf2d4e6e4a2a0b05498",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-03-continue-direct-coverage-on-qualified-cpu.json": "b6172ce25660d5d53bfef89a7e8c62bad3ffb816ae2227320237c99571d6c54e",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-07-resume-broad-measurement-after-supplier-checks.jsonl": "7d622b1e468b2322eb36ba10ac6db580a5cd9caf7bb6ddb1cf4ca16197a254f5",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-07-resume-broad-measurement-after-supplier-checks.json": "076bafa5909f3e2a34f68c9676afd1b07b73f827a7461a8656957fa54528ada2",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-10-resume-direct-breadth-after-title-transfer.jsonl": "442f5c464d3baae82ba6282f63c27dc57eb620f112eca2023d26e93a7f9ee62a",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-10-resume-direct-breadth-after-title-transfer.json": "28bc91a46e9b51ec14998a4b28bb67118adc552680933b5b9c8378e627108a7f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-11-extend-direct-coverage-across-new-families.jsonl": "1eaabf16f6c04bffe34bc5bcce7c3c34c60c770931251cb67197df31447539f4",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-11-extend-direct-coverage-across-new-families.json": "7b2a2ab8e6c4b68d988d1ea43a89cd24e4272b5878f8eae16cdc7ab2cc8b3528",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-12-reach-remaining-groups-with-open-class-gaps.jsonl": "26073aa55328962c8b7ac2c440261c469fec67fe84b9d7d8d415c1c841fbc849",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-12-reach-remaining-groups-with-open-class-gaps.json": "342c8f6e040378e85d68f61772101f68cf79dda17e335fcc767ae583a353aafa",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-13-extend-direct-evidence-on-unmeasured-siblings.jsonl": "2f6a6272129807428cc42a5034fa40ea805c8cbec94cfb73abb7ac1e0f22ced5",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-13-extend-direct-evidence-on-unmeasured-siblings.json": "e60468ef18880e883770459e9d3150ca866c7b88751af202d78df75d31726331",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-14-classify-next-technical-variants.jsonl": "a534c9c635b660d108159e8b27804a5358f5394e5d92cf352732a48d9555a4bc",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-14-classify-next-technical-variants.json": "00c812317992f96f9eafbc1d798ae4f42d19c0722b71aae85aa1c7d8d4cd9195",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-15-broaden-coverage-of-fitted-variants.jsonl": "4d25e8f89d0df587d442edb33966b5739e41a43ffa9060c91b78a1db7fdc7b86",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-15-broaden-coverage-of-fitted-variants.json": "8b40e70d6b906ebd3da5bef0768634ee51b4baa6ea5665dcca11fed472e2896b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-16-extend-direct-coverage-and-review-drive-variants.jsonl": "ce327f7871e0369ff6ae7147286f62753055727948db4f4ee5d3c26d9877a27b",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-16-extend-direct-coverage-and-review-drive-variants.json": "75d20f7284bc8e0c67462ba74f818260860da8300ad82000bbc4e9a9689f0d8f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-18-continue-direct-after-inch-variant-comparison.jsonl": "f73ee9b446ee0173aa9587296fea3e740b43005ee3c322d79edc4d0bc8989873",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-18-continue-direct-after-inch-variant-comparison.json": "9bf0e65936a8b0488f1336f69161b3e401f593180213bd4a4372b6ae3380625f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-19-measure-further-class-variants-on-reference.jsonl": "13d128e9555d643e417a968ac01e0a769388cc1f9a79c5d022143362811e0d5b",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-19-measure-further-class-variants-on-reference.json": "f49945456d483021f2970fcdfea34f330a224eadf7a633e582ae6dcb1bc7df32",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-20-test-more-fitted-leaves-before-final-window.jsonl": "be33d1e0887aa69bcff857ea7bf9bcc27adde04811267337fe6d1946b274605b",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-20-test-more-fitted-leaves-before-final-window.json": "8153a54cbb8bfa5d17bbdde232c7c6e20808bfdcfa2e91d49a49f391de1ab04c",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-21-fill-next-direct-class-gaps.jsonl": "5e38386cf0016a14554e85d60a280b23f6d6d6d37b68739019df52cdf915186d",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-21-fill-next-direct-class-gaps.json": "ed21c883e36f6fb175b8c2cd4174ff2f8ddcae02a2a1619ab9add2851d9bfcb3",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-22-continue-through-last-full-interval.jsonl": "c35d325b7a47c56a40ec52ed4a9545d176bfef10dfa8b6d5ec47c396aa5fab13",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-22-continue-through-last-full-interval.json": "0d5b05a278591b11e1e9745f9dc9ddda9f2aa97970dcdc69a499dfe3913eab53",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.jsonl": "0fb51326366abd71687a7591bcabefc313a70df675dddd94215df21689acbfc2",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.json": "ab0ebcb7b99627e7bb3df8a8173b2a20381c627e3d24dc11adec659ab5e90f64",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.jsonl": "b8d5877f750b1cdace8770d1965851777a7f5082b2f4a76411096a360a94ff8f",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json": "e4ab2303eada3bacea7bc32108e25f8d1e534f6311c7200dd80d8440726ca0f3"
+  },
+  "implementations": {
+    "tools/hill_catalog_model_sweep.py": "2839b29a1f44c7454662a05b1747c7bd1e84e905fc37856aa6df7b87a3b82a31",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "deliverables/agenttrained/runtime/assortment_fields.py": "a089a3505c3f0e1f0a31e16b63c0447c3045a85006edf909298a8ce36456845e",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "3e7ea6ce24aeb2bcee401950ab6ee7b0813eddb91f8bbf87302a021e76fb0499",
+    "tools/hill_catalog_connection_order.py": "1714619c05fccb9dd8475e9f525f761181a4b6e4fd69df08dcb810b5613798f6",
+    "tools/hill_catalog_inch_variant.py": "cb73deb87763bc2b67cf404aee22d208781b1dcc31dd5757e3e9452bdac39aea",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/supplied_fields.py": "9a7566806e6cf57e316ef5f8c72fbe741779075d4b2d89213bdef61d567edee6"
+  },
+  "cpu_threads": 4,
+  "development_families": [
+    "18438/19278/19361",
+    "18438/19278/19366"
+  ],
+  "cohorts": {
+    "fitted_family_transfer": [
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.jsonl",
+          "sha256": "104e50f83b63aeb5b1c2b1a62b88824999168c5ee477ef5e0acc3af1ad403f06",
+          "records": 114,
+          "fitted_leaf": false,
+          "scope": "Previous supplemental scope · 114 paths"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families-panel.jsonl.gz",
+          "records": 114,
+          "sha256": "ec07f55e90748c4113d5a4f1858bded2e1d34f5818c7ffa1529237f6e45901f4",
+          "payload_sha256": "52e93f2a292bb3a4c5c66085780eaa39b57e2e290527dca1828fc0c9640911ed"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-42-measure-remaining-catalog-conformance-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.jsonl",
+          "sha256": "87926bef6073bbca4c5cfa02d7090cc929c02fb2f78653c45e5c0744d14a8490",
+          "records": 103,
+          "fitted_leaf": false,
+          "scope": "Previous supplemental scope · 103 paths"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure-panel.jsonl.gz",
+          "records": 103,
+          "sha256": "7c75ba65a2c56c4887bb359743077f588df3dba818dae15c5cf5c07e3bc8dbd9",
+          "payload_sha256": "509d25db53ab00f911b9bb274c713727356d7290244ea844c375dd9a2709bce7"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-48-measure-conformance-families-with-distractor-exposure.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.jsonl",
+          "sha256": "11a6927298f58f18b7f9177781a11fb56048f2ffa344bb8a344e8bda5ce3d134",
+          "records": 89,
+          "fitted_leaf": false,
+          "scope": "Previous supplemental scope · 89 paths"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths-panel.jsonl.gz",
+          "records": 89,
+          "sha256": "f57297cdbaa49f79394d67cfd35aeef5b5c4169c19a9cefba3afbff3cb8e7a6e",
+          "payload_sha256": "67a5dfe25a066091b9c441812184d60079b37233d363ea23fa6fcfa4cbe930e0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-49-finish-unfitted-conformance-variant-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-01-probe-previously-unmeasured-level-four-paths.jsonl",
+          "sha256": "0650f08ac714b29cfb593d4be155dea54274db266647af5df38f535bffcf5965",
+          "records": 236,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 1–236"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-01-probe-previously-unmeasured-level-four-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-02-cover-remaining-first-family-probes.jsonl",
+          "sha256": "3356769f8a9933416176b203b60422ab4bea987e7aede90e46ec3a62e340cd4d",
+          "records": 215,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 237–451"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-02-cover-remaining-first-family-probes.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-03-measure-uncovered-sibling-variants.jsonl",
+          "sha256": "29daad6270b08e473b3071370c840275d870de96e4b308e75dd6d30194595cfa",
+          "records": 130,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 452–581"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-03-measure-uncovered-sibling-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-05-resume-canonical-coverage-after-cpu-pilot.jsonl",
+          "sha256": "83acb8c75925bbb6735d681551a50158218ac1eabf0d3226b08f083960841c69",
+          "records": 137,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 582–718"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-05-resume-canonical-coverage-after-cpu-pilot.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-07-extend-coverage-at-the-frozen-cursor.jsonl",
+          "sha256": "7329df46520dc9244e48f8f558925d9c12be2f45d306534f244eef2f63b3af23",
+          "records": 185,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 719–903"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-07-extend-coverage-at-the-frozen-cursor.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-08-measure-remaining-unseen-variant-paths.jsonl",
+          "sha256": "5d6c716ad2bdffe623ff870f5b0e45f15c0ff653a43a546741d4fc8ecf40121f",
+          "records": 154,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 904–1,057"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-08-measure-remaining-unseen-variant-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-09-finish-last-unmeasured-level-four-paths.jsonl",
+          "sha256": "d8a7b96484e04c86ef289fb1ad4dbcb1be86cc141db8f6e680714e6e598cafbd",
+          "records": 132,
+          "fitted_leaf": false,
+          "scope": "Previously unmeasured leaf 1,058–1,189"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/remaining-1189-level-four-paths.jsonl.gz",
+          "records": 1189,
+          "sha256": "37bd009945c4cb718a0c0a5b6039019aa67ac20c6fc6da3eaea568474a7bbab9",
+          "payload_sha256": "f1da1410fb73f8886347edc93ae51a884df10815ae1af60ff19b699ad9880432"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-09-finish-last-unmeasured-level-four-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-10-measure-first-fitted-family-probes.jsonl",
+          "sha256": "a4cd10a48b08a3c8b3c661485ec3eabed3049fa832f73f5a1e42380f7ee871d6",
+          "records": 201,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 1–201"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-10-measure-first-fitted-family-probes.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-11-measure-more-previously-fitted-families.jsonl",
+          "sha256": "79ce040a105f5b66a8e8092c52055cc5247e2ae2b1d5a4b2d6882fd0c16c3d2f",
+          "records": 210,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 202–411"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-11-measure-more-previously-fitted-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-12-add-separate-probes-for-fitted-families.jsonl",
+          "sha256": "ed10022018b4bed45ee97066f6742ec48c548b5e50df1c6b44078819e2ea5c40",
+          "records": 184,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 412–595"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-12-add-separate-probes-for-fitted-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-13-continue-first-probe-for-each-catalog-family.jsonl",
+          "sha256": "ce567d8e11a4b1af569b74eade873e1ac2c600e1319bc3e1ad918cc4f18791d6",
+          "records": 203,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 596–798"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-13-continue-first-probe-for-each-catalog-family.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-14-cover-further-fitted-family-gaps.jsonl",
+          "sha256": "c112cfdffbfa7eab41155fb6a568ca745812e2893b0d0782e2e12ab41417adfb",
+          "records": 183,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 799–981"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-14-cover-further-fitted-family-gaps.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-15-near-complete-first-probes-for-fitted-families.jsonl",
+          "sha256": "1a59d495ce0d4f1d42d364173b129b5efc277bbf25f861b9a050c03027a2c8b2",
+          "records": 197,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 982–1,178"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-15-near-complete-first-probes-for-fitted-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-16-finish-first-model-probe-in-each-catalog-family.jsonl",
+          "sha256": "87639633b1df0eea8e23a646a46cc07a527f536e9a16ecf040789b799193d1ed",
+          "records": 11,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 1,179–1,189"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-16-finish-first-model-probe-in-each-catalog-family.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-17-measure-final-forty-seven-catalog-families.jsonl",
+          "sha256": "3bb90cbe70d25c795092e10aa3ff9f3b2b4d26f8d6270f664dd0a3753f2a71ce",
+          "records": 47,
+          "fitted_leaf": true,
+          "scope": "First model probe in fitted family 1,190–1,236"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/previously-unmeasured-fitted-families.jsonl.gz",
+          "records": 1236,
+          "sha256": "aef06c8a960ef6a4662bf356706c55703af16bb5861af8c81f21f572664aa941",
+          "payload_sha256": "1a470ebc61ca5f6c19750679a65262bb2ccf65f81ff5ba3669ac3343861745f0"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-17-measure-final-forty-seven-catalog-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-23-measure-more-fitted-level-four-paths.jsonl",
+          "sha256": "53eea7c9bc0533448c661ef87726c78a5922a254ed4f9e6cd50f886e1fa63f58",
+          "records": 202,
+          "fitted_leaf": true,
+          "scope": "Additional positively fitted path 1–202"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/additional-fitted-path-probes.jsonl.gz",
+          "records": 240,
+          "sha256": "fb8c97609ba142eaaa0c6c2ba97bc30a6b920eb0380640ffe6a510e79ffe13cd",
+          "payload_sha256": "e2754036f2be8c711613e32bbd7a74ff48698348f689b669a4ae80708601d74c"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-23-measure-more-fitted-level-four-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/teacher-catalog-completion-4h-20261126-24-finish-supplemental-fitted-path-probes.jsonl",
+          "sha256": "33d4163e68447edaa88a62e55b4c926bc62fc6b9140468c76cc5955b73a6d754",
+          "records": 38,
+          "fitted_leaf": true,
+          "scope": "Additional positively fitted path 203–240"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-completion-4h-20261126/additional-fitted-path-probes.jsonl.gz",
+          "records": 240,
+          "sha256": "fb8c97609ba142eaaa0c6c2ba97bc30a6b920eb0380640ffe6a510e79ffe13cd",
+          "payload_sha256": "e2754036f2be8c711613e32bbd7a74ff48698348f689b669a4ae80708601d74c"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-completion-4h-20261126-24-finish-supplemental-fitted-path-probes.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-01-start-direct-measurement-for-fitting-only-classes.jsonl",
+          "sha256": "4738b8c940833ba623f529e20f93c29a4d2d5f7ca75449736845c06e53e32e79",
+          "records": 202,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1–202"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-01-start-direct-measurement-for-fitting-only-classes.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-03-expand-direct-evidence-in-more-product-families.jsonl",
+          "sha256": "a4e60888c29ffef51b1ef5f32c2890cbb7f4d7fe2d3cada3b3754b36047a373c",
+          "records": 136,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 203–338"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-03-expand-direct-evidence-in-more-product-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-04-continue-new-paths-across-distinct-families.jsonl",
+          "sha256": "321f568ff9a5caf45268e815d5dc0c59dd232523d2953dec408b3b946807ba19",
+          "records": 107,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 339–445"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-04-continue-new-paths-across-distinct-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-05-add-direct-probes-to-the-next-catalog-families.jsonl",
+          "sha256": "9cf276dacb71b0da45eb3ab668cd1df23ad2b60a1da45a47b9a6237e4559c53f",
+          "records": 145,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 446–590"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-05-add-direct-probes-to-the-next-catalog-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-08-resume-coverage-after-file-backed-cpu-check.jsonl",
+          "sha256": "55360012667e6e6f8130759076b8aa5cf2a92b9fb7d1c6d7be6af9240bdd3f56",
+          "records": 146,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 591–736"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-08-resume-coverage-after-file-backed-cpu-check.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-09-continue-direct-breadth-before-supplier-comparison.jsonl",
+          "sha256": "a35df259679a60bd7bb8a8c91dc29b05282480b1e59b310d51fc76a1d73e3eef",
+          "records": 128,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 737–864"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-09-continue-direct-breadth-before-supplier-comparison.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-18-approach-full-first-wave-coverage.jsonl",
+          "sha256": "13a72bf013e463b507513b95059dea56926b7e5f17e398f5bbbf3007a36393b1",
+          "records": 131,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 865–995"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-18-approach-full-first-wave-coverage.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-19-finish-group-first-direct-measurement-wave.jsonl",
+          "sha256": "525b6df6764dd204775b752944ba7a3c7a5a41ff2d2b654b86be23b25eab926e",
+          "records": 72,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 996–1,067"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-19-finish-group-first-direct-measurement-wave.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-20-extend-direct-evidence-to-more-sibling-paths.jsonl",
+          "sha256": "f82b454ebc7e1b547d97066f0a8f807b61e365a059cdff6f83e271f3b05959c3",
+          "records": 98,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,068–1,165"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-20-extend-direct-evidence-to-more-sibling-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/teacher-direct-catalog-3h-20261126-21-measure-final-sibling-paths-within-session-budget.jsonl",
+          "sha256": "1c43e796bae2cdb8c4f539e1ae11dc3c3b1d90ec89979706885d7994260fbe24",
+          "records": 43,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,166–1,208"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261126-21-measure-final-sibling-paths-within-session-budget.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-01-resume-frozen-direct-catalog-coverage.jsonl",
+          "sha256": "bd67c339c2776e0aebe797f818ed7d0a8b4db21f3c7fbbdb6f49e070dc888cc7",
+          "records": 158,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,209–1,366"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-01-resume-frozen-direct-catalog-coverage.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-03-continue-direct-coverage-on-qualified-cpu.jsonl",
+          "sha256": "52106af58b211a00400293b5bd7387bc2d2dc5100ccffaf2d4e6e4a2a0b05498",
+          "records": 110,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,367–1,476"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-03-continue-direct-coverage-on-qualified-cpu.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-07-resume-broad-measurement-after-supplier-checks.jsonl",
+          "sha256": "7d622b1e468b2322eb36ba10ac6db580a5cd9caf7bb6ddb1cf4ca16197a254f5",
+          "records": 147,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,477–1,623"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-07-resume-broad-measurement-after-supplier-checks.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-10-resume-direct-breadth-after-title-transfer.jsonl",
+          "sha256": "442f5c464d3baae82ba6282f63c27dc57eb620f112eca2023d26e93a7f9ee62a",
+          "records": 122,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,624–1,745"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-10-resume-direct-breadth-after-title-transfer.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-11-extend-direct-coverage-across-new-families.jsonl",
+          "sha256": "1eaabf16f6c04bffe34bc5bcce7c3c34c60c770931251cb67197df31447539f4",
+          "records": 133,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,746–1,878"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-11-extend-direct-coverage-across-new-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-12-reach-remaining-groups-with-open-class-gaps.jsonl",
+          "sha256": "26073aa55328962c8b7ac2c440261c469fec67fe84b9d7d8d415c1c841fbc849",
+          "records": 92,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,879–1,970"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-12-reach-remaining-groups-with-open-class-gaps.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-13-extend-direct-evidence-on-unmeasured-siblings.jsonl",
+          "sha256": "2f6a6272129807428cc42a5034fa40ea805c8cbec94cfb73abb7ac1e0f22ced5",
+          "records": 124,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 1,971–2,094"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-13-extend-direct-evidence-on-unmeasured-siblings.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-14-classify-next-technical-variants.jsonl",
+          "sha256": "a534c9c635b660d108159e8b27804a5358f5394e5d92cf352732a48d9555a4bc",
+          "records": 99,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,095–2,193"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-14-classify-next-technical-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-15-broaden-coverage-of-fitted-variants.jsonl",
+          "sha256": "4d25e8f89d0df587d442edb33966b5739e41a43ffa9060c91b78a1db7fdc7b86",
+          "records": 117,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,194–2,310"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-15-broaden-coverage-of-fitted-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-16-extend-direct-coverage-and-review-drive-variants.jsonl",
+          "sha256": "ce327f7871e0369ff6ae7147286f62753055727948db4f4ee5d3c26d9877a27b",
+          "records": 161,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,311–2,471"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-16-extend-direct-coverage-and-review-drive-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-18-continue-direct-after-inch-variant-comparison.jsonl",
+          "sha256": "f73ee9b446ee0173aa9587296fea3e740b43005ee3c322d79edc4d0bc8989873",
+          "records": 149,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,472–2,620"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-18-continue-direct-after-inch-variant-comparison.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-19-measure-further-class-variants-on-reference.jsonl",
+          "sha256": "13d128e9555d643e417a968ac01e0a769388cc1f9a79c5d022143362811e0d5b",
+          "records": 76,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,621–2,696"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-19-measure-further-class-variants-on-reference.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-20-test-more-fitted-leaves-before-final-window.jsonl",
+          "sha256": "be33d1e0887aa69bcff857ea7bf9bcc27adde04811267337fe6d1946b274605b",
+          "records": 102,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,697–2,798"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-20-test-more-fitted-leaves-before-final-window.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-21-fill-next-direct-class-gaps.jsonl",
+          "sha256": "5e38386cf0016a14554e85d60a280b23f6d6d6d37b68739019df52cdf915186d",
+          "records": 115,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,799–2,913"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-21-fill-next-direct-class-gaps.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-22-continue-through-last-full-interval.jsonl",
+          "sha256": "c35d325b7a47c56a40ec52ed4a9545d176bfef10dfa8b6d5ec47c396aa5fab13",
+          "records": 113,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 2,914–3,026"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-22-continue-through-last-full-interval.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-4h-20261127/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.jsonl",
+          "sha256": "0fb51326366abd71687a7591bcabefc313a70df675dddd94215df21689acbfc2",
+          "records": 23,
+          "fitted_leaf": true,
+          "scope": "Previously fitting-only level-four paths 3,027–3,049"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.jsonl",
+          "sha256": "b8d5877f750b1cdace8770d1965851777a7f5082b2f4a76411096a360a94ff8f"
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json"
+      }
+    ],
+    "protected_group_disjoint": [
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.jsonl",
+          "sha256": "5fb1c0c13e6911517c2d7feb4b7cb208c4c7f4b9ab8d009bab67d8e65710efde",
+          "scope": "Catalog sweep 8,883–9,184 · typed German choices · CPU",
+          "records": 302
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-03-advance-four-thread-catalog-sweep.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.jsonl",
+          "sha256": "fb35f0cdfde20e4029364034d2ca58ad22fa1a1f8e6a015361fd2d28ce079f0d",
+          "scope": "Catalog sweep 9,185–9,518 · typed German choices · CPU",
+          "records": 334
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-10-continue-frozen-breadth-after-supplier-check.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.jsonl",
+          "sha256": "b83ed7a185ec7771b00658b4f741708c2a754f21cab1823129a763eaa8414dab",
+          "scope": "Catalog sweep 9,519–9,848 · typed German choices · CPU",
+          "records": 330
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-11-measure-next-uncovered-level-four-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.jsonl",
+          "sha256": "2655e6499d70f1528a1fd5d297926002916dde43ce4413cf6a9ef075481ffcc9",
+          "scope": "Catalog sweep 9,849–10,175 · typed German choices · CPU",
+          "records": 327
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-12-extend-catalog-evidence-on-next-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.jsonl",
+          "sha256": "3745971716360086de3820735b9b722d1d698b9d84a1deafa432caff77dcf4ff",
+          "scope": "Catalog sweep 10,176–10,504 · typed German choices · CPU",
+          "records": 329
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-13-measure-additional-specific-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.jsonl",
+          "sha256": "d2fa0b0ee6caa7881d4ae8f7e88b5880cd22790d06791635ea9b9918f9db76d7",
+          "scope": "Catalog sweep 10,505–10,828 · typed German choices · CPU",
+          "records": 324
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-14-extend-measurement-to-additional-catalog-branches.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.jsonl",
+          "sha256": "75f0fb868a1121ab07965251463f69bde82fdc4c164df43d42eea8094978328d",
+          "scope": "Catalog sweep 10,829–11,169 · typed German choices · CPU",
+          "records": 341
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.jsonl",
+          "sha256": "8ff9cc13e21f911a24b7ee17022b87ca97482b4ae917bcd51b2d382601145cc6",
+          "scope": "Catalog sweep 11,170–11,503 · typed German choices · CPU",
+          "records": 334
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-17-measure-more-current-leaf-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.jsonl",
+          "sha256": "3c27c9aff49f89d910bb0468b35f2e723820ce98bd2abba90f515554d89d5f3a",
+          "scope": "Catalog sweep 11,504–11,832 · typed German choices · CPU",
+          "records": 329
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.jsonl",
+          "sha256": "83862af5e0577bdbc142f6fd4a09e606d446cc7dceb9809f075abf56f0e946eb",
+          "scope": "Catalog sweep 11,833–12,151 · typed German choices · CPU",
+          "records": 319
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-19-check-next-exact-full-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.jsonl",
+          "sha256": "379b3b05abd6df4ab32cb8551a5eb1ecef6c90742fddea8484cbccf88a72a70d",
+          "scope": "Catalog sweep 12,152–12,488 · typed German choices · CPU",
+          "records": 337
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-21-advance-remaining-protected-leaf-coverage.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.jsonl",
+          "sha256": "2987da29cf9444d3e6c119b5248a221d43808e1a7fdc3543813c1d4f1f5352ec",
+          "scope": "Catalog sweep 12,489–12,822 · typed German choices · CPU",
+          "records": 334
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-22-extend-protected-measurement-beyond-12488.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.jsonl",
+          "sha256": "ea61b8288ab58b250c19c2d9692ecce9bd31e63f8a30729c677bb14a951d5de7",
+          "scope": "Catalog sweep 12,823–13,149 · typed German choices · CPU",
+          "records": 327
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-23-measure-narrower-catalog-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.jsonl",
+          "sha256": "785f782173f63fb88047ec5e2a1897584d19fda59d279a33c7190ee4ba30efd5",
+          "scope": "Catalog sweep 13,150–13,473 · typed German choices · CPU",
+          "records": 324
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-24-advance-within-remaining-catalog-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.jsonl",
+          "sha256": "a17607624bce2c91915c8ce2b1452e6e3b20ef48dae54a9043c9e45a417152c7",
+          "scope": "Catalog sweep 13,474–13,802 · typed German choices · CPU",
+          "records": 329
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.jsonl",
+          "sha256": "3615006c5f968945ff2abe9861213b0fcdb41481ed5792b54a87402cbfc21aae",
+          "scope": "Catalog sweep 13,803–14,131 · typed German choices · CPU",
+          "records": 329
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-26-continue-toward-end-of-protected-exact-cases.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.jsonl",
+          "sha256": "c282bc044326ea5c4d99eb472cd1c699062375f2d92af17204609c753dbf30ba",
+          "scope": "Catalog sweep 14,132–14,457 · typed German choices · CPU",
+          "records": 326
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-27-measure-remaining-deeper-catalog-variants.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.jsonl",
+          "sha256": "788a970f1a7ef9f352d5e449a73946e66149e9c0f179e34d8c1d58c9cf32383a",
+          "scope": "Catalog sweep 14,458–14,766 · typed German choices · CPU",
+          "records": 309
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-28-add-final-catalog-variant-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.jsonl",
+          "sha256": "ced8ec7941675d0e08b48f812885c0f430b05f1ddfd08e1674f037dbb289acbf",
+          "scope": "Catalog sweep 14,767–15,109 · typed German choices · CPU",
+          "records": 343
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-29-advance-toward-the-final-frozen-positives.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.jsonl",
+          "sha256": "6571d31774ba3159bab12a82d9438f38e726fc12cbcc9e1ffce1780228c7638c",
+          "scope": "Catalog sweep 15,110–15,461 · typed German choices · CPU",
+          "records": 352
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.jsonl",
+          "sha256": "081a5b7fbef121f68a8e67a5da397cfe2904c99426fbb255ebc4c95aa6232312",
+          "scope": "Catalog sweep 15,462–15,794 · typed German choices · CPU",
+          "records": 333
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-31-score-the-remaining-frozen-exact-catalog-paths.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.jsonl",
+          "sha256": "7364720b941682e792f9499e530284e77d114647071e684278f7557f17315bdf",
+          "scope": "Catalog sweep 15,795–16,033 · typed German choices · CPU",
+          "records": 239
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-32-complete-final-positives-and-start-control-tail.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.jsonl",
+          "sha256": "e6c6e7bfc173eb73f0fe58ea16d70ae25c89cf4069989c426f4fe17c9189a885",
+          "scope": "Catalog sweep 16,034–16,312 · typed German choices · CPU",
+          "records": 279
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-33-check-remaining-ambiguity-controls.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.jsonl",
+          "sha256": "e3b88dde46b8e8bd86a7639409fc2d1b00844da16624e5893a7fcbfd1e005bbe",
+          "scope": "Catalog sweep 16,313–16,535 · typed German choices · CPU",
+          "records": 223
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.json"
+      },
+      {
+        "trace": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.jsonl",
+          "sha256": "c13acbd0920ba2fc3edadc598732144e01baa732855ce1220ffebef6ec2214b4",
+          "scope": "Catalog sweep 16,536–16,678 · typed German choices · CPU",
+          "records": 143
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+          "records": 16678,
+          "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+          "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+        },
+        "reference_config": "tasks/ezbaseclassification/experiments/configs/teacher-catalog-breadth-8h-20261126-35-finish-the-frozen-catalog-plan.json"
+      }
+    ]
+  }
+}

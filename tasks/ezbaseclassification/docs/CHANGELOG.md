@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed the three-hour direct catalog session with 1,876 new fitting-exposed class measurements, 1,860 exact choices, and additional measurements across all 351 families with initial gaps. Direct model evidence now covers 24,419 of 25,933 classes, with 1,514 fitting-only classes remaining. The four refreshed publisher workbooks reproduced the same normalized catalog. The scoped connection-order replay corrected two known tee cases and preserved all 13,987 archived cases outside those development families.
+
 - Completed the four-hour direct catalog session with 1,841 new fitting-exposed class measurements and 1,821 exact results. Exercised additional classes in all 728 families with initial gaps. Direct model evidence now covers 22,543 of 25,933 verified classes, with the remaining 3,390 saved in the frozen plan. The supplier title trial introduced two incompatible paths on its harder transfer panel. A separate nominal-inch refinement recovered two impact socket set variants in a scoped comparison.
 
 - Extended direct model coverage by 1,208 previously fitting-only paths, with 1,194 exact choices. Added direct evidence in every one of the 1,067 families with remaining gaps at the start and saved the next index for the remaining 5,231 paths. Context 912 increased exact matches from 16 to 20 on 23 reviewed supplier records, with three regressions in the Bär export. Section and group corroboration increased the separate synthetic confirmation from 50 to 64 exact, with all 24 ambiguity reviews preserved.

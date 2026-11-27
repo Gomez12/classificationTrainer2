@@ -1,0 +1,988 @@
+{
+  "session": "teacher-direct-catalog-3h-20261127",
+  "task": "ezbaseclassification",
+  "task_version": "1.2.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "specification_commit": "7232d76877880b7702612341b6920c61f38e6354",
+  "starting_commit": "bcbd1eefaf613599ca159a26601acedcc7ca0267",
+  "source_profile_origin": "tasks/product-classification/experiments/sessions/teacher-eight-hour-20261123-start.json",
+  "source_profile_origin_sha256": "2169722574203711b88d2bf50687fa6174510c2dc8b10a77630d4394454901f0",
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 281768
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 756199076
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 372001
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 249978317
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl"
+      ],
+      "normalized_bytes": 289904265
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 68204583
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "en"
+      ],
+      "normalized_bytes": 25282885
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "fr"
+      ],
+      "normalized_bytes": 414786654
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 115978134
+    }
+  },
+  "additional_input_profiles": {
+    "Test-data/Schuil - webshopxml3.0 no class.xml": {
+      "sha256": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591",
+      "bytes": 124045,
+      "articles": 20,
+      "groups": 10,
+      "format": "WebshopXML 3.0",
+      "declared_language": "nl-NL",
+      "detected_languages": {
+        "und": 20
+      },
+      "identified": 20,
+      "failures": {},
+      "scope": "New supplier test file, reserved for inference diagnostics and independent label review."
+    }
+  },
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+    "Test-data/Schuil - webshopxml3.0 no class.xml": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591"
+  },
+  "changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "source_articles": 3129680,
+  "synthetic_target": 312968,
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-23T07:28:43.147354+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "catalog_refresh": {
+    "version": "ezbase-574510655b86489b2bfb",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "432025ce97fcf438f0c3065c301c86c86f0e2c6b7e9abaebe8b903226351e4aa",
+        "bytes": 1098179,
+        "rows": 25933
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "5ede2d3aee864ec34188d6ed733231caef05281c2d3d116d5f0abd3dc7a6f62e",
+        "bytes": 1102514,
+        "rows": 25933
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "5b4b6cc75e9f634b5dcf79912d466af72c5148082d4cd3388e47bac6179789ed",
+        "bytes": 1105037,
+        "rows": 25933
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "0d02af34c03c2d8c418f21a7ee8a219fcd3c600279205fb948714707c694e935",
+        "bytes": 1126278,
+        "rows": 25933
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4687,
+        "4": 25933
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31238,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31238,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31238,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31238,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-27T20:15:45.121809+00:00",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "snapshot": "ezbase-574510655b86489b2bfb.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks.",
+    "comparison": {
+      "retained_experimental_version": "ezbase-2c326a7942e50dfe69df",
+      "added_paths": [
+        "20876/21377/21401/400525"
+      ],
+      "removed_paths": [
+        "20876/21377/21420/21421",
+        "20876/21377/400524",
+        "20876/21377/400524/400525"
+      ],
+      "changed_descriptions": [],
+      "protected_affected_families": [
+        "20876/21377/21401",
+        "20876/21377/400524"
+      ],
+      "affected_training_families": [
+        "20876/21377/21420"
+      ],
+      "affected_families": [
+        "20876/21377/21401",
+        "20876/21377/21420",
+        "20876/21377/400524"
+      ],
+      "refresh_manifest": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127-preparation/catalog/ezbase-574510655b86489b2bfb.source.json",
+      "refresh_manifest_sha256": "bfc00b31528eedccb32f76c92eef86d3aeb110511895137afe442551e0c54aa7",
+      "comparison_scope": "The existing catalog remains pinned for reproducible experiments. Any affected training or evaluation data requires review before migration."
+    }
+  },
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "stable_at_start": null,
+  "budget_seconds": 10800,
+  "review_interval_seconds": 900,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-27T20:16:11.875497+00:00",
+  "deadline": "2026-11-27T23:16:11.875497+00:00",
+  "phase": "Session completed at a Teacher review checkpoint",
+  "status": "completed",
+  "environment": {
+    "machine": "arm64",
+    "cpu_threads": 8,
+    "ram_bytes": null,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "free_disk_bytes": 27984658432,
+    "acceleration": "Four-thread native Float32 CPU reference, with Context912 and qualified locale fallback.",
+    "network": "Four official workbooks downloaded and normalized. Their compressed catalog is byte-identical to the preceding session's selected snapshot."
+  },
+  "runs": [
+    {
+      "id": "teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths",
+      "hypothesis": "The unchanged Context912 reference can directly exercise the next distinct fitted-only catalog variants while preserving a comparable baseline.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 183 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 182,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json",
+        "sha256": "7141856f9c910f6fdabf5dd764f42048ef89ac6603080d641b0267501f0b0df7"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 865.271,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths",
+        "assessment": "Directly measured 183 previously fitting-only paths in 183 already reached catalog families, all first in this session, at 12.69 cases/minute. The reference chose 182 exact and one wrong sibling, with all targets offered and no reviews. Group-weighted exact was 99.45%. Native Float32 CPU prefill took a median 3.951 seconds and limits the throughput toward the remaining 3,207 categories.",
+        "examples": [
+          "A typed washing-machine/dryer accessory fixture named Combirand was classified as Combirand, toebehoren. Both choices were available and the grade reflects the exact issued leaf."
+        ],
+        "decision": "Move the frozen cursor to 3,232. Compare four, six and eight native CPU threads on identical cases, including the tightest recorded margins, before spending the remaining bulk runtime on the verified schedule."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput",
+      "hypothesis": "Extra native CPU threads could cover more new catalog paths with the same logits and decisions.",
+      "status": "completed",
+      "phase": "Compared CPU thread counts on 18 matched cases",
+      "hill_metrics": {
+        "median speedup with 4 threads": 1.0,
+        "median speedup with 6 threads": 0.9114399797137298,
+        "median speedup with 8 threads": 0.8340124339885566
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput.json",
+        "sha256": "65b721832af0628dcfb10f4898e4b0d31353ab8744d2e12ea6cd69a87f38825a"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 338.329,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput",
+        "assessment": "Compared 18 identical choices in 18 previously measured families at 3.19 matched cases per active minute, with zero additional paths or families. Four, six and eight threads agreed on 18 decisions and top options. The three arms took 103.86, 104.52 and 110.71 seconds of timed forwards. Median paired speedups were 1.000, 0.911 and 0.834. Four threads remains the best default, with CPU prefill limiting coverage.",
+        "examples": [
+          "The low-margin offer for catalog leaf 4141/4163/4480/4481 stayed exact at a 2.2568 separation. Six and eight threads helped some long cases but were slower at the median.",
+          "The correct path 10838/13437/13524/13526 persisted under a small Float32 margin variation. No replay changed the issued path."
+        ],
+        "decision": "Keep the four-thread reference. Before continuing the frozen slice at index 3,232, replay a narrow three-way connection order proposal against matched archives with the two development families excluded from transfer claims."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order",
+      "hypothesis": "An explicitly excluded and supplied pair that differs only in connection order, with a corroborating full hierarchy, can correct a wrong sibling issue while preserving other decisions.",
+      "status": "completed",
+      "phase": "Compared connection-order evidence on 13,999 matched archived inputs",
+      "hill_metrics": {
+        "fitted_family_transfer": 0,
+        "development": 2,
+        "protected_group_disjoint": 0
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order.json",
+        "sha256": "2fc257635445d3238e69c62499acd30ace6cc0858ccd980ead6a573188deea15"
+      },
+      "device": "cpu",
+      "run_status": "completed",
+      "elapsed_seconds": 2.979,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order",
+        "assessment": "Replayed 13,999 matched archived decisions in 2.979 seconds (about 282,000 pairs/minute without model forwards); this added zero paths and zero families. Exact improved from 10 to 12 in two development families. All 6,191 other fitted-case decisions and all 7,796 protected group-disjoint decisions were identical. The latter included 1,225 preserved ambiguity reviews. Independent positive transfer examples are the quality bottleneck.",
+        "examples": [
+          "Brass 90-degree tee now follows the supplied clamp × clamp × female thread arrangement. The input explicitly excludes the clamp × female thread × clamp sibling.",
+          "The analogous nickel-plated KIWA tee also moved to its ordered exact sibling with the full typed hierarchy and both distinct role strings."
+        ],
+        "decision": "Keep the connection-order proposal as a scoped experimental result awaiting fresh qualifying supplier or group-disjoint cases. Retain production behavior and immediately resume the frozen breadth plan at index 3,232."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage",
+      "hypothesis": "Extend direct model evidence to more previously fitting-only classes using the unchanged four-thread reference and the verified catalog.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 100 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 99,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage.json",
+        "sha256": "143aee2c9285073004063fe1d450d753fd183a6bc83ceba2a4c84f471888d432"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 870.198,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage",
+        "assessment": "Added 100 previously fitting-only paths in 100 catalog families first reached this session, at 6.89 cases/minute. The reference issued 99 exact and one wrong sibling. All targets were offered and every case received a class. Group-weighted exact was 99.00%. Median forward time rose from 3.951 to 8.165 seconds, making CPU prefill the main bottleneck.",
+        "examples": [
+          "For the brass KIWA tee, the reference selected clamp × female thread × clamp instead of the offered clamp × clamp × female thread path. It is a new class in one connection-order development family."
+        ],
+        "decision": "Save index 3,332 and continue the same four-thread Float32 reference through the next frozen set of untested sibling variants. Keep the measured connection-order proposal separate from reference metrics."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence",
+      "hypothesis": "Exercise more previously unmeasured level-four sibling variants without changing the qualified reference or test ordering.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 98 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 96,
+        "exact case reviewed": 2
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence.json",
+        "sha256": "6210d271958ead7e1150ce087f2f04d01e7dd43b01105b00e12ab767017a272f"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 872.154,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence",
+        "assessment": "Measured 98 additional paths across 98 reached families, including 68 families first reached this session. The frozen sweep has now returned to all 351 families with missing direct paths at intake. Exact was 96 of 98 with two eligible reviews, zero wrong issues, and every target offered. Group-weighted exact was 97.96% and throughput 6.74 cases/minute. CPU prefill remained the limiting cost at an 8.022-second median.",
+        "examples": [
+          "The model withheld a Klemplaat classification in the bench grinder accessory family despite an offered exact class.",
+          "The French fixture identifying a black malleable reducer tee also stayed in review with its exact class present."
+        ],
+        "decision": "Save index 3,430 and continue direct coverage for subsequent variants in the verified families. The connection-order proposal remains bounded to its two applicable catalog families."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families",
+      "hypothesis": "With every family gap revisited, extend direct evidence to further sibling paths using the frozen case order and the unchanged reference.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 107 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 106,
+        "exact case reviewed": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families.json",
+        "sha256": "409dc66272b0fed9eed3c209a4838726a085e6513cfffaed17c4021cb0aa402f"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 875.737,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families",
+        "assessment": "Added 107 direct paths across 107 previously reached families, with no newly reached families this session. Exact was 106, with no wrong issues, one eligible review and every target offered. Group-weighted exact was 99.07%. Throughput was 7.33 cases/minute with an inference median of 7.653 seconds.",
+        "examples": [
+          "The French 3/4-inch impact socket set stayed in review even with the exact inch-size variant offered. The previously scoped nominal-inch rule requires an already issued generic sibling and would leave this decision in review."
+        ],
+        "decision": "Save index 3,537 and continue testing the remaining ordered variants with the identical CPU and decision reference."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants",
+      "hypothesis": "Continue the verified plan on previously fitting-only sibling paths while preserving reference comparability.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 82 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 82
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants.json",
+        "sha256": "c49b98c9053b1b78aeec36edfaf076b82723ae33a90e31193fa82659aca2ccf6"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 879.892,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants",
+        "assessment": "Added 82 paths across 82 previously reached families, with 82 exact choices and every target offered. Group-weighted exact was 100.00%. Median CPU forward time was 8.892 seconds and throughput was 5.59 cases/minute. A concurrent system snapshot recorded 4,523–5,210 swap-ins per second with 16 KiB pages; the snapshot measures system-wide pressure.",
+        "examples": [
+          "The copper-plated steel wire cable had the smallest lead (6.8201) and matched the offered exact finish.",
+          "The 90-degree reducing three-compression KIWA brass tee held the correct exact path with a 7.2699 lead."
+        ],
+        "decision": "Save index 3,619. Preserve the validated reference and continue the frozen direct breadth order. Previous file-backed and quantized candidates did not qualify as replacements."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure",
+      "hypothesis": "Measure the next previously fitting-only variants with the same reference while retaining comparable evidence across changing system load.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 100 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 98,
+        "exact case reviewed": 1,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure.json",
+        "sha256": "c94d0de473bd963ebfcc91284f9bda8e881ae8a70988d363348eacc41f7a74c5"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 867.143,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure",
+        "assessment": "Added 100 class paths across 100 already reached families at 6.92 cases/minute. The reference issued 98 exact paths, one wrong path and one review. All expected paths were available and group-weighted exact was 98.00%. Median CPU forward cost returned to 7.828 seconds, still the throughput constraint.",
+        "examples": [
+          "Afvoerstop was offered but the model selected the generic Wastafel, toebehoren leaf.",
+          "Beschermglas for a bench grinder was held for review despite an offered exact sibling. This is the second eligible review in the same accessory family."
+        ],
+        "decision": "Save index 3,719 and continue the remaining family-balanced direct coverage with fixed menus and model policy."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families",
+      "hypothesis": "Extend direct evidence to further fitting-only paths while keeping their exact feeds and model policy frozen.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 68 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 68
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families.json",
+        "sha256": "9f0e32febd17351b5753e9211d70b19470fab9c9d224998b0fd42cf7a9910231"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 870.074,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families",
+        "assessment": "Added 68 paths across 68 previously reached families at 4.69 cases/minute. All 68 were exact and all expected choices were present. Median forward time was 8.961 seconds and CPU wall time remained the constraint. The session has added 738 distinct paths so far.",
+        "examples": [
+          "The stainless hotel-room knob lock was exact with a lead of 8.3830, the narrowest in this slice.",
+          "The French DIN 6926 fixture correctly selected the zinc-coated hex flange nut with a polyamide ring and grade 8."
+        ],
+        "decision": "Save index 3,787 and keep using the same checked CPU reference to extend the number of tested variants."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants",
+      "hypothesis": "Add direct evidence for the next exact paths in the current catalog using the same validated model and labels.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 122 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 121,
+        "exact case reviewed": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants.json",
+        "sha256": "4d8f80201838e3ebe3445ebe1af0d8f4227766b48102c51b3622f82294dd13a9"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 865.27,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants",
+        "assessment": "Added 122 class paths in 122 already reached families at 8.46 cases/minute. The reference gave 121 exact, no wrong issues and one eligible review. All targets were offered and group-weighted exact was 99.18%. Median forward time improved to 6.612 seconds. CPU wall time still limits how quickly the open catalog can be covered.",
+        "examples": [
+          "A French non-sparking 1/2-inch socket was reviewed. Two name fields differed only by the explicit inch qualifier, while the exact inch variant was offered."
+        ],
+        "decision": "Save index 3,909. Use the remaining time for additional untouched level-four paths in the existing plan with the same reference."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves",
+      "hypothesis": "Continue to fill direct model coverage gaps with the same frozen reference and distinct class cases.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 242 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 241,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves.json",
+        "sha256": "6b8b96e01a960593f8082da488b49a80ba1b1000412d1f9f98e7d48e39b98ba2"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 862.1,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves",
+        "assessment": "Added 242 direct paths across 235 previously reached families at 16.84 cases/minute. The reference chose 241 exact and one wrong on 242 eligible cases, with all targets offered. Group-weighted exact was 99.57%. Median CPU forward time was 3.341 seconds. Faster local execution increased coverage while the reference stayed fixed.",
+        "examples": [
+          "A French grille with a backdraft damper was identified as a standalone ventilation grille. The assortment fields and expected leaf described a ventilation pipe accessory."
+        ],
+        "decision": "Save index 4,151. Continue the frozen catalog plan while the CPU throughput is recovering."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput",
+      "hypothesis": "Use the current CPU throughput to cover another set of verified fitting-only class paths with the unchanged reference.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 250 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 246,
+        "wrong category issued": 1,
+        "exact case reviewed": 3
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput.json",
+        "sha256": "fdbed8338029fc59047ba9a6e2bac2fc4974aba34fa3ae43359b299d2c57dcb9"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 864.227,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput",
+        "assessment": "Added 250 distinct class paths in 199 previously reached families at 17.36 cases/minute. Exact was 246 with one wrong class and three eligible reviews. All targets were offered. Group-weighted exact was 98.74% with a median 3.202-second CPU forward.",
+        "examples": [
+          "The French plastic ventilation grille was issued under the parallel Luchtroosters family, leaving the expected Ventilatieroosters sibling unselected.",
+          "A 1/2-inch hex socket set, an A4 stainless spring anchor and a cylinder spacer ring were each placed in review despite the offered exact path."
+        ],
+        "decision": "Save index 4,401 and use the next bounded run on additional untouched class variants. The two ventilation errors show similar sibling captions and remain suitable for a later controlled quality comparison."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice",
+      "hypothesis": "Add another bounded set of direct measurements over distinct current paths under the unchanged reference.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 290 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 288,
+        "exact case reviewed": 1,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice.json",
+        "sha256": "03d2b83601745adf6428f90570a5b174ccbfa5b7d4ccd04f7830a4539141381e"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 863.396,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice",
+        "assessment": "Added 290 paths across 173 previously reached families at 20.15 cases/minute. The reference issued 288 exact paths, one wrong path and one eligible review with every target offered. Group-weighted exact was 99.13%. At 2.858 seconds median forward time, the model remained limited by CPU prefill but this was the highest measured rate.",
+        "examples": [
+          "A brass foot valve in a French fixture stayed in review with the offered exact foot valve class.",
+          "A washing-machine inlet or outlet hose was classified under the sibling for hose accessories, analogous to the combi-rim sibling error in the first run."
+        ],
+        "decision": "Save index 4,691 and run the final deadline-bounded slice with the same verified model recipe. Review the resulting artifact before publishing cumulative coverage."
+      }
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window",
+      "hypothesis": "Use the final authorized window for additional distinct fitted-only class probes with the frozen four-thread reference.",
+      "status": "completed",
+      "phase": "Verified fitted decisions across 234 additional current catalog probes",
+      "hill_metrics": {
+        "correct exact": 233,
+        "wrong category issued": 1
+      },
+      "device": "cpu",
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window.json",
+        "sha256": "6ab0a4bda21394ea7f09f228a542b5d12e382c9efb08b13bee9be31ed32f7eca"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 663.902,
+      "review": {
+        "id": "teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window",
+        "assessment": "Added 234 paths across 135 previously reached families at 21.15 cases/minute. The model gave 233 exact and one wrong decision, with all targets present and no eligible reviews. Family-weighted exact was 99.63% with a median 2.746-second native CPU forward. The session measured 1,876 distinct new paths.",
+        "examples": [
+          "The model assigned a scrubber-dryer to the cordless Reinigingsmachines branch. The supplied subsection explicitly said Elektrisch gereedschap, and the electrically powered path was offered."
+        ],
+        "decision": "Save index 4,925. End experiments at the authorized deadline and verify the complete cumulative inventory, archived reviews and catalog fingerprints."
+      }
+    }
+  ],
+  "updated_at": "2026-11-27T23:16:15.026387+00:00",
+  "direct_coverage": {
+    "start_index": 3049,
+    "next_index": 4925,
+    "plan": {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+      "records": 6439,
+      "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+      "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+    },
+    "previous": {
+      "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-4h-v1.manifest.json",
+      "sha256": "246e9f54912145f7351fae6f8ea88bafcc6fd8e2e79627d5a080e683359344ae"
+    },
+    "receipts": [
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json",
+        "sha256": "7141856f9c910f6fdabf5dd764f42048ef89ac6603080d641b0267501f0b0df7"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage.json",
+        "sha256": "143aee2c9285073004063fe1d450d753fd183a6bc83ceba2a4c84f471888d432"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence.json",
+        "sha256": "6210d271958ead7e1150ce087f2f04d01e7dd43b01105b00e12ab767017a272f"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families.json",
+        "sha256": "409dc66272b0fed9eed3c209a4838726a085e6513cfffaed17c4021cb0aa402f"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants.json",
+        "sha256": "c49b98c9053b1b78aeec36edfaf076b82723ae33a90e31193fa82659aca2ccf6"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure.json",
+        "sha256": "c94d0de473bd963ebfcc91284f9bda8e881ae8a70988d363348eacc41f7a74c5"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families.json",
+        "sha256": "9f0e32febd17351b5753e9211d70b19470fab9c9d224998b0fd42cf7a9910231"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants.json",
+        "sha256": "4d8f80201838e3ebe3445ebe1af0d8f4227766b48102c51b3622f82294dd13a9"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves.json",
+        "sha256": "6b8b96e01a960593f8082da488b49a80ba1b1000412d1f9f98e7d48e39b98ba2"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput.json",
+        "sha256": "fdbed8338029fc59047ba9a6e2bac2fc4974aba34fa3ae43359b299d2c57dcb9"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice.json",
+        "sha256": "03d2b83601745adf6428f90570a5b174ccbfa5b7d4ccd04f7830a4539141381e"
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window.json",
+        "sha256": "6ab0a4bda21394ea7f09f228a542b5d12e382c9efb08b13bee9be31ed32f7eca"
+      }
+    ],
+    "remaining_at_start": 3390
+  },
+  "finished_at": "2026-11-27T23:16:15.000960+00:00",
+  "final": {
+    "report": [
+      "All nine DirtyInput archives and the Schuil test source match their previous fingerprints. The four newly downloaded official workbooks reproduced the exact pinned normalized snapshot and all localized labels.",
+      "The session added direct model decisions for 1,876 previously fitting-only paths across 351 families. Exact was 1,860 with 98.99% family-weighted exact, 7 wrong issues, 9 eligible reviews and 0 absent shortlist targets.",
+      "Direct evidence now covers 24,419 of all 25,933 verified paths and all 4,687 catalog families. The 1,514 fitting-only paths span 111 families in 25 branches and are defined by the frozen plan's saved next index.",
+      "Explicit connection order corrected 2 known tee issues. The replay preserved all 13,987 cases outside the two development families, including 1,225 appropriate reviews. It remains an experiment awaiting fresh application evidence.",
+      "The paired comparison preserved 18 native CPU decisions at four, six and eight threads. Four threads gave the shortest total forward time and the best median timing.",
+      "One runtime sample measured system-wide 16 KiB swap-ins at roughly 4,500–5,200 pages per second while the CPU model ran.",
+      "The Context 912 Float32 model remained the reference. The session reviewed 14 runs with 176.0 active experimental minutes. All 44 task tests and five framework tests passed."
+    ],
+    "datasets": {},
+    "checkpoints": [],
+    "known_problems": [
+      "The fitting-only remainder requires direct measurement in the saved plan.",
+      "Similar technical variants and overlapping catalog captions continue to account for model errors.",
+      "Independently reviewed supplier samples are bounded and caption-supported.",
+      "CPU model inference remains the throughput constraint."
+    ],
+    "next_steps": [
+      "Resume the frozen fitting-only class plan at index 4,925 of 6,439 using the verified model recipe.",
+      "Broaden real supplier confirmation to product groups with sparse, noisy or contradictory descriptions.",
+      "Keep ambiguity and strict typed-field improvements scoped to independently confirmed evidence."
+    ],
+    "outcomes": {
+      "coverage_manifest": {
+        "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-3h-v1.manifest.json",
+        "sha256": "87f0a311f3fb01286f669243ec48a5e898b2937b34f8fdae22103d0d7cf6bc9e"
+      },
+      "coverage_summary": {
+        "measured": 1876,
+        "start_index": 3049,
+        "next_index": 4925,
+        "unique_product_families_in_session": 351,
+        "overall_outcomes": {
+          "exact": 1860,
+          "wrong": 7,
+          "review": 9,
+          "target_missing": 0
+        },
+        "group_weighted_exact": 0.9899154343598788,
+        "formats": {
+          "supplier-zip-tsv": 426,
+          "webshop-zip-xml": 1017,
+          "webshop-xml": 200,
+          "supplier-tsv": 94,
+          "supplier-xlsx": 37,
+          "legacy-xml": 102
+        },
+        "languages": {
+          "nl-NL": 847,
+          "fr": 865,
+          "en": 107,
+          "de": 57
+        },
+        "plan": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261126/remaining-fitting-only-level-four-cases-v1.jsonl.gz",
+          "records": 6439,
+          "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
+          "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
+        },
+        "remaining_direct_paths": 1514,
+        "receipts": [
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json",
+            "sha256": "7141856f9c910f6fdabf5dd764f42048ef89ac6603080d641b0267501f0b0df7"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage.json",
+            "sha256": "143aee2c9285073004063fe1d450d753fd183a6bc83ceba2a4c84f471888d432"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence.json",
+            "sha256": "6210d271958ead7e1150ce087f2f04d01e7dd43b01105b00e12ab767017a272f"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families.json",
+            "sha256": "409dc66272b0fed9eed3c209a4838726a085e6513cfffaed17c4021cb0aa402f"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants.json",
+            "sha256": "c49b98c9053b1b78aeec36edfaf076b82723ae33a90e31193fa82659aca2ccf6"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure.json",
+            "sha256": "c94d0de473bd963ebfcc91284f9bda8e881ae8a70988d363348eacc41f7a74c5"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families.json",
+            "sha256": "9f0e32febd17351b5753e9211d70b19470fab9c9d224998b0fd42cf7a9910231"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants.json",
+            "sha256": "4d8f80201838e3ebe3445ebe1af0d8f4227766b48102c51b3622f82294dd13a9"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves.json",
+            "sha256": "6b8b96e01a960593f8082da488b49a80ba1b1000412d1f9f98e7d48e39b98ba2"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput.json",
+            "sha256": "fdbed8338029fc59047ba9a6e2bac2fc4974aba34fa3ae43359b299d2c57dcb9"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice.json",
+            "sha256": "03d2b83601745adf6428f90570a5b174ccbfa5b7d4ccd04f7830a4539141381e"
+          },
+          {
+            "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window.json",
+            "sha256": "6ab0a4bda21394ea7f09f228a542b5d12e382c9efb08b13bee9be31ed32f7eca"
+          }
+        ],
+        "families_with_remaining_direct_gaps": 111,
+        "branches_with_remaining_direct_gaps": 25
+      },
+      "overall": {
+        "official leaves": 25933,
+        "structured conformance leaves": 25933,
+        "positive fitted leaves": 7915,
+        "independent model tested leaves": 16523,
+        "independent model exact leaves": 16068,
+        "supplier reference leaves": 558,
+        "supplier exact leaves": 330,
+        "diagnostic model tested leaves": 7896,
+        "diagnostic model exact leaves": 7688,
+        "distinct model tested leaves": 24419,
+        "distinct model exact leaves": 23756,
+        "leaves model tested or positively fitted": 25933
+      },
+      "quality_experiments": {
+        "teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order.json",
+          "sha256": "2fc257635445d3238e69c62499acd30ace6cc0858ccd980ead6a573188deea15"
+        }
+      },
+      "acceleration": {
+        "teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput": {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput.json",
+          "sha256": "65b721832af0628dcfb10f4898e4b0d31353ab8744d2e12ea6cd69a87f38825a"
+        }
+      },
+      "publisher_refresh": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127-preparation/catalog/ezbase-574510655b86489b2bfb.source.json",
+        "sha256": "bfc00b31528eedccb32f76c92eef86d3aeb110511895137afe442551e0c54aa7"
+      },
+      "memory_observation": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-3h-20261127/active-cpu-memory-samples.json",
+        "sha256": "9ca4116dd1ad25f616064d41c109a5443f6270d9a512a41081c2fe5e72132685"
+      },
+      "stable_release": null
+    }
+  }
+}

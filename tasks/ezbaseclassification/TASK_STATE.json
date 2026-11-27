@@ -459,7 +459,21 @@
     "experiments/runs/teacher-direct-catalog-4h-20261127-20-test-more-fitted-leaves-before-final-window.json",
     "experiments/runs/teacher-direct-catalog-4h-20261127-21-fill-next-direct-class-gaps.json",
     "experiments/runs/teacher-direct-catalog-4h-20261127-22-continue-through-last-full-interval.json",
-    "experiments/runs/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.json"
+    "experiments/runs/teacher-direct-catalog-4h-20261127-23-measure-final-classes-within-window.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-01-resume-verified-unmeasured-class-paths.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-02-measure-native-cpu-thread-throughput.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-03-compare-explicit-connection-order.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-04-continue-direct-variant-coverage.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-05-extend-direct-sibling-class-evidence.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-06-continue-remaining-variants-within-families.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-07-measure-further-unseen-leaf-variants.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-08-continue-catalog-coverage-through-memory-pressure.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-09-expand-tested-variants-across-reached-families.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-10-cover-further-current-level-four-variants.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-11-continue-model-measurement-across-remaining-leaves.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-12-extend-direct-coverage-on-recovered-cpu-throughput.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-13-test-additional-catalog-variants-before-final-slice.json",
+    "experiments/runs/teacher-direct-catalog-3h-20261127-14-measure-final-catalog-variants-within-session-window.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1136,18 +1150,18 @@
     "experiments/evaluations/teacher-catalog-breadth-8h-20261126.json",
     "experiments/evaluations/teacher-catalog-completion-4h-20261126.json",
     "experiments/evaluations/teacher-direct-catalog-3h-20261126.json",
-    "experiments/evaluations/teacher-direct-catalog-4h-20261127.json"
+    "experiments/evaluations/teacher-direct-catalog-4h-20261127.json",
+    "experiments/evaluations/teacher-direct-catalog-3h-20261127.json"
   ],
   "known_problems": [
-    "The catalog publisher remains unreachable. The result is limited to the verified cached snapshot.",
     "The fitting-only remainder requires direct measurement in the saved plan.",
     "Similar technical variants and overlapping catalog captions continue to account for model errors.",
     "Independently reviewed supplier samples are bounded and caption-supported.",
-    "Four-thread CPU inference remains the throughput constraint due to the local Metal compiler service failure."
+    "CPU model inference remains the throughput constraint."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Resume the frozen fitting-only class plan at index 3,049 of 6,439 using the same scope and verified model recipe.",
+    "Resume the frozen fitting-only class plan at index 4,925 of 6,439 using the verified model recipe.",
     "Broaden real supplier confirmation to product groups with sparse, noisy or contradictory descriptions.",
     "Keep ambiguity and strict typed-field improvements scoped to independently confirmed evidence."
   ],
@@ -1358,6 +1372,15 @@
       "report": "deliverables/CurrentState/session-teacher-direct-catalog-4h-20261127.html",
       "experimental_seconds": 13941.616999999998,
       "status": "completed"
+    },
+    {
+      "id": "teacher-direct-catalog-3h-20261127",
+      "started_at": "2026-11-27T20:16:11.875497+00:00",
+      "finished_at": "2026-11-27T23:16:15.000960+00:00",
+      "evaluation": "experiments/evaluations/teacher-direct-catalog-3h-20261127.json",
+      "report": "deliverables/CurrentState/session-teacher-direct-catalog-3h-20261127.html",
+      "experimental_seconds": 10560.672000000002,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -1378,6 +1401,7 @@
     "catalog-coverage-20261126-4h-v1.manifest.json": "9cc7d56bb64ed22a53d90537a7ef8c1b8c284d0ca65820098e5ca59a713488b3",
     "catalog-coverage-20261126-8h-v1.manifest.json": "09dfbeb6a4031094b4fc01bae1109701d1cff87d9b0d2b2b466788097e54e4ac",
     "catalog-coverage-20261126-direct-3h-v1.manifest.json": "de2065a96972f437af6b0e3cff66cb0da118786a69c3ef76bf371aab1d5d293f",
+    "catalog-coverage-20261127-direct-3h-v1.manifest.json": "87f0a311f3fb01286f669243ec48a5e898b2937b34f8fdae22103d0d7cf6bc9e",
     "catalog-coverage-20261127-direct-4h-v1.manifest.json": "246e9f54912145f7351fae6f8ea88bafcc6fd8e2e79627d5a080e683359344ae",
     "catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
     "catalogs/ezbase-2c326a7942e50dfe69df.source.json": "76ab02c281df6d66d82b8e9d295745f37297f6cac1b71547e614a656e94bc80d",
@@ -2312,8 +2336,8 @@
       }
     },
     "latest_catalog_coverage": {
-      "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-4h-v1.manifest.json",
-      "sha256": "246e9f54912145f7351fae6f8ea88bafcc6fd8e2e79627d5a080e683359344ae"
+      "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-3h-v1.manifest.json",
+      "sha256": "87f0a311f3fb01286f669243ec48a5e898b2937b34f8fdae22103d0d7cf6bc9e"
     },
     "explicit_rating_substitution_candidate": {
       "status": "retained_scoped_experiment",
@@ -2495,11 +2519,11 @@
         "sha256": "d29c6a899699decdb9778657904e06c734427f21478dd3df6c85f1cc2184e653",
         "payload_sha256": "04a6af5c262d259cf75fd8b78a788f2e896c2d25d977f95f2eac00a89148a405"
       },
-      "next_index": 3049,
-      "remaining": 3390,
+      "next_index": 4925,
+      "remaining": 1514,
       "coverage_manifest": {
-        "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-4h-v1.manifest.json",
-        "sha256": "246e9f54912145f7351fae6f8ea88bafcc6fd8e2e79627d5a080e683359344ae"
+        "path": "tasks/ezbaseclassification/references/catalog-coverage-20261127-direct-3h-v1.manifest.json",
+        "sha256": "87f0a311f3fb01286f669243ec48a5e898b2937b34f8fdae22103d0d7cf6bc9e"
       }
     },
     "section_group_assortment_candidate": {
