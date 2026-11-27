@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 from framework.methodology.state import digest, write_json
+from hill_catalog_corroborated_title import CorroboratedTitle
+from hill_catalog_inch_variant import refine
 from hill_catalog_model_sweep import verify_catalog_diagnostic
 from hill_catalog_section_group import SectionGroupAssortment
 from hill_catalog_wide_coverage import CatalogAnchor
@@ -20,6 +22,37 @@ from teacher import catalog_refresh
 
 
 class CatalogCoverageTest(unittest.TestCase):
+    def test_inch_refinement_keeps_reviews_and_requires_the_offered_same_family_variant(self):
+        generic, sized, hex_socket, other_family = ("1/2/3/4", "1/2/3/5", "1/2/3/6", "1/2/9/8")
+        paths = {
+            generic: ("Tools", "Hand tools", "Impact sockets", "Impact socket set"),
+            sized: ("Tools", "Hand tools", "Impact sockets", 'Impact socket set, 3/8"'),
+            hex_socket: ("Tools", "Hand tools", "Impact sockets", 'Impact socket set, 3/8" hex'),
+            other_family: ("Tools", "Hand tools", "Hex sockets", 'Impact socket set, 3/8"'),
+        }
+        catalog = SimpleNamespace(leaves=tuple(paths), languages=("en",), labels=lambda leaf, locale: paths[leaf])
+        matcher = AssortmentFields(catalog, {"name"}, {"description"})
+        description = "Department: Tools | Section: Hand tools | Product group: Impact sockets"
+        evidence = f'Name: Impact socket set, 3/8" | {description}'
+        self.assertEqual(refine(generic, paths, evidence, matcher, catalog), sized)
+        self.assertIsNone(refine(None, paths, evidence, matcher, catalog))
+        self.assertEqual(refine(generic, (generic,), evidence, matcher, catalog), generic)
+        self.assertEqual(refine(generic, paths, evidence.split(" | ")[0], matcher, catalog), generic)
+        self.assertEqual(refine(generic, paths, evidence.replace("group: Impact", "group: Hex"), matcher, catalog), generic)
+        self.assertEqual(refine(generic, paths, evidence.replace('3/8"', '3/8" hex'), matcher, catalog), generic)
+
+    def test_supplier_caption_prefers_corroboration_and_respects_specific_variants(self):
+        agreement = SimpleNamespace(names={"articlename"}, descriptions={"description"}, items={
+            "ladeblok": {"1/2/3/4"}, "ladeblok stationair": {"1/2/3/5"},
+            "kast": {"5/6/7/8", "9/9/9/9"},
+        })
+        policy = CorroboratedTitle(agreement)
+        header = "ArticleName: Ladeblok | SpecificationHeader: Ladeblok ABS wit"
+        self.assertEqual(policy.match(f"{header} | Description: ladeblok, 10 laden"), "1/2/3/4")
+        self.assertIsNone(policy.match(f"{header} | Description: ladeblok wit, stationair, 10 laden"))
+        self.assertIsNone(policy.match(f"{header} | Description: losse lade voor ladeblok"))
+        self.assertIsNone(policy.match("ArticleName: Kast | Description: Kast 60 cm | SpecificationHeader: Kast staal"))
+
     def test_section_and_group_require_one_official_department_and_corroborated_item(self):
         paths = {
             "1/2/3/4": ("Tools", "Measuring", "Indicators", "Stand"),

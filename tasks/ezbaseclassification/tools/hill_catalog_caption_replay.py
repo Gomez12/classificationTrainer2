@@ -30,7 +30,7 @@ def apply_assortment(row, evidence, assortment, catalog, literal):
     return supported if supported in equivalent else issued
 
 
-def score_cohort(descriptor, assortment, catalog, literal, *, full_assortment=False):
+def score_cohort(descriptor, assortment, catalog, literal, *, full_assortment=False, require_first_choice=False):
     evidence = {row["id"]: row for row in normalized_rows(descriptor["evidence"])}
     before, after, changes = [], [], []
     valid = set(catalog.leaves)
@@ -52,7 +52,10 @@ def score_cohort(descriptor, assortment, catalog, literal, *, full_assortment=Fa
                 count += 1
                 if full_assortment:
                     evidence_text = case.get("original_evidence", case["evidence"])
-                    prediction = assortment.match(evidence_text) or row["prediction"]
+                    supported = assortment.match(evidence_text)
+                    if require_first_choice and supported not in row["menu"][:1]:
+                        supported = None
+                    prediction = supported or row["prediction"]
                 else:
                     prediction = apply_assortment(row, case["evidence"], assortment, catalog, literal)
                 if prediction is not None and prediction not in valid:
@@ -83,17 +86,27 @@ def main():
 
     catalog = Catalog(ROOT / config["current_catalog"])
     assortment = AssortmentFields(catalog, TITLE_FIELDS, DESCRIPTION_FIELDS)
+    corroborated_title = config.get("corroborated_title", False)
     if config.get("section_group_assortment"):
         from hill_catalog_section_group import SectionGroupAssortment
 
         assortment = SectionGroupAssortment(catalog, assortment)
+    elif corroborated_title:
+        from agenttrained.runtime.catalog_evidence import CaptionAgreement
+        from hill_catalog_corroborated_title import CorroboratedTitle
+
+        assortment = CorroboratedTitle(CaptionAgreement(catalog, TITLE_FIELDS, DESCRIPTION_FIELDS))
     panels = {name: score_cohort(descriptor, assortment, catalog, literal,
-                                full_assortment=config.get("full_assortment", False))
+                                full_assortment=corroborated_title or config.get("full_assortment", False),
+                                require_first_choice=corroborated_title)
               for name, descriptor in config["cohorts"].items()}
     path = FOLDER / f"{config['id']}.json"
     pairs = sum(panel["baseline"]["records"] for panel in panels.values())
     write_json(path, {"catalog": catalog.version, "records": pairs, "panels": panels, "seconds": monotonic() - started})
-    comparison = "fully corroborated assortment" if config.get("full_assortment") else "identical-caption"
+    if corroborated_title:
+        comparison = "corroborated exact title"
+    else:
+        comparison = "fully corroborated assortment" if config.get("full_assortment") else "identical-caption"
     update_current(phase=f"Checked {comparison} decisions on {pairs:,} matched archived cases",
                    scores={name: {"baseline": panel["baseline"], "challenger": panel["challenger"]}
                            for name, panel in panels.items()},
