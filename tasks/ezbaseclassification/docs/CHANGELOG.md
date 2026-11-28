@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Calibrated `Confidence` for the Context 912 CPU preview from 397 issued decisions across four disjoint training cohorts. On 47 new genuine supplier-text pastes, 33 issued decisions had a Brier score of 0.1492 with recovered fields versus 0.3555 with the earlier profile. Verified the standard CLI and WebTest article form, JSON upload, and XML upload. Difficult spare parts retain a substantial overconfidence gap. The calibration guide records the test scopes and how to run the preview.
+
 - Completed `teacher-native-recall-2h-20261128` with 228 new protected source-role families and 103 newly reviewed original supplier or workbook articles. The guarded source-role comparison increased independent exact choices from 56 to 64 of 72 and appropriate reviews from six to 40 of 42. The locked native option comparison added three exact decisions on 39 separate raw articles. Validated 412 four-language result documents. Retained Context 912 as the broad reference and Context 1104 as a separately measured native review checkpoint.
 
 - Completed `teacher-direct-catalog-2h-20261128` with at least one exact model decision for each of the 25,933 current level-four classes, adding 616 distinct exact classes. Corroborated candidate ordering increased exact choices from 84 to 99 of 104 eligible cases on 171 protected families. Reviewed 28 supplier articles across five formats and verified 112 JSON results. Retained Context 1040 as a separate experimental checkpoint and Context 912 as the broad reference.

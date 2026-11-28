@@ -1,0 +1,99 @@
+{
+  "id": "teacher-confidence-2h-20261128-12-confirm-frozen-confidence-on-native-and-golden-synthetic-groups",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_confirm.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-12-confirm-frozen-confidence-on-native-and-golden-synthetic-groups.json"
+  ],
+  "scope": "No coefficient is fitted to this evidence. Compare the frozen profile to the uncalibrated choice softmax and the fit-only constant. Report groups, exact correctness, calibration and independent error bands with held-out native and synthetic evidence kept identifiable.",
+  "hypothesis": "A frozen confidence profile gives useful exact-correctness probabilities on protected groups.",
+  "run_limit_seconds": 135,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/confidence-training-and-protected-archive.json": "51cb4b045330ac59734a593050610eeb24f9e63cc2b21897ea1011b91d122e2f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-11-fit-confidence-from-new-intentionally-unprotected-training-groups.json": "4f379b3d690ac679fa76c00badc08758ef0ca0e59e8fa0f984ab4c1db88064c2",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-verified-scores.jsonl.gz": "ceee02a1cb24f71222da1749ab3fdb086852ae6367d2277a5c3b5d8b0411f2f4",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-verified-scores.jsonl.gz": "20796174e8f1807e112208adfd1bd898e7db9706968b21cc70b4730fd8784caf",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-verified-scores.jsonl.gz": "f9eb8922c0b6de806129c4c1af1fcf3a9cae9934c6a1c89ba70aaaf4d14d547d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-verified-scores.jsonl.gz": "2b870fb54347e5fff096005811e91939c84d411908ccf95f609aee7a42dbfe6e",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-verified-scores.jsonl.gz": "be004408eb59c65f0943e0cb30c50251837ac639d98ddb30395225c0f45e8535",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-verified-scores.jsonl.gz": "f97e32e71bacd0ba0dfc61a68237bae85b26270ba01ce0760cd740a46689539f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-verified-scores.jsonl.gz": "733356591c159d02d324fc1da6e2d48c9acd5b4c012282d10982df49f1b5d306",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-verified-scores.jsonl.gz": "a8b3ff57163260da179f3cd5860392d812c380f65301a802c632ff89ecad8496"
+  },
+  "implementations": {
+    "tools/hill_confidence_confirm.py": "39c8caa0c99687dc2783e2f0f9d0f23e7131a8b825b22915df1c33b89d6a71ef",
+    "tools/hill_confidence_fit.py": "7d6a228c24813dc5221293534b4993d985825f5f1661d476ee4d5d4277129958",
+    "deliverables/agenttrained/runtime/confidence_features.py": "764563af366b54b1b302aacfcdf8a45d35e7f9e2d97fe4d074de40a85f3a4996"
+  },
+  "archive": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/confidence-training-and-protected-archive.json",
+  "fitted": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-11-fit-confidence-from-new-intentionally-unprotected-training-groups.json",
+  "candidate": "mixed-35/choice_and_evidence/0.025",
+  "constant": "mixed-35/base_rate/0.0",
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "cohorts": [
+    "native-transfer",
+    "native-fr-nl",
+    "native-epbd",
+    "source-role-confirmation",
+    "broad-1",
+    "broad-2",
+    "broad-3",
+    "broad-4"
+  ],
+  "summaries": {
+    "native": [
+      "native-transfer",
+      "native-fr-nl",
+      "native-epbd"
+    ],
+    "broad_synthetic": [
+      "broad-1",
+      "broad-2",
+      "broad-3",
+      "broad-4"
+    ]
+  },
+  "training_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+      "payload_sha256": "2a3f86a2a371404ee3bd4d459432038e0aa122464813399d165edac267ab3a95"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz",
+      "records": 91,
+      "sha256": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+      "payload_sha256": "8f8621bfb18b6d01b0f73bdfaafd40f5f965a93d48331b2dbb41292b05f7c13c"
+    }
+  ],
+  "tag": "primary confirmation",
+  "session_id": "teacher-confidence-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T19:49:20.061814+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.913,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T21:10:31.923382+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T19:49:21.016685+00:00"
+}

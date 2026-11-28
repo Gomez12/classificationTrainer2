@@ -1,0 +1,40 @@
+{
+  "id": "teacher-confidence-2h-20261128-36-compare-restored-supplier-fields-on-independent-pasted-articles",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_pasted_compare.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-36-compare-restored-supplier-fields-on-independent-pasted-articles.json"
+  ],
+  "scope": "Replay original fixed decisions using the same fitted logits and coefficients. Compare merely the confidence view of the product fields. Separate untruncated from clipped input lines and never use these labels to fit coefficients.",
+  "hypothesis": "Recovering recognizable supplier product fields reduces errors in confidence on independent real pasted text.",
+  "run_limit_seconds": 140,
+  "inputs": {
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v2.json": "18125458b7e8032707f22ab37523fe955aeb62178e361d8f70449c1a47da6a00",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-33-exercise-the-live-preview-on-52-original-supplier-text-pastes.json": "1d1370ae1ff6dee229479a23616b32483102422522632a8bcfcc0d11e886c8dd",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-33-exercise-the-live-preview-on-52-original-supplier-text-pastes.jsonl.gz": "b85dd244569c8c70e57630e77559080f43cb83e49d32e414d9d8876b976b6a89",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-32-freeze-real-supplier-products-in-the-untruncated-webtest-paste-shape.jsonl.gz": "a1fdf80b9fe58ef88371624f08b41cdf77610ff533fa491980e27e275240225d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-35-capture-independent-real-form-decisions-for-metadata-recovery-comparison.json": "95887e1196d0fa04bd24a4f4e97cd8988f82c79cf78958a6d8da4938d0d8385e",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-35-capture-independent-real-form-decisions-for-metadata-recovery-comparison.jsonl.gz": "f09e3da49edd0b65767806ba52ec4d1f55febded4331c601e9307447338864de",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-34-freeze-disjoint-real-supplier-paste-verification-after-role-recovery.jsonl.gz": "3e03f4c53351ab19fb27ee338cfb1cd1ce1bb36a9e6863df2cbd612f9d62ed71",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a"
+  },
+  "implementations": {
+    "tools/hill_confidence_pasted_compare.py": "3ce64f72b0744289cdd4356a04500eb6d61b963f9a76d905ace8cfc76dfe4045",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/agenttrained/runtime/confidence.py": "dcf4b2e7099c7a73b4f972a4f987b7c5abf4736b2a2fdfb7c26ae96188c0c304",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_inline.py": "9cec56ecade2b70614b979eb4b04262a44561d92213f3cd082295e206ffd9e1e",
+    "deliverables/agenttrained/runtime/confidence_pasted_supplier.py": "75439a373c850460836d3dc5cd21488ab3023fd5ad082736c7dc713f67af25f9"
+  },
+  "profile": "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v2.json",
+  "scopes": {
+    "diagnostic-real-form": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-33-exercise-the-live-preview-on-52-original-supplier-text-pastes.json",
+    "independent-real-form": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-35-capture-independent-real-form-decisions-for-metadata-recovery-comparison.json"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz"
+}

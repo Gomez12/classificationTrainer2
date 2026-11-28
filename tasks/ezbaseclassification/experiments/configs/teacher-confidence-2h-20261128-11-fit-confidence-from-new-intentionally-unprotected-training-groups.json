@@ -1,0 +1,91 @@
+{
+  "id": "teacher-confidence-2h-20261128-11-fit-confidence-from-new-intentionally-unprotected-training-groups",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_fit.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-11-fit-confidence-from-new-intentionally-unprotected-training-groups.json"
+  ],
+  "scope": "Use direct CLI scores on real reviewed and newly authored synthetic training examples. Compare the fixed feature families and regularization on supplier and group folds. No protected row or earlier exploratory coefficient enters the live profile.",
+  "hypothesis": "A model trained only on new, independently frozen calibration groups predicts exact correctness across supplier and catalog group folds.",
+  "run_limit_seconds": 145,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/confidence-training-and-protected-archive.json": "51cb4b045330ac59734a593050610eeb24f9e63cc2b21897ea1011b91d122e2f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options.json": "255d6de3b2bcbd29a30a4c844f25b7a52b020b44237001a89902684cbfabd39f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-07-measure-actual-cli-scores-on-new-calibration-training-cases.json": "e4004f85bce917c6232c5a1fbe4ea03220f724629b2db0e2755c87ce08299e96",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-10-measure-real-supplier-calibration-training-with-the-current-cli.json": "a22765a3a3a9285596d8bb04acf520f97aa684e2f54eeca3890c99cb3a5843d3",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-discovery-panel.jsonl.gz": "e4a1dd6a16dcad75c2f57a7ed576fab79ed62d09bc5696a65e9cf91fc26cbbfe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-development-panel.jsonl.gz": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-07-measure-actual-cli-scores-on-new-calibration-training-cases.jsonl.gz": "93db41211e647a33bdec734b33a21ed40d5742e963ac7fc0b06e7a1dd654c569",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-10-measure-real-supplier-calibration-training-with-the-current-cli.jsonl.gz": "d1e850f5f5129f1a3d2a1222396b9261819131f68a72b57bddf060b2649e2fff",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a"
+  },
+  "implementations": {
+    "tools/hill_confidence_fit.py": "7d6a228c24813dc5221293534b4993d985825f5f1661d476ee4d5d4277129958",
+    "deliverables/agenttrained/runtime/confidence_features.py": "764563af366b54b1b302aacfcdf8a45d35e7f9e2d97fe4d074de40a85f3a4996"
+  },
+  "archive": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/confidence-training-and-protected-archive.json",
+  "development": [
+    "synthetic-calibration-train",
+    "native-calibration-train"
+  ],
+  "protected": [
+    "native-discovery",
+    "native-transfer",
+    "native-fr-nl",
+    "native-epbd",
+    "source-role-development",
+    "source-role-confirmation",
+    "broad-1",
+    "broad-2",
+    "broad-3",
+    "broad-4"
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "training_pools": {
+    "native": {
+      "cohorts": [
+        "native-calibration-train"
+      ]
+    },
+    "mixed-35": {
+      "cohorts": [
+        "synthetic-calibration-train",
+        "native-calibration-train"
+      ],
+      "native_share": 0.35
+    },
+    "mixed-55": {
+      "cohorts": [
+        "synthetic-calibration-train",
+        "native-calibration-train"
+      ],
+      "native_share": 0.55
+    },
+    "mixed-75": {
+      "cohorts": [
+        "synthetic-calibration-train",
+        "native-calibration-train"
+      ],
+      "native_share": 0.75
+    }
+  },
+  "penalties": [
+    0.006,
+    0.025,
+    0.1
+  ]
+}

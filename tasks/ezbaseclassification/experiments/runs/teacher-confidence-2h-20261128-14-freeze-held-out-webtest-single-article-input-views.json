@@ -1,0 +1,109 @@
+{
+  "id": "teacher-confidence-2h-20261128-14-freeze-held-out-webtest-single-article-input-views",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_form_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-14-freeze-held-out-webtest-single-article-input-views.json"
+  ],
+  "scope": "Replay matching held-out products in the exact ProductId/Description payload used by the Bun shim. Preserve their supplied-text facts and catalogue ground truth. Measure format and language transfer separately because some groups recur in different layouts.",
+  "hypothesis": "The same confidence profile remains useful for genuine description-only WebTest form input.",
+  "run_limit_seconds": 135,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7"
+  },
+  "implementations": {
+    "tools/hill_confidence_form_panel.py": "8ceabd1f237ac20dad4cef6415ebf9eadea4ad5c162a79a41c697243265a1a31",
+    "tools/hill_confidence_fit.py": "7d6a228c24813dc5221293534b4993d985825f5f1661d476ee4d5d4277129958",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "deliverables/agenttrained/runtime/confidence_features.py": "764563af366b54b1b302aacfcdf8a45d35e7f9e2d97fe4d074de40a85f3a4996"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "seed": 21129,
+  "cohorts": {
+    "broad-stratum-1": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz",
+        "records": 112,
+        "sha256": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+        "payload_sha256": "4490e8a83dd83033b5a06aa1da62f034a84802534e8fea626b4a3184d7b27b3e"
+      },
+      "eligible": true,
+      "count": 10
+    },
+    "broad-stratum-2": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz",
+        "records": 112,
+        "sha256": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+        "payload_sha256": "2b00d5a9e8e728991fdec7fdbc16792221f004afd6c110d16e105c1e00ac9519"
+      },
+      "eligible": true,
+      "count": 10
+    },
+    "synthetic-review": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz",
+        "records": 114,
+        "sha256": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+        "payload_sha256": "5d3a5d62161e69b03960641d9350d99639bd054f050cdfc339eb338250f17ef7"
+      },
+      "eligible": false,
+      "count": 10
+    },
+    "native-fr-nl": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz",
+        "records": 31,
+        "sha256": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+        "payload_sha256": "b7d23daf69b2c9b81660578d5c922f9770813b37a265fdfade996f8844fd39e9"
+      },
+      "eligible": true,
+      "count": 10
+    },
+    "native-hard-eligible": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "eligible": true,
+      "count": 8
+    },
+    "native-hard-review": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "eligible": false,
+      "count": 8
+    }
+  },
+  "session_id": "teacher-confidence-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T19:51:55.491568+00:00",
+  "status": "completed",
+  "elapsed_seconds": 15.099,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T21:10:31.923382+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T19:52:10.631024+00:00"
+}

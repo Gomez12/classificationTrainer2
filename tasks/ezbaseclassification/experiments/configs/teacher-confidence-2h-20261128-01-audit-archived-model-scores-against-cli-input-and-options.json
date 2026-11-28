@@ -1,0 +1,222 @@
+{
+  "id": "teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_archive.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options.json"
+  ],
+  "scope": "Reuse only hash-matched reference scores. Recompute actual fused CLI candidate menus on protected native and synthetic data.",
+  "hypothesis": "Archived predictions with an identical CLI menu, prompt and checkpoint provide trustworthy outcome labels for confidence fitting.",
+  "run_limit_seconds": 380,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-30-compare-expanded-native-type-options-on-matched-article-pairs.jsonl": "229a589de9b10713f17b5363d7dfe41e083d5aa02e34f29c0c7ff5f04931c682",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-37-reviewed-dutch-and-french-archive.jsonl.gz": "5fe79f94369521a878bce3fea56ce6d260044d8252f4e5829016ffa6618de7a3",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-37-compare-retrained-model-on-dutch-and-french-original-webshop-products.jsonl": "0054dc8df262fd95207b0d229f5232247a5cbd8b3042a521e4d486aab7e447a0",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-38-freeze-manually-reviewed-epbd-types-and-out-of-scope-controls.jsonl.gz": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-39-compare-epbd-glossary-with-original-native-workbook-evidence.jsonl": "efccc0b031243f91e9eba5ced26ada6d5c368ebb456ab2cc978b30381a54b525",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-16-freeze-matched-projection-with-separate-comparisons-removed-development.jsonl.gz": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-17-compare-exact-sold-text-with-original-comparison-clauses.jsonl": "a172e8ddb011df4187dd2d4f1c6bb18d76456bfab2fb2aa1114808e16a792328",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-19-freeze-unchanged-guarded-projection-on-independent-layout-families-confirmation.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-20-confirm-raw-and-sold-only-prompts-on-114-unseen-protected-families.jsonl": "56f85a52351cd8e5b53c226bd19e911bc5397a6f123679041a3e96921bf0075d",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-1.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-128-measure-broad-regression-stratum-1-on-current-options.jsonl": "42702b52dcf3d0bed8516ef1e0bff849594bae5399153710900e75f11df37486",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-2.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-130-measure-broad-regression-stratum-2-on-current-options.jsonl": "18403125238fd55489cc4b1c914f2d29a4e092f2a15f002fc0c2d1cbde50884b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-3.jsonl.gz": "682e207e2619f2a540c86cafc008735d1d5599cf603de01f802c9788ab0f7b11",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-135-measure-broad-regression-stratum-3-on-current-options.jsonl": "3d4bff4d9e59de3f712aecfa0d0953a5a27cbcfd981863dc9a1e6c7e1f813f12",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-4.jsonl.gz": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-137-measure-broad-regression-stratum-4-on-current-options.jsonl": "a865fb7ee727f18b3e3af5a498237fd318232ae8472a86271ca52c48fbb0fd91"
+  },
+  "implementations": {
+    "tools/hill_confidence_archive.py": "b69b562e7297a70ff6e46846e627ec066db119475368c84e7ed62b034aa4c146",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "aliases": [
+    "nl-NL"
+  ],
+  "cohorts": {
+    "native-discovery": {
+      "kind": "native",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+        "records": 212,
+        "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+        "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-30-compare-expanded-native-type-options-on-matched-article-pairs.jsonl",
+        "sha256": "229a589de9b10713f17b5363d7dfe41e083d5aa02e34f29c0c7ff5f04931c682",
+        "arm": "reference"
+      }
+    },
+    "native-transfer": {
+      "kind": "native",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl",
+        "sha256": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1",
+        "arm": "reference"
+      }
+    },
+    "native-fr-nl": {
+      "kind": "native",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-37-reviewed-dutch-and-french-archive.jsonl.gz",
+        "records": 31,
+        "sha256": "5fe79f94369521a878bce3fea56ce6d260044d8252f4e5829016ffa6618de7a3",
+        "payload_sha256": "856d0e1f0e02fcac3ed686a838259ef5d925fb6fabc92160f288af7e6a8c8f44"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-37-compare-retrained-model-on-dutch-and-french-original-webshop-products.jsonl",
+        "sha256": "0054dc8df262fd95207b0d229f5232247a5cbd8b3042a521e4d486aab7e447a0",
+        "arm": "reference"
+      }
+    },
+    "native-epbd": {
+      "kind": "native",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-38-freeze-manually-reviewed-epbd-types-and-out-of-scope-controls.jsonl.gz",
+        "records": 30,
+        "sha256": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+        "payload_sha256": "cb78889fa86916a56a7b51914dd4fe62270130abfad6947437b08a0f54c0efcd"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-39-compare-epbd-glossary-with-original-native-workbook-evidence.jsonl",
+        "sha256": "efccc0b031243f91e9eba5ced26ada6d5c368ebb456ab2cc978b30381a54b525",
+        "arm": "reference"
+      }
+    },
+    "source-role-development": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-16-freeze-matched-projection-with-separate-comparisons-removed-development.jsonl.gz",
+        "records": 114,
+        "sha256": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+        "payload_sha256": "59ec2e85a99f4a48c939d59bd71802c5c1c488b529e209bfe073a9565f04b560"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-17-compare-exact-sold-text-with-original-comparison-clauses.jsonl",
+        "sha256": "a172e8ddb011df4187dd2d4f1c6bb18d76456bfab2fb2aa1114808e16a792328",
+        "arm": "reference"
+      }
+    },
+    "source-role-confirmation": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-19-freeze-unchanged-guarded-projection-on-independent-layout-families-confirmation.jsonl.gz",
+        "records": 114,
+        "sha256": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+        "payload_sha256": "5d3a5d62161e69b03960641d9350d99639bd054f050cdfc339eb338250f17ef7"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-20-confirm-raw-and-sold-only-prompts-on-114-unseen-protected-families.jsonl",
+        "sha256": "56f85a52351cd8e5b53c226bd19e911bc5397a6f123679041a3e96921bf0075d",
+        "arm": "reference"
+      }
+    },
+    "broad-1": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-1.jsonl.gz",
+        "records": 112,
+        "sha256": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+        "payload_sha256": "4490e8a83dd83033b5a06aa1da62f034a84802534e8fea626b4a3184d7b27b3e"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-128-measure-broad-regression-stratum-1-on-current-options.jsonl",
+        "sha256": "42702b52dcf3d0bed8516ef1e0bff849594bae5399153710900e75f11df37486",
+        "arm": "reference"
+      }
+    },
+    "broad-2": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-2.jsonl.gz",
+        "records": 112,
+        "sha256": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+        "payload_sha256": "2b00d5a9e8e728991fdec7fdbc16792221f004afd6c110d16e105c1e00ac9519"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-130-measure-broad-regression-stratum-2-on-current-options.jsonl",
+        "sha256": "18403125238fd55489cc4b1c914f2d29a4e092f2a15f002fc0c2d1cbde50884b",
+        "arm": "reference"
+      }
+    },
+    "broad-3": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-3.jsonl.gz",
+        "records": 112,
+        "sha256": "682e207e2619f2a540c86cafc008735d1d5599cf603de01f802c9788ab0f7b11",
+        "payload_sha256": "ae5b97fbba1f8b45f5adfc7c0ac6e7109c254ded2b1d64c3c4bdd2dc65d4b783"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-135-measure-broad-regression-stratum-3-on-current-options.jsonl",
+        "sha256": "3d4bff4d9e59de3f712aecfa0d0953a5a27cbcfd981863dc9a1e6c7e1f813f12",
+        "arm": "reference"
+      }
+    },
+    "broad-4": {
+      "kind": "synthetic",
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-127-reconcile-protected-broad-regression-evidence-to-refreshed-catalog-4.jsonl.gz",
+        "records": 112,
+        "sha256": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+        "payload_sha256": "e253f8eed081f23db4274c5cb731c6d49b1cea2d5a70162102e96f652750cfa9"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-137-measure-broad-regression-stratum-4-on-current-options.jsonl",
+        "sha256": "a865fb7ee727f18b3e3af5a498237fd318232ae8472a86271ca52c48fbb0fd91",
+        "arm": "reference"
+      }
+    }
+  }
+}

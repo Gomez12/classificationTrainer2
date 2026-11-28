@@ -1,0 +1,688 @@
+{
+  "id": "teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_freeze_review.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.json"
+  ],
+  "scope": "Review before inspecting raw model logits. Supplier IDs and original cues are verified. Product/translation groups and exact taxonomy families remain separate from known protected or synthetic calibration records.",
+  "hypothesis": "New verified native products and narrowly justified review controls yield independent calibration labels without using earlier protected products.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-03-sample-distinct-downloaded-supplier-products-for-independent-review.jsonl.gz": "558ca664f803923f673be85e07978a0e7952dafb44cf4377eeb4784aecdea5b0",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-08-locate-gradable-supplier-products-in-unreviewed-training-pools.jsonl.gz": "b4d55de26882d0fa94cb620832abdb43a3cdb149532550d5a934858712df36b8",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-discovery-panel.jsonl.gz": "e4a1dd6a16dcad75c2f57a7ed576fab79ed62d09bc5696a65e9cf91fc26cbbfe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-development-panel.jsonl.gz": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92"
+  },
+  "implementations": {
+    "tools/hill_confidence_freeze_review.py": "84f3afe415fd49caa5fba1882c66f1f72a06abf7336b6935900c1fdc94ff8b10",
+    "tools/hill_confidence_fit.py": "7d6a228c24813dc5221293534b4993d985825f5f1661d476ee4d5d4277129958",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/confidence_features.py": "764563af366b54b1b302aacfcdf8a45d35e7f9e2d97fe4d074de40a85f3a4996"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "protection_registry": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "proposals": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-03-sample-distinct-downloaded-supplier-products-for-independent-review.jsonl.gz",
+      "records": 742,
+      "sha256": "558ca664f803923f673be85e07978a0e7952dafb44cf4377eeb4784aecdea5b0",
+      "payload_sha256": "9c57f18863af3c2f8420975346cbae2d22acc40eac1dcb0d3e4d8b71670e2dc0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-08-locate-gradable-supplier-products-in-unreviewed-training-pools.jsonl.gz",
+      "records": 145,
+      "sha256": "b4d55de26882d0fa94cb620832abdb43a3cdb149532550d5a934858712df36b8",
+      "payload_sha256": "6647b667cdede2190849d610aa8ee594d389a4f91811fa1ba69675c1d89fc886"
+    }
+  ],
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-discovery-panel.jsonl.gz",
+      "records": 212,
+      "sha256": "e4a1dd6a16dcad75c2f57a7ed576fab79ed62d09bc5696a65e9cf91fc26cbbfe",
+      "payload_sha256": "558915e3f426e67c5a2172057fca32b34043baf2e3f1845c9331b8727f776494"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz",
+      "records": 39,
+      "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+      "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz",
+      "records": 31,
+      "sha256": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+      "payload_sha256": "b7d23daf69b2c9b81660578d5c922f9770813b37a265fdfade996f8844fd39e9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz",
+      "records": 30,
+      "sha256": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+      "payload_sha256": "cb78889fa86916a56a7b51914dd4fe62270130abfad6947437b08a0f54c0efcd"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-development-panel.jsonl.gz",
+      "records": 114,
+      "sha256": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+      "payload_sha256": "59ec2e85a99f4a48c939d59bd71802c5c1c488b529e209bfe073a9565f04b560"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz",
+      "records": 114,
+      "sha256": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+      "payload_sha256": "5d3a5d62161e69b03960641d9350d99639bd054f050cdfc339eb338250f17ef7"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+      "payload_sha256": "4490e8a83dd83033b5a06aa1da62f034a84802534e8fea626b4a3184d7b27b3e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+      "payload_sha256": "2b00d5a9e8e728991fdec7fdbc16792221f004afd6c110d16e105c1e00ac9519"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+      "payload_sha256": "980bca46a8f04420220615f2b0592a9e302021cf798bd79874b9f84d7a4d1735"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+      "payload_sha256": "e253f8eed081f23db4274c5cb731c6d49b1cea2d5a70162102e96f652750cfa9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+      "payload_sha256": "2a3f86a2a371404ee3bd4d459432038e0aa122464813399d165edac267ab3a95"
+    }
+  ],
+  "reviewed": [
+    {
+      "id": "confidence-supplier-a92c01ebf4bb8c4f90ed8f2b",
+      "expected": "20876/21377/21388/19507",
+      "evidence_cue": "O-Ring NBR",
+      "rationale": "The sold item is an NBR sealing O-ring. Its cable gland application is a compatibility statement."
+    },
+    {
+      "id": "confidence-supplier-5f86e9b91b6bd7ed0c7993fd",
+      "expected": "18438/47342/244968/244969",
+      "evidence_cue": "Wärmepumpe L/W Monoblock",
+      "rationale": "The named air-to-water monoblock is a complete heat pump. The variant is not ground-source equipment, a housing or an accessory."
+    },
+    {
+      "id": "confidence-supplier-fa9a28a5de5cfa2a689014f2",
+      "expected": null,
+      "evidence_cue": "Kupferschiene im Schrank",
+      "rationale": "The supported use is a cabinet copper busbar. Both catalogue busbar captions occur under lighting rail systems or luminaire accessories.",
+      "review_group": "supplier-review-cabinet-busbar"
+    },
+    {
+      "id": "confidence-supplier-44c671b78897121a93627766",
+      "expected": null,
+      "evidence_cue": "FTTH Distributions Box",
+      "rationale": "The outdoor box is specifically for fibre adapters and splices. The fibre cable and sleeve classes describe different sold items and the enclosure material has not been verified.",
+      "review_group": "supplier-review-fibre-splice-box"
+    },
+    {
+      "id": "confidence-supplier-bff417acb1a4fa0acf682405",
+      "expected": null,
+      "evidence_cue": "Name: Natté",
+      "rationale": "The input provides only a fabric or product-range name. It does not identify the supplied form, assembly or material.",
+      "review_group": "supplier-review-solar-fabric-range-code"
+    },
+    {
+      "id": "confidence-supplier-c952e68bce7d53be20b77965",
+      "expected": null,
+      "evidence_cue": "Türstation beinhaltet: Kartenleser",
+      "rationale": "The caption names a card reader while the sold-item paragraph describes a complete networked door station with an integrated reader. The extracted row does not resolve the supplied scope.",
+      "review_group": "supplier-review-access-door-station"
+    },
+    {
+      "id": "confidence-supplier-3f3f672a667355301fb190f6",
+      "expected": null,
+      "evidence_cue": "Model: AFC40-30-00-80",
+      "rationale": "The workbook row contains a manufacturer and model string with no independently verified sold-item type.",
+      "review_group": "supplier-review-price-list-model-only"
+    },
+    {
+      "id": "confidence-supplier-526d241c937a5a03787b28f9",
+      "expected": null,
+      "evidence_cue": "Tauchhülse, 140 mm",
+      "rationale": "A nickel-plated brass immersion sleeve is sold separately. The referenced thermostat and probe are compatibility targets, and the catalogue has no verified immersion-sleeve leaf.",
+      "review_group": "supplier-review-immersion-sleeve"
+    },
+    {
+      "id": "confidence-supplier-598ed366b432546133d53699",
+      "expected": null,
+      "evidence_cue": "Reflective tape",
+      "rationale": "This short caption and dimensions do not establish adhesive backing or use on protective clothing, the two similar catalogue branches.",
+      "review_group": "supplier-review-reflective-media"
+    },
+    {
+      "id": "confidence-supplier-76a19f72fa1efa60ca12a283",
+      "expected": null,
+      "evidence_cue": "Data dialoog module DDM100 CAN interface",
+      "rationale": "The specific module is for a mobile industrial control CAN network. Interfaces under measuring tools and home automation are incompatible scopes.",
+      "review_group": "supplier-review-industrial-can-interface"
+    },
+    {
+      "id": "confidence-supplier-47fce4dd277673359cf2c10b",
+      "expected": null,
+      "evidence_cue": "Bodenblech geschlossen",
+      "rationale": "The article is a cabinet bottom plate. The extracted entry lacks a verified material/finish and does not describe a cable gland plate.",
+      "review_group": "supplier-review-cabinet-bottom-plate"
+    },
+    {
+      "id": "confidence-supplier-be2dbc579e47d494bcbf38a7",
+      "expected": null,
+      "evidence_cue": "Industrie-Einbau-Kanaltemperaturfühler",
+      "rationale": "The sold component is a PT1000 probe for pipes, air ducts and machinery. The catalogue temperature-sensor option sits under home automation and cannot be confirmed from this evidence.",
+      "review_group": "supplier-review-industrial-temperature-probe"
+    },
+    {
+      "id": "calibration-source-fd463cfc3fe0cefee2374996",
+      "expected": "16219/17081/17094/17095",
+      "evidence_cue": "SILKY Hayate",
+      "rationale": "The telescoping SILKY pole saw and saw blade identify a complete pole saw."
+    },
+    {
+      "id": "calibration-source-9c6772f3be865338d9506728",
+      "expected": "10838/11204/11306/11316",
+      "evidence_cue": "jeu de douilles 3/8",
+      "rationale": "The FATMAX case contains a 3/8-inch socket tool set."
+    },
+    {
+      "id": "calibration-source-0e0c0d9584f8b9502cc77183",
+      "expected": "1/1634/1707/1652",
+      "evidence_cue": "Ruban adhésif de réparation universel",
+      "rationale": "The article is sold as Scotch Supreme repair duct tape in a measured roll."
+    },
+    {
+      "id": "calibration-source-fac5264dc483f8fd4a113822",
+      "expected": "9065/9868/9965/53929",
+      "evidence_cue": "palletstelling,grondveld",
+      "rationale": "The floor-bay pallet rack lists pallet load and storage points."
+    },
+    {
+      "id": "calibration-source-121fb92fd07c1c485dc9d133",
+      "expected": "7819/8889/8911/8912",
+      "evidence_cue": "Bouchons d'oreilles sans entretien",
+      "rationale": "The 3M E.A.R. Classic item is a maintenance-free earplug."
+    },
+    {
+      "id": "calibration-source-5e0feac347725d88ca90b5f0",
+      "expected": "53940/53941/53964/54013",
+      "evidence_cue": "bijzetkast,HxBxD",
+      "rationale": "The sold cabinet has a drawer, shelves and lock and is described as a side cabinet."
+    },
+    {
+      "id": "calibration-source-0025cc1fa62d970153431d7e",
+      "expected": "7819/54414/54415/54421",
+      "evidence_cue": "Craft Ability shorts",
+      "rationale": "The supplied garment is the named sports shorts model."
+    },
+    {
+      "id": "calibration-source-15f6085535c076515cb675f0",
+      "expected": "10478/10778/10779/10782",
+      "evidence_cue": "espresso lungo elegante cups",
+      "rationale": "The package contains coffee capsules rather than an accessory or appliance."
+    },
+    {
+      "id": "calibration-source-7bb36fad450dc9f7dda80e1f",
+      "expected": "10838/11993/12129/12131",
+      "evidence_cue": "Paneelklemtang",
+      "rationale": "The Irwin panel clamp is a locking clamp for flat panels."
+    },
+    {
+      "id": "calibration-source-db4e2da656b605c5c33df65b",
+      "expected": "7819/8889/8902/8905",
+      "evidence_cue": "Kit d'hygiène 3M",
+      "rationale": "The product is the hygiene kit compatible with a named hearing protector, not the complete protector."
+    },
+    {
+      "id": "calibration-source-887a9ab8587bc8a9c3a6e2b0",
+      "expected": "14938/15981/16092/16093",
+      "evidence_cue": "MINI-POLIFAN",
+      "rationale": "The flat PFERD disc and POLIFAN description identify a flap disc."
+    },
+    {
+      "id": "calibration-source-8dd258eb9c1f53456b6277f2",
+      "expected": "7819/7830/8231/8234",
+      "evidence_cue": "Bermuda HAVEP",
+      "rationale": "The sold HAVEP workwear garment is a Bermuda short."
+    },
+    {
+      "id": "calibration-source-c233e0de1a96dd4239793c38",
+      "expected": "10478/10479/10493/10494",
+      "evidence_cue": "afvalverzamelaar,1x87l",
+      "rationale": "The listed bin includes bag clamps and is sold as a waste collector."
+    },
+    {
+      "id": "calibration-source-abe0ac83bfad6ff84be1d23f",
+      "expected": "14938/14939/15050/15052",
+      "evidence_cue": "Steenboor hardmetaal-voorzien",
+      "rationale": "The masonry drill bit has a carbide tip and a specified diameter."
+    },
+    {
+      "id": "calibration-source-573d25837aa52c376511f536",
+      "expected": "2508/2686/226338/2695",
+      "evidence_cue": "Câble spiral antivol",
+      "rationale": "The ABUS item is a complete coiled cable lock."
+    },
+    {
+      "id": "calibration-source-2c57b19c46b94a5cfc6bd0b6",
+      "expected": "2508/2861/2917/2935",
+      "evidence_cue": "Herag staartheng",
+      "rationale": "The sold fastening component is a named tail hinge and has its own length and finish."
+    },
+    {
+      "id": "calibration-source-a75a57f9048fbb2b36659f8c",
+      "expected": "10838/12938/12971/12989",
+      "evidence_cue": "Statische plumeaux",
+      "rationale": "The telescopic duster is a complete cleaning duster."
+    },
+    {
+      "id": "calibration-source-d8fb132789752d57295ebd1f",
+      "expected": "6952/7148/7149/7151",
+      "evidence_cue": "Soudal SanitarySeal",
+      "rationale": "A sealant cartridge is supplied, with a stated color and volume."
+    },
+    {
+      "id": "calibration-source-6e554745dd36e03a0df672ab",
+      "expected": "10838/13594/13595/13597",
+      "evidence_cue": "WERA",
+      "rationale": "A named multi-piece bit screwdriver set is supplied with its own bag and piece count."
+    },
+    {
+      "id": "calibration-source-c01b07d1003c0b811fd36901",
+      "expected": "18438/19828/19829/19830",
+      "evidence_cue": "Slangenwagen CleverRoll",
+      "rationale": "The Gardena hose trolley is the sold product; the kit is identified by the trolley."
+    },
+    {
+      "id": "calibration-source-68f124f5594d9bc5ea472910",
+      "expected": "10838/12938/13142/13144",
+      "evidence_cue": "Putschep EASYGRAB",
+      "rationale": "The long-handle round scoop is explicitly a drain scoop."
+    },
+    {
+      "id": "calibration-source-b32984f9e89f7a0bcf5e8b6e",
+      "expected": "7819/8771/8772/8782",
+      "evidence_cue": "SPEEDGLAS BATTERIJ",
+      "rationale": "The item is a Speedglas welding face shield battery holder, an accessory to the named shield."
+    },
+    {
+      "id": "calibration-source-2e60705f9f334496a77ef44f",
+      "expected": "10838/11035/11038/11055",
+      "evidence_cue": "bitje torx",
+      "rationale": "Two Torx driver bits in size T10 are sold."
+    },
+    {
+      "id": "calibration-source-1b277d38c18b7d56892c2cac",
+      "expected": "17148/17280/17312/17313",
+      "evidence_cue": "RevolutionAIR Compressor",
+      "rationale": "The RevolutionAIR Superboxy is explicitly sold as a compressor."
+    },
+    {
+      "id": "calibration-source-79ce191f92f21633d3e31ac5",
+      "expected": "6952/7554/7595/7615",
+      "evidence_cue": "Zinc Spray 400 ml",
+      "rationale": "The aerosol is a zinc primer spray in a specified volume."
+    },
+    {
+      "id": "calibration-source-1bdfe69fc4bbfdcce7dd2d5d",
+      "expected": "6129/6130/6142/6145",
+      "evidence_cue": "afdekzeil,LxB",
+      "rationale": "The sold plastic tarpaulin has area dimensions and basis weight."
+    },
+    {
+      "id": "calibration-source-76a197aeffdd30b42b8c71db",
+      "expected": "2508/2861/3137/3143",
+      "evidence_cue": "Scharnierpen",
+      "rationale": "The named component is a hinge pin, distinct from an assembled hinge."
+    },
+    {
+      "id": "calibration-source-96f685d66ce9cff87954dc06",
+      "expected": "2203/2353/2422/2424",
+      "evidence_cue": "FISCHER PFUF 4D",
+      "rationale": "The sold Fischer PFUF component is the quoted connector element."
+    },
+    {
+      "id": "calibration-source-d9b58097fd232ad53f3142b5",
+      "expected": "4632/4633/4998/340872",
+      "evidence_cue": "GPF19 deurgreep",
+      "rationale": "The dimensions and heading identify a black door pull."
+    },
+    {
+      "id": "calibration-source-e03af92dd429162509a4686b",
+      "expected": "10478/10479/10520/10521",
+      "evidence_cue": "Vlamdover 80ltr.",
+      "rationale": "The product is the complete 80-litre flame-extinguishing waste bin."
+    },
+    {
+      "id": "calibration-source-f12fd5adf96cb8687ec316b8",
+      "expected": "10838/13437/13563/13576",
+      "evidence_cue": "bassin met schenktuit",
+      "rationale": "The work item is a paint container with its own pour spout and dimensions."
+    },
+    {
+      "id": "calibration-source-7ab7554a55f0a90883f4b582",
+      "expected": "16219/16373/16385/16390",
+      "evidence_cue": "Handhak halve maan gesmeed",
+      "rationale": "A forged, handled hand hoe is sold as a complete item."
+    },
+    {
+      "id": "calibration-source-f7107a4fe8e52a1f011dd4d9",
+      "expected": "9065/9366/9432/54302",
+      "evidence_cue": "Rolcontainer,draagverm.",
+      "rationale": "The metal mobile container specifies the load, two sides and wheels."
+    },
+    {
+      "id": "calibration-source-b3b867ce6ff78b8e3034c6c1",
+      "expected": "14938/15275/15296/64606",
+      "evidence_cue": "REX snijplaathouder",
+      "rationale": "The supplied holder takes threading dies in a stated size range."
+    },
+    {
+      "id": "calibration-source-30a1c34e80198e99b109b6ca",
+      "expected": "53940/54060/54303/54304",
+      "evidence_cue": "Presentatiebord,bord",
+      "rationale": "The felt-surfaced frame is sold as a complete presentation board."
+    },
+    {
+      "id": "calibration-source-12904f2525ec2c002a2c7c69",
+      "expected": "1/303/304/305",
+      "evidence_cue": "Magneten,Ø 25mm",
+      "rationale": "The product is sold as a magnet with its diameter and color. No separate tool is named."
+    },
+    {
+      "id": "calibration-source-f0eb7d317518fe2bf6bb68c7",
+      "expected": "9065/9366/9504/9505",
+      "evidence_cue": "materiaalstandaard,draagverm.",
+      "rationale": "The item is the adjustable material stand with tilt platform and stated load."
+    },
+    {
+      "id": "calibration-source-9df4a938330ca6cd7abe27df",
+      "expected": "47598/47599/54872/394667",
+      "evidence_cue": "Kabelboom",
+      "rationale": "The supplied component is specifically a cable harness, with no broader assembly stated."
+    },
+    {
+      "id": "calibration-source-ce9d825aeeb65c96998574f8",
+      "expected": "9065/9366/9485/9486",
+      "evidence_cue": "Bijzetwagen,v. Euronorm",
+      "rationale": "The cart has its own shelf and load specification for Euronorm bins."
+    },
+    {
+      "id": "calibration-source-e8671b4c831cc7e88a52c54e",
+      "expected": "47598/47626/306033/306034",
+      "evidence_cue": "Benzinepomp",
+      "rationale": "The named sold component is a gasoline pump, independent of the host machine."
+    },
+    {
+      "id": "calibration-source-df23af61b8b7531a5f070d11",
+      "expected": "7819/8370/8460/8464",
+      "evidence_cue": "MASCOT® Veters",
+      "rationale": "The product consists of specified shoe laces."
+    },
+    {
+      "id": "calibration-source-8bd65db8ffc81f799ae4fa6e",
+      "expected": "20876/21168/21184/21185",
+      "evidence_cue": "Slipkoppeling",
+      "rationale": "The named sold component is a slip coupling."
+    },
+    {
+      "id": "calibration-source-c01e36e1a4af470e701ac3fa",
+      "expected": "53940/53941/54129/54175",
+      "evidence_cue": "Opbouwframe,ophangen",
+      "rationale": "The frame mounts to support columns to carry tools or lighting."
+    },
+    {
+      "id": "calibration-source-e05c79076cd50024850caee6",
+      "expected": "14938/14939/15022/15032",
+      "evidence_cue": "conische plaatboor HSS",
+      "rationale": "The item is a conical HSS sheet drill bit."
+    },
+    {
+      "id": "calibration-source-2f2457fcff03f629c7a57fff",
+      "expected": "53940/53941/54700/54701",
+      "evidence_cue": "Voetenring,voor draaikruk",
+      "rationale": "The product is the foot ring accessory of a swivel stool."
+    },
+    {
+      "id": "calibration-source-bb7f1750e1601157df107fa3",
+      "expected": "7819/8648/88565/88566",
+      "evidence_cue": "plens-/oogdouche,1douchekop",
+      "rationale": "The supplied equipment is an emergency combination deluge/eye shower."
+    },
+    {
+      "id": "calibration-source-496c5d722fe196604dfd9f5a",
+      "expected": "10838/14918/54429/374478",
+      "evidence_cue": "Chain wear gauge, Marvin",
+      "rationale": "The product is a named bicycle chain wear gauge, not a chain or general measuring rule."
+    },
+    {
+      "id": "calibration-source-8eda10d2ec8a97ecddd8500c",
+      "expected": "6129/6488/72253/72256",
+      "evidence_cue": "Air distribution box 200-12x75",
+      "rationale": "The sold ventilation distribution box has three outlet directions and specified branch sizes."
+    },
+    {
+      "id": "calibration-source-7358e186420ad8a5e33ea229",
+      "expected": "17148/17876/17939/17947",
+      "evidence_cue": "Surface grinder - ESG",
+      "rationale": "The supplied unit is the model-identified surface grinding machine."
+    },
+    {
+      "id": "calibration-source-a17b74134e372be4f182c125",
+      "expected": "17148/17280/17464/17480",
+      "evidence_cue": "Dustsafe stof- en waterzuiger",
+      "rationale": "The complete machine is a wet/dry vacuum cleaner."
+    },
+    {
+      "id": "calibration-source-95bd73283b27ef31193d5500",
+      "expected": "10838/12673/12858/12865",
+      "evidence_cue": "voegspijker 220x6mm",
+      "rationale": "The sold hand tool is a named pointing iron with a measured tip."
+    },
+    {
+      "id": "calibration-source-04b13913014f6bbfc9b0c96a",
+      "expected": "54236/54237/54238/54534",
+      "evidence_cue": "automatische papierpressing",
+      "rationale": "The specified device cuts sheets and has an automatic paper pressing mechanism."
+    },
+    {
+      "id": "calibration-source-ac21cd12a0901316413e5639",
+      "expected": "7685/7686/7694/7695",
+      "evidence_cue": "FireProtect 2 SB (Heat)",
+      "rationale": "The named Ajax model explicitly identifies the heat detector variant."
+    },
+    {
+      "id": "calibration-source-3241b853c32f111da0986ca9",
+      "expected": "10838/14114/14115/14118",
+      "evidence_cue": "Schuurbord kunststof",
+      "rationale": "The supplied tool is a plastic sanding float with size 280 x 140 mm."
+    },
+    {
+      "id": "calibration-source-efdf15a859eca94530dd611a",
+      "expected": "1/1287/1382/1383",
+      "evidence_cue": "FixIt reparatiepad",
+      "rationale": "The fixed-name offered product is a repair fleece/pad."
+    },
+    {
+      "id": "calibration-source-6f8d7539c1bc10ea585c2ec9",
+      "expected": "10838/10855/10882/10884",
+      "evidence_cue": "merkkrijt, geel",
+      "rationale": "Yellow Lyra marking chalk is sold in the specified size."
+    },
+    {
+      "id": "calibration-source-7117bfb263dfc1835f4ef7fc",
+      "expected": "9065/9366/9441/9447",
+      "evidence_cue": "Vatenkantelaar,staal",
+      "rationale": "The supplied drum tilting apparatus has a catch tray and wheels."
+    },
+    {
+      "id": "calibration-source-5ae8e96785362da56c48179f",
+      "expected": "17148/17876/17900/17903",
+      "evidence_cue": "Milling machine - HU",
+      "rationale": "The variable-speed DRO model is the supplied milling machine."
+    },
+    {
+      "id": "calibration-source-73100a61ee0280b273167309",
+      "expected": "10838/13318/13319/13320",
+      "evidence_cue": "allesknipper,190 mm RVS",
+      "rationale": "The supplied hand-tool is the named all-purpose cutter."
+    },
+    {
+      "id": "calibration-source-6b113e1e4b16983ac9e13fe9",
+      "expected": "7819/8648/8690/8700",
+      "evidence_cue": "vingerverband,LxB",
+      "rationale": "The sold first-aid article is a measured finger bandage."
+    },
+    {
+      "id": "calibration-source-e53205bd9fff72e12aa8df82",
+      "expected": "14938/15753/15754/380284",
+      "evidence_cue": "Standard voegenfrees",
+      "rationale": "The specified tool is a joint routing cutter with a listed cutting geometry."
+    },
+    {
+      "id": "calibration-source-a7d4132e5947a6f646e8fabe",
+      "expected": "2203/2433/2472/80802",
+      "evidence_cue": "GB metselwerkklem",
+      "rationale": "The named building component with finish and dimensions is the stonework fixing clip."
+    },
+    {
+      "id": "calibration-source-480c4b905c138b5027e07b74",
+      "expected": "10478/80845/80849/80879",
+      "evidence_cue": "Bicycle bell, Ricky Ring",
+      "rationale": "The sold part is the named bicycle bell."
+    },
+    {
+      "id": "calibration-source-801bf640f1d64bc8d826dfed",
+      "expected": "9065/9732/54185/54186",
+      "evidence_cue": "dekselvat,HxØ",
+      "rationale": "The sold PE container is a lidded drum with a volume and separate lid color."
+    },
+    {
+      "id": "calibration-source-a87582b457f2d788f6c25fd0",
+      "expected": "18438/19995/20018/20020",
+      "evidence_cue": "Compressed air hose - PLS3",
+      "rationale": "The stated application identifies the supplied compressed-air hose."
+    },
+    {
+      "id": "calibration-source-b616213e57cbba914e4dc6b2",
+      "expected": "10838/12673/12694/12695",
+      "evidence_cue": "mortelkuip zwart 35l",
+      "rationale": "The black 35-litre container is sold as a mortar tub."
+    },
+    {
+      "id": "calibration-source-239be351687a6f8f9a8a4653",
+      "expected": "1790/1791/1966/1973",
+      "evidence_cue": "windhaak 2.9 x40 messing",
+      "rationale": "The named wind hook is explicitly brass."
+    },
+    {
+      "id": "calibration-source-9fcce43a701fe3986e67a492",
+      "expected": "2203/2252/2290/2294",
+      "evidence_cue": "blank staal",
+      "rationale": "The stated uncoated steel and dimensional cue support the plain-wall-plate-anchor variant."
+    },
+    {
+      "id": "calibration-source-013796e1e246fafe67b34c28",
+      "expected": "10478/80845/80847/80860",
+      "evidence_cue": "Bicycle lift, Louis Lift",
+      "rationale": "The product is a bicycle lift, distinguished from a carrying rack."
+    },
+    {
+      "id": "calibration-source-aab66cb122f0483c362d80ac",
+      "expected": "10838/12152/12229/12230",
+      "evidence_cue": "DIN 837 B, 6x7 mm",
+      "rationale": "The straight ring spanner has a metric pair of sizes and the correct flat-form standard."
+    },
+    {
+      "id": "calibration-source-82937818e940416a948aba10",
+      "expected": "2203/2252/2269/230817",
+      "evidence_cue": "GB kimverbreder",
+      "rationale": "The supplied member is a specifically named galvanized base widening anchor."
+    },
+    {
+      "id": "calibration-source-1d654d1a65a391e0d7d6b84d",
+      "expected": "6952/7234/7298/7301",
+      "evidence_cue": "PU010 isolatielijm 750ml",
+      "rationale": "The supplied aerosol-format insulation adhesive has a stated capacity."
+    },
+    {
+      "id": "calibration-source-ae84f07dab641b97a71e9032",
+      "expected": "2508/2514/2515/2530",
+      "evidence_cue": "schroefcilinder postkast 25mm",
+      "rationale": "The named supplied lock cylinder is the screw type for a mailbox."
+    },
+    {
+      "id": "calibration-source-36cc2aff3b557dc807444f65",
+      "expected": null,
+      "evidence_cue": "Name: Aanslag",
+      "rationale": "The only descriptive word names a general stop. Its host, material and function are unavailable.",
+      "review_group": "supplier-review-unspecified-machine-stop"
+    },
+    {
+      "id": "calibration-source-421203aefffaf0f3b98ca7d7",
+      "expected": null,
+      "evidence_cue": "stofbekleding zwart",
+      "rationale": "The sold part is a fabric-covered partition. No supplied host or enclosure type is supported by the source text.",
+      "review_group": "supplier-review-fabric-partition"
+    },
+    {
+      "id": "calibration-source-0170f889293aafccb7e7c0f4",
+      "expected": null,
+      "evidence_cue": "Stootkussen",
+      "rationale": "The unqualified bumper pad caption is compatible with multiple distinct equipment and tooling accessories.",
+      "review_group": "supplier-review-unspecified-impact-pad"
+    },
+    {
+      "id": "calibration-source-66eeb1ada98829e5dde22d91",
+      "expected": null,
+      "evidence_cue": "Controleschakelaar",
+      "rationale": "The row gives no installation mode or ingress protection that supports the offered surface-mounted waterproof category.",
+      "review_group": "supplier-review-unspecified-switch-mount"
+    },
+    {
+      "id": "calibration-source-8aa2fffabac2f45f3d089b65",
+      "expected": null,
+      "evidence_cue": "Name: Tank",
+      "rationale": "The tank caption gives no medium, use or installation that distinguishes a rainwater part from other tank categories.",
+      "review_group": "supplier-review-unspecified-tank"
+    },
+    {
+      "id": "calibration-source-5bbfa7392418dc9fd61b2212",
+      "expected": null,
+      "evidence_cue": "Opvangzak",
+      "rationale": "The caption names a collection bag but gives no host. Multiple machine and outdoor-tool accessory hierarchies offer collection bags.",
+      "review_group": "supplier-review-unknown-host-bag"
+    }
+  ],
+  "purpose": "confidence_calibration_training"
+}

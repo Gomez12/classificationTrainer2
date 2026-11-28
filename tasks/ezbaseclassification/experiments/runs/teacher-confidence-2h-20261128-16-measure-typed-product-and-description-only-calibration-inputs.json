@@ -1,0 +1,86 @@
+{
+  "id": "teacher-confidence-2h-20261128-16-measure-typed-product-and-description-only-calibration-inputs",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_measure.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-16-measure-typed-product-and-description-only-calibration-inputs.json"
+  ],
+  "scope": "All 160 new calibration-only groups are scored with the same frozen model, options and prompt. Keep distinct formats, language detection outputs, exact decisions and appropriate review results in the evidence.",
+  "hypothesis": "Typed product evidence and actual form-shaped training supply the missing calibration patterns.",
+  "run_limit_seconds": 805,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92"
+  },
+  "implementations": {
+    "tools/hill_confidence_measure.py": "483cb8895cb59a497f29be5b420a0fe8e90aaa84853b5d9690b4e3a58425ebb5",
+    "deliverables/Cliscript/classify.py": "027f55e7bd15f129f846e4c1bad9f0bfbaecd84e280c4c150288cc101af40f87",
+    "tools/hill_confidence_fit.py": "0485633417c7b4c7688e06ab84020e33b5ba3a0796deca3da1607557850776bb",
+    "tools/hill_confidence_archive.py": "b69b562e7297a70ff6e46846e627ec066db119475368c84e7ed62b034aa4c146",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "deliverables/agenttrained/runtime/confidence.py": "ffa27357d478befe0b9ef15c4c2d80ebba1a7828ac6b00523bc6c010b514b6b4",
+    "deliverables/agenttrained/runtime/confidence_features.py": "999669420ddbdbdafe3570d103fa9ba9606672ed974cff4dfc42e7af9d693d71",
+    "deliverables/agenttrained/runtime/confidence_context.py": "5e9930ac30ffc6ed7eba7a453a18e7d4143d4efbd53bb68ba02df17e7e023cd6",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  },
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz",
+    "records": 160,
+    "sha256": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92",
+    "payload_sha256": "49554aaf95b7f3204200976e3c01f7120786551af4b9f046f6a043825057bd69"
+  },
+  "session_id": "teacher-confidence-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T19:55:13.242568+00:00",
+  "status": "completed",
+  "elapsed_seconds": 523.442,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T21:10:31.923382+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T20:03:56.767738+00:00"
+}

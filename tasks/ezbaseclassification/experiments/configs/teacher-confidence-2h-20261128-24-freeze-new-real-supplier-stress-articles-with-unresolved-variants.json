@@ -1,0 +1,393 @@
+{
+  "id": "teacher-confidence-2h-20261128-24-freeze-new-real-supplier-stress-articles-with-unresolved-variants",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_freeze_review.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-24-freeze-new-real-supplier-stress-articles-with-unresolved-variants.json"
+  ],
+  "scope": "Fresh independently reviewed real files with one product per semantic or exact family. Deliberately stress model-only captions, host-dependent spare parts, physically conflicting aliases and exact types omitted from the option list.",
+  "hypothesis": "The confidence profile's highest probabilities should remain reserved for adequately grounded supplier decisions.",
+  "run_limit_seconds": 120,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-08-locate-gradable-supplier-products-in-unreviewed-training-pools.jsonl.gz": "b4d55de26882d0fa94cb620832abdb43a3cdb149532550d5a934858712df36b8",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-discovery-panel.jsonl.gz": "e4a1dd6a16dcad75c2f57a7ed576fab79ed62d09bc5696a65e9cf91fc26cbbfe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-development-panel.jsonl.gz": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-13-freeze-independent-real-supplier-confirmation-before-the-contextual-fit.jsonl.gz": "33013ad5fc5265ac12613cf8b69a1b8fbb99a3c89aed152a917fe362f9ce8c13",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-14-freeze-held-out-webtest-single-article-input-views.jsonl.gz": "69e0d954e8f7671caa4ffcdfb0c8e1fbf34951c86e58f6dfb59832de5998c511",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-17-freeze-new-broad-confirmation-for-the-contextual-profile.jsonl.gz": "995791aaf7d3e401507b8910ed0d4e7665ceb741f7065ea50e28d42aa1104c4b"
+  },
+  "implementations": {
+    "tools/hill_confidence_freeze_review.py": "84f3afe415fd49caa5fba1882c66f1f72a06abf7336b6935900c1fdc94ff8b10",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "protection_registry": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "proposals": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-08-locate-gradable-supplier-products-in-unreviewed-training-pools.jsonl.gz",
+      "records": 145,
+      "sha256": "b4d55de26882d0fa94cb620832abdb43a3cdb149532550d5a934858712df36b8",
+      "payload_sha256": "6647b667cdede2190849d610aa8ee594d389a4f91811fa1ba69675c1d89fc886"
+    }
+  ],
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-discovery-panel.jsonl.gz",
+      "records": 212,
+      "sha256": "e4a1dd6a16dcad75c2f57a7ed576fab79ed62d09bc5696a65e9cf91fc26cbbfe",
+      "payload_sha256": "558915e3f426e67c5a2172057fca32b34043baf2e3f1845c9331b8727f776494"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-transfer-panel.jsonl.gz",
+      "records": 39,
+      "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+      "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-fr-nl-panel.jsonl.gz",
+      "records": 31,
+      "sha256": "623b9d08d9c5979a11c05280ecd280e0335a8858417a04ce091d9f7a948f30bc",
+      "payload_sha256": "b7d23daf69b2c9b81660578d5c922f9770813b37a265fdfade996f8844fd39e9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-native-epbd-panel.jsonl.gz",
+      "records": 30,
+      "sha256": "50fd70c625647db92de5a362c720dc92811a6b6fc27f8574a8120332ac47d59d",
+      "payload_sha256": "cb78889fa86916a56a7b51914dd4fe62270130abfad6947437b08a0f54c0efcd"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-development-panel.jsonl.gz",
+      "records": 114,
+      "sha256": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+      "payload_sha256": "59ec2e85a99f4a48c939d59bd71802c5c1c488b529e209bfe073a9565f04b560"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-source-role-confirmation-panel.jsonl.gz",
+      "records": 114,
+      "sha256": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+      "payload_sha256": "5d3a5d62161e69b03960641d9350d99639bd054f050cdfc339eb338250f17ef7"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-1-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "8a2cf000a8144a151e43095c43de0407dc27d8a15dfb246989e61de23c53a48f",
+      "payload_sha256": "4490e8a83dd83033b5a06aa1da62f034a84802534e8fea626b4a3184d7b27b3e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-2-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "c564bfb66caf62c6877eede5a1da4892d140beda691eb38a86ee6c87b3286643",
+      "payload_sha256": "2b00d5a9e8e728991fdec7fdbc16792221f004afd6c110d16e105c1e00ac9519"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-3-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "db90106448476553c20af8ac4b02039bc0b75dc83b3fe92bb85c2fa78f502ffe",
+      "payload_sha256": "980bca46a8f04420220615f2b0592a9e302021cf798bd79874b9f84d7a4d1735"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-01-audit-archived-model-scores-against-cli-input-and-options-broad-4-panel.jsonl.gz",
+      "records": 112,
+      "sha256": "68c0fb0b3efac7ef16cc43ebdc5f1ebbbafe419133ffecfe4b6edd23740cfe63",
+      "payload_sha256": "e253f8eed081f23db4274c5cb731c6d49b1cea2d5a70162102e96f652750cfa9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+      "payload_sha256": "2a3f86a2a371404ee3bd4d459432038e0aa122464813399d165edac267ab3a95"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz",
+      "records": 91,
+      "sha256": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+      "payload_sha256": "8f8621bfb18b6d01b0f73bdfaafd40f5f965a93d48331b2dbb41292b05f7c13c"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92",
+      "payload_sha256": "49554aaf95b7f3204200976e3c01f7120786551af4b9f046f6a043825057bd69"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-13-freeze-independent-real-supplier-confirmation-before-the-contextual-fit.jsonl.gz",
+      "records": 109,
+      "sha256": "33013ad5fc5265ac12613cf8b69a1b8fbb99a3c89aed152a917fe362f9ce8c13",
+      "payload_sha256": "a48540032dfc397495d042cebf9d836baa5ef1225a00224ee64f9d59d5fcacce"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-14-freeze-held-out-webtest-single-article-input-views.jsonl.gz",
+      "records": 56,
+      "sha256": "69e0d954e8f7671caa4ffcdfb0c8e1fbf34951c86e58f6dfb59832de5998c511",
+      "payload_sha256": "a6962ac268f9826b72b106c05f6311c984b0e174f4a31893adbd67d7ea4aba77"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-17-freeze-new-broad-confirmation-for-the-contextual-profile.jsonl.gz",
+      "records": 128,
+      "sha256": "995791aaf7d3e401507b8910ed0d4e7665ceb741f7065ea50e28d42aa1104c4b",
+      "payload_sha256": "239a55d816e6b2fc28e2d08d39254c412b1df722e9765ff3e23e146f17704bec"
+    }
+  ],
+  "reviewed": [
+    {
+      "id": "calibration-source-419d0b5ec2ef21ce48296a2f",
+      "expected": null,
+      "evidence_cue": "Plaatduim 14 D1 zwart TXT",
+      "rationale": "The source describes a hinge plate and pivot geometry, contradicting the fastening screw caption. The exact protective finish is unresolved.",
+      "review_group": "holdout-finish-of-hinge-plate"
+    },
+    {
+      "id": "calibration-source-a92c70d090dfed06ea941ac0",
+      "expected": null,
+      "evidence_cue": "Sproeier G2800R",
+      "rationale": "The title names a nozzle, but the G2800R reference does not explicitly identify a pressure washer or another catalogue host.",
+      "review_group": "holdout-model-only-spray-nozzle-host"
+    },
+    {
+      "id": "calibration-source-aba02e17290cb99c8f946c99",
+      "expected": "17148/17280/17436/17437",
+      "evidence_cue": "Tension: 230 V",
+      "rationale": "The supplied hand-held mixing machine includes a mixing paddle and carries an explicit 230-volt mains rating."
+    },
+    {
+      "id": "calibration-source-80ec5bea229edfb800a6b0d8",
+      "expected": null,
+      "evidence_cue": "Matériel: PP",
+      "rationale": "The sold item is a polypropylene 90-degree compression and female-thread elbow for pressure water. The analogous verified exact leaves specify other materials or connection systems.",
+      "review_group": "holdout-polypropylene-pressure-elbow"
+    },
+    {
+      "id": "calibration-source-876edec0b83578337592ba4e",
+      "expected": null,
+      "evidence_cue": "Condensator Ub0800",
+      "rationale": "The capacitor has an opaque host code. The input gives neither a standalone capacitor subtype nor a verified bench grinder host.",
+      "review_group": "holdout-capacitor-unspecified-host"
+    },
+    {
+      "id": "calibration-source-15b7e39d6414319be225dd4b",
+      "expected": null,
+      "evidence_cue": "Motorsteun",
+      "rationale": "The name could identify a machine mount or a lifting support. No model function or attached machine is shown.",
+      "review_group": "holdout-motor-mount-role"
+    },
+    {
+      "id": "calibration-source-c44d27f438a72f3c93bc9a2c",
+      "expected": "6129/6130/6131/201883",
+      "evidence_cue": "Folie waterdicht damp-open",
+      "rationale": "The product is the moisture-resistant membrane used at the cold exterior side of sloping roofs or facades."
+    },
+    {
+      "id": "calibration-source-85a49d5d5fd542894c67c394",
+      "expected": null,
+      "evidence_cue": "Blokkeerpen",
+      "rationale": "The type and host of the locking pin are missing. No fuel-system service function is supported.",
+      "review_group": "holdout-locking-pin-purpose"
+    },
+    {
+      "id": "calibration-source-d01bb903f81f41279b451ae8",
+      "expected": null,
+      "evidence_cue": "Zoolplaat 4191Dwa A",
+      "rationale": "The source names a baseplate and a code without identifying the saw type. The jigsaw-specific branch is unconfirmed.",
+      "review_group": "holdout-baseplate-saw-type"
+    },
+    {
+      "id": "calibration-source-7a738990b9d6063c6590517e",
+      "expected": null,
+      "evidence_cue": "Weerstand 4304T",
+      "rationale": "The supplied item is a resistor. The source provides no way to establish the selected tool or welding role.",
+      "review_group": "holdout-resistor-host"
+    },
+    {
+      "id": "calibration-source-e86c1c23e7f68fdc92a44f08",
+      "expected": null,
+      "evidence_cue": "Kabelbeschermer",
+      "rationale": "Cable protection can be a floor covering, sleeve or appliance component. The source contains only the generic name and code.",
+      "review_group": "holdout-cable-protection-form"
+    },
+    {
+      "id": "calibration-source-971885e05ac46202f6ad5894",
+      "expected": null,
+      "evidence_cue": "Poelie",
+      "rationale": "The sold part is a pulley. The article and opaque model code do not identify a concrete mixer host.",
+      "review_group": "holdout-pulley-equipment-role"
+    },
+    {
+      "id": "calibration-source-6e2c55e77b73b71ce96f6313",
+      "expected": null,
+      "evidence_cue": "Koppelplaat",
+      "rationale": "A coupling plate is named with no dimensions, installation or furniture system.",
+      "review_group": "holdout-coupling-plate-purpose"
+    },
+    {
+      "id": "calibration-source-3b18909a6a46fda655edacb0",
+      "expected": null,
+      "evidence_cue": "Hitteschild",
+      "rationale": "The source provides no supported heat-shield use or material for a specific welding or powered-tool branch.",
+      "review_group": "holdout-heat-shield-context"
+    },
+    {
+      "id": "calibration-source-5519e7fcb304dc9106719270",
+      "expected": null,
+      "evidence_cue": "Name: Starter",
+      "rationale": "The model row does not distinguish an electrical motor starter from a lamp starter or starter accessory.",
+      "review_group": "holdout-starter-purpose"
+    },
+    {
+      "id": "calibration-source-02d5bbdb1bda055f4ac610f2",
+      "expected": null,
+      "evidence_cue": "Verbindingsmoer",
+      "rationale": "Connection nut is generic. The source gives no thread or pneumatic application supporting a particular variant.",
+      "review_group": "holdout-connection-nut-use"
+    },
+    {
+      "id": "calibration-source-69511908c7595ddc310a2dfe",
+      "expected": null,
+      "evidence_cue": "Fits on model: BKM",
+      "rationale": "The valve name and compatible equipment code do not verify the fluid, circuit, or radiator branch.",
+      "review_group": "holdout-valve-operating-medium"
+    },
+    {
+      "id": "calibration-source-00aa3522975f3083b5854b26",
+      "expected": null,
+      "evidence_cue": "sticker,v. afvalbak",
+      "rationale": "The label is intended for a waste receptacle. It does not support the automotive sticker branch indicated by the generic name.",
+      "review_group": "holdout-waste-bin-marker"
+    },
+    {
+      "id": "calibration-source-962914ed6009bca698b7f5aa",
+      "expected": null,
+      "evidence_cue": "Borgmoer",
+      "rationale": "The product is called a locking nut. The available row does not establish bearing use, form, coating or thread standard.",
+      "review_group": "holdout-locknut-variant"
+    },
+    {
+      "id": "calibration-source-2daafacea3f7a2dfa9c1246d",
+      "expected": null,
+      "evidence_cue": "Aandrijfriem",
+      "rationale": "The drive belt lacks the host, its geometry and its reinforcement or material type.",
+      "review_group": "holdout-drive-belt-machine"
+    },
+    {
+      "id": "calibration-source-005f85590a74f213a258eaf1",
+      "expected": null,
+      "evidence_cue": "Spanbout",
+      "rationale": "The supplied clamping bolt has a model code but no fixture, head type or standard that would establish its class.",
+      "review_group": "holdout-clamping-bolt-mechanism"
+    },
+    {
+      "id": "calibration-source-6a92b80e51e0621ecc19c4c6",
+      "expected": null,
+      "evidence_cue": "Spanwiel",
+      "rationale": "The part is a tension wheel. The body does not establish whether it serves chain, belt or another mechanism.",
+      "review_group": "holdout-tension-wheel-medium"
+    },
+    {
+      "id": "calibration-source-9b52ced71cd7a95e0e9bf928",
+      "expected": null,
+      "evidence_cue": "Trekveer",
+      "rationale": "The name is compatible with a draw tape or a spring, and neither an electrical pulling tool nor its power source is established.",
+      "review_group": "holdout-pull-spring-product-role"
+    },
+    {
+      "id": "calibration-source-0bca12e2f43bf7d7f269d77c",
+      "expected": null,
+      "evidence_cue": "Geleidering",
+      "rationale": "The named guide ring lacks an application and material, which are necessary for the specific catalogue families.",
+      "review_group": "holdout-guide-ring-application"
+    },
+    {
+      "id": "calibration-source-5658ca16f36371d1378b9ebc",
+      "expected": null,
+      "evidence_cue": "shift shaft NR. 4",
+      "rationale": "A machine shift shaft is named with a model number, but the evidence does not identify a carpet-removal host or a verified exact alternative.",
+      "review_group": "holdout-shift-shaft-host"
+    },
+    {
+      "id": "calibration-source-c1449be5ae217055028c577f",
+      "expected": null,
+      "evidence_cue": "Dakelement,voor zelfbouwruimte",
+      "rationale": "The sold component is an indoor modular-room roof panel. The named machine-tool and building roof branches lack confirmed matching product scope.",
+      "review_group": "holdout-modular-room-roof-panel"
+    },
+    {
+      "id": "calibration-source-18bd68bae8a0f8cdb54b2a93",
+      "expected": "10838/11911/11928/11931",
+      "evidence_cue": "classic vermet gouge",
+      "rationale": "The sold tool is a handled gouge, with the specific vermet style stated in the product body."
+    },
+    {
+      "id": "calibration-source-6e2fe2b817cf14a453ddc1f4",
+      "expected": "50641/20139/20169/20171",
+      "evidence_cue": "Verbindingsklem,voor mobiel hek",
+      "rationale": "The galvanized physical connector clamps mobile fence panels. The source identifies demarcation equipment and mechanical mounting, with no earthing function."
+    },
+    {
+      "id": "calibration-source-0cb9f1be6fbf48641ae0d459",
+      "expected": null,
+      "evidence_cue": "concrete mixers from Altrad Lescha",
+      "rationale": "The supplied shaft clamp ring is for particular concrete mixers. The standalone axle-clamping tool class does not describe that replacement part.",
+      "review_group": "holdout-concrete-mixer-clamp-ring"
+    },
+    {
+      "id": "calibration-source-ecdc8a63008fe657192e2485",
+      "expected": "2508/2702/2710/264516",
+      "evidence_cue": "this cabinet, model K6233, is a filing cabinet",
+      "rationale": "The cabinet stores documents and folders and has the specified shelf count and dimensions."
+    },
+    {
+      "id": "calibration-source-ec907b95605525bfa0bab7e0",
+      "expected": "10838/11560/11641/11642",
+      "evidence_cue": "impact-resistant cellulose acetate",
+      "rationale": "The sold article is the plastic replacement head, with explicit acetate material and compatibility to a soft hammer."
+    },
+    {
+      "id": "calibration-source-fb7fe2de50bcbbefb6621eac",
+      "expected": null,
+      "evidence_cue": "ABC ADAMAS spuitmond rvs A2",
+      "rationale": "The product is a stainless nozzle. The source does not establish the blasting cabinet that would justify the expected accessory branch.",
+      "review_group": "holdout-stainless-nozzle-host"
+    },
+    {
+      "id": "calibration-source-b20bfaede662ba1f57a6dae3",
+      "expected": "10838/11993/12053/12061",
+      "evidence_cue": "Steel construction clamp with extra strong grip",
+      "rationale": "The complete steel construction clamp has jaw, screw and load specifications, with metalworking use."
+    },
+    {
+      "id": "calibration-source-eb21ebe48780fdd001a1a2e6",
+      "expected": null,
+      "evidence_cue": "Plastic cooling box (this is where the cooling pump is mounted)",
+      "rationale": "The box mounts a separate cooling pump. This is a replacement reservoir and does not justify the complete refrigerator class.",
+      "review_group": "holdout-cooling-pump-reservoir"
+    },
+    {
+      "id": "calibration-source-bac7fa77cb42f7849d2b2384",
+      "expected": null,
+      "evidence_cue": "deaeration valve",
+      "rationale": "The detailed text names a deaeration valve for a machine. A general ventilation-air outlet cannot be verified from the supplied mechanical details.",
+      "review_group": "holdout-deaeration-valve-medium"
+    }
+  ],
+  "purpose": "confidence_calibration_confirmation"
+}

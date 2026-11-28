@@ -1,0 +1,55 @@
+{
+  "id": "teacher-confidence-2h-20261128-32-freeze-real-supplier-products-in-the-untruncated-webtest-paste-shape",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_form_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-32-freeze-real-supplier-products-in-the-untruncated-webtest-paste-shape.json"
+  ],
+  "scope": "Use 34 previously frozen exact real-source groups and 18 separately verified difficult review cases. No normalized text may exceed the existing single-field ingestion bound. This is a matched input-shape transfer, separate from fitting.",
+  "hypothesis": "Independent reviewed real supplier text retains useful calibrated confidence when pasted instead of uploaded.",
+  "run_limit_seconds": 127,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-32-reviewed-original-complete-text-source.jsonl.gz": "fd2158c10929481a516f95b9d5c1d4e7bbe7e14fd2057fc5bf6af8804710832b",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-32-difficult-original-complete-text-source.jsonl.gz": "aa44857d8782b5f72aa62adfa8cad4cc4f2295e9cc67db1aa7f9f4769654b108"
+  },
+  "implementations": {
+    "tools/hill_confidence_form_panel.py": "8ceabd1f237ac20dad4cef6415ebf9eadea4ad5c162a79a41c697243265a1a31",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/breadth_datasets.py": "6b022e650630958dd52a06f8853d5c242caaaabb691aef682168234c2f10b9e1",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_inline.py": "9cec56ecade2b70614b979eb4b04262a44561d92213f3cd082295e206ffd9e1e"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "seed": 32726,
+  "cohorts": {
+    "reviewed-original": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-32-reviewed-original-complete-text-source.jsonl.gz",
+        "records": 41,
+        "sha256": "fd2158c10929481a516f95b9d5c1d4e7bbe7e14fd2057fc5bf6af8804710832b",
+        "payload_sha256": "76325e90046e7f0b2b803253f5411b438d96a3165f9f5235ba189154bb3bfe6b"
+      },
+      "eligible": true,
+      "count": 34
+    },
+    "difficult-original": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-32-difficult-original-complete-text-source.jsonl.gz",
+        "records": 28,
+        "sha256": "aa44857d8782b5f72aa62adfa8cad4cc4f2295e9cc67db1aa7f9f4769654b108",
+        "payload_sha256": "d21374fa59e779e6419075bc5d0eb54a087cfee6c33ab09b9fba2b19043608dc"
+      },
+      "eligible": false,
+      "count": 18
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "teacher-confidence-2h-20261128-37-verify-active-profile-through-cli-and-existing-bun-form-and-batch-upload",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_preview_smoke.py",
+    "--config",
+    "experiments/configs/teacher-confidence-2h-20261128-37-verify-active-profile-through-cli-and-existing-bun-form-and-batch-upload.json"
+  ],
+  "scope": "Real local CLI process plus the existing Bun request handler, without public network access. Assert exact match for verified single article and agreement across single, JSON upload and direct CLI; assert null on actual ambiguity and invalid input and verify example XML upload.",
+  "hypothesis": "The selected CPU profile appears identically through the normal CLI and native form and upload consumers.",
+  "run_limit_seconds": 300,
+  "inputs": {
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3.json": "afe10f3db66b92a2086deeb358e1c71b940b3a24eba9a3bb8a6a4a27f600cd50",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-14-freeze-held-out-webtest-single-article-input-views-form-inputs.jsonl.gz": "b960fd4b0cf17104175470adf320751dc66397a2da624a4fbb2ae02608aef3ff",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-21-verify-contextual-confidence-on-the-description-only-webtest-payload.jsonl.gz": "cea284ece343152b059511d6731404d5b143e2c234586e48292e59e82dcc40ce",
+    "tasks/product-classification/deliverables/Cliscript/classify": "faf5bdf95c47b9678342d890517354e4b5fe16f7d9b7a4514ae0e60b14b60f54",
+    "tasks/ezbaseclassification/deliverables/WebTest/server.ts": "909fe7d4689021b56006262c76f09032230bb3101909ac00f2277a04bba76119",
+    "tasks/ezbaseclassification/deliverables/WebTest/example.xml": "c79091afbcfe523b93a3f730b7109806ebcb96371a69e24957af80b4902b344e"
+  },
+  "implementations": {
+    "tools/hill_confidence_preview_smoke.py": "683a25137eb1fd5c2253eae8e4759f47af2b87cc280d00c3063ad76474c2a19a",
+    "deliverables/Cliscript/classify.py": "9e5e7dae75efeded93e8167bc853b32aa1a1a762ff367e012b391bc018631289",
+    "deliverables/agenttrained/runtime/confidence.py": "b85eef150bc3954099061a67684765b19262c094c8807b85a1794986fd861849",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_inline.py": "9cec56ecade2b70614b979eb4b04262a44561d92213f3cd082295e206ffd9e1e",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/confidence_pasted_supplier.py": "75439a373c850460836d3dc5cd21488ab3023fd5ad082736c7dc713f67af25f9"
+  },
+  "profile_id": "ezbase-context-912-confidence-cpu-v3",
+  "server": "tasks/ezbaseclassification/deliverables/WebTest/server.ts",
+  "example_xml": "tasks/ezbaseclassification/deliverables/WebTest/example.xml",
+  "exact": {
+    "input": {
+      "ProductId": "form-native-anchor-8453b7b07f27e1a09989d889",
+      "Description": "Persluchtleiding\nPersluchtleiding Ø 15mm, 25m\nKind: Perslucht\nBrand: Metabo\nSpecificationHeader: uitvoering: Flexibel (rollen)\nuitvoering: Flexibel (rollen)\nlengte: 25 m\nmateriaal: Kunststof\nbinnen-Ø: 12 mm\nbuiten-Ø: 15 mm"
+    },
+    "expected": "18438/55955/55956/55957"
+  },
+  "ambiguous": {
+    "input": {
+      "ProductId": "form-source-role-confirmation-1551",
+      "Description": "Sortiment auf Anfrage\nFräskopf Universal / Konkav-Fräskopf"
+    }
+  }
+}
