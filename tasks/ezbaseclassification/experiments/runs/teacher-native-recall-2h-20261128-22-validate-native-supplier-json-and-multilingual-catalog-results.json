@@ -1,0 +1,63 @@
+{
+  "id": "teacher-native-recall-2h-20261128-22-validate-native-supplier-json-and-multilingual-catalog-results",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_source_result_contract.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-22-validate-native-supplier-json-and-multilingual-catalog-results.json"
+  ],
+  "scope": "Experimental recorded native outcomes serialize independently through the published JSON Schema and immutable catalog.",
+  "hypothesis": "Guarded native decisions preserve original product identities and source addresses across all four official locales.",
+  "run_limit_seconds": 150,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-22-guarded-review-source-panel.jsonl.gz": "879a41733dcca5f9cb1bc703c58ef93649d38c3d17f28d6b77db016502192807",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-22-selected-matched-decisions.jsonl": "dbfce1828c8480722ebc3458d4c5899e9b11ce4fc8e98342e7e5e70b0f179bab"
+  },
+  "implementations": {
+    "tools/hill_source_result_contract.py": "c7f4fc799394fc73aad8826949c1b468fc4e96d56997abd6f41d29755e6f3bfd",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "schema": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json",
+  "model_identifier": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+  "request_locales": [
+    "nl-NL",
+    "de",
+    "en",
+    "fr"
+  ],
+  "cohorts": {
+    "reviewed native transfer": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-22-guarded-review-source-panel.jsonl.gz",
+        "records": 34,
+        "sha256": "879a41733dcca5f9cb1bc703c58ef93649d38c3d17f28d6b77db016502192807",
+        "payload_sha256": "5dcebb9ba889ffa93891f9f29fdbff72aa0433cc4c660ef087fb355b9d7a2bd5"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-22-selected-matched-decisions.jsonl",
+        "sha256": "dbfce1828c8480722ebc3458d4c5899e9b11ce4fc8e98342e7e5e70b0f179bab"
+      },
+      "menu_field": "candidate_menu"
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T14:57:21.607567+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.414,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T14:57:23.075485+00:00"
+}

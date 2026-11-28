@@ -1,0 +1,53 @@
+{
+  "id": "teacher-native-recall-2h-20261128-15-apply-explicit-unselected-or-conflicting-source-review-to-development",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_supplier_role_review_replay.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-15-apply-explicit-unselected-or-conflicting-source-review-to-development.json"
+  ],
+  "scope": "Reconcile the cached decision traces. Explicit-role veto applies to the original rank arm and the original roles-plus-order arm independently.",
+  "hypothesis": "Explicit contradictions and an absent ordered variant should resolve to review on the same scored articles.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-13-check-strict-catalog-sale-role-signals-in-development-and-native-text-golden-development.jsonl.gz": "819f7a3608998cb7f82a82165d7ce422a2fbde98c4bed722251732de6903118a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-14-test-explicitly-supplied-variant-order-on-locked-development-matches.jsonl": "07d1ad865113eb96cca8754c9083b5d7d7f11b70f0510e308ec386dbabd107db"
+  },
+  "implementations": {
+    "tools/hill_supplier_role_review_replay.py": "acca0f8c39401bedf6e4085547a03485c392b4446f9e6fd6796ba061acaef0e0",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "cohorts": {
+    "development": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-13-check-strict-catalog-sale-role-signals-in-development-and-native-text-golden-development.jsonl.gz",
+        "records": 114,
+        "sha256": "819f7a3608998cb7f82a82165d7ce422a2fbde98c4bed722251732de6903118a",
+        "payload_sha256": "718ad760daa38af35c9e9799a9a6d151033f6dc2de908cb9100f974de0491be6"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-14-test-explicitly-supplied-variant-order-on-locked-development-matches.jsonl",
+        "sha256": "07d1ad865113eb96cca8754c9083b5d7d7f11b70f0510e308ec386dbabd107db",
+        "arm": "reference"
+      }
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T14:40:24.982399+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.0,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T14:40:26.209879+00:00"
+}

@@ -1,0 +1,305 @@
+{
+  "id": "teacher-native-recall-2h-20261128-38-freeze-manually-reviewed-epbd-types-and-out-of-scope-controls",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_freeze_reviewed_epbd_context.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-38-freeze-manually-reviewed-epbd-types-and-out-of-scope-controls.json"
+  ],
+  "scope": "Validate every original workbook location and all known groups. Use independent EZ-base exact grading with scoped controls. The external codes themselves are never copied as EZ-base classifications.",
+  "hypothesis": "External glossary labels can strengthen a source-supported exact type but cannot establish missing product details.",
+  "run_limit_seconds": 230,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-34-compare-epbd-menus-with-and-without-glossary-context-ungraded-pairs.jsonl.gz": "0a0689eaff774527d881001b18647f0266ced4fc20204c08f5e45a4aeb4d13d9",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/brand-heading-affected-and-reviewed-epbd-29.jsonl.gz": "fa15225bcee8bb93fbd5cdfac9a4a9297c3a2d023702eebbcd10298f32b235cc",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles.jsonl.gz": "74a747758a7a4fd75437d79af2bfaf3ff1a4243d75f5e56f40b6161154df45b0"
+  },
+  "implementations": {
+    "tools/hill_freeze_reviewed_epbd_context.py": "22e0336876e9094dff2144d9e4c125c5ddfb242ea26c2c3669d5eaa2cd770041",
+    "tools/hill_epbd_workbook_context.py": "8bda16d6f0b2b5e6f1b456f7275389a8e7eab0cd3db0038da7f216f667362ee7",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "workbook": "tasks/ezbaseclassification/input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx",
+  "sample": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-34-compare-epbd-menus-with-and-without-glossary-context-ungraded-pairs.jsonl.gz",
+    "records": 96,
+    "sha256": "0a0689eaff774527d881001b18647f0266ced4fc20204c08f5e45a4aeb4d13d9",
+    "payload_sha256": "e9763d6e82f211d5878d07e4f787fcdd0ba74a0180affba1e82090e5a474007a"
+  },
+  "previous_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/brand-heading-affected-and-reviewed-epbd-29.jsonl.gz",
+      "records": 29,
+      "sha256": "fa15225bcee8bb93fbd5cdfac9a4a9297c3a2d023702eebbcd10298f32b235cc",
+      "payload_sha256": "09dfa8fd161756600d7b050398397d97befffcf735c55902130c724437866ca3"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+      "records": 212,
+      "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+      "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles.jsonl.gz",
+      "records": 39,
+      "sha256": "74a747758a7a4fd75437d79af2bfaf3ff1a4243d75f5e56f40b6161154df45b0",
+      "payload_sha256": "733c8a199f2013a8c773e43c79d0e37c73e9df8a3fdfbc11ec70c87e9640e1b9"
+    }
+  ],
+  "reviews": [
+    {
+      "product_id": "EASY Roll",
+      "category": "Minerale wol",
+      "expected": null,
+      "group": "epbd-reviewed-001",
+      "rationale": "The glossary confirms manufactured mineral wool without distinguishing glass wool and stone wool. The opaque roll name does not supply a composition."
+    },
+    {
+      "product_id": "Sto-Panneau Fibre de Bois sous-couche UM 040_x000D_\nSto-Houtvezel onderplaat UM 040",
+      "category": "Houtvezel",
+      "expected": null,
+      "group": "epbd-reviewed-004",
+      "rationale": "The source confirms a wood-fibre underboard. It does not establish a cement-bound wood-wool board, and the exact wood-fibre substrate class is unresolved."
+    },
+    {
+      "product_id": "HemKor™ Jute Blend",
+      "category": "Materiaal op basis van dierlijke en/of plantaardige vezels (schapenwol, hennep, linnen, stro, pluimen, ...)",
+      "expected": null,
+      "group": "epbd-reviewed-005",
+      "rationale": "The jute blend indicates plant fibres, with no corroborated current level-four building insulation leaf."
+    },
+    {
+      "product_id": "Optim-R 25",
+      "category": "Vacuum isolatie paneel",
+      "expected": null,
+      "group": "epbd-reviewed-008",
+      "rationale": "The data describe a vacuum insulation panel. Neither its internal core nor an exact current insulation-panel type is supplied."
+    },
+    {
+      "product_id": "F",
+      "category": "Cellulair glas",
+      "expected": null,
+      "group": "epbd-reviewed-009",
+      "rationale": "The thermal sheet names cellular glass. The offer is not either of the catalog mineral-wool material classes."
+    },
+    {
+      "product_id": "Optimax",
+      "category": "Geëxpandeerd polystyreen",
+      "expected": null,
+      "group": "epbd-reviewed-013",
+      "rationale": "The certified material is expanded polystyrene. Product form and a fitting exact catalog leaf remain unverified."
+    },
+    {
+      "product_id": "Styrodur 3000CS-(120) (v2019)",
+      "category": "Geëxtrudeerd polystyreen",
+      "expected": null,
+      "group": "epbd-reviewed-015",
+      "rationale": "The thermal sheet identifies extruded polystyrene, with no matching current level-four insulation category verified."
+    },
+    {
+      "product_id": "Kooltherm K12 15-24",
+      "category": "Fenolschuim",
+      "expected": null,
+      "group": "epbd-reviewed-019",
+      "rationale": "The title identifies a frame board made of phenolic foam, distinct from conventional PU or mineral-wool materials."
+    },
+    {
+      "product_id": "Supafil Loft 045 (v2021)",
+      "category": "Minerale wol - in bulk",
+      "expected": null,
+      "group": "epbd-reviewed-023",
+      "rationale": "Loose mineral wool cannot be reliably assigned to one of the catalog's glass- or stone-wool leaves without the material subtype."
+    },
+    {
+      "product_id": "iQ3 (25 ≤ ρ ≤ 35)",
+      "category": "Cellulose - in bulk",
+      "expected": null,
+      "group": "epbd-reviewed-026",
+      "rationale": "The recognized product is loose cellulose insulation, which is distinct from cellulose cleaning materials and current insulation classes."
+    },
+    {
+      "product_id": "EKOPRODUR S10-HP (90 ≤ d ≤ 310)",
+      "category": "Polyurethaan hardschuim - gespoten",
+      "expected": null,
+      "group": "epbd-reviewed-033",
+      "rationale": "The worksite-applied sprayed rigid PU insulation does not establish the packaging or mixture of the available assembly-foam classes."
+    },
+    {
+      "product_id": "Isotrie 320",
+      "category": "Polyurethaan hardschuim - geïnjecteerd",
+      "expected": null,
+      "group": "epbd-reviewed-036",
+      "rationale": "The workbook identifies injected cavity insulation. The actual wall mixture and package form are unavailable."
+    },
+    {
+      "product_id": "S 490/7.5",
+      "category": "Metselwerkelement - steen van gebakken aarde",
+      "expected": null,
+      "group": "epbd-reviewed-039",
+      "rationale": "The authority lists a fired-clay masonry element. The offered title does not establish masonry face, application or an exact category."
+    },
+    {
+      "product_id": "ISOAS19",
+      "category": "Metselwerkelement - beton met aggregaten (gewone en lichte aggregaten)",
+      "expected": null,
+      "group": "epbd-reviewed-041",
+      "rationale": "The block is specified broadly as aggregate concrete masonry. The provided record cannot resolve its applicable concrete block subtype."
+    },
+    {
+      "product_id": "PP 4/0,50 150 012 (v2020)",
+      "category": "Metselwerkelement - geautoclaveerde cellenbeton",
+      "expected": "6129/70909/270497/270498",
+      "group": "6129/70909/270497",
+      "rationale": "The certified Dutch and French glossary identifies an autoclaved cellular concrete masonry element and provides the specific block ID and recognized physical grade. The current catalog contains a matching cellular-concrete stone leaf."
+    },
+    {
+      "product_id": "Ultriso Gold  LL",
+      "category": "Beton en mortel - licht beton en mortel met lichte isolerende vulstoffen (densiteit < 1600 kg/m³)",
+      "expected": null,
+      "group": "epbd-reviewed-045",
+      "rationale": "The certified low-density concrete or mortar category covers multiple material forms, while the trade name gives no exact evidence."
+    },
+    {
+      "product_id": "N31",
+      "category": "Composietproduct (sandwichpaneel, enz.)",
+      "expected": null,
+      "group": "epbd-reviewed-047",
+      "rationale": "The insulating formwork block name does not determine the composition and assembly required for a matching formwork variant."
+    },
+    {
+      "product_id": "Système Perliton toiture 18 cm avec panneaux en EPS_x000D_\nPerliton daksysteem 18 cm met EPS-platen",
+      "category": "Anderen (glas, bitumen, plastiek, enz.)",
+      "expected": null,
+      "group": "epbd-reviewed-050",
+      "rationale": "The supplied record refers to an entire thermal roofing system with EPS panels. It does not select one particular panel or roof accessory."
+    },
+    {
+      "product_id": "Boflex_M-Screen 8501_0202_O",
+      "category": "Buitenzonwering met doek",
+      "expected": null,
+      "group": "epbd-reviewed-051",
+      "rationale": "The data describe exterior fabric shading without establishing that the individual article supplies a whole installed system or a replacement textile."
+    },
+    {
+      "product_id": "Verano_Orchestra Max _U171_O (v2020)",
+      "category": "Buitenzonwering met lamellen",
+      "expected": null,
+      "group": "epbd-reviewed-053",
+      "rationale": "Exterior slatted shading is described, but the product configuration and mounting evidence are insufficient for a unique current leaf."
+    },
+    {
+      "product_id": "Verano_Lamel_RV39_2_O (v2020)",
+      "category": "Luiken en rolluiken",
+      "expected": null,
+      "group": "epbd-reviewed-054",
+      "rationale": "The visible marketed unit is a slat type, while the broad source group also covers complete shutters. A complete shutter classification is not justified."
+    },
+    {
+      "product_id": "Winsol_P-Screen 4.1 N_80552 B_I",
+      "category": "Binnenzonwering met doek",
+      "expected": null,
+      "group": "epbd-reviewed-056",
+      "rationale": "Indoor fabric shading is not associated with a vehicle, roof window or any other catalog-specific mounting scope."
+    },
+    {
+      "product_id": "Tunal 75 ep-ZR HIGH",
+      "category": "Regelbare Toevoeropening met variabele lengte",
+      "expected": null,
+      "group": "epbd-reviewed-060",
+      "rationale": "The adjustable air inlet description lacks material, shape and mounting details needed by the offered ventilation grille families."
+    },
+    {
+      "product_id": "Rolvent Rolluik ST-1001 (v2024)",
+      "category": null,
+      "expected": null,
+      "group": "epbd-reviewed-066",
+      "rationale": "The original branded title spans a combined roller shutter and ventilator context; its detailed external code has no matched description."
+    },
+    {
+      "product_id": "Cube - 425",
+      "category": "Ventilator en ventilatiegroep met één enkele luchtstroom",
+      "expected": null,
+      "group": "epbd-reviewed-071",
+      "rationale": "The source identifies a single-airflow group without fan geometry or assembly specifics needed to pick a catalog ventilation leaf."
+    },
+    {
+      "product_id": "Flux Go Wall 330",
+      "category": "Ventilatiegroep met 2 luchtstromen en met warmteterugwinning",
+      "expected": null,
+      "group": "epbd-reviewed-073",
+      "rationale": "The physically described two-flow heat-recovery unit is a full ventilation system. Generic fans, grilles and accessory leaves do not resolve it."
+    },
+    {
+      "product_id": "Ubiflux F CO2 0,70",
+      "category": "Vraaggestuurde Ventilatiesysteem (EPW)",
+      "expected": null,
+      "group": "epbd-reviewed-074",
+      "rationale": "A demand-controlled ventilation system remains unresolved at level four, with only a product code and family-level description."
+    },
+    {
+      "product_id": "SensAIR SMART CO2 Local Fréduc 0,79_x000D_\nSensAIR SMART CO2 Ruimte Freduct 0,79",
+      "category": null,
+      "expected": null,
+      "group": "epbd-reviewed-084",
+      "rationale": "The named CO2 room system could contain controls and sensors. The source does not state a separately sold sensor or module."
+    },
+    {
+      "product_id": "HRV R61",
+      "category": null,
+      "expected": null,
+      "group": "epbd-reviewed-090",
+      "rationale": "The printed name is a model code with no matched detailed glossary definition or independent sold-component description."
+    },
+    {
+      "product_id": "D150EP II CO2 Duo",
+      "category": null,
+      "expected": null,
+      "group": "epbd-reviewed-095",
+      "rationale": "The short Vasco source name and unmapped performance category leave the supplied ventilation assembly unresolved."
+    }
+  ]
+}

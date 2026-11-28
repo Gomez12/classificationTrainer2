@@ -1,0 +1,83 @@
+{
+  "id": "teacher-native-recall-2h-20261128-05-freeze-independently-reviewed-original-source-transfer-articles",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_freeze_prospective_supplier_sample.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-05-freeze-independently-reviewed-original-source-transfer-articles.json"
+  ],
+  "scope": "Freeze manually verified labels from a finite targeted sample. Keep each manufacturing series together and explicitly retain ambiguities. No fitting eligibility.",
+  "hypothesis": "Distinct original supplier articles with verified sold roles can provide a practical transfer check for the experimental short menus.",
+  "run_limit_seconds": 190,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-04-scan-new-native-transfer-candidates-with-source-series-diversity.json": "37ae9320b0923e291472f0b5508da6b3d2e3bf096cdeecbedfd858cb39ac316a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-04-scan-new-native-transfer-candidates-with-source-series-diversity.jsonl.gz": "12671eecd68b4c71bace9c17b0b0bdac273dcf0bf2b2353e08d83526d2ac4b82",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-01-locate-missing-exact-options-across-reviewed-native-panels-ranked-views.jsonl.gz": "a93678cf7647b3e32271786afc0560411b3a7e02d92a75426469e8a9e4f1e1af",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_BRUMBERG.xml": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_RUTENBECK.xml": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/bmecat_etim_5.0.xml": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2"
+  },
+  "implementations": {
+    "tools/hill_freeze_prospective_supplier_sample.py": "3869697c9f3360ee0b58f690892a94e206bab5dfac24aa8dbbae6ff3172a3843",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a"
+  },
+  "profile": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-04-scan-new-native-transfer-candidates-with-source-series-diversity.json",
+    "sha256": "37ae9320b0923e291472f0b5508da6b3d2e3bf096cdeecbedfd858cb39ac316a"
+  },
+  "prior_native_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-01-locate-missing-exact-options-across-reviewed-native-panels-ranked-views.jsonl.gz",
+      "records": 178,
+      "sha256": "a93678cf7647b3e32271786afc0560411b3a7e02d92a75426469e8a9e4f1e1af",
+      "payload_sha256": "83e676e5a8f4c72e4a1389b782f2b300afe7ab9aba5dbe3628678336ffdfff06"
+    }
+  ],
+  "reviews": [],
+  "excluded_fit_families": [
+    {
+      "product_id": "H530978",
+      "family": "18438/343715/345678"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T14:21:02.930443+00:00",
+  "status": "failed",
+  "elapsed_seconds": 12.289,
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-28T14:21:15.261631+00:00"
+}

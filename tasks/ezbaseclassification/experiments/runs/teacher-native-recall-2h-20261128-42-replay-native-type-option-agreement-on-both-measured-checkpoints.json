@@ -1,0 +1,96 @@
+{
+  "id": "teacher-native-recall-2h-20261128-42-replay-native-type-option-agreement-on-both-measured-checkpoints",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reconcile_qualified_native_options.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-42-replay-native-type-option-agreement-on-both-measured-checkpoints.json"
+  ],
+  "scope": "Retrospective replay with no new inference. Include both native cohorts and checkpoints. Do not treat this outcome-guided policy as an independent confirmation.",
+  "hypothesis": "If source facts added a specific type, require the model to select that same type before issuing a changed-menu classification.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-30-compare-expanded-native-type-options-on-matched-article-pairs.jsonl": "229a589de9b10713f17b5363d7dfe41e083d5aa02e34f29c0c7ff5f04931c682",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-41-evaluate-conservative-source-role-checkpoint-with-expanded-native-options.jsonl": "18427cd2d5e57da861b0aa7dac623fa88c79a952eeef857083a4afbff99f38aa",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-36-test-trained-model-with-confirmed-native-type-option-reservations.jsonl": "b553d8acd3c54bd282093bfb739899916dac486a4465ae2c2cda9df47fd4ef23"
+  },
+  "implementations": {
+    "tools/hill_reconcile_qualified_native_options.py": "915ebc057f47da603e7e117606eedcb3267e9b7bc24175bf06d3f4b54702fc46",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "cohorts": {
+    "212 development articles with Context 912": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+        "records": 212,
+        "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+        "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-30-compare-expanded-native-type-options-on-matched-article-pairs.jsonl",
+        "sha256": "229a589de9b10713f17b5363d7dfe41e083d5aa02e34f29c0c7ff5f04931c682",
+        "arm": "reference"
+      }
+    },
+    "212 development articles with Context 1104": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+        "records": 212,
+        "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+        "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-41-evaluate-conservative-source-role-checkpoint-with-expanded-native-options.jsonl",
+        "sha256": "18427cd2d5e57da861b0aa7dac623fa88c79a952eeef857083a4afbff99f38aa",
+        "arm": "reference"
+      }
+    },
+    "39 new source articles with Context 912": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl",
+        "sha256": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1",
+        "arm": "reference"
+      }
+    },
+    "39 new source articles with Context 1104": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-36-test-trained-model-with-confirmed-native-type-option-reservations.jsonl",
+        "sha256": "b553d8acd3c54bd282093bfb739899916dac486a4465ae2c2cda9df47fd4ef23",
+        "arm": "reference"
+      }
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T16:04:37.721224+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.836,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T16:04:38.765250+00:00"
+}

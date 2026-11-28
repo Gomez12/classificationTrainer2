@@ -1,0 +1,98 @@
+{
+  "id": "teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_freeze_prospective_supplier_sample.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles.json"
+  ],
+  "scope": "Freeze only independent human-reviewed native source views, with one or two per taxonomy family. Respect evidence limits and exclude fitted families.",
+  "hypothesis": "Review original exact sold products and near misses from previously unused product series and additional native layouts.",
+  "run_limit_seconds": 240,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-31-screen-disjoint-supplier-articles-across-original-and-workbook-formats.json": "8a406ed81dce3f366e385f752e099c180b713f582112aed79fc7b2b31d5b0b35",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-31-screen-disjoint-supplier-articles-across-original-and-workbook-formats.jsonl.gz": "2c9c74c0bcc8bc6ef24e39d64d391e0b2044dff62c05c0982d01ee76266f1d07",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2"
+  },
+  "implementations": {
+    "tools/hill_freeze_prospective_supplier_sample.py": "3869697c9f3360ee0b58f690892a94e206bab5dfac24aa8dbbae6ff3172a3843",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a"
+  },
+  "profile": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-31-screen-disjoint-supplier-articles-across-original-and-workbook-formats.json",
+    "sha256": "8a406ed81dce3f366e385f752e099c180b713f582112aed79fc7b2b31d5b0b35"
+  },
+  "prior_native_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+      "records": 212,
+      "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+      "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+    }
+  ],
+  "reviews": [],
+  "excluded_fit_families": [
+    {
+      "product": "659029",
+      "fitted_family": "20323/20669/64853"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T15:36:59.719712+00:00",
+  "status": "completed",
+  "elapsed_seconds": 14.666,
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T15:37:14.432436+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "teacher-native-recall-2h-20261128-21-confirm-fixed-source-review-and-projected-choice-fallback-on-disjoint-families",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reconcile_supplier_role_projection.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-21-confirm-fixed-source-review-and-projected-choice-fallback-on-disjoint-families.json"
+  ],
+  "scope": "Both complete original/candidate traces checked against frozen raw input, menus, projected input and unchanged catalog matcher.",
+  "hypothesis": "Independent source roles preserve the original propositions and improve accurate choices and appropriate reviews.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-16-freeze-matched-projection-with-separate-comparisons-removed-development.jsonl.gz": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-17-compare-exact-sold-text-with-original-comparison-clauses.jsonl": "a172e8ddb011df4187dd2d4f1c6bb18d76456bfab2fb2aa1114808e16a792328",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-19-freeze-unchanged-guarded-projection-on-independent-layout-families-confirmation.jsonl.gz": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-20-confirm-raw-and-sold-only-prompts-on-114-unseen-protected-families.jsonl": "56f85a52351cd8e5b53c226bd19e911bc5397a6f123679041a3e96921bf0075d"
+  },
+  "implementations": {
+    "tools/hill_reconcile_supplier_role_projection.py": "e8e1e0a329d06a832333f754cf3de25221e0be841eca67f68704d967f288457e",
+    "tools/hill_supplier_role_review_replay.py": "acca0f8c39401bedf6e4085547a03485c392b4446f9e6fd6796ba061acaef0e0",
+    "tools/hill_explicit_supplier_role_options.py": "6fd9ce2e1bf6ff454afd21a4956b156e5dc6321584cb2b4d27593340ad4d3ee5",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "cohorts": {
+    "development": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-16-freeze-matched-projection-with-separate-comparisons-removed-development.jsonl.gz",
+        "records": 114,
+        "sha256": "1712c1cc84c38c198ebfb9c77e26895097d86720a8c9a828bdae1748625661e8",
+        "payload_sha256": "59ec2e85a99f4a48c939d59bd71802c5c1c488b529e209bfe073a9565f04b560"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-17-compare-exact-sold-text-with-original-comparison-clauses.jsonl",
+        "sha256": "a172e8ddb011df4187dd2d4f1c6bb18d76456bfab2fb2aa1114808e16a792328",
+        "arm": "reference"
+      }
+    },
+    "confirmation": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-19-freeze-unchanged-guarded-projection-on-independent-layout-families-confirmation.jsonl.gz",
+        "records": 114,
+        "sha256": "8e28c8944565e074596c1f7c01b4cef76a1f3c98b2a31f8313bbd5320a5125ae",
+        "payload_sha256": "5d3a5d62161e69b03960641d9350d99639bd054f050cdfc339eb338250f17ef7"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-20-confirm-raw-and-sold-only-prompts-on-114-unseen-protected-families.jsonl",
+        "sha256": "56f85a52351cd8e5b53c226bd19e911bc5397a6f123679041a3e96921bf0075d",
+        "arm": "reference"
+      }
+    }
+  },
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T14:56:56.596283+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.37,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T14:56:58.183993+00:00"
+}

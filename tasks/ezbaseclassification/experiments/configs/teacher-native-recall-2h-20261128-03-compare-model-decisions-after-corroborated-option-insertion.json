@@ -1,0 +1,79 @@
+{
+  "id": "teacher-native-recall-2h-20261128-03-compare-model-decisions-after-corroborated-option-insertion",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_department_collision_compare.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-03-compare-model-decisions-after-corroborated-option-insertion.json"
+  ],
+  "scope": "Native development comparison. Only nine ranked menus changed in 178 matched article views; the remaining results use the same pinned prompts.",
+  "hypothesis": "Context 912 selects newly available exact supplier options when they are supported by product facts.",
+  "run_limit_seconds": 170,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-03-prior-reference-union.jsonl": "ff4786abf8540889e915794c3cd716db49bf6520c2799f87bda72c13cfa8e5f1",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-06-compare-context-912-with-guarded-source-options.jsonl": "3746b275fdff4bded576e7b082f59c130fa8713e86f0c4b55a1fc18ddbf4d88f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-26-measure-context-912-on-newly-reviewed-native-source-views.jsonl": "c27b760067af67a0b11b8e6b89e6c301bc266f0ebc2cf47aeeebe5c2618df85c",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-02-screen-corroborated-product-types-in-the-short-menu.jsonl.gz": "227f4ca8cf97f9507bc6e11c9c8c1e1924a05c4d79c3b9bf6c19328f08e3af19"
+  },
+  "implementations": {
+    "tools/hill_department_collision_compare.py": "71023454d96f32c9266d8a4c5046bee15d2479b6f29da1157f59e7758f39d9f7",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-02-screen-corroborated-product-types-in-the-short-menu.jsonl.gz",
+    "records": 178,
+    "sha256": "227f4ca8cf97f9507bc6e11c9c8c1e1924a05c4d79c3b9bf6c19328f08e3af19",
+    "payload_sha256": "bb95ea26dc45bb7103f9428c1112d8a67b8a48aa2da7f2a99337f3f770108143"
+  },
+  "department_options": false,
+  "use_candidate_menu": true,
+  "use_candidate_evidence": false,
+  "reference_trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-03-prior-reference-union.jsonl",
+    "sha256": "ff4786abf8540889e915794c3cd716db49bf6520c2799f87bda72c13cfa8e5f1"
+  }
+}

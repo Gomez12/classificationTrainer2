@@ -1,0 +1,490 @@
+{
+  "id": "teacher-native-recall-2h-20261128-31-screen-disjoint-supplier-articles-across-original-and-workbook-formats",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_scan_typed_supplier_examples.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-31-screen-disjoint-supplier-articles-across-original-and-workbook-formats.json"
+  ],
+  "scope": "Scan original spreadsheets, CSV, DATANORM and BMEcat exports. Treat every emitted sample as ungraded until reviewed.",
+  "hypothesis": "The protected native study should include changed format sources and other supplied product identities, including near-miss controls.",
+  "run_limit_seconds": 410,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-201-verify-all-added-inputs-with-the-final-downloaded-supplier-reader.json": "8d5a9582295300cf34e9a4a355ff2d11effc37e25bd364b07222e48b2d25a752",
+    "tasks/ezbaseclassification/experiments/configs/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.json": "1edbfb08058514ec8c7c57a808c32f1fba139b205d0e93a9a126ac50f3cb2f81",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418"
+  },
+  "implementations": {
+    "tools/hill_scan_typed_supplier_examples.py": "897129cda73ced0549577aead554a05b30049019a3ab5b0f496eedbdfa9a70ba",
+    "tools/hill_corroborated_supplier_types.py": "4efca24299aa54b84fdcb559a2dff8440fcfe5242407c29e314f0ec0b058ec92",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  },
+  "previously_reviewed": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.jsonl.gz",
+    "records": 212,
+    "sha256": "b06dce96b38e917aca57710b1ec74ca675244895d00eb86077541e50fbe9bea9",
+    "payload_sha256": "ce09c01ad71dd5ad36987507bb3f7f5d2d409e0ff53c113836e4585b680e885d"
+  },
+  "sources": {
+    "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": {
+      "sha256": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+      "articles": 137,
+      "supplier_group": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx",
+      "format": "Excel workbook"
+    },
+    "Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": {
+      "sha256": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+      "articles": 5181,
+      "supplier_group": "KAISER",
+      "format": "Excel workbook"
+    },
+    "Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": {
+      "sha256": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+      "articles": 9473,
+      "supplier_group": "LTS",
+      "format": "Excel workbook"
+    },
+    "Download/Siblik_BMECAT_ETIM_AGRO.xml": {
+      "sha256": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+      "articles": 3697,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_ELCOM.xml": {
+      "sha256": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+      "articles": 379,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_GROTHE.xml": {
+      "sha256": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+      "articles": 349,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_FERMAX.xml": {
+      "sha256": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+      "articles": 577,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": {
+      "sha256": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+      "articles": 1480,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/ifm_DE_csv_ENG_eclass81.csv": {
+      "sha256": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+      "articles": 10665,
+      "supplier_group": "ifm",
+      "format": "Supplier CSV"
+    },
+    "Download/ifm_NL_csv_DUT_eclass71.csv": {
+      "sha256": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+      "articles": 7843,
+      "supplier_group": "ifm",
+      "format": "Supplier CSV"
+    },
+    "Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": {
+      "sha256": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+      "articles": 2028,
+      "supplier_group": "Assmann Electronic",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_KAISER.xml": {
+      "sha256": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+      "articles": 1095,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/Siblik_BMECAT_ETIM_MENNEKES.xml": {
+      "sha256": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+      "articles": 1818,
+      "supplier_group": "Siblik",
+      "format": "BMEcat XML"
+    },
+    "Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": {
+      "sha256": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+      "articles": 7028,
+      "supplier_group": "EGH-SUJ",
+      "format": "DATANORM"
+    }
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "rules": [
+    {
+      "id": "populated-connector-with-contacts",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Connectoren",
+        "Connector"
+      ],
+      "title": [
+        "\\b(?:stekker|connector)\\b"
+      ],
+      "evidence": [
+        "\\b\\d+\\s*[- ]?polig\\b",
+        "\\bcontactpennen\\b"
+      ],
+      "exclude": [
+        "\\baansluitkabel\\b",
+        "\\bsnoer\\b",
+        "\\b(?:toebehoren|set contactpennen|stekkerdoos)\\b"
+      ]
+    },
+    {
+      "id": "prewired-plug-lead",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Aansluitleidingen",
+        "Aansluitleiding met stekker"
+      ],
+      "title": [
+        "\\b(?:aansluitkabel|aansluitleiding|aansluitsnoer)\\b",
+        "\\bstekker\\b"
+      ],
+      "evidence": [
+        "\\b(?:voorbedraad|volledig bedraad|aangegoten)\\b",
+        "\\b(?:kabellengte|aderdoorsnede|\\d+\\s*[- ]?polig)\\b"
+      ],
+      "exclude": [
+        "\\b(?:zonder stekker|niet bedraad|losse stekker)\\b"
+      ]
+    },
+    {
+      "id": "optical-patch-cable",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kommunikationskabel",
+        "Glasfaserkabel"
+      ],
+      "title": [
+        "\\b(?:patchkabel|patch cable|patchkabels|jarretière optique)\\b"
+      ],
+      "evidence": [
+        "\\b(?:lc|sc)\\s*/\\s*(?:apc|upc)\\b",
+        "\\b(?:g\\.65[27]|glasfaser|singlemode|optique|fiber[- ]optic|fibre[- ]optic)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupplung|kupplungsadapter|reinigungswerkzeug|oprolcassette)\\b"
+      ]
+    },
+    {
+      "id": "complete-cable-junction-box",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Verteilerdosen",
+        "Verteilerdose"
+      ],
+      "title": [
+        "\\bkabelabzweigkast(?:en|ens)\\b"
+      ],
+      "exclude": [
+        "\\b(?:deckel|ersatzteil|zubehör|leergehäuse|adapter|montageplatte)\\b",
+        "\\b(?:öffnungs[- ]?schneider|schneidwerkzeug|lochwerkzeug|bohrwerkzeug|kabeleinführungswerkzeug|bohrer)\\b"
+      ]
+    },
+    {
+      "id": "din-7603a-aluminium-seal",
+      "catalog_locale": "en",
+      "catalog_labels": [
+        "Sealing rings",
+        "Sealing ring, DIN 7603A, aluminium"
+      ],
+      "title": [
+        "\\b(?:seal(?:ing)? (?:washer|ring)|dichtring|afdichtring|bague d'étanchéité)\\b"
+      ],
+      "evidence": [
+        "\\bdin\\s*7603\\s*[- ]?a\\b",
+        "\\b(?:alumini?um|alu)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupfer|copper|cuivre|koper|rubber|gummi)\\b"
+      ]
+    },
+    {
+      "id": "audio-intercom-supply-kit",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage"
+      ],
+      "title": [
+        "\\b(?:audio[- ]?)?sprechanlagenset\\b"
+      ],
+      "evidence": [
+        "\\bset bestehend\\b",
+        "\\btürstation\\b",
+        "\\btüröffner\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzgehäuse|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "two-tone-chime",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gongs",
+        "Gong"
+      ],
+      "title": [
+        "\\b(?:zweiklanggong|zweiklang[- ]gong|türgong|elektromechanischer gong)\\b"
+      ],
+      "evidence": [
+        "\\b(?:klangplatte|klangplatten)\\b",
+        "\\belektromechanisch\\w*\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzklangplatte|ohne gong|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "indoor-suspended-luminaire",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Anbauleuchten innen",
+        "Pendelleuchte"
+      ],
+      "title": [
+        "\\b(?:pendel[- ]ringleuchte|pendelleuchte)\\b"
+      ],
+      "evidence": [
+        "\\bpendelmontage\\b",
+        "\\bip\\s*20\\b",
+        "\\b(?:led|fassung)\\b"
+      ],
+      "exclude": [
+        "\\b(?:außen|aussen|outdoor|pendelabhängung|ersatzteil)\\b",
+        "\\b(?:in\\s*[/&+]\\s*out|innen\\s*[/&+]\\s*außen|innen[- ]und außen|innen[- ]und aussen|indoor\\s*(?:[/&+]|and)\\s*outdoor|outdoor[- ]use)\\b"
+      ]
+    },
+    {
+      "id": "wired-ev-charging-station",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Ladegeräte für Elektrofahrzeuge",
+        "Ladegerät für Elektroauto"
+      ],
+      "title": [],
+      "evidence": [
+        "\\bladung nach mode 3\\b",
+        "\\biec\\s*61851[- ]1\\b",
+        "\\b(?:max\\. )?ladeleistung:\\s*\\d",
+        "\\biec\\s*62196\\b",
+        "\\banschluss:\\b|\\banschluss:\\s*\\d"
+      ],
+      "exclude": [
+        "\\b(?:ersatzteil|ladekabel für|ladekabel geeignet|ladeboxhalter)\\b"
+      ]
+    },
+    {
+      "id": "explosion-protected-cable-gland",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kabelverschraubungen",
+        "Kabelverschraubung, explosionsgeschützt"
+      ],
+      "title": [
+        "\\bkabelverschraubung\\b|\\bkabelverschr\\.",
+        "\\bex\\s*e\\s*ii\\b"
+      ],
+      "evidence": [
+        "\\bkabelverschraubungen?\\b",
+        "\\berhöhte sicherheit\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzdichtung|dichteinsatz-only|blindstopfen|verschlussschraube)\\b"
+      ]
+    },
+    {
+      "id": "surface-mounted-station-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage, Zubehör"
+      ],
+      "title": [
+        "\\bgehäuse\\b",
+        "\\bfür türstation\\b"
+      ],
+      "evidence": [
+        "\\b(?:aufputzgehäuse|unterputzgehäuse)\\b",
+        "\\b(?:aluminium|edelstahl)\\b"
+      ],
+      "exclude": [
+        "\\b(?:sprechanlagenset|komplettstation|mit eingebauter kamera)\\b"
+      ]
+    },
+    {
+      "id": "intercom-frame-with-box",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage, Zubehör"
+      ],
+      "title": [
+        "\\bintercom\\b",
+        "\\brahmen\\b"
+      ],
+      "evidence": [
+        "\\bmodularer rahmen\\b",
+        "\\binklusive aufputz[- ]kasten\\b"
+      ],
+      "exclude": [
+        "\\b(?:sprecher integriert|komplettstation|komplettset)\\b"
+      ]
+    },
+    {
+      "id": "weather-resistant-plastic-bell-button",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Klingelknöpfe",
+        "Klingelknopf, Kunststoff"
+      ],
+      "title": [
+        "\\bklingeltaster\\b"
+      ],
+      "evidence": [
+        "\\bwitterungsbest(?:\\.|\\w*)\\s*kunststoff\\b",
+        "\\baufputz\\b",
+        "\\b\\d+\\s*v\\b"
+      ],
+      "exclude": [
+        "\\b(?:beleuchtet|hinterleuchtet|klingeltaster mit led|einsatz|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "plastic-compact-industrial-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kompakte Industriegehäuse",
+        "Gehäuse Industrie, Kunststoff"
+      ],
+      "title": [
+        "\\bleergehäuse\\b"
+      ],
+      "evidence": [
+        "\\bkasten:\\s*(?:polystyrol|polycarbonat|abs)\\b",
+        "\\bdeckel:\\s*(?:polystyrol|polycarbonat|abs)\\b",
+        "\\bip\\s*6[5-8]\\b"
+      ],
+      "exclude": [
+        "\\b(?:schaltschrank|wandschrank|standschrank|ersatzdeckel|einbauplatte)\\b"
+      ]
+    },
+    {
+      "id": "powder-coated-aluminium-compact-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kompakte Industriegehäuse",
+        "Industriegehäuse, Aluminium"
+      ],
+      "title": [
+        "\\bleergehäuse\\b"
+      ],
+      "evidence": [
+        "\\bleergehäuse,\\s*aluminium\\b",
+        "\\b(?:pulverlackbeschichtet|pulverbeschichtet)\\b",
+        "\\bip\\s*6[5-8]\\b",
+        "\\b\\d+\\s*x\\s*\\d+\\s*x\\s*\\d+\\b"
+      ],
+      "exclude": [
+        "\\b(?:schaltschrank|wandschrank|standschrank|ersatzdeckel|einbauplatte)\\b"
+      ]
+    },
+    {
+      "id": "explicit-valve-plug-patch-lead",
+      "catalog_locale": "en",
+      "catalog_labels": [
+        "Connecting lines",
+        "Connecting line with plug"
+      ],
+      "title": [
+        "\\bpatchcords? with valve plug\\b"
+      ],
+      "evidence": [
+        "\\bconnection cable\\b",
+        "\\b(?:voltage|rated).*?\\d+.{0,8}\\bv\\b",
+        "\\b\\d+(?:[.,]\\d+)?\\s*m\\b"
+      ],
+      "exclude": [
+        "\\b(?:without plug|spare connector|plug only)\\b"
+      ]
+    },
+    {
+      "id": "two-ended-m12-connection-lead",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Aansluitleidingen",
+        "Aansluitleiding met stekker"
+      ],
+      "title": [
+        "\\bverbindingskabel\\b",
+        "\\bm12\\b"
+      ],
+      "evidence": [
+        "\\bm12[- ]stekker\\s*/\\s*m12 (?:koppeling|contrastekker)\\b",
+        "\\b\\d+(?:[.,]\\d+)?\\s*m\\b"
+      ],
+      "exclude": [
+        "\\b(?:zonder stekker|losse stekker|verlengsnoer cee)\\b"
+      ]
+    },
+    {
+      "id": "measuring-pressure-transducer",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Sensoren",
+        "Sensor druk"
+      ],
+      "title": [
+        "\\belektronische druksensor\\b"
+      ],
+      "evidence": [
+        "\\bmeetbereik:\\s*[^|]{0,28}\\bbar\\b",
+        "\\bprocesaansluiting\\b",
+        "\\b4\\s*(?:\\.{2,3}|–|[-])\\s*20\\s*ma\\b",
+        "\\banaloog\\b"
+      ],
+      "exclude": [
+        "\\b(?:drukschakelaar|drukbegrenzerschakelaar|reparatieset)\\b"
+      ]
+    }
+  ],
+  "seed": "native-recall-2h-expanded-transfer-verified-products",
+  "maximum_per_source_and_screen": 9,
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T15:34:35.334201+00:00",
+  "status": "completed",
+  "elapsed_seconds": 21.665,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T15:34:57.207462+00:00"
+}

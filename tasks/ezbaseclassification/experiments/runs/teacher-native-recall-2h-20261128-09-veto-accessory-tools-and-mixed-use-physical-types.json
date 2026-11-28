@@ -1,0 +1,216 @@
+{
+  "id": "teacher-native-recall-2h-20261128-09-veto-accessory-tools-and-mixed-use-physical-types",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_corroborated_supplier_types.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-09-veto-accessory-tools-and-mixed-use-physical-types.json"
+  ],
+  "scope": "Retrospective on both measured source panels (212 articles). The result is a guarded development candidate until separate confirmation.",
+  "hypothesis": "Explicit accessory-tool and indoor/outdoor scope vetoes preserve correct shortlist additions while removing both known false activations.",
+  "run_limit_seconds": 115,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-09-native-guard-replay-panel.jsonl.gz": "e868c073085fb5642f554bf61234cdc54ed8591e5c337c20f7706f8e00148565",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-01-locate-missing-exact-options-across-reviewed-native-panels-ranked-views.jsonl.gz": "a93678cf7647b3e32271786afc0560411b3a7e02d92a75426469e8a9e4f1e1af",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-06-freeze-transfer-panel-with-family-quota-and-verified-facts.jsonl.gz": "e8645e9d404845fcf0f86dd0dfb892663f802a32b86127bd251ecbfe5bdefa1f"
+  },
+  "implementations": {
+    "tools/hill_corroborated_supplier_types.py": "4efca24299aa54b84fdcb559a2dff8440fcfe5242407c29e314f0ec0b058ec92",
+    "tools/hill_guarded_standard_options.py": "94010a8c2061e3ecdfa412fe3be31feae41334e6a7f1d894730865cd4b321bd1",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  },
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-09-native-guard-replay-panel.jsonl.gz",
+    "records": 212,
+    "sha256": "e868c073085fb5642f554bf61234cdc54ed8591e5c337c20f7706f8e00148565",
+    "payload_sha256": "704cc8812409cdcd9cf5723efcef573fe3da632f2a5083e3bba5fbfaf03af212"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "rules": [
+    {
+      "id": "populated-connector-with-contacts",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Connectoren",
+        "Connector"
+      ],
+      "title": [
+        "\\b(?:stekker|connector)\\b"
+      ],
+      "evidence": [
+        "\\b\\d+\\s*[- ]?polig\\b",
+        "\\bcontactpennen\\b"
+      ],
+      "exclude": [
+        "\\baansluitkabel\\b",
+        "\\bsnoer\\b",
+        "\\b(?:toebehoren|set contactpennen|stekkerdoos)\\b"
+      ]
+    },
+    {
+      "id": "prewired-plug-lead",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Aansluitleidingen",
+        "Aansluitleiding met stekker"
+      ],
+      "title": [
+        "\\b(?:aansluitkabel|aansluitleiding|aansluitsnoer)\\b",
+        "\\bstekker\\b"
+      ],
+      "evidence": [
+        "\\b(?:voorbedraad|volledig bedraad|aangegoten)\\b",
+        "\\b(?:kabellengte|aderdoorsnede|\\d+\\s*[- ]?polig)\\b"
+      ],
+      "exclude": [
+        "\\b(?:zonder stekker|niet bedraad|losse stekker)\\b"
+      ]
+    },
+    {
+      "id": "optical-patch-cable",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kommunikationskabel",
+        "Glasfaserkabel"
+      ],
+      "title": [
+        "\\b(?:patchkabel|patch cable|patchkabels|jarretière optique)\\b"
+      ],
+      "evidence": [
+        "\\b(?:lc|sc)\\s*/\\s*(?:apc|upc)\\b",
+        "\\b(?:g\\.65[27]|glasfaser|singlemode|optique|fiber[- ]optic|fibre[- ]optic)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupplung|kupplungsadapter|reinigungswerkzeug|oprolcassette)\\b"
+      ]
+    },
+    {
+      "id": "complete-cable-junction-box",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Verteilerdosen",
+        "Verteilerdose"
+      ],
+      "title": [
+        "\\bkabelabzweigkast(?:en|ens)\\b"
+      ],
+      "exclude": [
+        "\\b(?:deckel|ersatzteil|zubehör|leergehäuse|adapter|montageplatte)\\b",
+        "\\b(?:öffnungs[- ]?schneider|schneidwerkzeug|lochwerkzeug|bohrwerkzeug|kabeleinführungswerkzeug|bohrer)\\b"
+      ]
+    },
+    {
+      "id": "din-7603a-aluminium-seal",
+      "catalog_locale": "en",
+      "catalog_labels": [
+        "Sealing rings",
+        "Sealing ring, DIN 7603A, aluminium"
+      ],
+      "title": [
+        "\\b(?:seal(?:ing)? (?:washer|ring)|dichtring|afdichtring|bague d'étanchéité)\\b"
+      ],
+      "evidence": [
+        "\\bdin\\s*7603\\s*[- ]?a\\b",
+        "\\b(?:alumini?um|alu)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupfer|copper|cuivre|koper|rubber|gummi)\\b"
+      ]
+    },
+    {
+      "id": "audio-intercom-supply-kit",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage"
+      ],
+      "title": [
+        "\\b(?:audio[- ]?)?sprechanlagenset\\b"
+      ],
+      "evidence": [
+        "\\bset bestehend\\b",
+        "\\btürstation\\b",
+        "\\btüröffner\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzgehäuse|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "two-tone-chime",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gongs",
+        "Gong"
+      ],
+      "title": [
+        "\\b(?:zweiklanggong|zweiklang[- ]gong|türgong|elektromechanischer gong)\\b"
+      ],
+      "evidence": [
+        "\\b(?:klangplatte|klangplatten)\\b",
+        "\\belektromechanisch\\w*\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzklangplatte|ohne gong|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "indoor-suspended-luminaire",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Anbauleuchten innen",
+        "Pendelleuchte"
+      ],
+      "title": [
+        "\\b(?:pendel[- ]ringleuchte|pendelleuchte)\\b"
+      ],
+      "evidence": [
+        "\\bpendelmontage\\b",
+        "\\bip\\s*20\\b",
+        "\\b(?:led|fassung)\\b"
+      ],
+      "exclude": [
+        "\\b(?:außen|aussen|outdoor|pendelabhängung|ersatzteil)\\b",
+        "\\b(?:in\\s*[/&+]\\s*out|innen\\s*[/&+]\\s*außen|innen[- ]und außen|innen[- ]und aussen|indoor\\s*(?:[/&+]|and)\\s*outdoor|outdoor[- ]use)\\b"
+      ]
+    },
+    {
+      "id": "wired-ev-charging-station",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Ladegeräte für Elektrofahrzeuge",
+        "Ladegerät für Elektroauto"
+      ],
+      "title": [],
+      "evidence": [
+        "\\bladung nach mode 3\\b",
+        "\\biec\\s*61851[- ]1\\b",
+        "\\b(?:max\\. )?ladeleistung:\\s*\\d",
+        "\\biec\\s*62196\\b",
+        "\\banschluss:\\b|\\banschluss:\\s*\\d"
+      ],
+      "exclude": [
+        "\\b(?:ersatzteil|ladekabel für|ladekabel geeignet|ladeboxhalter)\\b"
+      ]
+    }
+  ],
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T14:25:02.599708+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.054,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T14:25:03.858853+00:00"
+}

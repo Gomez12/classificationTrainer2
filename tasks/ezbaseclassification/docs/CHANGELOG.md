@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed `teacher-native-recall-2h-20261128` with 228 new protected source-role families and 103 newly reviewed original supplier or workbook articles. The guarded source-role comparison increased independent exact choices from 56 to 64 of 72 and appropriate reviews from six to 40 of 42. The locked native option comparison added three exact decisions on 39 separate raw articles. Validated 412 four-language result documents. Retained Context 912 as the broad reference and Context 1104 as a separately measured native review checkpoint.
+
 - Completed `teacher-direct-catalog-2h-20261128` with at least one exact model decision for each of the 25,933 current level-four classes, adding 616 distinct exact classes. Corroborated candidate ordering increased exact choices from 84 to 99 of 104 eligible cases on 171 protected families. Reviewed 28 supplier articles across five formats and verified 112 JSON results. Retained Context 1040 as a separate experimental checkpoint and Context 912 as the broad reference.
 
 - Completed `teacher-direct-catalog-9h-20261128` with direct model evidence across all 25,933 current level-four paths and 4,687 families. Supplemental tests completed option coverage, with 25,317 paths observed exact at least once. Reprofiled all 87 added downloads and recovered 19,778 mapped product descriptions. The guarded explicit context comparison improved the broad result from 359 to 381 exact out of 400 and kept all 48 appropriate reviews. The new holdout confirmed 90 of 96 exact and 48 of 48 explicit conflicts correctly reviewed. Recorded the separately fitted conservative model and its native trade-off.

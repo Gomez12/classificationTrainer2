@@ -1,0 +1,388 @@
+{
+  "id": "teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_corroborated_supplier_types.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.json"
+  ],
+  "scope": "Prospective original supplier article panel. No rule changes after reviewing the source proposals. Include close controls and additional layouts.",
+  "hypothesis": "The locked physical type policy improves exact option availability in independently reviewed original records without ungrounded activation.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles.jsonl.gz": "74a747758a7a4fd75437d79af2bfaf3ff1a4243d75f5e56f40b6161154df45b0",
+    "tasks/ezbaseclassification/experiments/configs/teacher-native-recall-2h-20261128-29-dev-test-expanded-native-physical-type-reservations.json": "1edbfb08058514ec8c7c57a808c32f1fba139b205d0e93a9a126ac50f3cb2f81"
+  },
+  "implementations": {
+    "tools/hill_corroborated_supplier_types.py": "4efca24299aa54b84fdcb559a2dff8440fcfe5242407c29e314f0ec0b058ec92",
+    "tools/hill_guarded_standard_options.py": "94010a8c2061e3ecdfa412fe3be31feae41334e6a7f1d894730865cd4b321bd1",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  },
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-32-freeze-new-native-supplier-series-with-manually-verified-roles.jsonl.gz",
+    "records": 39,
+    "sha256": "74a747758a7a4fd75437d79af2bfaf3ff1a4243d75f5e56f40b6161154df45b0",
+    "payload_sha256": "733c8a199f2013a8c773e43c79d0e37c73e9df8a3fdfbc11ec70c87e9640e1b9"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "rules": [
+    {
+      "id": "populated-connector-with-contacts",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Connectoren",
+        "Connector"
+      ],
+      "title": [
+        "\\b(?:stekker|connector)\\b"
+      ],
+      "evidence": [
+        "\\b\\d+\\s*[- ]?polig\\b",
+        "\\bcontactpennen\\b"
+      ],
+      "exclude": [
+        "\\baansluitkabel\\b",
+        "\\bsnoer\\b",
+        "\\b(?:toebehoren|set contactpennen|stekkerdoos)\\b"
+      ]
+    },
+    {
+      "id": "prewired-plug-lead",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Aansluitleidingen",
+        "Aansluitleiding met stekker"
+      ],
+      "title": [
+        "\\b(?:aansluitkabel|aansluitleiding|aansluitsnoer)\\b",
+        "\\bstekker\\b"
+      ],
+      "evidence": [
+        "\\b(?:voorbedraad|volledig bedraad|aangegoten)\\b",
+        "\\b(?:kabellengte|aderdoorsnede|\\d+\\s*[- ]?polig)\\b"
+      ],
+      "exclude": [
+        "\\b(?:zonder stekker|niet bedraad|losse stekker)\\b"
+      ]
+    },
+    {
+      "id": "optical-patch-cable",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kommunikationskabel",
+        "Glasfaserkabel"
+      ],
+      "title": [
+        "\\b(?:patchkabel|patch cable|patchkabels|jarretière optique)\\b"
+      ],
+      "evidence": [
+        "\\b(?:lc|sc)\\s*/\\s*(?:apc|upc)\\b",
+        "\\b(?:g\\.65[27]|glasfaser|singlemode|optique|fiber[- ]optic|fibre[- ]optic)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupplung|kupplungsadapter|reinigungswerkzeug|oprolcassette)\\b"
+      ]
+    },
+    {
+      "id": "complete-cable-junction-box",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Verteilerdosen",
+        "Verteilerdose"
+      ],
+      "title": [
+        "\\bkabelabzweigkast(?:en|ens)\\b"
+      ],
+      "exclude": [
+        "\\b(?:deckel|ersatzteil|zubehör|leergehäuse|adapter|montageplatte)\\b",
+        "\\b(?:öffnungs[- ]?schneider|schneidwerkzeug|lochwerkzeug|bohrwerkzeug|kabeleinführungswerkzeug|bohrer)\\b"
+      ]
+    },
+    {
+      "id": "din-7603a-aluminium-seal",
+      "catalog_locale": "en",
+      "catalog_labels": [
+        "Sealing rings",
+        "Sealing ring, DIN 7603A, aluminium"
+      ],
+      "title": [
+        "\\b(?:seal(?:ing)? (?:washer|ring)|dichtring|afdichtring|bague d'étanchéité)\\b"
+      ],
+      "evidence": [
+        "\\bdin\\s*7603\\s*[- ]?a\\b",
+        "\\b(?:alumini?um|alu)\\b"
+      ],
+      "exclude": [
+        "\\b(?:kupfer|copper|cuivre|koper|rubber|gummi)\\b"
+      ]
+    },
+    {
+      "id": "audio-intercom-supply-kit",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage"
+      ],
+      "title": [
+        "\\b(?:audio[- ]?)?sprechanlagenset\\b"
+      ],
+      "evidence": [
+        "\\bset bestehend\\b",
+        "\\btürstation\\b",
+        "\\btüröffner\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzgehäuse|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "two-tone-chime",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gongs",
+        "Gong"
+      ],
+      "title": [
+        "\\b(?:zweiklanggong|zweiklang[- ]gong|türgong|elektromechanischer gong)\\b"
+      ],
+      "evidence": [
+        "\\b(?:klangplatte|klangplatten)\\b",
+        "\\belektromechanisch\\w*\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzklangplatte|ohne gong|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "indoor-suspended-luminaire",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Anbauleuchten innen",
+        "Pendelleuchte"
+      ],
+      "title": [
+        "\\b(?:pendel[- ]ringleuchte|pendelleuchte)\\b"
+      ],
+      "evidence": [
+        "\\bpendelmontage\\b",
+        "\\bip\\s*20\\b",
+        "\\b(?:led|fassung)\\b"
+      ],
+      "exclude": [
+        "\\b(?:außen|aussen|outdoor|pendelabhängung|ersatzteil)\\b",
+        "\\b(?:in\\s*[/&+]\\s*out|innen\\s*[/&+]\\s*außen|innen[- ]und außen|innen[- ]und aussen|indoor\\s*(?:[/&+]|and)\\s*outdoor|outdoor[- ]use)\\b"
+      ]
+    },
+    {
+      "id": "wired-ev-charging-station",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Ladegeräte für Elektrofahrzeuge",
+        "Ladegerät für Elektroauto"
+      ],
+      "title": [],
+      "evidence": [
+        "\\bladung nach mode 3\\b",
+        "\\biec\\s*61851[- ]1\\b",
+        "\\b(?:max\\. )?ladeleistung:\\s*\\d",
+        "\\biec\\s*62196\\b",
+        "\\banschluss:\\b|\\banschluss:\\s*\\d"
+      ],
+      "exclude": [
+        "\\b(?:ersatzteil|ladekabel für|ladekabel geeignet|ladeboxhalter)\\b"
+      ]
+    },
+    {
+      "id": "explosion-protected-cable-gland",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kabelverschraubungen",
+        "Kabelverschraubung, explosionsgeschützt"
+      ],
+      "title": [
+        "\\bkabelverschraubung\\b|\\bkabelverschr\\.",
+        "\\bex\\s*e\\s*ii\\b"
+      ],
+      "evidence": [
+        "\\bkabelverschraubungen?\\b",
+        "\\berhöhte sicherheit\\b"
+      ],
+      "exclude": [
+        "\\b(?:ersatzdichtung|dichteinsatz-only|blindstopfen|verschlussschraube)\\b"
+      ]
+    },
+    {
+      "id": "surface-mounted-station-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage, Zubehör"
+      ],
+      "title": [
+        "\\bgehäuse\\b",
+        "\\bfür türstation\\b"
+      ],
+      "evidence": [
+        "\\b(?:aufputzgehäuse|unterputzgehäuse)\\b",
+        "\\b(?:aluminium|edelstahl)\\b"
+      ],
+      "exclude": [
+        "\\b(?:sprechanlagenset|komplettstation|mit eingebauter kamera)\\b"
+      ]
+    },
+    {
+      "id": "intercom-frame-with-box",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Gegensprechanlagen",
+        "Gegensprechanlage, Zubehör"
+      ],
+      "title": [
+        "\\bintercom\\b",
+        "\\brahmen\\b"
+      ],
+      "evidence": [
+        "\\bmodularer rahmen\\b",
+        "\\binklusive aufputz[- ]kasten\\b"
+      ],
+      "exclude": [
+        "\\b(?:sprecher integriert|komplettstation|komplettset)\\b"
+      ]
+    },
+    {
+      "id": "weather-resistant-plastic-bell-button",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Klingelknöpfe",
+        "Klingelknopf, Kunststoff"
+      ],
+      "title": [
+        "\\bklingeltaster\\b"
+      ],
+      "evidence": [
+        "\\bwitterungsbest(?:\\.|\\w*)\\s*kunststoff\\b",
+        "\\baufputz\\b",
+        "\\b\\d+\\s*v\\b"
+      ],
+      "exclude": [
+        "\\b(?:beleuchtet|hinterleuchtet|klingeltaster mit led|einsatz|ersatzteil)\\b"
+      ]
+    },
+    {
+      "id": "plastic-compact-industrial-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kompakte Industriegehäuse",
+        "Gehäuse Industrie, Kunststoff"
+      ],
+      "title": [
+        "\\bleergehäuse\\b"
+      ],
+      "evidence": [
+        "\\bkasten:\\s*(?:polystyrol|polycarbonat|abs)\\b",
+        "\\bdeckel:\\s*(?:polystyrol|polycarbonat|abs)\\b",
+        "\\bip\\s*6[5-8]\\b"
+      ],
+      "exclude": [
+        "\\b(?:schaltschrank|wandschrank|standschrank|ersatzdeckel|einbauplatte)\\b"
+      ]
+    },
+    {
+      "id": "powder-coated-aluminium-compact-enclosure",
+      "catalog_locale": "de",
+      "catalog_labels": [
+        "Kompakte Industriegehäuse",
+        "Industriegehäuse, Aluminium"
+      ],
+      "title": [
+        "\\bleergehäuse\\b"
+      ],
+      "evidence": [
+        "\\bleergehäuse,\\s*aluminium\\b",
+        "\\b(?:pulverlackbeschichtet|pulverbeschichtet)\\b",
+        "\\bip\\s*6[5-8]\\b",
+        "\\b\\d+\\s*x\\s*\\d+\\s*x\\s*\\d+\\b"
+      ],
+      "exclude": [
+        "\\b(?:schaltschrank|wandschrank|standschrank|ersatzdeckel|einbauplatte)\\b"
+      ]
+    },
+    {
+      "id": "explicit-valve-plug-patch-lead",
+      "catalog_locale": "en",
+      "catalog_labels": [
+        "Connecting lines",
+        "Connecting line with plug"
+      ],
+      "title": [
+        "\\bpatchcords? with valve plug\\b"
+      ],
+      "evidence": [
+        "\\bconnection cable\\b",
+        "\\b(?:voltage|rated).*?\\d+.{0,8}\\bv\\b",
+        "\\b\\d+(?:[.,]\\d+)?\\s*m\\b"
+      ],
+      "exclude": [
+        "\\b(?:without plug|spare connector|plug only)\\b"
+      ]
+    },
+    {
+      "id": "two-ended-m12-connection-lead",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Aansluitleidingen",
+        "Aansluitleiding met stekker"
+      ],
+      "title": [
+        "\\bverbindingskabel\\b",
+        "\\bm12\\b"
+      ],
+      "evidence": [
+        "\\bm12[- ]stekker\\s*/\\s*m12 (?:koppeling|contrastekker)\\b",
+        "\\b\\d+(?:[.,]\\d+)?\\s*m\\b"
+      ],
+      "exclude": [
+        "\\b(?:zonder stekker|losse stekker|verlengsnoer cee)\\b"
+      ]
+    },
+    {
+      "id": "measuring-pressure-transducer",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Sensoren",
+        "Sensor druk"
+      ],
+      "title": [
+        "\\belektronische druksensor\\b"
+      ],
+      "evidence": [
+        "\\bmeetbereik:\\s*[^|]{0,28}\\bbar\\b",
+        "\\bprocesaansluiting\\b",
+        "\\b4\\s*(?:\\.{2,3}|–|[-])\\s*20\\s*ma\\b",
+        "\\banaloog\\b"
+      ],
+      "exclude": [
+        "\\b(?:drukschakelaar|drukbegrenzerschakelaar|reparatieset)\\b"
+      ]
+    }
+  ],
+  "session_id": "teacher-native-recall-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T15:37:37.495237+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.975,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T16:13:02.018286+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T15:37:38.509354+00:00"
+}

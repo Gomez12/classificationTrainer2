@@ -1,0 +1,51 @@
+{
+  "id": "teacher-native-recall-2h-20261128-35-validate-native-supplier-json-and-multilingual-catalog-results",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_source_result_contract.py",
+    "--config",
+    "experiments/configs/teacher-native-recall-2h-20261128-35-validate-native-supplier-json-and-multilingual-catalog-results.json"
+  ],
+  "scope": "Experimental recorded native outcomes serialize independently through the published JSON Schema and immutable catalog.",
+  "hypothesis": "Guarded native decisions preserve original product identities and source addresses across all four official locales.",
+  "run_limit_seconds": 150,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+    ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1"
+  },
+  "implementations": {
+    "tools/hill_source_result_contract.py": "c7f4fc799394fc73aad8826949c1b468fc4e96d56997abd6f41d29755e6f3bfd",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "schema": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json",
+  "model_identifier": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+  "request_locales": [
+    "nl-NL",
+    "de",
+    "en",
+    "fr"
+  ],
+  "cohorts": {
+    "reviewed native transfer": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-33-verify-frozen-extended-native-type-rules-on-unseen-source-articles.jsonl.gz",
+        "records": 39,
+        "sha256": "5e3818af6124cd0818210408c5fe9e2997e5128aa810b246cae2c090d61d13d7",
+        "payload_sha256": "457be831e7ff44351fb2c0f5e5bf486253ede6d25d1c70fa4c2ff44edae02220"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-native-recall-2h-20261128/teacher-native-recall-2h-20261128-34-confirm-extended-native-options-on-original-export-records.jsonl",
+        "sha256": "216c2d202378c87e96d692be0fa927201455d7981a46d8d3fd42fbdd87e7ecd1",
+        "arm": "candidate"
+      },
+      "menu_field": "candidate_menu"
+    }
+  }
+}
