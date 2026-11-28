@@ -1,0 +1,108 @@
+{
+  "id": "teacher-direct-catalog-2h-20261128-31-compare-title-continuation-on-locked-protected-conflicts",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_department_collision_compare.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-2h-20261128-31-compare-title-continuation-on-locked-protected-conflicts.json"
+  ],
+  "scope": "Same 80 protected synthetic cases, original evidence and menus. Baseline reference predictions are validated by the exact model input fingerprints.",
+  "hypothesis": "The fresh Context 1040 continuation can learn to recognize conflicting supplier fields without losing unambiguous catalog decisions.",
+  "run_limit_seconds": 515,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040/adapter_model.safetensors": "d11d509614a0616d45385658073190cf3c7f39e60267ede3366b8e679d12ffd0",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040/training.json": "26d422a1c1611ebd7aa122338569449696456d6bedb2185bb61d617325328a7d",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040/optimizer.pt": "1654ca599b5b43ad129b2d37ef33f34c652287068ab049fd087673e6d6dbc06c",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-12-confirm-title-projection-on-eighty-disjoint-families.jsonl": "dd5b3efa6856606a35e887cf91216d3ea68f35b5574c0635019ca4ae0eb8c496",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-11-freeze-confirmation-with-parser-recognized-german-title-fields-confirmation.jsonl.gz": "309c177336061ec96a540d162323ee7f1db1b9b061663d4214fe25bbcbc60b4f"
+  },
+  "implementations": {
+    "tools/hill_department_collision_compare.py": "71023454d96f32c9266d8a4c5046bee15d2479b6f29da1157f59e7758f39d9f7",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-11-freeze-confirmation-with-parser-recognized-german-title-fields-confirmation.jsonl.gz",
+    "records": 80,
+    "sha256": "309c177336061ec96a540d162323ee7f1db1b9b061663d4214fe25bbcbc60b4f",
+    "payload_sha256": "bf734723f58dd094da013d7966b437555afe1bc688344bc0d867afab03fcfef2"
+  },
+  "department_options": false,
+  "use_candidate_menu": false,
+  "use_candidate_evidence": false,
+  "challenger_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-30-fit-a-separate-model-on-title-and-material-conflicts-step-1040",
+    "steps": 1040,
+    "examples": 11562,
+    "files": {
+      "adapter_model.safetensors": "d11d509614a0616d45385658073190cf3c7f39e60267ede3366b8e679d12ffd0",
+      "training.json": "26d422a1c1611ebd7aa122338569449696456d6bedb2185bb61d617325328a7d",
+      "optimizer.pt": "1654ca599b5b43ad129b2d37ef33f34c652287068ab049fd087673e6d6dbc06c",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "reference_trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-12-confirm-title-projection-on-eighty-disjoint-families.jsonl",
+    "sha256": "dd5b3efa6856606a35e887cf91216d3ea68f35b5574c0635019ca4ae0eb8c496",
+    "arm": "reference"
+  },
+  "session_id": "teacher-direct-catalog-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T11:26:04.095568+00:00",
+  "status": "completed",
+  "elapsed_seconds": 228.704,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T12:03:02.211032+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T11:29:52.945655+00:00"
+}

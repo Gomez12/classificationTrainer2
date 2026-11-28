@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed `teacher-direct-catalog-2h-20261128` with at least one exact model decision for each of the 25,933 current level-four classes, adding 616 distinct exact classes. Corroborated candidate ordering increased exact choices from 84 to 99 of 104 eligible cases on 171 protected families. Reviewed 28 supplier articles across five formats and verified 112 JSON results. Retained Context 1040 as a separate experimental checkpoint and Context 912 as the broad reference.
+
 - Completed `teacher-direct-catalog-9h-20261128` with direct model evidence across all 25,933 current level-four paths and 4,687 families. Supplemental tests completed option coverage, with 25,317 paths observed exact at least once. Reprofiled all 87 added downloads and recovered 19,778 mapped product descriptions. The guarded explicit context comparison improved the broad result from 359 to 381 exact out of 400 and kept all 48 appropriate reviews. The new holdout confirmed 90 of 96 exact and 48 of 48 explicit conflicts correctly reviewed. Recorded the separately fitted conservative model and its native trade-off.
 
 - Completed the three-hour direct catalog session with 1,876 new fitting-exposed class measurements, 1,860 exact choices, and additional measurements across all 351 families with initial gaps. Direct model evidence now covers 24,419 of 25,933 classes, with 1,514 fitting-only classes remaining. The four refreshed publisher workbooks reproduced the same normalized catalog. The scoped connection-order replay corrected two known tee cases and preserved all 13,987 archived cases outside those development families.

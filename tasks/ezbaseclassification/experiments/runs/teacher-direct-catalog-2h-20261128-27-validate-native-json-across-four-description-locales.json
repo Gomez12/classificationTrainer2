@@ -1,0 +1,64 @@
+{
+  "id": "teacher-direct-catalog-2h-20261128-27-validate-native-json-across-four-description-locales",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_source_result_contract.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-2h-20261128-27-validate-native-json-across-four-description-locales.json"
+  ],
+  "scope": "Four catalog description locale outputs for each newly reviewed source record, with formal JSON Schema validation.",
+  "hypothesis": "The measured vendor decisions will serialize with their original article IDs and raw source locations in all supported output languages.",
+  "run_limit_seconds": 140,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json": "5394b121dc082b0ce3ced521173eca9f153b790218241cede35d37d48f216af7",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-25-freeze-reviewed-prospective-articles-from-five-real-source-layouts.jsonl.gz": "a0c4e5b15216389c699c66adce55ea9817af5c84576060027cc99572ad9e7018",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-26-measure-context-912-on-newly-reviewed-native-source-views.jsonl": "c27b760067af67a0b11b8e6b89e6c301bc266f0ebc2cf47aeeebe5c2618df85c"
+  },
+  "implementations": {
+    "tools/hill_source_result_contract.py": "c7f4fc799394fc73aad8826949c1b468fc4e96d56997abd6f41d29755e6f3bfd",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "schema": ".artifacts/releases/product-classification/v0.4.49-position-balanced-rc.2/schemas/product-result.schema.json",
+  "model_identifier": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+  "request_locales": [
+    "nl-NL",
+    "de",
+    "en",
+    "fr"
+  ],
+  "cohorts": {
+    "new prospective supplier sample": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-25-freeze-reviewed-prospective-articles-from-five-real-source-layouts.jsonl.gz",
+        "records": 28,
+        "sha256": "a0c4e5b15216389c699c66adce55ea9817af5c84576060027cc99572ad9e7018",
+        "payload_sha256": "18bbdbcfb64a8ba3364b5859b6ae808f582e980db2ba11afecf5235dc3eaf77a"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-26-measure-context-912-on-newly-reviewed-native-source-views.jsonl",
+        "sha256": "c27b760067af67a0b11b8e6b89e6c301bc266f0ebc2cf47aeeebe5c2618df85c",
+        "arm": "reference"
+      },
+      "menu_field": "menu"
+    }
+  },
+  "session_id": "teacher-direct-catalog-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T11:16:04.420391+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.05,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T12:03:02.211032+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T11:16:05.660257+00:00"
+}

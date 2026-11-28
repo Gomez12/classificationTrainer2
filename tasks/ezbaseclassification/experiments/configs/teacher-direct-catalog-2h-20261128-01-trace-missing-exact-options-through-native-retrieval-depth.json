@@ -1,0 +1,42 @@
+{
+  "id": "teacher-direct-catalog-2h-20261128-01-trace-missing-exact-options-through-native-retrieval-depth",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_shortlist_depth.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-2h-20261128-01-trace-missing-exact-options-through-native-retrieval-depth.json"
+  ],
+  "scope": "Matched archive baseline and expanded retrieval on 150 distinct native supplier articles; menu coverage only.",
+  "hypothesis": "Broadening independent title, description, role and full-text views will distinguish an eight-option ranking loss from a complete retrieval miss on reviewed source descriptions.",
+  "run_limit_seconds": 550,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-206-attribute-exact-retrieval-and-model-errors-across-reviewed-native-inputs.jsonl.gz": "660a5ffe85ae7dbf8ccf09a418ee7514ad24449e2dcd1f29ff0ea24b04dfec7a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/native-hierarchy-agreement-transfer-reviewed-cases.jsonl.gz": "f94fdd0db85400713c66b9f83fdb953840e008cf89187cc387cf9cbc68c10f31"
+  },
+  "implementations": {
+    "tools/hill_native_shortlist_depth.py": "4a2abbbc78227495913afcfbc2d952700e6cc0b470e06cdea167135179766665",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "panels": {
+    "development": {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-206-attribute-exact-retrieval-and-model-errors-across-reviewed-native-inputs.jsonl.gz",
+      "records": 100,
+      "sha256": "660a5ffe85ae7dbf8ccf09a418ee7514ad24449e2dcd1f29ff0ea24b04dfec7a",
+      "payload_sha256": "e062a8f2b60230e1b6fed400c498730f38ef0fbd50e82a88bf4464990d80bde4"
+    },
+    "held-out source sample": {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/native-hierarchy-agreement-transfer-reviewed-cases.jsonl.gz",
+      "records": 50,
+      "sha256": "f94fdd0db85400713c66b9f83fdb953840e008cf89187cc387cf9cbc68c10f31",
+      "payload_sha256": "970a39bb7a0af31085df1948ee37e09901907438a8d0dd00baaece2d5949e408"
+    }
+  }
+}

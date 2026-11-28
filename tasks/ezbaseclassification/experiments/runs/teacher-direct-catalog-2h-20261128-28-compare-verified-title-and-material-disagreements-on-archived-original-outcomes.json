@@ -1,0 +1,71 @@
+{
+  "id": "teacher-direct-catalog-2h-20261128-28-compare-verified-title-and-material-disagreements-on-archived-original-outcomes",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_replay_conflicting_supplier_titles.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-2h-20261128-28-compare-verified-title-and-material-disagreements-on-archived-original-outcomes.json"
+  ],
+  "scope": "Retrospective replay of locked protected and real-source originals; review policy designed from previously observed contradictions. No model inference.",
+  "hypothesis": "Two distinctly corroborated supplied titles or an explicit material conflict should request review while preserving unconflicted decisions.",
+  "run_limit_seconds": 130,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-11-freeze-confirmation-with-parser-recognized-german-title-fields-confirmation.jsonl.gz": "309c177336061ec96a540d162323ee7f1db1b9b061663d4214fe25bbcbc60b4f",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-12-confirm-title-projection-on-eighty-disjoint-families.jsonl": "dd5b3efa6856606a35e887cf91216d3ea68f35b5574c0635019ca4ae0eb8c496",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-25-freeze-reviewed-prospective-articles-from-five-real-source-layouts.jsonl.gz": "a0c4e5b15216389c699c66adce55ea9817af5c84576060027cc99572ad9e7018",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-26-measure-context-912-on-newly-reviewed-native-source-views.jsonl": "c27b760067af67a0b11b8e6b89e6c301bc266f0ebc2cf47aeeebe5c2618df85c"
+  },
+  "implementations": {
+    "tools/hill_replay_conflicting_supplier_titles.py": "f8938b8f8a72a62df3fda4b30b6a84ea4b79fe15481f8097e9da0814b2db1197",
+    "tools/hill_project_repeated_group_title.py": "f65131e82e054b3207ed0fcecdde1bea830f0055fec513cb92608151c573a3ce",
+    "tools/hill_material_context.py": "5180ceed70282cef478e24d8eb1b2724c7e2f44968af335463f50ccf41be4ea7",
+    "tools/hill_hierarchy_material_conflict_replay.py": "62d8f081ffd0f806b76ddb94f4e05e0602b9d720bab194cfc6e3f669af4e1bd4",
+    "deliverables/agenttrained/runtime/assortment_fields.py": "a089a3505c3f0e1f0a31e16b63c0447c3045a85006edf909298a8ce36456845e"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "cohorts": {
+    "protected title confirmation": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-11-freeze-confirmation-with-parser-recognized-german-title-fields-confirmation.jsonl.gz",
+        "records": 80,
+        "sha256": "309c177336061ec96a540d162323ee7f1db1b9b061663d4214fe25bbcbc60b4f",
+        "payload_sha256": "bf734723f58dd094da013d7966b437555afe1bc688344bc0d867afab03fcfef2"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-12-confirm-title-projection-on-eighty-disjoint-families.jsonl",
+        "sha256": "dd5b3efa6856606a35e887cf91216d3ea68f35b5574c0635019ca4ae0eb8c496",
+        "arm": "reference"
+      }
+    },
+    "prospective native samples": {
+      "panel": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-25-freeze-reviewed-prospective-articles-from-five-real-source-layouts.jsonl.gz",
+        "records": 28,
+        "sha256": "a0c4e5b15216389c699c66adce55ea9817af5c84576060027cc99572ad9e7018",
+        "payload_sha256": "18bbdbcfb64a8ba3364b5859b6ae808f582e980db2ba11afecf5235dc3eaf77a"
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-2h-20261128/teacher-direct-catalog-2h-20261128-26-measure-context-912-on-newly-reviewed-native-source-views.jsonl",
+        "sha256": "c27b760067af67a0b11b8e6b89e6c301bc266f0ebc2cf47aeeebe5c2618df85c",
+        "arm": "reference"
+      }
+    }
+  },
+  "session_id": "teacher-direct-catalog-2h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-28T11:16:42.525893+00:00",
+  "status": "completed",
+  "elapsed_seconds": 2.132,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T12:03:02.211032+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T11:16:44.702273+00:00"
+}

@@ -25,7 +25,7 @@ from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_eviden
 from teacher import FOLDER, RELEASE, update_current
 
 
-LOCALES = {"nl-NL": ("Naam", "Productnaam"), "de": ("Artikelname", "Bezeichnung"),
+LOCALES = {"nl-NL": ("Naam", "Productnaam"), "de": ("Name", "Bezeichnung"),
            "en": ("Name", "Article Name"), "fr": ("Nom", "Désignation")}
 
 
@@ -145,6 +145,8 @@ def main():
     excluded = {row["group"] for ref in config["exclude_panels"] for row in normalized_rows(ref)}
     matcher = AssortmentFields(catalog, TITLE_FIELDS | {"nom", "dénomination", "artikelbezeichnung", "product"},
                                DESCRIPTION_FIELDS)
+    if any(literal(field) not in matcher.names for fields in LOCALES.values() for field in fields):
+        raise ValueError("The fixture layout contains a title field absent from the frozen comparator")
     groups = available_families(catalog, fitted | excluded)
     materials = inventory(catalog)
     weighted, lexical = WeightedIndex(catalog, terms), ProductSearch(catalog)
