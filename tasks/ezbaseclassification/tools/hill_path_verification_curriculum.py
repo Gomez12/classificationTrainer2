@@ -18,7 +18,7 @@ from hill_model import assert_inputs
 from hill_named_hierarchy_confirmation import choose_pair, pools
 from hill_named_hierarchy_material_panel import complete_pairs
 from hill_physical_variant_panels import select
-from teacher import FOLDER, RELEASE, update_current
+from teacher import FOLDER, RELEASE, SOURCE_TASK, update_current
 
 
 def material_examples(available, identities, count, seed):
@@ -78,6 +78,7 @@ def main():
     config = read_json(parser.parse_args().config)
     assert_inputs(config)
     sys.path.insert(0, str(RELEASE))
+    sys.path.append(str(SOURCE_TASK / "tools"))
     from runtime.catalog import Catalog
     from runtime.supplier_input import iter_file_products
 

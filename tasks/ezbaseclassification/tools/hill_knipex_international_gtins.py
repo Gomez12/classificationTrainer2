@@ -70,9 +70,12 @@ def main():
     for probe in config["probes"]:
         if sum(all(row[field] == value for field, value in probe.items()) for row in rows) != 1:
             raise ValueError(f"Missing verified KNIPEX international-code row for {probe['product_id']}")
-    combined = {identity: known[identity] | by_id[identity] for identity in known.keys() | by_id.keys()}
+    combined = {identity: known.get(identity, set()) | by_id.get(identity, set())
+                for identity in known.keys() | by_id.keys()}
     output = FOLDER / f"{config['id']}.json"
     archive = persist(FOLDER / f"{config['id']}-international-part-gtin-rows.jsonl.gz", rows)
+    if config.get("prior_layout_rows") and archive["payload_sha256"] != config["prior_layout_rows"]["payload_sha256"]:
+        raise ValueError("Accounting changed the actual printed row evidence")
     report = {"pages_with_rows": len({row["page"] for row in rows}), "row_count": len(rows), "parts": len(by_id),
               "new_distinct_parts": len(by_id.keys() - known.keys()), "combined_distinct_parts": len(combined),
               "combined_part_conflicts": {identity: sorted(gtins) for identity, gtins in combined.items() if len(gtins) > 1},

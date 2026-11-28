@@ -1,0 +1,218 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Calibrate on three frozen development cohorts and check independently scored family and supplied-data outcomes",
+  "hypothesis": "A separate margin against the explicit review option may withhold some wrong and unsupported model choices without sacrificing supported exact decisions.",
+  "run_limit_seconds": 140,
+  "cohorts": {
+    "omitted option development": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-146-measure-baseline-with-and-without-verified-option-on-matched-family-development-pairs.jsonl",
+        "sha256": "ae57040b2b80635e5d5f8084a7f03ecc68c5c723ba1430b7ea5cb6155121afd9",
+        "arm": "reference",
+        "records": 120
+      },
+      "selection": true
+    },
+    "downloaded layout development": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-154-compare-models-on-protected-downloaded-layout-development-cases.jsonl",
+        "sha256": "4eba257ec3d9ce6045130ab2815b7c543662c8689bbb7efa9842aa06a4cfb834",
+        "arm": "reference",
+        "records": 116
+      },
+      "selection": true
+    },
+    "broad development sentinel": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-128-measure-broad-regression-stratum-1-on-current-options.jsonl",
+        "sha256": "42702b52dcf3d0bed8516ef1e0bff849594bae5399153710900e75f11df37486",
+        "arm": "reference",
+        "records": 112
+      },
+      "selection": true
+    },
+    "omitted option confirmation": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-149-confirm-separate-closed-choice-adaptation-on-untouched-product-menu-pairs.jsonl",
+        "sha256": "3bdd86a6a6b559f551c154142c9547adcee078b0b4ab116b02ae02d43ae3b35a",
+        "arm": "reference",
+        "records": 140
+      },
+      "selection": false
+    },
+    "omitted option candidate checkpoint": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-149-confirm-separate-closed-choice-adaptation-on-untouched-product-menu-pairs.jsonl",
+        "sha256": "3bdd86a6a6b559f551c154142c9547adcee078b0b4ab116b02ae02d43ae3b35a",
+        "arm": "candidate",
+        "records": 140
+      },
+      "selection": false
+    },
+    "independent downloaded layout confirmation": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-158-measure-context-reference-on-independent-downloaded-layout-confirmation-families.jsonl",
+        "sha256": "73c6cdef809b03c20031be0b2e3e50cc5347378f06caeb1ae1ec91c5b065f5ca",
+        "arm": "reference",
+        "records": 116
+      },
+      "selection": false
+    },
+    "broad reference part two": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-130-measure-broad-regression-stratum-2-on-current-options.jsonl",
+        "sha256": "18403125238fd55489cc4b1c914f2d29a4e092f2a15f002fc0c2d1cbde50884b",
+        "arm": "reference",
+        "records": 112
+      },
+      "selection": false
+    },
+    "broad reference part three": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-135-measure-broad-regression-stratum-3-on-current-options.jsonl",
+        "sha256": "3d4bff4d9e59de3f712aecfa0d0953a5a27cbcfd981863dc9a1e6c7e1f813f12",
+        "arm": "reference",
+        "records": 112
+      },
+      "selection": false
+    },
+    "broad reference part four": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-137-measure-broad-regression-stratum-4-on-current-options.jsonl",
+        "sha256": "a865fb7ee727f18b3e3af5a498237fd318232ae8472a86271ca52c48fbb0fd91",
+        "arm": "reference",
+        "records": 112
+      },
+      "selection": false
+    },
+    "native ifm": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.jsonl",
+        "sha256": "7663d20035e546476fe17a58be29eb551972673a0bfd93716c784840ef4ab1ab",
+        "arm": "reference",
+        "records": 20
+      },
+      "selection": false
+    },
+    "native additional structured and printed": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-21-compare-full-option-hierarchies-on-new-inputs.jsonl",
+        "sha256": "14991b3952ad34ec5fbe06a1aa24f91dadf19584f1ed65c65401d1dff724bf28",
+        "arm": "reference",
+        "records": 34
+      },
+      "selection": false
+    },
+    "native LTS with linked descriptions": {
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-156-compare-printed-lts-model-names-with-fingerprinted-structured-descriptions.jsonl",
+        "sha256": "8299fddcd944c168ae14a05ca434796a8e605ae934bb91cf6ad348aea310dfb8",
+        "arm": "candidate",
+        "records": 11
+      },
+      "selection": false
+    }
+  },
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+  ],
+  "id": "teacher-direct-catalog-9h-20261128-163-evaluate-held-out-review-score-margin-under-a-preserved-exact-coverage-constraint",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_abstention_support_floor.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-163-evaluate-held-out-review-score-margin-under-a-preserved-exact-coverage-constraint.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-146-measure-baseline-with-and-without-verified-option-on-matched-family-development-pairs.jsonl": "ae57040b2b80635e5d5f8084a7f03ecc68c5c723ba1430b7ea5cb6155121afd9",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-154-compare-models-on-protected-downloaded-layout-development-cases.jsonl": "4eba257ec3d9ce6045130ab2815b7c543662c8689bbb7efa9842aa06a4cfb834",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-128-measure-broad-regression-stratum-1-on-current-options.jsonl": "42702b52dcf3d0bed8516ef1e0bff849594bae5399153710900e75f11df37486",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-149-confirm-separate-closed-choice-adaptation-on-untouched-product-menu-pairs.jsonl": "3bdd86a6a6b559f551c154142c9547adcee078b0b4ab116b02ae02d43ae3b35a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-158-measure-context-reference-on-independent-downloaded-layout-confirmation-families.jsonl": "73c6cdef809b03c20031be0b2e3e50cc5347378f06caeb1ae1ec91c5b065f5ca",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-130-measure-broad-regression-stratum-2-on-current-options.jsonl": "18403125238fd55489cc4b1c914f2d29a4e092f2a15f002fc0c2d1cbde50884b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-135-measure-broad-regression-stratum-3-on-current-options.jsonl": "3d4bff4d9e59de3f712aecfa0d0953a5a27cbcfd981863dc9a1e6c7e1f813f12",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-137-measure-broad-regression-stratum-4-on-current-options.jsonl": "a865fb7ee727f18b3e3af5a498237fd318232ae8472a86271ca52c48fbb0fd91",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.jsonl": "7663d20035e546476fe17a58be29eb551972673a0bfd93716c784840ef4ab1ab",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-21-compare-full-option-hierarchies-on-new-inputs.jsonl": "14991b3952ad34ec5fbe06a1aa24f91dadf19584f1ed65c65401d1dff724bf28",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-156-compare-printed-lts-model-names-with-fingerprinted-structured-descriptions.jsonl": "8299fddcd944c168ae14a05ca434796a8e605ae934bb91cf6ad348aea310dfb8"
+  },
+  "implementations": {
+    "tools/hill_abstention_support_floor.py": "0c0e8fdbc95b5f07e733305f056e4d1d0647537b1244d88c5887be888cbf4990",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

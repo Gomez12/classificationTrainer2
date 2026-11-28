@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from time import monotonic
 
+from breadth_retrieval import normalized_rows
 from development_scale import persist
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from hill_model import assert_inputs
@@ -14,7 +15,7 @@ from teacher import FOLDER, update_current
 
 
 ARTICLES = re.compile(r"(?<!\S)([0-9]{3}\.[0-9]{1,3}\.{1,2}[0-9]{1,4}(?:[A-Z]{1,3})?)(?!\S)")
-HEADER = re.compile(r"Dia-Thread Pitch \(d\) +Length\s*\(l\)\s*mm +(?P<article>Art\. No\.) +P\. Qty\.")
+HEADER = re.compile(r"Dia-Thread Pitch \(d\) +(?P<length>Length)\s*\(l\)\s*mm +(?P<article>Art\. No\.) +P\. Qty\.")
 LENGTH = re.compile(r"(?<!\S)([0-9]{1,4}) +(?!\S)")
 
 
@@ -22,7 +23,7 @@ def metric_rows(page, issues):
     columns = ()
     ended = 0
     for number, line in enumerate(page.splitlines(), 1):
-        if header := tuple(match.start("article") for match in HEADER.finditer(line)):
+        if header := tuple((match.start("length"), match.start("article")) for match in HEADER.finditer(line)):
             columns = header
             ended = 0
             issues["supported table headers"] += len(header)
@@ -34,15 +35,17 @@ def metric_rows(page, issues):
             continue
         matches = []
         for match in ARTICLES.finditer(line):
-            if not any(abs(match.start() - column) <= 3 for column in columns):
+            length_columns = [length for length, article in columns if abs(match.start() - article) <= 3]
+            if not length_columns:
                 issues["formatted code outside article column"] += 1
                 continue
-            prefix = line[max(0, match.start() - 38):match.start()]
-            lengths = tuple(LENGTH.finditer(prefix))
-            if not lengths or prefix[lengths[-1].end():].strip():
+            length_column, = length_columns
+            prefix = line[max(0, length_column - 3):match.start()]
+            lengths = [value for value in LENGTH.finditer(prefix) if value.start() <= 6]
+            if len(lengths) != 1 or prefix[lengths[0].end():].strip():
                 issues["matching code without adjacent length"] += 1
                 continue
-            length = int(lengths[-1][1])
+            length = int(lengths[0][1])
             if length != int(re.search(r"[0-9]+(?=[A-Z]*$)", match[1])[0]):
                 issues["printed and encoded lengths differ"] += 1
                 continue
@@ -78,12 +81,17 @@ def main():
         reviewed.extend(matches)
     if set(config["excluded_probes"]) & identities.keys():
         raise ValueError("An inline or unverified article number entered the metric table inventory")
+    previous = {tuple(sorted(row.items())) for row in normalized_rows(config["previous_rows"])}
+    if not previous <= {tuple(sorted(row.items())) for row in rows}:
+        raise ValueError("Named length columns lost previously verified article locations")
+    added = [row for row in rows if tuple(sorted(row.items())) not in previous]
     duplicates = {identity: records for identity, records in identities.items() if len(records) > 1}
     path = FOLDER / f"{config['id']}.json"
     descriptor = persist(FOLDER / f"{config['id']}-identified-rows.jsonl.gz", rows)
     results = {"source_sha256": config["inputs"][config["pdf"]], "pages": len(pages),
                "pages_with_rows": len({row["page"] for row in rows}), "row_count": len(rows),
                "unique_printed_ids": len(identities), "repeated_id_locations": duplicates,
+               "new_rows": len(added), "new_rows_by_page": Counter(row["page"] for row in added),
                "issues": issues, "verified_probes": reviewed, "row_evidence": descriptor, "training_eligible": False,
                "scope": "Metric thread and length article columns. No taxonomy labels are assigned.",
                "seconds": monotonic() - started}

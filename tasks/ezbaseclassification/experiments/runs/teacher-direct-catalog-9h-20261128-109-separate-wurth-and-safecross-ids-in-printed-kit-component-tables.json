@@ -1,0 +1,103 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Verified printed replacement component IDs and separate kit quantities within the supplied PDF",
+  "hypothesis": "Named partner and quantity columns let the source scanner preserve product identity when the same article occurs in multiple kit assortments.",
+  "run_limit_seconds": 135,
+  "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf",
+  "probes": [
+    {
+      "page": 503,
+      "product_id": "898.000310",
+      "partner_part": "14237",
+      "description": "Accident/Illness Record Book"
+    },
+    {
+      "page": 503,
+      "product_id": "898.000095",
+      "partner_part": "02024",
+      "description": "Compress Bandage, 10.2 x 10.2 cm"
+    },
+    {
+      "page": 504,
+      "product_id": "898.000330",
+      "partner_part": "03505",
+      "description": "Abdominal/Combine Pad 12.7 x 22.9 cm"
+    },
+    {
+      "page": 505,
+      "product_id": "898.000130",
+      "partner_part": "06061",
+      "description": "Benzalkonium Chloride Antiseptic Towelettes"
+    }
+  ],
+  "id": "teacher-direct-catalog-9h-20261128-109-separate-wurth-and-safecross-ids-in-printed-kit-component-tables",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_wurth_safecross_article_links.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-109-separate-wurth-and-safecross-ids-in-printed-kit-component-tables.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20"
+  },
+  "implementations": {
+    "tools/hill_wurth_safecross_article_links.py": "b0c041d2c011661d9abf96592e1dd2b9b1271f6bac417b47b3a75c7f34e71a73",
+    "tools/hill_wurth_oem_article_links.py": "48a5665b8e89b3cb2158db292a58618af80aa7b9287b949d36a5c9ea689ab742",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T04:54:59.033447+00:00",
+  "status": "completed",
+  "elapsed_seconds": 3.625,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T04:55:02.688540+00:00"
+}

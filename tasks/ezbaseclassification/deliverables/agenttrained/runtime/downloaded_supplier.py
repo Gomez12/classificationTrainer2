@@ -23,7 +23,8 @@ TEXT_HEADERS = {
     "descriptionshort": "Name", "descriptionlong": "Description", "kurztext": "Name", "kurztext1": "Name",
     "langtext": "Description", "langtext1": "Description", "artikelbezeichnung": "Name",
     "artikelbezeichnung1": "Name", "articlename": "Name", "articlename1": "Name", "shorttext1": "Name",
-    "longtext1": "Description", "produktbezeichnung": "Name", "bezeichnung": "Name", "type": "Model",
+    "longtext1": "Description", "produktbezeichnung": "Name", "bezeichnung": "Name", "productnaam": "Name",
+    "proname": "Name", "type": "Model",
     "typ": "Model", "marke": "Brand", "herstellermanufacturer": "Brand", "wgrname": "Supplier group",
     "farbe": "Color", "colour": "Color",
 }

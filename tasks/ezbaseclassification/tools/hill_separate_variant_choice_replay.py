@@ -37,9 +37,9 @@ def corroborated_options(evidence, menu, catalog, locale):
                  and (caption := catalog.labels(path, locale)[-1]) and literal(caption) in allowed)
 
 
-def compare(cohort, catalog):
+def compare(cohort, catalog, *, retain_corroborated_reference=False):
     cases = {row["id"]: row for row in normalized_rows(cohort["panel"])}
-    triples, filtered, seen = [], [], set()
+    triples, filtered, retained, seen = [], [], [], set()
     counts = Counter()
     for row in source_rows(cohort["trace"]):
         before, after = row["reference"], row["candidate"]
@@ -64,13 +64,19 @@ def compare(cohort, catalog):
                 filtered.append({"id": key, "expected": case["expected"], "evidence": case["evidence"],
                                  "prospective_path": proposed, "retained": before["prediction"],
                                  "corroborated_options": supported})
+        elif (changed and not proposed and retain_corroborated_reference
+              and len(supported) == 1 and supported[0] == before["prediction"]):
+            final = before
+            retained.append({"id": key, "expected": case["expected"], "evidence": case["evidence"],
+                             "retained": before["prediction"], "corroborated_options": supported})
         triples.append((before, after, final))
     if seen != cases.keys():
         raise ValueError("The frozen model comparison is incomplete")
     return {"baseline": summarize(a for a, _, _ in triples), "projection": summarize(b for _, b, _ in triples),
             "guarded_projection": summarize(c for _, _, c in triples),
             "paired_vs_reference": paired_measures((a, c) for a, _, c in triples),
-            "filtered": filtered, "counts": counts, "groups": len({row["group"] for row in cases.values()})}
+            "filtered": filtered, "retained_corroborated_existing": retained, "counts": counts,
+            "groups": len({row["group"] for row in cases.values()})}
 
 
 def main():
@@ -83,7 +89,9 @@ def main():
     from runtime.catalog import Catalog
 
     catalog = Catalog(ROOT / config["current_catalog"])
-    cohorts = {name: compare(value, catalog) for name, value in config["cohorts"].items()}
+    retain = config.get("retain_corroborated_reference", False)
+    cohorts = {name: compare(value, catalog, retain_corroborated_reference=retain)
+               for name, value in config["cohorts"].items()}
     output = FOLDER / f"{config['id']}.json"
     write_json(output, {"catalog": catalog.version, "cohorts": cohorts, "new_model_forwards": 0,
                         "seconds": monotonic() - started})

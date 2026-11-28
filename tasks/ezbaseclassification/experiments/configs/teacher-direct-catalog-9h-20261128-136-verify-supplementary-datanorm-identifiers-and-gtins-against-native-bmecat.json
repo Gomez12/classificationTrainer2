@@ -1,0 +1,81 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Exact DATANORM primary article ID, alternate identifier and valid GTIN in two manufacturer editions",
+  "hypothesis": "Read supplemental identities by DATANORM record role and corroborate same-item GTINs without treating aliases as unique article identifiers.",
+  "run_limit_seconds": 200,
+  "matched_records": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-73-corroborate-egh-article-identities-across-datanorm-workbook-and-bmecat-exact-identity-matches.jsonl.gz",
+    "records": 21084,
+    "sha256": "1280583315c2f74adb89abc8cee8fbfa11138ebb42e6d9c5693893cf2a132ec9",
+    "payload_sha256": "2f4136d93c079818f050c8147371d5b089614ef2048bd828b3edb032d60738ff"
+  },
+  "bmecat": "tasks/ezbaseclassification/input/DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml",
+  "datanorm": {
+    "DATANORM standard": "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001",
+    "DATANORM short title including type": "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001"
+  },
+  "layout_reference": "https://hilfe.comtech.at/ce/773/html/datanorm_datei.htm",
+  "id": "teacher-direct-catalog-9h-20261128-136-verify-supplementary-datanorm-identifiers-and-gtins-against-native-bmecat",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_egh_datanorm_supplement_identity.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-136-verify-supplementary-datanorm-identifiers-and-gtins-against-native-bmecat.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-73-corroborate-egh-article-identities-across-datanorm-workbook-and-bmecat.json": "c684ce70fbd79e3a8e05e68b11e73aeec6eb678e0bfc6bcfe456eca7161ec2a0",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-73-corroborate-egh-article-identities-across-datanorm-workbook-and-bmecat-exact-identity-matches.jsonl.gz": "1280583315c2f74adb89abc8cee8fbfa11138ebb42e6d9c5693893cf2a132ec9",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291"
+  },
+  "implementations": {
+    "tools/hill_egh_datanorm_supplement_identity.py": "0ff9e8573ac1fd477c825156251afbad735156fa97ed37e686b3bc9cf9e55275",
+    "tools/hill_reconcile_assortment_descriptions.py": "79929e9b7023849ae4805b65b398ef5f08d6ac34aaf061a4fcfab0ac27f1fc0f",
+    "tools/hill_downloaded_pdf_article_tables.py": "a8337a2843ced13922953452990161497708e435ffea60e03941790747e92e8b",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  }
+}

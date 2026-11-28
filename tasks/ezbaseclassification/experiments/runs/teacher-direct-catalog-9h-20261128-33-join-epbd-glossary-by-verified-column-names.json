@@ -1,0 +1,77 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "The same EPBD workbook, using exact Dutch and French glossary column headers",
+  "hypothesis": "Reading code and descriptive text by header rather than physical position joins actual glossary evidence",
+  "workbook": "tasks/ezbaseclassification/input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx",
+  "groups_per_code": 2,
+  "run_limit_seconds": 230,
+  "id": "teacher-direct-catalog-9h-20261128-33-join-epbd-glossary-by-verified-column-names",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_epbd_workbook_context.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-33-join-epbd-glossary-by-verified-column-names.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906"
+  },
+  "implementations": {
+    "tools/hill_epbd_workbook_context.py": "8bda16d6f0b2b5e6f1b456f7275389a8e7eab0cd3db0038da7f216f667362ee7",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T02:18:11.085119+00:00",
+  "status": "completed",
+  "elapsed_seconds": 3.098,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T02:18:14.323157+00:00"
+}

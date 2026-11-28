@@ -1,0 +1,284 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Ten independently reviewed printed articles in four verified exact classes and six source-limited controls",
+  "hypothesis": "Adding matched source descriptions should preserve supported tools and fasteners while keeping genuinely under-specified or contradictory product identities separate.",
+  "run_limit_seconds": 225,
+  "printed_rows": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-166-distinguish-wurth-single-article-rows-from-printed-reference-ranges.jsonl.gz",
+    "records": 959,
+    "sha256": "42599c4f693a215224bd9a4f31f76fd56a6a9d3ddbd3fb46d473f6e453da77dc",
+    "payload_sha256": "cafe8cabcf0cf96111e6e9788905f5da9524830bd4655fd555b102a44a75ca38"
+  },
+  "reviewed_descriptions": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-167-verify-repeated-wurth-descriptions-by-printed-id.jsonl.gz",
+    "records": 48,
+    "sha256": "5330b52c0ba49955c972ea310e0bffb5a3a81dbca9735b4bf7af9a5d36d9b608",
+    "payload_sha256": "d3f004589bb5802711e9f12dfac6317f2034001347a38684a7fbc2b07e0bed5e"
+  },
+  "cases": [
+    {
+      "product_id": "463.14.20",
+      "disposition": "compatible added detail",
+      "reference": [
+        229,
+        43,
+        "SEAL WASHER DIN 7603A ALU - M14 x 20MM x 1.5MM"
+      ],
+      "additional": [
+        [
+          229,
+          18,
+          "SEAL WASHER DIN 7603A ALU - ASB FREE - M14 x 20MM x 1.5MM"
+        ]
+      ],
+      "expected": "1/1386/1387/208388",
+      "caption": "Sealing ring, DIN 7603A, aluminium",
+      "group": null,
+      "rationale": "Both rows explicitly match DIN 7603A and aluminium. The printed qualifier does not change the target level-four class."
+    },
+    {
+      "product_id": "071511204",
+      "disposition": "compatible added detail",
+      "reference": [
+        648,
+        19,
+        "1/4 inch socket wrench external TX-E4"
+      ],
+      "additional": [
+        [
+          647,
+          29,
+          "1/4 inch socket wrench external TX-1/4IN-EXTX-E4"
+        ]
+      ],
+      "expected": "10838/11204/11208/11233",
+      "caption": "Socket 1/4\" external Torx head",
+      "group": null,
+      "rationale": "The tool assortment labels a 1/4-inch socket with the external E4 TX profile, separate from internal TX bit sockets in the adjacent rows."
+    },
+    {
+      "product_id": "712.0120",
+      "disposition": "compatible added detail",
+      "reference": [
+        649,
+        31,
+        "1/2\" Ratchet 250 mm"
+      ],
+      "additional": [
+        [
+          648,
+          27,
+          "1/2 reversible ratchet wrench reverse 72TEETH-250"
+        ]
+      ],
+      "expected": "10838/11204/11429/11432",
+      "caption": "Ratchet, 1/2”",
+      "group": null,
+      "rationale": "The socket wrench kit item is a non-articulated manually reversible ratchet with a one-half inch square drive."
+    },
+    {
+      "product_id": "712.130201",
+      "disposition": "single source row",
+      "reference": [
+        648,
+        29,
+        "T-handle 1/2 inch"
+      ],
+      "additional": [],
+      "expected": "10838/11204/11333/11393",
+      "caption": "T-spanner, 1/2\"",
+      "group": null,
+      "rationale": "The T-handle is a one-half inch drive socket accessory on a page of socket wrench kit components."
+    },
+    {
+      "product_id": "464.012242",
+      "disposition": "conflicting physical evidence",
+      "reference": [
+        229,
+        44,
+        "SEAL WASHER TOYOTA DIN 7603 ALU - M12 x 24MM x 2MM"
+      ],
+      "additional": [
+        [
+          229,
+          19,
+          "SEAL WASHER TOYOTA DIN 7603 FIB - M12 x 24MM x 2MM"
+        ]
+      ],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-conflicting-toyota-washers",
+      "rationale": "The same ID and dimensions carry incompatible fibre and aluminium material and no layout evidence resolves them."
+    },
+    {
+      "product_id": "898.000001",
+      "disposition": "conflicting physical evidence",
+      "reference": [
+        506,
+        44,
+        "Fabric Bandages, 2.2 x 7.6 cm"
+      ],
+      "additional": [
+        [
+          524,
+          31,
+          "Plastic Bandages, 2.5 x 7.6 cm"
+        ]
+      ],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-conflicting-bandage-material",
+      "rationale": "Textile and plastic describe distinct offered articles with discrepant widths and the same primary and secondary identifiers."
+    },
+    {
+      "product_id": "899.103132",
+      "disposition": "colour-only title expanded",
+      "reference": [
+        464,
+        16,
+        "Clear"
+      ],
+      "additional": [
+        [
+          956,
+          50,
+          "Safety Glasses Trendus Clear"
+        ]
+      ],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-unspecified-eye-protection-frame",
+      "rationale": "The exact identity names the safety glasses, but the clear colour and polycarbonate lens do not specify whether the frame is plastic, nylon, or otherwise."
+    },
+    {
+      "product_id": "956.10903",
+      "disposition": "unresolved component versus assembly",
+      "reference": [
+        298,
+        43,
+        "Replacement Coil Holder"
+      ],
+      "additional": [
+        [
+          780,
+          40,
+          "Enviro dispenser bracket"
+        ]
+      ],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-dispenser-holder",
+      "rationale": "The kit identifies the holder and bracket by the same number without evidence for the exact type of stocked dispenser mounting accessory."
+    },
+    {
+      "product_id": "884.110-BA",
+      "disposition": "compatible added detail",
+      "reference": [
+        758,
+        54,
+        "Pipe Bushing M/F"
+      ],
+      "additional": [
+        [
+          757,
+          19,
+          "110-BA Pipe Bushing 1/4Mp X 1/8Fp"
+        ]
+      ],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-unspecified-pipe-fitting",
+      "rationale": "A male/female reducing pipe bushing is supported, but its body material and named thread standard are required to select the exact relevant family."
+    },
+    {
+      "product_id": "0955905401",
+      "disposition": "single source row",
+      "reference": [
+        601,
+        13,
+        "System insert 4.4.1, combination wrench empty"
+      ],
+      "additional": [],
+      "expected": null,
+      "caption": null,
+      "group": "wurth-native-empty-tool-system-insert",
+      "rationale": "The named item is an empty insert without the tools. Its exact representation as a storage insert rather than a fitted tool set is unresolved."
+    }
+  ],
+  "id": "teacher-direct-catalog-9h-20261128-168-freeze-native-wurth-description-pairs-and-contradictions",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_wurth_reviewed_description_panel.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-168-freeze-native-wurth-description-pairs-and-contradictions.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-166-distinguish-wurth-single-article-rows-from-printed-reference-ranges.json": "992d2c4503fdfa4ca7a2a00fa18bd8c39be87a45462c4210717721361f04ee12",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-167-verify-repeated-wurth-descriptions-by-printed-id.json": "2d9c17753589cf9f328d229552fb28dc7469c885da3fdf500c04737e0382458e",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-166-distinguish-wurth-single-article-rows-from-printed-reference-ranges.jsonl.gz": "42599c4f693a215224bd9a4f31f76fd56a6a9d3ddbd3fb46d473f6e453da77dc",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-167-verify-repeated-wurth-descriptions-by-printed-id.jsonl.gz": "5330b52c0ba49955c972ea310e0bffb5a3a81dbca9735b4bf7af9a5d36d9b608"
+  },
+  "implementations": {
+    "tools/hill_wurth_reviewed_description_panel.py": "5f13ba66ffb31ccd2f9bc7c5d33db7617b8bf097faf6a2f73ba6e717ce55bc74",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T07:03:05.360388+00:00",
+  "status": "completed",
+  "elapsed_seconds": 7.682,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T07:03:13.076263+00:00"
+}

@@ -1,0 +1,78 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Observed exact product IDs for two German LTS workbooks and three BMEcat exports",
+  "hypothesis": "Confirm cross-format grouping and locate differences in product evidence that may prevent class selection from a price list alone.",
+  "run_limit_seconds": 215,
+  "sources": {
+    "LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx",
+    "LTS_pricelist_2026-11-23_de.xlsx": "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx",
+    "LTS_BMEcat_7.0_2026-11-23_de.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml",
+    "LTS_BMEcat_8.0_2026-11-23_de.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml",
+    "LTS_BMEcat_9.0_2026-11-23_de.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml"
+  },
+  "reference": "LTS_BMEcat_9.0_2026-11-23_de.xml",
+  "supplier": "LTS Licht & Leuchten GmbH",
+  "id": "teacher-direct-catalog-9h-20261128-151-verify-lts-article-identities-and-named-text-between-workbooks-and-three-bmecat-editions",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_egh_format_agreement.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-151-verify-lts-article-identities-and-named-text-between-workbooks-and-three-bmecat-editions.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-08-count-and-sample-added-download-formats.json": "8b7a5e158f758ea52a0d20ed863cd1e5e17ecc5321c4c23a730d0a37e6ce97b9",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8"
+  },
+  "implementations": {
+    "tools/hill_egh_format_agreement.py": "c3c49110afeb1a51cdecbe14a33dd0c54ff4f022a7f529b9c01e42d7ac7962ba",
+    "tools/hill_compare_supplier_downloads.py": "217e90a4ccda95b98edfd2145cf15d83b25000da89d81fe3a358fbbb7ff803e7",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  }
+}

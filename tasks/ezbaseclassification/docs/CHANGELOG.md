@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Completed `teacher-direct-catalog-9h-20261128` with direct model evidence across all 25,933 current level-four paths and 4,687 families. Supplemental tests completed option coverage, with 25,317 paths observed exact at least once. Reprofiled all 87 added downloads and recovered 19,778 mapped product descriptions. The guarded explicit context comparison improved the broad result from 359 to 381 exact out of 400 and kept all 48 appropriate reviews. The new holdout confirmed 90 of 96 exact and 48 of 48 explicit conflicts correctly reviewed. Recorded the separately fitted conservative model and its native trade-off.
+
 - Completed the three-hour direct catalog session with 1,876 new fitting-exposed class measurements, 1,860 exact choices, and additional measurements across all 351 families with initial gaps. Direct model evidence now covers 24,419 of 25,933 classes, with 1,514 fitting-only classes remaining. The four refreshed publisher workbooks reproduced the same normalized catalog. The scoped connection-order replay corrected two known tee cases and preserved all 13,987 archived cases outside those development families.
 
 - Completed the four-hour direct catalog session with 1,841 new fitting-exposed class measurements and 1,821 exact results. Exercised additional classes in all 728 families with initial gaps. Direct model evidence now covers 22,543 of 25,933 verified classes, with the remaining 3,390 saved in the frozen plan. The supplier title trial introduced two incompatible paths on its harder transfer panel. A separate nominal-inch refinement recovered two impact socket set variants in a scoped comparison.

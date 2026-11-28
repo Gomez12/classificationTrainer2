@@ -1,0 +1,91 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "order_conflict_protected_confirmation",
+  "hypothesis": "Independent catalog groups can test conflicting ordered variants and verify that multilingual captions for the same leaf remain acceptable.",
+  "source": {
+    "path": ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz",
+    "records": 16678,
+    "sha256": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+    "payload_sha256": "1e8b669d20d94fca010a4608a4ca87bdce51be5fa761a05015f7460cfef380be"
+  },
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-10-freeze-original-shortlist-omission-probes-evidence.jsonl.gz",
+      "records": 84,
+      "sha256": "12d0fb600487e288745bf5cb33b6bfebae710279f3e2d01c4df6d95035388d9a",
+      "payload_sha256": "88c802d906427d01a54fa762743b5268c68e7b0119e93deba611d9c0e6060489"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-14-freeze-reviewed-download-case-and-control-labels-fixed-input.jsonl.gz",
+      "records": 25,
+      "sha256": "bed5a8614d1bbce5e02dfbf7081fc77c5228969451112454c5b9f8ee4f8cfc20",
+      "payload_sha256": "37636afb68687ce8e1e1da34ae6a7b3c49be6556f204fe058f610eee9af2b57a"
+    }
+  ],
+  "quotas": {
+    "two conflicting order fields": 56,
+    "two consistent translated order fields": 44,
+    "single consistent order field": 36
+  },
+  "seed": 4121092,
+  "run_limit_seconds": 270,
+  "id": "teacher-direct-catalog-9h-20261128-17-freeze-protected-order-conflict-confirmation",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_prepare_order_conflict_panel.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-17-freeze-protected-order-conflict-confirmation.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/datasets/checkdata/section-group-protected-quality-v2.manifest.json": "8d74e1d9a0f600de889772fcf3af421dd441e34be9ec570a99730c3c9da581cc",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/frozen-current-leaf-model-sweep.jsonl.gz": "9421f9c8ee5c9174af44dd1c17109ea34df72dd9c10cda4833be9e8fa53f53c5",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-10-freeze-original-shortlist-omission-probes-evidence.jsonl.gz": "12d0fb600487e288745bf5cb33b6bfebae710279f3e2d01c4df6d95035388d9a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-14-freeze-reviewed-download-case-and-control-labels-fixed-input.jsonl.gz": "bed5a8614d1bbce5e02dfbf7081fc77c5228969451112454c5b9f8ee4f8cfc20",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-16-replay-explicit-order-conflicts-on-development.json": "2880f1417f2012ab606725bad8ea2456c8c822add4b9e17bc15f7009812c2dc0"
+  },
+  "implementations": {
+    "tools/hill_prepare_order_conflict_panel.py": "23c3ddfb0cb66ef2ecc975a82a4b57bb583494f095b49cde8cdaa42aeb0e4702",
+    "tools/hill_catalog_evidence_audit.py": "a2eb135a463704e6c7766b34aa160187c47fa7fb49b19b431ee53773117edb1a",
+    "deliverables/agenttrained/runtime/catalog_order_conflict.py": "962561c9399b1b58085c0573afabf3cfcc7c684ed45e53d4a56a36c88cded72c",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  }
+}

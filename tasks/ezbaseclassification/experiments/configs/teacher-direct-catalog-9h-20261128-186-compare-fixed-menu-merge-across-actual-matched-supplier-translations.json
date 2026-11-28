@@ -1,0 +1,99 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Ten matched article identities in three languages; retain four local options and add the first two per other locale",
+  "hypothesis": "Exact-ID product translations can add relevant options for other languages without supplying foreign supplier labels or modifying the original product text.",
+  "run_limit_seconds": 125,
+  "nl_panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-183-freeze-same-ifm-products-in-three-native-supplier-languages-nl.jsonl.gz",
+    "records": 10,
+    "sha256": "58ff3cb40b241397c7e1bc1d0e2f0666d3b75b20558e1ad1964b69b0d7d7e0cc",
+    "payload_sha256": "12b3e59a90cc88bb9a3a934c15d2be4c46e27884087c12e75fe951e8fd2e9232"
+  },
+  "new_panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-183-freeze-same-ifm-products-in-three-native-supplier-languages-de-en.jsonl.gz",
+    "records": 20,
+    "sha256": "3caeabaa70dce21673a107de30a1dd0659afb835513a97187170be4a17c856cc",
+    "payload_sha256": "7c990c471a59251e2828bb33b1c4b44f0c064f50d35a5e13ff554835f7186798"
+  },
+  "nl_trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.jsonl",
+    "sha256": "7663d20035e546476fe17a58be29eb551972673a0bfd93716c784840ef4ab1ab"
+  },
+  "new_trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-184-measure-ifm-products-on-native-german-and-english-translation-views.jsonl",
+    "sha256": "78093a25a40a786accb817fb7f2ac201f53c96dc68206b88d1409070fd4105d3"
+  },
+  "nl_config": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.json",
+    "sha256": "9d5f8adc133c7456258bb075b3aa7772873133261d283d2cc9cfd128f67b03bb"
+  },
+  "new_config": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-184-measure-ifm-products-on-native-german-and-english-translation-views.json",
+    "sha256": "0868df7b115a172dce8adaf700db5c676c2b2a128212d9e96a03c194ffad7169"
+  },
+  "id": "teacher-direct-catalog-9h-20261128-186-compare-fixed-menu-merge-across-actual-matched-supplier-translations",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_ifm_cross_locale_menus.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-186-compare-fixed-menu-merge-across-actual-matched-supplier-translations.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-185-verify-ifm-decision-consistency-on-exact-product-ids-across-three-languages.json": "6d71298ad46857bf2e9ce014bb543a92e9b39950e9acd33631bb327279db7ac0",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-185-verify-ifm-decision-consistency-on-exact-product-ids-across-three-languages.json": "0cc5bfbccd34a629b028fd562771b4d0f813aa02dab7fec99a1f619e53b7c063",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-183-freeze-same-ifm-products-in-three-native-supplier-languages-nl.jsonl.gz": "58ff3cb40b241397c7e1bc1d0e2f0666d3b75b20558e1ad1964b69b0d7d7e0cc",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-183-freeze-same-ifm-products-in-three-native-supplier-languages-de-en.jsonl.gz": "3caeabaa70dce21673a107de30a1dd0659afb835513a97187170be4a17c856cc",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.jsonl": "7663d20035e546476fe17a58be29eb551972673a0bfd93716c784840ef4ab1ab",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-184-measure-ifm-products-on-native-german-and-english-translation-views.jsonl": "78093a25a40a786accb817fb7f2ac201f53c96dc68206b88d1409070fd4105d3",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-132-measure-ifm-native-reference-on-identical-xls-and-bmecat-evidence.json": "9d5f8adc133c7456258bb075b3aa7772873133261d283d2cc9cfd128f67b03bb",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-184-measure-ifm-products-on-native-german-and-english-translation-views.json": "0868df7b115a172dce8adaf700db5c676c2b2a128212d9e96a03c194ffad7169"
+  },
+  "implementations": {
+    "tools/hill_ifm_cross_locale_menus.py": "23b65168a450f043f805678dfee6b3565e5823b43384d5f32758380b87bcc7da",
+    "tools/hill_ifm_locale_quality_comparison.py": "b3de92fa15d96ae4a8bcb1039bb9f90e1baaae6bfdd6fb374b2f4ffb523ab46e",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_selective_family_retry.py": "56fd9f336d866dcdfb676ae812ab4069a661efead62fece7dd9b4fe01585e124",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

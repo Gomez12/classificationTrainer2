@@ -210,6 +210,20 @@ def catalog_refresh(refresh, source, state, retain_pinned):
     }}
 
 
+def verified_additional_profiles(current, original_profiles, state, supplied_profiles):
+    original = {f"DirtyInputData/{name}" for name in original_profiles}
+    if not original <= current.keys():
+        raise ValueError("The original DirtyInput archive inventory needs a fresh count")
+    extra = current.keys() - original
+    if supplied_profiles is None and extra and state["sessions"]:
+        previous = read_json(TASK / state["sessions"][-1]["evaluation"]).get("additional_input_profiles", {})
+        supplied_profiles = {name: previous[name] for name in sorted(extra & previous.keys())}
+    profiles = supplied_profiles or {}
+    if set(profiles) != extra or any(profile["sha256"] != current[name] for name, profile in profiles.items()):
+        raise ValueError("Additional test inputs need a current verified profile")
+    return profiles
+
+
 def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False,
           additional_input_profiles=None):
     if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
@@ -236,12 +250,7 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
 
     inventory = read_json(PROFILE_RECEIPT)["source_profile"]
     current = initial["input_fingerprints"]
-    dirty = {name for name in current if name.startswith("DirtyInputData/")}
-    if dirty != {f"DirtyInputData/{name}" for name in inventory}:
-        raise ValueError("The new inputs need a full recount before using earlier aggregate counts")
-    extra = additional_input_profiles or {}
-    if set(extra) != current.keys() - dirty or any(profile["sha256"] != current[name] for name, profile in extra.items()):
-        raise ValueError("Additional test inputs need a current verified profile")
+    extra = verified_additional_profiles(current, inventory, state, additional_input_profiles)
     for name, profile in inventory.items():
         path = INPUT / name
         if current[f"DirtyInputData/{name}"] != profile["sha256"]:

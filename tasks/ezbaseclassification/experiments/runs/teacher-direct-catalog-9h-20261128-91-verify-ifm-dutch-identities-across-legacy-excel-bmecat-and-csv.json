@@ -1,0 +1,98 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Independently scoped format and title agreement across eight Dutch ifm exports",
+  "hypothesis": "The legacy workbooks preserve exact article identities and share many Dutch titles with XML and CSV while classification system editions remain separate source metadata.",
+  "run_limit_seconds": 170,
+  "sources": {
+    "BMEcat_DUT_eclass51.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml",
+    "BMEcat_DUT_eclass60.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml",
+    "BMEcat_DUT_eclass71.xml": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml",
+    "csv_DUT_eclass51.csv": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv",
+    "csv_DUT_eclass60.csv": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv",
+    "excel_DUT_eclass51.xls": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls",
+    "excel_DUT_eclass60.xls": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls",
+    "excel_DUT_eclass71.xls": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls"
+  },
+  "supplier": "ifm electronic b.v.",
+  "reference": "BMEcat_DUT_eclass60.xml",
+  "xls_wheel": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/xlrd-2.0.2-py2.py3-none-any.whl",
+  "id": "teacher-direct-catalog-9h-20261128-91-verify-ifm-dutch-identities-across-legacy-excel-bmecat-and-csv",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_egh_format_agreement.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-91-verify-ifm-dutch-identities-across-legacy-excel-bmecat-and-csv.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/xlrd-2.0.2-py2.py3-none-any.whl": "ea762c3d29f4cca48d82df517b6d89fbce4db3107f9d78713e48cd321d5c9aa9"
+  },
+  "implementations": {
+    "tools/hill_egh_format_agreement.py": "c3c49110afeb1a51cdecbe14a33dd0c54ff4f022a7f529b9c01e42d7ac7962ba",
+    "tools/hill_compare_supplier_downloads.py": "217e90a4ccda95b98edfd2145cf15d83b25000da89d81fe3a358fbbb7ff803e7",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T04:13:25.229165+00:00",
+  "status": "completed",
+  "elapsed_seconds": 7.819,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T04:13:33.149471+00:00"
+}

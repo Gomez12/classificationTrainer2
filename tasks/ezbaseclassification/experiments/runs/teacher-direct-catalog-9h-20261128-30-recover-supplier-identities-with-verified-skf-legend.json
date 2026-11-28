@@ -1,0 +1,132 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "SKF PDF bearing designations in explicit singular table layout",
+  "hypothesis": "The documented Popular item triangle is layout metadata and removing it preserves exact product IDs",
+  "run_limit_seconds": 180,
+  "sources": {
+    "skf": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf",
+      "probes": [
+        {
+          "page": 310,
+          "product_id": "ICOS-D1B01 TN9",
+          "source_cues": [
+            "ICOS oil sealed bearing units",
+            "Designation"
+          ]
+        },
+        {
+          "page": 318,
+          "product_id": "W 618/1",
+          "source_cues": [
+            "Stainless steel deep groove ball bearings",
+            "Designation"
+          ]
+        },
+        {
+          "page": 576,
+          "product_id": "NNCF 4872 CV",
+          "source_cues": [
+            "Double row full complement cylindrical roller bearings",
+            "Designation"
+          ]
+        },
+        {
+          "page": 318,
+          "product_id": "W 638/2-2Z",
+          "source_cues": [
+            "▶ W 638/2-2Z",
+            "▶ Popular item"
+          ]
+        },
+        {
+          "page": 326,
+          "product_id": "W 61804-2RS1",
+          "source_cues": [
+            "▶ W 61804-2RS1",
+            "▶ Popular item"
+          ]
+        },
+        {
+          "page": 578,
+          "product_id": "NNF 5004 ADB-2LSV",
+          "source_cues": [
+            "▶ NNF 5004 ADB-2LSV",
+            "▶ Popular item"
+          ]
+        }
+      ],
+      "sha256": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+    }
+  },
+  "id": "teacher-direct-catalog-9h-20261128-30-recover-supplier-identities-with-verified-skf-legend",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_downloaded_pdf_skf_popular.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-30-recover-supplier-identities-with-verified-skf-legend.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+  },
+  "implementations": {
+    "tools/hill_downloaded_pdf_skf_popular.py": "cf88ca2d817a2d0f48d3493e0564f4b6027b5f3d68120e2df6c480631e355105",
+    "tools/hill_downloaded_pdf_article_tables.py": "a8337a2843ced13922953452990161497708e435ffea60e03941790747e92e8b",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T02:13:32.731540+00:00",
+  "status": "completed",
+  "elapsed_seconds": 4.993,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T02:13:37.746877+00:00"
+}

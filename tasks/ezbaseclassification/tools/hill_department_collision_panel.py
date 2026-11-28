@@ -18,7 +18,7 @@ from teacher import FOLDER, PROGRESS, RELEASE, update_current
 
 
 LANGUAGES = tuple(HIERARCHY_FIELDS)
-MODE_ORDER = ("explicit department", "explicit section", "caption only", "inconsistent department and section")
+MODE_ORDER = ("inconsistent department and section", "caption only", "explicit department", "explicit section")
 STYLES = {
     "nl-NL": ("Name", "Description", "Per stuk geleverd."),
     "de": ("Artikelname", "Beschreibung", "Einzeln geliefert."),
@@ -93,8 +93,6 @@ def select_cases(catalog, named_pools, quotas, seed, unavailable, used_captions)
                 selected += 1
                 if selected == wanted:
                     break
-            if selected != wanted:
-                raise ValueError(f"Needed {wanted} collision cases of {mode!r} for {language}, found {selected}")
     return drafted, used_families - unavailable
 
 
@@ -180,15 +178,18 @@ def main():
         unavailable = (families - allowed) | chosen_families
         drafted, occupied = select_cases(catalog, named_pools, quotas, seed, unavailable, chosen_captions)
         cases = authored(catalog, drafted, split, seed)
-        if len(occupied) != len(cases) * 2 or chosen_families & occupied:
+        if not cases or len(occupied) != len(cases) * 2 or chosen_families & occupied:
             raise ValueError("A collision panel reuses a case or contrast family")
         if not training:
             verify_panel_exposure({case["id"]: case for case in cases}, checkpoint)
         chosen_families.update(occupied)
         descriptor = persist(FOLDER / f"{config['id']}-{split}.jsonl.gz", cases)
+        realized = Counter((case["language"], case["scope_evidence"]) for case in cases)
         reports[split] = {"panel": descriptor, "training_eligible": training, "families": len(occupied),
                           "by_language": Counter(case["language"] for case in cases),
-                          "scope": Counter(case["scope_evidence"] for case in cases)}
+                          "scope": Counter(case["scope_evidence"] for case in cases), "target_per_language": quotas,
+                          "realized_by_locale_and_scope": {language: {mode: realized[language, mode] for mode in MODE_ORDER}
+                                                           for language in LANGUAGES}}
     path = FOLDER / f"{config['id']}.json"
     write_json(path, {"catalog": catalog.version, "panels": reports, "seconds": monotonic() - started})
     update_current(phase=f"Froze {sum(item['panel']['records'] for item in reports.values())} catalog collision cases",

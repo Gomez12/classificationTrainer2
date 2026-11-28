@@ -1,0 +1,76 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "order_conflict_protected_confirmation",
+  "hypothesis": "The fixed conflict rule should replace unsupported issues with reviews and preserve exact classifications on compatible nontranslated or translated fields.",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-17-freeze-protected-order-conflict-confirmation-panel.jsonl.gz",
+    "records": 136,
+    "sha256": "e3122d0d1565769aef72247a1552b3f466337d2519c4ffbb112e506ace03d485",
+    "payload_sha256": "8d0b0cd86defb87d155b5f6135e8f57f6aefaaeaf850f67ae24a33135b0c4c69"
+  },
+  "reference_trace": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-18-score-frozen-order-conflict-reference.jsonl",
+    "sha256": "17656954dcd667f719a9a010af302e51a25da2c9e586337b503d2fe3509304a7",
+    "arm": "reference"
+  },
+  "reference_arm": "reference",
+  "run_limit_seconds": 140,
+  "id": "teacher-direct-catalog-9h-20261128-19-confirm-order-conflict-guard-on-independent-groups",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_order_conflict_replay.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-19-confirm-order-conflict-guard-on-independent-groups.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-18-score-frozen-order-conflict-reference.json": "d9d6548771e07aab18bfe5c1abc1b72b900217e824522731e6ebac48e5d1cf6a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-17-freeze-protected-order-conflict-confirmation-panel.jsonl.gz": "e3122d0d1565769aef72247a1552b3f466337d2519c4ffbb112e506ace03d485",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-18-score-frozen-order-conflict-reference.jsonl": "17656954dcd667f719a9a010af302e51a25da2c9e586337b503d2fe3509304a7",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-17-freeze-protected-order-conflict-confirmation.json": "33f45525be44402239368d9aa523ae4f367fab6180a4689994871c1aadfdd7ae",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-16-replay-explicit-order-conflicts-on-development.json": "2880f1417f2012ab606725bad8ea2456c8c822add4b9e17bc15f7009812c2dc0"
+  },
+  "implementations": {
+    "tools/hill_catalog_order_conflict_replay.py": "b6bf9fc6a43df7b39f07c8ce6436f086ba9463aa1dffa6086b10ba7e3a0e408b",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/catalog_order_conflict.py": "962561c9399b1b58085c0573afabf3cfcc7c684ed45e53d4a56a36c88cded72c"
+  }
+}

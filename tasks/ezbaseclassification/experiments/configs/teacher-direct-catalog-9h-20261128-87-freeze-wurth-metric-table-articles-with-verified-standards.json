@@ -1,0 +1,112 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Two independently checked Würth article rows in separate unfitted catalog families",
+  "hypothesis": "Exact source article position and separately verified fastener standard, drive and material supply product evidence without borrowing unverified classifications.",
+  "run_limit_seconds": 140,
+  "sources": {
+    "Würth": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf",
+      "identities": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-65-align-wurth-length-and-article-by-both-named-columns-identified-rows.jsonl.gz",
+        "records": 193,
+        "sha256": "45f53e3c92e2c75e12d9e6cd0dba30fb155369677b9e2f95e3c5f070ed16aadb",
+        "payload_sha256": "98cb008dbe1ab19a0ed6ce4cd7b0bc04b473e098cbc216e627038d9cb510b67f"
+      },
+      "language": "en",
+      "cases": [
+        {
+          "product_id": "067.8..25",
+          "page": 12,
+          "cues": [
+            "DIN 961 (ISO 8676) Fully threaded",
+            "Class 10.9",
+            "Yellow Zinc Plated",
+            "M8-1.0"
+          ],
+          "expected": "1/417/518/208143",
+          "descriptive_evidence": "Name: Metric fine thread fully threaded hex bolt | Standard: DIN 961 (ISO 8676) | Material: steel class 10.9 | Finish: yellow zinc plating | Size: M8 x 1.0 x 25 mm",
+          "rationale": "The upper page 12 fine-pitch DIN 961 table gives the fully threaded zinc-plated steel type and its M8 row. The current catalog names the coated DIN 961 hexagon setscrew path."
+        },
+        {
+          "product_id": "086.5..10",
+          "page": 29,
+          "cues": [
+            "METRIC FLAT HEAD SOCKET CAP SCREWS",
+            "DIN 7991 Fully Threaded",
+            "Stainless Steel A2",
+            "Hex (Allan) Drive",
+            "M5-0.8"
+          ],
+          "expected": "1/23/87/134",
+          "descriptive_evidence": "Name: Metric countersunk flat-head hexagon socket machine screw | Standard: DIN 7991 | Material: A2 stainless steel | Size: M5 x 0.8 x 10 mm",
+          "rationale": "The unstarred M5 row belongs to the fully threaded DIN 7991 A2 stainless table and the publisher names its hex socket drive. The current catalog has a single matching A2 material path for this standard and drive."
+        }
+      ]
+    }
+  },
+  "source_publication": "https://assets.wurth.ca/wca/master-catalogue/en/FASTENERS.pdf",
+  "id": "teacher-direct-catalog-9h-20261128-87-freeze-wurth-metric-table-articles-with-verified-standards",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reviewed_wurth_pdf_articles.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-87-freeze-wurth-metric-table-articles-with-verified-standards.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-65-align-wurth-length-and-article-by-both-named-columns-identified-rows.jsonl.gz": "45f53e3c92e2c75e12d9e6cd0dba30fb155369677b9e2f95e3c5f070ed16aadb"
+  },
+  "implementations": {
+    "tools/hill_reviewed_wurth_pdf_articles.py": "32800bb4ee3a199531c4c546adedda2ee150cbd61997ac4dc14326ee7feba867",
+    "tools/hill_reviewed_mechanical_pdf_articles.py": "6894654bab47c1190774405ba151b9fc3625d739b410901c6c1817e6e2d53af0",
+    "tools/hill_downloaded_pdf_wurth_threads.py": "e8178bed95145c22cfadbb364109cf8cb126e9587976c5b3565ab00ecf41e73f",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_downloaded_pdf_article_tables.py": "a8337a2843ced13922953452990161497708e435ffea60e03941790747e92e8b",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

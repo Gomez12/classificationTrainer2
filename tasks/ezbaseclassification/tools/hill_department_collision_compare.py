@@ -101,9 +101,12 @@ def main():
                                     unknown_choice_locales=config["unknown_choice_locales"])
             standard = (with_departments(original, menu, catalog, locale)
                         if config.get("reference_department_options") else original)
-            qualified = original if menu == alternative else conversation(
-                {**row, "language": locale}, alternative, instruction, product_type, catalog,
-                unknown_choice_locales=config["unknown_choice_locales"])
+            alternative_evidence = row["challenger_evidence"] if config.get("use_candidate_evidence") else row["evidence"]
+            qualified = original
+            if menu != alternative or alternative_evidence != row["evidence"]:
+                qualified = conversation({**row, "language": locale, "evidence": alternative_evidence},
+                                         alternative, instruction, product_type, catalog,
+                                         unknown_choice_locales=config["unknown_choice_locales"])
             if config["department_options"]:
                 qualified = with_departments(qualified, alternative, catalog, locale)
             reference_key = sha256(json.dumps({"revision": progress["model"]["revision"],
@@ -135,7 +138,10 @@ def main():
             by_scope[scope].append(outcome)
             counts["changed_prompt_or_options"] += qualified != standard
             counts["changed_decisions"] += before["prediction"] != after["prediction"]
-            stream.write(json.dumps({"scope": scope, "evidence": row["evidence"], "choice_locale": locale,
+            evidence = {"evidence": row["evidence"]}
+            if alternative_evidence != row["evidence"]:
+                evidence["challenger_evidence"] = alternative_evidence
+            stream.write(json.dumps({"scope": scope, **evidence, "choice_locale": locale,
                                      "reference": {**before, "choice_locale": locale, "reference_key": reference_key},
                                      "candidate": after},
                                     ensure_ascii=False) + "\n")

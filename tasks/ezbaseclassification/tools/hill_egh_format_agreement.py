@@ -1,4 +1,4 @@
-"""Compare supplier identities and title fields across EGH-SUJ export editions."""
+"""Compare exact supplier identities and title fields across export editions."""
 
 import argparse
 from collections import Counter
@@ -21,6 +21,8 @@ def main():
     config = read_json(parser.parse_args().config)
     assert_inputs(config)
     sys.path.insert(0, str(RELEASE))
+    if config.get("xls_wheel"):
+        sys.path.insert(0, str(ROOT / config["xls_wheel"]))
     from tasks.ezbaseclassification.deliverables.agenttrained.runtime.downloaded_supplier import records_for
 
     sources, records = {}, {}
@@ -71,7 +73,7 @@ def main():
             if isinstance(value, set):
                 source["metadata"][key] = sorted(value)
     write_json(output, result)
-    update_current(phase=f"Compared {len(cases):,} matched EGH-SUJ records across supplied formats",
+    update_current(phase=f"Compared {len(cases):,} matched records across supplied formats for {supplier}",
                    hill_metrics={"article IDs shared by all editions": len(joined), "matched records": len(cases)},
                    provenance={"path": output.relative_to(ROOT).as_posix(), "sha256": digest(output)}, device="cpu")
 

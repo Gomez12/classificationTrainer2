@@ -16,7 +16,7 @@ from hill_model import assert_inputs
 from teacher import FOLDER, RELEASE, update_current
 
 
-GLOSSARY = {"Classification (FR)": "fr", "Classificatie (NL)": "nl"}
+GLOSSARY = {"Classification (FR)": ("fr", "description"), "Classificatie (NL)": ("nl", "omschrijving")}
 ARTICLE_HEADERS = ("merk", "productnaam", "productid", "productclassificatie")
 OOXML_BREAK = re.compile(r"(?<!_x005F)_x000[ADad]_")
 
@@ -25,11 +25,19 @@ def clean(value):
     return " ".join(OOXML_BREAK.sub(" ", str(value or "")).split())
 
 
-def glossary_entries(rows):
+def glossary_entries(rows, label_heading):
+    rows = iter(rows)
+    for cells in islice(rows, 15):
+        headings = [clean(value).casefold() for value in cells]
+        if "code" in headings and label_heading in headings:
+            code_position, label_position = headings.index("code"), headings.index(label_heading)
+            break
+    else:
+        raise ValueError("The EPBD glossary headings were not found")
     for cells in rows:
-        if len(cells) < 2:
+        if len(cells) <= max(code_position, label_position):
             continue
-        code, label = map(clean, cells[:2])
+        code, label = clean(cells[code_position]), clean(cells[label_position])
         if label and re.fullmatch(r"[1-9][0-9]*(?:\.[a-z0-9]+)+", code, flags=re.IGNORECASE):
             yield code, label
 
@@ -43,8 +51,8 @@ def source_articles(source):
     with closing(spreadsheet(source.read_bytes())) as sheets:
         for sheet, values in sheets:
             if sheet in GLOSSARY:
-                for code, label in glossary_entries(values):
-                    language = GLOSSARY[sheet]
+                language, heading = GLOSSARY[sheet]
+                for code, label in glossary_entries(values, heading):
                     previous = terms[code].setdefault(language, label)
                     if previous != label:
                         raise ValueError(f"Conflicting {language} glossary descriptions for {code}")
@@ -69,6 +77,8 @@ def source_articles(source):
                 rows.append({"sheet": sheet, "row": location, "product_id": identity.strip(), "brand": clean(brand),
                              "product_name": clean(name), "external_code": clean(code),
                              "cleaned_line_breaks": bool(OOXML_BREAK.search(name))})
+    if not terms:
+        raise ValueError("No usable EPBD glossary descriptions were read")
     return terms, rows, issues
 
 

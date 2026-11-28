@@ -1,4 +1,4 @@
-"""Adapt the current CPU LoRA on training-only catalog collision contrasts."""
+"""Adapt the current CPU LoRA on verified training-only catalog contrasts."""
 
 import argparse
 from collections import Counter
@@ -17,6 +17,23 @@ from hill_model import assert_inputs, bounded_stop, conversation, load_component
 from teacher import FOLDER, PROGRESS, RELEASE, update_current
 
 
+def verify_training_families(cases, inherited_families, protected):
+    if inherited_families & protected:
+        raise ValueError("The inherited adapter contains protected families")
+    fitted = set()
+    for row in cases:
+        scope = {row["group"]}
+        if contrast := row.get("contrast_group"):
+            if contrast in scope:
+                raise ValueError("A cross-family contrast needs a distinct group")
+            scope.add(contrast)
+        labels = [row["expected"]] if row["expected"] else row.get("possible_leaves", ())
+        if (scope & fitted or scope - inherited_families or
+                any(label.rpartition("/")[0] not in scope for label in labels)):
+            raise ValueError("A training case repeats a family or contains an unregistered label")
+        fitted.update(scope)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -32,9 +49,7 @@ def main():
     inherited_families = {row["group"] for row in parent["events"]}
     protected = set(read_json(ROOT / config["protected_families"])["family_ids"])
     cases = list(normalized_rows(config["training"]))
-    split_families = {row[field] for row in cases for field in ("group", "contrast_group")}
-    if inherited_families & protected or split_families - inherited_families or len(split_families) != 2 * len(cases):
-        raise ValueError("The training queue contains repeated or protected families")
+    verify_training_families(cases, inherited_families, protected)
 
     sys.path.insert(0, str(RELEASE))
     from peft import PeftModel

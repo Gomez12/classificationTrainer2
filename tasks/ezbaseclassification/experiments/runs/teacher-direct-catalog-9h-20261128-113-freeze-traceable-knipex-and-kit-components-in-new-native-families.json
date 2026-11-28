@@ -1,0 +1,186 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Six independently reviewed rows in distinct unfitted catalog families, from two downloaded PDF sources",
+  "hypothesis": "Exact printed part coordinates and independently verified source title or physical qualifier can broaden real native evidence in the current catalog.",
+  "run_limit_seconds": 150,
+  "sources": {
+    "KNIPEX": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf",
+      "identities": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/verified-knipex-new-family-identity-locations.jsonl.gz",
+        "records": 5,
+        "sha256": "b8be7ea88c8fee777273b771f8ef1e4c0e0a2eeda12c642d5739b0c67ea9767c",
+        "payload_sha256": "15e42c532667a6836e13b0a159393fa2d0b82cc82f6d087cebd125c9ed175ba4"
+      },
+      "language": "en",
+      "cases": [
+        {
+          "product_id": "55 00 300",
+          "page": 83,
+          "cues": [
+            "Farriers’ Pincers",
+            "horseshoe-nails"
+          ],
+          "expected": "10838/14181/14276/14277",
+          "descriptive_evidence": "Name: Farrier's pincers | Description: Pincers with small head and a built-in anvil for redirecting horseshoe nails, 300 mm.",
+          "rationale": "The original product heading and its distinctive farriery anvil identify the dedicated hoof-pincer path."
+        },
+        {
+          "product_id": "83 10 020",
+          "page": 127,
+          "cues": [
+            "Pipe Wrenches 90°",
+            "Swedish pattern",
+            "90° angled jaws"
+          ],
+          "expected": "10838/14181/14356/14363",
+          "descriptive_evidence": "Name: 90-degree Swedish-pattern pipe wrench | Description: Forged pipe pliers with angled jaws and opposite offset teeth.",
+          "rationale": "The source identifies the Swedish pattern and the separate 90-degree section, matching the catalog's Swedish pipe-plier variant."
+        },
+        {
+          "product_id": "97 21 215",
+          "page": 200,
+          "cues": [
+            "Crimping Pliers",
+            "crimping insulated terminals",
+            "97 21 215"
+          ],
+          "expected": "10838/14181/14308/14314",
+          "descriptive_evidence": "Name: Crimping pliers for insulated electrical terminals | Description: Manual terminal crimper with wire cutting and stripping functions.",
+          "rationale": "The named primary use is crimping cable terminals; the insulated terminals are the workpieces, and no VDE insulation is asserted for the tool."
+        },
+        {
+          "product_id": "98 53 03",
+          "page": 224,
+          "cues": [
+            "Stripping Knives",
+            "98 53 03",
+            "VDE-tested"
+          ],
+          "expected": "10838/13848/13849/13857",
+          "descriptive_evidence": "Name: VDE-tested insulated cable stripping knife | Description: Manual knife for stripping cables. Insulated multi-component handle.",
+          "rationale": "The exact part row explicitly states the insulated, VDE-tested handle of the supplied cable stripping knife."
+        },
+        {
+          "product_id": "92 08 79 ESD",
+          "page": 253,
+          "cues": [
+            "SMD Tweezers ESD",
+            "572.SA.NE.B.KN",
+            "Stainless steel"
+          ],
+          "expected": "10838/14181/14371/14384",
+          "descriptive_evidence": "Name: ESD SMD tweezers | Description: Precision stainless-steel positioning tweezers for surface-mount electronic parts, with dissipative coating.",
+          "rationale": "The exact part number and international code are printed in the SMD tweezers section; the catalog has a specific SMD tweezer path."
+        }
+      ]
+    },
+    "Würth Safecross": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf",
+      "identities": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/verified-wurth-new-first-aid-identity-location.jsonl.gz",
+        "records": 1,
+        "sha256": "cf1b5162af659b17eaf3a997f94a74fb34c2bd8280206b72895574aee00ef6bc",
+        "payload_sha256": "fc98c58a13a46e9cc03b869604b643824f3a0e29a03f6ccb9c2f7a1170aa21eb"
+      },
+      "language": "en",
+      "cases": [
+        {
+          "product_id": "898.000870",
+          "page": 523,
+          "cues": [
+            "Safecross P. No.",
+            "Safety Pins, #2",
+            "10023"
+          ],
+          "expected": "7819/8648/8668/8677",
+          "descriptive_evidence": "Name: Safety pins, size 2 | Description: Safety pins listed as a first-aid kit replacement component; 3.8 cm.",
+          "rationale": "The original replacement table names the safety pin and its exact size. The source quantity is a kit count and does not identify the product class."
+        }
+      ]
+    }
+  },
+  "id": "teacher-direct-catalog-9h-20261128-113-freeze-traceable-knipex-and-kit-components-in-new-native-families",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reviewed_downloaded_table_cases.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-113-freeze-traceable-knipex-and-kit-components-in-new-native-families.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-106-recover-knipex-article-identities-from-named-gtin-columns-part-number-gtin-rows.jsonl.gz": "30f6aedd452b4f4d47b5e7335cf70cdd8c7912d77a42419b20453ef248f6771b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-112-verify-knipex-international-counts-without-mutating-source-groups-international-part-gtin-rows.jsonl.gz": "8be195770d30e582e2562914674881ec0c2c4a18021c33f1d73c81fc9b6a32df",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-110-separate-first-aid-kit-quantity-variation-from-identity-conflicts-consistent-article-candidates.jsonl.gz": "1d046647f81531e5bbc3b66c2af01ed6a80139a0ac44788b7d53380e1caade3d",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/verified-knipex-new-family-identity-locations.jsonl.gz": "b8be7ea88c8fee777273b771f8ef1e4c0e0a2eeda12c642d5739b0c67ea9767c",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/verified-wurth-new-first-aid-identity-location.jsonl.gz": "cf1b5162af659b17eaf3a997f94a74fb34c2bd8280206b72895574aee00ef6bc",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20"
+  },
+  "implementations": {
+    "tools/hill_reviewed_downloaded_table_cases.py": "d80e5e62828f566c2b64e794d6065403a7c1df89272d1992a4dd33415ab2c069",
+    "tools/hill_reviewed_mechanical_pdf_articles.py": "6894654bab47c1190774405ba151b9fc3625d739b410901c6c1817e6e2d53af0",
+    "tools/hill_wurth_oem_article_links.py": "48a5665b8e89b3cb2158db292a58618af80aa7b9287b949d36a5c9ea689ab742",
+    "tools/hill_knipex_printed_gtin_profile.py": "f291e7b94d1ddecb535ef069a0b3aedb07d8af8e6ea5b7ca849eed6764f4a62e",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_downloaded_pdf_article_tables.py": "a8337a2843ced13922953452990161497708e435ffea60e03941790747e92e8b",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T05:01:41.500019+00:00",
+  "status": "completed",
+  "elapsed_seconds": 12.191,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T05:01:53.721974+00:00"
+}

@@ -1,0 +1,186 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Seven independent mechanical PDF article groups across English bearing and German fastener layouts",
+  "hypothesis": "Independent product ID, table title and detailed physical evidence provide reliable reference classes for the new PDF formats",
+  "sources": {
+    "SKF": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf",
+      "language": "en",
+      "identities": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-30-recover-supplier-identities-with-verified-skf-legend-skf-identified-rows.jsonl.gz",
+        "records": 2881,
+        "sha256": "5be7b4f5cdbd1bf39ca369cc57e7a8173f7db66999e301f08c2852f880c9e11b",
+        "payload_sha256": "fb336740192cfe356394c607bba2dd5d18978b37cf4838fb6062a8408251637a"
+      },
+      "cases": [
+        {
+          "product_id": "W 638/2-2Z",
+          "page": 318,
+          "expected": "20876/21200/21209/21213",
+          "cues": [
+            "Stainless steel deep groove ball bearings",
+            "W 638/2-2Z"
+          ],
+          "descriptive_evidence": "Name: Stainless steel single-row deep groove ball bearing with protective shields on both sides | Model: W 638/2-2Z | Brand: SKF",
+          "rationale": "The printed stainless deep-groove section and shield suffix document the two-shield variant."
+        },
+        {
+          "product_id": "NNCF 4872 CV",
+          "page": 576,
+          "expected": "20876/21200/21201/21204",
+          "cues": [
+            "Double row full complement cylindrical roller bearings",
+            "NNCF 4872 CV"
+          ],
+          "descriptive_evidence": "Name: Double-row full complement cylindrical roller bearing | Model: NNCF 4872 CV | Brand: SKF",
+          "rationale": "The supplied designation is in the double-row full complement cylinder table."
+        },
+        {
+          "product_id": "HK 2820",
+          "page": 622,
+          "expected": "20876/21200/21247/21249",
+          "cues": [
+            "Drawn cup needle roller bearings",
+            "HK 2820"
+          ],
+          "descriptive_evidence": "Name: Drawn cup needle roller bearing | Model: HK 2820 | Brand: SKF",
+          "rationale": "The printed model is the drawn-cup needle roller bearing variant, with the separate seal variant printed on the adjacent row."
+        },
+        {
+          "product_id": "51240 M",
+          "page": 480,
+          "expected": "20876/21200/65113/21245",
+          "cues": [
+            "Single direction thrust ball bearings",
+            "51240 M"
+          ],
+          "descriptive_evidence": "Name: Single direction thrust ball bearing | Model: 51240 M | Brand: SKF",
+          "rationale": "The supplier table identifies a thrust ball bearing, distinct from roller or spherical washer models."
+        }
+      ],
+      "excluded_identity_conflicts": [],
+      "sha256": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+    },
+    "REYHER": {
+      "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf",
+      "language": "de",
+      "identities": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-29-profile-gtin-and-bearing-designation-tables-reyher-identified-rows.jsonl.gz",
+        "records": 1866,
+        "sha256": "23969a10450fab0c794ee65c52a417c7dfb30928708e350241eb0fc16441a495",
+        "payload_sha256": "a64f63d31ce94763645647ad30a3998a8c08acf5cccf4d7bb3b400492c586a40"
+      },
+      "cases": [
+        {
+          "product_id": "4051427340916",
+          "page": 20,
+          "expected": "1/1386/1448/1459",
+          "cues": [
+            "Scheiben ohne Fase",
+            "Form A",
+            "DIN 125-1",
+            "galvanisch verzinkt",
+            "3,2 x 7 x 0,5"
+          ],
+          "descriptive_evidence": "Name: Scheibe ohne Fase, Form A DIN 125-1 | Material: Stahl 140 HV, galvanisch verzinkt | Abmessungen: 3,2 x 7 x 0,5 mm | Brand: REYHER",
+          "rationale": "The exact washer is unchamfered Form A, electro-zinc-plated steel."
+        },
+        {
+          "product_id": "4051427333888",
+          "page": 68,
+          "expected": "1/23/156/167",
+          "cues": [
+            "Linsensenk-Blechschrauben",
+            "Phillips-Kreuzschlitz -H",
+            "DIN 7983",
+            "galvanisch verzinkt",
+            "C 3,5 x 9,5 -H"
+          ],
+          "descriptive_evidence": "Name: Linsensenk-Blechschraube DIN 7983 Form C, Phillips-Kreuzschlitz H | Material: Stahl gehärtet, galvanisch verzinkt | Abmessungen: C 3,5 x 9,5 -H | Brand: REYHER",
+          "rationale": "The explicit Phillips drive H, Form C and plating support the more specific DIN 7983CH class."
+        },
+        {
+          "product_id": "4051427341449",
+          "page": 108,
+          "expected": "1/880/906/916",
+          "cues": [
+            "Sechskant-Hutmuttern",
+            "hohe Form",
+            "DIN 1587",
+            "A2",
+            "M3"
+          ],
+          "descriptive_evidence": "Name: Sechskant-Hutmutter hohe Form DIN 1587 | Material: Edelstahl A2 | Abmessungen: M3 | Brand: REYHER",
+          "rationale": "The supplier identifies the high-form DIN 1587 nut under the A2 stainless branch."
+        }
+      ],
+      "excluded_identity_conflicts": [
+        "4051427507418"
+      ],
+      "sha256": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305"
+    }
+  },
+  "run_limit_seconds": 420,
+  "id": "teacher-direct-catalog-9h-20261128-53-freeze-traceable-skf-and-reyher-pdf-products-in-protected-families",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reviewed_mechanical_pdf_articles.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-53-freeze-traceable-skf-and-reyher-pdf-products-in-protected-families.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-29-profile-gtin-and-bearing-designation-tables-reyher-identified-rows.jsonl.gz": "23969a10450fab0c794ee65c52a417c7dfb30928708e350241eb0fc16441a495",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-30-recover-supplier-identities-with-verified-skf-legend-skf-identified-rows.jsonl.gz": "5be7b4f5cdbd1bf39ca369cc57e7a8173f7db66999e301f08c2852f880c9e11b"
+  },
+  "implementations": {
+    "tools/hill_reviewed_mechanical_pdf_articles.py": "6894654bab47c1190774405ba151b9fc3625d739b410901c6c1817e6e2d53af0",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_downloaded_pdf_article_tables.py": "a8337a2843ced13922953452990161497708e435ffea60e03941790747e92e8b",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

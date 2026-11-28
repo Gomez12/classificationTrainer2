@@ -1,0 +1,149 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Adjacent article and description cells, including all-digit IDs and separately verified range references",
+  "hypothesis": "Verify more independent printed article IDs and adjacent names while preventing bleed across tables or mixing OEM and kit identities.",
+  "run_limit_seconds": 240,
+  "pdf": "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf",
+  "prior_identities": [
+    {
+      "rows": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-65-align-wurth-length-and-article-by-both-named-columns-identified-rows.jsonl.gz",
+        "records": 193,
+        "sha256": "45f53e3c92e2c75e12d9e6cd0dba30fb155369677b9e2f95e3c5f070ed16aadb",
+        "payload_sha256": "98cb008dbe1ab19a0ed6ce4cd7b0bc04b473e098cbc216e627038d9cb510b67f"
+      },
+      "identity_field": "product_id"
+    },
+    {
+      "rows": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-108-recover-wurth-product-ids-from-oem-reference-layout-printed-oem-article-links.jsonl.gz",
+        "records": 862,
+        "sha256": "bd8cf5b9813b86ee755b9edd540390314c1925130490be07d340cb6149a90296",
+        "payload_sha256": "be97439cf4ff4007c798c7262d892d3a379defe78516e4a88199b3dd4c50deec"
+      },
+      "identity_field": "product_id"
+    },
+    {
+      "rows": {
+        "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-109-separate-wurth-and-safecross-ids-in-printed-kit-component-tables-printed-kit-components.jsonl.gz",
+        "records": 589,
+        "sha256": "67a6c2aabf4d4b82afffed613189d183536d55e8c5ddbeb4d68312df55f67775",
+        "payload_sha256": "73a831e77271ae06f60b93f57deef6f2a4396c2f764ff9a69eb4e15d9413327d"
+      },
+      "identity_field": "product_id"
+    }
+  ],
+  "probes": [
+    {
+      "page": 49,
+      "product_id": "412.12.2",
+      "description": "FENDER WASHER, GRADE 5 ZINC - 1/2\" x 2\" x 1/16\""
+    },
+    {
+      "page": 381,
+      "product_id": "0555.1022",
+      "description": "TE SUPERSEAL 1.5 SERIES PIN HOUSING 2 WIRE"
+    },
+    {
+      "page": 290,
+      "product_id": "715.0101",
+      "description": "Stainless Steel Wire Brush Assortment - 6 pcs."
+    },
+    {
+      "page": 462,
+      "product_id": "899.103125",
+      "description": "Clear"
+    },
+    {
+      "page": 601,
+      "product_id": "0955905401",
+      "description": "System insert 4.4.1, combination wrench empty"
+    }
+  ],
+  "range_probes": [
+    {
+      "page": 649,
+      "product_id": "713.30108",
+      "range_end": "713.30122"
+    }
+  ],
+  "id": "teacher-direct-catalog-9h-20261128-166-distinguish-wurth-single-article-rows-from-printed-reference-ranges",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_wurth_described_article_columns.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-166-distinguish-wurth-single-article-rows-from-printed-reference-ranges.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-107-inventory-wurth-article-table-heading-layouts-beyond-metric-rows.json": "8dac93b8ce12b37e0726acc78e4c9c9b4e996593a7592ecbf97b326d4199b34b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-65-align-wurth-length-and-article-by-both-named-columns.json": "b9b46cfe735285d8e44f58f6841b8b7d9cd3532ca91ce88fe65ea48c6377a659",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-108-recover-wurth-product-ids-from-oem-reference-layout.json": "648ce1eaaa482b7c556bb2de20bd3a8514fd1b0f261fe1b86cb519f224c9233e",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-109-separate-wurth-and-safecross-ids-in-printed-kit-component-tables.json": "3f42bdfc5ba020456d18289bc4d2c40337fbeb1237aaf63c88c8646bbce3fa63",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-65-align-wurth-length-and-article-by-both-named-columns-identified-rows.jsonl.gz": "45f53e3c92e2c75e12d9e6cd0dba30fb155369677b9e2f95e3c5f070ed16aadb",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-108-recover-wurth-product-ids-from-oem-reference-layout-printed-oem-article-links.jsonl.gz": "bd8cf5b9813b86ee755b9edd540390314c1925130490be07d340cb6149a90296",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-109-separate-wurth-and-safecross-ids-in-printed-kit-component-tables-printed-kit-components.jsonl.gz": "67a6c2aabf4d4b82afffed613189d183536d55e8c5ddbeb4d68312df55f67775"
+  },
+  "implementations": {
+    "tools/hill_wurth_described_article_columns.py": "daf12e06e6120fbe69f6bdda5bc2a999045683f2a967585b7ea223edf92a9883",
+    "tools/hill_wurth_article_layout_audit.py": "ebcc1946648f46aa1226a535292b549c643d4cf7f5c2a672c6cd874979dad0d9",
+    "tools/hill_wurth_oem_article_links.py": "48a5665b8e89b3cb2158db292a58618af80aa7b9287b949d36a5c9ea689ab742",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T06:57:05.636664+00:00",
+  "status": "completed",
+  "elapsed_seconds": 3.819,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T06:57:09.496175+00:00"
+}

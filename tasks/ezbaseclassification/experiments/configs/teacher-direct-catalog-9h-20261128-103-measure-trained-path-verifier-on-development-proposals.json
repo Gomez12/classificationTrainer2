@@ -1,0 +1,76 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128",
+    "steps": 1128,
+    "examples": 11650,
+    "files": {
+      "adapter_model.safetensors": "26e967a37a462be0b1aa8c96ce254492008cd527a577d667c2c6b2ccf2a34c69",
+      "training.json": "ac727dcf0da819ac80fb1658f684262fc75c60e291b47450ce47fd525a78ca24",
+      "optimizer.pt": "49ecf4d419d8a1b492c07126812cda43df4f1b6b12240de7d9615acaea607945",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Frozen source-shaped exact and incompatible proposals from disjoint catalog families",
+  "hypothesis": "Training should distinguish the two proposed paths for each article, preserving supported proposals and rejecting separately verified incorrect choices.",
+  "run_limit_seconds": 760,
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/single-path-verification-development-proposals.jsonl.gz",
+    "records": 120,
+    "sha256": "6ee5854877151156833887e3e292a40a021adc4ee9396626ec41a124eab6c2e3",
+    "payload_sha256": "0c296bc2566a29de059f8c2b5984af2c7e5fb68b6085fa169351a4ed0d6542f2"
+  },
+  "rejection_margin": 1.0,
+  "id": "teacher-direct-catalog-9h-20261128-103-measure-trained-path-verifier-on-development-proposals",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_verify_proposed_native_path.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-103-measure-trained-path-verifier-on-development-proposals.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-100-freeze-verified-path-curriculum-with-supplier-export-adapter-development-pairs.jsonl.gz": "459f82a75fabf73aa6f2d8e05e44c740b8549eaf9e900e4fce2d2314e7efe7ec",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/single-path-verification-development-proposals.jsonl.gz": "6ee5854877151156833887e3e292a40a021adc4ee9396626ec41a124eab6c2e3",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128/adapter_model.safetensors": "26e967a37a462be0b1aa8c96ce254492008cd527a577d667c2c6b2ccf2a34c69",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128/training.json": "ac727dcf0da819ac80fb1658f684262fc75c60e291b47450ce47fd525a78ca24",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128/optimizer.pt": "49ecf4d419d8a1b492c07126812cda43df4f1b6b12240de7d9615acaea607945",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-101-adapt-separate-single-path-verifier-on-balanced-cpu-proposals-step-1128/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_verify_proposed_native_path.py": "3d1c8cdcc98f16ba98111ab751602f423d4332a517f81c7809f5a447ba6979f0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Frozen 160 article KAISER development sample with five protected exact labels and ten matched no-choice controls",
+  "hypothesis": "Literal supplied product type and verified source material restore relevant exact candidates without touching reviewed unrelated articles",
+  "ungraded": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-43-compare-three-verified-kaiser-evidence-views-ungraded-matched-menus.jsonl.gz",
+    "records": 160,
+    "sha256": "cffd4d918e74d35af033d22730f85a60543b5bab7ba33823f6b59dea62cb05d3",
+    "payload_sha256": "0c86f71426e827f00cb359b8944142e910311f0f5b64e34b29ec32fb1e170021"
+  },
+  "reviewed": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-44-freeze-protected-kaiser-exact-types-and-no-choice-controls-fixed-input.jsonl.gz",
+    "records": 15,
+    "sha256": "d6f7d52be3c729c531d13df9bd4aabda2a33054c59b9f10652b3f9d84f14a3da",
+    "payload_sha256": "843654e5af0c7485f9b6787414bb92ceebe2d5bc91c195c914a613585c522959"
+  },
+  "bmecat": "tasks/ezbaseclassification/input/DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml",
+  "run_limit_seconds": 310,
+  "id": "teacher-direct-catalog-9h-20261128-46-trial-localized-german-type-and-material-search-evidence",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_kaiser_localized_types.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-46-trial-localized-german-type-and-material-search-evidence.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-43-compare-three-verified-kaiser-evidence-views-ungraded-matched-menus.jsonl.gz": "cffd4d918e74d35af033d22730f85a60543b5bab7ba33823f6b59dea62cb05d3",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-44-freeze-protected-kaiser-exact-types-and-no-choice-controls-fixed-input.jsonl.gz": "d6f7d52be3c729c531d13df9bd4aabda2a33054c59b9f10652b3f9d84f14a3da",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9"
+  },
+  "implementations": {
+    "tools/hill_kaiser_localized_types.py": "5123e698eaf6cfb9cb6b18983fa13e053ac9d8e3123624546a678945c218c838",
+    "tools/hill_compare_supplier_downloads.py": "217e90a4ccda95b98edfd2145cf15d83b25000da89d81fe3a358fbbb7ff803e7",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  }
+}

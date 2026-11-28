@@ -1,0 +1,128 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Two frozen equal 72-case partitions distinct from all cohorts used in the integrated development validation",
+  "hypothesis": "The fixed review and exact separate-description rules preserve all corroborated context and abstain on incompatible explicit orders.",
+  "run_limit_seconds": 155,
+  "cohorts": {
+    "independent mixed-order confirmation A": {
+      "panels": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-188-freeze-additional-protected-mixed-order-and-exclusion-confirmation-confirmation-a.jsonl.gz",
+          "records": 72,
+          "sha256": "6036774070defae74e27f757e903b3249ed742ceeb4540d0760a8ee4be1afac5",
+          "payload_sha256": "849ee504a2d96b4db37b52238cd7bb495a6f1d8b1a278a5a174d8dae8a8fa1d9"
+        }
+      ],
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-189-score-protected-mixed-order-evidence-confirmation-a.jsonl",
+          "sha256": "424449174b1e88a8e506a559d3c79de541e0a87fdf6d0cc3da016c651881bf50"
+        }
+      ],
+      "inline_projection": true
+    },
+    "independent mixed-order confirmation B": {
+      "panels": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-188-freeze-additional-protected-mixed-order-and-exclusion-confirmation-confirmation-b.jsonl.gz",
+          "records": 72,
+          "sha256": "8047185624d79df2f1e9245d37c4be53816f63122d216864f582f62bab89afc0",
+          "payload_sha256": "4cac4d72d94b97f18b3752fec8779e15a972fdbbec0b9dd7641b292535979787"
+        }
+      ],
+      "traces": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-190-score-protected-mixed-order-evidence-confirmation-b.jsonl",
+          "sha256": "b40507951bd5d392a76609e02dba0243ccce7ba830d2b3e91029c0dd236c012a"
+        }
+      ],
+      "inline_projection": true
+    }
+  },
+  "id": "teacher-direct-catalog-9h-20261128-191-confirm-mixed-order-exclusion-and-review-policy-on-independent-families",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_integrated_context_comparison.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-191-confirm-mixed-order-exclusion-and-review-policy-on-independent-families.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-188-freeze-additional-protected-mixed-order-and-exclusion-confirmation.json": "74e25618b7ca99bd4a01db7d6591a4f914c9f65fac3b12a87f1ef4b018b2c00b",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-180-verify-confirmed-context-policies-together-on-exact-archived-evidence.json": "2a2ce22bb2dcc8ae9965b95524debfa9656defb6e520c8b335b2f66d698ac8ad",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-189-score-protected-mixed-order-evidence-confirmation-a.json": "2c0b96370de947afd6df36f450035f5a69803ee47ea4d6f84098d315bd5e7455",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-190-score-protected-mixed-order-evidence-confirmation-b.json": "1142dd18374d15ca471375711db94ccdbbc1308c991ac39da78b9a695762a5a2",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-188-freeze-additional-protected-mixed-order-and-exclusion-confirmation-confirmation-a.jsonl.gz": "6036774070defae74e27f757e903b3249ed742ceeb4540d0760a8ee4be1afac5",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-188-freeze-additional-protected-mixed-order-and-exclusion-confirmation-confirmation-b.jsonl.gz": "8047185624d79df2f1e9245d37c4be53816f63122d216864f582f62bab89afc0",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-189-score-protected-mixed-order-evidence-confirmation-a.jsonl": "424449174b1e88a8e506a559d3c79de541e0a87fdf6d0cc3da016c651881bf50",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-190-score-protected-mixed-order-evidence-confirmation-b.jsonl": "b40507951bd5d392a76609e02dba0243ccce7ba830d2b3e91029c0dd236c012a"
+  },
+  "implementations": {
+    "tools/hill_integrated_context_comparison.py": "06e8724c16143e2d848c0980c21e2d7b489ee6b1bd2d84ca700045bccc688f83",
+    "deliverables/agenttrained/runtime/assortment_fields.py": "a089a3505c3f0e1f0a31e16b63c0447c3045a85006edf909298a8ce36456845e",
+    "deliverables/agenttrained/runtime/catalog_order_conflict.py": "962561c9399b1b58085c0573afabf3cfcc7c684ed45e53d4a56a36c88cded72c",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "tools/hill_compose_confirmed_context.py": "6b6d14f36b017b347fca765d7da44012222ae7b3850b14a5b0896fc45e12a23a",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_explicit_reference_projection.py": "f9f6c9c43595f239c7f52851c207d6a5b1267a391b4b7f4286959df800556a3f",
+    "tools/hill_join_explicit_reference_results.py": "0c558d15818ba2e81a7e448f5ea21c04a57d9cceb868e45be47cb5cb6097b6d4",
+    "tools/hill_known_path_omission_replay.py": "a57e2ef22dc7f76be692792d1809f16a9552211728b7ced28943434058a31473",
+    "tools/hill_material_context.py": "5180ceed70282cef478e24d8eb1b2724c7e2f44968af335463f50ccf41be4ea7",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_separate_variant_choice_replay.py": "d499302e436cd39b3b863189144529a4bf101ad72c35aef2e87ce8c37ca73c68",
+    "tools/hill_unselected_variant_replay.py": "2d034c10a0ece787553685b8f372728ab40a757e109bb2c2fd5beae83de30ca2",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  },
+  "session_id": "teacher-direct-catalog-9h-20261128",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 32400,
+  "authorized_budget_seconds": 32400,
+  "started_at": "2026-11-28T07:44:28.120040+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.917,
+  "reviews": [],
+  "wall_deadline": "2026-11-28T08:23:55.565163+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-28T07:44:30.213742+00:00"
+}

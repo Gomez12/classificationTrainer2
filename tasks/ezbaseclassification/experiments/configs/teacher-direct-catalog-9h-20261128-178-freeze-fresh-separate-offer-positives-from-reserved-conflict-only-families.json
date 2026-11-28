@@ -1,0 +1,100 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Forty-two protected families previously scored only as contradictory material controls",
+  "hypothesis": "Separate offer removal with independently corroborated ordered material should help native-like inputs in protected families previously excluded from positive projection tests.",
+  "run_limit_seconds": 150,
+  "source_panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-80-freeze-protected-exact-hierarchy-with-consistent-and-conflicting-materials-confirmation.jsonl.gz",
+    "records": 84,
+    "sha256": "f8e3946df8a7f5f3dbc8bd9a3f307a0d87b27c4032192ca82b1683bba8cf6a15",
+    "payload_sha256": "b218a66b79e87dad5b4db791d47b4966e2509bd63e5388efd7ebe981eefd02d2"
+  },
+  "exclude_positive_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-56-freeze-separate-families-with-distinguishable-materials-development.jsonl.gz",
+      "records": 90,
+      "sha256": "c864d8d6b6b54f1f318c1157dabc66f1c8d2faaa6d3893ee18c5b20229a74074",
+      "payload_sha256": "b414076e3a42b96505cae091be66ea230bc151664f72839d27f182934155de09"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-56-freeze-separate-families-with-distinguishable-materials-confirmation.jsonl.gz",
+      "records": 110,
+      "sha256": "4394bec30858a3324870710992895fdefa5a980c2a21b54a78c1d71d46e0c312",
+      "payload_sha256": "497c0257f234dc56efc9d6e35c85a510f5d93318b5e6d1c4fe39842e3d012244"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-123-freeze-alternate-material-offers-on-separate-protected-families.jsonl.gz",
+      "records": 42,
+      "sha256": "9d61df476a680c66d783b05e61927a700891491440d94b43ea7b3b4446854faa",
+      "payload_sha256": "c162d1822163fb16e67196c13a639d1e85bb95a7c1f98c89ce36f24b6e241b02"
+    }
+  ],
+  "expected_records": 42,
+  "id": "teacher-direct-catalog-9h-20261128-178-freeze-fresh-separate-offer-positives-from-reserved-conflict-only-families",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_material_projection_reused_conflict_families.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-178-freeze-fresh-separate-offer-positives-from-reserved-conflict-only-families.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-80-freeze-protected-exact-hierarchy-with-consistent-and-conflicting-materials.json": "c054014a4fb89a36d656f7a31a3d3e60e97581fbf856a86774f9c1ef2c28b39b",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-56-freeze-separate-families-with-distinguishable-materials.json": "4ce667bafaebe477681de052161be0f18f504cd93f14c620e0de122f5ae2b3c2",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-123-freeze-alternate-material-offers-on-separate-protected-families.json": "fe63137a68c67d068b730a6d6ac89425513ad4cc3023f96606705d24660e3622",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-80-freeze-protected-exact-hierarchy-with-consistent-and-conflicting-materials-confirmation.jsonl.gz": "f8e3946df8a7f5f3dbc8bd9a3f307a0d87b27c4032192ca82b1683bba8cf6a15",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-56-freeze-separate-families-with-distinguishable-materials-development.jsonl.gz": "c864d8d6b6b54f1f318c1157dabc66f1c8d2faaa6d3893ee18c5b20229a74074",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-56-freeze-separate-families-with-distinguishable-materials-confirmation.jsonl.gz": "4394bec30858a3324870710992895fdefa5a980c2a21b54a78c1d71d46e0c312",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-123-freeze-alternate-material-offers-on-separate-protected-families.jsonl.gz": "9d61df476a680c66d783b05e61927a700891491440d94b43ea7b3b4446854faa"
+  },
+  "implementations": {
+    "tools/hill_material_projection_reused_conflict_families.py": "864003699233a4dcaa8076617e8755a2cbdc9c3bbb8757180c8bd9444f31db5a",
+    "tools/hill_material_projection_confirmation.py": "1a69c4e66250d47a0650747c0c29f9c9eb8fd076509aa8a5047a89c72aa0b584",
+    "tools/hill_material_context.py": "5180ceed70282cef478e24d8eb1b2724c7e2f44968af335463f50ccf41be4ea7",
+    "tools/hill_physical_variant_panels.py": "e29e58c66e8f7e954d4020f50f85944da4678d39b2ee655332ce36c5fdbce669",
+    "tools/hill_reviewed_material_panels.py": "83cd3568747bd211d54501e37e2cc080a8948f46aa3f88c9095e476b2cc6f337",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9"
+  }
+}

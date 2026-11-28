@@ -1,0 +1,283 @@
+{
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cpu_threads": 4,
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "unknown_choice_locales": [
+    "nl-NL"
+  ],
+  "locale_validation": ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json",
+  "scope": "Independent physical grading of thirteen real AGRO, Spelsberg, Theben and Mennekes products",
+  "hypothesis": "Comparing short product titles with full independently parsed descriptions distinguishes adequate catalog evidence from tempting host or component mentions.",
+  "run_limit_seconds": 245,
+  "sources": {
+    "Agro": {
+      "file": "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml",
+      "reviewed": [
+        {
+          "product_id": "1520.4.25",
+          "location": "bmecat:1443",
+          "cues": [
+            "Kabelverschraubungen",
+            "Kunststoff GFK",
+            "M25x1.5"
+          ],
+          "expected": "20323/272813/272814/272817",
+          "caption": "Kabelverschraubung, Kunststoff",
+          "semantic_group": null,
+          "rationale": "The sold article is a glass-reinforced plastic threaded through-cable gland."
+        },
+        {
+          "product_id": "3409.07",
+          "location": "bmecat:2236",
+          "cues": [
+            "Reduktionsflansch Kunststoff Pg 9 - Pg 7",
+            "Reduktionen Kunststoff"
+          ],
+          "expected": "20323/272813/272820/272835",
+          "caption": "Reduzierring, Kunststoff",
+          "semantic_group": null,
+          "rationale": "Plastic Pg9 to Pg7 reducer with a hexagonal tool surface, sold as a cable entry reducer."
+        },
+        {
+          "product_id": "B 216",
+          "location": "bmecat:3086",
+          "cues": [
+            "Stopfbuchsen Messing",
+            "DIN 46320-C4-MS"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-agro-brass-gland-finish",
+          "rationale": "The gland body is brass. The exact finish or a specifically qualified special type remains unsupported."
+        }
+      ]
+    },
+    "Spelsberg": {
+      "file": "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml",
+      "reviewed": [
+        {
+          "product_id": "S86228201",
+          "location": "bmecat:1396",
+          "cues": [
+            "Kabelabzweigkasten",
+            "Reihenklemmen",
+            "Spezialduroplast"
+          ],
+          "expected": "20323/20484/20485/20486",
+          "caption": "Verteilerdose",
+          "semantic_group": null,
+          "rationale": "A complete cable branch junction box with terminal rows and explicit cable entries."
+        },
+        {
+          "product_id": "S23141601",
+          "location": "bmecat:541",
+          "cues": [
+            "Verschlussstopfen VST M16",
+            "geschlossener Dichtungsmembran",
+            "Polyethylen"
+          ],
+          "expected": "20323/272813/272816/272830",
+          "caption": "Blindstopfen, Kunststoff",
+          "semantic_group": null,
+          "rationale": "A closed polyethylene plug for the M16 cable entry."
+        },
+        {
+          "product_id": "S10040301",
+          "location": "bmecat:1",
+          "cues": [
+            "Leergehäuse",
+            "Kasten und Deckel: ABS",
+            "84 x 82 x 55"
+          ],
+          "expected": "20323/273695/273696/273702",
+          "caption": "Gehäuse Industrie, Kunststoff",
+          "semantic_group": null,
+          "rationale": "Complete small ABS electrical enclosure with distinct body and lid."
+        },
+        {
+          "product_id": "S72205601",
+          "location": "bmecat:989",
+          "cues": [
+            "GEOS-S DRS Drehriegel-Set",
+            "Knebelgriff",
+            "Zylinderschloss"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-spelsberg-specific-enclosure-lock-kit",
+          "rationale": "The record describes a model-specific complete enclosure locking kit. Its component form cannot stand in for an exact class for the whole kit."
+        },
+        {
+          "product_id": "S78610101",
+          "location": "bmecat:1236",
+          "cues": [
+            "NH-Lasttrenngehäuse",
+            "1 x NH 00-Sicherungs-Lasttrennschalter",
+            "montiert auf Montageplatte"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-spelsberg-mounted-load-disconnect-enclosure",
+          "rationale": "The article includes a mounted protective switch, enclosure, terminal and accessories. A verified single exact class for this combination is missing."
+        }
+      ]
+    },
+    "Theben": {
+      "file": "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml",
+      "reviewed": [
+        {
+          "product_id": "T0300130",
+          "location": "bmecat:13",
+          "cues": [
+            "Digitale Zeitschaltuhr",
+            "UP-Wandmontage",
+            "Wochenprogramm"
+          ],
+          "expected": "20323/20586/45843/45844",
+          "caption": "Zeitschaltuhr",
+          "semantic_group": null,
+          "rationale": "A time switch with a weekly schedule and single switched channel, explicitly sold as the complete timed controller."
+        },
+        {
+          "product_id": "T1080900",
+          "location": "bmecat:49",
+          "cues": [
+            "Dämmerungsschalter für DIN-Schiene",
+            "separater Einbau-Lichtsensor enthalten"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-theben-din-twilight-switch-with-separate-sensor",
+          "rationale": "The controller is DIN-rail mounted and includes a separate flush-mount light sensor. The exact catalog choices for mounting describe the installed control itself."
+        },
+        {
+          "product_id": "T4990013",
+          "location": "bmecat:317",
+          "cues": [
+            "Paket LUXORliving",
+            "Systemzentrale",
+            "Jalousieaktor"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-theben-automation-system-kit",
+          "rationale": "The article comprises an automation controller, power supply, shutter actuator and button interfaces. It requires a class for the entire supplied system kit."
+        },
+        {
+          "product_id": "T9070191",
+          "location": "bmecat:396",
+          "cues": [
+            "Ferntemperaturfühler",
+            "RAMSES 366",
+            "Wandaufbaugehäuse"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-theben-specific-remote-temperature-sensor",
+          "rationale": "A model-specific remote temperature probe offered as an accessory. The available thermostat classes require the controller."
+        }
+      ]
+    },
+    "Mennekes": {
+      "file": "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml",
+      "reviewed": [
+        {
+          "product_id": "AM 10087",
+          "location": "bmecat:1",
+          "cues": [
+            "Schutzkontakt-Anbaudose",
+            "15A",
+            "USA und Kanada"
+          ],
+          "expected": null,
+          "caption": null,
+          "semantic_group": "siblik-mennekes-north-american-receptacle",
+          "rationale": "The described receptacle is for the North American installation system. The named local protective contact alternatives need additional verified connector compatibility."
+        }
+      ]
+    }
+  },
+  "prior_reviewed": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-14-freeze-reviewed-download-case-and-control-labels-fixed-input.jsonl.gz",
+      "records": 25,
+      "sha256": "bed5a8614d1bbce5e02dfbf7081fc77c5228969451112454c5b9f8ee4f8cfc20",
+      "payload_sha256": "37636afb68687ce8e1e1da34ae6a7b3c49be6556f204fe058f610eee9af2b57a"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-93-freeze-new-real-source-review-controls-across-five-download-formats-fixed-input.jsonl.gz",
+      "records": 20,
+      "sha256": "5b451af85b495886a5a51dc81a211a739cd63070ab563e8d534577d2c1518513",
+      "payload_sha256": "f9db5af68ac7a4c6468032cc6a47f63f334db9fb522068e132d364997f277605"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/native-hierarchy-agreement-transfer-reviewed-cases.jsonl.gz",
+      "records": 50,
+      "sha256": "f94fdd0db85400713c66b9f83fdb953840e008cf89187cc387cf9cbc68c10f31",
+      "payload_sha256": "970a39bb7a0af31085df1948ee37e09901907438a8d0dd00baaece2d5949e408"
+    }
+  ],
+  "supplier_scope": "Siblik",
+  "id": "teacher-direct-catalog-9h-20261128-197-freeze-actual-siblik-bmecat-articles-across-four-manufacturers",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_reviewed_bmecat_short_and_full.py",
+    "--config",
+    "experiments/configs/teacher-direct-catalog-9h-20261128-197-freeze-actual-siblik-bmecat-articles-across-four-manufacturers.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-14-freeze-reviewed-download-case-and-control-labels-fixed-input.jsonl.gz": "bed5a8614d1bbce5e02dfbf7081fc77c5228969451112454c5b9f8ee4f8cfc20",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-93-freeze-new-real-source-review-controls-across-five-download-formats-fixed-input.jsonl.gz": "5b451af85b495886a5a51dc81a211a739cd63070ab563e8d534577d2c1518513",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/native-hierarchy-agreement-transfer-reviewed-cases.jsonl.gz": "f94fdd0db85400713c66b9f83fdb953840e008cf89187cc387cf9cbc68c10f31",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645"
+  },
+  "implementations": {
+    "tools/hill_reviewed_bmecat_short_and_full.py": "4283fc08418f22f53b86f6906c6c9a0fbe6f037600cdfcf922025da478624141",
+    "tools/hill_compare_supplier_downloads.py": "217e90a4ccda95b98edfd2145cf15d83b25000da89d81fe3a358fbbb7ff803e7",
+    "tools/hill_reviewed_pdf_products.py": "63bb81287ab71aeb75ed1cb18808d44c17eb3e7f7c23dcbf0f6ff3e834df216a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc",
+    "tools/teacher.py": "7d0cee5aa486cf5520cea8d4f6a862c0bb846472279d5c62d5d66c58cb24f0e9",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "d654986e89f70b0a74a7bfca4323e64ca630e621d5cd0a7d30f6ebb9ea4783f0"
+  }
+}

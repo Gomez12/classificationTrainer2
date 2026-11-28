@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from itertools import chain, islice
 from pathlib import Path
 from random import Random
 import sys
@@ -24,10 +25,10 @@ def pair_cases(row, menu, catalog, rng, position):
     caption = literal(catalog.labels(target, locale)[-1])
     if target == foil or not caption or row["expected"] != target:
         raise ValueError("An eight-choice contrast needs a distinct verified exact path and foil")
-    options = [item for item in menu if item not in (target, foil)
-               and literal(catalog.labels(item, locale)[-1]) != caption]
+    options = list(islice((item for item in menu if item not in (target, foil)
+                           and literal(catalog.labels(item, locale)[-1]) != caption), 7))
     if len(options) < 7:
-        raise ValueError("A retrieved menu cannot supply seven distinct alternatives")
+        raise ValueError(f"A retrieved menu cannot supply seven distinct alternatives for {row['id']}")
     choices = [foil, *options[:6]]
     rng.shuffle(choices)
     offered = list(choices)
@@ -55,7 +56,7 @@ def make_replay(config, known_ids, used_families, fitted, valid, choices):
     rows = []
     for index, row in enumerate(selected):
         target = row["expected"]
-        menu = [path for path in choices(row) if path != target][:7]
+        menu = list(islice((path for path in choices(row) if path != target), 7))
         menu.insert(index % 8, target)
         if len(menu) != 8 or len(set(menu)) != 8:
             raise ValueError("The ordinary rehearsal case has an invalid menu")
@@ -80,10 +81,23 @@ def main():
     weighted, lexical = WeightedIndex(catalog, terms), ProductSearch(catalog)
     roles = RoleRetrieval(catalog, lexical, "role_chars")
 
-    def options(row):
+    def options(row, allowed=None):
         source = menu_views(weighted, row, terms, evidence_terms)
         menu = candidate_menus(row, source, lexical, roles, product_fields)["fused_twelve"]
-        return list(dict.fromkeys([*menu, *source["sale_field_weights"], *source["first_four_preserved"]]))
+        seen = set()
+
+        def available(paths):
+            for path in paths:
+                if path not in seen and (allowed is None or path.rpartition("/")[0] in allowed):
+                    seen.add(path)
+                    yield path
+
+        yield from available(chain(menu, source["sale_field_weights"], source["first_four_preserved"]))
+        wider = lexical.retrieve(row["evidence"], 96, row["language"])
+        yield from available(path for path, _ in wider)
+        branch, section, _ = row["group"].split("/")
+        yield from available(path for path in catalog.leaves if path.startswith(f"{branch}/{section}/"))
+        yield from available(path for path in catalog.leaves if path.startswith(f"{branch}/"))
 
     checkpoint = verify_checkpoint(config["adapter"])
     events = read_json(checkpoint / "training.json")["events"]
@@ -111,7 +125,7 @@ def main():
             selection = shape_counts[field] % 2
             shape_counts[field] += 1
             stratum = field, selection if training else None
-            pair = pair_cases(row, options(row), catalog, rng, positions[stratum] % 8)
+            pair = pair_cases(row, options(row, fitted if training else None), catalog, rng, positions[stratum] % 8)
             positions[stratum] += 1
             if training:
                 example = pair[selection]
@@ -121,7 +135,7 @@ def main():
             else:
                 rows.extend(pair)
         if training:
-            replay = make_replay(config, known_ids, groups, fitted, leaves, options)
+            replay = make_replay(config, known_ids, groups, fitted, leaves, lambda row: options(row, fitted))
             groups.update(row["group"] for row in replay)
             rows.extend(replay)
             rng.shuffle(rows)
