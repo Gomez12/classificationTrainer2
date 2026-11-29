@@ -47,16 +47,6 @@ transform:translate(-50%,-50%);border:2px solid currentColor;background:#fff}
 """
 
 
-def archived_runs(task, state, progress):
-    runs = {}
-    for session in state["sessions"]:
-        if session["id"] != progress["session"]:
-            archive = read_json(task / session["evaluation"])
-            runs.update((entry["id"], entry) for entry in archive["runs"])
-    runs.update((entry["id"], entry) for entry in progress["runs"])
-    return runs
-
-
 def panel_measurements(panel, runs):
     measurements = {}
     cohort = None
@@ -261,7 +251,9 @@ def selected_version(state):
 
 def render_quality_history(task, state, progress):
     registry = task / "experiments/quality-history.json"
-    runs = archived_runs(task, state, progress)
+    archives = [read_json(task / session["evaluation"]) for session in state["sessions"]
+                if session["id"] != progress["session"]] + [progress]
+    runs = {entry["id"]: entry for archive in archives for entry in archive["runs"]}
     panels = defaultdict(list)
     highlights = []
     for index, panel in enumerate(read_json(registry)):
@@ -295,6 +287,18 @@ def render_quality_history(task, state, progress):
                 ))
     prepared = prepared_training_panel(task, state) + catalog_coverage_panel(task, state) + prepared_panel(task, state)
     overview = selected_version(state)
+    try:
+        from dashboard_coverage import render_coverage
+
+        coverage = render_coverage(task, state, progress, archives)
+    except ModuleNotFoundError as error:
+        if error.name != "dashboard_coverage":
+            raise
+        coverage = ""
+    except (KeyError, OSError, ValueError):
+        coverage = "<p>Coverage counts are unavailable for this snapshot.</p>"
+    if coverage:
+        overview += f"<div class='quality-table'>{coverage}</div>"
     if highlights:
         overview += (
             "<p>Each comparison uses the same products and reference labels for both versions. "

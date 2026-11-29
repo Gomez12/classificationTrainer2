@@ -1,0 +1,66 @@
+{
+  "id": "teacher-acceleration-validation-20261129-05-prepare-existing-catalog-replay-smoke",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_catalog_replay_prepare.py",
+    "--config",
+    "experiments/configs/teacher-acceleration-validation-20261129-05-prepare-existing-catalog-replay-smoke.json"
+  ],
+  "hypothesis": "A slice of the linked historical text and verified references can use the current production shortlist with no relabeling.",
+  "scope": "Fixed 12-case integration sample across distinct level-1 branches, including eight exact references and four review controls.",
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "corpus": {
+    "path": ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz",
+    "records": 18541,
+    "sha256": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    "payload_sha256": "91df3afb39b921cad4731d4ef3deecc9a39fd235b00e7b010de2971bd71fc86f"
+  },
+  "confidence_profile": "ezbase-context-912-confidence-cpu-v3-input3-role1",
+  "coverage_configuration": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-final-inventory.json",
+    "sha256": "3a64661a67183cb0adabd0ba00051a2a6a77e02a7679cfa853376b2e11a3e554"
+  },
+  "case_ids": [
+    "ezbase-current-all-leaf-role-v1-18436-2",
+    "ezbase-current-all-leaf-role-v1-22389-2",
+    "ezbase-current-all-leaf-role-v1-21108-1",
+    "ezbase-current-all-leaf-role-v1-25557-2",
+    "ezbase-current-all-leaf-role-v1-23729-1",
+    "ezbase-current-all-leaf-role-v1-05014-1",
+    "ezbase-current-all-leaf-role-v1-14713-2",
+    "ezbase-current-all-leaf-role-v1-00025-2",
+    "ezbase-current-all-leaf-role-v1-review-01105",
+    "ezbase-current-all-leaf-role-v1-review-01590",
+    "ezbase-current-all-leaf-role-v1-review-02208",
+    "ezbase-current-all-leaf-role-v1-review-00878"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-final-inventory.json": "3a64661a67183cb0adabd0ba00051a2a6a77e02a7679cfa853376b2e11a3e554",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.json": "aadb2bfba8b46772c41b7b0a1626023b2126f9424cdf3bb9b775ccac6259ba25",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-3-of-4-20261125/teacher-catalog-coverage-3-of-4-20261125-06-score-heldout-catalog-role-decisions.jsonl": "b52b4abb66704411edd3aba332ee7d69d88576acf8036839d00cf7d31a776a04",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-01-cover-next-protected-leaf-families.jsonl": "27697222eb4480a8043a58a75c41a3f5f1bf525514057770642661539b0d0c2f",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-02-extend-measured-leaf-coverage.jsonl": "689c3d1138ce078bd943fcedf47d32fca1bedec219ad94552deab746c3215437",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-06-extend-sweep-with-confirmed-choice-locale.jsonl": "a6f9b695df39964336a6240e6cee23b4cca6dccc21c0bd2a512e7c10e6bfefff",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-06-extend-frozen-path-evidence.jsonl": "d5bf8676912f5d06964d8cbb5291949625540ea6d935e4f34f7c2b2344663f41",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-3h-20261125/teacher-catalog-breadth-3h-20261125-17-extend-to-more-unmeasured-leaves.jsonl": "681d4a6184449d0f33b05d0425d7676075c7ca397d25ae8d6c53e4abbdd90e64",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-16-continue-frozen-path-evaluation.jsonl": "75f0fb868a1121ab07965251463f69bde82fdc4c164df43d42eea8094978328d",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-18-extend-catalog-coverage-and-review-variants.jsonl": "3c27c9aff49f89d910bb0468b35f2e723820ce98bd2abba90f515554d89d5f3a",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-25-complete-more-reserved-catalog-paths.jsonl": "a17607624bce2c91915c8ce2b1452e6e3b20ef48dae54a9043c9e45a417152c7",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-30-score-last-broad-positive-catalog-slices.jsonl": "6571d31774ba3159bab12a82d9438f38e726fc12cbcc9e1ffce1780228c7638c",
+    ".artifacts/ezbaseclassification/teacher-catalog-breadth-8h-20261126/teacher-catalog-breadth-8h-20261126-34-verify-final-ambiguity-families.jsonl": "e3b88dde46b8e8bd86a7639409fc2d1b00844da16624e5893a7fcbfd1e005bbe"
+  },
+  "implementations": {
+    "tools/hill_catalog_replay_prepare.py": "c1b892bd8270dc3dd956786a68ebd2d2a58e25138d1f4bcb718b38099432ef07",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  },
+  "run_limit_seconds": 150
+}

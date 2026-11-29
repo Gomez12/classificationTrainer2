@@ -2,7 +2,6 @@
 
 from datetime import datetime, timedelta, timezone
 import gzip
-from html import escape
 from itertools import islice
 import json
 import os
@@ -16,7 +15,7 @@ from framework.experiments.runner import now, run
 from framework.methodology.state import ROOT, digest, git, identifier, inventory as file_inventory, prepare, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, chart, render, table
-from quality_history import render_quality_history
+from teacher_dashboard import TERMINAL, render_comparisons, render_dashboard
 
 TASK = ROOT / "tasks/ezbaseclassification"
 STATE = TASK / "TASK_STATE.json"
@@ -35,13 +34,32 @@ PROGRESS = FOLDER / "progress.json"
 
 def render_session(progress, *, dashboard_only=False):
     state = read_json(STATE)
+    session = identifier(progress["session"])
+    report = TASK / f"deliverables/CurrentState/session-{session}.html"
+    if not dashboard_only:
+        render_session_report(progress, state, report)
+    if progress["status"] in TERMINAL:
+        try:
+            render_comparisons(TASK, state, progress, report.parent / "model-comparisons.html")
+        except (KeyError, OSError, ValueError) as error:
+            print(f"Historical dashboard comparisons could not be rendered: {error}", file=sys.stderr)
+    try:
+        render_dashboard(TASK, state, progress, report.parent / "index.html")
+    except (KeyError, OSError, ValueError) as error:
+        if dashboard_only:
+            raise
+        print(f"Progress dashboard could not be rendered: {error}", file=sys.stderr)
+
+
+def render_session_report(progress, state, report):
     phases = progress["runs"] + ([progress["current"]] if progress.get("current") else [])
     sections = [("Session", table(("Measure", "Value"), [
         ("Status", progress["status"]), ("Current activity", progress["phase"]),
         ("Task definition", state["task_version"]), ("Framework", state["framework_version"]),
         ("Model", progress["model"]["id"]), ("Scheduled end (UTC)", progress["deadline"]),
         ("Authorized experimental budget", f"{progress['budget_seconds'] / 60:g} minutes"),
-        ("Cadence", "Manual review between runs of up to fifteen minutes"),
+        ("Cadence", "One bounded run with fifteen-minute progress reviews" if progress.get("single_run")
+         else "Manual review between runs of up to fifteen minutes"),
         ("Stable release", state["stable_release"] or "Pending"),
     ])), ("DirtyInput inventory", table(("Archive", "Articles", "Source groups", "Format", "Declared language",
                                         "Fresh identifiers"), [
@@ -129,33 +147,19 @@ def render_session(progress, *, dashboard_only=False):
         if measured:
             sections.append((label, table(("Run", "Measure", "Value"), measured)))
     if progress.get("final"):
-        sections.append(("Session outcome", bullets(progress["final"]["report"])))
-    session = identifier(progress["session"])
-    report = TASK / f"deliverables/CurrentState/session-{session}.html"
-    link = f"<a href='{escape(report.name)}'>Open the session report</a>"
-    dashboard = report.parent / "index.html"
-    for path in (dashboard,) if dashboard_only else (report, dashboard):
-        view = sections
-        if path.name == "index.html":
-            try:
-                history = render_quality_history(TASK, state, progress)
-            except (KeyError, OSError, ValueError) as error:
-                print(f"Dashboard quality history could not be rendered: {error}", file=sys.stderr)
-                history = "<p>The archived model comparisons could not be loaded.</p>"
-            active = progress["status"] not in {"completed", "stopped", "paused"}
-            live = [item for item in sections if active and item[0] in {"Session", "Model training"}]
-            details = "".join(
-                f"<details><summary>{escape(heading)}</summary><div class='dashboard-section'>{content}</div></details>"
-                for heading, content in sections if (heading, content) not in live
-            )
-            view = ([("Model progress", history)] if history else []) + live + [
-                ("Session details", f"<div class='dashboard-details'>{link}{details}</div>"),
-            ]
-        draft = path.with_suffix(".tmp")
-        render(draft, "EZ-base classification", progress["phase"], view)
-        if progress["status"] not in {"completed", "stopped", "paused"}:
-            draft.write_text(draft.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
-        draft.replace(path)
+        sections.insert(0, ("Session outcome", bullets(progress["final"]["report"])))
+        for dimension, groups in progress["final"].get("archive_replay_breakdowns", {}).items():
+            sections.append((f"Matched archive by {dimension}", table(
+                ("Group", "Eligible", "Historical exact", "Current exact", "Exact offered now", "Controls reviewed now"),
+                [(name, row["eligible"], row["historical_exact"], row["current_exact"], row["current_offered"],
+                  f"{row['current_reviewed']}/{row['controls']}") for name, row in groups.items()],
+            )))
+    sections.insert(0, ("Overview", "<p><a href='index.html'>Open the progress dashboard</a></p>"))
+    draft = report.with_suffix(".tmp")
+    render(draft, "EZ-base classification", progress["phase"], sections)
+    if progress["status"] not in TERMINAL:
+        draft.write_text(draft.read_text().replace("<title>", "<meta http-equiv='refresh' content='10'><title>", 1))
+    draft.replace(report)
 
 
 def save(progress, archive=False):
@@ -298,10 +302,12 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
     print("Deadline (UTC)", progress["deadline"], "articles", total, "target", progress["synthetic_target"])
 
 
-def launch(config_path):
+def launch(config_path, *, single_run=False):
     progress = read_json(PROGRESS)
     if progress["status"] != "ready" or any("review" not in entry for entry in progress["runs"]):
         raise ValueError("Review the preceding run before launching another")
+    if (single_run or progress.get("single_run")) and progress["runs"]:
+        raise ValueError("This Teacher session permits one run")
     config = read_json(config_path)
     for relative, checksum in config.get("implementations", {}).items():
         implementation = (TASK / relative).resolve()
@@ -311,14 +317,17 @@ def launch(config_path):
     remaining = (deadline - datetime.now(timezone.utc)).total_seconds()
     if remaining < 25:
         raise TimeoutError("The authorized session cannot fit another run")
+    if single_run:
+        progress["single_run"] = True
     progress.update(status="running", phase=config["hypothesis"], current={
         "id": config["id"], "hypothesis": config["hypothesis"], "status": "running"
     })
     save(progress)
     try:
+        limit = progress["budget_seconds"] if single_run else 895
         run(TASK, config, SESSION, budget_seconds=progress["budget_seconds"],
             authorized_budget_seconds=progress.get("authorized_budget_seconds"),
-            run_limit_seconds=min(config.get("run_limit_seconds", 895), 895, int(remaining)),
+            run_limit_seconds=min(config.get("run_limit_seconds", limit), limit, int(remaining)),
             wall_deadline=deadline)
     finally:
         progress = read_json(PROGRESS)
@@ -394,5 +403,13 @@ if __name__ == "__main__":
         path = (FOLDER.parent / identifier(active["id"]) / "progress.json" if active
                 else TASK / state["sessions"][-1]["evaluation"])
         render_session(read_json(path), dashboard_only=True)
+    elif action == "launch":
+        from argparse import ArgumentParser
+
+        parser = ArgumentParser(description="Launch one bounded Teacher experiment")
+        parser.add_argument("config", type=Path)
+        parser.add_argument("--single-run", action="store_true")
+        options = parser.parse_args(sys.argv[2:])
+        launch(options.config, single_run=options.single_run)
     else:
-        {"launch": launch, "review": review, "finish": finish}[action](Path(sys.argv[2]))
+        {"review": review, "finish": finish}[action](Path(sys.argv[2]))

@@ -1,0 +1,175 @@
+{
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "typed_choice_locale": "de",
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "confidence_profile": "ezbase-context-912-confidence-cpu-v3-input3-role1",
+  "accelerator": "mps",
+  "parity_receipt": {
+    "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json",
+    "sha256": "c19e9b6f36b81df5aeeb116b7009100b0c02329c233ba967f34f9b0145fdbb1e"
+  },
+  "id": "teacher-archive-replay-2h-20261129-01-compare-current-preview-with-protected-teacher-archive",
+  "config_version": "1",
+  "run_limit_seconds": 7122,
+  "seed": 20261129,
+  "exact_per_control": 8,
+  "scope": "Single bounded retrospective replay of protected catalog-grade Golden Synthetic cases. Compare the current CLI policy with original archived decisions on identical frozen cases. Earlier menus and policy differ and serve as historical context. The sampled prefix balances branches, format, and language with one exact case per family first. Raw historical scores lack the prompt fingerprint and are never reused.",
+  "hypothesis": "A two-hour scalar Metal replay can cover substantially more than one percent of the archive, exercise all first-level branches, and identify recurring changes in current end-to-end behavior against the same frozen references.",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_teacher_archive_replay.py",
+    "--config",
+    "experiments/configs/teacher-archive-replay-2h-20261129-01-compare-current-preview-with-protected-teacher-archive.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.json": "e7616c9ef05f931fa02a9295f304fb6b098257675d176cd63e2ea79e34bb0afd",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json": "c19e9b6f36b81df5aeeb116b7009100b0c02329c233ba967f34f9b0145fdbb1e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.jsonl.gz": "77f28036e86809c9e3c5dd12ada9835eafd5631f580028883e0d4c426fc61946",
+    "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-final-inventory.json": "3a64661a67183cb0adabd0ba00051a2a6a77e02a7679cfa853376b2e11a3e554",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    ".artifacts/ezbaseclassification/catalog-checks/teacher-archive-replay-2h-20261129/ezbase-cfdd4e98af3b44ff9d7b.source.json": "fb4f7d242136f88ab7e5a1734a581cc8b6ba8c6b679f1de4f51668a4c7b4344f",
+    ".artifacts/ezbaseclassification/catalog-checks/teacher-archive-replay-2h-20261129/ezbase-cfdd4e98af3b44ff9d7b.json.gz": "d7f6fe4ed01c441c4829c09f2c0ce3687dd362d98e7f1c7a318f478b5ccc790b",
+    "tasks/ezbaseclassification/datasets/checkdata/protected-catalog-replay-16523-v1.manifest.json": "f26b1d0e35c47a261c68974e1b34907600dd1bfdea4894065fc6a23fc4c09ee2"
+  },
+  "implementations": {
+    "tools/hill_confidence_measure.py": "2352e92b24d0f3aa8780273c65abb945d94c9daadc1b871bb624ced940a54b41",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_archive.py": "b69b562e7297a70ff6e46846e627ec066db119475368c84e7ed62b034aa4c146",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/sold_subject.py": "1d528290bbebe516e101c8f5c2c9c4fd87b8cf835d38c9164d23e260f801d36d",
+    "deliverables/agenttrained/runtime/confidence.py": "bac0e04843e0e37422273efb86b53453e2b9c226ebb30a169c62aec92857898d",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_inline.py": "9cec56ecade2b70614b979eb4b04262a44561d92213f3cd082295e206ffd9e1e",
+    "deliverables/agenttrained/runtime/confidence_pasted_supplier.py": "75439a373c850460836d3dc5cd21488ab3023fd5ad082736c7dc713f67af25f9",
+    "tools/hill_preview_device_compare.py": "3672a5840d6093440b8ae4ff781ab70c64beb8599203acdb8c040381fb85d460",
+    "tools/hill_preview_acceleration.py": "3ee2887814e59982c149d7a977a3ea3804d4d651f81ddc39855a62358cfcbd66",
+    "tools/hill_teacher_archive_replay.py": "32b9db564132f561fa83a3b1f10728f2304137a9d6b694ddcf20856567d34f71",
+    "tools/hill_catalog_coverage_inventory.py": "cb865134489290f43c24223f93b016662bc72ae02395fb86c9991bd382411f83",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/development_scale.py": "a7dd1875ff745434fa1f880b07a794fc50d10f54fa21f7b209eedef93fc38afc"
+  },
+  "corpus": {
+    "path": ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz",
+    "records": 18541,
+    "sha256": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    "payload_sha256": "91df3afb39b921cad4731d4ef3deecc9a39fd235b00e7b010de2971bd71fc86f"
+  },
+  "coverage_configuration": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-direct-catalog-9h-20261128-final-inventory.json",
+    "sha256": "3a64661a67183cb0adabd0ba00051a2a6a77e02a7679cfa853376b2e11a3e554"
+  },
+  "parity_case_ids": [
+    "confidence-role1-catalog-confirm-0161",
+    "confidence-role1-catalog-confirm-0017",
+    "confidence-role1-catalog-confirm-0077",
+    "confidence-role1-catalog-confirm-0025",
+    "confidence-role1-catalog-confirm-0149",
+    "confidence-role1-catalog-confirm-0121",
+    "confidence-role1-catalog-confirm-0157",
+    "confidence-role1-catalog-confirm-0101",
+    "confidence-role1-catalog-confirm-0146",
+    "confidence-role1-catalog-confirm-0130",
+    "confidence-role1-catalog-confirm-0174",
+    "confidence-role1-catalog-confirm-0006"
+  ],
+  "publisher_catalog_check": {
+    "version": "ezbase-cfdd4e98af3b44ff9d7b",
+    "checked_at": "2026-11-29T11:26:23.174725+00:00",
+    "manifest": ".artifacts/ezbaseclassification/catalog-checks/teacher-archive-replay-2h-20261129/ezbase-cfdd4e98af3b44ff9d7b.source.json",
+    "changes_against_selected_preview": {
+      "added": [],
+      "removed": [],
+      "descriptions_changed": [
+        "18438/18901/18902/18903"
+      ]
+    }
+  },
+  "preflight_recovery": {
+    "path": ".artifacts/ezbaseclassification/teacher-archive-replay-2h-20261129/preflight-attempt-01/review.json",
+    "sha256": "ed2b04fd3f99553255530bb83a1a9b427fa10b3ea0c32224e7e3db6f53a002e5"
+  },
+  "session_id": "teacher-archive-replay-2h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-29T11:31:29.480206+00:00",
+  "status": "completed",
+  "elapsed_seconds": 7110.591,
+  "reviews": [
+    {
+      "at": "2026-11-29T11:46:29.632182+00:00",
+      "elapsed_seconds": 900.015
+    },
+    {
+      "at": "2026-11-29T12:01:29.669774+00:00",
+      "elapsed_seconds": 1800.008
+    },
+    {
+      "at": "2026-11-29T12:16:29.715413+00:00",
+      "elapsed_seconds": 2700.007
+    },
+    {
+      "at": "2026-11-29T12:31:29.744403+00:00",
+      "elapsed_seconds": 3600.005
+    },
+    {
+      "at": "2026-11-29T12:46:29.791714+00:00",
+      "elapsed_seconds": 4500.004
+    },
+    {
+      "at": "2026-11-29T13:01:29.854207+00:00",
+      "elapsed_seconds": 5400.003
+    },
+    {
+      "at": "2026-11-29T13:16:29.885272+00:00",
+      "elapsed_seconds": 6300.007
+    }
+  ],
+  "wall_deadline": "2026-11-29T13:30:11.745049+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T13:30:00.497770+00:00"
+}

@@ -956,7 +956,15 @@
     "experiments/runs/teacher-confidence-6h-20261129-144-verify-the-active-cli-structured-result-contract-for-every-catalog-path-in-four-locales.json",
     "experiments/runs/teacher-confidence-6h-20261129-145-reproject-a-strict-qualified-title-exception-on-existing-forecasts.json",
     "experiments/runs/teacher-confidence-6h-20261129-146-retry-reproject-a-strict-qualified-title-exception-on-existing-forecasts.json",
-    "experiments/runs/teacher-confidence-6h-20261129-147-find-genuine-supplier-rows-with-qualified-variant-and-assortment-evidence.json"
+    "experiments/runs/teacher-confidence-6h-20261129-147-find-genuine-supplier-rows-with-qualified-variant-and-assortment-evidence.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-01-current-preview-batched-parity-pilot.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-02-freeze-512-independent-synthetic-families.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-03-score-independent-signed-preview-chunk-1.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-05-prepare-existing-catalog-replay-smoke.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-06-compare-current-preview-cpu-and-metal.json",
+    "experiments/runs/teacher-acceleration-validation-20261129-07-prepare-144-archived-cases-for-metal.json",
+    "experiments/runs/teacher-archive-replay-2h-20261129-01-compare-current-preview-with-protected-teacher-archive.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1038,7 +1046,8 @@
     "confidence_assortment_change_codes": "datasets/checkdata/confidence-assortment-change-model-code-60-v1.manifest.json",
     "confidence_q8_holdout": "datasets/checkdata/confidence-gguf-q8-calibration-and-confirmation-v1.manifest.json",
     "confidence_ifm_bilingual_views": "datasets/checkdata/confidence-ifm-bilingual-32-v1.manifest.json",
-    "confidence_broad_protected_192": "datasets/checkdata/confidence-broad-protected-192-v1.manifest.json"
+    "confidence_broad_protected_192": "datasets/checkdata/confidence-broad-protected-192-v1.manifest.json",
+    "protected_catalog_replay_16523": "datasets/checkdata/protected-catalog-replay-16523-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -1772,9 +1781,12 @@
     "experiments/evaluations/teacher-direct-catalog-2h-20261128.json",
     "experiments/evaluations/teacher-native-recall-2h-20261128.json",
     "experiments/evaluations/teacher-confidence-2h-20261128.json",
-    "experiments/evaluations/teacher-confidence-6h-20261129.json"
+    "experiments/evaluations/teacher-confidence-6h-20261129.json",
+    "experiments/evaluations/teacher-acceleration-validation-20261129.json",
+    "experiments/evaluations/teacher-archive-replay-2h-20261129.json"
   ],
   "known_problems": [
+    "The breadth-first archival replay reached 1,208/1,476 exact level-4 labels. Most misses already had the exact leaf available. The archived controls and historical menus are retrospective synthetic evidence.",
     "The independent 192-family synthetic confirmation returned 84.0 percent overall level-4 exactness, below the 90 percent broadening guide. Six eligible abstentions had the correct option at the top of the raw model scores.",
     "The current confidence profile was underconfident on the independent structured synthetic test. Its average forecast was 0.8321 and 94.5 percent of the issued paths were exact.",
     "Eleven underconfident exact results had the typed-field conflict flag when a generic title was followed by its qualified supplied variant. The feature needs genuine original examples for transfer verification.",
@@ -1786,7 +1798,6 @@
     "The explicit supplier-role policy matched none of the 212 reviewed original native strings. Its demonstrated quality applies to the specific structured statements in the protected layout panels.",
     "The guarded native type policy was revised after seeing two control activations. Treat the combined replay as development evidence.",
     "In the 212-article guarded native replay, 23 eligible exact paths were unavailable in the model menu.",
-    "The verified catalog version was reused after a publisher DNS failure. A fresh publisher workbook comparison remains pending.",
     "The independent 39-article source cohort is targeted and small. Eight of seventeen eligible exact paths remain absent after the tested menu changes.",
     "Context 1104 lost one exact result on each of the source-role confirmation, the recent native 34 and the broad 112-family sentinel.",
     "A native pressure transducer changed from review to an unrelated choice when an exact option was offered. Both tested checkpoints retained that error.",
@@ -1795,6 +1806,7 @@
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
     "Investigate the remaining broad exact-choice misses and explicit sold-item cues before relaxing decision margins. Confirm any candidate policy on independent negative and exact source articles.",
     "Collect additional independently reviewed negative and exact original products outside the tested French and ABB cohorts. Prioritize high-confidence wrong classes and exact catalogue options missing from the eight-choice menu.",
@@ -2067,6 +2079,24 @@
       "report": "deliverables/CurrentState/session-teacher-confidence-6h-20261129.html",
       "experimental_seconds": 12079.699999999993,
       "status": "completed"
+    },
+    {
+      "id": "teacher-acceleration-validation-20261129",
+      "started_at": "2026-11-29T09:29:40.621090+00:00",
+      "finished_at": "2026-11-29T11:27:17.974529+00:00",
+      "evaluation": "experiments/evaluations/teacher-acceleration-validation-20261129.json",
+      "report": "deliverables/CurrentState/session-teacher-acceleration-validation-20261129.html",
+      "experimental_seconds": 1045.463,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-archive-replay-2h-20261129",
+      "started_at": "2026-11-29T11:30:11.745049+00:00",
+      "finished_at": "2026-11-29T13:30:15.609572+00:00",
+      "evaluation": "experiments/evaluations/teacher-archive-replay-2h-20261129.json",
+      "report": "deliverables/CurrentState/session-teacher-archive-replay-2h-20261129.html",
+      "experimental_seconds": 7110.591,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -2266,7 +2296,8 @@
     "checkdata/confidence-assortment-change-model-code-60-v1.manifest.json": "a5c17b11436b128dbb0318d54d1688a7ced64fc711c94b4d8b4e030992b864a6",
     "checkdata/confidence-gguf-q8-calibration-and-confirmation-v1.manifest.json": "33c4f7c44d6af09c152f2587a7a44ae84435bc7409f58b5996c57436c3da5708",
     "checkdata/confidence-ifm-bilingual-32-v1.manifest.json": "af226646be1d7eb9de5d473181e30aec41b978b7701937a37f5e15c0c5441d49",
-    "checkdata/confidence-broad-protected-192-v1.manifest.json": "f358ebc2438bab2683e7e480a1933463e2686be14e6dcb9c54ec3f6538417b00"
+    "checkdata/confidence-broad-protected-192-v1.manifest.json": "f358ebc2438bab2683e7e480a1933463e2686be14e6dcb9c54ec3f6538417b00",
+    "checkdata/protected-catalog-replay-16523-v1.manifest.json": "f26b1d0e35c47a261c68974e1b34907600dd1bfdea4894065fc6a23fc4c09ee2"
   },
   "task_history": [
     {

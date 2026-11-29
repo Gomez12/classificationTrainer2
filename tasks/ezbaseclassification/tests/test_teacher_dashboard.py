@@ -1,0 +1,121 @@
+"""Protect the dashboard's distinct-leaf counts and eligible-case denominators."""
+
+import json
+from collections import Counter
+import gzip
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from framework.methodology.state import digest
+from teacher_dashboard import (
+    CURRENT_SUPPLIER, SUPPLIER, Coverage, catalog_panel, coverage_changes, coverage_history,
+    evidence_reach, reach_bar, segment_results,
+)
+
+
+class DashboardTests(unittest.TestCase):
+    def test_coverage_prefers_exact_counts_and_uses_only_verified_final_receipts(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            task = root / "tasks/ezbaseclassification"
+            refs = task / "references"
+            refs.mkdir(parents=True)
+            manifest = {
+                "session": "first", "catalog": "catalog-a", "page": {"path": "coverage.html"},
+                "overall": {"official leaves": 20, "independent model exact leaves": 11,
+                            "distinct model exact leaves": 15, "distinct model tested leaves": 19},
+            }
+            (refs / "catalog-coverage-test.manifest.json").write_text(json.dumps(manifest))
+            final = root / "final.json"
+            final.write_text(json.dumps({
+                "catalog": "catalog-a", "coverage": {"paths tested": 20, "distinct exact choices": 18},
+                "page": {"path": "final.html"},
+            }))
+            evidence = {"path": final.name, "sha256": digest(final)}
+            archives = {"first": {}, "second": {"catalog_exact_final_published": evidence}}
+            measured = coverage_history(task, archives)
+            self.assertEqual([(point.exact, delta) for point, delta in coverage_changes(measured)],
+                             [(15, None), (18, 3)])
+            final.write_text("{}")
+            self.assertEqual([point.exact for point in coverage_history(task, archives)], [15])
+
+    def test_coverage_delta_does_not_cross_catalog_versions(self):
+        points = [Coverage("first", "a", 2, 5, "a.html"), Coverage("second", "b", 4, 8, "b.html"),
+                  Coverage("third", "b", 7, 8, "c.html")]
+        self.assertEqual([delta for _, delta in coverage_changes(points)], [None, None, 3])
+
+    def test_latest_coverage_first_with_delta_from_the_preceding_session(self):
+        points = [Coverage("first", "a", 2, 5, "a.html"), Coverage("second", "a", 5, 5, "b.html")]
+        sessions = {
+            "first": {"finished_at": "2026-11-26T10:00:00+00:00"},
+            "second": {"finished_at": "2026-11-27T10:00:00+00:00"},
+        }
+        html = catalog_panel(points, sessions, Path("."))
+        self.assertLess(html.index("session-second.html"), html.index("session-first.html"))
+        self.assertIn("100,0% · +3", html)
+
+    def test_reach_deduplicates_paths_and_requires_review_and_the_signed_profile_for_current(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            task = root / "tasks/ezbaseclassification"
+            journals = task / "experiments/runs"
+            journals.mkdir(parents=True)
+            selected = {"path": "profile.json", "sha256": "selected-hash"}
+            preview = {"id": "selected-id"}
+
+            def receipt(run, rows):
+                path = root / f"{run}.jsonl.gz"
+                with gzip.open(path, "wt", encoding="utf-8") as stream:
+                    stream.writelines(json.dumps(row) + "\n" for row in rows)
+                summary = root / f"{run}.json"
+                summary.write_text(json.dumps({
+                    "catalog": "c", "confidence_profile": preview["id"],
+                    "accepted": {"path": path.name, "sha256": digest(path)},
+                }))
+                return {"path": summary.name, "sha256": digest(summary)}
+
+            current = receipt("current", [
+                {"expected": "1/2/3/4", "kind": "abbreviated_source_pair"},
+                {"expected": "1/2/3/4", "kind": "abbreviated_source_pair"},
+            ])
+            earlier = receipt("earlier", [
+                {"expected": "1/2/3/4", "kind": "verified_exact"},
+                {"expected": "1/2/3/5", "kind": "verified_exact"},
+                {"expected": "1/2/3/6", "kind": "provisional_exact"},
+            ])
+            for run, checksum in [("current", "selected-hash"), ("earlier", "different-hash")]:
+                (journals / f"{run}.json").write_text(json.dumps({"inputs": {"profile.json": checksum}}))
+            archives = {
+                "current": {CURRENT_SUPPLIER: current, "runs": [
+                    {"id": "current", "run_status": "completed", "review": {"decision": "retain"}},
+                ]},
+                "earlier": {SUPPLIER: earlier, "runs": [
+                    {"id": "earlier", "run_status": "completed", "review": {"decision": "retain"}},
+                ]},
+                "unreviewed": {CURRENT_SUPPLIER: current, "runs": [
+                    {"id": "current", "run_status": "completed"},
+                ]},
+            }
+            synthetic, supplier, matching = evidence_reach(task, archives, {}, "c", selected, preview)
+            self.assertEqual(synthetic.counts(), (0, 0))
+            self.assertEqual(supplier.counts(), (1, 1))
+            self.assertEqual(matching, {("current", CURRENT_SUPPLIER)})
+            chart = reach_bar(supplier, 5)
+            self.assertIn("1 (50,0%) met huidige versie", chart)
+            self.assertIn("1 (50,0%) alleen eerder getest", chart)
+            self.assertIn("40,0% van de catalogus", chart)
+
+    def test_reference_controls_are_excluded_and_eligible_reviews_count_as_misses(self):
+        base = {"expected": "1/2/3/4", "fixture_language": "nl-NL", "menu": ["1/2/3/4", "1/2/3/5"],
+                "prediction": None, "answer": "A", "reason": {"Code": "ambiguous_product"}}
+        rows = [dict(base, prediction=base["expected"]), base, dict(base, expected=None),
+                dict(base, answer="B"), dict(base, menu=["1/2/3/5"])]
+        branches, languages = segment_results(rows, {"1": "Bevestigingsmaterialen"})
+        expected = Counter(exact=1, choice=1, review=1, shortlist=1)
+        self.assertEqual(branches, {"Bevestigingsmaterialen": expected})
+        self.assertEqual(languages, {"Nederlands": expected})
+
+
+if __name__ == "__main__":
+    unittest.main()
