@@ -964,7 +964,11 @@
     "experiments/runs/teacher-acceleration-validation-20261129-05-prepare-existing-catalog-replay-smoke.json",
     "experiments/runs/teacher-acceleration-validation-20261129-06-compare-current-preview-cpu-and-metal.json",
     "experiments/runs/teacher-acceleration-validation-20261129-07-prepare-144-archived-cases-for-metal.json",
-    "experiments/runs/teacher-archive-replay-2h-20261129-01-compare-current-preview-with-protected-teacher-archive.json"
+    "experiments/runs/teacher-archive-replay-2h-20261129-01-compare-current-preview-with-protected-teacher-archive.json",
+    "experiments/runs/teacher-breadth-8h-20261129-01-replay-unmeasured-archive-families.json",
+    "experiments/runs/teacher-breadth-8h-20261129-02-extend-replay-across-new-level-four-paths.json",
+    "experiments/runs/teacher-breadth-8h-20261129-03-extend-replay-across-new-level-four-paths.json",
+    "experiments/runs/teacher-breadth-8h-20261129-04-extend-replay-across-new-level-four-paths.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1783,9 +1787,11 @@
     "experiments/evaluations/teacher-confidence-2h-20261128.json",
     "experiments/evaluations/teacher-confidence-6h-20261129.json",
     "experiments/evaluations/teacher-acceleration-validation-20261129.json",
-    "experiments/evaluations/teacher-archive-replay-2h-20261129.json"
+    "experiments/evaluations/teacher-archive-replay-2h-20261129.json",
+    "experiments/evaluations/teacher-breadth-8h-20261129.json"
   ],
   "known_problems": [
+    "The cumulative archive replay measures 84.4% exact at level 4 across 9,206 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
     "The breadth-first archival replay reached 1,208/1,476 exact level-4 labels. Most misses already had the exact leaf available. The archived controls and historical menus are retrospective synthetic evidence.",
     "The independent 192-family synthetic confirmation returned 84.0 percent overall level-4 exactness, below the 90 percent broadening guide. Six eligible abstentions had the correct option at the top of the raw model scores.",
     "The current confidence profile was underconfident on the independent structured synthetic test. Its average forecast was 0.8321 and 94.5 percent of the issued paths were exact.",
@@ -1806,6 +1812,7 @@
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Prioritize still unmeasured exact archive paths, with an explicit check on underrepresented source and language strata. Keep independent supplier cohorts separate from retrospective Golden Synthetic results.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
     "Investigate the remaining broad exact-choice misses and explicit sold-item cues before relaxing decision margins. Confirm any candidate policy on independent negative and exact source articles.",
@@ -2096,6 +2103,15 @@
       "evaluation": "experiments/evaluations/teacher-archive-replay-2h-20261129.json",
       "report": "deliverables/CurrentState/session-teacher-archive-replay-2h-20261129.html",
       "experimental_seconds": 7110.591,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-breadth-8h-20261129",
+      "started_at": "2026-11-29T13:49:54.070805+00:00",
+      "finished_at": "2026-11-29T21:49:59.452036+00:00",
+      "evaluation": "experiments/evaluations/teacher-breadth-8h-20261129.json",
+      "report": "deliverables/CurrentState/session-teacher-breadth-8h-20261129.html",
+      "experimental_seconds": 22167.040000000005,
       "status": "completed"
     }
   ],

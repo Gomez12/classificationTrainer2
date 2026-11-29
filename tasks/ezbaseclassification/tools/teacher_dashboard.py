@@ -47,6 +47,7 @@ LANGUAGES = {"nl": "Nederlands", "en": "Engels", "de": "Duits", "fr": "Frans", "
 OUTCOMES = ("exact", "choice", "review", "shortlist")
 SESSION_TOPICS = (
     ("archive-replay", "Brede vergelijking met Teacher-archief"),
+    ("breadth-8h", "Dekking van het Teacher-archief"),
     ("acceleration-validation", "Snelheidsproef en brede kwaliteitsmeting"),
     ("confidence", "Confidence en invoer"), ("native-recall", "Leveranciersproef en shortlist"),
     ("direct-catalog", "Catalogusproeven"), ("catalog-completion", "Catalogusdekking aanvullen"),
@@ -114,6 +115,28 @@ def matches_preview(task, run, receipt, selected, preview):
     journal = task / "experiments/runs" / f"{run}.json"
     return (journal.is_file()
             and read_json(journal).get("inputs", {}).get(selected["path"]) == selected["sha256"])
+
+
+def reviewed_archive_replays(task, archives, catalog, selection, selected, preview):
+    if not preview:
+        return
+    for session, archive in archives.items():
+        replay = archive.get("final", {}).get("archive_replay")
+        if not replay or replay["catalog"] != catalog or not replay["eligible"]:
+            continue
+        for run in archive["runs"]:
+            if (run.get("run_status") != "completed" or not run.get("review")
+                    or run.get("provenance") != replay["receipt"]):
+                continue
+            journal = task / "experiments/runs" / f"{run['id']}.json"
+            if not journal.is_file():
+                continue
+            config = read_json(journal)
+            if (config.get("catalog") == catalog and config.get("confidence_profile") == preview["id"]
+                    and config.get("inputs", {}).get(selected["path"]) == selected["sha256"]
+                    and config.get("adapter") == selection.get("reference_checkpoint")):
+                yield session, replay
+                break
 
 
 def evidence_reach(task, archives, selection, catalog, selected, preview):
@@ -340,6 +363,43 @@ def metric_bar(label, length, value, detail=""):
     )
 
 
+def archive_replay_panel(session, replay):
+    eligible = replay["eligible"]
+    comparisons = (
+        ("Huidige preview", replay["current_exact"]),
+        ("Eerdere Teacher-uitkomsten", replay["historical_exact"]),
+    )
+    bars = "".join(metric_bar(label, exact / eligible, percentage(exact, eligible),
+                              f"{exact_text(exact, eligible)} exact op niveau 4")
+                   for label, exact in comparisons)
+    families, family_total = replay["eligible_families"], replay["available_families"]
+    return "<div class='archive-replay'>" + panel("Brede Teacher-vergelijking", (
+        f"<p><b>{number(replay['pairs'])} gepaarde Golden Synthetic-voorbeelden</b> uit alle "
+        f"{number(replay['eligible_branches'])} hoofdcategorieën. Een review telt als gemist bij een exact referentiepad.</p>"
+        f"<div class='bars'>{bars}</div>"
+        f"<p><b>{percentage(families, family_total)} van de productfamilies</b> ({exact_text(families, family_total)}) · "
+        f"<b>{percentage(eligible, replay['available_exact_paths'])} van de exacte archiefpaden</b> "
+        f"({exact_text(eligible, replay['available_exact_paths'])}).</p>"
+        f"<p>{exact_text(replay['reviewed_controls'], replay['controls'])} reviewcontroles terecht doorverwezen. "
+        "De eerdere uitkomsten gebruikten de toenmalige keuzelijsten en beslisregels. "
+        f"{session_link(session, 'Bekijk het sessieverslag')}.</p>"
+    )) + "</div>"
+
+
+def archive_replay_errors(session, replay):
+    failures = replay["failure_counts"]
+    missed = replay["eligible"] - replay["current_exact"]
+    absent = failures.get("exact option absent", 0)
+    siblings = failures.get("wrong path with correct level-3 parent", 0)
+    exact_reviewed = failures.get("exact was top model choice, referred to review", 0)
+    return "<div class='archive-replay'>" + panel("Fouten in de brede Teacher-vergelijking", (
+        f"<p>Bij <b>{number(missed - absent)} van de {number(missed)} missers</b> stond de juiste klasse in de keuzelijst. "
+        f"{number(siblings)} verkeerde classificaties vielen binnen de juiste niveau-3-familie. "
+        f"{number(exact_reviewed)} voorbeelden met de juiste klasse bovenaan gingen alsnog naar review.</p>"
+        f"<p>{session_link(session, 'Bekijk de voorbeelden en uitsplitsingen')}.</p>"
+    )) + "</div>"
+
+
 def catalog_panel(checkpoints, sessions, folder):
     if not checkpoints:
         return panel("Catalogusdekking", "<p>Er zijn lokaal geen bruikbare meetpunten.</p>")
@@ -522,6 +582,14 @@ def render_dashboard(task, state, progress, path):
     catalog = preview["catalog_version"] if preview else checkpoints[-1].catalog if checkpoints else None
     latest = next((point for point in reversed(checkpoints) if point.catalog == catalog), None)
     synthetic_reach, supplier_reach, matching = evidence_reach(task, archives, selection, catalog, selected, preview)
+    replays = dict(reviewed_archive_replays(task, archives, catalog, selection, selected, preview))
+    latest_replay = next(reversed(replays.items()), None)
+    root = task.parents[1]
+    for replay in replays.values():
+        for descriptor in replay.get("decision_receipts", [replay["receipt"]]):
+            if receipt := artifact(root, descriptor):
+                if trace := artifact(root, read_json(receipt).get("accepted")):
+                    synthetic_reach.current.update(row["expected"] for row in trace_rows(trace) if row.get("expected"))
     current_protected = latest_evaluation(task, archives, PROTECTED, matching=matching)
     protected = current_protected or latest_evaluation(task, archives, PROTECTED)
     supplier = latest_evaluation(task, archives, SUPPLIER)
@@ -540,37 +608,26 @@ def render_dashboard(task, state, progress, path):
                          f"{coverage_rate}Cataloguspaden met ooit een exacte uitkomst in catalogusproeven.")
     cards = "".join((
         coverage_stat,
-        quality_stat("Synthetische kwaliteitsproeven", current_protected, "Onafhankelijke brede proef.",
+        quality_stat("Synthetische bevestigingsproef", current_protected, "Onafhankelijke bevestiging.",
                      synthetic_reach, catalog_total, protected if not current_protected else None),
         quality_stat("Echte leveranciersartikelen", current_supplier, supplier_scope, supplier_reach, catalog_total,
                      supplier if (supplier and (supplier.session, SUPPLIER) not in matching) else None),
     ))
     confirmation = ""
     latest_confirmed = next((session for session in reversed(sessions)
-                             if any(result and result.session == session
+                             if session in replays or any(result and result.session == session
                                     for result in (current_protected, current_supplier))), None)
     if latest_confirmed:
         date = local_time(sessions[latest_confirmed]["finished_at"]).strftime("%d-%m-%Y")
         confirmation = f"<p class='note'>Laatste kwaliteitsmeting {session_link(latest_confirmed, date)}.</p>"
+    replay_result = archive_replay_panel(*latest_replay) if latest_replay else ""
     overview = (
-        f"{confirmation}<div class='stats'>{cards}</div>"
+        f"{confirmation}{replay_result}<div class='stats'>{cards}</div>"
         "<p class='note overview-note'>De scores gelden voor de genoemde proeven. "
         "De balken tellen elk getoetst niveau-4-pad één keer binnen de beschikbare, beoordeelde meetdata. "
         "Bij leveranciersartikelen tellen alleen bevestigde referentiepaden mee.</p>"
     )
-    latest_replay = next(((session, replay) for session, archive in reversed(archives.items())
-                          if (replay := archive.get("final", {}).get("archive_replay"))
-                          and replay["catalog"] == catalog), None)
-    if latest_replay:
-        session, replay = latest_replay
-        eligible = replay["eligible"]
-        overview += (
-            f"<p class='note overview-note'><b>{number(replay['pairs'])} voorbeelden uit het Teacher-archief vergeleken.</b> "
-            f"Huidige preview {percentage(replay['current_exact'], eligible)} exact · "
-            f"eerdere uitkomsten {percentage(replay['historical_exact'], eligible)} exact. "
-            f"{session_link(session, 'Bekijk de vergelijking')}.</p>"
-        )
-    elif replay_path := state["datasets"].get("protected_catalog_replay"):
+    if not latest_replay and (replay_path := state["datasets"].get("protected_catalog_replay")):
         replay_file = task / replay_path
         if replay_file.is_file():
             replay = read_json(replay_file)
@@ -592,6 +649,8 @@ def render_dashboard(task, state, progress, path):
             f"{metrics['reviewed']}/{metrics['controls']} reviewcontroles gingen terecht in review."
         )
         training = evidence_note(protected, training_intro) + training
+    if latest_replay:
+        training = archive_replay_errors(*latest_replay) + training
     technical = f"<p>Taakversie {escape(state['task_version'])} · Framework {escape(state['framework_version'])}</p>"
     if profile:
         technical += f"<p>Previewprofiel <code>{escape(profile)}</code></p>"
@@ -607,11 +666,20 @@ def render_dashboard(task, state, progress, path):
     if active:
         running = progress.get("current") or {}
         elapsed = sum(run.get("elapsed_seconds", 0) for run in progress["runs"])
+        labels = {"running": "Run actief", "awaiting_review": "Wacht op Teacher-review", "ready": "Klaar voor de volgende run"}
+        label = labels.get(progress["status"], "Sessie actief")
+        updated = local_time(progress["updated_at"]).strftime("%d-%m %H:%M")
         live = (
-            f"<aside class='notice'><strong>Sessie actief</strong><p>{escape(progress['phase'])} · "
+            f"<aside class='notice'><strong>{label}</strong><p>{escape(progress['phase'])} · "
             f"{len(progress['runs'])} afgeronde runs · {round(elapsed / 60)} min experimenttijd. "
+            f"Laatste update {updated}. "
             f"{session_link(progress['session'], 'Actief sessieverslag')}.</p>"
         )
+        latest = progress["runs"][-1] if progress["runs"] else {}
+        breadth = running.get("hill_metrics") or latest.get("hill_metrics", {})
+        if "cumulative_pairs" in breadth:
+            live += (f"<p>{number(breadth['cumulative_pairs'])} vergelijkingen · "
+                     f"{number(breadth['cumulative_exact_families'])} geteste productfamilies in totaal.</p>")
         if fit := running.get("training"):
             live += table(("Training", "Waarde"), fit.items())
         live += "</aside>"

@@ -38,7 +38,7 @@ def breadth_order(cases, rng):
     shuffled = list(cases)
     rng.shuffle(shuffled)
     for row in shuffled:
-        branches[branch(row)][row["fixture_language"], row["format"]].append(row)
+        branches[branch(row)][row["fixture_language"], row["format"], row.get("source")].append(row)
     branch_orders = []
     for strata in branches.values():
         branch_orders.append([row for cycle in zip_longest(*strata.values()) for row in cycle if row is not None])
@@ -53,15 +53,50 @@ def breadth_order(cases, rng):
     return [*first, *repeats]
 
 
-def replay_order(corpus, config):
+def replay_order(corpus, config, previous=()):
     rng = Random(config["seed"])
-    exact = breadth_order([row for row in corpus if row["expected"]], rng)
-    controls = iter(breadth_order([row for row in corpus if not row["expected"]], rng))
+    previous_ids = {row["id"] for row in previous}
+    exact_groups = {row["group"] for row in previous if row["expected"]}
+    control_groups = {row["group"] for row in previous if not row["expected"]}
+    remaining = [row for row in corpus if row["id"] not in previous_ids]
+    exact = breadth_order([row for row in remaining if row["expected"]], rng)
+    exact.sort(key=lambda row: row["group"] in exact_groups)
+    review_cases = breadth_order([row for row in remaining if not row["expected"]], rng)
+    review_cases.sort(key=lambda row: row["group"] in control_groups)
+    controls = iter(review_cases)
     for index, row in enumerate(exact, 1):
         yield row
         if index % config["exact_per_control"] == 0 and (control := next(controls, None)):
             yield control
     yield from controls
+
+
+def prior_decisions(config, indexed):
+    """Reuse protected case decisions from the same preview and archive."""
+    prior = {}
+    for descriptor in config.get("previous_replays", ()):
+        path = ROOT / descriptor["path"]
+        if digest(path) != descriptor["sha256"]:
+            raise ValueError("The scored archive receipt changed")
+        receipt = read_json(path)
+        for receipt_key, config_key in (("catalog", "catalog"), ("confidence_profile", "confidence_profile"),
+                                        ("source_archive", "corpus"), ("backend", "accelerator")):
+            if receipt[receipt_key] != config[config_key]:
+                raise ValueError(f"The continuation changed {receipt_key}")
+        for row in rows(receipt["accepted"]):
+            original = indexed[row["id"]]
+            if row["id"] in prior or any(row[key] != original[key] for key in ("expected", "group", "format")):
+                raise ValueError("Previously scored decisions duplicate or change a frozen archive case")
+            prior[row["id"]] = row
+    return list(prior.values())
+
+
+def breadth_counts(current, previous):
+    initial = {row["group"] for row in previous if row["expected"]}
+    evaluated = {row["group"] for row in current if row["expected"]}
+    return {"prior_pairs": len(previous), "cumulative_pairs": len(previous) + len(current),
+            "prior_exact_families": len(initial), "new_exact_families": len(evaluated - initial),
+            "cumulative_exact_families": len(initial | evaluated)}
 
 
 def archive_index(corpus, descriptors):
@@ -173,12 +208,14 @@ def main():
         raise ValueError("The current preview differs from the preregistered recipe")
     corpus = rows(config["corpus"])
     indexed = {row["id"]: row for row in corpus}
+    previous = prior_decisions(config, indexed)
     descriptors = read_json(ROOT / config["coverage_configuration"]["path"])["model_traces"]
     historical = archive_index(corpus, descriptors)
     historical_full = metrics(list(historical.values()))
-    ordered = list(replay_order(corpus, config))
-    if len(ordered) != len(corpus) or len({row["id"] for row in ordered}) != len(corpus):
-        raise ValueError("The frozen schedule must cover every archive case exactly once")
+    ordered = list(replay_order(corpus, config, previous))
+    expected_count = len(corpus) - len(previous)
+    if len(ordered) != expected_count or len({row["id"] for row in ordered}) != expected_count:
+        raise ValueError("The frozen schedule must cover every remaining archive case exactly once")
     schedule = persist(output.with_name(output.stem + "-schedule.jsonl.gz"),
                        [{"id": row["id"], "group": row["group"], "expected": row["expected"]} for row in ordered])
 
@@ -224,7 +261,8 @@ def main():
         next_snapshot = replay_started + 30
         next_dashboard = replay_started + 120
         update_current(phase="Replaying matched protected Teacher cases", device=device,
-                       hill_metrics={"archive references": historical_full["eligible"], "parity pairs": parity.get("pairs", 0)})
+                       hill_metrics={"archive references": historical_full["eligible"], "parity pairs": parity.get("pairs", 0),
+                                     **breadth_counts(decisions, previous)})
         for row in ordered:
             if monotonic() >= stop:
                 break
@@ -240,8 +278,10 @@ def main():
             now = monotonic()
             if now >= next_snapshot:
                 measured = matched_metrics(decisions, historical)
+                breadth = breadth_counts(decisions, previous)
                 elapsed = now - started
-                write_json(partial, {"device": device, "seconds": elapsed, "pairs": len(decisions),
+                write_json(partial, {"id": config["id"], "device": device, "seconds": elapsed, "pairs": len(decisions),
+                                     "breadth": breadth,
                                      "pairs_per_minute": len(decisions) * 60 / elapsed,
                                      "matched": measured, "parity": parity, "fallback_reason": fallback_reason,
                                      "model_forwards": classifier.new_model_forwards})
@@ -252,7 +292,7 @@ def main():
                                    hill_metrics={"paired cases": len(decisions), "eligible families": current["eligible_families"],
                                                  "eligible branches": current["eligible_branches"],
                                                  "exact eligible paths": current.get("correct", 0),
-                                                 "pairs per minute": round(len(decisions) * 60 / elapsed, 2)})
+                                                 "pairs per minute": round(len(decisions) * 60 / elapsed, 2), **breadth})
                     next_dashboard = now + 120
     elapsed = monotonic() - started
     result = {"catalog": catalog.version, "confidence_profile": profile.identifier, "backend": device,
@@ -260,17 +300,21 @@ def main():
               "schedule": schedule, "matched": matched_metrics(decisions, historical),
               "breakdowns": breakdown(decisions, historical, indexed), "parity": parity, "parity_changes": parity_changes,
               "fallback_reason": fallback_reason, "complete_archive": len(decisions) == len(ordered),
+              "breadth": breadth_counts(decisions, previous),
               "pairs": len(decisions), "pairs_per_minute": len(decisions) * 60 / elapsed,
               "startup_seconds": warm_seconds, "replay_seconds": monotonic() - replay_started, "seconds": elapsed,
               "forward_seconds": sum(row["seconds"] for row in decisions), "model_forwards": classifier.new_model_forwards,
               "peak_rss_bytes_on_macos": macos_peak_memory(),
               "checkpoint": {"path": checkpoint.relative_to(ROOT).as_posix(), "sha256": digest(checkpoint)},
               "accepted": persist(output.with_suffix(".jsonl.gz"), decisions)}
+    if previous and device == config["accelerator"]:
+        result["cumulative"] = {"matched": matched_metrics(previous + decisions, historical),
+                                "breakdowns": breakdown(previous + decisions, historical, indexed)}
     write_json(output, result)
     update_current(phase=f"Archived {len(decisions):,} matched Teacher comparisons", device=device,
                    hill_metrics={"paired cases": len(decisions), "pairs per minute": round(result["pairs_per_minute"], 2),
                                  "eligible families": result["matched"]["current"]["eligible_families"],
-                                 "eligible branches": result["matched"]["current"]["eligible_branches"]},
+                                 "eligible branches": result["matched"]["current"]["eligible_branches"], **result["breadth"]},
                    scores={"Matched protected archival replay": {"Historical policy": result["matched"]["historical"],
                                                                   "Current preview": result["matched"]["current"]}},
                    provenance={"path": output.relative_to(ROOT).as_posix(), "sha256": digest(output)})

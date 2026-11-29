@@ -9,8 +9,8 @@ import unittest
 
 from framework.methodology.state import digest
 from teacher_dashboard import (
-    CURRENT_SUPPLIER, SUPPLIER, Coverage, catalog_panel, coverage_changes, coverage_history,
-    evidence_reach, reach_bar, segment_results,
+    CURRENT_SUPPLIER, SUPPLIER, Coverage, archive_replay_panel, catalog_panel, coverage_changes, coverage_history,
+    evidence_reach, reach_bar, reviewed_archive_replays, segment_results,
 )
 
 
@@ -115,6 +115,37 @@ class DashboardTests(unittest.TestCase):
         expected = Counter(exact=1, choice=1, review=1, shortlist=1)
         self.assertEqual(branches, {"Bevestigingsmaterialen": expected})
         self.assertEqual(languages, {"Nederlands": expected})
+
+    def test_archive_replay_uses_the_reviewed_preview_and_eligible_denominator(self):
+        with TemporaryDirectory() as folder:
+            task = Path(folder)
+            journals = task / "experiments/runs"
+            journals.mkdir(parents=True)
+            selected = {"path": "profile.json", "sha256": "selected-hash"}
+            preview = {"id": "preview-id"}
+            adapter = {"path": "adapter"}
+            receipt = {"path": "replay.json", "sha256": "receipt-hash"}
+            replay = {
+                "catalog": "a", "pairs": 12, "eligible": 10, "current_exact": 8, "historical_exact": 9,
+                "eligible_families": 10, "available_families": 20, "available_exact_paths": 100,
+                "eligible_branches": 2, "reviewed_controls": 1, "controls": 2, "receipt": receipt,
+            }
+            run = {"id": "run", "run_status": "completed", "provenance": receipt, "review": {"decision": "retain"}}
+            archive = {"runs": [run], "final": {"archive_replay": replay}}
+            journal = journals / "run.json"
+            config = {"catalog": "a", "confidence_profile": preview["id"], "adapter": adapter,
+                      "inputs": {selected["path"]: selected["sha256"]}}
+            journal.write_text(json.dumps(config))
+            args = task, {"session": archive}, "a", {"reference_checkpoint": adapter}, selected, preview
+            matches = list(reviewed_archive_replays(*args))
+            self.assertEqual(matches, [("session", replay)])
+            html = archive_replay_panel(*matches[0])
+            self.assertIn("80,0%", html)
+            self.assertIn("90,0%", html)
+            self.assertIn("1 / 2 reviewcontroles", html)
+            self.assertIn("50,0% van de productfamilies", html)
+            journal.write_text(json.dumps({**config, "inputs": {selected["path"]: "earlier-hash"}}))
+            self.assertEqual(list(reviewed_archive_replays(*args)), [])
 
 
 if __name__ == "__main__":

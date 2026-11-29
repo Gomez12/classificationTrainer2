@@ -53,13 +53,17 @@ def render_session(progress, *, dashboard_only=False):
 
 def render_session_report(progress, state, report):
     phases = progress["runs"] + ([progress["current"]] if progress.get("current") else [])
+    cadence = "Manual review between runs of up to fifteen minutes"
+    if progress.get("single_run"):
+        cadence = "One bounded run with fifteen-minute progress reviews"
+    elif limit := progress.get("run_limit_seconds"):
+        cadence = f"Manual review between runs of up to {limit / 60:g} minutes, with fifteen-minute progress reviews"
     sections = [("Session", table(("Measure", "Value"), [
         ("Status", progress["status"]), ("Current activity", progress["phase"]),
         ("Task definition", state["task_version"]), ("Framework", state["framework_version"]),
         ("Model", progress["model"]["id"]), ("Scheduled end (UTC)", progress["deadline"]),
         ("Authorized experimental budget", f"{progress['budget_seconds'] / 60:g} minutes"),
-        ("Cadence", "One bounded run with fifteen-minute progress reviews" if progress.get("single_run")
-         else "Manual review between runs of up to fifteen minutes"),
+        ("Cadence", cadence),
         ("Stable release", state["stable_release"] or "Pending"),
     ])), ("DirtyInput inventory", table(("Archive", "Articles", "Source groups", "Format", "Declared language",
                                         "Fresh identifiers"), [
@@ -229,9 +233,11 @@ def verified_additional_profiles(current, original_profiles, state, supplied_pro
 
 
 def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False,
-          additional_input_profiles=None):
+          additional_input_profiles=None, run_limit_seconds=None):
     if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
         raise ValueError("A session beyond three hours requires the matching user-authorized budget")
+    if run_limit_seconds is not None and not 0 < run_limit_seconds <= budget:
+        raise ValueError("The per-run limit must be positive and within the session budget")
     if PROGRESS.exists():
         raise FileExistsError(PROGRESS)
     initial = prepare(TASK)
@@ -292,6 +298,8 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
                         "network": "Four publisher downloads verified"},
         "runs": [],
     }
+    if run_limit_seconds is not None:
+        progress["run_limit_seconds"] = run_limit_seconds
     FOLDER.mkdir(exist_ok=False, parents=True)
     write_json(TASK / f"experiments/sessions/{SESSION}-start.json", progress)
     state["active_session"] = {"id": SESSION, "deadline": progress["deadline"],
@@ -324,7 +332,7 @@ def launch(config_path, *, single_run=False):
     })
     save(progress)
     try:
-        limit = progress["budget_seconds"] if single_run else 895
+        limit = progress.get("run_limit_seconds", progress["budget_seconds"] if single_run else 895)
         run(TASK, config, SESSION, budget_seconds=progress["budget_seconds"],
             authorized_budget_seconds=progress.get("authorized_budget_seconds"),
             run_limit_seconds=min(config.get("run_limit_seconds", limit), limit, int(remaining)),
@@ -391,12 +399,14 @@ if __name__ == "__main__":
         parser.add_argument("budget", nargs="?", type=int, default=1800)
         parser.add_argument("refresh", nargs="?", type=Path)
         parser.add_argument("--authorized-budget-seconds", type=int)
+        parser.add_argument("--run-limit-seconds", type=int)
         parser.add_argument("--retain-pinned-catalog", action="store_true")
         parser.add_argument("--additional-input-profiles", type=Path)
         options = parser.parse_args(sys.argv[2:])
         start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds,
               retain_pinned_catalog=options.retain_pinned_catalog,
-              additional_input_profiles=read_json(options.additional_input_profiles) if options.additional_input_profiles else None)
+              additional_input_profiles=read_json(options.additional_input_profiles) if options.additional_input_profiles else None,
+              run_limit_seconds=options.run_limit_seconds)
     elif action == "dashboard":
         state = read_json(STATE)
         active = state.get("active_session")
