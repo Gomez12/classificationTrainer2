@@ -32,6 +32,7 @@ def drafts(catalog, available, config):
         if all(paths.candidates({tag: paths.paths[leaf][tag]}) == {leaf} for tag in LOCALES):
             groups[prefix].append(leaf)
     seed = config["seed"]
+    prefix = config.get("case_id_prefix", "confidence-broad-confirm")
     branches = Counter()
     for position in range(config["records"]):
         locale = LOCALES[position % len(LOCALES)]
@@ -50,7 +51,7 @@ def drafts(catalog, available, config):
         raw = factory["input"]
         raw["attributes"][LOCALIZED[locale][1]] = " / ".join(paths.paths[leaf][locale][:-1])
         yield {
-            **factory, "id": f"confidence-broad-confirm-{position + 1:04d}",
+            **factory, "id": f"{prefix}-{position + 1:04d}",
             "format": forms[(group_offset // len(forms)) % len(forms)],
             "source": "independent protected synthetic supplier layout",
             "scope_evidence": "full catalog path and order evidence" if not control else "unselected catalogue variant",
@@ -67,7 +68,7 @@ def main():
     from runtime.catalog import Catalog, terms
     from runtime.retrieval import ProductSearch, evidence_terms
     from runtime.role_retrieval import RoleRetrieval, product_fields
-    from runtime.supplier_input import iter_file_products
+    from tasks.ezbaseclassification.deliverables.Cliscript.classify import iter_file_products
 
     catalog = Catalog(ROOT / config["current_catalog"])
     checkpoint = verify_checkpoint(config["adapter"])
@@ -98,6 +99,7 @@ def main():
         "fixtures": persist(output.with_name(output.stem + "-fixtures.jsonl.gz"), authored),
         "formats": Counter(row["format"] for row in cases),
         "languages": Counter(row["fixture_language"] for row in cases),
+        "departments": Counter(row["group"].split("/", 1)[0] for row in cases),
         "exact": sum(bool(row["expected"]) for row in cases),
         "exact_offered": sum(row["expected"] in row["menu"] for row in cases),
         "seconds": monotonic() - started,

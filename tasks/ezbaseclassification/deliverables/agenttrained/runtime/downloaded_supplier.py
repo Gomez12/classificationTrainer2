@@ -1,8 +1,9 @@
 """Read selected manufacturer export formats into the existing product contract."""
 
 from codecs import getincrementaldecoder
-from contextlib import closing
+from contextlib import closing, contextmanager
 from csv import Error as CsvError, reader
+from dataclasses import replace
 from itertools import islice
 from pathlib import Path
 from unicodedata import normalize
@@ -11,6 +12,8 @@ from defusedxml.ElementTree import iterparse
 
 from runtime.archives import MAX_FILE, spreadsheet
 from runtime.ingest import Product, normalized
+
+from .change_workbook import CHANGE_COLUMNS, model_code_only
 
 
 LANGUAGE_CODES = {"ger": "de", "deu": "de", "eng": "en", "dut": "nl", "nld": "nl", "fra": "fr", "fre": "fr"}
@@ -128,7 +131,7 @@ def header_key(value):
     return "".join(char for char in normalize("NFKC", str(value or "")).casefold() if char.isalnum())
 
 
-def table_records(rows, path, sheet, metadata):
+def table_records(rows, path, sheet, metadata, *, for_classification=False):
     header = None
     for index, row in enumerate(islice(rows, 15), 1):
         columns = [header_key(value) for value in row]
@@ -144,6 +147,7 @@ def table_records(rows, path, sheet, metadata):
     if not descriptions:
         metadata.setdefault("sheets_with_identifiers_only", []).append(sheet)
     tag = metadata_language(path)
+    change_sheet = for_classification and CHANGE_COLUMNS.issubset(columns)
     for ordinal, cells in enumerate(rows, start + 1):
         if not any(cell not in (None, "") for cell in cells):
             continue
@@ -151,10 +155,14 @@ def table_records(rows, path, sheet, metadata):
         for column, key in descriptions:
             if column < len(cells) and cells[column] not in (None, ""):
                 row.setdefault(key, []).append(cells[column])
-        yield normalized(row, path.name, f"{sheet}:{ordinal}")
+        product = normalized(row, path.name, f"{sheet}:{ordinal}")
+        if change_sheet and model_code_only(row):
+            product = replace(product, evidence="")
+        yield product
 
 
-def csv_records(path, metadata):
+@contextmanager
+def csv_rows(path, metadata):
     with path.open("rb") as stream:
         sample = stream.read(65536)
     try:
@@ -171,9 +179,14 @@ def csv_records(path, metadata):
     metadata["delimiter"] = delimiter
     try:
         with path.open("r", encoding=encoding, newline="") as stream:
-            yield from table_records(reader(stream, delimiter=delimiter, strict=True), path, "csv", metadata)
+            yield reader(stream, delimiter=delimiter, strict=True)
     except CsvError as error:
         raise ValueError("Malformed supplier CSV record") from error
+
+
+def csv_records(path, metadata):
+    with csv_rows(path, metadata) as rows:
+        yield from table_records(rows, path, "csv", metadata)
 
 
 def xlsx_records(path, metadata):
@@ -221,8 +234,8 @@ def datanorm_records(path, metadata):
             yield normalized(row, path.name, f"datanorm:{ordinal}")
 
 
-def records_for(path: Path, metadata):
-    suffix = path.suffix.lower()
+def records_for(path: Path, metadata, *, suffix=None):
+    suffix = path.suffix.lower() if suffix is None else suffix
     adapters = {".xml": ("BMEcat XML", bmecat_records), ".csv": ("Supplier CSV", csv_records),
                 ".xlsx": ("Excel workbook", xlsx_records), ".xls": ("Legacy Excel workbook", xls_records),
                 ".001": ("DATANORM", datanorm_records)}

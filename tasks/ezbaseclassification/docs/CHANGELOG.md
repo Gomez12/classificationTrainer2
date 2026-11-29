@@ -2,6 +2,8 @@
 
 ## Task definition 1.2.0
 
+- Improved the local EZ-base CPU preview during `teacher-confidence-6h-20261129`. Verified 595,196 identified article rows across 87 supplier downloads and preserved 307 exact decisions in the 678-case sold-subject review comparison. Added early review for compact model codes on recognized assortment-change worksheets. It referred all 20 known errors on the independent 24-article workbook sample. Evaluated backend precision and confidence calibration separately. The signed preview uses Context 912 and the v3 probability coefficients.
+
 - Calibrated `Confidence` for the Context 912 CPU preview from 397 issued decisions across four disjoint training cohorts. On 47 new genuine supplier-text pastes, 33 issued decisions had a Brier score of 0.1492 with recovered fields versus 0.3555 with the earlier profile. Verified the standard CLI and WebTest article form, JSON upload, and XML upload. Difficult spare parts retain a substantial overconfidence gap. The calibration guide records the test scopes and how to run the preview.
 
 - Completed `teacher-native-recall-2h-20261128` with 228 new protected source-role families and 103 newly reviewed original supplier or workbook articles. The guarded source-role comparison increased independent exact choices from 56 to 64 of 72 and appropriate reviews from six to 40 of 42. The locked native option comparison added three exact decisions on 39 separate raw articles. Validated 412 four-language result documents. Retained Context 912 as the broad reference and Context 1104 as a separately measured native review checkpoint.

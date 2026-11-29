@@ -1,0 +1,29 @@
+{
+  "id": "teacher-confidence-6h-20261129-135-archive-paired-decisions-and-confidence-across-original-ifm-languages",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_datanorm_score_compare.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-135-archive-paired-decisions-and-confidence-across-original-ifm-languages.json"
+  ],
+  "scope": "Compare 32 exact-id article pairs. Account separately for exact eligibility, correctness, incompatible choices, unresolved issues, review and probability errors. These are authentic localized source views, whose wording and detail can both differ.",
+  "hypothesis": "Same-identity comparisons can distinguish verified classification shifts from uncertain adjacent paths and quantify conditional confidence across both languages.",
+  "run_limit_seconds": 80,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-134-compare-normal-cli-scores-on-matched-ifm-german-and-english-exports.json": "f71833234c088df28b889852a99d05aa7a960d20895830bb1b5524df021de03d",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-133-freeze-ifm-de-and-en-source-classification-constraints-before-scoring.jsonl.gz": "a7dccb125b7a4fe82ae24fe9e3afa0d46d7b31e108042c0dfdd04c662d59cb77",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-134-compare-normal-cli-scores-on-matched-ifm-german-and-english-exports.jsonl.gz": "71784354763fb4510b466eca69c43d064e5d61866f6882bb38b8ebe226cda3ca"
+  },
+  "implementations": {
+    "tools/hill_datanorm_score_compare.py": "0b9cfbba34ecf64e69317a5376b23d3dc7ae6ccd66c8ccd1f8272bd40e37aa5e",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "scores": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-134-compare-normal-cli-scores-on-matched-ifm-german-and-english-exports.json",
+  "original_view": "bmecat",
+  "alternative_view": "bmecat-en",
+  "include_bmecat": false
+}

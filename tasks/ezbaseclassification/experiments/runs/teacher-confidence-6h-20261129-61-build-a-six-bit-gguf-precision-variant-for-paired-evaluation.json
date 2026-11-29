@@ -1,0 +1,50 @@
+{
+  "id": "teacher-confidence-6h-20261129-61-build-a-six-bit-gguf-precision-variant-for-paired-evaluation",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_build_gguf_variant.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-61-build-a-six-bit-gguf-precision-variant-for-paired-evaluation.json"
+  ],
+  "scope": "Produce a local Q6_K precision variant from the pinned F16 weights and unchanged quantizer. Register the model checksum for later measurement.",
+  "hypothesis": "Six-bit weights may use less storage while retaining a larger share of CPU decision parity than the existing Q4 variant.",
+  "run_limit_seconds": 525,
+  "inputs": {
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf": "0ada0aa67c91f35a99627b8a79a593eab370d0ad173c9e82028e26506ae91670",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/llama-quantize": "ee332d7b36b886ca0fdafdf895d02ab60458b66c51a609d87c56b24e525ec4e2",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama.1.1.0.dylib": "1ff3fed7122749fb11af53db7c3a91d8d80c145d22bfa7fe9fd1b5b143684b1b",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml.1.1.0.dylib": "6c004b8b4a18448ec618859c8ab4433eb4d79e1dd17c4f7009a81db64f9ac437",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-base.1.1.0.dylib": "79e527adf7dd74acd8bba3698b9ddb411bff4c308361fa594c2454ef004d5a48",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-cpu.1.1.0.dylib": "818c95bde076b559c3a3e2d6cc884df2ee01137782a728faf9479244251d7ead"
+  },
+  "implementations": {
+    "tools/hill_build_gguf_variant.py": "97683ecf8b620c47363c465dbf42e558ab86035cd71e48a80e4fbd6bb21a0233",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "source_model": ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf",
+  "quantizer": ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/llama-quantize",
+  "precision": "Q6_K",
+  "threads": 6,
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T03:04:44.777019+00:00",
+  "status": "completed",
+  "elapsed_seconds": 19.71,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T03:05:04.533784+00:00"
+}

@@ -32,12 +32,13 @@ from runtime.product_names import DESCRIPTION_FIELDS, TITLE_FIELDS
 from runtime.retrieval import ProductSearch, evidence_terms
 from runtime.role_retrieval import RoleRetrieval, product_fields
 from runtime.semantic import SemanticModel
-from runtime.supplier_input import iter_file_products
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.preview_input import iter_file_products
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_locale import CatalogChoiceLocale
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence import load_profile, runtime_identity
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_context import ConfidenceContext
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_features import features
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_pasted_supplier import confidence_evidence
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.sold_subject import SoldSubjectEvidence
 
 
 def checked_file(path, sha256):
@@ -87,6 +88,7 @@ class ReferenceClassifier(Classifier):
         self.catalog = catalog
         self.recipe = recipe
         self.calibration = calibration
+        self.sold_subject = SoldSubjectEvidence(catalog, terms) if recipe.get("sold_subject_review") is True else None
         self.confidence_context = (ConfidenceContext(catalog, terms, TITLE_FIELDS, DESCRIPTION_FIELDS,
                                                      include_inline=calibration.requires_inline)
                                    if calibration and calibration.requires_context else None)
@@ -149,10 +151,15 @@ class ReferenceClassifier(Classifier):
         language = self.catalog.language(requested, leaf)
         if language is None:
             return self.finish(product, "needs_review", "description_language_unavailable", requested=requested)
+        pasted_fields = self.calibration and self.calibration.pasted_supplier_fields
+        evidence = (confidence_evidence(product.evidence, terms)
+                    if self.sold_subject is not None or pasted_fields else product.evidence)
+        if self.sold_subject is not None and self.sold_subject.contradicts(product.evidence, evidence, leaf):
+            return self.finish(product, "needs_review", "contradictory_product_context", requested=requested)
         result = self.finish(product, "classified", detail=self.catalog.result(leaf, language), requested=requested)
         if self.calibration is not None:
-            evidence = (confidence_evidence(product.evidence, terms)
-                        if self.calibration.pasted_supplier_fields else product.evidence)
+            if not pasted_fields:
+                evidence = product.evidence
             observed = features(evidence, menu, scores, answer, self.catalog, terms, product_fields,
                                 self.confidence_context)
             result["Classification"][0]["Confidence"] = self.calibration.probability(observed)

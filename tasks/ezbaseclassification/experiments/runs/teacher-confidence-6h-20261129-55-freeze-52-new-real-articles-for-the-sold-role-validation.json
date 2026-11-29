@@ -1,0 +1,581 @@
+{
+  "id": "teacher-confidence-6h-20261129-55-freeze-52-new-real-articles-for-the-sold-role-validation",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_freeze_review.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-55-freeze-52-new-real-articles-for-the-sold-role-validation.json"
+  ],
+  "scope": "Freeze manually checked exact products and review controls in previously unused supplier article and evidence groups. Some exact anchors are in the catalog model's global evaluation reserve and remain evaluation-only.",
+  "hypothesis": "A separate supplier role holdout tests whether the narrow new feature recognizes referenced products and preserves correctly classified accessories and signage.",
+  "run_limit_seconds": 160,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration.json": "28b8dc01f1d9412446bf54406cbf727144bcbb61c9dee0e072b88ac634f0d3e9",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-53-sample-new-referenced-host-and-sign-subjects-from-real-supplier-files.json": "c221c9907899424f336162b0ff069c71f2870a3b905620c4c0a793492d656fec",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-53-sample-new-referenced-host-and-sign-subjects-from-real-supplier-files.jsonl.gz": "6788ed7f687286926d7fe47a5cfa3d4c7417de4750ed89a8d94712b7859ca310",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-1-inputs.jsonl.gz": "8b7d96a2d32348cf4ca324e366ae3ec7c01cec0fd8bc2a8c05b13a6e7813b2bd",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-2-inputs.jsonl.gz": "e3718d40fcceb40ffd1fca0a99481e88a283be73b3cbbe3bdb448fe2eac5a5cc",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-2-inputs.jsonl.gz": "5c55dc36da7bf200af875545c0632e6776db0335193c3830324692d8f76076c8",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-1-inputs.jsonl.gz": "2a041f489f9bf211aec80fbd9e498af24502b9ab9697ff5e34ba47cb02efd432",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-2-inputs.jsonl.gz": "9e2e3311c0759389e23b2acdf4d0c7bc08007c8deaa82f007a3640ed2656e90e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-1-inputs.jsonl.gz": "38a020f7bb928fd993b84459379164051f80c840117b180185301c0d3fcc3326",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-2-inputs.jsonl.gz": "8ce3bd37cdae06fbd6cbfb82e773cd42253d7c84eaba96d3fdfc7b88a77f5658",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-1-inputs.jsonl.gz": "f4a987dbf51916d68206bc80e6c05a11a7e6a2e76d984f7bc75f4c776cb9a56d",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-2-inputs.jsonl.gz": "ad15d75faa46ec800b1361798f406be7f4651ffbd74306722d56608494d48675",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-1-inputs.jsonl.gz": "f0154f0d084705110e1db461be7269f7f025d34143409e472656ba0dc1529780",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-2-inputs.jsonl.gz": "7510bc8b96742fb95ddcb28f170ec5b8712985de32135cb8ec95cdd8d26512f2",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-paste-regression-1-inputs.jsonl.gz": "040a9db4d34ad9e0c80eb370656a67be790dbc9069272ee7f6eab33db0f42732",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb"
+  },
+  "implementations": {
+    "tools/hill_confidence_freeze_review.py": "54b89da3edde6b7b747230d503451c57bab5115e60179d13111380715d57b9ee",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "reviewed": [
+    {
+      "id": "caption-source-10de1a56aedeeda45f0cf2fa",
+      "expected": null,
+      "evidence_cue": "Name: Label Bedieningspaneel",
+      "rationale": "The article is a replacement label for a control panel. The text gives a part number and leaves label function and material unspecified.",
+      "review_group": "supplier-sold-role-000"
+    },
+    {
+      "id": "caption-source-0a85feb251225fb6196df19d",
+      "expected": null,
+      "evidence_cue": "Inzet voor kassalade,4biljettenvakken,8muntvakken",
+      "rationale": "The separate removable cash tray insert is specified with note and coin cells. Its scope differs from the complete cash drawer and lacks a verified exact family.",
+      "review_group": "supplier-sold-role-001"
+    },
+    {
+      "id": "caption-source-d513e4c49e06cb8818d2c489",
+      "expected": null,
+      "evidence_cue": "Leidingmerker rol eau de javel",
+      "rationale": "The sold object is a roll of pipe-marking tape naming a liquid. Its environmental and material specifications apply to the marker.",
+      "review_group": "supplier-sold-role-003"
+    },
+    {
+      "id": "caption-source-268810d89c034a86263db616",
+      "expected": null,
+      "evidence_cue": "Spring of lever",
+      "rationale": "The sold spring goes on a lever for a named model. There is no spring construction or supported exact category specified.",
+      "review_group": "supplier-sold-role-006"
+    },
+    {
+      "id": "caption-source-4e59f1b0b235606cbe8999ef",
+      "expected": "10838/14888/14910/14911",
+      "evidence_cue": "Scie à métaux réglable 10 -12 pouces",
+      "rationale": "The complete manual metal hacksaw includes an adjustable tubular frame and a supplied 300 mm blade.",
+      "review_group": "supplier-sold-role-007"
+    },
+    {
+      "id": "caption-source-c470b0bf45afd8ab31f227d4",
+      "expected": null,
+      "evidence_cue": "Spring for clamping cap rotary chisel holder",
+      "rationale": "The text identifies a spring in a holder's clamping cap. The holder is its host and the spring's type remains unspecified.",
+      "review_group": "supplier-sold-role-011"
+    },
+    {
+      "id": "caption-source-fc53f931d94a84e6dac13e3c",
+      "expected": null,
+      "evidence_cue": "Label Kettingspanner",
+      "rationale": "The supplied label is specified for a named chain tensioner part. The markings and mounting type are unknown.",
+      "review_group": "supplier-sold-role-013"
+    },
+    {
+      "id": "caption-source-b7107bae2c4705cf602c7c87",
+      "expected": null,
+      "evidence_cue": "Steun Voor Aanslag Ls1013",
+      "rationale": "The support bracket belongs to a stop in a named device. The source identifies the attached part and leaves the bracket's exact scope open.",
+      "review_group": "supplier-sold-role-014"
+    },
+    {
+      "id": "caption-source-c344d46b5aa153bb5b8f5cde",
+      "expected": "4632/5493/5751/342373",
+      "evidence_cue": "Schuifraam komgreep, 48 mm, Nikkel glans",
+      "rationale": "This distinct recessed sliding-window finger pull has a stated brass body, nickel finish and width.",
+      "review_group": "supplier-sold-role-015"
+    },
+    {
+      "id": "caption-source-064e61e5f6fb9e0086df9476",
+      "expected": null,
+      "evidence_cue": "GUARD BRACKET NEW 314483",
+      "rationale": "The shipped guard bracket is an identified spare. Its host mechanism and physical bracket design are absent.",
+      "review_group": "supplier-sold-role-019"
+    },
+    {
+      "id": "caption-source-b72da1fb28425976dfe81100",
+      "expected": null,
+      "evidence_cue": "CONTROL LEVER ASS'Y",
+      "rationale": "The supplier sells a lever assembly under proprietary references. The description leaves its machine and specific actuator class unspecified.",
+      "review_group": "supplier-sold-role-025"
+    },
+    {
+      "id": "caption-source-adb97423996c189bf82c42c3",
+      "expected": null,
+      "evidence_cue": "Support d'insertion en aluminium anodisé",
+      "rationale": "The vehicle fit-out insert stores long components and has its own dimensions. No exact attachment class is independently supported.",
+      "review_group": "supplier-sold-role-027"
+    },
+    {
+      "id": "caption-source-e726f88d3b35ec854e675460",
+      "expected": "9065/10413/10422/10423",
+      "evidence_cue": "Pictogram eerste hulp alulook PVC",
+      "rationale": "The PVC information plate bears the first-aid symbol. The expected item is in the catalogue's signage and evacuation hierarchy.",
+      "review_group": "supplier-sold-role-028"
+    },
+    {
+      "id": "caption-source-2e7d5ed84359e2c571f1c48e",
+      "expected": null,
+      "evidence_cue": "Capot de bras",
+      "rationale": "The spare is a housing cover for an arm. The product evidence lacks the assembly scope and cover type needed for an exact path.",
+      "review_group": "supplier-sold-role-029"
+    },
+    {
+      "id": "caption-source-c733a9982b278f8c9d3208fe",
+      "expected": "9065/10413/10418/10419",
+      "evidence_cue": "Nalichtend vinyl sticker",
+      "rationale": "The photoluminescent adhesive sign identifies a fire cart, which is a fire-prevention signage function.",
+      "review_group": "supplier-sold-role-030"
+    },
+    {
+      "id": "caption-source-cef6c661c4168280807f0714",
+      "expected": null,
+      "evidence_cue": "BRAKE LEVER 335132",
+      "rationale": "This lever is identified as a spare for a tool supplier's component range. The host and the mechanism of the exact part are not stated.",
+      "review_group": "supplier-sold-role-031"
+    },
+    {
+      "id": "caption-source-5095cc33f93f8e40c7d1d6b7",
+      "expected": null,
+      "evidence_cue": "Rugzak vinyl 100x100mm",
+      "rationale": "The shipped item is a vinyl pictogram that depicts a backpack. Its installation context leaves the exact signage leaf unverified.",
+      "review_group": "supplier-sold-role-034"
+    },
+    {
+      "id": "caption-source-52f8eab2fd2849a141789221",
+      "expected": null,
+      "evidence_cue": "LOCK PIN SPRING",
+      "rationale": "The article is a spring for a locking pin. The manufacturer's spare-part identifiers do not establish its geometry or exact host class.",
+      "review_group": "supplier-sold-role-035"
+    },
+    {
+      "id": "caption-source-0ee7f6685df61c89d84e4224",
+      "expected": null,
+      "evidence_cue": "Type de manche: Hickory",
+      "rationale": "The replacement axe handle is hickory and has a stated length. The shaft curvature and style remain unknown among the exact catalogue variants.",
+      "review_group": "supplier-sold-role-041"
+    },
+    {
+      "id": "caption-source-c8f387aa1fd3418920f2d73b",
+      "expected": null,
+      "evidence_cue": "Pictogram parkeerschijf",
+      "rationale": "The article is a vinyl sign depicting a parking disc with stated width and height. The physical disc class refers to a separate item.",
+      "review_group": "supplier-sold-role-042"
+    },
+    {
+      "id": "caption-source-1378be4d07d1c915b6356f39",
+      "expected": null,
+      "evidence_cue": "Support d'épaule pour perceuses à main diamantées",
+      "rationale": "The shoulder support fits specified handheld drill models, with a separate fixation plate needed to mount it. The exact support family is unverified.",
+      "review_group": "supplier-sold-role-043"
+    },
+    {
+      "id": "caption-source-32a987386239acfed18b2dd8",
+      "expected": null,
+      "evidence_cue": "Name: Manche de faucille",
+      "rationale": "The short title describes a sickle handle while the specification refers to a metal scythe. The sold part and material fit remain ambiguous.",
+      "review_group": "supplier-sold-role-047"
+    },
+    {
+      "id": "caption-source-daf3e911dff71ed8d3720774",
+      "expected": null,
+      "evidence_cue": "Bescherming klitschijvenhouder",
+      "rationale": "The supplied protection disk attaches to an abrasive backing holder and protects it from wear. Abrasive discs themselves have a different sold function.",
+      "review_group": "supplier-sold-role-051"
+    },
+    {
+      "id": "caption-source-23b06b82e073675ec536cb50",
+      "expected": null,
+      "evidence_cue": "HANDGREEP VIJL KUNSTSTOF",
+      "rationale": "The plastic file handle is a separate product. The source leaves its file shape and exact compatible handle type open.",
+      "review_group": "supplier-sold-role-056"
+    },
+    {
+      "id": "caption-source-5b52126d7b0f47c9460ef821",
+      "expected": "18438/19278/19293/72875",
+      "evidence_cue": "Console de vase d’expansion avec raccord en laiton",
+      "rationale": "The supplied console carries a brass threaded and compression fitting designed for an expansion vessel.",
+      "review_group": "supplier-sold-role-057"
+    },
+    {
+      "id": "caption-source-0eddde082f79a845d7bb6d77",
+      "expected": null,
+      "evidence_cue": "Elora 100S H 8 steeksleutelhouder",
+      "rationale": "The text identifies an empty tool holder. It names open-end spanners in one field and socket tools in another.",
+      "review_group": "supplier-sold-role-060"
+    },
+    {
+      "id": "caption-source-c07099707fc38d86126ad176",
+      "expected": "17148/17976/157283/157284",
+      "evidence_cue": "ACSR snijmes voor M18 HCC45",
+      "rationale": "The independently supplied replacement blade is specified for the M18 cable shear and is part of its machine accessory scope.",
+      "review_group": "supplier-sold-role-061"
+    },
+    {
+      "id": "caption-source-3755a5ef12fc7cab88e2172c",
+      "expected": null,
+      "evidence_cue": "Plaque de fixation pour interrupteur de niveau REKA 2000",
+      "rationale": "The mounting bracket fits a specified level switch. Pump models are listed as the installation context.",
+      "review_group": "supplier-sold-role-062"
+    },
+    {
+      "id": "caption-source-60c1471eac39c02c1cfcf7f6",
+      "expected": null,
+      "evidence_cue": "support de fraiseuse pour armoire à tiroirs",
+      "rationale": "The polystyrene organizer fits a drawer and holds tooling by diameter. It does not describe a milling machine as the supplied item.",
+      "review_group": "supplier-sold-role-063"
+    },
+    {
+      "id": "caption-source-872d5b44c3b9a10d06cf28ab",
+      "expected": null,
+      "evidence_cue": "Essen Rieksteel met veerbus",
+      "rationale": "The evidence gives a fork shaft and names a rake in other fields. The material is stated and the correct host implement remains unclear.",
+      "review_group": "supplier-sold-role-064"
+    },
+    {
+      "id": "caption-source-95671dc7d8bc5cc707c249e1",
+      "expected": null,
+      "evidence_cue": "REEL SPRING NEW",
+      "rationale": "The catalog entry is a replacement spring. It names a reel or drum without identifying the exact spring or equipment family.",
+      "review_group": "supplier-sold-role-065"
+    },
+    {
+      "id": "caption-source-e4d5bc14a8dbeb30e5707c0d",
+      "expected": null,
+      "evidence_cue": "CONNECTOR HOLDER 305748",
+      "rationale": "The supplied object is the holder of a connector. The connector interface and the mounting support type are unspecified.",
+      "review_group": "supplier-sold-role-066"
+    },
+    {
+      "id": "caption-source-b223d905718d49720dfda56f",
+      "expected": null,
+      "evidence_cue": "Siphon pour urinoir",
+      "rationale": "The article is a separate plastic horizontal trap for a urinal. The supplied evidence lacks a verified exact drain trap scope in the catalogue.",
+      "review_group": "supplier-sold-role-067"
+    },
+    {
+      "id": "caption-source-2df7253249074018ff4e02a0",
+      "expected": "4632/5493/5536/5541",
+      "evidence_cue": "B36 raamknip, zonder sluitplaat, mat chroom",
+      "rationale": "The mechanical window latch is ordered separately with a chrome finish. Its physical mounting and opening direction are specified.",
+      "review_group": "supplier-sold-role-071"
+    },
+    {
+      "id": "caption-source-5e4e6f494dc405bbf38883b1",
+      "expected": null,
+      "evidence_cue": "Name: Support de tampon",
+      "rationale": "A stamp holder is named without a relevant mounting mechanism or host. The title gives insufficient evidence for the exact holder type.",
+      "review_group": "supplier-sold-role-073"
+    },
+    {
+      "id": "caption-source-400c7cc2e7382e3e6a180767",
+      "expected": "14938/15757/15774/15776",
+      "evidence_cue": "Support de scie à trous SW 8,5, foret de centrage HSS-E",
+      "rationale": "The hexagonal hole-saw arbor includes an HSS-E centring drill in the package and fits specified hole-saw sizes.",
+      "review_group": "supplier-sold-role-074"
+    },
+    {
+      "id": "caption-source-76d8d345e1fbe1600688f92b",
+      "expected": null,
+      "evidence_cue": "montagebeugel verticale bevestiging ledstraler",
+      "rationale": "The sold bracket mounts floodlights on a vertical pole. Dimensions and compatible lights describe installation, while an exact bracket leaf remains unverified.",
+      "review_group": "supplier-sold-role-078"
+    },
+    {
+      "id": "caption-source-98f9faef8a03e4ee216cddd1",
+      "expected": "9065/9066/9142/395072",
+      "evidence_cue": "support de cale de roue",
+      "rationale": "The supplied bracket explicitly holds the named wheel chocks and is coated black. The chock part number is compatibility evidence.",
+      "review_group": "supplier-sold-role-079"
+    },
+    {
+      "id": "caption-source-b9986cdc4760fad124893940",
+      "expected": null,
+      "evidence_cue": "lame de rechange 280x130mm",
+      "rationale": "The supplied item is a replaceable stainless comb blade. The separate handle is necessary for a complete adhesive comb.",
+      "review_group": "supplier-sold-role-080"
+    },
+    {
+      "id": "caption-source-5f5221e0908c39825a34faf7",
+      "expected": "4632/4633/5213/5224",
+      "evidence_cue": "Pictogram autocollant avec symbole de fauteuil roulant",
+      "rationale": "The sold self-adhesive round plate depicts wheelchair access and is explicitly made of stainless steel.",
+      "review_group": "supplier-sold-role-084"
+    },
+    {
+      "id": "caption-source-a0d1a87c3fed2b76e80f293b",
+      "expected": null,
+      "evidence_cue": "Accessoire de support de disque",
+      "rationale": "The product is a hook for mounting a disc holder on a display. The exact rack interface and hook type lack a verified leaf.",
+      "review_group": "supplier-sold-role-086"
+    },
+    {
+      "id": "caption-source-c28c3645b9c2ea8b31ada26f",
+      "expected": "14938/16100/16143/16146",
+      "evidence_cue": "Lame de scie spéciale en bimétal",
+      "rationale": "The bimetal reciprocating saw blade is intended for stainless and other metals, with specified blade dimensions and tooth form.",
+      "review_group": "supplier-sold-role-088"
+    },
+    {
+      "id": "caption-source-d6e675f44b5187a63daf855b",
+      "expected": "2508/3664/4093/4094",
+      "evidence_cue": "Vloerveer type 704",
+      "rationale": "The complete floor spring includes two adjustment valves, independently corroborating its door-closing mechanism.",
+      "review_group": "supplier-sold-role-089"
+    },
+    {
+      "id": "caption-source-87d31169f5ccb9d0a1b3b4af",
+      "expected": null,
+      "evidence_cue": "Kimbloksteller 200x100x2 EV",
+      "rationale": "The perforated steel positioning bracket establishes the spacer's shape and mounting but no exact catalogue component family.",
+      "review_group": "supplier-sold-role-090"
+    },
+    {
+      "id": "caption-source-93f5eb165370e403ea08430b",
+      "expected": null,
+      "evidence_cue": "Padhouder Hook & Loop",
+      "rationale": "The sold part is a hook-and-loop backing support for a named small grinder. Its role is an interchangeable backing accessory.",
+      "review_group": "supplier-sold-role-091"
+    },
+    {
+      "id": "caption-source-971500cb3ad868ba7d9fb918",
+      "expected": null,
+      "evidence_cue": "PLATE HOLDER 320310",
+      "rationale": "The proprietary replacement plate holder has a part number with no physical type or definite host scope.",
+      "review_group": "supplier-sold-role-092"
+    },
+    {
+      "id": "caption-source-a7a5a4697190f015cd9e0035",
+      "expected": null,
+      "evidence_cue": "Support de tube Compatible avec le modèle Makita",
+      "rationale": "The sold tube holder is compatible with listed vacuum cleaner models. The complete tube and cleaner are separate products.",
+      "review_group": "supplier-sold-role-093"
+    },
+    {
+      "id": "caption-source-5b9ba42eb55b0ce575233256",
+      "expected": null,
+      "evidence_cue": "Support de chaîne de transmission",
+      "rationale": "The title names a mounting bracket for a drive system. The chain itself is the referenced component and the bracket scope remains unverified.",
+      "review_group": "supplier-sold-role-094"
+    },
+    {
+      "id": "caption-source-c87f295091b581eade8e53cc",
+      "expected": null,
+      "evidence_cue": "Poignee securite cle a frapper",
+      "rationale": "The detachable safety handle fits several striking wrenches. Its handle geometry and exact supplied scope remain uncertain.",
+      "review_group": "supplier-sold-role-095"
+    },
+    {
+      "id": "caption-source-2d73e2153829b2057fb5206a",
+      "expected": null,
+      "evidence_cue": "Lame de rechange pour extracteur de pavés",
+      "rationale": "The separate paving-extractor blade has physical dimensions and its host is specified. A complete paving extractor is a distinct supply unit.",
+      "review_group": "supplier-sold-role-097"
+    },
+    {
+      "id": "caption-source-db0c1e8c6d7afd30ce3f7d26",
+      "expected": null,
+      "evidence_cue": "Support de fixation pour lampe stroboscopique BL50",
+      "rationale": "The supplied plastic mounting base fits a named strobe light. The flashlight title describes another object and the exact base family is unverified.",
+      "review_group": "supplier-sold-role-098"
+    },
+    {
+      "id": "caption-source-66dd02bfb468542b588d6267",
+      "expected": null,
+      "evidence_cue": "Support de spatule à colle Soft Grip",
+      "rationale": "The separate tool carrier accepts detachable serrated edges for spreading tile adhesive. The handle and interchangeable blades are distinct supply units.",
+      "review_group": "supplier-sold-role-099"
+    }
+  ],
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-1-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "8b7d96a2d32348cf4ca324e366ae3ec7c01cec0fd8bc2a8c05b13a6e7813b2bd",
+      "payload_sha256": "dfd9b7f436e94c9c83dcf445bf12f2213bd20ab7087c259e9264863803decef1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-2-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "e3718d40fcceb40ffd1fca0a99481e88a283be73b3cbbe3bdb448fe2eac5a5cc",
+      "payload_sha256": "a61700cc0b374665a91a939121bbb7635922a452717730bc123a7df3676c53c6"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz",
+      "records": 46,
+      "sha256": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+      "payload_sha256": "75a785387412505597c50629e9ef7f571df8fe14e6360496c9c2aff22b9906c0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-2-inputs.jsonl.gz",
+      "records": 45,
+      "sha256": "5c55dc36da7bf200af875545c0632e6776db0335193c3830324692d8f76076c8",
+      "payload_sha256": "f470e78eda8fc4eaa75e1229f4ae3595e2f4e8fc9dcde3291476fddd4dfd36fc"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-1-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "2a041f489f9bf211aec80fbd9e498af24502b9ab9697ff5e34ba47cb02efd432",
+      "payload_sha256": "320b3fde82379fcb1a8f481dc31046fb5644b88a7247e445d28170c9e8133333"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-2-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "9e2e3311c0759389e23b2acdf4d0c7bc08007c8deaa82f007a3640ed2656e90e",
+      "payload_sha256": "973fb8207b21a2443455414098729febff4c7f692328f7284267e3ba40aa8110"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-1-inputs.jsonl.gz",
+      "records": 48,
+      "sha256": "38a020f7bb928fd993b84459379164051f80c840117b180185301c0d3fcc3326",
+      "payload_sha256": "504448ef834606c5dc03c193d375fe8a28cef58abfddf834871409f20febfa29"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-2-inputs.jsonl.gz",
+      "records": 48,
+      "sha256": "8ce3bd37cdae06fbd6cbfb82e773cd42253d7c84eaba96d3fdfc7b88a77f5658",
+      "payload_sha256": "985d0111f5521885d892f38ee2356c4fd8bc2bc8003a8d8644de232540da1f39"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz",
+      "records": 75,
+      "sha256": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+      "payload_sha256": "2f29a639cd10fedcbd088747013eb2a127d684c96928a322ba4dcba9b584a936"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz",
+      "records": 42,
+      "sha256": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+      "payload_sha256": "bae4e60f3d5d3bf99e55f5938c611036226f730ae3531e48938f710bc9d14580"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz",
+      "records": 56,
+      "sha256": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+      "payload_sha256": "0bf4efc183645df6dc7d91aca95728ef4ede5c70d56ddd59044e1dc2099ba6ae"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-1-inputs.jsonl.gz",
+      "records": 64,
+      "sha256": "f4a987dbf51916d68206bc80e6c05a11a7e6a2e76d984f7bc75f4c776cb9a56d",
+      "payload_sha256": "a04d9ce4b07cc7d1728059898b87bc6b9236d9c8a32ed39f227b237107555866"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-2-inputs.jsonl.gz",
+      "records": 64,
+      "sha256": "ad15d75faa46ec800b1361798f406be7f4651ffbd74306722d56608494d48675",
+      "payload_sha256": "17720d7246fce3d8dd9ed694188040e57790aba04dd16b2110f6fd7ca716ad8a"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-1-inputs.jsonl.gz",
+      "records": 55,
+      "sha256": "f0154f0d084705110e1db461be7269f7f025d34143409e472656ba0dc1529780",
+      "payload_sha256": "1c1fdff9624ab665010728b23533f6f293e6c73511ee8b080d0690ba6758e7b4"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-2-inputs.jsonl.gz",
+      "records": 54,
+      "sha256": "7510bc8b96742fb95ddcb28f170ec5b8712985de32135cb8ec95cdd8d26512f2",
+      "payload_sha256": "da31dc5ab7e9fe0a918d51866d950e337df948b3b9446cc9aff9645eebcb108d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-paste-regression-1-inputs.jsonl.gz",
+      "records": 47,
+      "sha256": "040a9db4d34ad9e0c80eb370656a67be790dbc9069272ee7f6eab33db0f42732",
+      "payload_sha256": "18ea3c24f2241a299cdaa19bae761cf4ed90309e8338327debe7b57e206b69fb"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz",
+      "records": 25,
+      "sha256": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+      "payload_sha256": "3d11ebc3718022260c37013971b00f5898625bb627b5d08b61fe3310b5ca206e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz",
+      "records": 42,
+      "sha256": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+      "payload_sha256": "cd7efe864e046f000a1630dafa5f9efe3598b7d73800f3909a21dd24119f5ad1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz",
+      "records": 98,
+      "sha256": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+      "payload_sha256": "84ccb101f1c3291a38e13ef072edfe1bad4a616ed9f88c2ee7cfe06056c54ed4"
+    }
+  ],
+  "protection_registry": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "proposals": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-53-sample-new-referenced-host-and-sign-subjects-from-real-supplier-files.jsonl.gz",
+      "records": 100,
+      "sha256": "6788ed7f687286926d7fe47a5cfa3d4c7417de4750ed89a8d94712b7859ca310",
+      "payload_sha256": "b4fc6b840787c51ca93eefd9e7abec93a8b627c400e89b01c4300860321c061a"
+    }
+  ],
+  "purpose": "independent_source_role_confirmation",
+  "reserved_evaluation_families": [
+    "10838/14888/14910",
+    "14938/15757/15774",
+    "14938/16100/16143",
+    "17148/17976/157283",
+    "2508/3664/4093",
+    "4632/5493/5536",
+    "9065/10413/10418",
+    "9065/10413/10422",
+    "9065/9066/9142"
+  ],
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T02:55:58.818534+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.798,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T02:55:59.847905+00:00"
+}

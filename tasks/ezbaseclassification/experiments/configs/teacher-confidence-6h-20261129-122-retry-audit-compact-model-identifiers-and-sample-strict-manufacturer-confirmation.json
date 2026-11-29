@@ -1,0 +1,89 @@
+{
+  "id": "teacher-confidence-6h-20261129-122-retry-audit-compact-model-identifiers-and-sample-strict-manufacturer-confirmation",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_supplier_change_workbook.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-122-retry-audit-compact-model-identifiers-and-sample-strict-manufacturer-confirmation.json"
+  ],
+  "scope": "Audit all model shapes and literal catalogue caption matches across the original change workbook. Reuse strict BMEcat manufacturer order numbers and current GTINs to freeze 24 new likely code-only product groups.",
+  "hypothesis": "The compact letters-and-digits boundary excludes meaningful literal descriptions in the assortment workbook and can be confirmed on independent known product identities.",
+  "run_limit_seconds": 180,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-88-register-the-reviewed-downloads-with-verified-source-spelling.jsonl.gz": "004837f9b58d3bf864bdd4a59885ee32e3d4acf2cdb57d3df385b75edb0f4f29",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-108-preregister-18-reviewed-source-constraints-before-measuring-datanorm-choices.jsonl.gz": "44ef30bd141aec662bb31d1afbc008294293bde56307d46247082bbeb8e6eb1f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-114-freeze-independent-datanorm-word-repair-confirmation.jsonl.gz": "7e5f5ac063be04fcb13f7d76fe19645608b0aa75944546927116d8ed259308e8",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-100-freeze-real-same-supplier-identities-across-six-native-export-sources.jsonl.gz": "ef163720064b34ca6a7e29b8d02e3fe0f159d23258018f2a849eaca108e4266a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-119-freeze-assortment-workbook-catalog-constraints-before-inference.jsonl.gz": "180d31a97b6ac84c15fdaae0af769683c7b2063a74c00faa87eb1df3e0dd147b"
+  },
+  "implementations": {
+    "tools/hill_supplier_change_workbook.py": "7ee3da07a1a08162a0d8571222b2ae88f45bfe7158fc1fb708cbade88016e1d1",
+    "tools/hill_confidence_format_family_panel.py": "b3b510a4d7992898af8b23fdb7e8acbc131de06ea53202b5e4d85641d86208b9",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/golden_input_scope.py": "576a2063293711718ea93864bed3b19e11750b33277c217af2441ac24ed8a268",
+    "tools/hill_reconcile_assortment_descriptions.py": "79929e9b7023849ae4805b65b398ef5f08d6ac34aaf061a4fcfab0ac27f1fc0f",
+    "deliverables/agenttrained/runtime/change_workbook.py": "17446ffcdc9d22888fe0c8bb6b4adf321a2e21fe559b389d5fbedede2de6be62",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "932676cf23e12f7b0835f699628e1564b999fa77caccd920e1ae871a8c5917a3"
+  },
+  "workbook": {
+    "path": "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx",
+    "sha256": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866"
+  },
+  "rich": {
+    "path": "tasks/ezbaseclassification/input/DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml",
+    "sha256": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291"
+  },
+  "allowed_brands": [
+    "ABB",
+    "STRIEBEL & JOHN"
+  ],
+  "target": 24,
+  "seed": "20261129-compact-code-confirmation-v1",
+  "exclude": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz",
+      "records": 98,
+      "sha256": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+      "payload_sha256": "84ccb101f1c3291a38e13ef072edfe1bad4a616ed9f88c2ee7cfe06056c54ed4"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-88-register-the-reviewed-downloads-with-verified-source-spelling.jsonl.gz",
+      "records": 27,
+      "sha256": "004837f9b58d3bf864bdd4a59885ee32e3d4acf2cdb57d3df385b75edb0f4f29",
+      "payload_sha256": "8c9ad561d433cc1bac0f41033f9eb763a7de7741f8e398def87f1b513b7189f3"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-108-preregister-18-reviewed-source-constraints-before-measuring-datanorm-choices.jsonl.gz",
+      "records": 54,
+      "sha256": "44ef30bd141aec662bb31d1afbc008294293bde56307d46247082bbeb8e6eb1f",
+      "payload_sha256": "df591a8ddb3ec311baffb2a74c0111e070e12dc3edcac41dff5c07ac0dcf3cb9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-114-freeze-independent-datanorm-word-repair-confirmation.jsonl.gz",
+      "records": 72,
+      "sha256": "7e5f5ac063be04fcb13f7d76fe19645608b0aa75944546927116d8ed259308e8",
+      "payload_sha256": "e3832a3c7ea952aea5335ab63ad44ece5cf248507912530380df956cad70623c"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-100-freeze-real-same-supplier-identities-across-six-native-export-sources.jsonl.gz",
+      "records": 84,
+      "sha256": "ef163720064b34ca6a7e29b8d02e3fe0f159d23258018f2a849eaca108e4266a",
+      "payload_sha256": "c46f7ef6776d9a67d990202521b3269649f3c1b9eaa9ae39ae64a1111932167b"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-119-freeze-assortment-workbook-catalog-constraints-before-inference.jsonl.gz",
+      "records": 72,
+      "sha256": "180d31a97b6ac84c15fdaae0af769683c7b2063a74c00faa87eb1df3e0dd147b",
+      "payload_sha256": "289195e7a39bf8abd8e0717227048b29af8e161addc7941494dc1b29332e5818"
+    }
+  ],
+  "only_compact": true
+}

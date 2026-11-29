@@ -1,0 +1,120 @@
+{
+  "id": "teacher-confidence-6h-20261129-57-reconcile-source-role-labels-against-full-catalog-hierarchies",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_role_label_audit.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-57-reconcile-source-role-labels-against-full-catalog-hierarchies.json"
+  ],
+  "scope": "Review the confirmed source cues and full catalogue hierarchy. Store a separate retrospective label and outcome view with explicit corrections, exclusions, original logits, and evaluation-only eligibility.",
+  "hypothesis": "A hierarchy audit can correct overlooked exact suppliers' physical roles and quarantine ambiguous ground truth while preserving every original score and chosen path.",
+  "run_limit_seconds": 160,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-56-score-the-52-independent-sold-role-inputs-through-the-current-cpu-preview.json": "79c35f66a9be7cc9775accc5d727205bc9eff35df5e617473855c2fd0a973d45",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-55-freeze-52-new-real-articles-for-the-sold-role-validation.jsonl.gz": "3aabbc1989bdaa244755b2856dc6a46cbe223c5220252ae4b9d319ef24f3cf02",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-56-score-the-52-independent-sold-role-inputs-through-the-current-cpu-preview.jsonl.gz": "b5b17d7623c9342c1713824c2453298c87b4d8732bffcfca4a1364f796ad2f36"
+  },
+  "implementations": {
+    "tools/hill_confidence_role_label_audit.py": "1e3f3818f680686e16023aa0a9f2d974d72878485608ac0337b1b5c84dae3672",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75"
+  },
+  "original": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-56-score-the-52-independent-sold-role-inputs-through-the-current-cpu-preview.json",
+  "revisions": {
+    "caption-source-adb97423996c189bf82c42c3": {
+      "action": "correct",
+      "path": "9065/10453/27719/27720",
+      "cue": "Support d'insertion en aluminium anodisé",
+      "explanation": "The complete wall-mounted insert holder for a commercial vehicle has the exact vehicle fit-out scope and an independently stated storage function."
+    },
+    "caption-source-daf3e911dff71ed8d3720774": {
+      "action": "correct",
+      "path": "14938/15882/15944/342134",
+      "cue": "Le disque de protection protège les disques de support",
+      "explanation": "The supplied protective disc mounts on a hook-and-loop backing disk. The catalogue has an exact protection-disc accessory for that assembly."
+    },
+    "caption-source-23b06b82e073675ec536cb50": {
+      "action": "correct",
+      "path": "10838/14605/14739/14740",
+      "cue": "HANDGREEP VIJL KUNSTSTOF",
+      "explanation": "The separately sold plastic file handle matches the dedicated file-handle path in the filing tools group."
+    },
+    "caption-source-93f5eb165370e403ea08430b": {
+      "action": "correct",
+      "path": "14938/15882/15944/15945",
+      "cue": "Support de disque Hook & Loop pour Arbortech Mini Grinder",
+      "explanation": "The supplied hook-and-loop backing plate for the named grinder matches the general hook-and-loop support disk."
+    },
+    "caption-source-c87f295091b581eade8e53cc": {
+      "action": "correct",
+      "path": "10838/12152/12267/68841",
+      "cue": "Poignée de sécurité pour clés à choc",
+      "explanation": "The locking safety grip is supplied for striking spanners, whose dedicated grip variant matches in the spanner hierarchy."
+    },
+    "caption-source-2d73e2153829b2057fb5206a": {
+      "action": "correct",
+      "path": "10838/14105/14108/108684",
+      "cue": "Lame de rechange pour extracteur de pavés",
+      "explanation": "The catalogue has a verified paving extractor accessory leaf for the separately supplied replacement blade."
+    },
+    "caption-source-e726f88d3b35ec854e675460": {
+      "action": "exclude",
+      "path": null,
+      "cue": "Pictogram eerste hulp alulook PVC",
+      "explanation": "The purpose of prepared first-aid signage and a separately valid material-specific sign describe this article. The supplier export leaves intended placement open."
+    },
+    "caption-source-872d5b44c3b9a10d06cf28ab": {
+      "action": "exclude",
+      "path": null,
+      "cue": "Adapté pour: Râteau",
+      "explanation": "The article name and material establish an ash fork shaft while another supplied field specifies a rake. The available compatibility does not resolve the catalogue group's intended scope."
+    },
+    "caption-source-b9986cdc4760fad124893940": {
+      "action": "exclude",
+      "path": null,
+      "cue": "lame de rechange 280x130mm",
+      "explanation": "The interchangeable blade has the complete toothed working face. The catalogue leaf for the assembled adhesive comb leaves this specific component's exact convention unresolved."
+    },
+    "caption-source-66dd02bfb468542b588d6267": {
+      "action": "exclude",
+      "path": null,
+      "cue": "Support de spatule à colle Soft Grip",
+      "explanation": "The supplied carrier accepts separate spreading edges. The translation of the glue-tool support leaf is too broad to resolve whether its catalogue scope includes this carrier."
+    }
+  },
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T03:02:07.356987+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.917,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T03:02:08.496599+00:00"
+}

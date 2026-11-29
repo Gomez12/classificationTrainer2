@@ -1,0 +1,28 @@
+{
+  "id": "teacher-confidence-6h-20261129-144-verify-the-active-cli-structured-result-contract-for-every-catalog-path-in-four-locales",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_active_preview_catalog_contract.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-144-verify-the-active-cli-structured-result-contract-for-every-catalog-path-in-four-locales.json"
+  ],
+  "scope": "Validate each classified result with a fixed numeric contract fixture and separately check null review serialization and declared classification fields. This run tests output schema coverage without model forwards.",
+  "hypothesis": "Every current catalogue path can be represented in all four output languages through the selected CLI serializer.",
+  "run_limit_seconds": 160,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-142-recheck-the-active-cpu-preview-through-manual-form-json-and-xml.json": "9900a28cd92c1c9f60ed9c26b14a876e0e37c590274f719020f029b0257e4d7b"
+  },
+  "implementations": {
+    "tools/hill_active_preview_catalog_contract.py": "b72703fccf52b6228661a10197c3d33b1a97eb4c87f206277b0708f2737ee2b6",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/confidence.py": "bac0e04843e0e37422273efb86b53453e2b9c226ebb30a169c62aec92857898d",
+    "deliverables/agenttrained/runtime/sold_subject.py": "1d528290bbebe516e101c8f5c2c9c4fd87b8cf835d38c9164d23e260f801d36d",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "profile_id": "ezbase-context-912-confidence-cpu-v3-input3-role1"
+}

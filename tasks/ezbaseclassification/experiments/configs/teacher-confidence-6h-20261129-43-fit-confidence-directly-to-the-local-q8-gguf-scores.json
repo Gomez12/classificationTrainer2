@@ -1,0 +1,146 @@
+{
+  "id": "teacher-confidence-6h-20261129-43-fit-confidence-directly-to-the-local-q8-gguf-scores",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_q4_calibration.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-43-fit-confidence-directly-to-the-local-q8-gguf-scores.json"
+  ],
+  "scope": "Fit and compare predefined regularized profiles on the nine disjoint calibration units. Check all source article identities against the separately frozen confirmation families. No protected scores are used.",
+  "hypothesis": "Native eight-bit score margins and product evidence can outperform raw softmax and a group-balanced constant on unseen calibration groups and suppliers.",
+  "run_limit_seconds": 200,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration.json": "28b8dc01f1d9412446bf54406cbf727144bcbb61c9dee0e072b88ac634f0d3e9",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input2.json": "828cdd8117b4d618dd34034a4ffa811acf45c7d68905723a3d0c857f054cd173",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-35-measure-q8-on-the-complete-shared-caption-calibration-unit.json": "7be866ec0f41a74eb950c9edcd9a78102eda0f2f7669d58c5ff4c477edc33064",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-35-measure-q8-on-the-complete-shared-caption-calibration-unit-family-context-1.jsonl.gz": "d93bcca80c21e62fafc3597bd2e609332602e227d1857a22377ec2b6fcf5087a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-36-measure-q8-across-both-real-supplier-calibration-units.json": "ac478235b0e9c14cc81717cd34146c7771dc2320fb12e0aa3034996cbd9adcd6",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-36-measure-q8-across-both-real-supplier-calibration-units-native-foundation-1.jsonl.gz": "4e3b01a5b6413b7e136728ef2c30a6b185a0a8cc140d5949efbce9ac607311df",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-2-inputs.jsonl.gz": "5c55dc36da7bf200af875545c0632e6776db0335193c3830324692d8f76076c8",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-36-measure-q8-across-both-real-supplier-calibration-units-native-foundation-2.jsonl.gz": "2011464a0a992338a24a107c976dd68ab512fccee0d306f07415cc5f3c73475e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-38-capture-q8-on-broad-synthetic-calibration-groups.json": "11d0c3e719a376a44c7e2ee19045d43f64c0f201707dc6a33653cda517c0187b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-1-inputs.jsonl.gz": "8b7d96a2d32348cf4ca324e366ae3ec7c01cec0fd8bc2a8c05b13a6e7813b2bd",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-38-capture-q8-on-broad-synthetic-calibration-groups-foundation-synthetic-1.jsonl.gz": "0be5548cd56e94cd39efbed34dd0f8785d9e19797e24329b57be8c26f8e6deca",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-2-inputs.jsonl.gz": "e3718d40fcceb40ffd1fca0a99481e88a283be73b3cbbe3bdb448fe2eac5a5cc",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-38-capture-q8-on-broad-synthetic-calibration-groups-foundation-synthetic-2.jsonl.gz": "85b28009bd10668f0154683ebdd9a78ee3ce6babf828644a682dd510dd5de53e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-40-measure-q8-on-typed-and-description-form-calibration.json": "a37880caffa19a3d1d879c33f7c1d31b40db21e6ec1c806811f43cdb634c8ee1",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-1-inputs.jsonl.gz": "2a041f489f9bf211aec80fbd9e498af24502b9ab9697ff5e34ba47cb02efd432",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-40-measure-q8-on-typed-and-description-form-calibration-form-foundation-1.jsonl.gz": "4f456bb5da2b7d26c9e0635a92406be7060affca558b76e5d49a004e2e64de2f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-2-inputs.jsonl.gz": "9e2e3311c0759389e23b2acdf4d0c7bc08007c8deaa82f007a3640ed2656e90e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-40-measure-q8-on-typed-and-description-form-calibration-form-foundation-2.jsonl.gz": "a59234e2f62f3b27bbdd3c7938c120b14ceeee2e2f039ced10ddf309b7cd1d6c",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-42-measure-the-final-q8-calibration-units-on-pasted-supplier-text.json": "38ce5b9c3fa833e9e4cb6b7c306e30bd895c99941b9b07c18dbd1e11408c8243",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-1-inputs.jsonl.gz": "38a020f7bb928fd993b84459379164051f80c840117b180185301c0d3fcc3326",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-42-measure-the-final-q8-calibration-units-on-pasted-supplier-text-pasted-foundation-1.jsonl.gz": "7b86e166e01a2f6b0dfd5cb0e92657e3cd55468396111963495cf5ae1be9c17f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-2-inputs.jsonl.gz": "8ce3bd37cdae06fbd6cbfb82e773cd42253d7c84eaba96d3fdfc7b88a77f5658",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-42-measure-the-final-q8-calibration-units-on-pasted-supplier-text-pasted-foundation-2.jsonl.gz": "3228e08caa1071973e6db907423d8f111889a52250278ea8b55bbf173205c939",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb"
+  },
+  "implementations": {
+    "tools/hill_confidence_q4_calibration.py": "cd4be9e312db3557445ba436313edad621e70bd28c3ddc90195fb8c374f1d709",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_confidence_confirm.py": "f8b6dbbbc406fbb1711b3e2004d407fa8f3387e699d7492fc18324f5f321cc44",
+    "tools/hill_confidence_family_calibration.py": "c0bf5ed974e8b491d9fdcd2f5cc912c6ce56a7bc1bd995e8ce3cda07ff5107c2",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_inline.py": "9cec56ecade2b70614b979eb4b04262a44561d92213f3cd082295e206ffd9e1e",
+    "deliverables/agenttrained/runtime/confidence_pasted_supplier.py": "75439a373c850460836d3dc5cd21488ab3023fd5ad082736c7dc713f67af25f9"
+  },
+  "operation": "fit",
+  "measurements": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-35-measure-q8-on-the-complete-shared-caption-calibration-unit.json",
+      "sha256": "7be866ec0f41a74eb950c9edcd9a78102eda0f2f7669d58c5ff4c477edc33064"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-36-measure-q8-across-both-real-supplier-calibration-units.json",
+      "sha256": "ac478235b0e9c14cc81717cd34146c7771dc2320fb12e0aa3034996cbd9adcd6"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-38-capture-q8-on-broad-synthetic-calibration-groups.json",
+      "sha256": "11d0c3e719a376a44c7e2ee19045d43f64c0f201707dc6a33653cda517c0187b"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-40-measure-q8-on-typed-and-description-form-calibration.json",
+      "sha256": "a37880caffa19a3d1d879c33f7c1d31b40db21e6ec1c806811f43cdb634c8ee1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-42-measure-the-final-q8-calibration-units-on-pasted-supplier-text.json",
+      "sha256": "38ce5b9c3fa833e9e4cb6b7c306e30bd895c99941b9b07c18dbd1e11408c8243"
+    }
+  ],
+  "reserved_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz",
+      "records": 42,
+      "sha256": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+      "payload_sha256": "bae4e60f3d5d3bf99e55f5938c611036226f730ae3531e48938f710bc9d14580"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz",
+      "records": 56,
+      "sha256": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+      "payload_sha256": "0bf4efc183645df6dc7d91aca95728ef4ede5c70d56ddd59044e1dc2099ba6ae"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz",
+      "records": 98,
+      "sha256": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+      "payload_sha256": "84ccb101f1c3291a38e13ef072edfe1bad4a616ed9f88c2ee7cfe06056c54ed4"
+    }
+  ],
+  "candidate_profiles": {
+    "choice_margin_only": {
+      "method": "choice_log_odds",
+      "penalty": 0.03
+    },
+    "margin_and_evidence": {
+      "method": "choice_and_evidence",
+      "penalty": 0.03
+    },
+    "role_and_inline_stronger": {
+      "method": "choice_inline_and_support",
+      "penalty": 0.08
+    },
+    "role_and_inline": {
+      "method": "choice_inline_and_support",
+      "penalty": 0.025
+    },
+    "context_and_inline": {
+      "method": "choice_context_and_inline",
+      "penalty": 0.025
+    },
+    "context_and_inline_balanced": {
+      "method": "choice_context_and_inline",
+      "penalty": 0.035,
+      "native_share": 0.35,
+      "scale_floor": 0.15,
+      "standardized_limit": 4.0
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "teacher-confidence-6h-20261129-32-test-the-protected-q4-weights-on-the-same-diagnostic-cases",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_q4_measure.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-32-test-the-protected-q4-weights-on-the-same-diagnostic-cases.json"
+  ],
+  "scope": "Use the same packaged runtime, pinned tokenizer, prompt and rank policy with the existing protected Q4 weights. Reuse the exact 24 diagnostic products.",
+  "hypothesis": "Keeping selected projections at higher precision may retain more exact decisions than the packaged Q4 artifact.",
+  "run_limit_seconds": 875,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel.json": "83cec3ce4c277ee9af3eb01b97a26c08f0795c6efe7101f665a8ce7ead7ca887",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-Q4_K_M-protected.gguf": "d1caa0d917fb7cd30e3e4e509adaaf4791424e8d7d33fc4089fa953c466e52e6",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/cpu-mac-build/bin/libllama.dylib": "64831bf9a93fa738d908fbabd3ee4f35e56c3fd25fc2142a7c8e7b5a6fd894fe",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/classify.py": "d8dc45791ff8f9a0e2dca2524d9d79baa85ee1ea4a43afc44c2934a45b14a849",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/q4_scorer.py": "822d67d3d26bb8b3f02ea784e58529f6f8bdf65a107862a811c21eebb47b09e5",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/reference_algorithms.py": "e0ed7ce2302e217d459c072fe6bc15b7730ff92c186e0ae3e0ee9bc00ddf5f34",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/reference.json": "4e276bb435cf3ce596ab853ee4392c3366be93da703dee131c66d805b768724c",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/prompt.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/catalog.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/engine/manifest.json": "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-matched-source.json": "7b49c57d09becb3a8b2bf74bbe6c9e94e9e58d7610873e254f43097288be0840",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-inputs.jsonl.gz": "60f426227fcf6bb6f5380dad3a6290b3ad9a1fd4b65e362ce47c4f54f08fdc94",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-float32.jsonl.gz": "b81125cc56da71cb37cdd90794ce5ec2595501fa99f386f60f0559caf753641d",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-q4.jsonl.gz": "e2c37c6dc8de012311114004f27ac366bb4b173f47da8608e70bb1e5266f2d46",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-matched-source.json": "ff316660966abd0fd874908a5982a5af4130d52b76e0527bf8799e07ab054408",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-inputs.jsonl.gz": "2c3dd0f4d86a8dbd3048471dcef82a42ba5d0357da0d8d5618bb8b024945d159",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-float32.jsonl.gz": "f9f8be8f47a09a748b7710bf6bdcd3ac5637b58af2d436544ae3a54ac7cdc80f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-q4.jsonl.gz": "ecf50481284da07f66df4e2182ec760796dc5e183a710fbaf283036610f3429b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-matched-source.json": "4cba7cac34b739738cbc25f3275a4ff8bcff54feb213918cae7b205cfbc574a5",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-inputs.jsonl.gz": "a1076f2cf84f33ae994bd533d0d68ee25ab762a24a8f20781ef7c8f28bf92729",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-float32.jsonl.gz": "fe74581f54876c4bbf71d67b6403fcf944bd3433093f30c39a3952fc310a9447",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-q4.jsonl.gz": "5bd43865fd17341392472017ee73d03482e4a4abc5c6c0457b779f6acefe1f30"
+  },
+  "implementations": {
+    "tools/hill_confidence_q4_measure.py": "551fd5b5859c6a449c9717b1b461f6bb188d645db11aa2bd02d1fbca6100a6b8",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_archive.py": "b69b562e7297a70ff6e46846e627ec066db119475368c84e7ed62b034aa4c146",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8"
+  },
+  "app": ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app",
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "backend": "llama.cpp-b12758-cpu",
+  "recipe": {
+    "rank_margins": {
+      "first": 0.75,
+      "later": 3.5
+    },
+    "catalog_option_aliases_for_unknown_language": [
+      "nl-NL"
+    ],
+    "gguf_sha256": "2cf13bef0d06ec1599c9bff7a037ed2f77570a399a427bce4dee0ee21446f705"
+  },
+  "float32": {
+    "model_revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "adapter_files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "cohorts": {
+    "native-challenging": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-matched-source.json",
+    "caption-context": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-matched-source.json",
+    "native-calibration": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-matched-source.json"
+  },
+  "alternate_gguf": {
+    "path": ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-Q4_K_M-protected.gguf",
+    "sha256": "d1caa0d917fb7cd30e3e4e509adaaf4791424e8d7d33fc4089fa953c466e52e6",
+    "precision": "Q4_K_M-protected"
+  },
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T01:28:35.475532+00:00",
+  "status": "completed",
+  "elapsed_seconds": 149.822,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T01:31:05.353770+00:00"
+}

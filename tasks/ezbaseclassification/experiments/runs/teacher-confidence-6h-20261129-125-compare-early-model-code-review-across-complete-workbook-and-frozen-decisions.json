@@ -1,0 +1,70 @@
+{
+  "id": "teacher-confidence-6h-20261129-125-compare-early-model-code-review-across-complete-workbook-and-frozen-decisions",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_change_workbook_review.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-125-compare-early-model-code-review-across-complete-workbook-and-frozen-decisions.json"
+  ],
+  "scope": "Pair all 36,837 physical source rows under the current and candidate reader; then run the proposed review path on the affected original workbook rows from both frozen score cohorts. Leave descriptive model values unchanged.",
+  "hypothesis": "Ignoring metadata-only compact identifiers in this precisely registered workbook layout can refer known bad choices without a model call or changes to other rows.",
+  "run_limit_seconds": 150,
+  "inputs": {
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-122-retry-audit-compact-model-identifiers-and-sample-strict-manufacturer-confirmation.json": "adc36f026dd8ae799b36d9d86cc7f5e0c1e25d8b060b1a17d23185543501e567",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input2-role1.json": "994eaeb383de6e490428a06b01ff6602ccfc01bcbeb174c54b1b0a7771439973",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-120-measure-assortment-change-and-full-description-views-through-cli.json": "53eaef0cf8665e96d8270badb1ef1c139e04714d9fae10c0c54f24a18a4f51f7",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-119-freeze-assortment-workbook-catalog-constraints-before-inference.jsonl.gz": "180d31a97b6ac84c15fdaae0af769683c7b2063a74c00faa87eb1df3e0dd147b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-120-measure-assortment-change-and-full-description-views-through-cli.jsonl.gz": "d1517fd2d88d6b5e5a049fe614837a381201d8462a3d3f607878b4ad481aad1e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-124-score-independent-compact-code-workbook-views-with-the-live-cli.json": "6a5d665632143a332dca836c72fb0e57657346bc28f5d818ee36db278130cf80",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/compact-workbook-confirmation-scoring-slice.jsonl.gz": "809396fc6611b7fe789d9122094e5855ce5df8aef47ba3a01e5218b01af17202",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-124-score-independent-compact-code-workbook-views-with-the-live-cli.jsonl.gz": "1ea28ed789443ff9887b14ec090b79cb49ff394f5ac327ec3ec42f6a35b17d24",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "implementations": {
+    "tools/hill_change_workbook_review.py": "def9fba2c91b78dc875ca4ab9e0f8564edb99464dae6ebbe63a536ede040d675",
+    "tools/hill_supplier_change_workbook.py": "7ee3da07a1a08162a0d8571222b2ae88f45bfe7158fc1fb708cbade88016e1d1",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_datanorm_score_compare.py": "102007724fb2410b5758fc435513a8e5159fc325bd55d1edd9ab742ef774edd2",
+    "tools/hill_confidence_preview_smoke.py": "683a25137eb1fd5c2253eae8e4759f47af2b87cc280d00c3063ad76474c2a19a",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/change_workbook.py": "64bea39107730bff3e8ff9f278fa082c3d706d5ac2b8f42c3adfe666279714f2",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "932676cf23e12f7b0835f699628e1564b999fa77caccd920e1ae871a8c5917a3",
+    "deliverables/agenttrained/runtime/preview_input.py": "dfec833bcba62695b86f0ded0ffc8572b737d8b64d867c753ab29f6588334c93"
+  },
+  "workbook": "tasks/ezbaseclassification/input/DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx",
+  "scores": {
+    "development": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-120-measure-assortment-change-and-full-description-views-through-cli.json",
+    "confirmation": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-124-score-independent-compact-code-workbook-views-with-the-live-cli.json"
+  },
+  "profile_id": "ezbase-context-912-confidence-cpu-v3-input2-role1",
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T05:18:27.700266+00:00",
+  "status": "completed",
+  "elapsed_seconds": 21.169,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T05:18:49.065934+00:00"
+}

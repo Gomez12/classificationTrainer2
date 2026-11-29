@@ -1,0 +1,52 @@
+{
+  "id": "teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_q4_precision_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel.json"
+  ],
+  "scope": "Prepare eight already captured cases in each of three scopes for a diagnostic comparison only. Freeze the same product, prompt and choice evidence for the F16 study.",
+  "hypothesis": "A matched mixture of Q4 parity, lost exact decisions and review changes can distinguish a precision shift from common GGUF runtime behavior.",
+  "run_limit_seconds": 175,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-17-pilot-the-existing-q4-preview-on-the-new-real-supplier-panel.json": "7d89a000fa8544c95067775355f0a9a4b3ea792101055016d2ea23a28fc9616c",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-17-pilot-the-existing-q4-preview-on-the-new-real-supplier-panel-native-role-development.jsonl.gz": "a2cb66557058063e886feb282c5bb4207594d3d20ad0decbbf665e651d63d7ed",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-06-score-newly-reviewed-supplier-roles-with-the-current-preview.json": "f27ae9b2a0357bcdf8f87ff3d8329ad1669823ed057d096eb468a2d2cdc88a72",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-06-score-newly-reviewed-supplier-roles-with-the-current-preview.jsonl.gz": "56bd32e2ce3e0571db47dceb1a9e21630b2841543d26eb376e030b8f443963db",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-22-capture-q4-scores-for-the-shared-caption-calibration-unit.json": "47144bbc442d6eb06ebbb09a28528fcbffaee73af58b474097fd7cb5749adde5",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-22-capture-q4-scores-for-the-shared-caption-calibration-unit-family-context-1.jsonl.gz": "8f8ca750f17bdbfc730237ff5c5dae892f899202cd4515b18915a4fc24dd5132",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-matched-source.json": "276bb20f7a89dc2d3b4ed8a7bbff98b60e9a453c2f1babf31f7c49f095c94504",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-float32.jsonl.gz": "cdfb87a388385d91835eaf2deb74be6f954782522d252bf893dec738e93cf6ce",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-23-capture-q4-scores-on-the-first-native-calibration-work-unit.json": "01e79326f0bfcddd370082513838e0a65e317c341900d1486a35c7cfdd70ceb1",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-23-capture-q4-scores-on-the-first-native-calibration-work-unit-native-foundation-1.jsonl.gz": "32b637356b6ba2a0eb11fc17f94b861165142759175558562ed481b45dbe1d17",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-matched-source.json": "284e9571493171c62b95cfa70a2f3f2ce3ef742e4b156e5e821cc497e38cc98c",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-float32.jsonl.gz": "13533cbaf375edeb2a601e2a6b80f1db481dfdda24fb7f59b0592b12aff70742"
+  },
+  "implementations": {
+    "tools/hill_q4_precision_panel.py": "263711d18400c7fb29d9657d2fb4a82053e6e198b900d364c5f2b111fe408964",
+    "tools/hill_confidence_q4_shards.py": "aac62e1230644f60178540e8094184e0fc2a5709e345cca9e3e0e53e80d3e5ac",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea"
+  },
+  "q4_receipts": {
+    "native-challenging": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-17-pilot-the-existing-q4-preview-on-the-new-real-supplier-panel.json",
+    "caption-context": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-22-capture-q4-scores-for-the-shared-caption-calibration-unit.json",
+    "native-calibration": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-23-capture-q4-scores-on-the-first-native-calibration-work-unit.json"
+  },
+  "seed": 6112929,
+  "per_scope": 8
+}

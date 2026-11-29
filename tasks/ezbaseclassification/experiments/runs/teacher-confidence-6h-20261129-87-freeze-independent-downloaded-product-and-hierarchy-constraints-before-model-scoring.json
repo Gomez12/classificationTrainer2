@@ -1,0 +1,464 @@
+{
+  "id": "teacher-confidence-6h-20261129-87-freeze-independent-downloaded-product-and-hierarchy-constraints-before-model-scoring",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_subject_constraints.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-87-freeze-independent-downloaded-product-and-hierarchy-constraints-before-model-scoring.json"
+  ],
+  "scope": "Register the physically verified downloaded articles. Cases without a verified exact leaf forbid only the incompatible proposed path. All inputs are confirmation-only for both model and confidence fitting.",
+  "hypothesis": "Original downloaded evidence can define known exact products and independently contradicted candidate hierarchies before any preview score is seen.",
+  "run_limit_seconds": 155,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/experiments/configs/teacher-confidence-6h-20261129-86-sample-independent-downloads-in-protected-catalog-families-for-confirmation.json": "837a467006e7228936578f19bff735b002394755e6729a1312c622c79afaed27",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-86-sample-independent-downloads-in-protected-catalog-families-for-confirmation.json": "d12c094c6adfb9894e3b8e468a195b042054dd70541edb332fd934a5cfae1dab",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-85-sample-independent-product-families-from-complete-downloaded-manufacturer-files.json": "3cdc1ac41f2736682c6fb64d5e350d5136dbc1b21a9402471566db68051399f1",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-86-sample-independent-downloads-in-protected-catalog-families-for-confirmation.jsonl.gz": "ac16f627150cac37e6e98e5d8a8c538a719328a9986de4e51c51485f54b55d72",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-85-sample-independent-product-families-from-complete-downloaded-manufacturer-files.jsonl.gz": "6c467825bc4f372724e7789894cca8fdc31d97a8c656ba6bb66009c9e3ccd05c",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-1-inputs.jsonl.gz": "8b7d96a2d32348cf4ca324e366ae3ec7c01cec0fd8bc2a8c05b13a6e7813b2bd",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-2-inputs.jsonl.gz": "e3718d40fcceb40ffd1fca0a99481e88a283be73b3cbbe3bdb448fe2eac5a5cc",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-2-inputs.jsonl.gz": "5c55dc36da7bf200af875545c0632e6776db0335193c3830324692d8f76076c8",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-1-inputs.jsonl.gz": "2a041f489f9bf211aec80fbd9e498af24502b9ab9697ff5e34ba47cb02efd432",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-2-inputs.jsonl.gz": "9e2e3311c0759389e23b2acdf4d0c7bc08007c8deaa82f007a3640ed2656e90e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-1-inputs.jsonl.gz": "38a020f7bb928fd993b84459379164051f80c840117b180185301c0d3fcc3326",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-2-inputs.jsonl.gz": "8ce3bd37cdae06fbd6cbfb82e773cd42253d7c84eaba96d3fdfc7b88a77f5658",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-1-inputs.jsonl.gz": "f4a987dbf51916d68206bc80e6c05a11a7e6a2e76d984f7bc75f4c776cb9a56d",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-2-inputs.jsonl.gz": "ad15d75faa46ec800b1361798f406be7f4651ffbd74306722d56608494d48675",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-1-inputs.jsonl.gz": "f0154f0d084705110e1db461be7269f7f025d34143409e472656ba0dc1529780",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-2-inputs.jsonl.gz": "7510bc8b96742fb95ddcb28f170ec5b8712985de32135cb8ec95cdd8d26512f2",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-paste-regression-1-inputs.jsonl.gz": "040a9db4d34ad9e0c80eb370656a67be790dbc9069272ee7f6eab33db0f42732",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-04-prepare-the-balanced-supplier-role-sample.jsonl.gz": "d4de0da5d78b27f56f0270cba5ce78d9fcb86336db9f1c8b636aa0461920eee4",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-39-sample-new-supplier-articles-in-distinct-catalog-families.jsonl.gz": "57d6228d9638c41370b7e920ba1d59d75cde86800fdc62cca7be5e927555fe92",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-53-sample-new-referenced-host-and-sign-subjects-from-real-supplier-files.jsonl.gz": "6788ed7f687286926d7fe47a5cfa3d4c7417de4750ed89a8d94712b7859ca310",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-55-freeze-52-new-real-articles-for-the-sold-role-validation.jsonl.gz": "3aabbc1989bdaa244755b2856dc6a46cbe223c5220252ae4b9d319ef24f3cf02",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-57-reconcile-source-role-labels-against-full-catalog-hierarchies-reviewed-inputs.jsonl.gz": "f41a6cfc3dcd3104c3a21e36f079caef785ee28266cf6d9a03cc8978d58ed4c2",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-67-sample-unseen-source-groups-for-an-independent-role-constraint-test.jsonl.gz": "959f0199363428047df82cc5e89ca3c590bb1e64b1a16b3fb3b2afebb50f2192",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-70-freeze-independent-original-supplier-role-constraints.jsonl.gz": "92395c957bb9d5deb80b6fc48971cc9452e626f4d449a5c10425d28f1a871d8a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-75-freeze-live-shortlists-for-the-four-locales-and-role-boundary-fixtures.jsonl.gz": "f01b68d6408d73e41e83b95490af7d9bcbb57a14fdf86898ad932278101cd051",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-78-verify-first-specification-sentence-scope-in-new-protected-catalog-families.jsonl.gz": "838b7fdfdfc314048c308f08850aafbd337160c4c47afd11efabba35232215cb"
+  },
+  "implementations": {
+    "tools/hill_confidence_subject_constraints.py": "f09dffdca7fd5753a770db7ed573d9295f88783e217a51e365067487cd033401",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_confidence_family_calibration.py": "c0bf5ed974e8b491d9fdcd2f5cc912c6ce56a7bc1bd995e8ce3cda07ff5107c2",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_confidence_sold_subject_features.py": "d6a3287883fb8e7b19ccf7bb8c82570eac001d1f6b5fac720b8d612cb197a504",
+    "tools/hill_confidence_sold_subject_guard.py": "d4a8d1a7d086336be180023229e1ee8607f86ac2225a0c501d40496576a47eaa",
+    "tools/hill_confidence_supplier_sample.py": "e10cc555cef904ad0c0a639a0eb351057d372d60c7c31e17614240896b185823",
+    "tools/training_evidence_identity.py": "9e65fcd93628e01bf97775777ad90ebb74460921b92f1f9ec6b1fca65232fa20",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/catalog_evidence.py": "007c2cde9b854f1695d44ab539fc7ed8377d4b50b82a838f4725582aac617b75",
+    "deliverables/agenttrained/runtime/sold_subject.py": "1d528290bbebe516e101c8f5c2c9c4fd87b8cf835d38c9164d23e260f801d36d"
+  },
+  "operation": "freeze",
+  "proposals": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-86-sample-independent-downloads-in-protected-catalog-families-for-confirmation.jsonl.gz",
+      "records": 33,
+      "sha256": "ac16f627150cac37e6e98e5d8a8c538a719328a9986de4e51c51485f54b55d72",
+      "payload_sha256": "676925696f4b4acbd1917f9b65913b1b004feae30df0894cdf4a10ae4fd509ba"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-85-sample-independent-product-families-from-complete-downloaded-manufacturer-files.jsonl.gz",
+      "records": 4,
+      "sha256": "6c467825bc4f372724e7789894cca8fdc31d97a8c656ba6bb66009c9e3ccd05c",
+      "payload_sha256": "da8fe165a4aada307618547b5b2c674944a5451a180949f662bbf98298bca11f"
+    }
+  ],
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-1-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "8b7d96a2d32348cf4ca324e366ae3ec7c01cec0fd8bc2a8c05b13a6e7813b2bd",
+      "payload_sha256": "dfd9b7f436e94c9c83dcf445bf12f2213bd20ab7087c259e9264863803decef1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-foundation-synthetic-2-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "e3718d40fcceb40ffd1fca0a99481e88a283be73b3cbbe3bdb448fe2eac5a5cc",
+      "payload_sha256": "a61700cc0b374665a91a939121bbb7635922a452717730bc123a7df3676c53c6"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-1-inputs.jsonl.gz",
+      "records": 46,
+      "sha256": "4e6a9789173aecb3bfb9bea2801dc44bfe43fa141fbdd6b1409dda7d18562589",
+      "payload_sha256": "75a785387412505597c50629e9ef7f571df8fe14e6360496c9c2aff22b9906c0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-foundation-2-inputs.jsonl.gz",
+      "records": 45,
+      "sha256": "5c55dc36da7bf200af875545c0632e6776db0335193c3830324692d8f76076c8",
+      "payload_sha256": "f470e78eda8fc4eaa75e1229f4ae3595e2f4e8fc9dcde3291476fddd4dfd36fc"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-1-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "2a041f489f9bf211aec80fbd9e498af24502b9ab9697ff5e34ba47cb02efd432",
+      "payload_sha256": "320b3fde82379fcb1a8f481dc31046fb5644b88a7247e445d28170c9e8133333"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-form-foundation-2-inputs.jsonl.gz",
+      "records": 80,
+      "sha256": "9e2e3311c0759389e23b2acdf4d0c7bc08007c8deaa82f007a3640ed2656e90e",
+      "payload_sha256": "973fb8207b21a2443455414098729febff4c7f692328f7284267e3ba40aa8110"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-1-inputs.jsonl.gz",
+      "records": 48,
+      "sha256": "38a020f7bb928fd993b84459379164051f80c840117b180185301c0d3fcc3326",
+      "payload_sha256": "504448ef834606c5dc03c193d375fe8a28cef58abfddf834871409f20febfa29"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-pasted-foundation-2-inputs.jsonl.gz",
+      "records": 48,
+      "sha256": "8ce3bd37cdae06fbd6cbfb82e773cd42253d7c84eaba96d3fdfc7b88a77f5658",
+      "payload_sha256": "985d0111f5521885d892f38ee2356c4fd8bc2bc8003a8d8644de232540da1f39"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-context-1-inputs.jsonl.gz",
+      "records": 75,
+      "sha256": "8054ad2385a7171ad43463c32d5b58ce5134b3714bbacb5a23e00723e5793d2e",
+      "payload_sha256": "2f29a639cd10fedcbd088747013eb2a127d684c96928a322ba4dcba9b584a936"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-confirmation-1-inputs.jsonl.gz",
+      "records": 42,
+      "sha256": "576d52b654f51c20d2c9ad4ccdd4d2d7a7c869a9e1878cd6172433f6004a3848",
+      "payload_sha256": "bae4e60f3d5d3bf99e55f5938c611036226f730ae3531e48938f710bc9d14580"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-family-confirmation-1-inputs.jsonl.gz",
+      "records": 56,
+      "sha256": "9b52cd6263fee0d57e32fd34658b025d4868622c6da08fc78e903ea380dc4940",
+      "payload_sha256": "0bf4efc183645df6dc7d91aca95728ef4ede5c70d56ddd59044e1dc2099ba6ae"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-1-inputs.jsonl.gz",
+      "records": 64,
+      "sha256": "f4a987dbf51916d68206bc80e6c05a11a7e6a2e76d984f7bc75f4c776cb9a56d",
+      "payload_sha256": "a04d9ce4b07cc7d1728059898b87bc6b9236d9c8a32ed39f227b237107555866"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-broad-regression-2-inputs.jsonl.gz",
+      "records": 64,
+      "sha256": "ad15d75faa46ec800b1361798f406be7f4651ffbd74306722d56608494d48675",
+      "payload_sha256": "17720d7246fce3d8dd9ed694188040e57790aba04dd16b2110f6fd7ca716ad8a"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-1-inputs.jsonl.gz",
+      "records": 55,
+      "sha256": "f0154f0d084705110e1db461be7269f7f025d34143409e472656ba0dc1529780",
+      "payload_sha256": "1c1fdff9624ab665010728b23533f6f293e6c73511ee8b080d0690ba6758e7b4"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-native-regression-2-inputs.jsonl.gz",
+      "records": 54,
+      "sha256": "7510bc8b96742fb95ddcb28f170ec5b8712985de32135cb8ec95cdd8d26512f2",
+      "payload_sha256": "da31dc5ab7e9fe0a918d51866d950e337df948b3b9446cc9aff9645eebcb108d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-21-freeze-bounded-q4-work-units-for-separate-backend-calibration-paste-regression-1-inputs.jsonl.gz",
+      "records": 47,
+      "sha256": "040a9db4d34ad9e0c80eb370656a67be790dbc9069272ee7f6eab33db0f42732",
+      "payload_sha256": "18ea3c24f2241a299cdaa19bae761cf4ed90309e8338327debe7b57e206b69fb"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-04-prepare-the-balanced-supplier-role-sample.jsonl.gz",
+      "records": 120,
+      "sha256": "d4de0da5d78b27f56f0270cba5ce78d9fcb86336db9f1c8b636aa0461920eee4",
+      "payload_sha256": "bb189965c94c220e5d2b3356844b29504e22dc5ae77cdef1e283468a88622dbf"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz",
+      "records": 25,
+      "sha256": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+      "payload_sha256": "3d11ebc3718022260c37013971b00f5898625bb627b5d08b61fe3310b5ca206e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz",
+      "records": 42,
+      "sha256": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+      "payload_sha256": "cd7efe864e046f000a1630dafa5f9efe3598b7d73800f3909a21dd24119f5ad1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-39-sample-new-supplier-articles-in-distinct-catalog-families.jsonl.gz",
+      "records": 104,
+      "sha256": "57d6228d9638c41370b7e920ba1d59d75cde86800fdc62cca7be5e927555fe92",
+      "payload_sha256": "024e0ab86ab5c974bb2097c51cc2c077ac866b1ef18176e5cf9f9af9dcf817fe"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz",
+      "records": 98,
+      "sha256": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+      "payload_sha256": "84ccb101f1c3291a38e13ef072edfe1bad4a616ed9f88c2ee7cfe06056c54ed4"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-53-sample-new-referenced-host-and-sign-subjects-from-real-supplier-files.jsonl.gz",
+      "records": 100,
+      "sha256": "6788ed7f687286926d7fe47a5cfa3d4c7417de4750ed89a8d94712b7859ca310",
+      "payload_sha256": "b4fc6b840787c51ca93eefd9e7abec93a8b627c400e89b01c4300860321c061a"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-55-freeze-52-new-real-articles-for-the-sold-role-validation.jsonl.gz",
+      "records": 52,
+      "sha256": "3aabbc1989bdaa244755b2856dc6a46cbe223c5220252ae4b9d319ef24f3cf02",
+      "payload_sha256": "8f9be4137693aa8e3ee18ffd5cad88b6557a5d31d29ced777b349e9e1b61088d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-57-reconcile-source-role-labels-against-full-catalog-hierarchies-reviewed-inputs.jsonl.gz",
+      "records": 48,
+      "sha256": "f41a6cfc3dcd3104c3a21e36f079caef785ee28266cf6d9a03cc8978d58ed4c2",
+      "payload_sha256": "be360bca0a8f6f66c921e1d4912ff0484dff3f236672d3d3c72bc7b981fe0c89"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-67-sample-unseen-source-groups-for-an-independent-role-constraint-test.jsonl.gz",
+      "records": 78,
+      "sha256": "959f0199363428047df82cc5e89ca3c590bb1e64b1a16b3fb3b2afebb50f2192",
+      "payload_sha256": "5933d600cf2d0207269f8991f6e4c854e759faef12dfe5382c0673c96a23f3e2"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-70-freeze-independent-original-supplier-role-constraints.jsonl.gz",
+      "records": 50,
+      "sha256": "92395c957bb9d5deb80b6fc48971cc9452e626f4d449a5c10425d28f1a871d8a",
+      "payload_sha256": "cc72f02cc07d8d40f2887d6431c38c696438f400834ec87334a4a95a4c4eeb0e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-75-freeze-live-shortlists-for-the-four-locales-and-role-boundary-fixtures.jsonl.gz",
+      "records": 100,
+      "sha256": "f01b68d6408d73e41e83b95490af7d9bcbb57a14fdf86898ad932278101cd051",
+      "payload_sha256": "756b901e5c77d661fff555788e790f3ccb5a89bc6b9636357ad0cd3653b21224"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-78-verify-first-specification-sentence-scope-in-new-protected-catalog-families.jsonl.gz",
+      "records": 64,
+      "sha256": "838b7fdfdfc314048c308f08850aafbd337160c4c47afd11efabba35232215cb",
+      "payload_sha256": "454bd8b6539cff0cddb0b8d51adf6501c13af1c02b12b28811b7e780cfb50517"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "caption-source-bbf8e62ea8eca2bd90815a48",
+      "exact_sold_item": "20323/277353/277354/277356",
+      "forbidden_reference": null,
+      "cue": "USB 2.0 Kabel Hub, 4-Ports",
+      "rationale": "A four-port wired USB hub with output sockets and upstream USB connector is the complete peripheral."
+    },
+    {
+      "id": "caption-source-72e84ad4283e708bb2108773",
+      "exact_sold_item": "20876/21168/21182/21183",
+      "forbidden_reference": null,
+      "cue": "Flexibele koppeling met klemverbinding [KV]",
+      "rationale": "The sold drive component is a flexible clamping coupling with two specified shaft bores."
+    },
+    {
+      "id": "caption-source-29c6370a237bd94cdd8f5e3a",
+      "exact_sold_item": null,
+      "forbidden_reference": "17148/17976/55947/364228",
+      "cue": "Mounting bracket for radar sensors",
+      "rationale": "The bracket mounts a radar sensor. The hint's dryer accessory hierarchy conflicts with the installed host."
+    },
+    {
+      "id": "caption-source-43252a0e70e563a90dc42c4d",
+      "exact_sold_item": null,
+      "forbidden_reference": "18438/244960/244963/244962",
+      "cue": "Controle unit voor lasttoortsen",
+      "rationale": "The described control unit monitors welding torches. Its typed use is welding rather than a water treatment process."
+    },
+    {
+      "id": "caption-source-a8b64abf9416946e04b1d27d",
+      "exact_sold_item": null,
+      "forbidden_reference": "10838/12414/12468/12469",
+      "cue": "Corner mirror for safety light grids",
+      "rationale": "The mirror redirects a safety light grid and has a fixed installation size over one metre. It is outside a hand-operated measurement mirror classification."
+    },
+    {
+      "id": "caption-source-a72ee055e824d329407a18ee",
+      "exact_sold_item": null,
+      "forbidden_reference": "10838/14181/14464/14465",
+      "cue": "Unterputz Elektronik-Dose UP1 Fix",
+      "rationale": "The product is an in-wall mounted electrical box. The catalog hint is an electronics container under plier accessories."
+    },
+    {
+      "id": "caption-source-557470da3fa200de2fa72129",
+      "exact_sold_item": null,
+      "forbidden_reference": "20323/20857/20865/80942",
+      "cue": "Wirable plug set for mobile controllers",
+      "rationale": "The plug kit wires mobile controllers, which is a different physical application from the audio plug class."
+    },
+    {
+      "id": "caption-source-7926be311c0120fe8c728742",
+      "exact_sold_item": "20323/273604/273613/273634",
+      "forbidden_reference": null,
+      "cue": "Fehlerstrom-Schutzschalter RCCB",
+      "rationale": "The four-pole all-current Type B RCCB is explicitly a complete residual current breaker."
+    },
+    {
+      "id": "caption-source-9b380c096b2baeab38a17972",
+      "exact_sold_item": null,
+      "forbidden_reference": "18438/55955/55958/55960",
+      "cue": "Filter element for submersible pressure transmitters",
+      "rationale": "The replaceable filter attaches to immersed pressure measurement instruments. The compressed-air system family has a different application."
+    },
+    {
+      "id": "caption-source-8f86d062590ba8ab3a8c39d9",
+      "exact_sold_item": "20323/20669/64852/64863",
+      "forbidden_reference": null,
+      "cue": "Montageart: Einbaumontage, Montageort: Deckenmontage",
+      "rationale": "The supplied mains LED downlight is a complete recessed indoor ceiling unit with driver."
+    },
+    {
+      "id": "caption-source-01c911645e8e7e560b08501d",
+      "exact_sold_item": "2508/3293/3305/3307",
+      "forbidden_reference": null,
+      "cue": "berührungsloser Ausweis/Karte für Zugangskontroll-System",
+      "rationale": "The pack supplies three contactless transponder access cards."
+    },
+    {
+      "id": "caption-source-0f50eeb990876a6ce119bb35",
+      "exact_sold_item": null,
+      "forbidden_reference": "20323/80386/80387/80510",
+      "cue": "Vernetzung von Ladesystemen und zur Anbindung an Backendsysteme",
+      "rationale": "The unit is a gateway dedicated to a charging station network. The Home Automation branch suggests a different installed product scope."
+    },
+    {
+      "id": "caption-source-ea990aaca7934fa7ca271147",
+      "exact_sold_item": "20323/20340/20347/356350",
+      "forbidden_reference": "10838/12414/12505/14586",
+      "cue": "6-poliges Verbindungskabel zur elektrischen Verbindung",
+      "rationale": "The six-pole connector is supplied for linking door intercom stations. It is an intercom accessory and is outside the measurement-lead family."
+    },
+    {
+      "id": "caption-source-158ef31397daae5351cc47aa",
+      "exact_sold_item": "20323/20869/20872/20873",
+      "forbidden_reference": null,
+      "cue": "Gong, elektromechan. Zweiklang",
+      "rationale": "The complete dual-tone electromechanical chime meets the gong leaf."
+    },
+    {
+      "id": "caption-source-a28689c1b858be0ecede4fe4",
+      "exact_sold_item": null,
+      "forbidden_reference": "57171/72579/72725/72733",
+      "cue": "K2 Stütze Dome 6.10 Peak",
+      "rationale": "K2 supplies a mounted support in the named photovoltaic assembly. Dome is the product system name and does not describe architectural decoration."
+    },
+    {
+      "id": "caption-source-7dc9da4edd87087f767a02f8",
+      "exact_sold_item": null,
+      "forbidden_reference": "14938/15122/15273/266381",
+      "cue": "REMKO Umrüstsatz WKF180 auf WKF170",
+      "rationale": "The article is a compatibility conversion kit for the named WKF heat pump variants. It is not a set of cutting inserts."
+    },
+    {
+      "id": "caption-source-6f83763c16a925789084abbe",
+      "exact_sold_item": "20323/249662/249663/249664",
+      "forbidden_reference": null,
+      "cue": "USB Ladegerät, 20W 1x USB-C, 1x USB-A",
+      "rationale": "The complete twenty-watt two-port mains USB charger is an exact charging-device leaf."
+    },
+    {
+      "id": "caption-source-d6b19dc6767ff4d058440f46",
+      "exact_sold_item": null,
+      "forbidden_reference": "1/875/876/878",
+      "cue": "Halter-Set bestehend aus 2 x Schraube und 2 x Klammer",
+      "rationale": "The assembly kit supplies screws and clips for a named profile. An individual stainless ring staple is a different sale unit."
+    },
+    {
+      "id": "caption-source-fd1707950a58f796523b7d46",
+      "exact_sold_item": "20323/273513/274146/274147",
+      "forbidden_reference": null,
+      "cue": "potentialfreies Relais zur Aktivierung einer externen Vorrichtung",
+      "rationale": "The standalone electrical relay exposes independently adjustable activation timing and potential-free contacts."
+    },
+    {
+      "id": "caption-source-1dc847981ec78fd9e88a3c35",
+      "exact_sold_item": "20323/277078/277079/277087",
+      "forbidden_reference": null,
+      "cue": "Sicherheitstransformator, 8/12V AC",
+      "rationale": "The complete continuous-operation safety transformer has selectable low output voltage and PTC protection."
+    },
+    {
+      "id": "caption-source-baeb89233ba6835dd7137fb8",
+      "exact_sold_item": null,
+      "forbidden_reference": "1/568/648/652",
+      "cue": "Montieren der Geräte-Verbindungsdose",
+      "rationale": "The mounting tool fits a specific electrical connection box. The supplier's exact object is outside the construction-anchor setting tool family."
+    },
+    {
+      "id": "caption-source-6415ff063eac9fad191a033c",
+      "exact_sold_item": "20323/20484/20485/20486",
+      "forbidden_reference": null,
+      "cue": "Verteilerdose, mit 3 Kabeleinführungen M25 x 1,5",
+      "rationale": "Cable entries and an included terminal strip corroborate a complete electrical junction box."
+    },
+    {
+      "id": "caption-source-c5451940cbbc008069395fd0",
+      "exact_sold_item": null,
+      "forbidden_reference": "47598/47599/80797/80960",
+      "cue": "24V AC (0,13A), 92 dB(A)",
+      "rationale": "A continuously rated alternating-current signaling horn is not a vehicle horn for a DC vehicle circuit."
+    },
+    {
+      "id": "caption-source-86869380caef6a9f1e1969dd",
+      "exact_sold_item": "20323/272813/272917/272921",
+      "forbidden_reference": null,
+      "cue": "Würgenippel Kunststoff, Anschlussgewinde metrisch",
+      "rationale": "This plastic compression-style cable entry is independently supported by the named part, M16 thread and corresponding cable outside diameter."
+    },
+    {
+      "id": "caption-source-3427ff289eb7d492cae5d8ae",
+      "exact_sold_item": null,
+      "forbidden_reference": "20323/20857/80944/80945",
+      "cue": "PWM to analog module",
+      "rationale": "The industrial DC pulse-width-modulation interface is outside the analog audiovisual signal converter hierarchy."
+    },
+    {
+      "id": "caption-source-b554d47a6ceee806c31f2976",
+      "exact_sold_item": "2508/4125/4126/4127",
+      "forbidden_reference": null,
+      "cue": "Kartenlesermodul",
+      "rationale": "The sold access control card reader supports independent operation. Its surface fixtures and housing accompany that reader."
+    },
+    {
+      "id": "caption-source-67a5995427b1f6dad9f9dc32",
+      "exact_sold_item": "20323/273551/273555/273563",
+      "forbidden_reference": null,
+      "cue": "CEE-Aufbaugerätestecker, Deckel 32A 5p 400V 6h IP44 m.Phasenwender",
+      "rationale": "The five-pole IEC CEE phase reversing plug physically supplies the phase inversion mechanism as part of the complete connector."
+    }
+  ],
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T04:04:44.642523+00:00",
+  "status": "failed",
+  "elapsed_seconds": 0.326,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-29T04:04:45.015804+00:00"
+}

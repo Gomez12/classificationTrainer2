@@ -1,0 +1,48 @@
+{
+  "id": "teacher-confidence-6h-20261129-141-verify-matched-classification-and-confidence-shifts-after-removing-assortment",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_reduced_broad_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-141-verify-matched-classification-and-confidence-shifts-after-removing-assortment.json"
+  ],
+  "scope": "Compare the same 48 unique-caption product families with their original full hierarchy inputs. Measure offered correct paths, eligible exact decisions, reviews, and probability movement on identical issued paths.",
+  "hypothesis": "The matched cases distinguish shortlist misses from changes in ordinal choice and confidence after removing redundant category context.",
+  "run_limit_seconds": 90,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json": "c19e9b6f36b81df5aeeb116b7009100b0c02329c233ba967f34f9b0145fdbb1e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.jsonl.gz": "77f28036e86809c9e3c5dd12ada9835eafd5631f580028883e0d4c426fc61946",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-140-score-matched-sold-item-text-without-explicit-catalog-assortment.json": "3a5a47c81001917759bc9a87ade156c827fc1c339eed7fee5ae2387669f1c5f3",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-139-freeze-48-paired-protected-sold-captions-without-assortment-fields.jsonl.gz": "b70ae12bfc197558829a5e3c286cf22e0bb46446c6a17e9a4d44d6ee0a167af0",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-140-score-matched-sold-item-text-without-explicit-catalog-assortment.jsonl.gz": "1125a9959b7b4629b0fd7b6d9cc1c6920fd6b50a94acb0e62a784b9a3824f0f7",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967"
+  },
+  "implementations": {
+    "tools/hill_confidence_reduced_broad_panel.py": "347d2b6bfa6ef7df95ebbb06eb2c1357e2d10f5f64868fd028bc246b4b97ec57",
+    "tools/hill_sold_caption_coverage.py": "d72ff8e1287dcf0e3e6e2e3097a70b95fd717bb8bc7a66ddd7527f8264e4e35f",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "operation": "compare",
+  "original_scores": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json",
+  "reduced_scores": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-140-score-matched-sold-item-text-without-explicit-catalog-assortment.json",
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T05:56:57.260346+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.008,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T05:56:58.514003+00:00"
+}

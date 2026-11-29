@@ -27,7 +27,7 @@ def runtime_identity(*, device, reference, recipe, catalog_sha256, typed_locale)
         dependencies = {name: version(name) for name in PACKAGES}
     except PackageNotFoundError:
         return None
-    return {
+    identity = {
         "backend": SCORE_BACKEND,
         "architecture": machine(),
         "model_revision": reference["revision"],
@@ -40,6 +40,9 @@ def runtime_identity(*, device, reference, recipe, catalog_sha256, typed_locale)
         "typed_choice_locale": typed_locale,
         "dependencies": dependencies,
     }
+    if recipe.get("sold_subject_review") is True:
+        identity["sold_subject_review"] = True
+    return identity
 
 
 @dataclass(frozen=True)

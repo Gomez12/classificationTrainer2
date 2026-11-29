@@ -1,0 +1,119 @@
+{
+  "id": "teacher-confidence-6h-20261129-132-sample-exact-ifm-article-identities-in-original-german-and-english-bmecat",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_abbreviated_source_proposals.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-132-sample-exact-ifm-article-identities-in-original-german-and-english-bmecat.json"
+  ],
+  "scope": "Match exact original supplier product IDs across the German and English BMEcat 2005 edition. Cover distinct product title groups, sample cases with exact-caption hints and controls, and defer final ground truth until source review.",
+  "hypothesis": "Pure language changes may move the shortlist, chosen label and confidence despite byte-verified same-product identity exports.",
+  "run_limit_seconds": 195,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128/teacher-direct-catalog-9h-20261128-181-compare-all-ifm-de-and-en-article-ids-in-four-editions-and-formats.json": "31c5dd29b9673e1de7a02568c84bfe921370e77569e3eaa02485d0bb2a8671d0",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-100-freeze-real-same-supplier-identities-across-six-native-export-sources.jsonl.gz": "ef163720064b34ca6a7e29b8d02e3fe0f159d23258018f2a849eaca108e4266a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-88-register-the-reviewed-downloads-with-verified-source-spelling.jsonl.gz": "004837f9b58d3bf864bdd4a59885ee32e3d4acf2cdb57d3df385b75edb0f4f29",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-70-freeze-independent-original-supplier-role-constraints.jsonl.gz": "92395c957bb9d5deb80b6fc48971cc9452e626f4d449a5c10425d28f1a871d8a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-129-freeze-mounted-enclosure-exacts-and-compare-fixed-menu-policy.jsonl.gz": "906d1047982cfe4036fc530c942b17b0449286e6d6a3a88e02d2a8d2a46108c3",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967"
+  },
+  "implementations": {
+    "tools/hill_confidence_abbreviated_source_proposals.py": "bd93b7a60559117af57bdf17492759f2c1e5a87e62a59b34c12e56b44c7b2e6d",
+    "tools/hill_confidence_format_family_panel.py": "b3b510a4d7992898af8b23fdb7e8acbc131de06ea53202b5e4d85641d86208b9",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/golden_input_scope.py": "576a2063293711718ea93864bed3b19e11750b33277c217af2441ac24ed8a268",
+    "tools/hill_datanorm_text_join_trial.py": "ff86f3fde8f8c6432c1e8fdf5d080c98e8842ab88951beb6567d6abd99a127c2",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/preview_input.py": "701a29ca791128513ff0327151618e4e296e3a3d4174bc797e19644098486bad",
+    "deliverables/agenttrained/runtime/downloaded_supplier.py": "8f257eb6af3619b87dfd94e1415e6ca9f929bd79d21f6fedf45b8822df81e16f"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "sources": {
+    "bmecat": {
+      "path": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml",
+      "sha256": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742"
+    },
+    "bmecat-en": {
+      "path": "tasks/ezbaseclassification/input/DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml",
+      "sha256": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c"
+    }
+  },
+  "auxiliary_view": "bmecat-en",
+  "expected_locales": {
+    "bmecat": "de",
+    "bmecat-en": "en"
+  },
+  "manufacturer": "ifm electronic Germany",
+  "target": 34,
+  "unknown_title_limit": 12,
+  "seed": "20261129-ifm-identified-german-and-english-language",
+  "short_maximum": 1800,
+  "full_minimum": 8,
+  "max_length_ratio": 10,
+  "excluded_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz",
+      "records": 98,
+      "sha256": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb",
+      "payload_sha256": "84ccb101f1c3291a38e13ef072edfe1bad4a616ed9f88c2ee7cfe06056c54ed4"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-18-freeze-a-new-independent-genuine-supplier-confirmation-panel.jsonl.gz",
+      "records": 42,
+      "sha256": "22883be1d69d9978ccb4c16dcc2e35d77c04063da6184d453cb3fa86e369661b",
+      "payload_sha256": "cd7efe864e046f000a1630dafa5f9efe3598b7d73800f3909a21dd24119f5ad1"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-100-freeze-real-same-supplier-identities-across-six-native-export-sources.jsonl.gz",
+      "records": 84,
+      "sha256": "ef163720064b34ca6a7e29b8d02e3fe0f159d23258018f2a849eaca108e4266a",
+      "payload_sha256": "c46f7ef6776d9a67d990202521b3269649f3c1b9eaa9ae39ae64a1111932167b"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-88-register-the-reviewed-downloads-with-verified-source-spelling.jsonl.gz",
+      "records": 27,
+      "sha256": "004837f9b58d3bf864bdd4a59885ee32e3d4acf2cdb57d3df385b75edb0f4f29",
+      "payload_sha256": "8c9ad561d433cc1bac0f41033f9eb763a7de7741f8e398def87f1b513b7189f3"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-05-freeze-teacher-adjudicated-supplier-roles-before-scoring.jsonl.gz",
+      "records": 25,
+      "sha256": "5911b79b99c327d9bb5e668d002ab46447c55a4f82c6c953885f7b27abd2fbf6",
+      "payload_sha256": "3d11ebc3718022260c37013971b00f5898625bb627b5d08b61fe3310b5ca206e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-70-freeze-independent-original-supplier-role-constraints.jsonl.gz",
+      "records": 50,
+      "sha256": "92395c957bb9d5deb80b6fc48971cc9452e626f4d449a5c10425d28f1a871d8a",
+      "payload_sha256": "cc72f02cc07d8d40f2887d6431c38c696438f400834ec87334a4a95a4c4eeb0e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-129-freeze-mounted-enclosure-exacts-and-compare-fixed-menu-policy.jsonl.gz",
+      "records": 12,
+      "sha256": "906d1047982cfe4036fc530c942b17b0449286e6d6a3a88e02d2a8d2a46108c3",
+      "payload_sha256": "7dd0e6a42edf1dac8c78a8e9a88d9ee802ff6f757611a45e0cf4250e167017e1"
+    }
+  ],
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T05:33:16.904039+00:00",
+  "status": "completed",
+  "elapsed_seconds": 26.601,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T05:33:43.681612+00:00"
+}

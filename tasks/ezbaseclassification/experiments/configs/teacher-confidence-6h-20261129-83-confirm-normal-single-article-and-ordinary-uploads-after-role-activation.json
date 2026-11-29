@@ -1,0 +1,64 @@
+{
+  "id": "teacher-confidence-6h-20261129-83-confirm-normal-single-article-and-ordinary-uploads-after-role-activation",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_preview_smoke.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-83-confirm-normal-single-article-and-ordinary-uploads-after-role-activation.json"
+  ],
+  "scope": "Repeat the exact and ambiguous single-item input controls, with direct CLI schema and WebTest form, JSON upload, and sample XML checks. Verify the signed role profile is the one actually used.",
+  "hypothesis": "Activating the role guard should retain the numeric-confidence contract in the standard manual form and ordinary uploads.",
+  "run_limit_seconds": 285,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/experiments/configs/teacher-confidence-6h-20261129-28-retest-single-article-json-and-original-xml-with-the-live-reader.json": "0e8eab562aaf90b55e4781a01003f28fa47da164ef4164156ed5e761ff259a5a",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input2-role1.json": "994eaeb383de6e490428a06b01ff6602ccfc01bcbeb174c54b1b0a7771439973",
+    "tasks/ezbaseclassification/deliverables/WebTest/server.ts": "909fe7d4689021b56006262c76f09032230bb3101909ac00f2277a04bba76119",
+    "tasks/ezbaseclassification/deliverables/WebTest/example.xml": "c79091afbcfe523b93a3f730b7109806ebcb96371a69e24957af80b4902b344e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-81-verify-the-selected-cli-role-guard-with-identical-model-scores.json": "e7827f360e1f4b254645d8f5ff82ea06c1fff5d3cf7d5bcfeb37cca17c2813e7"
+  },
+  "implementations": {
+    "tools/hill_confidence_preview_smoke.py": "683a25137eb1fd5c2253eae8e4759f47af2b87cc280d00c3063ad76474c2a19a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/preview_input.py": "dfec833bcba62695b86f0ded0ffc8572b737d8b64d867c753ab29f6588334c93",
+    "deliverables/agenttrained/runtime/sold_subject.py": "1d528290bbebe516e101c8f5c2c9c4fd87b8cf835d38c9164d23e260f801d36d",
+    "deliverables/agenttrained/runtime/confidence.py": "bac0e04843e0e37422273efb86b53453e2b9c226ebb30a169c62aec92857898d"
+  },
+  "profile_id": "ezbase-context-912-confidence-cpu-v3-input2-role1",
+  "server": "tasks/ezbaseclassification/deliverables/WebTest/server.ts",
+  "example_xml": "tasks/ezbaseclassification/deliverables/WebTest/example.xml",
+  "exact": {
+    "input": {
+      "ProductId": "form-native-anchor-8453b7b07f27e1a09989d889",
+      "Description": "Persluchtleiding\nPersluchtleiding Ø 15mm, 25m\nKind: Perslucht\nBrand: Metabo\nSpecificationHeader: uitvoering: Flexibel (rollen)\nuitvoering: Flexibel (rollen)\nlengte: 25 m\nmateriaal: Kunststof\nbinnen-Ø: 12 mm\nbuiten-Ø: 15 mm"
+    },
+    "expected": "18438/55955/55956/55957"
+  },
+  "ambiguous": {
+    "input": {
+      "ProductId": "form-source-role-confirmation-1551",
+      "Description": "Sortiment auf Anfrage\nFräskopf Universal / Konkav-Fräskopf"
+    }
+  }
+}

@@ -20,12 +20,29 @@ from runtime.ingest import Product
 
 
 class ScoreRecordingClassifier(ReferenceClassifier):
+    score_cache = None
+    score_cache_hits = 0
+    new_model_forwards = 0
+
     def warm(self):
         super().warm()
         choose = self.model.choose
 
         def record(conversation, count):
-            scores, seconds = choose(conversation, count)
+            key = None
+            cached = None
+            if self.score_cache is not None:
+                key = reference_key(self.base_reference["revision"], self.recipe["checkpoint"]["files"],
+                                    conversation, self.case_menu, self.recipe["rank_margins"])
+                cached = self.score_cache.get(key)
+            if cached is not None:
+                scores, seconds = cached, 0.0
+                self.score_cache_hits += 1
+            else:
+                scores, seconds = choose(conversation, count)
+                self.new_model_forwards += 1
+                if key is not None:
+                    self.score_cache[key] = scores
             self.decision = (conversation, scores, seconds)
             return scores, seconds
 
@@ -33,6 +50,7 @@ class ScoreRecordingClassifier(ReferenceClassifier):
 
     def measure(self, row):
         self.decision = None
+        self.case_menu = row["menu"]
         product = Product(row.get("source", "<frozen article>"), row.get("location", row["id"]),
                           row.get("product_id", row["id"]), row.get("supplier_id"), row["evidence"],
                           row["language"], row.get("reason"))
@@ -85,6 +103,17 @@ def main():
             or recipe["rank_margins"] != config["rank_margins"]):
         raise ValueError("The loaded classifier differs from the registered reference")
     classifier = ScoreRecordingClassifier(meta, recipe, catalog, adapter, typed_locale, profile, "cpu")
+    if config.get("reuse_identical_scores"):
+        classifier.score_cache = {}
+        for path in config.get("reuse_score_receipts", ()):
+            archive = read_json(ROOT / path)
+            if archive["catalog"] != catalog.version:
+                raise ValueError("A cached score belongs to a different catalogue")
+            for record in rows(archive["accepted"]):
+                if key := record["reference_key"]:
+                    scores = classifier.score_cache.setdefault(key, record["scores"])
+                    if scores != record["scores"]:
+                        raise ValueError("Cached model scores disagree for one fingerprint")
     if classifier.base_reference != progress["model"]:
         raise ValueError("The preview loaded a different base model")
     cases = rows(config["panel"])
@@ -104,7 +133,8 @@ def main():
     report = {
         "catalog": catalog.version, "panel": config["panel"],
         "accepted": persist(output.with_suffix(".jsonl.gz"), measured),
-        "decision_metrics": summarize(measured), "new_model_forwards": sum(bool(row["scores"]) for row in measured),
+        "decision_metrics": summarize(measured), "new_model_forwards": classifier.new_model_forwards,
+        "score_cache_hits": classifier.score_cache_hits,
         "confidence_profile": profile.identifier if profile else None, "seconds": monotonic() - started,
     }
     write_json(output, report)

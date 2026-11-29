@@ -1,0 +1,48 @@
+{
+  "id": "teacher-confidence-6h-20261129-111-test-minimal-word-boundary-repair-on-the-verified-abb-layout",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_datanorm_token_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-111-test-minimal-word-boundary-repair-on-the-verified-abb-layout.json"
+  ],
+  "scope": "Verify lossless candidate normalization over every original ABB record and prepare the same 18 discriminating products. Keep natural title boundaries fixed and report any newly offered classes before scoring.",
+  "hypothesis": "Completing only the interrupted token can restore source vocabulary without broadly moving the remaining description into the title.",
+  "run_limit_seconds": 155,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-108-preregister-18-reviewed-source-constraints-before-measuring-datanorm-choices.json": "afdbf30b10e25424f56df649d540a87cc7a8ddde26de71110398b25042981b5b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-108-preregister-18-reviewed-source-constraints-before-measuring-datanorm-choices.jsonl.gz": "44ef30bd141aec662bb31d1afbc008294293bde56307d46247082bbeb8e6eb1f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-110-compare-known-wrong-outputs-and-confidence-for-the-reconstructed-title.json": "53a7361ce011de1e8dd034f8ca1f2fb3a16241352d3602afdaed16cd46d5de50"
+  },
+  "implementations": {
+    "tools/hill_datanorm_token_panel.py": "02c9b5e9136bd158844cf39c8d30013739ac342edcf2b2304b41c0b824ecbe33",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_datanorm_text_join_trial.py": "ff86f3fde8f8c6432c1e8fdf5d080c98e8842ab88951beb6567d6abd99a127c2",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/datanorm_text.py": "4c5e0e8efb8b67aab8028271833c89383c85a1d58f2eb040ae5d3d8ff9c85d90"
+  },
+  "original": "tasks/ezbaseclassification/input/DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001",
+  "previous_panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-108-preregister-18-reviewed-source-constraints-before-measuring-datanorm-choices.jsonl.gz",
+    "records": 54,
+    "sha256": "44ef30bd141aec662bb31d1afbc008294293bde56307d46247082bbeb8e6eb1f",
+    "payload_sha256": "df591a8ddb3ec311baffb2a74c0111e070e12dc3edcac41dff5c07ac0dcf3cb9"
+  }
+}

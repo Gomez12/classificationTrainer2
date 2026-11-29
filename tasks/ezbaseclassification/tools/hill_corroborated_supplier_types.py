@@ -103,6 +103,10 @@ def main():
     from runtime.catalog import Catalog
     from runtime.role_retrieval import product_fields
 
+    if config.get("include_named_specifications"):
+        from hill_confidence_qualified_options_panel import product_fields_with_specifications
+
+        product_fields = product_fields_with_specifications
     catalog = Catalog(ROOT / config["current_catalog"])
     rules = compile_rules(catalog, config["rules"])
     cases = list(normalized_rows(config["panel"]))

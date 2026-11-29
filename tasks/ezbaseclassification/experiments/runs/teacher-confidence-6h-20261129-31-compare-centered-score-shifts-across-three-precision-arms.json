@@ -1,0 +1,57 @@
+{
+  "id": "teacher-confidence-6h-20261129-31-compare-centered-score-shifts-across-three-precision-arms",
+  "config_version": "1",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_q4_precision_compare.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-31-compare-centered-score-shifts-across-three-precision-arms.json"
+  ],
+  "scope": "Align identical menus and compare exact decisions plus centered logit differences. The diagnostic is intentionally enriched for previously observed backend changes.",
+  "hypothesis": "The Q4 conversion perturbs relative option scores much more than the Float32-to-F16 backend change.",
+  "run_limit_seconds": 165,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel.json": "83cec3ce4c277ee9af3eb01b97a26c08f0795c6efe7101f665a8ce7ead7ca887",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-30-measure-unquantized-gguf-on-matched-precision-diagnostic-cases.json": "0ca0c3c007123091db6fd77b734406e2eb1dd9059231d9239588128ba0e27f87",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-inputs.jsonl.gz": "60f426227fcf6bb6f5380dad3a6290b3ad9a1fd4b65e362ce47c4f54f08fdc94",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-float32.jsonl.gz": "b81125cc56da71cb37cdd90794ce5ec2595501fa99f386f60f0559caf753641d",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-challenging-q4.jsonl.gz": "e2c37c6dc8de012311114004f27ac366bb4b173f47da8608e70bb1e5266f2d46",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-30-measure-unquantized-gguf-on-matched-precision-diagnostic-cases-native-challenging.jsonl.gz": "207920391237ce6f6922782fcb35422da664df06fe9caea2c222c2537847b143",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-inputs.jsonl.gz": "2c3dd0f4d86a8dbd3048471dcef82a42ba5d0357da0d8d5618bb8b024945d159",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-float32.jsonl.gz": "f9f8be8f47a09a748b7710bf6bdcd3ac5637b58af2d436544ae3a54ac7cdc80f",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-caption-context-q4.jsonl.gz": "ecf50481284da07f66df4e2182ec760796dc5e183a710fbaf283036610f3429b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-30-measure-unquantized-gguf-on-matched-precision-diagnostic-cases-caption-context.jsonl.gz": "c0f23f3c57868ca26dd74f80cc2089956884c8d2b4b943b4bb66074171a6bf99",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-inputs.jsonl.gz": "a1076f2cf84f33ae994bd533d0d68ee25ab762a24a8f20781ef7c8f28bf92729",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-float32.jsonl.gz": "fe74581f54876c4bbf71d67b6403fcf944bd3433093f30c39a3952fc310a9447",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel-native-calibration-q4.jsonl.gz": "5bd43865fd17341392472017ee73d03482e4a4abc5c6c0457b779f6acefe1f30",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-30-measure-unquantized-gguf-on-matched-precision-diagnostic-cases-native-calibration.jsonl.gz": "70b8acfe9b8e2719abefc7236ab357fbe523c25dae8afa0244edb37fd870197f"
+  },
+  "implementations": {
+    "tools/hill_q4_precision_compare.py": "9e0fa2b95c353deb883b0f905a6685ab58348986abb847cc94d85d212322a0f9",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "panel": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-29-freeze-a-compact-q4-precision-diagnostic-panel.json",
+  "f16_measurement": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-30-measure-unquantized-gguf-on-matched-precision-diagnostic-cases.json",
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T01:27:53.476962+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.801,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-29T01:27:54.330768+00:00"
+}

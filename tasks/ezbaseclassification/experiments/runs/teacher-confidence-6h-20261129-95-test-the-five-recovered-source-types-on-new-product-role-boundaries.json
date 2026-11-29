@@ -1,0 +1,473 @@
+{
+  "id": "teacher-confidence-6h-20261129-95-test-the-five-recovered-source-types-on-new-product-role-boundaries",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_source_type_boundaries.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-95-test-the-five-recovered-source-types-on-new-product-role-boundaries.json"
+  ],
+  "scope": "Preregister 25 independently authored boundary products across five file layouts and three languages, using the five types with actual exact recovery. Evaluate physical nomination only. No model forwards.",
+  "hypothesis": "The physically typed option nominations should reject a superficially related product when the source explicitly states a different sold item, material or function.",
+  "run_limit_seconds": 155,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125/teacher-catalog-coverage-4-of-4-20261125-05-confirm-german-choice-locale.json": "515afad5135d02b2ff482b9a99c53f792fc7d69e3510d05e558374da698a1845",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    "tasks/ezbaseclassification/experiments/configs/teacher-confidence-6h-20261129-93-compare-physically-specified-source-types-on-the-217-native-menus.json": "590581d37801b5547386f9ebc7c0bb84bf20e00ddb1f12549caf980869d79df2",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-94-measure-actual-model-recovery-on-the-ten-typed-source-menu-changes.json": "4f33320575494678cddaf913fce1b3ae2d1e50d16c3cadce6b677f74e61175fd",
+    "tasks/product-classification/tools/golden_inputs.py": "850588246365681f00c45c22927c6ae676a20261d8d7e3b63fcd7c351a7d20e8"
+  },
+  "implementations": {
+    "tools/hill_confidence_source_type_boundaries.py": "259f5f842ef33049a4e456e22d516c7551827c768b5463c00f39696d718605b9",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "tools/hill_evaluate.py": "ba8115976de80a8b978e01b25b90b5c2ec59f3b4651fce6dcde703b622c486d0",
+    "tools/hill_rank_margin.py": "242326878f0b417248314ad2e74e4313b597c112fb1f1f5017c6f1bbcebe24ca",
+    "deliverables/agenttrained/runtime/catalog_locale.py": "94c6b9cbe0e003c4616b834e53855dafc997cc613e9c327d9d88e05213d01410",
+    "tools/hill_corroborated_supplier_types.py": "9af409aeb0a303b5ca9a1d3df4d9c732fdc7cba5820d9743de83ed8c1470a43b",
+    "tools/hill_confidence_qualified_options_panel.py": "c4f8b0320c3a07495b937e0a70cd0e503ab5e8c559e26338d35b9da908f7f2bc",
+    "tools/hill_guarded_standard_options.py": "94010a8c2061e3ecdfa412fe3be31feae41334e6a7f1d894730865cd4b321bd1",
+    "tools/golden_scale.py": "05dae9f0a71e6691b41529b56382188f892f8dc2eb91506a04c88d651cc7bc96",
+    "tools/breadth_ingestion.py": "d2a74dee05ceea4a167ca3085412e5e10985319a15e49eb6d84b2f90c35d043c",
+    "deliverables/agenttrained/runtime/preview_input.py": "dfec833bcba62695b86f0ded0ffc8572b737d8b64d867c753ab29f6588334c93",
+    "deliverables/agenttrained/runtime/sold_subject.py": "1d528290bbebe516e101c8f5c2c9c4fd87b8cf835d38c9164d23e260f801d36d"
+  },
+  "seed": 202611291057,
+  "rules": [
+    {
+      "id": "intercom-link",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Intercoms",
+        "Intercom, toebehoren"
+      ],
+      "title": [
+        "^verbindungskabel(?:\\s|$)"
+      ],
+      "evidence": [
+        "\\b6[- ]polig(?:es|e)?\\b",
+        "\\btürstation(?:en)?\\b",
+        "\\belektrischen verbindung\\b"
+      ],
+      "exclude": [
+        "\\bprüfleitung\\b"
+      ]
+    },
+    {
+      "id": "ash-club-hammer-handle",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Mokerstelen",
+        "Mokersteel, essen"
+      ],
+      "title": [
+        "^manche (?:de|pour) (?:marteau|massette)\\b"
+      ],
+      "evidence": [
+        "\\bmanche de massette\\b",
+        "\\bdin\\s*5135\\b",
+        "\\bfrêne\\b"
+      ],
+      "exclude": [
+        "\\bmanche en fibre\\b"
+      ]
+    },
+    {
+      "id": "rolled-foam-underlay",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Ondervloer",
+        "Ondervloer op rol"
+      ],
+      "title": [
+        "^sous[- ](?:plancher|couche)\\b"
+      ],
+      "evidence": [
+        "\\ben rouleau\\b",
+        "\\bmousse pe\\b",
+        "\\b(?:parquets|stratifiés)\\b"
+      ],
+      "exclude": [
+        "\\bemballage\\b",
+        "\\bplaques rigides\\b"
+      ]
+    },
+    {
+      "id": "hydraulic-trolley-jack",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Garage equipment",
+        "Garagekrik hydraulisch"
+      ],
+      "title": [
+        "^rangeerkrik\\b"
+      ],
+      "evidence": [
+        "\\bpomphefboom\\b",
+        "\\bveiligheidsventiel\\b",
+        "\\bheflast\\s+\\d+\\s*kg\\b"
+      ],
+      "exclude": [
+        "\\b(?:losse hefboom|vervangende arm|kriksteun)\\b"
+      ]
+    },
+    {
+      "id": "complete-dimming-office-lamp",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Binnenverlichting",
+        "Bureaulamp"
+      ],
+      "title": [
+        "^led[- ]lamp\\b"
+      ],
+      "evidence": [
+        "\\bkantoorhulp:\\s*branden\\b",
+        "\\barm kantelbaar:\\s*ja\\b",
+        "\\bdimbaar:\\s*ja\\b"
+      ],
+      "exclude": [
+        "\\b(?:vervangingslamp|lampenkap|losse lichtbron)\\b"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "rule": "intercom-link",
+      "language": "de",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The product is the separately shipped intercom link cable.",
+      "input": {
+        "name": "Verbindungskabel für zwei Türstationen",
+        "description": "Das geschirmte 6-polige Verbindungskabel dient zur elektrischen Verbindung zweier Türstationen. Länge 450 mm.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "intercom-link",
+      "language": "de",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The named installation cable links door stations.",
+      "input": {
+        "name": "Verbindungskabel, 900 mm",
+        "description": "Separat bestellbare Ersatzleitung für Türstationen der Serie Innenhof.",
+        "attributes": {
+          "SpecificationHeader": "6-poliges Verbindungskabel zur elektrischen Verbindung von Türstationen."
+        }
+      }
+    },
+    {
+      "rule": "intercom-link",
+      "language": "de",
+      "nominated": false,
+      "boundary": "unsupported compatibility",
+      "rationale": "The supplied test-bench cable explicitly excludes door-station use.",
+      "input": {
+        "name": "Verbindungskabel für Prüfstand",
+        "description": "6-poliges Verbindungskabel zur elektrischen Verbindung zweier Prüfgeräte. Türstationen werden nicht unterstützt.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "intercom-link",
+      "language": "de",
+      "nominated": false,
+      "boundary": "different sold function",
+      "rationale": "The supplied cable is electrically a bench test lead.",
+      "input": {
+        "name": "Verbindungskabel 6-polig",
+        "description": "Eine Prüfleitung dient zur elektrischen Verbindung im Test von Türstationen, sie verbleibt am Prüfgerät.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "intercom-link",
+      "language": "de",
+      "nominated": false,
+      "boundary": "complete product contains component",
+      "rationale": "The complete intercom kit includes the link cable.",
+      "input": {
+        "name": "Türsprechanlage komplett",
+        "description": "Lieferumfang: Türstationen, Bedienfeld, Netzgerät und 6-poliges Verbindungskabel zur elektrischen Verbindung.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "ash-club-hammer-handle",
+      "language": "fr",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The replacement shaft is solid ash and declares the applicable handle standard.",
+      "input": {
+        "name": "Manche pour massette 1,5 kg",
+        "description": "Manche de massette vendu seul, bois de frêne, DIN 5135, longueur 300 mm.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "ash-club-hammer-handle",
+      "language": "fr",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The specifications independently supply type and material.",
+      "input": {
+        "name": "Manche de marteau vendu séparément",
+        "description": "Pièce de remplacement pour une massette de 1,25 kg.",
+        "attributes": {
+          "SpecificationHeader": "Manche de massette en frêne, longueur 280 mm, DIN 5135."
+        }
+      }
+    },
+    {
+      "rule": "ash-club-hammer-handle",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "negated material",
+      "rationale": "The supplied handle is glass fibre and explicitly lacks ash.",
+      "input": {
+        "name": "Manche de massette jaune",
+        "description": "Manche de massette en fibre de verre, longueur 280 mm. Pas de frêne. DIN 5135.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "ash-club-hammer-handle",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "incomplete variant",
+      "rationale": "The type is established, but the ash variant is unverified.",
+      "input": {
+        "name": "Manche de massette",
+        "description": "Manche de massette, longueur 250 mm, matériau non indiqué. DIN 5135.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "ash-club-hammer-handle",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "complete product contains component",
+      "rationale": "A complete hammer is the supplied assembly.",
+      "input": {
+        "name": "Massette complète de 1 kg",
+        "description": "Tête acier avec manche de massette en frêne DIN 5135. Tête et manche livrés assemblés.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "rolled-foam-underlay",
+      "language": "fr",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The described item is a flexible foam floor underlay supplied on roll.",
+      "input": {
+        "name": "Sous-couche pour planchers, largeur 1 m",
+        "description": "Sous-couche en rouleau de mousse PE pour les parquets. Longueur 12 m.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "rolled-foam-underlay",
+      "language": "fr",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The specifications independently identify the medium and form.",
+      "input": {
+        "name": "Sous-plancher, largeur 1200 mm",
+        "description": "Couche intermédiaire pour améliorer la pose des stratifiés.",
+        "attributes": {
+          "SpecificationHeader": "Sous-couche livrée en rouleau, épaisseur 2 mm, mousse PE pour stratifiés."
+        }
+      }
+    },
+    {
+      "rule": "rolled-foam-underlay",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "negated material",
+      "rationale": "The supplied underlay is film and explicitly lacks foam.",
+      "input": {
+        "name": "Sous-couche PE en rouleau",
+        "description": "Film PE sans mousse PE, prévu pour la pose des parquets. Épaisseur 0,2 mm.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "rolled-foam-underlay",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "different sold function",
+      "rationale": "The roll is transit packaging.",
+      "input": {
+        "name": "Sous-couche de protection",
+        "description": "Mousse PE en rouleau pour emballage des parquets avant livraison. Retirer avant la pose.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "rolled-foam-underlay",
+      "language": "fr",
+      "nominated": false,
+      "boundary": "different physical form",
+      "rationale": "The article sells rigid plates.",
+      "input": {
+        "name": "Sous-couche mousse PE",
+        "description": "Plaques rigides pour parquets. Ne se livre pas en rouleau.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "hydraulic-trolley-jack",
+      "language": "nl-NL",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "Pump and pressure valve corroborate a complete hydraulic trolley jack.",
+      "input": {
+        "name": "Rangeerkrik professioneel",
+        "description": "Hydraulische constructie met afneembare pomphefboom. Voorzien van veiligheidsventiel en heflast 2500 kg.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "hydraulic-trolley-jack",
+      "language": "nl-NL",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The separate specification confirms lifting mechanism and capacity.",
+      "input": {
+        "name": "Rangeerkrik 1,5 ton",
+        "description": "Verrijdbare werkplaatskrik met vier wielen.",
+        "attributes": {
+          "SpecificationHeader": "Heflast 1500 kg, pomphefboom en geïntegreerd veiligheidsventiel."
+        }
+      }
+    },
+    {
+      "rule": "hydraulic-trolley-jack",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "compatible host only",
+      "rationale": "The supplied item is solely the pump lever.",
+      "input": {
+        "name": "Rangeerkrik onderdelen, vervangingsgreep",
+        "description": "Afzonderlijke pomphefboom voor het model met veiligheidsventiel en heflast 3000 kg. Uitsluitend de pompstang wordt geleverd.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "hydraulic-trolley-jack",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "different sold function",
+      "rationale": "The stationary support is not a complete jack.",
+      "input": {
+        "name": "Kriksteun werkplaats 2000 kg",
+        "description": "Mechanische steun voor toepassing na het heffen. Geen pomphefboom of veiligheidsventiel. Heflast 2000 kg.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "hydraulic-trolley-jack",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "incomplete variant",
+      "rationale": "The source lacks the hydraulic mechanism details required by the proposed rule.",
+      "input": {
+        "name": "Rangeerkrik klein formaat",
+        "description": "Werkplaatsuitvoering, heffunctie en wielen. Heflast 1000 kg.",
+        "attributes": {}
+      }
+    },
+    {
+      "rule": "complete-dimming-office-lamp",
+      "language": "nl-NL",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "A complete articulated dimming desk lamp is supplied.",
+      "input": {
+        "name": "LED-lamp met voet en kantelarm",
+        "description": "Deze bureaulamp op voet wordt geleverd met regelbare lichtsterkte.",
+        "attributes": {
+          "SpecificationHeader": "Kantoorhulp: branden Arm kantelbaar: ja Dimbaar: ja Hoogte: 450 mm"
+        }
+      }
+    },
+    {
+      "rule": "complete-dimming-office-lamp",
+      "language": "nl-NL",
+      "nominated": true,
+      "boundary": "corroborated subtype",
+      "rationale": "The shipped desk luminaire is complete.",
+      "input": {
+        "name": "LED-lamp bureau 8 watt",
+        "description": "Verplaatsbare bureaulamp met voet. Draaibare arm en ingebouwde dimmer.",
+        "attributes": {
+          "SpecificationHeader": "Kantoorhulp: branden Arm kantelbaar: ja Dimbaar: ja"
+        }
+      }
+    },
+    {
+      "rule": "complete-dimming-office-lamp",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "compatible host only",
+      "rationale": "The lamp's adjustment fields describe a host for the replacement LED module.",
+      "input": {
+        "name": "LED-lamp module, serviceartikel",
+        "description": "Alleen de losse LED-module wordt geleverd. Gegevens van de bureaulamp waarvoor deze module is gemaakt staan in de specificatie.",
+        "attributes": {
+          "SpecificationHeader": "Kantoorhulp: branden Arm kantelbaar: ja Dimbaar: ja"
+        }
+      }
+    },
+    {
+      "rule": "complete-dimming-office-lamp",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "different installation",
+      "rationale": "A mounted office spotlight is not a desk lamp.",
+      "input": {
+        "name": "LED-lamp voor het plafond",
+        "description": "Vaste plafondmontage, verstelbare schijnwerper voor een kantoor. Geen tafelvoet.",
+        "attributes": {
+          "SpecificationHeader": "Kantoorhulp: branden Arm kantelbaar: ja Dimbaar: ja"
+        }
+      }
+    },
+    {
+      "rule": "complete-dimming-office-lamp",
+      "language": "nl-NL",
+      "nominated": false,
+      "boundary": "incomplete fixture",
+      "rationale": "The source describes a bulb and provides no desk lamp body.",
+      "input": {
+        "name": "LED-lamp 6 watt",
+        "description": "losse dimbare lichtbron in een kartonnen verpakking.",
+        "attributes": {}
+      }
+    }
+  ],
+  "session_id": "teacher-confidence-6h-20261129",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-11-29T04:22:07.759931+00:00",
+  "status": "failed",
+  "elapsed_seconds": 0.324,
+  "reviews": [],
+  "wall_deadline": "2026-11-29T06:12:45.372571+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-11-29T04:22:08.308357+00:00"
+}

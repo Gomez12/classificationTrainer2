@@ -21,7 +21,11 @@ def identity(value):
 
 
 def verify(config, catalog, fingerprints):
-    excluded = {("family", group) for group in read_json(ROOT / config["protection_registry"])["family_ids"]}
+    reserved = set(read_json(ROOT / config["protection_registry"])["family_ids"])
+    held_out = set(config.get("reserved_evaluation_families", ()))
+    if held_out and (config["purpose"] != "independent_source_role_confirmation" or held_out - reserved):
+        raise ValueError("Reserved families may enter only a registered source-role confirmation")
+    excluded = {("family", group) for group in reserved - held_out}
     evidence_keys = set()
     for descriptor in config["excluded_panels"]:
         for row in rows(descriptor):
@@ -75,6 +79,8 @@ def main():
         "formats": Counter(row["format"] for row in cases), "statuses": Counter(row["kind"] for row in cases),
         "seconds": monotonic() - started,
     }
+    if held_out := config.get("reserved_evaluation_families"):
+        report["previously_reserved_evaluation_families"] = held_out
     write_json(output, report)
     update_current(phase=f"Froze {len(cases)} directly reviewed supplier products before scoring",
                    hill_metrics={"real calibration groups": report["groups"], "exact offered": report["exact_offered"]},

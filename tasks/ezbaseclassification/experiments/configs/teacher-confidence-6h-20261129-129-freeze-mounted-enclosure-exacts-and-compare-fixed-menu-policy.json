@@ -1,0 +1,77 @@
+{
+  "id": "teacher-confidence-6h-20261129-129-freeze-mounted-enclosure-exacts-and-compare-fixed-menu-policy",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_corroborated_supplier_types.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-129-freeze-mounted-enclosure-exacts-and-compare-fixed-menu-policy.json"
+  ],
+  "scope": "Freeze 11 exact decisions and a separate unresolved media case drawn from distinct configurations in one supplier range. Count missing exact options and flag any nomination outside the reviewed ordinary electrical scope before making model calls.",
+  "hypothesis": "The fixed source type rule adds exact options on actual missing mounted enclosures. A media-only description may expose companion roles outside the verified electrical distribution scope.",
+  "run_limit_seconds": 110,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/reviewed-mounting-supplier-configurations-frozen.jsonl.gz": "3f48fa48295199196fa5683619a84b66ef073a7c2bc1f5ccc175b9fbead04f02",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-128-sample-independent-mounted-distribution-enclosures-and-referenced-parts.jsonl.gz": "f5c2920026f5c98b75ef90393f44ff2388d906ebcd7e8b9c153e82982b1f40b1",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-128-sample-independent-mounted-distribution-enclosures-and-referenced-parts.json": "3656a2e7e3cb2341780684cf7d1b63beacbfa019ae80767c9f0434641df79baf",
+    "tasks/ezbaseclassification/experiments/configs/teacher-confidence-6h-20261129-128-sample-independent-mounted-distribution-enclosures-and-referenced-parts.json": "22c7afab787f4b4ff7e79b8f86566c56898f2fd1cb382ab6381824407307f404"
+  },
+  "implementations": {
+    "tools/hill_corroborated_supplier_types.py": "9af409aeb0a303b5ca9a1d3df4d9c732fdc7cba5820d9743de83ed8c1470a43b",
+    "tools/hill_guarded_standard_options.py": "94010a8c2061e3ecdfa412fe3be31feae41334e6a7f1d894730865cd4b321bd1",
+    "tools/hill_confidence_qualified_options_panel.py": "f76a113e7068e310ecf65d5cc815e983bf439bbc693829dc63398d46a45169d7",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8"
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/reviewed-mounting-supplier-configurations-frozen.jsonl.gz",
+    "records": 12,
+    "sha256": "3f48fa48295199196fa5683619a84b66ef073a7c2bc1f5ccc175b9fbead04f02",
+    "payload_sha256": "2fe4b9f9509ac04104a7b51bca903731db0555d83ff10ea3a7e2dc9f8d0fe782"
+  },
+  "rules": [
+    {
+      "id": "distribution-cabinet-surface",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Verdeelkasten",
+        "Verdeelkast opbouw"
+      ],
+      "title": [
+        "^(?:kleinverteiler|kombi[- ]?verteiler|verteilerschrank)\\b",
+        "\\b(?:aufputz|ap[- ]montage)\\b"
+      ],
+      "evidence": [
+        "\\b(?:kleinverteiler|kombiverteiler|kombi-verteiler|verteilerschrank)\\b"
+      ],
+      "exclude": [
+        "\\b(?:zubehörsatz|ersatzteil|ersatz[- ]?tür|montageplatte|abdeckrahmen|einbaurahmen|nachrüstsatz|hutschiene|deckblech|nachrüstung|dichtung|gruppenrahmen|nur der rahmen)\\b",
+        "\\b(?:unterputz|teilversenkt|wahlweise|hohlwandmontage)\\b"
+      ]
+    },
+    {
+      "id": "distribution-cabinet-flush",
+      "catalog_locale": "nl-NL",
+      "catalog_labels": [
+        "Verdeelkasten",
+        "Verdeelkast inbouw"
+      ],
+      "title": [
+        "^(?:kleinverteiler|kombi[- ]?verteiler|verteilerschrank)\\b",
+        "\\b(?:unterputz|up[- ]montage)\\b"
+      ],
+      "evidence": [
+        "\\b(?:kleinverteiler|kombiverteiler|kombi-verteiler|verteilerschrank)\\b"
+      ],
+      "exclude": [
+        "\\b(?:zubehörsatz|ersatzteil|ersatz[- ]?tür|montageplatte|abdeckrahmen|einbaurahmen|nachrüstsatz|hutschiene|deckblech|nachrüstung|dichtung|gruppenrahmen|nur der rahmen)\\b",
+        "\\b(?:aufputz|teilversenkt|wahlweise|hohlwandmontage)\\b"
+      ]
+    }
+  ],
+  "include_named_specifications": true
+}

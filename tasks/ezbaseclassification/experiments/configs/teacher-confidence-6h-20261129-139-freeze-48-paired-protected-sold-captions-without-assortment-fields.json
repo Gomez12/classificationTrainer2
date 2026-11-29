@@ -1,0 +1,37 @@
+{
+  "id": "teacher-confidence-6h-20261129-139-freeze-48-paired-protected-sold-captions-without-assortment-fields",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_reduced_broad_panel.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-139-freeze-48-paired-protected-sold-captions-without-assortment-fields.json"
+  ],
+  "scope": "Use only independently unique literal product captions after stripping the assortment fields. Freeze 12 cases per language in the one protected panel, without consulting the archived decisions for case selection.",
+  "hypothesis": "Removing a redundant explicit assortment path may expose confidence and classification dependence on supplied category context even when the sold caption remains unique.",
+  "run_limit_seconds": 110,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.json": "e7616c9ef05f931fa02a9295f304fb6b098257675d176cd63e2ea79e34bb0afd",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967"
+  },
+  "implementations": {
+    "tools/hill_confidence_reduced_broad_panel.py": "347d2b6bfa6ef7df95ebbb06eb2c1357e2d10f5f64868fd028bc246b4b97ec57",
+    "tools/hill_sold_caption_coverage.py": "d72ff8e1287dcf0e3e6e2e3097a70b95fd717bb8bc7a66ddd7527f8264e4e35f",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c"
+  },
+  "operation": "prepare",
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz",
+    "records": 192,
+    "sha256": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    "payload_sha256": "13d1e5236d422428271eda5c30fc1364faa3f0b16b9a9debaa806adb955a6dcb"
+  },
+  "per_language": 12,
+  "seed": "20261129-protected-raw-sold-captions"
+}

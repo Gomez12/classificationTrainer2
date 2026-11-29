@@ -1,0 +1,66 @@
+{
+  "id": "teacher-confidence-6h-20261129-138-verify-independent-broad-exact-and-confidence-metrics-with-the-signed-profile",
+  "config_version": "1",
+  "models": [],
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_confidence_live_broad_summary.py",
+    "--config",
+    "experiments/configs/teacher-confidence-6h-20261129-138-verify-independent-broad-exact-and-confidence-metrics-with-the-signed-profile.json"
+  ],
+  "scope": "Verify all 192 runtime item outcomes, compare group-weighted Brier and calibration on issued predictions, separate exact eligibility from review controls, and stratify by language and layout.",
+  "hypothesis": "The signed probabilities on the new protected families can be reproduced from the same recorded choices and compared to raw softmax without any train/test overlap.",
+  "run_limit_seconds": 110,
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json": "c19e9b6f36b81df5aeeb116b7009100b0c02329c233ba967f34f9b0145fdbb1e",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.jsonl.gz": "77f28036e86809c9e3c5dd12ada9835eafd5631f580028883e0d4c426fc61946",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92",
+    ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-25-freeze-fresh-training-and-protected-tests-for-pasted-supplier-fields-train.jsonl.gz": "bd326a64580c679fc18d2257d7f493be7599cb48ac0113a13cf01dd33e970762",
+    "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967"
+  },
+  "implementations": {
+    "tools/hill_confidence_live_broad_summary.py": "e9aa133d0aded34f82e85f6c4841dbf4ca69a7a652d7b2ee530d2fcaaf321619",
+    "tools/hill_confidence_confirm.py": "f8b6dbbbc406fbb1711b3e2004d407fa8f3387e699d7492fc18324f5f321cc44",
+    "tools/hill_confidence_family_calibration.py": "c0bf5ed974e8b491d9fdcd2f5cc912c6ce56a7bc1bd995e8ce3cda07ff5107c2",
+    "tools/hill_confidence_fit.py": "42f38c30bec613bc5752b28df02ff2269bb7cd57b409c9b2e0e814e4d0ad4ef8",
+    "tools/hill_confidence_archive.py": "b69b562e7297a70ff6e46846e627ec066db119475368c84e7ed62b034aa4c146",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/confidence.py": "bac0e04843e0e37422273efb86b53453e2b9c226ebb30a169c62aec92857898d",
+    "deliverables/agenttrained/runtime/confidence_context.py": "149840f439b8e538e0487045d8682e0e0b9de7151a69a5155d674fb846630739",
+    "deliverables/agenttrained/runtime/confidence_features.py": "feb145bdc862453e0f293dafd3e3480cc9fe23c0c0ac5f720d687929a160adb9",
+    "deliverables/agenttrained/runtime/confidence_pasted_supplier.py": "75439a373c850460836d3dc5cd21488ab3023fd5ad082736c7dc713f67af25f9"
+  },
+  "receipt": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json",
+  "training_panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-06-freeze-newly-authored-calibration-examples-outside-protected-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "5247edc855f5bf3958409a317f2d9e12095dfc9839adcc26c54361d63b811d92",
+      "payload_sha256": "2a3f86a2a371404ee3bd4d459432038e0aa122464813399d165edac267ab3a95"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-09-freeze-manually-verified-real-supplier-calibration-training-cases.jsonl.gz",
+      "records": 91,
+      "sha256": "ccd45f452251ff10977b1a612b5c23dd73265d448b6f8543da2ce0501b8d8d1d",
+      "payload_sha256": "8f8621bfb18b6d01b0f73bdfaafd40f5f965a93d48331b2dbb41292b05f7c13c"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-15-freeze-new-context-and-webform-calibration-training-groups.jsonl.gz",
+      "records": 160,
+      "sha256": "aeb201f54fc0ca90ebc587accd4b9a8bc4fb093426bec78ac85ca597e5a3dc92",
+      "payload_sha256": "49554aaf95b7f3204200976e3c01f7120786551af4b9f046f6a043825057bd69"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-2h-20261128/teacher-confidence-2h-20261128-25-freeze-fresh-training-and-protected-tests-for-pasted-supplier-fields-train.jsonl.gz",
+      "records": 96,
+      "sha256": "bd326a64580c679fc18d2257d7f493be7599cb48ac0113a13cf01dd33e970762",
+      "payload_sha256": "7e61f37232aa591540b66d17742c418e3c6d9374b263ebb45927f6aab319773e"
+    }
+  ],
+  "prompt": "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md"
+}
