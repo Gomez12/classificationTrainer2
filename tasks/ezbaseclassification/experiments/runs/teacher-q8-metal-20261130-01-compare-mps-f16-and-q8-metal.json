@@ -1,0 +1,142 @@
+{
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "rank_margins": {
+    "first": 0.75,
+    "later": 3.5
+  },
+  "confidence_profile": "ezbase-context-912-confidence-cpu-v3-input3-role1",
+  "id": "teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal",
+  "config_version": "1",
+  "run_limit_seconds": 895,
+  "seed": 20261130,
+  "scope": "48 group-distinct matched cases and four warmup cases. Compare exact option inference from the same adapted weights and unchanged preview policy, using PyTorch Float32 MPS, F16 GGUF Metal and Q8_0 GGUF Metal. 32 frozen Golden Synthetic cases and 16 verified real supplier exact cases.",
+  "hypothesis": "Q8_0 GGUF reduces weight traffic on Metal and may increase warm cases per minute relative to both the identical F16 Metal deployment and the current PyTorch preview.",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_gguf_metal_measure.py",
+    "--config",
+    "experiments/configs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/q4_scorer.py": "822d67d3d26bb8b3f02ea784e58529f6f8bdf65a107862a811c21eebb47b09e5",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model/chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf": "0ada0aa67c91f35a99627b8a79a593eab370d0ad173c9e82028e26506ae91670",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-33-build-an-eight-bit-variant-from-the-verified-f16-model-Q8_0.gguf": "e99d75e58b85c6b64f544243528216f92532c7f7b1e1980a8f7c90d02d0b239e",
+    ".artifacts/ezbaseclassification/catalog-checks/teacher-q8-metal-20261130/ezbase-cfdd4e98af3b44ff9d7b.source.json": "6d2dfc31a06a61f9e103c895b954a6796cd72ba2527de33ddea8e40167756e13",
+    ".artifacts/ezbaseclassification/catalog-checks/teacher-q8-metal-20261130/ezbase-cfdd4e98af3b44ff9d7b.json.gz": "d7f6fe4ed01c441c4829c09f2c0ce3687dd362d98e7f1c7a318f478b5ccc790b",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-47-pair-q8-with-the-extended-real-supplier-preview.json": "cfe6c655cb899c7a94f10f106b602d8e8a9c0c6c2f380fd5b0930b8b818c3aba",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-137-score-192-protected-families-through-the-signed-current-cpu-preview.json": "c19e9b6f36b81df5aeeb116b7009100b0c02329c233ba967f34f9b0145fdbb1e",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-blas.1.1.0.dylib": "1c2510c9694f24eb1033d03e51952deb48471733555091cd90ac84207392bb99",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-base.1.1.0.dylib": "79e527adf7dd74acd8bba3698b9ddb411bff4c308361fa594c2454ef004d5a48",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-metal.1.1.0.dylib": "e9d5d2d8612fc85a97a7c560dafe6a77ae017f2541d80bde8f3085d0a7d0ceb4",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-server-impl.dylib": "57ebe3ef418de86756728a3993a391557964ce13c6611d565fc207ba78dd19a4",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-completion-impl.dylib": "756045b9b2ea6315f9815a04b89aee464b203db66ffed9a1148752356ce4ce3f",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-bench-impl.dylib": "71fb10f510f90f36534d5fa679a6805ccf1e83338dcca0cee2e2eb7f8054721d",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-perplexity-impl.dylib": "41e0dbaf4057049c7d78118c6adf45f84cf15cfd477da4d32068ea30d69f3646",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-quantize-impl.dylib": "60a11518365dd2e42541b9277000c44c2f605a889dcbd8ff777ef200bf18e470",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-cpu.1.1.0.dylib": "818c95bde076b559c3a3e2d6cc884df2ee01137782a728faf9479244251d7ead",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-cli-impl.dylib": "241862d81a9e9001366511f34480a8640242db6bc536e83625f47843eb670d0f",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-rpc.1.1.0.dylib": "34a0a37dd141324e225140744318fa6c760722b64e7d565db75498858cefc083",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-batched-bench-impl.dylib": "c4c16abbeeffb8deaec7d5112497e05e6e5afbf68cff78a7f6749324dd4b2785",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-fit-params-impl.dylib": "a194f83775f41364b7d1690d8381b588b9dfd3b8683b48dc0aac5934f5a67b46",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml.1.1.0.dylib": "6c004b8b4a18448ec618859c8ab4433eb4d79e1dd17c4f7009a81db64f9ac437",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama-common.1.1.0.dylib": "8277202a1da54ec6e968a33abbb231d9a123824bcf2f684ee80d6595499d51a3",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama.1.1.0.dylib": "1ff3fed7122749fb11af53db7c3a91d8d80c145d22bfa7fe9fd1b5b143684b1b",
+    ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libmtmd.1.1.0.dylib": "ef3f4ca7f5a9170f344729a05b25fa1857734359caeac847f4fa3c35ea31feb1",
+    ".artifacts/ezbaseclassification/teacher-q8-metal-20261130-preparation/matched-panel.jsonl.gz": "65045944aff8b77717801f21f47f2c00b53dbc25f878f5a0422ceacef7f83142",
+    ".artifacts/ezbaseclassification/teacher-q8-metal-20261130-preparation/warmup.jsonl.gz": "01d9e9a5aef6a74dee0748b1634eda9f7bd12cd385ca8faf1a2e1e7929bc1439",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-136-freeze-192-source-shaped-golden-families-across-locales-and-departments.jsonl.gz": "f0d185f2af80e569f663941e0076dd0a47ce0be9e95b7c2b4cc3d077723cf0ab",
+    ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-41-freeze-an-additional-98-real-supplier-articles-before-model-scoring.jsonl.gz": "f509a95c02cf33bd8726163157d48d5c56b98c4a57997c73479ca239241c19fb"
+  },
+  "implementations": {
+    "tools/hill_gguf_metal_measure.py": "025f47b3685530f0239c8d66b0673a0b88ea5da5aefb9723cb47552307cbacaa",
+    "tools/hill_preview_device_compare.py": "3672a5840d6093440b8ae4ff781ab70c64beb8599203acdb8c040381fb85d460",
+    "tools/hill_preview_acceleration.py": "3ee2887814e59982c149d7a977a3ea3804d4d651f81ddc39855a62358cfcbd66",
+    "tools/hill_confidence_measure.py": "2352e92b24d0f3aa8780273c65abb945d94c9daadc1b871bb624ced940a54b41",
+    "tools/hill_model.py": "9f677eeb9808b6a00594f30301ea5527a2161b5371860835a45b77e85a97c80c",
+    "tools/baseline.py": "06406141a920b05eb01bbe4817097ff62474d40c3b75e01b45282bc35c73dfea",
+    "deliverables/Cliscript/classify.py": "4cd6c33d9086f8687e7414d84808342e2160b75c0f1b6e9026738be2f294292a",
+    "deliverables/agenttrained/runtime/confidence.py": "bac0e04843e0e37422273efb86b53453e2b9c226ebb30a169c62aec92857898d"
+  },
+  "panel": {
+    "path": ".artifacts/ezbaseclassification/teacher-q8-metal-20261130-preparation/matched-panel.jsonl.gz",
+    "records": 48,
+    "sha256": "65045944aff8b77717801f21f47f2c00b53dbc25f878f5a0422ceacef7f83142",
+    "payload_sha256": "361b8743a1a4ea6ea7340a8f85e62add501b75bd8a06a6863e1b8864e0c8fd42"
+  },
+  "warmup": {
+    "path": ".artifacts/ezbaseclassification/teacher-q8-metal-20261130-preparation/warmup.jsonl.gz",
+    "records": 4,
+    "sha256": "01d9e9a5aef6a74dee0748b1634eda9f7bd12cd385ca8faf1a2e1e7929bc1439",
+    "payload_sha256": "01d0984d9dd7ca7817538626b9e8aca2967ce7166aaa764a99215b4bd094d4d8"
+  },
+  "arm_order": [
+    "mps",
+    "f16-metal",
+    "q8-metal"
+  ],
+  "arms": {
+    "f16-metal": ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf",
+    "q8-metal": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-33-build-an-eight-bit-variant-from-the-verified-f16-model-Q8_0.gguf"
+  },
+  "metal_runtime": ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758",
+  "native_scorer": ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/q4_scorer.py",
+  "tokenizer": ".artifacts/ezbaseclassification/webtest-gguf-build/Mac Q4 smoke/app/model",
+  "context_tokens": 8192,
+  "cpu_threads": 4,
+  "gguf_conversion_receipt": {
+    "model": {
+      "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-33-build-an-eight-bit-variant-from-the-verified-f16-model-Q8_0.gguf",
+      "sha256": "e99d75e58b85c6b64f544243528216f92532c7f7b1e1980a8f7c90d02d0b239e",
+      "precision": "Q8_0",
+      "bytes": 1846237728
+    },
+    "source": {
+      "path": ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf",
+      "sha256": "0ada0aa67c91f35a99627b8a79a593eab370d0ad173c9e82028e26506ae91670"
+    },
+    "quantizer": {
+      "path": ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/llama-quantize",
+      "sha256": "ee332d7b36b886ca0fdafdf895d02ab60458b66c51a609d87c56b24e525ec4e2"
+    },
+    "options": [],
+    "threads": 6,
+    "source_bytes": 3466625568,
+    "seconds": 6.479156207991764
+  },
+  "session_id": "teacher-q8-metal-20261130",
+  "framework_version": "2.0.1",
+  "task_version": "1.2.0",
+  "spec_sha256": "50fe37eeee1cda1fa77f4554845ecac2a98cb039433e47d5df82bdf3cdf56481",
+  "session_budget_seconds": 900,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-11-30T08:44:08.145464+00:00",
+  "status": "completed",
+  "elapsed_seconds": 708.159,
+  "reviews": [],
+  "wall_deadline": "2026-11-30T08:59:06.205313+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-11-30T08:55:56.434438+00:00"
+}

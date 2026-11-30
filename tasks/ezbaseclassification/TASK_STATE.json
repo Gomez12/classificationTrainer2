@@ -969,7 +969,8 @@
     "experiments/runs/teacher-breadth-8h-20261129-02-extend-replay-across-new-level-four-paths.json",
     "experiments/runs/teacher-breadth-8h-20261129-03-extend-replay-across-new-level-four-paths.json",
     "experiments/runs/teacher-breadth-8h-20261129-04-extend-replay-across-new-level-four-paths.json",
-    "experiments/runs/teacher-breadth-5h-20261130-01-prioritize-undermeasured-archive-paths.json"
+    "experiments/runs/teacher-breadth-5h-20261130-01-prioritize-undermeasured-archive-paths.json",
+    "experiments/runs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1790,7 +1791,8 @@
     "experiments/evaluations/teacher-acceleration-validation-20261129.json",
     "experiments/evaluations/teacher-archive-replay-2h-20261129.json",
     "experiments/evaluations/teacher-breadth-8h-20261129.json",
-    "experiments/evaluations/teacher-breadth-5h-20261130.json"
+    "experiments/evaluations/teacher-breadth-5h-20261130.json",
+    "experiments/evaluations/teacher-q8-metal-20261130.json"
   ],
   "known_problems": [
     "The cumulative archive replay measures 84.4% exact at level 4 across 9,723 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
@@ -1815,7 +1817,7 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Measure the existing Context 912 F16 GGUF export on llama.cpp Metal against PyTorch Float32 MPS with identical frozen classifier choices. Carry forward the remaining 6,800 exact archive paths, using measurements from the approved backend and preserving the independent supplier cohorts.",
+    "Measure complete 8-bit and 4-bit MLX conversion and inference from the frozen Context 912 checkpoint on the same 48-family panel.",
     "Prioritize still unmeasured exact archive paths, with an explicit check on underrepresented source and language strata. Keep independent supplier cohorts separate from retrospective Golden Synthetic results.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
@@ -2125,6 +2127,15 @@
       "evaluation": "experiments/evaluations/teacher-breadth-5h-20261130.json",
       "report": "deliverables/CurrentState/session-teacher-breadth-5h-20261130.html",
       "experimental_seconds": 3582.657,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-q8-metal-20261130",
+      "started_at": "2026-11-30T08:44:06.205313+00:00",
+      "finished_at": "2026-11-30T08:56:31.544806+00:00",
+      "evaluation": "experiments/evaluations/teacher-q8-metal-20261130.json",
+      "report": "deliverables/CurrentState/session-teacher-q8-metal-20261130.html",
+      "experimental_seconds": 708.159,
       "status": "completed"
     }
   ],
