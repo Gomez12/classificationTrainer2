@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict, deque
-from itertools import zip_longest
+from itertools import islice, zip_longest
 import json
 import os
 from pathlib import Path
@@ -61,6 +61,8 @@ def replay_order(corpus, config, previous=()):
     remaining = [row for row in corpus if row["id"] not in previous_ids]
     exact = breadth_order([row for row in remaining if row["expected"]], rng)
     exact.sort(key=lambda row: row["group"] in exact_groups)
+    if language := config.get("prioritized_fixture_language"):
+        exact = language_priority(exact, language)
     review_cases = breadth_order([row for row in remaining if not row["expected"]], rng)
     review_cases.sort(key=lambda row: row["group"] in control_groups)
     controls = iter(review_cases)
@@ -69,6 +71,16 @@ def replay_order(corpus, config, previous=()):
         if index % config["exact_per_control"] == 0 and (control := next(controls, None)):
             yield control
     yield from controls
+
+
+def language_priority(cases, language):
+    """Allocate two exact cases to the undermeasured language for each other case."""
+    prioritized = (row for row in cases if row["fixture_language"] == language)
+    others = (row for row in cases if row["fixture_language"] != language)
+    while batch := list(islice(prioritized, 2)):
+        yield from batch
+        yield from islice(others, 1)
+    yield from others
 
 
 def prior_decisions(config, indexed):
@@ -94,9 +106,13 @@ def prior_decisions(config, indexed):
 def breadth_counts(current, previous):
     initial = {row["group"] for row in previous if row["expected"]}
     evaluated = {row["group"] for row in current if row["expected"]}
+    initial_paths = {row["expected"] for row in previous if row["expected"]}
+    evaluated_paths = {row["expected"] for row in current if row["expected"]}
     return {"prior_pairs": len(previous), "cumulative_pairs": len(previous) + len(current),
             "prior_exact_families": len(initial), "new_exact_families": len(evaluated - initial),
-            "cumulative_exact_families": len(initial | evaluated)}
+            "cumulative_exact_families": len(initial | evaluated),
+            "new_exact_paths": len(evaluated_paths - initial_paths),
+            "cumulative_exact_paths": len(initial_paths | evaluated_paths)}
 
 
 def archive_index(corpus, descriptors):

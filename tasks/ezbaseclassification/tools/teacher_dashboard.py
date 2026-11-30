@@ -48,6 +48,7 @@ OUTCOMES = ("exact", "choice", "review", "shortlist")
 SESSION_TOPICS = (
     ("archive-replay", "Brede vergelijking met Teacher-archief"),
     ("breadth-8h", "Dekking van het Teacher-archief"),
+    ("breadth-5h", "Dekking van het Teacher-archief"),
     ("acceleration-validation", "Snelheidsproef en brede kwaliteitsmeting"),
     ("confidence", "Confidence en invoer"), ("native-recall", "Leveranciersproef en shortlist"),
     ("direct-catalog", "Catalogusproeven"), ("catalog-completion", "Catalogusdekking aanvullen"),
@@ -678,8 +679,10 @@ def render_dashboard(task, state, progress, path):
         latest = progress["runs"][-1] if progress["runs"] else {}
         breadth = running.get("hill_metrics") or latest.get("hill_metrics", {})
         if "cumulative_pairs" in breadth:
+            paths = (f"{number(breadth['cumulative_exact_paths'])} geteste niveau-4-paden · "
+                     if "cumulative_exact_paths" in breadth else "")
             live += (f"<p>{number(breadth['cumulative_pairs'])} vergelijkingen · "
-                     f"{number(breadth['cumulative_exact_families'])} geteste productfamilies in totaal.</p>")
+                     f"{paths}{number(breadth['cumulative_exact_families'])} geteste productfamilies in totaal.</p>")
         if fit := running.get("training"):
             live += table(("Training", "Waarde"), fit.items())
         live += "</aside>"
