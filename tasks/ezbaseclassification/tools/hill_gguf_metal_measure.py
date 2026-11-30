@@ -5,7 +5,7 @@ import ctypes
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
-from math import isfinite
+from math import ceil, isfinite
 import os
 from pathlib import Path
 from statistics import median
@@ -154,17 +154,20 @@ def score_panel(classifier, config, arm, output, startup):
         if classifier.decision is None or not result["scores"]:
             raise ValueError(f"Expected a model forward for the frozen benchmark case {row['id']}")
         result["token_identity"] = token_identity(classifier, arm)
+        if "cohort" in row:
+            result["cohort"] = row["cohort"]
         measured.append(result)
-        if len(measured) % 16 == 0:
+        if len(measured) % config.get("progress_interval", 16) == 0:
             update_current(phase=f"{arm} measured {len(measured)} of {len(cases)} matched cases",
                            device=arm, hill_metrics={"measured cases on this arm": len(measured)})
     forwards = [row["seconds"] for row in measured]
-    case_seconds = sum(row["case_seconds"] for row in measured)
+    latencies = sorted(row["case_seconds"] for row in measured)
+    case_seconds = sum(latencies)
     return {
         "startup_seconds": startup, "warmup_seconds": warmup_time,
         "forward_seconds": sum(forwards), "median_forward_seconds": median(forwards),
         "scoring_seconds": case_seconds, "cases_per_minute": len(measured) * 60 / case_seconds,
-        "median_case_seconds": median(row["case_seconds"] for row in measured),
+        "median_case_seconds": median(latencies), "p95_case_seconds": latencies[ceil(0.95 * len(latencies)) - 1],
         "decision_metrics": summarize(measured), "peak_rss_bytes": macos_peak_memory(),
         "accepted": persist(output.with_suffix(".jsonl.gz"), measured),
     }
@@ -172,9 +175,11 @@ def score_panel(classifier, config, arm, output, startup):
 
 def compare(earlier, later):
     previous = {row["id"]: row for row in earlier}
+    if previous.keys() != {row["id"] for row in later} or len(earlier) != len(later):
+        raise ValueError("The compared traces must cover the same cases")
     counts, changes = comparisons(later, previous)
     drift = []
-    decision_changes = 0
+    decisions = []
     for row in later:
         old = previous[row["id"]]
         if row["token_identity"] != old["token_identity"] or row["scores"].keys() != old["scores"].keys():
@@ -182,10 +187,15 @@ def compare(earlier, later):
         anchor = old["answer"]
         drift.append(max(abs((row["scores"][key] - row["scores"][anchor])
                              - (old["scores"][key] - old["scores"][anchor])) for key in old["scores"]))
-        decision_changes += (row["status"], row["prediction"]) != (old["status"], old["prediction"])
+        if (row["status"], row["prediction"]) != (old["status"], old["prediction"]):
+            fields = ("status", "prediction", "reason", "answer", "confidence")
+            decisions.append({"id": row["id"], "expected": row["expected"],
+                              "before": {key: old[key] for key in fields},
+                              "after": {key: row[key] for key in fields}})
     if not drift or not all(map(isfinite, drift)):
         raise ValueError("The comparison requires finite scores from matched cases")
-    return {"counts": counts, "changed_decisions": decision_changes, "example_changes": changes,
+    return {"counts": counts, "changed_decisions": len(decisions), "example_changes": changes,
+            "decision_examples": decisions[:20],
             "median_max_centered_logit_delta": median(drift), "max_centered_logit_delta": max(drift)}
 
 

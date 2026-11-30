@@ -50,6 +50,7 @@ SESSION_TOPICS = (
     ("breadth-8h", "Dekking van het Teacher-archief"),
     ("breadth-5h", "Dekking van het Teacher-archief"),
     ("acceleration-validation", "Snelheidsproef en brede kwaliteitsmeting"),
+    ("gguf-one-hour", "F16 en Q8 op Apple M1"),
     ("confidence", "Confidence en invoer"), ("native-recall", "Leveranciersproef en shortlist"),
     ("direct-catalog", "Catalogusproeven"), ("catalog-completion", "Catalogusdekking aanvullen"),
     ("catalog-breadth", "Catalogusdekking uitbreiden"), ("catalog-coverage", "Catalogusdekking opbouwen"),
@@ -483,15 +484,20 @@ def inference_panel(archives):
     def decimal(value):
         return f"{value:.1f}".replace(".", ",")
 
+    seconds = [("p95_case_seconds", "p95 per artikel"), ("conversion_seconds", "MLX-export")]
+    extra = [(key, label) for key, label in seconds if any(key in arm for arm in benchmark["arms"])]
     rows = [
         (arm["label"], decimal(arm["cases_per_minute"]), exact_text(arm["correct"], arm["eligible"]),
-         f"{decimal(arm['conversion_seconds'])} s" if "conversion_seconds" in arm else "—")
+         *(f"{decimal(arm[key])} s" if key in arm else "—" for key, _ in extra))
         for arm in benchmark["arms"]
     ]
+    selected = benchmark.get("selected_backend")
+    preference = f"<p><strong>Lokale voorkeur</strong> {escape(selected)}.</p>" if selected else ""
     return panel("Inferentiesnelheid op Apple M1", (
         f"<p>Dezelfde {number(benchmark['cases'])} producten per variant, gemeten na opwarming. "
         f"{session_link(session, 'Bekijk de benchmark')}.</p>"
-        + scroll_table(("Variant", "Artikelen per minuut", "Exact niveau 4", "MLX-export"), rows)
+        + preference
+        + scroll_table(("Variant", "Artikelen per minuut", "Exact niveau 4", *(label for _, label in extra)), rows)
     ))
 
 

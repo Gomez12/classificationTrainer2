@@ -972,7 +972,12 @@
     "experiments/runs/teacher-breadth-5h-20261130-01-prioritize-undermeasured-archive-paths.json",
     "experiments/runs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json",
     "experiments/runs/teacher-mlx-quantized-20261130-01-export-and-compare-eight-and-four-bit.json",
-    "experiments/runs/teacher-gguf-precision-metal-20261130-01-compare-f16-q8-q6-q4.json"
+    "experiments/runs/teacher-gguf-precision-metal-20261130-01-compare-f16-q8-q6-q4.json",
+    "experiments/runs/teacher-gguf-one-hour-20261130-01-compare-f16-q8.json",
+    "experiments/runs/teacher-gguf-one-hour-20261130-02-compare-f16-q8.json",
+    "experiments/runs/teacher-gguf-one-hour-20261130-03-compare-f16-q8.json",
+    "experiments/runs/teacher-gguf-one-hour-20261130-04-compare-f16-q8.json",
+    "experiments/runs/teacher-gguf-one-hour-20261130-05-compare-f16-q8.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1796,7 +1801,8 @@
     "experiments/evaluations/teacher-breadth-5h-20261130.json",
     "experiments/evaluations/teacher-q8-metal-20261130.json",
     "experiments/evaluations/teacher-mlx-quantized-20261130.json",
-    "experiments/evaluations/teacher-gguf-precision-metal-20261130.json"
+    "experiments/evaluations/teacher-gguf-precision-metal-20261130.json",
+    "experiments/evaluations/teacher-gguf-one-hour-20261130.json"
   ],
   "known_problems": [
     "The cumulative archive replay measures 84.4% exact at level 4 across 9,723 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
@@ -1821,7 +1827,7 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Confirm the F16 GGUF Metal candidate on a larger frozen supplier and synthetic panel and repeat the speed measurement before changing the default. Revalidate confidence for the selected runtime.",
+    "Use the pinned local F16 GGUF Metal backend for Context 912 inference evaluation on this Apple M1. Revalidate confidence on the selected backend before publishing confidence-bearing Metal output.",
     "Prioritize still unmeasured exact archive paths, with an explicit check on underrepresented source and language strata. Keep independent supplier cohorts separate from retrospective Golden Synthetic results.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
@@ -2158,6 +2164,15 @@
       "evaluation": "experiments/evaluations/teacher-gguf-precision-metal-20261130.json",
       "report": "deliverables/CurrentState/session-teacher-gguf-precision-metal-20261130.html",
       "experimental_seconds": 513.684,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-gguf-one-hour-20261130",
+      "started_at": "2026-11-30T09:38:51.159723+00:00",
+      "finished_at": "2026-11-30T10:39:41.395879+00:00",
+      "evaluation": "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
+      "report": "deliverables/CurrentState/session-teacher-gguf-one-hour-20261130.html",
+      "experimental_seconds": 3267.397,
       "status": "completed"
     }
   ],
@@ -3657,6 +3672,68 @@
       "protected_broad_calibration": {
         "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-138-verify-independent-broad-exact-and-confidence-metrics-with-the-signed-profile.json",
         "sha256": "88f430a0fed8a1284067249ffc2b2ce2b06d7d6499bdeea85056963423c607c5"
+      }
+    },
+    "local_inference_backend": {
+      "status": "selected_for_local_inference_evaluation",
+      "preferred": {
+        "path": ".artifacts/ezbaseclassification/webtest-gguf-build/Context-912-F16.gguf",
+        "sha256": "0ada0aa67c91f35a99627b8a79a593eab370d0ad173c9e82028e26506ae91670",
+        "bytes": 3466625568,
+        "precision": "F16"
+      },
+      "lower_memory_alternative": {
+        "path": ".artifacts/ezbaseclassification/teacher-confidence-6h-20261129/teacher-confidence-6h-20261129-33-build-an-eight-bit-variant-from-the-verified-f16-model-Q8_0.gguf",
+        "sha256": "e99d75e58b85c6b64f544243528216f92532c7f7b1e1980a8f7c90d02d0b239e",
+        "bytes": 1846237728,
+        "precision": "Q8_0"
+      },
+      "machine": {
+        "gpu": "Apple M1",
+        "unified_memory_bytes": 17179869184,
+        "platform": "macOS-26.5.1-arm64-arm-64bit"
+      },
+      "runtime": {
+        "engine": "llama.cpp",
+        "build": "b12758",
+        "commit": "5a09582d8",
+        "metal_device": "MTL0",
+        "offloaded_layers": 25,
+        "context_tokens": 8192,
+        "cpu_threads": 4,
+        "libraries": {
+          ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libllama.1.1.0.dylib": "1ff3fed7122749fb11af53db7c3a91d8d80c145d22bfa7fe9fd1b5b143684b1b",
+          ".artifacts/ezbaseclassification/webtest-gguf-build/mac/llama-b12758/libggml-metal.1.1.0.dylib": "e9d5d2d8612fc85a97a7c560dafe6a77ae017f2541d80bde8f3085d0a7d0ceb4"
+        }
+      },
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+        "steps": 912,
+        "examples": 11434,
+        "files": {
+          "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+          "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+          "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "catalog": "ezbase-574510655b86489b2bfb",
+      "model": {
+        "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+        "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+        "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+      },
+      "selection_reason": "F16 led all four warm scoring blocks at closely matched exact and review quality. Q8_0 reduced peak process RSS and weight size.",
+      "session": "teacher-gguf-one-hour-20261130",
+      "evaluation": "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
+      "summary": {
+        "path": ".artifacts/ezbaseclassification/teacher-gguf-one-hour-20261130/assessment-final.json",
+        "sha256": "9dfa347ae75e2d2a1e9b8e1394dd010e8fbd47e7559045905a152243bf919695"
+      },
+      "configuration": {
+        "path": "experiments/configs/teacher-gguf-one-hour-20261130-01-compare-f16-q8.json",
+        "sha256": "6a9f8badb0d286739a042a9bcb8dc786dec87b35f3e12574c0957a2ce19b4552"
       }
     }
   },

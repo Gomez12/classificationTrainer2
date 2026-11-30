@@ -1,6 +1,8 @@
 # Apple Silicon inference for EZ-base classification
 
-Research date 2026-11-30. Target hardware is an Apple M1 with 16 GiB of unified memory. The archive reference scores each article with LFM3-1.7B and the Context 912 PEFT adapter, using scalar PyTorch Float32 on MPS. The model scores the next-token forms of the offered option symbols and the review symbol `X`. It keeps only the final logit row. Prompt processing therefore dominates the model workload. In Run 2 of the broad archive session, forwards took 6,492 of 7,160 scoring seconds and the run completed 26.64 paired cases per minute. Chat decode tokens per second cannot predict this workload's throughput. [Exact option scorer](../tools/hill_model.py), [Broad archive session](../deliverables/CurrentState/session-teacher-breadth-8h-20261129.html)
+Research date 2026-11-30. Target hardware is an Apple M1 with 16 GiB of unified memory. F16 GGUF Metal is the selected local inference benchmark backend for Context 912. Q8_0 GGUF Metal is the lower-memory alternative. [Local selection](../TASK_STATE.json), [One-hour comparison](../deliverables/CurrentState/session-teacher-gguf-one-hour-20261130.html)
+
+The archive reference scores each article with LFM3-1.7B and the Context 912 PEFT adapter, using scalar PyTorch Float32 on MPS. The model scores the next-token forms of the offered option symbols and the review symbol `X`. It keeps only the final logit row. Prompt processing dominates the model workload. In Run 2 of the broad archive session, forwards took 6,492 of 7,160 scoring seconds and the run completed 26.64 paired cases per minute. Chat decode tokens per second cannot predict this workload's throughput. [Exact option scorer](../tools/hill_model.py), [Broad archive session](../deliverables/CurrentState/session-teacher-breadth-8h-20261129.html)
 
 ## Runtime options
 
@@ -48,4 +50,21 @@ The follow-up replayed the same 48 products and reran F16 and Q8_0 alongside Q6_
 | Q6_K | 26.88 | 1.78 s | 35/40 | 14/16 | 46/48 | 1.43 GB |
 | Q4_K_M | 27.32 | 1.75 s | 30/40 | 11/16 | 42/48 | 1.10 GB |
 
-All four variants reviewed all eight controls. Q6_K moved one wrong supplier prediction to review and issued one wrong synthetic classification where F16 reviewed. Q4_K_M moved six issued decisions to review, five of which had been correct. It recovered no exact paths and had zero wrong issued decisions on this panel. Model forwards accounted for about 86–87% of warm scoring time. F16 and Q8_0 had measured 29.00 and 29.59 articles per minute in the previous run, so the order of those two changed between the two sequential comparisons. The compact panel supports keeping F16 first for larger confirmation and Q8_0 as a smaller export with identical final decisions in these runs.
+All four variants reviewed all eight controls. Q6_K moved one wrong supplier prediction to review and issued one wrong synthetic classification where F16 reviewed. Q4_K_M moved six issued decisions to review, five of which had been correct. It recovered no exact paths and had zero wrong issued decisions on this panel. Model forwards accounted for about 86–87% of warm scoring time. F16 and Q8_0 had measured 29.00 and 29.59 articles per minute in the previous run, so the order of those two changed between the two sequential comparisons.
+
+### One-hour F16 and Q8_0 confirmation
+
+Four complete blocks covered 686 distinct product groups across 594 catalog families. The panel included 180 previously adjudicated supplier articles and 506 protected synthetic cases. It excluded the original 48 benchmark products and fitted families. Each arm used the same input and option token IDs within each block. F16 and Q8_0 each started two blocks, with a separate process and four warmup articles per arm. The session deadline cut short a fifth block, which was excluded from the paired totals. [One-hour session](../deliverables/CurrentState/session-teacher-gguf-one-hour-20261130.html), [Archived results](../experiments/evaluations/teacher-gguf-one-hour-20261130.json)
+
+| Metric | F16 | Q8_0 |
+| --- | ---: | ---: |
+| Warm articles per minute | 31.44 | 30.73 |
+| Model-only articles per minute | 40.64 | 37.15 |
+| End-to-end p95 per article | 2.75 s | 2.74 s |
+| Exact level-4 paths | 354/471 | 353/471 |
+| Exact verified supplier paths | 67/88 | 67/88 |
+| Negative controls sent to review | 165/215 | 166/215 |
+| Weight file | 3.47 GB | 1.85 GB |
+| Peak process RSS | 5.14 GB | 3.55 GB |
+
+F16 led warm throughput by 2.28% overall and by 0.38–4.87% across the four blocks. Both variants made the same final decision on 675 of 686 articles. F16 leads for local inference on this M1 because it consistently processed more articles per minute at closely matched classification quality. Q8_0 retained matching verified supplier exactness with a 47% smaller weight file and about 31% lower measured peak process RSS. The persisted selection fingerprints the merged weights, checkpoint, catalog and local llama.cpp Metal runtime. The speed and quality measurements used the CPU confidence formula as a comparative diagnostic. [Local selection](../TASK_STATE.json)
