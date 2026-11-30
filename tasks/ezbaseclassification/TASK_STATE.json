@@ -970,7 +970,8 @@
     "experiments/runs/teacher-breadth-8h-20261129-03-extend-replay-across-new-level-four-paths.json",
     "experiments/runs/teacher-breadth-8h-20261129-04-extend-replay-across-new-level-four-paths.json",
     "experiments/runs/teacher-breadth-5h-20261130-01-prioritize-undermeasured-archive-paths.json",
-    "experiments/runs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json"
+    "experiments/runs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json",
+    "experiments/runs/teacher-mlx-quantized-20261130-01-export-and-compare-eight-and-four-bit.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1792,7 +1793,8 @@
     "experiments/evaluations/teacher-archive-replay-2h-20261129.json",
     "experiments/evaluations/teacher-breadth-8h-20261129.json",
     "experiments/evaluations/teacher-breadth-5h-20261130.json",
-    "experiments/evaluations/teacher-q8-metal-20261130.json"
+    "experiments/evaluations/teacher-q8-metal-20261130.json",
+    "experiments/evaluations/teacher-mlx-quantized-20261130.json"
   ],
   "known_problems": [
     "The cumulative archive replay measures 84.4% exact at level 4 across 9,723 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
@@ -1817,7 +1819,7 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Measure complete 8-bit and 4-bit MLX conversion and inference from the frozen Context 912 checkpoint on the same 48-family panel.",
+    "Confirm the F16 GGUF Metal candidate on a larger frozen supplier and synthetic panel and repeat the speed measurement before changing the default. Revalidate confidence for the selected runtime.",
     "Prioritize still unmeasured exact archive paths, with an explicit check on underrepresented source and language strata. Keep independent supplier cohorts separate from retrospective Golden Synthetic results.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
@@ -2136,6 +2138,15 @@
       "evaluation": "experiments/evaluations/teacher-q8-metal-20261130.json",
       "report": "deliverables/CurrentState/session-teacher-q8-metal-20261130.html",
       "experimental_seconds": 708.159,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-mlx-quantized-20261130",
+      "started_at": "2026-11-30T08:57:45.368459+00:00",
+      "finished_at": "2026-11-30T09:05:02.384802+00:00",
+      "evaluation": "experiments/evaluations/teacher-mlx-quantized-20261130.json",
+      "report": "deliverables/CurrentState/session-teacher-mlx-quantized-20261130.html",
+      "experimental_seconds": 387.354,
       "status": "completed"
     }
   ],

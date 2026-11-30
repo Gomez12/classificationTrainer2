@@ -134,36 +134,40 @@ def measure_arm(config, arm, output):
     classifier.warm()
     startup = monotonic() - launch_time
     try:
-        warm_started = monotonic()
-        for row in rows(config["warmup"]):
-            classifier.measure(row)
-        warmup_time = monotonic() - warm_started
-        measured = []
-        cases = rows(config["panel"])
-        for row in cases:
-            began = monotonic()
-            result = classifier.measure(row)
-            result["case_seconds"] = monotonic() - began
-            if classifier.decision is None or not result["scores"]:
-                raise ValueError(f"Expected a model forward for the frozen benchmark case {row['id']}")
-            result["token_identity"] = token_identity(classifier, arm)
-            measured.append(result)
-            if len(measured) % 16 == 0:
-                update_current(phase=f"{arm} measured {len(measured)} of {len(cases)} matched cases",
-                               device=arm, hill_metrics={"measured cases on this arm": len(measured)})
-        forwards = [row["seconds"] for row in measured]
-        case_seconds = sum(row["case_seconds"] for row in measured)
-        write_json(output, {
-            "startup_seconds": startup, "warmup_seconds": warmup_time,
-            "forward_seconds": sum(forwards), "median_forward_seconds": median(forwards),
-            "scoring_seconds": case_seconds, "cases_per_minute": len(measured) * 60 / case_seconds,
-            "median_case_seconds": median(row["case_seconds"] for row in measured),
-            "decision_metrics": summarize(measured), "peak_rss_bytes": macos_peak_memory(),
-            "accepted": persist(output.with_suffix(".jsonl.gz"), measured),
-        })
+        write_json(output, score_panel(classifier, config, arm, output, startup))
     finally:
         if arm != "mps":
             classifier.model.close()
+
+
+def score_panel(classifier, config, arm, output, startup):
+    warm_started = monotonic()
+    for row in rows(config["warmup"]):
+        classifier.measure(row)
+    warmup_time = monotonic() - warm_started
+    measured = []
+    cases = rows(config["panel"])
+    for row in cases:
+        began = monotonic()
+        result = classifier.measure(row)
+        result["case_seconds"] = monotonic() - began
+        if classifier.decision is None or not result["scores"]:
+            raise ValueError(f"Expected a model forward for the frozen benchmark case {row['id']}")
+        result["token_identity"] = token_identity(classifier, arm)
+        measured.append(result)
+        if len(measured) % 16 == 0:
+            update_current(phase=f"{arm} measured {len(measured)} of {len(cases)} matched cases",
+                           device=arm, hill_metrics={"measured cases on this arm": len(measured)})
+    forwards = [row["seconds"] for row in measured]
+    case_seconds = sum(row["case_seconds"] for row in measured)
+    return {
+        "startup_seconds": startup, "warmup_seconds": warmup_time,
+        "forward_seconds": sum(forwards), "median_forward_seconds": median(forwards),
+        "scoring_seconds": case_seconds, "cases_per_minute": len(measured) * 60 / case_seconds,
+        "median_case_seconds": median(row["case_seconds"] for row in measured),
+        "decision_metrics": summarize(measured), "peak_rss_bytes": macos_peak_memory(),
+        "accepted": persist(output.with_suffix(".jsonl.gz"), measured),
+    }
 
 
 def compare(earlier, later):

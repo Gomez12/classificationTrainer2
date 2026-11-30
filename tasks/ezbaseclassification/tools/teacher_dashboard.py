@@ -472,6 +472,29 @@ def segment_table(label, rows):
     ])
 
 
+def inference_panel(archives):
+    for session, archive in reversed(archives.items()):
+        benchmark = archive.get("final", {}).get("inference_benchmark")
+        if benchmark:
+            break
+    else:
+        return ""
+
+    def decimal(value):
+        return f"{value:.1f}".replace(".", ",")
+
+    rows = [
+        (arm["label"], decimal(arm["cases_per_minute"]), exact_text(arm["correct"], arm["eligible"]),
+         f"{decimal(arm['conversion_seconds'])} s" if "conversion_seconds" in arm else "—")
+        for arm in benchmark["arms"]
+    ]
+    return panel("Inferentiesnelheid op Apple M1", (
+        f"<p>Dezelfde {number(benchmark['cases'])} producten per variant, gemeten na opwarming. "
+        f"{session_link(session, 'Bekijk de benchmark')}.</p>"
+        + scroll_table(("Variant", "Artikelen per minuut", "Exact niveau 4", "MLX-export"), rows)
+    ))
+
+
 def evidence_note(result, description):
     return f"<p>{description} {session_link(result.session, 'Sessie openen')}.</p>"
 
@@ -697,7 +720,8 @@ def render_dashboard(task, state, progress, path):
         "<header><span class='status'>" + status + "</span><h1>EZ-base classificatie</h1>"
         f"<p class='model'>Geselecteerd model · {escape(model)}</p>{nav}</header>{live}"
         + section("huidig", "Huidige status", overview)
-        + section("voortgang", "Voortgang over tijd", f"<div class='columns'>{panel_content}</div>")
+        + section("voortgang", "Voortgang over tijd",
+                  inference_panel(archives) + f"<div class='columns'>{panel_content}</div>")
         + section("sessies", "Eerdere sessies", session_list(task, sessions, archives, checkpoints, protected))
         + section("training", "Waar is verbetering te halen?", training)
         + folded("Versies en openstaande acties", technical)
