@@ -21,7 +21,7 @@ from hill_multiview_menus import candidate_menus
 from hill_panels import menu_views
 from hill_preview_acceleration import comparisons, macos_peak_memory
 from hill_preview_device_compare import DevicePreview, require_device
-from teacher import FOLDER, PROGRESS, update_current
+from teacher import FOLDER, PROGRESS, TASK, update_current
 
 from runtime.catalog import terms
 from runtime.retrieval import evidence_terms
@@ -86,20 +86,32 @@ def language_priority(cases, language):
 def prior_decisions(config, indexed):
     """Reuse protected case decisions from the same preview and archive."""
     prior = {}
+    backends = config.get("previous_replay_backends", [config["accelerator"]])
     for descriptor in config.get("previous_replays", ()):
         path = ROOT / descriptor["path"]
         if digest(path) != descriptor["sha256"]:
             raise ValueError("The scored archive receipt changed")
         receipt = read_json(path)
         for receipt_key, config_key in (("catalog", "catalog"), ("confidence_profile", "confidence_profile"),
-                                        ("source_archive", "corpus"), ("backend", "accelerator")):
+                                        ("source_archive", "corpus")):
             if receipt[receipt_key] != config[config_key]:
                 raise ValueError(f"The continuation changed {receipt_key}")
+        backend = receipt["backend"]
+        if backend not in backends:
+            raise ValueError(f"Unregistered previous backend: {backend}")
+        if "previous_replay_backends" in config:
+            journal = read_json(TASK / "experiments/runs" / f"{path.stem}.json")
+            for key in ("adapter", "rank_margins", "typed_choice_locale", "models", "current_catalog"):
+                if journal.get(key) != config.get(key):
+                    raise ValueError(f"Previous archive replay changed {key}: {path.stem}")
+            profile = config["profile_descriptor"]
+            if journal["inputs"].get(profile["path"]) != profile["sha256"]:
+                raise ValueError(f"Previous archive replay used a different profile file: {path.stem}")
         for row in rows(receipt["accepted"]):
             original = indexed[row["id"]]
             if row["id"] in prior or any(row[key] != original[key] for key in ("expected", "group", "format")):
                 raise ValueError("Previously scored decisions duplicate or change a frozen archive case")
-            prior[row["id"]] = row
+            prior[row["id"]] = {**row, "replay_backend": backend}
     return list(prior.values())
 
 
@@ -201,6 +213,42 @@ def breakdown(records, old, cases):
     return result
 
 
+def replay_classifier(config, reference, device):
+    if device == "f16-metal":
+        from hill_gguf_metal_measure import MetalGGUFPreview
+
+        return MetalGGUFPreview(reference, config, device), device, None
+
+    import torch
+
+    fallback_reason = None
+    try:
+        require_device(torch, device)
+    except RuntimeError as error:
+        fallback_reason = str(error)
+        device = "cpu"
+    return DevicePreview(reference, device), device, fallback_reason
+
+
+def backend_bridge(classifier, config, previous, indexed, trace):
+    if not config.get("bridge_cases"):
+        return {}
+    reference = {row["id"]: row for row in previous if row["replay_backend"] == "mps"}
+    rng = Random(config["seed"])
+    selected = []
+    for expected, limit in config["bridge_cases"].items():
+        cases = [indexed[row["id"]] for row in reference.values() if bool(row["expected"]) == (expected == "exact")]
+        selected.extend(breadth_order(cases, rng)[:limit])
+    measured = []
+    for case in selected:
+        row = classifier.measure({**case, "menu": current_menu(classifier, case)})
+        trace.write(json.dumps({"scope": "backend-bridge", "result": row}, allow_nan=False) + "\n")
+        measured.append(row)
+    trace.flush()
+    paired, examples = comparisons(measured, reference)
+    return {"comparison": "mps -> f16-metal", "counts": paired, "examples": examples}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -214,8 +262,6 @@ def main():
     partial = FOLDER / "replay-live.json"
     os.environ.setdefault("HF_MODULES_CACHE", str(ROOT / ".artifacts/ezbaseclassification/web-test/transformers-modules"))
     os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "0"
-    import torch
-
     reference = load_reference("cpu")
     _, recipe, catalog, _, typed_locale, profile = reference
     if (catalog.version != config["catalog"] or not profile or profile.identifier != config["confidence_profile"]
@@ -245,19 +291,13 @@ def main():
             or {row["evidence"] for row in sentinels} & {row["evidence"] for row in ordered}):
         raise ValueError("The signed parity and archival panels share a case or original product evidence")
 
-    device = config["accelerator"]
-    fallback_reason = None
-    try:
-        require_device(torch, device)
-    except RuntimeError as error:
-        fallback_reason = str(error)
-        device = "cpu"
-    classifier = DevicePreview(reference, device)
+    classifier, device, fallback_reason = replay_classifier(config, reference, config["accelerator"])
     if classifier.base_reference != progress["model"]:
         raise ValueError("The replay loaded a different pinned model reference")
     classifier.warm()
     warm_seconds = monotonic() - started
-    parity, parity_changes, decisions = {}, [], []
+    parity, parity_changes, bridge, decisions = {}, [], {}, []
+    model_forwards = 0
     with checkpoint.open("x", encoding="utf-8") as trace:
         if device != "cpu":
             paired = []
@@ -267,12 +307,14 @@ def main():
                 trace.write(json.dumps({"scope": "signed-cpu-parity", "result": observed}, allow_nan=False) + "\n")
                 trace.flush()
             parity, parity_changes = comparisons(paired, cpu)
-            if any(parity.get(f"changed_{key}") for key in ("status", "prediction", "reason")):
+            if device == "mps" and any(parity.get(f"changed_{key}") for key in ("status", "prediction", "reason")):
                 fallback_reason = "Metal changed an outcome in the signed CPU parity panel."
                 del classifier
                 device = "cpu"
                 classifier = DevicePreview(reference, device)
                 classifier.warm()
+        if device == "f16-metal":
+            bridge = backend_bridge(classifier, config, previous, indexed, trace)
         replay_started = monotonic()
         next_snapshot = replay_started + 30
         next_dashboard = replay_started + 120
@@ -289,6 +331,7 @@ def main():
             if predicted is not None and (predicted not in catalog.nodes or predicted not in observed["menu"]):
                 raise ValueError("Preview returned an invalid catalog path")
             decisions.append(observed)
+            model_forwards += observed["reference_key"] is not None
             trace.write(json.dumps({"scope": "historical-replay", "result": observed}, allow_nan=False) + "\n")
             trace.flush()
             now = monotonic()
@@ -300,7 +343,7 @@ def main():
                                      "breadth": breadth,
                                      "pairs_per_minute": len(decisions) * 60 / elapsed,
                                      "matched": measured, "parity": parity, "fallback_reason": fallback_reason,
-                                     "model_forwards": classifier.new_model_forwards})
+                                     "model_forwards": model_forwards})
                 next_snapshot = now + 30
                 if now >= next_dashboard:
                     current = measured["current"]
@@ -315,17 +358,24 @@ def main():
               "scope": config["scope"], "source_archive": config["corpus"], "historical_full": historical_full,
               "schedule": schedule, "matched": matched_metrics(decisions, historical),
               "breakdowns": breakdown(decisions, historical, indexed), "parity": parity, "parity_changes": parity_changes,
+              "backend_bridge": bridge,
               "fallback_reason": fallback_reason, "complete_archive": len(decisions) == len(ordered),
               "breadth": breadth_counts(decisions, previous),
               "pairs": len(decisions), "pairs_per_minute": len(decisions) * 60 / elapsed,
               "startup_seconds": warm_seconds, "replay_seconds": monotonic() - replay_started, "seconds": elapsed,
-              "forward_seconds": sum(row["seconds"] for row in decisions), "model_forwards": classifier.new_model_forwards,
+              "forward_seconds": sum(row["seconds"] for row in decisions), "model_forwards": model_forwards,
               "peak_rss_bytes_on_macos": macos_peak_memory(),
               "checkpoint": {"path": checkpoint.relative_to(ROOT).as_posix(), "sha256": digest(checkpoint)},
               "accepted": persist(output.with_suffix(".jsonl.gz"), decisions)}
     if previous and device == config["accelerator"]:
-        result["cumulative"] = {"matched": matched_metrics(previous + decisions, historical),
-                                "breakdowns": breakdown(previous + decisions, historical, indexed)}
+        combined = previous + decisions
+        by_backend = defaultdict(list)
+        for row in combined:
+            by_backend[row.get("replay_backend", device)].append(row)
+        result["cumulative"] = {"matched": matched_metrics(combined, historical),
+                                "breakdowns": breakdown(combined, historical, indexed),
+                                "by_backend": {name: matched_metrics(values, historical)
+                                               for name, values in by_backend.items()}}
     write_json(output, result)
     update_current(phase=f"Archived {len(decisions):,} matched Teacher comparisons", device=device,
                    hill_metrics={"paired cases": len(decisions), "pairs per minute": round(result["pairs_per_minute"], 2),
