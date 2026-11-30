@@ -1,4 +1,4 @@
-"""Compare matched PyTorch MPS, F16 GGUF Metal and Q8 GGUF Metal inference."""
+"""Compare matched option scoring on PyTorch MPS and GGUF Metal."""
 
 import argparse
 import ctypes
@@ -203,29 +203,39 @@ def main():
     started = monotonic()
     assert_inputs(config)
     stop = bounded_stop(started, config, read_json(PROGRESS), reserve=25)
+    archived_arms = {}
+    if config.get("reference_measurement"):
+        reference = read_json(ROOT / config["reference_measurement"])
+        for key in ("panel", "catalog", "confidence_profile"):
+            if reference[key] != config[key]:
+                raise ValueError(f"The reference measurement differs on {key}")
+        archived_arms = reference["arms"]
     artifacts = {}
     for arm in config["arm_order"]:
-        update_current(phase=f"Loading {arm} for exact option scoring", device=arm)
+        update_current(phase=f"Loading {arm} for exact option scoring", device=arm,
+                       hill_metrics={"measured cases on this arm": 0})
         subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()),
                         "--config", str(args.config), "--arm", arm], check=True, timeout=stop - monotonic())
         artifacts[arm] = read_json(target.with_name(f"{target.stem}-{arm}.json"))
-    results = {arm: rows(report["accepted"]) for arm, report in artifacts.items()}
+    available = {**archived_arms, **artifacts}
+    default_pairs = [("mps", "f16-metal"), ("mps", "q8-metal"), ("f16-metal", "q8-metal")]
+    pairs = config.get("comparison_pairs", default_pairs)
+    results = {arm: rows(available[arm]["accepted"]) for arm in {arm for pair in pairs for arm in pair}}
     matched = {}
-    for baseline, candidate in (("mps", "f16-metal"), ("mps", "q8-metal"), ("f16-metal", "q8-metal")):
+    for baseline, candidate in pairs:
         stats = compare(results[baseline], results[candidate])
-        stats["scoring_speedup"] = artifacts[candidate]["cases_per_minute"] / artifacts[baseline]["cases_per_minute"]
-        stats["forward_speedup"] = artifacts[baseline]["forward_seconds"] / artifacts[candidate]["forward_seconds"]
+        earlier, later = available[baseline], available[candidate]
+        stats["scoring_speedup"] = later["cases_per_minute"] / earlier["cases_per_minute"]
+        stats["forward_speedup"] = earlier["forward_seconds"] / later["forward_seconds"]
         matched[f"{baseline} -> {candidate}"] = stats
     summary = {"catalog": config["catalog"], "confidence_profile": config["confidence_profile"],
                "panel": config["panel"], "arms": artifacts, "comparisons": matched,
                "seconds": monotonic() - started}
     write_json(target, summary)
-    update_current(phase="Completed matched PyTorch MPS and GGUF Metal comparisons",
+    update_current(phase="Completed matched option scoring comparisons",
                    device="Metal", hill_metrics={
-                       "paired cases": len(results["mps"]),
-                       "PyTorch MPS cases per minute": artifacts["mps"]["cases_per_minute"],
-                       "F16 Metal cases per minute": artifacts["f16-metal"]["cases_per_minute"],
-                       "Q8 Metal cases per minute": artifacts["q8-metal"]["cases_per_minute"],
+                       "paired cases": config["panel"]["records"],
+                       **{f"{arm} cases per minute": report["cases_per_minute"] for arm, report in artifacts.items()},
                    }, scores={"Matched option scoring": {arm: report["decision_metrics"]
                                                         for arm, report in artifacts.items()}},
                    provenance={"path": target.relative_to(ROOT).as_posix(), "sha256": digest(target)})

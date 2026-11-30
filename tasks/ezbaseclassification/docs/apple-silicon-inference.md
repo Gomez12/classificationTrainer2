@@ -36,3 +36,16 @@ The panel had 48 products from distinct families, including 16 verified supplier
 All five backends reviewed all eight controls. Q8_0 GGUF had approximately 2% higher article throughput than F16 and slightly slower model forwards in this one comparison. The F16 arm also moved the raw option scores less. At 4 bits, MLX gained two correct synthetic classifications and lost one net correct supplier classification. The signed confidence profile was reused to compare decisions. This run did not calibrate a new profile or establish a repeatability interval. F16 GGUF Metal is the candidate for frozen confirmation.
 
 Each MLX export started with the original BF16 checkpoint and the saved LoRA adapter. The script merged both updates in Float32, cast to F16, applied affine quantization with group size 64 to supported weights, wrote the export and reloaded it. Merge and cast, quantization, and writing took 1.30 s, 0.49 s and 2.86 s for 8 bits, totaling 4.66 s. For 4 bits they took 1.27 s, 0.86 s and 0.56 s, totaling 2.69 s. Based on the observed warm rates, export alone pays for itself after two articles for 8-bit MLX and one for 4-bit MLX relative to PyTorch MPS. Neither paid for itself relative to either already exported GGUF variant because GGUF scored faster. The archived F16-to-Q8_0 conversion took 6.48 s and started from the already merged GGUF model. [MLX measurement script](../tools/hill_mlx_quantized_measure.py), [Q8_0 conversion receipt](../experiments/configs/teacher-q8-metal-20261130-01-compare-mps-f16-and-q8-metal.json)
+
+### GGUF repeat with Q6_K and Q4_K_M
+
+The follow-up replayed the same 48 products and reran F16 and Q8_0 alongside Q6_K and Q4_K_M. All four exports came from the same merged Context 912 weights. The pinned llama.cpp build offloaded all 25 layers to Metal. [Four-precision session](../deliverables/CurrentState/session-teacher-gguf-precision-metal-20261130.html)
+
+| GGUF precision | Warm articles/min | Median model forward | Exact level 4 | Supplier exact | Decisions matching F16 | Weight file |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| F16 | 33.51 | 1.42 s | 35/40 | 14/16 | 48/48 | 3.47 GB |
+| Q8_0 | 30.80 | 1.57 s | 35/40 | 14/16 | 48/48 | 1.85 GB |
+| Q6_K | 26.88 | 1.78 s | 35/40 | 14/16 | 46/48 | 1.43 GB |
+| Q4_K_M | 27.32 | 1.75 s | 30/40 | 11/16 | 42/48 | 1.10 GB |
+
+All four variants reviewed all eight controls. Q6_K moved one wrong supplier prediction to review and issued one wrong synthetic classification where F16 reviewed. Q4_K_M moved six issued decisions to review, five of which had been correct. It recovered no exact paths and had zero wrong issued decisions on this panel. Model forwards accounted for about 86–87% of warm scoring time. F16 and Q8_0 had measured 29.00 and 29.59 articles per minute in the previous run, so the order of those two changed between the two sequential comparisons. The compact panel supports keeping F16 first for larger confirmation and Q8_0 as a smaller export with identical final decisions in these runs.
