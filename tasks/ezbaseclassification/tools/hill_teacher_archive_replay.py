@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict, deque
+from contextlib import ExitStack
 from itertools import islice, zip_longest
 import json
 import os
@@ -294,11 +295,14 @@ def main():
     classifier, device, fallback_reason = replay_classifier(config, reference, config["accelerator"])
     if classifier.base_reference != progress["model"]:
         raise ValueError("The replay loaded a different pinned model reference")
-    classifier.warm()
-    warm_seconds = monotonic() - started
     parity, parity_changes, bridge, decisions = {}, [], {}, []
     model_forwards = 0
-    with checkpoint.open("x", encoding="utf-8") as trace:
+    with ExitStack() as resources:
+        classifier.warm()
+        if device == "f16-metal":
+            resources.callback(classifier.model.close)
+        warm_seconds = monotonic() - started
+        trace = resources.enter_context(checkpoint.open("x", encoding="utf-8"))
         if device != "cpu":
             paired = []
             for row in sentinels:

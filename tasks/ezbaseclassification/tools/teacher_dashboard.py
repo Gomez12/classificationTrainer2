@@ -49,6 +49,7 @@ SESSION_TOPICS = (
     ("archive-replay", "Brede vergelijking met Teacher-archief"),
     ("breadth-8h", "Dekking van het Teacher-archief"),
     ("breadth-5h", "Dekking van het Teacher-archief"),
+    ("improvement-4h", "Teacher-vergelijking en verbeterproeven"),
     ("acceleration-validation", "Snelheidsproef en brede kwaliteitsmeting"),
     ("gguf-one-hour", "F16 en Q8 op Apple M1"),
     ("confidence", "Confidence en invoer"), ("native-recall", "Leveranciersproef en shortlist"),
@@ -375,6 +376,13 @@ def archive_replay_panel(session, replay):
                               f"{exact_text(exact, eligible)} exact op niveau 4")
                    for label, exact in comparisons)
     families, family_total = replay["eligible_families"], replay["available_families"]
+    runtime_names = {"mps": "PyTorch MPS", "f16-metal": "F16 GGUF Metal"}
+    runtimes = replay.get("backend_breakdown", {})
+    runtime_table = scroll_table(("Runtime", "Gepaarde artikelen", "Exact niveau 4", "Teacher exact"), [
+        (runtime_names.get(name, name), number(score["pairs"]), exact_text(score["current_exact"], score["eligible"]),
+         exact_text(score["historical_exact"], score["eligible"]))
+        for name, score in runtimes.items()
+    ]) if runtimes else ""
     return "<div class='archive-replay'>" + panel("Brede Teacher-vergelijking", (
         f"<p><b>{number(replay['pairs'])} gepaarde Golden Synthetic-voorbeelden</b> uit alle "
         f"{number(replay['eligible_branches'])} hoofdcategorieën. Een review telt als gemist bij een exact referentiepad.</p>"
@@ -385,6 +393,7 @@ def archive_replay_panel(session, replay):
         f"<p>{exact_text(replay['reviewed_controls'], replay['controls'])} reviewcontroles terecht doorverwezen. "
         "De eerdere uitkomsten gebruikten de toenmalige keuzelijsten en beslisregels. "
         f"{session_link(session, 'Bekijk het sessieverslag')}.</p>"
+        f"{runtime_table}"
     )) + "</div>"
 
 

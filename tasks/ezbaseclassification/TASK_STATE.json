@@ -977,7 +977,16 @@
     "experiments/runs/teacher-gguf-one-hour-20261130-02-compare-f16-q8.json",
     "experiments/runs/teacher-gguf-one-hour-20261130-03-compare-f16-q8.json",
     "experiments/runs/teacher-gguf-one-hour-20261130-04-compare-f16-q8.json",
-    "experiments/runs/teacher-gguf-one-hour-20261130-05-compare-f16-q8.json"
+    "experiments/runs/teacher-gguf-one-hour-20261130-05-compare-f16-q8.json",
+    "experiments/runs/teacher-improvement-4h-20261130-01-broaden-teacher-archive-on-f16-metal.json",
+    "experiments/runs/teacher-improvement-4h-20261130-02-widen-archive-coverage-beyond-french.json",
+    "experiments/runs/teacher-improvement-4h-20261130-03-supplied-item-development.json",
+    "experiments/runs/teacher-improvement-4h-20261130-04-supplied-item-confirmation.json",
+    "experiments/runs/teacher-improvement-4h-20261130-05-supplier-evidence-check-development.json",
+    "experiments/runs/teacher-improvement-4h-20261130-06-supplier-low-score-confirmation.json",
+    "experiments/runs/teacher-improvement-4h-20261130-07-continue-archive-coverage.json",
+    "experiments/runs/teacher-improvement-4h-20261130-08-continue-archive-coverage.json",
+    "experiments/runs/teacher-improvement-4h-20261130-09-continue-archive-coverage.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1802,11 +1811,12 @@
     "experiments/evaluations/teacher-q8-metal-20261130.json",
     "experiments/evaluations/teacher-mlx-quantized-20261130.json",
     "experiments/evaluations/teacher-gguf-precision-metal-20261130.json",
-    "experiments/evaluations/teacher-gguf-one-hour-20261130.json"
+    "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
+    "experiments/evaluations/teacher-improvement-4h-20261130.json"
   ],
   "known_problems": [
-    "The cumulative archive replay measures 84.4% exact at level 4 across 9,723 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
-    "The cumulative archive replay measures 84.4% exact at level 4 across 9,206 distinct paths. The primary observed misses involved selecting a nearby option or reviewing an offered exact leaf.",
+    "The cumulative archive replay measured 83.7% exact level-four classifications on 15,629 evaluated reference paths. Most misses involve a nearby offered class or an eligible review.",
+    "The independent difficult supplier panel offered only six of thirteen exact paths. Explicit role projection had no activations on original supplier inputs.",
     "The breadth-first archival replay reached 1,208/1,476 exact level-4 labels. Most misses already had the exact leaf available. The archived controls and historical menus are retrospective synthetic evidence.",
     "The independent 192-family synthetic confirmation returned 84.0 percent overall level-4 exactness, below the 90 percent broadening guide. Six eligible abstentions had the correct option at the top of the raw model scores.",
     "The current confidence profile was underconfident on the independent structured synthetic test. Its average forecast was 0.8321 and 94.5 percent of the issued paths were exact.",
@@ -1827,8 +1837,9 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Use the pinned local F16 GGUF Metal backend for Context 912 inference evaluation on this Apple M1. Revalidate confidence on the selected backend before publishing confidence-bearing Metal output.",
-    "Prioritize still unmeasured exact archive paths, with an explicit check on underrepresented source and language strata. Keep independent supplier cohorts separate from retrospective Golden Synthetic results.",
+    "Score the remaining 894 protected exact archive paths using the locked F16 baseline, prioritizing unseen strata.",
+    "Retain the explicit supplied-item projection as a scoped experimental candidate. Seek independently verified real inputs that activate it and measure its raw-input reach.",
+    "Investigate retrieval of exact variant options on original suppliers and high-risk sibling errors before changing the general review threshold.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
     "Investigate the remaining broad exact-choice misses and explicit sold-item cues before relaxing decision margins. Confirm any candidate policy on independent negative and exact source articles.",
@@ -2173,6 +2184,15 @@
       "evaluation": "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
       "report": "deliverables/CurrentState/session-teacher-gguf-one-hour-20261130.html",
       "experimental_seconds": 3267.397,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-improvement-4h-20261130",
+      "started_at": "2026-11-30T10:48:00.726463+00:00",
+      "finished_at": "2026-11-30T14:47:53.470988+00:00",
+      "evaluation": "experiments/evaluations/teacher-improvement-4h-20261130.json",
+      "report": "deliverables/CurrentState/session-teacher-improvement-4h-20261130.html",
+      "experimental_seconds": 13776.08,
       "status": "completed"
     }
   ],
@@ -3734,6 +3754,50 @@
       "configuration": {
         "path": "experiments/configs/teacher-gguf-one-hour-20261130-01-compare-f16-q8.json",
         "sha256": "6a9f8badb0d286739a042a9bcb8dc786dec87b35f3e12574c0957a2ce19b4552"
+      }
+    },
+    "explicit_supplied_item_projection_candidate": {
+      "status": "confirmed_scoped_experiment",
+      "backend": "f16-metal",
+      "catalog": "ezbase-574510655b86489b2bfb",
+      "session": "teacher-improvement-4h-20261130",
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+        "steps": 912,
+        "examples": 11434,
+        "files": {
+          "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+          "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+          "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "activation": "An explicit supplied item and excluded reference can be separated, and the projected F16 prediction agrees with a unique supplied-item path corroborated by the original source.",
+      "configuration": {
+        "path": "experiments/configs/teacher-improvement-4h-20261130-04-supplied-item-confirmation.json",
+        "sha256": "db28ed9438ed065806e814e95ed9a10a9cce834a32835cacdb93871ee62ef7dd"
+      },
+      "implementation": {
+        "path": "tools/hill_archive_supplied_item_trial.py",
+        "sha256": "5f4e02885f2afefb34a6ccdb3d127b3f419ce8768933596706e45b41a7a3f9e8"
+      },
+      "development": {
+        "path": ".artifacts/ezbaseclassification/teacher-improvement-4h-20261130/teacher-improvement-4h-20261130-03-supplied-item-development.json",
+        "sha256": "dd0e0f1d2a18a43b57a7386d24ce65b4d6d8ede1a3ee23a7c3bea8c64ed11906"
+      },
+      "confirmation": {
+        "path": ".artifacts/ezbaseclassification/teacher-improvement-4h-20261130/teacher-improvement-4h-20261130-04-supplied-item-confirmation.json",
+        "sha256": "ce88c8f225da30c572db5b49b7acfad56af40361ced12d3fe7341470b3679c8b"
+      },
+      "confirmation_metrics": {
+        "catalog_group_cases": 187,
+        "eligible": 132,
+        "baseline_exact": 104,
+        "candidate_exact": 130,
+        "control_regressions": 0,
+        "independent_supplier_articles": 113,
+        "independent_supplier_activations": 0
       }
     }
   },
