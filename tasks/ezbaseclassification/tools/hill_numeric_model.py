@@ -51,21 +51,25 @@ def token_ids(model):
     return model.torch.tensor([ids[0] for ids in options], device=model.device)
 
 
-def training_menu(row, width, catalog, seed, position, policy, *, withholding_period=11):
+def training_menu(row, width, catalog, seed, position, policy, *, withholding_period=11, shuffle=True):
     rng = Random(f"{seed}|{position}|{row['id']}")
     expected = row["expected"]
     protected_target = expected
     if withholding_period and position % withholding_period == withholding_period - 4:
         protected_target = None
-    available = [path for path in row["menus"][policy] if path != expected]
-    menu = available[:width - bool(protected_target)]
-    if protected_target:
-        menu.append(protected_target)
+    available = [path for path in row["menus"][policy] if path != expected or (protected_target and not shuffle)]
+    menu = available[:width]
+    if protected_target and protected_target not in menu:
+        if len(menu) == width:
+            menu.pop()
+        insertion = len(menu) if shuffle else rng.randrange(len(menu) + 1)
+        menu.insert(insertion, protected_target)
     if len(menu) < width:
         taken = set(menu) | {expected}
         reserves = [path for path in catalog.leaves if path not in taken]
         menu.extend(rng.sample(reserves, width - len(menu)))
-    rng.shuffle(menu)
+    if shuffle:
+        rng.shuffle(menu)
     return menu, menu.index(protected_target) + 1 if protected_target else 0
 
 

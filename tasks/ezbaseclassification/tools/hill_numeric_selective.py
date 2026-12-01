@@ -97,9 +97,11 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     for position in range(len(previous), end):
         if monotonic() >= stop:
             break
+        step_started = monotonic()
         row = source[position]
+        retain_order = config.get("retain_retrieval_order", False) and position % 3 != 2
         paths, answer = training_menu(row, 200, catalog, config["seed"], position, config["policy"],
-                                      withholding_period=config["withholding_period"])
+                                      withholding_period=config["withholding_period"], shuffle=not retain_order)
         if len(set(paths)) != 200 or set(paths) - valid_paths:
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
         data = model.encode(prompt_builder(catalog, row["evidence"], row["language"], paths))
@@ -113,15 +115,17 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         optimizer.step()
         events.append({"id": row["id"], "group": row["group"], "expected": row["expected"], "width": 200,
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
-                       "language": row["language"], "format": row["format"]})
+                       "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
+                       "retrieval_order": retain_order})
         count = len(events)
-        if count == 1 or count % 4 == 0:
+        if count == 1 or count % 2 == 0:
             saved[str(position + 1)] = save(config, progress, model, optimizer, previous + events)
         if count == 1 or monotonic() - recent >= 50:
             recent = monotonic()
             update_current(phase=f"Fitted {count} new examples with exactly 200 numeric options", device="mps",
                            hill_metrics={"new training families": count, "cumulative updates": position + 1,
-                                         "latest loss": events[-1]["loss"]}, checkpoints=saved)
+                                         "latest loss": events[-1]["loss"], "latest step seconds": events[-1]["seconds"],
+                                         "Metal allocated MiB": round(torch.mps.driver_allocated_memory() / 2**20)}, checkpoints=saved)
     if not events:
         raise TimeoutError("The 200-route fit completed no optimizer updates")
     final = saved.get(str(len(previous) + len(events))) or save(config, progress, model, optimizer, previous + events)
@@ -197,7 +201,7 @@ def main():
     started = monotonic()
     progress = read_json(PROGRESS)
     training = config["mode"] == "fit"
-    stop = bounded_stop(started, config, progress, reserve=100 if training else 65)
+    stop = bounded_stop(started, config, progress, reserve=155 if training else 65)
     catalog = load_reference()[2]
     if catalog.version != config["catalog"]:
         raise ValueError("The registered catalog differs from the loaded reference")
