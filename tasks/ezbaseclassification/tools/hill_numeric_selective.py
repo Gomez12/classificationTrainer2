@@ -117,6 +117,11 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
                        "retrieval_order": retain_order})
+        if config.get("release_working_buffers"):
+            optimizer.zero_grad(set_to_none=True)
+            del data, full, loss
+            torch.mps.synchronize()
+            torch.mps.empty_cache()
         count = len(events)
         if count == 1 or count % 2 == 0:
             saved[str(position + 1)] = save(config, progress, model, optimizer, previous + events)
@@ -138,14 +143,35 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         "seconds": seconds, "groups_per_minute": 60 * len(events) / seconds}}
 
 
+def reference_cache(config):
+    descriptor = config.get("reference_cache")
+    if not descriptor:
+        return {}, frozenset()
+    prior = read_json(ROOT / descriptor["configuration"])
+    if any(prior.get(key) != config.get(key) for key in ("models", "catalog", "policy", "prompt_layout", "panels")):
+        raise ValueError("The cached scores represent different inputs or reference weights")
+    renderer = "tools/hill_numeric_suffix.py"
+    if prior["implementations"][renderer] != config["implementations"][renderer]:
+        raise ValueError("The cached numeric prompt renderer changed")
+    for path, checksum in prior["inputs"].items():
+        if path.startswith(".artifacts/releases/") and config["inputs"].get(path) != checksum:
+            raise ValueError("The cached model runtime changed")
+    arms = frozenset(name for name, adapter in config["adapters"].items() if prior["adapters"].get(name) == adapter)
+    if not arms:
+        raise ValueError("No identical reference adapters are available for the registered cache")
+    return {row["id"]: row for row in rows(descriptor["trace"])}, arms
+
+
 def compare(config, progress, catalog, prompt_builder, stop, started):
     model = load_models(progress, config)
     ids = token_ids(model)
     cache = SharedAdapterSuffix(model.model) if config.get("shared_prefix") else None
+    archive, reused_arms = reference_cache(config)
     training = rows(config["training"])
     blocked = families(training)
     matched = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
     measured = []
+    reused = Counter()
     for case_id in config["selection"]:
         if monotonic() >= stop:
             break
@@ -156,20 +182,30 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
         if len(paths) != 200 or len(set(paths)) != 200:
             raise ValueError("Each paired prompt must present exactly 200 distinct classes")
         data = model.encode(prompt_builder(catalog, case["evidence"], case["language"], paths))
+        old = archive.get(case_id)
+        if old is not None and (old["paths"] != paths or old["expected"] != case["expected"]
+                                or old["tokens"] != data["input_ids"].shape[1]):
+            raise ValueError("Cached scores differ from the current product prompt")
         arms = {}
+        captured = False
         with model.torch.inference_mode():
-            for i, arm in enumerate(config["adapters"]):
-                model.model.set_adapter(arm)
-                start = monotonic()
-                if cache is None:
-                    values = logits(model, data)
-                elif i == 0:
-                    with cache.capture():
-                        values = logits(model, data)
+            for arm in config["adapters"]:
+                if old is not None and arm in reused_arms:
+                    result = {**old["arms"][arm], "reused": True}
+                    reused[arm] += 1
                 else:
-                    values = cache.logits()
-                model.torch.mps.synchronize()
-                result = selected_scores(model, values, ids, paths, monotonic() - start)
+                    model.model.set_adapter(arm)
+                    start = monotonic()
+                    if cache is None:
+                        values = logits(model, data)
+                    elif not captured:
+                        with cache.capture():
+                            values = logits(model, data)
+                        captured = True
+                    else:
+                        values = cache.logits()
+                    model.torch.mps.synchronize()
+                    result = selected_scores(model, values, ids, paths, monotonic() - start)
                 native = result["free_option"]
                 result["free_prediction"] = paths[native - 1] if native else None
                 policy = config["decision"][arm]
@@ -190,7 +226,7 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
     trace = persist(FOLDER / f"{config['id']}.jsonl.gz", measured)
     seconds = monotonic() - started
     return {"trace": trace, "scores": scores, "pairs": len(measured), "seconds": seconds,
-            "pairs_per_minute": 60 * len(measured) / seconds}
+            "pairs_per_minute": 60 * len(measured) / seconds, "reused_scores": reused}
 
 
 def main():
