@@ -39,7 +39,7 @@ def checkpoint_to_load(config):
 def save(config, progress, model, optimizer, events):
     step = len(events)
     path = FOLDER / f"{config['id']}-step-{step:04d}"
-    model.model.save_pretrained(path, safe_serialization=True)
+    model.model.save_pretrained(path, safe_serialization=True, selected_adapters=["default"])
     model.torch.save(optimizer.state_dict(), path / "optimizer.pt")
     write_json(path / "training.json", {"events": events, "config": config, "optimizer_steps": step,
                                        "training_sha256": config["training"]["sha256"],
@@ -64,6 +64,23 @@ def selective_loss(torch, full_logits, ids, target, settings):
     return numeric * 0.5 + format_loss * 0.15 + separation * 0.35
 
 
+def anchored_loss(torch, loss, logits, anchor, ids, target, weight):
+    ranked = anchor[ids[1:]]
+    original_is_correct = not target and int(anchor[ids].argmax()) == 0
+    original_is_correct |= bool(target and int(ranked.argmax()) + 1 == target)
+    if not original_is_correct:
+        return loss, False
+    if not target:
+        ranked = anchor[ids]
+    actual = logits[ids[1:] if target else ids]
+    temperature = 2.0
+    divergence = torch.nn.functional.kl_div(
+        torch.nn.functional.log_softmax(actual / temperature, dim=-1),
+        torch.nn.functional.softmax(ranked / temperature, dim=-1), reduction="sum",
+    )
+    return (1 - weight) * loss + weight * temperature**2 * divergence, True
+
+
 def fit(config, progress, catalog, prompt_builder, stop, started):
     from peft import PeftModel
 
@@ -73,6 +90,9 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     torch.manual_seed(config["seed"])
     directory, previous = checkpoint_to_load(config)
     model.model = PeftModel.from_pretrained(model.model, directory, is_trainable=True, local_files_only=True)
+    if target := config.get("ranking_anchor"):
+        model.model.load_adapter(verify_checkpoint(target), adapter_name="ranking_anchor", local_files_only=True)
+        model.model.set_adapter("default")
     if config.get("resume") and config.get("reset_optimizer"):
         raise ValueError("Use a separate initialization when resetting the optimizer")
     parameters = [parameter for parameter in model.model.parameters() if parameter.requires_grad]
@@ -106,8 +126,19 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
         data = model.encode(prompt_builder(catalog, row["evidence"], row["language"], paths))
         optimizer.zero_grad(set_to_none=True)
+        anchor = None
+        if target:
+            model.model.set_adapter("ranking_anchor")
+            model.model.eval()
+            with torch.no_grad():
+                anchor = logits(model, data)
+            model.model.set_adapter("default")
+            model.model.train()
         full = logits(model, data)
         loss = selective_loss(torch, full, ids, answer, config["loss"])
+        anchored = False
+        if anchor is not None:
+            loss, anchored = anchored_loss(torch, loss, full, anchor, ids, answer, config["ranking_anchor_weight"])
         if not bool(torch.isfinite(loss)):
             raise ArithmeticError("The selective training loss is not finite")
         loss.backward()
@@ -116,10 +147,10 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         events.append({"id": row["id"], "group": row["group"], "expected": row["expected"], "width": 200,
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
-                       "retrieval_order": retain_order})
+                       "retrieval_order": retain_order, "retained_reference_ranking": anchored})
         if config.get("release_working_buffers"):
             optimizer.zero_grad(set_to_none=True)
-            del data, full, loss
+            del data, full, loss, anchor
             torch.mps.synchronize()
             torch.mps.empty_cache()
         count = len(events)
@@ -138,6 +169,7 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     return {"checkpoint": final, "checkpoints": saved, "training": {
         "new_groups": len(events), "total_updates": len(previous) + len(events), "width": 200,
         "review_targets": sum(event["answer"] == 0 for event in events),
+        "rank_anchored_steps": sum(event["retained_reference_ranking"] for event in events),
         "languages": Counter(row["language"] for row in events), "formats": Counter(row["format"] for row in events),
         "mean_tokens": fmean(row["tokens"] for row in events), "mean_loss": fmean(row["loss"] for row in events),
         "seconds": seconds, "groups_per_minute": 60 * len(events) / seconds}}
