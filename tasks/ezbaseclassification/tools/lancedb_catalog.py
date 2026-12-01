@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from framework.methodology.state import ROOT, digest, identifier, read_json, write_json
 
 TABLE = "classifications"
-INDEX_FORMAT = 1
+INDEX_FORMAT = 2
 WORD = re.compile(r"[^\W_]+")
 
 
@@ -33,6 +33,7 @@ def index_rows(snapshot):
             family = nodes[parent].get(language) or ""
             row[column] = leaf
             row[f"{column}_family"] = f"{leaf} {family}"
+            row[f"{column}_grams"] = leaf
         yield row
 
 
@@ -56,18 +57,22 @@ class CatalogSearch:
         self.metadata = read_json(path / "manifest.json")
         if (self.metadata["catalog_version"] != catalog_version
                 or self.metadata["snapshot_sha256"] != snapshot_sha256
-                or self.metadata["index_format"] != INDEX_FORMAT
+                or self.metadata["index_format"] not in (1, INDEX_FORMAT)
                 or self.metadata["lancedb_version"] != lancedb.__version__):
             raise ValueError(f"LanceDB index differs from the verified catalog or index format: {path}")
-        self.table = lancedb.connect(path / "db").open_table(TABLE)
+        database = path / "db"
+        if not (database / f"{TABLE}.lance").is_dir():
+            raise ValueError(f"LanceDB table is missing: {path}")
+        self.table = lancedb.connect(database).open_table(TABLE)
         columns = index_columns(self.metadata["languages"])
         self.columns = columns
-        required = {field for column in columns.values() for field in (column, f"{column}_family")}
+        suffixes = ("", "_family", "_grams") if self.metadata["index_format"] == INDEX_FORMAT else ("", "_family")
+        required = {column + suffix for column in columns.values() for suffix in suffixes}
         indexes = {column for item in self.table.list_indices() for column in item.columns}
         if not required <= indexes or self.table.count_rows() != self.metadata["leaves"]:
             raise ValueError(f"LanceDB generation is incomplete: {path}")
 
-    def rank(self, text, language, limit, *, family=False):
+    def rank(self, text, language, limit, *, family=False, compounds=False):
         from lancedb.query import MatchQuery
 
         words = list(dict.fromkeys(word.casefold() for word in WORD.findall(text) if 1 < len(word) <= 40))[:48]
@@ -79,8 +84,12 @@ class CatalogSearch:
             column = self.columns[code]
             if family:
                 column = f"{column}_family"
+            elif compounds:
+                if self.metadata["index_format"] != INDEX_FORMAT:
+                    raise ValueError("Compound search requires the current catalog index format")
+                column = f"{column}_grams"
             query = MatchQuery(" ".join(words), column=column)
-            matches = self.table.search(query, query_type="fts").select(["path"]).limit(limit).to_list()
+            matches = self.table.search(query, query_type="fts").select(["path", "_score"]).limit(limit).to_list()
             rankings.append([match["path"] for match in matches])
         return rankings
 
@@ -88,6 +97,7 @@ class CatalogSearch:
 def build_index(root, snapshot_path, expected_sha256):
     """Publish a complete immutable generation after checking the Teacher's snapshot."""
     import lancedb
+    from lancedb.index import FTS
 
     name, expected, data = generation_metadata(snapshot_path, expected_sha256, lancedb.__version__)
     path = root / name
@@ -102,8 +112,11 @@ def build_index(root, snapshot_path, expected_sha256):
                 db = lancedb.connect(staging / "db")
                 table = db.create_table(TABLE, data)
                 for column in index_columns(expected["languages"]).values():
-                    for field in (column, f"{column}_family"):
-                        table.create_fts_index(field, stem=False, remove_stop_words=False)
+                    table.create_index(column, config=FTS(stem=False, remove_stop_words=False))
+                    table.create_index(f"{column}_family", config=FTS(stem=False, remove_stop_words=False))
+                    table.create_index(f"{column}_grams", config=FTS(base_tokenizer="ngram", ngram_min_length=3,
+                                                                   ngram_max_length=4, stem=False,
+                                                                   remove_stop_words=False))
                 write_json(staging / "manifest.json", expected)
                 verified = CatalogSearch(staging, expected["catalog_version"], expected_sha256)
                 del verified, table, db

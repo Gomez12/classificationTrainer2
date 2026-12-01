@@ -131,17 +131,35 @@ def measure_arm(classifier, product, menu, method, baseline):
             "margin": gap, "seconds": seconds, "forwards": calls}
 
 
-def measure(classifier, case, arms):
+def measure(classifier, case, arms, cached=None):
     product = Product(case.get("source", "frozen case"), case["id"], case["id"], None, case["evidence"], case["language"])
-    baseline = primary_baseline(classifier, product)
+    prior = cached["outcomes"] if cached else {}
+    baseline = prior["baseline"] if cached else primary_baseline(classifier, product)
     if product.language == "und" and classifier.choice_locale and classifier.choice_locale.match(product.evidence) == classifier.typed_locale:
         product = replace(product, language=classifier.typed_locale)
     choices = {"baseline": baseline}
     for name, spec in arms.items():
-        menu = case["menus"][spec["menu"]]
-        choices[name] = measure_arm(classifier, product, menu, spec["method"], choices.get("replayed_8", baseline))
+        if source := spec.get("cached_ranking"):
+            menu = prior[source]["ranked"][:8]
+        else:
+            menu = case["menus"][spec["menu"]]
+        anchor = choices.get("replayed_8", prior.get("replayed_8", baseline))
+        choices[name] = measure_arm(classifier, product, menu, spec["method"], anchor)
     return {"id": case["id"], "group": case["group"], "expected": case["expected"], "cohort": case["cohort"],
-            "format": case["format"], "language": case["language"], "source": case.get("source"), "outcomes": choices}
+            "format": case["format"], "language": case["language"], "source": case.get("source"),
+            "reused_baseline": cached is not None, "outcomes": choices}
+
+
+def load_baselines(config):
+    if not (descriptor := config.get("baseline_cache")):
+        return {}
+    prior = read_json(ROOT / descriptor["configuration"])
+    keys = ("models", "catalog", "native_scorer", "metal_runtime", "arms", "tokenizer", "context_tokens", "cpu_threads")
+    if (any(prior.get(key) != config.get(key) for key in keys)
+            or any(config["inputs"].get(path) != sha256 for path, sha256 in prior["inputs"].items())
+            or prior["candidate_trace"] != config["candidate_trace"]):
+        raise ValueError("Cached baselines are from different input or F16 fingerprints")
+    return {row["id"]: row for row in rows(descriptor["trace"])}
 
 
 def summarize(measured):
@@ -189,6 +207,7 @@ def main():
     if classifier.catalog.version != config["catalog"] or classifier.base_reference != progress["model"]:
         raise ValueError("Wide scoring must use the pinned preview")
     cases = {case["id"]: case for case in rows(config["candidate_trace"])}
+    cached = load_baselines(config)
     measured = []
     classifier.model = load_metal_model(config, "f16-metal")
     try:
@@ -196,7 +215,7 @@ def main():
         for case_id in config["selection"]:
             if monotonic() >= stop:
                 break
-            measured.append(measure(classifier, cases[case_id], config["score_arms"]))
+            measured.append(measure(classifier, cases[case_id], config["score_arms"], cached.get(case_id)))
             if len(measured) % 4 == 0:
                 update_current(phase=f"Scored {len(measured)} matched F16 articles", device="f16-metal",
                                hill_metrics={"paired cases": len(measured)})
@@ -211,6 +230,7 @@ def main():
     trace = persist(path.with_suffix(".jsonl.gz"), measured)
     write_json(path, {"catalog": classifier.catalog.version, "pairs": len(measured), "target": len(config["selection"]),
                       "independent_groups": len({row["group"] for row in measured}), "seconds": seconds,
+                      "reused_baselines": sum(row["reused_baseline"] for row in measured),
                       "pairs_per_minute": 60 * len(measured) / seconds, "cohorts": cohorts, "trace": trace})
     update_current(phase=f"Scored {len(measured)} matched F16 articles", device="f16-metal",
                    scores=cohorts,

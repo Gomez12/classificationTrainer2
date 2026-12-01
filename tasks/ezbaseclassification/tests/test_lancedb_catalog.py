@@ -29,6 +29,7 @@ class CatalogGenerationTests(unittest.TestCase):
             updated = CatalogSearch(ROOT / latest["path"], "ezbase-updated", digest(replacement))
             self.assertEqual(retained.rank("smeerspray", "nl-NL", 200), [[leaf]])
             self.assertEqual(updated.rank("smeerolie", "nl", 200), [[leaf]])
+            self.assertEqual(updated.rank("smeeroliën", "nl", 200, compounds=True), [[leaf]])
             self.assertEqual(updated.rank("smeerspray", "nl", 200), [[]])
             self.assertEqual(updated.rank("lubrifiant", "fr-FR", 10, family=True), [[leaf]])
             self.assertEqual(updated.rank("   ", "nl", 200), [])
