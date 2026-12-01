@@ -1,7 +1,9 @@
 import re
 import unittest
 
+from hill_numeric_followup_panels import complete_menu
 from hill_numeric_margin_audit import classify_numeric
+from hill_numeric_selective import top_ten_loss
 from hill_numeric_suffix import tree_prompt
 
 
@@ -31,3 +33,27 @@ class WideNumericSelectionTests(unittest.TestCase):
         self.assertEqual(classify_numeric(paths, [8, 7.8, 5], 0.75, -1), paths[0])
         self.assertIsNone(classify_numeric(paths, [8, 7.8, 7.4], 0.75, -1))
         self.assertIsNone(classify_numeric(paths, [8, 7.8, 5], 0.75, 0.75))
+
+    def test_incomplete_menu_keeps_retrieval_order_before_catalog_completion(self):
+        leaves = [f"1/2/3/{number}" for number in range(240)]
+        primary = leaves[4:8]
+        menus = {"reserved": primary, "hybrid_200": [primary[0], leaves[0]]}
+        completed = complete_menu(menus, "reserved", {"1/2/3": leaves}, leaves, 17)
+        self.assertEqual(completed[:5], [*primary, leaves[0]])
+        self.assertEqual(len(set(completed)), 200)
+        self.assertLessEqual(set(completed), set(leaves))
+        self.assertEqual(menus["reserved"], primary)
+
+    def test_top_ten_loss_compares_only_classes_and_supervises_siblings(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Torch is required for numerical training tests")
+        scores = torch.linspace(0, 3, 201, requires_grad=True)
+        settings = {"top_ten_target": 0.6, "sibling_target": 1.0}
+        loss = top_ten_loss(torch, scores, 50, (48, 49), settings)
+        loss.backward()
+        self.assertEqual(scores.grad[0].item(), 0)
+        self.assertLess(scores.grad[50].item(), 0)
+        self.assertGreater(scores.grad[48].item(), 0)
+        self.assertGreater(scores.grad[191].item(), 0)

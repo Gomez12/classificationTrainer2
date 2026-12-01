@@ -49,9 +49,22 @@ def save(config, progress, model, optimizer, events):
             "files": {file.name: digest(file) for file in path.iterdir() if file.is_file()}}
 
 
-def selective_loss(torch, full_logits, ids, target, settings):
+def top_ten_loss(torch, options, target, siblings, settings):
+    correct = options[target]
+    alternatives = torch.cat((options[1:target], options[target + 1:]))
+    boundary = alternatives.topk(10).values[-1]
+    smooth_margin = torch.nn.functional.softplus
+    scope = smooth_margin(boundary - correct + settings["top_ten_target"])
+    if siblings:
+        sibling_scores = options[list(siblings)]
+        scope = (scope + smooth_margin(sibling_scores - correct + settings["sibling_target"]).mean()) / 2
+    return scope
+
+
+def selective_loss(torch, full_logits, ids, target, settings, siblings=()):
     options = full_logits[ids]
-    rank_only = bool(target and settings.get("rank_focus"))
+    top_ten = target and "top_ten_target" in settings
+    rank_only = bool(target and (settings.get("rank_focus") or top_ten))
     truth = torch.tensor([target - int(rank_only)], device=options.device)
     numeric = torch.nn.functional.cross_entropy(options[int(rank_only):].unsqueeze(0), truth)
     format_loss = torch.nn.functional.cross_entropy(full_logits.unsqueeze(0), ids[target:target + 1])
@@ -59,6 +72,9 @@ def selective_loss(torch, full_logits, ids, target, settings):
     if target:
         other = torch.cat((options[1:target], options[target + 1:])).amax()
         sibling = torch.nn.functional.softplus(other - correct + settings["sibling_target"])
+        if top_ten:
+            scope = top_ten_loss(torch, options, target, siblings, settings)
+            return numeric * 0.35 + format_loss * 0.15 + sibling * 0.15 + scope * 0.35
         if rank_only:
             return numeric * 0.65 + format_loss * 0.15 + sibling * 0.20
         review = options[0]
@@ -156,6 +172,11 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
                                       withholding_period=config["withholding_period"], shuffle=not retain_order)
         if len(set(paths)) != 200 or set(paths) - valid_paths:
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
+        siblings = []
+        if answer and "top_ten_target" in config["loss"]:
+            family = paths[answer - 1].rpartition("/")[0]
+            siblings = [index for index, path in enumerate(paths, 1)
+                        if index != answer and path.rpartition("/")[0] == family]
         data = model.encode(prompt_builder(catalog, row["evidence"], row["language"], paths))
         optimizer.zero_grad(set_to_none=True)
         anchor = None
@@ -167,7 +188,7 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
             model.model.set_adapter("default")
             model.model.train()
         full = logits(model, data)
-        loss = selective_loss(torch, full, ids, answer, config["loss"])
+        loss = selective_loss(torch, full, ids, answer, config["loss"], siblings)
         anchored = False
         if anchor is not None:
             loss, anchored = anchored_loss(torch, loss, full, anchor, ids, answer, config["ranking_anchor_weight"])
@@ -179,7 +200,8 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         events.append({"id": row["id"], "group": row["group"], "expected": row["expected"], "width": 200,
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
-                       "retrieval_order": retain_order, "retained_reference_ranking": anchored})
+                       "retrieval_order": retain_order, "retained_reference_ranking": anchored,
+                       "supervised_siblings": len(siblings)})
         if config.get("release_working_buffers"):
             optimizer.zero_grad(set_to_none=True)
             del data, full, loss, anchor

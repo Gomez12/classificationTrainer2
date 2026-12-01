@@ -1,0 +1,7121 @@
+{
+  "id": "teacher-lancedb-ranking-followup-4h-20261201-03-freeze-disjoint-ranking-and-review-panels",
+  "config_version": "1",
+  "run_limit_seconds": 805,
+  "seed": 20261201,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "Previously unused training groups and independent gold groups enable a stronger test of broad ranking and abstention.",
+  "scope": "Retain the indexed 200-route retrieval policy. Freeze disjoint development, native confirmation, synthetic confirmation and training families. Keep archived evaluated groups separate, and reserve protected catalog families outside training.",
+  "implementations": {
+    "tools/hill_numeric_followup_panels.py": "deec780d523b4fa20317d92a65333f105aaa9b143261d4e1011420ef137d7889",
+    "tools/hill_numeric_transfer_panels.py": "87c80d7f463f43dcb93fc24d3997ab38591340a2b17d2710286b5a7477d0cdf7",
+    "tools/hill_numeric_data.py": "fbb50136fcb1b1a4762ede4c04871b2b0946173619433f1817b57f8c5912eee2",
+    "tools/hill_lancedb_compounds.py": "fea4fe1f4a7adb7bb4c25ba5af4b845b95e4eb16ca09c3eec34d770c4f8d8c32",
+    "tools/hill_lancedb_retrieval.py": "0851b0aa54446149daefe133cd3a80266fa0cabbc6b3c1620ae33b5dbfb5a098",
+    "tools/lancedb_catalog.py": "cbdb0c2fdc2929447771acda5b339011e61428b66b2280a963473e0e1d5e1bbf"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_followup_panels.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-ranking-followup-4h-20261201-03-freeze-disjoint-ranking-and-review-panels.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/evaluations/teacher-lancedb-numeric-fit-4h-20261201.json": "ec4c0197920dcc4ef7baf053b6ce0e7fa7b83ac28638bd54eb8118545af7d584",
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-long-evidence-curriculum-v1.manifest.json": "52f94dae9c14d51c2d8fb31147b3a2ce0ae6273c1d1c28ab0cec5720715b05ed",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-17-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "76d49d2bb69358610e171aec7e192ea021a79e6ec413259ec933c995b6be0920",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-18-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "85af56f990f79fcd93ff167921cd1b0620e6bdf96389cde0619496fbbbaacf1e",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-19-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "61ebe02f224b69d9c2e701dc2d387153a2ee9c87cbd2d354de058738cdc4eb2f",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-20-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "9a0e66cfe563f25d2176a29e717bcb077f519e375aa61a5c603ef89bc3f2e718",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-21-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "ce4eb8f24725cff6547f689ae28d6d9fe4ad5ea66ba2fca77d82b161136970a0",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-22-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "d8efe7e020541c2074805461a7e4f85bf1e1b75a87cd401ca10d01135519b90c",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-23-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "8746f96e52776f0e196d6c19b27ce18df36f396174934a39a298e5e2237414df",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.jsonl.gz": "a39a4338531af98fadf352903c56cf07f28164d2b16d185bbef4f4d87812f854",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.jsonl.gz": "e867a73defb7bd69c7c187e1e15283bb84e5a847fefc42ba6d8791103a7c8330",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.jsonl.gz": "8447dc71b606f85a73ffe8a2a2f60a50f0cce7aaccc51f5459ea3318b07bc073",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-verified_supplier_confirmation.jsonl.gz": "98b0929f64146031309e139cac59318c144babee011d13dfa936af1d58a9ee90",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-golden_synthetic_confirmation.jsonl.gz": "72121f05ed7e774cbdbeb5033668ae6291f8cc925c53ff5cac31505856bb9dec",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-verified_supplier_development.jsonl.gz": "f3eed7db74db29f424c6d0d5fb8807d1fa9c1ae8e38077f7a9c4338e27cd9011",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-golden_synthetic_exploration.jsonl.gz": "b6bb192ce6b8aa5ec390b55e5a732ef757ce86dd64d5b65563f7cbb3f1ccfcae",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-training.jsonl.gz": "f71eea2ae67015c1f3a0a4ec1d72849235ed37313e7fa540d5ce9766a6874e73",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-confirmation.jsonl.gz": "e3e1693c01bbd98365a6a8ec3446aa914505857b8ec233425ce75cab21032ca7",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-long-evidence-curriculum-v1-combined.jsonl.gz": "f6874b28b929f77b030959db8244bfeea47d5b3cc8371dfa0308c22a9f945fbf",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/adapter_model.safetensors": "807b2ab54c95eccd41bce7a784a9bb107b7469835ddaeb0972566e3fd154d9f3",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/training.json": "82dd6e3fb53b4a5024ca8bf8fe67445daaf3f3abeb2e766b3857332fad7587b3",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/optimizer.pt": "5e58c48fc29e61a60f20f254cfd03f8ad37e91f2e8557308e6c4e50650db199e",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-06-fit-numeric-review-and-sibling-competition-step-0016/adapter_model.safetensors": "7efd94d1fe5f994f3d9526dc886f5119e5ece3a29b842f66836ba9b163fe2e71",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-06-fit-numeric-review-and-sibling-competition-step-0016/training.json": "4cc7c4b737f6c6a4c2e749bcd1530d92b0e9a903fbe7174311de9a6304a589cb",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-06-fit-numeric-review-and-sibling-competition-step-0016/optimizer.pt": "883e868ab38b9c449722af616db6217ea95c4af1f6838e2ed56380e7de0014a1",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-06-fit-numeric-review-and-sibling-competition-step-0016/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-06-fit-numeric-review-and-sibling-competition-step-0016/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-08-fit-original-reference-with-retrieval-ordered-candidates-step-0016/adapter_model.safetensors": "742ac37dc60ba7e3e6a86572ef4a44867229939cb58511494007d5ea58140fb8",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-08-fit-original-reference-with-retrieval-ordered-candidates-step-0016/training.json": "8174e5622f14f0f5559181ede93051179c3859f154a3085405c7962bfbad3ec4",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-08-fit-original-reference-with-retrieval-ordered-candidates-step-0016/optimizer.pt": "393b7f3195c27a5ce12933f3756edce15439f3a0246b85ef7fbf3c2baca77b7d",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-08-fit-original-reference-with-retrieval-ordered-candidates-step-0016/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-08-fit-original-reference-with-retrieval-ordered-candidates-step-0016/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-12-continue-ordered-fit-with-reference-ranking-retention-step-0038/adapter_model.safetensors": "4b42a9e21a11a6c511f1d4564b7c399ea705dda597ca490a0025e40e14729482",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-12-continue-ordered-fit-with-reference-ranking-retention-step-0038/training.json": "e211518e1fc27e2ee3fed370cace563a94eb0bbe50f250bbfd88cb4be6cc86e2",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-12-continue-ordered-fit-with-reference-ranking-retention-step-0038/optimizer.pt": "a909f35c3b62c097895cfa9d2586389a2c63c2d720ec8e6b72c552e747ab4ca4",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-12-continue-ordered-fit-with-reference-ranking-retention-step-0038/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-12-continue-ordered-fit-with-reference-ranking-retention-step-0038/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050/adapter_model.safetensors": "85a75bd8465774d6b7f6ebcda2e333c62af8117f9d4614cbb33e1f600e275b55",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050/training.json": "9eb361038df0dff0d895e52ea95f26c507aac6bfd8f6ee5bdb4c294a5e21d5a0",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050/optimizer.pt": "e24254565d981472d3e4c54d35569bab51b524ff253a18641ccccdf60b71adf6",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771/manifest.json": "fde4b2789857dc70e1a252e7a19e0324f54436628b657caee076a722216e26a1",
+    ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd/manifest.json": "5d1a2e95b5ea23c16fe03672c38e6cbfd0b13aab72fa27d93219e1c649b1c3d1"
+  },
+  "previous_panels": {
+    "verified_supplier_confirmation": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-verified_supplier_confirmation.jsonl.gz",
+      "records": 90,
+      "sha256": "98b0929f64146031309e139cac59318c144babee011d13dfa936af1d58a9ee90",
+      "payload_sha256": "afc8250c53698f1c093dc94e279293110e17951f698b41d9a9d8ff912d2faddd"
+    },
+    "golden_synthetic_confirmation": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-golden_synthetic_confirmation.jsonl.gz",
+      "records": 160,
+      "sha256": "72121f05ed7e774cbdbeb5033668ae6291f8cc925c53ff5cac31505856bb9dec",
+      "payload_sha256": "215ffdce85c8e71fff25e6c0d88b32300127927e72ef119f7aa6309f737a0c08"
+    },
+    "verified_supplier_development": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-verified_supplier_development.jsonl.gz",
+      "records": 75,
+      "sha256": "f3eed7db74db29f424c6d0d5fb8807d1fa9c1ae8e38077f7a9c4338e27cd9011",
+      "payload_sha256": "4c8ffaa5c8a3b8fd1f303d813fbe070345b6f509a1b86c7e345fb9530bf04e8e"
+    },
+    "golden_synthetic_exploration": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-golden_synthetic_exploration.jsonl.gz",
+      "records": 105,
+      "sha256": "b6bb192ce6b8aa5ec390b55e5a732ef757ce86dd64d5b65563f7cbb3f1ccfcae",
+      "payload_sha256": "df49f02c475e667c70efc6999ff9f3e5b968dd6f3aae80c3a1c2a21440d20b44"
+    },
+    "training": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-04-freeze-new-multilingual-training-and-confirmation-training.jsonl.gz",
+      "records": 193,
+      "sha256": "f71eea2ae67015c1f3a0a4ec1d72849235ed37313e7fa540d5ce9766a6874e73",
+      "payload_sha256": "db83dc08b843149ce1691ede6f79ef5deb3661019915b89ce306aa8de6a245d7"
+    }
+  },
+  "previous_scores": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-17-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "76d49d2bb69358610e171aec7e192ea021a79e6ec413259ec933c995b6be0920",
+      "payload_sha256": "412b33d48304eaf5786637ec7ef0748777b889b8ba23ebba10c4dcde71199d58"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-18-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "85af56f990f79fcd93ff167921cd1b0620e6bdf96389cde0619496fbbbaacf1e",
+      "payload_sha256": "ed234042d51c2ef95b76d9f9811b98cdd63c09f555d34e4da29a18e8f4b9b314"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-19-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 38,
+      "sha256": "61ebe02f224b69d9c2e701dc2d387153a2ee9c87cbd2d354de058738cdc4eb2f",
+      "payload_sha256": "7124c13066fe10e604f8a74690057bb7eb9312b75ebce8df8c7829b59adb6bfd"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-20-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 36,
+      "sha256": "9a0e66cfe563f25d2176a29e717bcb077f519e375aa61a5c603ef89bc3f2e718",
+      "payload_sha256": "db406e41a2bdc109527cf8c78541807bcbc0ff2c54e42c209b83e5918cda4c8e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-21-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 38,
+      "sha256": "ce4eb8f24725cff6547f689ae28d6d9fe4ad5ea66ba2fca77d82b161136970a0",
+      "payload_sha256": "c275dd966f268166c11ba8ccc19536f0b67ccfb9c9781170459183612d36cece"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-22-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "d8efe7e020541c2074805461a7e4f85bf1e1b75a87cd401ca10d01135519b90c",
+      "payload_sha256": "8db66af262c31b947147ac1b01c38bf2b64c3e60b5231e74f6df21be35a70a5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-23-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 20,
+      "sha256": "8746f96e52776f0e196d6c19b27ce18df36f396174934a39a298e5e2237414df",
+      "payload_sha256": "ba39c72cbc4c98458614099fef748feaa3c925b2f307373fd722a034bcd7cea9"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.jsonl.gz",
+      "records": 22,
+      "sha256": "a39a4338531af98fadf352903c56cf07f28164d2b16d185bbef4f4d87812f854",
+      "payload_sha256": "c91bea41994c998da36fb712ae415a1b2357c43d5762d0eb864f67f243c25ae6"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+      "records": 21,
+      "sha256": "e867a73defb7bd69c7c187e1e15283bb84e5a847fefc42ba6d8791103a7c8330",
+      "payload_sha256": "f1a3b84688a2fedb88c4072cc9f2749ebfbdcae1aebb293b2eeda18b4bc98309"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+      "records": 20,
+      "sha256": "8447dc71b606f85a73ffe8a2a2f60a50f0cce7aaccc51f5459ea3318b07bc073",
+      "payload_sha256": "dd7f199afbe1c759b75d8cb5cb127a64a6825bb98250c4ac31bd25a0aab757a7"
+    }
+  ],
+  "previous_events": [
+    {
+      "group": "1/1090/1091"
+    },
+    {
+      "group": "1/1104/1105"
+    },
+    {
+      "group": "1/1104/1116"
+    },
+    {
+      "group": "1/1104/1120"
+    },
+    {
+      "group": "1/1104/1157"
+    },
+    {
+      "group": "1/1104/1162"
+    },
+    {
+      "group": "1/1104/1199"
+    },
+    {
+      "group": "1/1104/1208"
+    },
+    {
+      "group": "1/1104/1213"
+    },
+    {
+      "group": "1/1104/1219"
+    },
+    {
+      "group": "1/1104/1244"
+    },
+    {
+      "group": "1/1104/1250"
+    },
+    {
+      "group": "1/1104/215467"
+    },
+    {
+      "group": "1/1254/1267"
+    },
+    {
+      "group": "1/1287/1312"
+    },
+    {
+      "group": "1/1287/1346"
+    },
+    {
+      "group": "1/1287/1359"
+    },
+    {
+      "group": "1/1287/1378"
+    },
+    {
+      "group": "1/1287/1382"
+    },
+    {
+      "group": "1/1386/1409"
+    },
+    {
+      "group": "1/1386/1426"
+    },
+    {
+      "group": "1/1386/1435"
+    },
+    {
+      "group": "1/1386/1512"
+    },
+    {
+      "group": "1/1386/1523"
+    },
+    {
+      "group": "1/1386/230902"
+    },
+    {
+      "group": "1/1634/1635"
+    },
+    {
+      "group": "1/1634/1656"
+    },
+    {
+      "group": "1/1634/1663"
+    },
+    {
+      "group": "1/1634/1673"
+    },
+    {
+      "group": "1/1634/1707"
+    },
+    {
+      "group": "1/1634/1713"
+    },
+    {
+      "group": "1/1780/1781"
+    },
+    {
+      "group": "1/1780/1786"
+    },
+    {
+      "group": "1/1780/1788"
+    },
+    {
+      "group": "1/23/189"
+    },
+    {
+      "group": "1/23/213"
+    },
+    {
+      "group": "1/23/215531"
+    },
+    {
+      "group": "1/23/217"
+    },
+    {
+      "group": "1/23/24"
+    },
+    {
+      "group": "1/23/287"
+    },
+    {
+      "group": "1/23/29"
+    },
+    {
+      "group": "1/23/297"
+    },
+    {
+      "group": "1/23/46319"
+    },
+    {
+      "group": "1/23/59"
+    },
+    {
+      "group": "1/23/63"
+    },
+    {
+      "group": "1/23/72"
+    },
+    {
+      "group": "1/300021/300022"
+    },
+    {
+      "group": "1/303/304"
+    },
+    {
+      "group": "1/316/317"
+    },
+    {
+      "group": "1/344/361"
+    },
+    {
+      "group": "1/344/376"
+    },
+    {
+      "group": "1/411/412"
+    },
+    {
+      "group": "1/411/45891"
+    },
+    {
+      "group": "1/417/209056"
+    },
+    {
+      "group": "1/417/215347"
+    },
+    {
+      "group": "1/417/225764"
+    },
+    {
+      "group": "1/417/314343"
+    },
+    {
+      "group": "1/417/422"
+    },
+    {
+      "group": "1/417/432"
+    },
+    {
+      "group": "1/417/434"
+    },
+    {
+      "group": "1/417/560"
+    },
+    {
+      "group": "1/5/6"
+    },
+    {
+      "group": "1/568/622"
+    },
+    {
+      "group": "1/568/626"
+    },
+    {
+      "group": "1/568/676"
+    },
+    {
+      "group": "1/568/678"
+    },
+    {
+      "group": "1/568/80470"
+    },
+    {
+      "group": "1/57294/222650"
+    },
+    {
+      "group": "1/57294/321565"
+    },
+    {
+      "group": "1/57294/57296"
+    },
+    {
+      "group": "1/57294/57297"
+    },
+    {
+      "group": "1/57294/57301"
+    },
+    {
+      "group": "1/57294/57302"
+    },
+    {
+      "group": "1/697/708"
+    },
+    {
+      "group": "1/740/741"
+    },
+    {
+      "group": "1/789/847"
+    },
+    {
+      "group": "1/875/89857"
+    },
+    {
+      "group": "1/880/1088"
+    },
+    {
+      "group": "1/880/139350"
+    },
+    {
+      "group": "1/880/208308"
+    },
+    {
+      "group": "1/880/215350"
+    },
+    {
+      "group": "1/880/235813"
+    },
+    {
+      "group": "1/880/924"
+    },
+    {
+      "group": "1/880/941"
+    },
+    {
+      "group": "1/880/947"
+    },
+    {
+      "group": "1/880/963"
+    },
+    {
+      "group": "1/880/967"
+    },
+    {
+      "group": "10478/10479/10493"
+    },
+    {
+      "group": "10478/10479/10514"
+    },
+    {
+      "group": "10478/10479/10520"
+    },
+    {
+      "group": "10478/10527/10528"
+    },
+    {
+      "group": "10478/10747/10748"
+    },
+    {
+      "group": "10478/10747/203362"
+    },
+    {
+      "group": "10478/10770/204003"
+    },
+    {
+      "group": "10478/10770/81068"
+    },
+    {
+      "group": "10478/10778/10779"
+    },
+    {
+      "group": "10478/10778/135750"
+    },
+    {
+      "group": "10478/10778/277284"
+    },
+    {
+      "group": "10478/10778/333756"
+    },
+    {
+      "group": "10478/10814/10688"
+    },
+    {
+      "group": "10478/10829/229099"
+    },
+    {
+      "group": "10478/204020/204021"
+    },
+    {
+      "group": "10478/204020/204037"
+    },
+    {
+      "group": "10478/204020/223989"
+    },
+    {
+      "group": "10478/238458/238459"
+    },
+    {
+      "group": "10478/43969/124592"
+    },
+    {
+      "group": "10478/43969/270484"
+    },
+    {
+      "group": "10478/80845/245763"
+    },
+    {
+      "group": "10478/80845/245765"
+    },
+    {
+      "group": "10478/80845/80846"
+    },
+    {
+      "group": "10478/80845/80847"
+    },
+    {
+      "group": "10478/80845/80849"
+    },
+    {
+      "group": "10838/10855/10861"
+    },
+    {
+      "group": "10838/10855/10865"
+    },
+    {
+      "group": "10838/10855/10882"
+    },
+    {
+      "group": "10838/10855/10937"
+    },
+    {
+      "group": "10838/10855/10950"
+    },
+    {
+      "group": "10838/10958/10959"
+    },
+    {
+      "group": "10838/10958/10972"
+    },
+    {
+      "group": "10838/10958/10988"
+    },
+    {
+      "group": "10838/11035/11038"
+    },
+    {
+      "group": "10838/11104/11105"
+    },
+    {
+      "group": "10838/11104/346165"
+    },
+    {
+      "group": "10838/11122/110052"
+    },
+    {
+      "group": "10838/11122/11128"
+    },
+    {
+      "group": "10838/11130/11131"
+    },
+    {
+      "group": "10838/11134/108705"
+    },
+    {
+      "group": "10838/11134/11135"
+    },
+    {
+      "group": "10838/11134/11137"
+    },
+    {
+      "group": "10838/11134/11145"
+    },
+    {
+      "group": "10838/11134/335358"
+    },
+    {
+      "group": "10838/11204/11205"
+    },
+    {
+      "group": "10838/11204/11306"
+    },
+    {
+      "group": "10838/11204/11491"
+    },
+    {
+      "group": "10838/11204/11523"
+    },
+    {
+      "group": "10838/11525/11529"
+    },
+    {
+      "group": "10838/11541/11547"
+    },
+    {
+      "group": "10838/11541/11552"
+    },
+    {
+      "group": "10838/11554/11558"
+    },
+    {
+      "group": "10838/11560/11563"
+    },
+    {
+      "group": "10838/11560/11587"
+    },
+    {
+      "group": "10838/11560/11594"
+    },
+    {
+      "group": "10838/11560/11611"
+    },
+    {
+      "group": "10838/11560/11629"
+    },
+    {
+      "group": "10838/11560/11633"
+    },
+    {
+      "group": "10838/11560/11635"
+    },
+    {
+      "group": "10838/11560/11641"
+    },
+    {
+      "group": "10838/11560/11656"
+    },
+    {
+      "group": "10838/11560/11665"
+    },
+    {
+      "group": "10838/11560/11677"
+    },
+    {
+      "group": "10838/11560/11682"
+    },
+    {
+      "group": "10838/11560/11693"
+    },
+    {
+      "group": "10838/11560/11747"
+    },
+    {
+      "group": "10838/11560/11752"
+    },
+    {
+      "group": "10838/11560/11764"
+    },
+    {
+      "group": "10838/11560/11795"
+    },
+    {
+      "group": "10838/11560/11815"
+    },
+    {
+      "group": "10838/11560/11861"
+    },
+    {
+      "group": "10838/11560/11863"
+    },
+    {
+      "group": "10838/11560/11867"
+    },
+    {
+      "group": "10838/11560/11885"
+    },
+    {
+      "group": "10838/11560/11897"
+    },
+    {
+      "group": "10838/118618/20555"
+    },
+    {
+      "group": "10838/11911/11928"
+    },
+    {
+      "group": "10838/11911/11940"
+    },
+    {
+      "group": "10838/11977/237857"
+    },
+    {
+      "group": "10838/11993/12002"
+    },
+    {
+      "group": "10838/11993/12020"
+    },
+    {
+      "group": "10838/11993/12022"
+    },
+    {
+      "group": "10838/11993/12024"
+    },
+    {
+      "group": "10838/11993/12026"
+    },
+    {
+      "group": "10838/11993/12053"
+    },
+    {
+      "group": "10838/11993/12129"
+    },
+    {
+      "group": "10838/12135/12142"
+    },
+    {
+      "group": "10838/12135/149572"
+    },
+    {
+      "group": "10838/12152/12153"
+    },
+    {
+      "group": "10838/12152/12164"
+    },
+    {
+      "group": "10838/12152/12173"
+    },
+    {
+      "group": "10838/12152/12181"
+    },
+    {
+      "group": "10838/12152/12188"
+    },
+    {
+      "group": "10838/12152/12229"
+    },
+    {
+      "group": "10838/12152/12240"
+    },
+    {
+      "group": "10838/12152/12274"
+    },
+    {
+      "group": "10838/12152/12276"
+    },
+    {
+      "group": "10838/12152/12287"
+    },
+    {
+      "group": "10838/12152/12310"
+    },
+    {
+      "group": "10838/12152/12385"
+    },
+    {
+      "group": "10838/12152/249543"
+    },
+    {
+      "group": "10838/12152/45888"
+    },
+    {
+      "group": "10838/12389/12392"
+    },
+    {
+      "group": "10838/12414/12428"
+    },
+    {
+      "group": "10838/12414/12430"
+    },
+    {
+      "group": "10838/12414/12452"
+    },
+    {
+      "group": "10838/12414/12456"
+    },
+    {
+      "group": "10838/12414/12471"
+    },
+    {
+      "group": "10838/12414/12528"
+    },
+    {
+      "group": "10838/12414/12537"
+    },
+    {
+      "group": "10838/12414/12607"
+    },
+    {
+      "group": "10838/12414/12654"
+    },
+    {
+      "group": "10838/12414/12660"
+    },
+    {
+      "group": "10838/12414/12662"
+    },
+    {
+      "group": "10838/12414/12665"
+    },
+    {
+      "group": "10838/12414/12667"
+    },
+    {
+      "group": "10838/12414/12669"
+    },
+    {
+      "group": "10838/12414/14571"
+    },
+    {
+      "group": "10838/12414/14580"
+    },
+    {
+      "group": "10838/12414/179570"
+    },
+    {
+      "group": "10838/12414/283502"
+    },
+    {
+      "group": "10838/12414/313503"
+    },
+    {
+      "group": "10838/12414/390938"
+    },
+    {
+      "group": "10838/12414/56756"
+    },
+    {
+      "group": "10838/12414/68836"
+    },
+    {
+      "group": "10838/12673/12679"
+    },
+    {
+      "group": "10838/12673/12682"
+    },
+    {
+      "group": "10838/12673/12688"
+    },
+    {
+      "group": "10838/12673/12694"
+    },
+    {
+      "group": "10838/12673/12699"
+    },
+    {
+      "group": "10838/12673/12701"
+    },
+    {
+      "group": "10838/12673/12710"
+    },
+    {
+      "group": "10838/12673/12858"
+    },
+    {
+      "group": "10838/12673/147737"
+    },
+    {
+      "group": "10838/12673/45882"
+    },
+    {
+      "group": "10838/12869/12877"
+    },
+    {
+      "group": "10838/12869/12895"
+    },
+    {
+      "group": "10838/12899/118613"
+    },
+    {
+      "group": "10838/12921/12922"
+    },
+    {
+      "group": "10838/12938/12971"
+    },
+    {
+      "group": "10838/12938/13035"
+    },
+    {
+      "group": "10838/12938/13107"
+    },
+    {
+      "group": "10838/12938/13110"
+    },
+    {
+      "group": "10838/12938/13116"
+    },
+    {
+      "group": "10838/12938/13119"
+    },
+    {
+      "group": "10838/12938/13135"
+    },
+    {
+      "group": "10838/12938/13142"
+    },
+    {
+      "group": "10838/12938/13145"
+    },
+    {
+      "group": "10838/12938/13153"
+    },
+    {
+      "group": "10838/12938/13158"
+    },
+    {
+      "group": "10838/12938/13170"
+    },
+    {
+      "group": "10838/12938/13181"
+    },
+    {
+      "group": "10838/12938/13214"
+    },
+    {
+      "group": "10838/12938/13216"
+    },
+    {
+      "group": "10838/12938/54746"
+    },
+    {
+      "group": "10838/12938/54858"
+    },
+    {
+      "group": "10838/12938/69107"
+    },
+    {
+      "group": "10838/13266/13271"
+    },
+    {
+      "group": "10838/13266/13297"
+    },
+    {
+      "group": "10838/13266/13312"
+    },
+    {
+      "group": "10838/13266/42020"
+    },
+    {
+      "group": "10838/13318/13319"
+    },
+    {
+      "group": "10838/13318/13336"
+    },
+    {
+      "group": "10838/13318/13339"
+    },
+    {
+      "group": "10838/13318/13367"
+    },
+    {
+      "group": "10838/13318/13373"
+    },
+    {
+      "group": "10838/13318/13389"
+    },
+    {
+      "group": "10838/13393/13394"
+    },
+    {
+      "group": "10838/13393/13403"
+    },
+    {
+      "group": "10838/13393/95025"
+    },
+    {
+      "group": "10838/13437/13522"
+    },
+    {
+      "group": "10838/13437/13524"
+    },
+    {
+      "group": "10838/13437/13549"
+    },
+    {
+      "group": "10838/13437/13563"
+    },
+    {
+      "group": "10838/13594/13595"
+    },
+    {
+      "group": "10838/13594/13608"
+    },
+    {
+      "group": "10838/13594/13620"
+    },
+    {
+      "group": "10838/13594/13665"
+    },
+    {
+      "group": "10838/13594/13672"
+    },
+    {
+      "group": "10838/13594/47264"
+    },
+    {
+      "group": "10838/13711/13729"
+    },
+    {
+      "group": "10838/13748/13749"
+    },
+    {
+      "group": "10838/13748/13755"
+    },
+    {
+      "group": "10838/13748/13759"
+    },
+    {
+      "group": "10838/13748/13768"
+    },
+    {
+      "group": "10838/13748/13770"
+    },
+    {
+      "group": "10838/13748/13772"
+    },
+    {
+      "group": "10838/13748/13787"
+    },
+    {
+      "group": "10838/13748/13793"
+    },
+    {
+      "group": "10838/13748/13798"
+    },
+    {
+      "group": "10838/13748/13846"
+    },
+    {
+      "group": "10838/13748/54163"
+    },
+    {
+      "group": "10838/13848/13466"
+    },
+    {
+      "group": "10838/13848/13879"
+    },
+    {
+      "group": "10838/13881/13902"
+    },
+    {
+      "group": "10838/13881/13908"
+    },
+    {
+      "group": "10838/13914/13920"
+    },
+    {
+      "group": "10838/13914/13922"
+    },
+    {
+      "group": "10838/13914/13943"
+    },
+    {
+      "group": "10838/13914/13946"
+    },
+    {
+      "group": "10838/13914/13965"
+    },
+    {
+      "group": "10838/13914/13971"
+    },
+    {
+      "group": "10838/13914/13975"
+    },
+    {
+      "group": "10838/13914/13983"
+    },
+    {
+      "group": "10838/13914/13998"
+    },
+    {
+      "group": "10838/13914/14001"
+    },
+    {
+      "group": "10838/13914/14010"
+    },
+    {
+      "group": "10838/13914/14014"
+    },
+    {
+      "group": "10838/13914/14022"
+    },
+    {
+      "group": "10838/13914/14028"
+    },
+    {
+      "group": "10838/13914/14055"
+    },
+    {
+      "group": "10838/13914/14068"
+    },
+    {
+      "group": "10838/14080/14081"
+    },
+    {
+      "group": "10838/14080/14087"
+    },
+    {
+      "group": "10838/14080/14090"
+    },
+    {
+      "group": "10838/14080/14103"
+    },
+    {
+      "group": "10838/14105/14110"
+    },
+    {
+      "group": "10838/14105/277544"
+    },
+    {
+      "group": "10838/14114/14115"
+    },
+    {
+      "group": "10838/14114/14122"
+    },
+    {
+      "group": "10838/14114/14139"
+    },
+    {
+      "group": "10838/14181/14199"
+    },
+    {
+      "group": "10838/14181/14204"
+    },
+    {
+      "group": "10838/14181/14219"
+    },
+    {
+      "group": "10838/14181/14226"
+    },
+    {
+      "group": "10838/14181/14274"
+    },
+    {
+      "group": "10838/14181/14280"
+    },
+    {
+      "group": "10838/14181/14284"
+    },
+    {
+      "group": "10838/14181/14292"
+    },
+    {
+      "group": "10838/14181/14294"
+    },
+    {
+      "group": "10838/14181/14319"
+    },
+    {
+      "group": "10838/14181/14335"
+    },
+    {
+      "group": "10838/14181/14345"
+    },
+    {
+      "group": "10838/14181/14369"
+    },
+    {
+      "group": "10838/14181/14392"
+    },
+    {
+      "group": "10838/14181/14398"
+    },
+    {
+      "group": "10838/14181/14400"
+    },
+    {
+      "group": "10838/14181/14429"
+    },
+    {
+      "group": "10838/14181/14452"
+    },
+    {
+      "group": "10838/14181/14480"
+    },
+    {
+      "group": "10838/14181/14486"
+    },
+    {
+      "group": "10838/14181/14506"
+    },
+    {
+      "group": "10838/14181/14526"
+    },
+    {
+      "group": "10838/14181/14541"
+    },
+    {
+      "group": "10838/14181/14544"
+    },
+    {
+      "group": "10838/14181/147732"
+    },
+    {
+      "group": "10838/14181/230906"
+    },
+    {
+      "group": "10838/14605/14619"
+    },
+    {
+      "group": "10838/14605/14628"
+    },
+    {
+      "group": "10838/14605/14647"
+    },
+    {
+      "group": "10838/14605/14649"
+    },
+    {
+      "group": "10838/14605/14655"
+    },
+    {
+      "group": "10838/14605/14665"
+    },
+    {
+      "group": "10838/14605/14684"
+    },
+    {
+      "group": "10838/14605/14688"
+    },
+    {
+      "group": "10838/14605/14703"
+    },
+    {
+      "group": "10838/14605/14714"
+    },
+    {
+      "group": "10838/14605/14718"
+    },
+    {
+      "group": "10838/14605/14721"
+    },
+    {
+      "group": "10838/14605/14733"
+    },
+    {
+      "group": "10838/14605/14739"
+    },
+    {
+      "group": "10838/14605/208221"
+    },
+    {
+      "group": "10838/14758/14759"
+    },
+    {
+      "group": "10838/14758/14765"
+    },
+    {
+      "group": "10838/14758/14767"
+    },
+    {
+      "group": "10838/14758/14796"
+    },
+    {
+      "group": "10838/14758/14799"
+    },
+    {
+      "group": "10838/14758/14806"
+    },
+    {
+      "group": "10838/14758/14817"
+    },
+    {
+      "group": "10838/14758/14845"
+    },
+    {
+      "group": "10838/14758/14848"
+    },
+    {
+      "group": "10838/14758/14850"
+    },
+    {
+      "group": "10838/14758/14872"
+    },
+    {
+      "group": "10838/14758/14874"
+    },
+    {
+      "group": "10838/14758/200669"
+    },
+    {
+      "group": "10838/14758/336126"
+    },
+    {
+      "group": "10838/14758/336234"
+    },
+    {
+      "group": "10838/14888/14916"
+    },
+    {
+      "group": "10838/14918/54429"
+    },
+    {
+      "group": "10838/14921/14922"
+    },
+    {
+      "group": "10838/14921/14931"
+    },
+    {
+      "group": "10838/14921/225775"
+    },
+    {
+      "group": "10838/14921/239291"
+    },
+    {
+      "group": "10838/14921/239346"
+    },
+    {
+      "group": "10838/14921/46547"
+    },
+    {
+      "group": "10838/14921/46656"
+    },
+    {
+      "group": "10838/14921/46662"
+    },
+    {
+      "group": "10838/14921/54875"
+    },
+    {
+      "group": "10838/14921/65742"
+    },
+    {
+      "group": "10838/158073/158074"
+    },
+    {
+      "group": "10838/343024/13440"
+    },
+    {
+      "group": "10838/45857/208333"
+    },
+    {
+      "group": "10838/45857/45858"
+    },
+    {
+      "group": "10838/45857/45886"
+    },
+    {
+      "group": "10838/45857/46252"
+    },
+    {
+      "group": "10838/45944/45964"
+    },
+    {
+      "group": "14938/14939/14965"
+    },
+    {
+      "group": "14938/14939/14973"
+    },
+    {
+      "group": "14938/14939/14980"
+    },
+    {
+      "group": "14938/14939/14992"
+    },
+    {
+      "group": "14938/14939/15022"
+    },
+    {
+      "group": "14938/14939/15050"
+    },
+    {
+      "group": "14938/14939/15069"
+    },
+    {
+      "group": "14938/15122/15125"
+    },
+    {
+      "group": "14938/15122/15196"
+    },
+    {
+      "group": "14938/15122/15213"
+    },
+    {
+      "group": "14938/15122/15248"
+    },
+    {
+      "group": "14938/15122/15250"
+    },
+    {
+      "group": "14938/15122/15255"
+    },
+    {
+      "group": "14938/15122/15262"
+    },
+    {
+      "group": "14938/15275/15291"
+    },
+    {
+      "group": "14938/15275/15296"
+    },
+    {
+      "group": "14938/15275/15336"
+    },
+    {
+      "group": "14938/15275/15378"
+    },
+    {
+      "group": "14938/15421/15447"
+    },
+    {
+      "group": "14938/15449/15519"
+    },
+    {
+      "group": "14938/15449/15521"
+    },
+    {
+      "group": "14938/15449/15527"
+    },
+    {
+      "group": "14938/15449/15531"
+    },
+    {
+      "group": "14938/15449/15533"
+    },
+    {
+      "group": "14938/15449/15537"
+    },
+    {
+      "group": "14938/15449/15540"
+    },
+    {
+      "group": "14938/15449/15543"
+    },
+    {
+      "group": "14938/15449/15561"
+    },
+    {
+      "group": "14938/15449/15575"
+    },
+    {
+      "group": "14938/15449/15584"
+    },
+    {
+      "group": "14938/15449/15586"
+    },
+    {
+      "group": "14938/15449/15588"
+    },
+    {
+      "group": "14938/15449/15592"
+    },
+    {
+      "group": "14938/15609/15610"
+    },
+    {
+      "group": "14938/15609/15612"
+    },
+    {
+      "group": "14938/15609/15632"
+    },
+    {
+      "group": "14938/15609/15637"
+    },
+    {
+      "group": "14938/15609/15641"
+    },
+    {
+      "group": "14938/15609/15647"
+    },
+    {
+      "group": "14938/15609/15650"
+    },
+    {
+      "group": "14938/15609/15700"
+    },
+    {
+      "group": "14938/15609/15735"
+    },
+    {
+      "group": "14938/15609/15741"
+    },
+    {
+      "group": "14938/15609/15749"
+    },
+    {
+      "group": "14938/15753/15754"
+    },
+    {
+      "group": "14938/15757/15758"
+    },
+    {
+      "group": "14938/15785/15786"
+    },
+    {
+      "group": "14938/15822/15823"
+    },
+    {
+      "group": "14938/15822/15841"
+    },
+    {
+      "group": "14938/15822/15851"
+    },
+    {
+      "group": "14938/15822/54335"
+    },
+    {
+      "group": "14938/15857/15874"
+    },
+    {
+      "group": "14938/15882/15903"
+    },
+    {
+      "group": "14938/15882/15906"
+    },
+    {
+      "group": "14938/15882/15908"
+    },
+    {
+      "group": "14938/15882/15914"
+    },
+    {
+      "group": "14938/15882/342135"
+    },
+    {
+      "group": "14938/15952/15953"
+    },
+    {
+      "group": "14938/15952/15957"
+    },
+    {
+      "group": "14938/15952/15962"
+    },
+    {
+      "group": "14938/15952/15967"
+    },
+    {
+      "group": "14938/15981/11526"
+    },
+    {
+      "group": "14938/15981/15982"
+    },
+    {
+      "group": "14938/15981/16017"
+    },
+    {
+      "group": "14938/15981/16025"
+    },
+    {
+      "group": "14938/15981/16053"
+    },
+    {
+      "group": "14938/15981/16063"
+    },
+    {
+      "group": "14938/15981/16092"
+    },
+    {
+      "group": "14938/15981/366039"
+    },
+    {
+      "group": "14938/15981/64711"
+    },
+    {
+      "group": "14938/16100/16139"
+    },
+    {
+      "group": "14938/16100/16158"
+    },
+    {
+      "group": "14938/16100/16171"
+    },
+    {
+      "group": "14938/16100/56231"
+    },
+    {
+      "group": "14938/16175/16178"
+    },
+    {
+      "group": "14938/16175/16182"
+    },
+    {
+      "group": "14938/16175/16184"
+    },
+    {
+      "group": "14938/16186/16195"
+    },
+    {
+      "group": "14938/16186/16207"
+    },
+    {
+      "group": "14938/305780/305781"
+    },
+    {
+      "group": "14938/320528/320532"
+    },
+    {
+      "group": "14938/320528/374815"
+    },
+    {
+      "group": "14938/320528/374820"
+    },
+    {
+      "group": "14938/325782/325783"
+    },
+    {
+      "group": "14938/343204/343205"
+    },
+    {
+      "group": "14938/343204/400528"
+    },
+    {
+      "group": "14938/69020/69021"
+    },
+    {
+      "group": "16219/16267/16268"
+    },
+    {
+      "group": "16219/16267/16283"
+    },
+    {
+      "group": "16219/16267/16287"
+    },
+    {
+      "group": "16219/16267/16291"
+    },
+    {
+      "group": "16219/16325/16326"
+    },
+    {
+      "group": "16219/16335/207824"
+    },
+    {
+      "group": "16219/16367/16368"
+    },
+    {
+      "group": "16219/16373/16385"
+    },
+    {
+      "group": "16219/16373/16393"
+    },
+    {
+      "group": "16219/16397/16398"
+    },
+    {
+      "group": "16219/16397/16415"
+    },
+    {
+      "group": "16219/16397/16425"
+    },
+    {
+      "group": "16219/16397/16440"
+    },
+    {
+      "group": "16219/16397/16445"
+    },
+    {
+      "group": "16219/16397/16447"
+    },
+    {
+      "group": "16219/16478/16479"
+    },
+    {
+      "group": "16219/16478/16488"
+    },
+    {
+      "group": "16219/16498/16499"
+    },
+    {
+      "group": "16219/16498/45854"
+    },
+    {
+      "group": "16219/16509/16510"
+    },
+    {
+      "group": "16219/16531/16532"
+    },
+    {
+      "group": "16219/16550/16565"
+    },
+    {
+      "group": "16219/16579/16600"
+    },
+    {
+      "group": "16219/16579/16631"
+    },
+    {
+      "group": "16219/16579/16633"
+    },
+    {
+      "group": "16219/16579/16649"
+    },
+    {
+      "group": "16219/16666/16667"
+    },
+    {
+      "group": "16219/16669/16676"
+    },
+    {
+      "group": "16219/16691/16692"
+    },
+    {
+      "group": "16219/16696/16718"
+    },
+    {
+      "group": "16219/16696/16737"
+    },
+    {
+      "group": "16219/16696/16740"
+    },
+    {
+      "group": "16219/16696/16744"
+    },
+    {
+      "group": "16219/16758/147816"
+    },
+    {
+      "group": "16219/16758/16759"
+    },
+    {
+      "group": "16219/16761/112145"
+    },
+    {
+      "group": "16219/16761/16776"
+    },
+    {
+      "group": "16219/16761/16791"
+    },
+    {
+      "group": "16219/16761/16795"
+    },
+    {
+      "group": "16219/16761/16805"
+    },
+    {
+      "group": "16219/16761/16808"
+    },
+    {
+      "group": "16219/16761/16810"
+    },
+    {
+      "group": "16219/16761/16823"
+    },
+    {
+      "group": "16219/16761/16834"
+    },
+    {
+      "group": "16219/16761/16838"
+    },
+    {
+      "group": "16219/16761/16857"
+    },
+    {
+      "group": "16219/16761/16859"
+    },
+    {
+      "group": "16219/16761/16861"
+    },
+    {
+      "group": "16219/16761/16865"
+    },
+    {
+      "group": "16219/16761/16876"
+    },
+    {
+      "group": "16219/16761/16879"
+    },
+    {
+      "group": "16219/16761/16915"
+    },
+    {
+      "group": "16219/16761/16923"
+    },
+    {
+      "group": "16219/16761/16926"
+    },
+    {
+      "group": "16219/16761/16931"
+    },
+    {
+      "group": "16219/16761/16935"
+    },
+    {
+      "group": "16219/16761/16942"
+    },
+    {
+      "group": "16219/16949/16950"
+    },
+    {
+      "group": "16219/16957/16958"
+    },
+    {
+      "group": "16219/16960/16961"
+    },
+    {
+      "group": "16219/16991/17008"
+    },
+    {
+      "group": "16219/16991/17029"
+    },
+    {
+      "group": "16219/16991/17045"
+    },
+    {
+      "group": "16219/17048/17049"
+    },
+    {
+      "group": "16219/17060/17068"
+    },
+    {
+      "group": "16219/17081/17094"
+    },
+    {
+      "group": "16219/17101/17102"
+    },
+    {
+      "group": "16219/17118/17119"
+    },
+    {
+      "group": "16219/17118/17122"
+    },
+    {
+      "group": "16219/17124/17125"
+    },
+    {
+      "group": "16219/17128/17129"
+    },
+    {
+      "group": "16219/17128/208342"
+    },
+    {
+      "group": "16219/17141/17144"
+    },
+    {
+      "group": "16219/17141/70970"
+    },
+    {
+      "group": "16219/18605/18606"
+    },
+    {
+      "group": "16219/18605/18640"
+    },
+    {
+      "group": "16219/18605/18679"
+    },
+    {
+      "group": "16219/261935/261936"
+    },
+    {
+      "group": "16219/262022/332989"
+    },
+    {
+      "group": "16219/45912/45913"
+    },
+    {
+      "group": "16219/45912/45914"
+    },
+    {
+      "group": "16219/45912/68873"
+    },
+    {
+      "group": "17148/17149/111762"
+    },
+    {
+      "group": "17148/17149/149436"
+    },
+    {
+      "group": "17148/17149/157279"
+    },
+    {
+      "group": "17148/17149/17184"
+    },
+    {
+      "group": "17148/17149/17215"
+    },
+    {
+      "group": "17148/17149/17225"
+    },
+    {
+      "group": "17148/17149/288384"
+    },
+    {
+      "group": "17148/17149/288418"
+    },
+    {
+      "group": "17148/17149/300679"
+    },
+    {
+      "group": "17148/17149/331809"
+    },
+    {
+      "group": "17148/17149/346211"
+    },
+    {
+      "group": "17148/17149/366288"
+    },
+    {
+      "group": "17148/17149/399583"
+    },
+    {
+      "group": "17148/17149/401963"
+    },
+    {
+      "group": "17148/17149/404055"
+    },
+    {
+      "group": "17148/17149/408049"
+    },
+    {
+      "group": "17148/17149/47274"
+    },
+    {
+      "group": "17148/17280/17283"
+    },
+    {
+      "group": "17148/17280/17285"
+    },
+    {
+      "group": "17148/17280/17289"
+    },
+    {
+      "group": "17148/17280/17291"
+    },
+    {
+      "group": "17148/17280/17312"
+    },
+    {
+      "group": "17148/17280/17321"
+    },
+    {
+      "group": "17148/17280/17347"
+    },
+    {
+      "group": "17148/17280/17351"
+    },
+    {
+      "group": "17148/17280/17365"
+    },
+    {
+      "group": "17148/17280/17436"
+    },
+    {
+      "group": "17148/17280/17444"
+    },
+    {
+      "group": "17148/17280/17450"
+    },
+    {
+      "group": "17148/17280/17464"
+    },
+    {
+      "group": "17148/17280/17488"
+    },
+    {
+      "group": "17148/17280/17497"
+    },
+    {
+      "group": "17148/17280/17505"
+    },
+    {
+      "group": "17148/17280/17507"
+    },
+    {
+      "group": "17148/17280/17523"
+    },
+    {
+      "group": "17148/17280/17532"
+    },
+    {
+      "group": "17148/17280/17553"
+    },
+    {
+      "group": "17148/17280/17557"
+    },
+    {
+      "group": "17148/17280/17585"
+    },
+    {
+      "group": "17148/17280/17589"
+    },
+    {
+      "group": "17148/17280/17620"
+    },
+    {
+      "group": "17148/17280/181307"
+    },
+    {
+      "group": "17148/17280/288387"
+    },
+    {
+      "group": "17148/17280/301874"
+    },
+    {
+      "group": "17148/17280/322245"
+    },
+    {
+      "group": "17148/17280/46150"
+    },
+    {
+      "group": "17148/17280/55286"
+    },
+    {
+      "group": "17148/17280/56924"
+    },
+    {
+      "group": "17148/17280/68832"
+    },
+    {
+      "group": "17148/17280/68864"
+    },
+    {
+      "group": "17148/17280/72682"
+    },
+    {
+      "group": "17148/17624/121470"
+    },
+    {
+      "group": "17148/17624/17633"
+    },
+    {
+      "group": "17148/17624/17676"
+    },
+    {
+      "group": "17148/17624/46148"
+    },
+    {
+      "group": "17148/17624/54805"
+    },
+    {
+      "group": "17148/17624/80809"
+    },
+    {
+      "group": "17148/17684/17691"
+    },
+    {
+      "group": "17148/17695/17696"
+    },
+    {
+      "group": "17148/17695/17717"
+    },
+    {
+      "group": "17148/17695/17725"
+    },
+    {
+      "group": "17148/17695/17727"
+    },
+    {
+      "group": "17148/17695/17729"
+    },
+    {
+      "group": "17148/17695/17737"
+    },
+    {
+      "group": "17148/17695/17739"
+    },
+    {
+      "group": "17148/17695/266901"
+    },
+    {
+      "group": "17148/17744/168130"
+    },
+    {
+      "group": "17148/17744/17751"
+    },
+    {
+      "group": "17148/17744/17759"
+    },
+    {
+      "group": "17148/17744/17765"
+    },
+    {
+      "group": "17148/17744/17767"
+    },
+    {
+      "group": "17148/17744/17772"
+    },
+    {
+      "group": "17148/17744/17776"
+    },
+    {
+      "group": "17148/17744/17778"
+    },
+    {
+      "group": "17148/17744/17781"
+    },
+    {
+      "group": "17148/17744/17813"
+    },
+    {
+      "group": "17148/17744/17837"
+    },
+    {
+      "group": "17148/17744/17853"
+    },
+    {
+      "group": "17148/17744/17863"
+    },
+    {
+      "group": "17148/17744/17872"
+    },
+    {
+      "group": "17148/17744/230889"
+    },
+    {
+      "group": "17148/17744/290603"
+    },
+    {
+      "group": "17148/17744/34530"
+    },
+    {
+      "group": "17148/17744/345704"
+    },
+    {
+      "group": "17148/17744/376051"
+    },
+    {
+      "group": "17148/17744/46386"
+    },
+    {
+      "group": "17148/17744/46654"
+    },
+    {
+      "group": "17148/17744/64659"
+    },
+    {
+      "group": "17148/17744/65372"
+    },
+    {
+      "group": "17148/17744/72798"
+    },
+    {
+      "group": "17148/17744/80811"
+    },
+    {
+      "group": "17148/17876/112356"
+    },
+    {
+      "group": "17148/17876/124575"
+    },
+    {
+      "group": "17148/17876/17883"
+    },
+    {
+      "group": "17148/17876/17891"
+    },
+    {
+      "group": "17148/17876/17898"
+    },
+    {
+      "group": "17148/17876/17900"
+    },
+    {
+      "group": "17148/17876/17910"
+    },
+    {
+      "group": "17148/17876/17939"
+    },
+    {
+      "group": "17148/17876/17955"
+    },
+    {
+      "group": "17148/17876/17957"
+    },
+    {
+      "group": "17148/17876/27705"
+    },
+    {
+      "group": "17148/17876/333852"
+    },
+    {
+      "group": "17148/17876/405834"
+    },
+    {
+      "group": "17148/17876/65104"
+    },
+    {
+      "group": "17148/17976/112358"
+    },
+    {
+      "group": "17148/17976/139347"
+    },
+    {
+      "group": "17148/17976/147743"
+    },
+    {
+      "group": "17148/17976/17984"
+    },
+    {
+      "group": "17148/17976/17988"
+    },
+    {
+      "group": "17148/17976/18006"
+    },
+    {
+      "group": "17148/17976/18045"
+    },
+    {
+      "group": "17148/17976/18080"
+    },
+    {
+      "group": "17148/17976/18135"
+    },
+    {
+      "group": "17148/17976/18140"
+    },
+    {
+      "group": "17148/17976/18155"
+    },
+    {
+      "group": "17148/17976/18159"
+    },
+    {
+      "group": "17148/17976/18168"
+    },
+    {
+      "group": "17148/17976/18179"
+    },
+    {
+      "group": "17148/17976/18238"
+    },
+    {
+      "group": "17148/17976/18258"
+    },
+    {
+      "group": "17148/17976/18294"
+    },
+    {
+      "group": "17148/17976/18296"
+    },
+    {
+      "group": "17148/17976/18325"
+    },
+    {
+      "group": "17148/17976/18348"
+    },
+    {
+      "group": "17148/17976/18353"
+    },
+    {
+      "group": "17148/17976/18360"
+    },
+    {
+      "group": "17148/17976/18364"
+    },
+    {
+      "group": "17148/17976/18366"
+    },
+    {
+      "group": "17148/17976/18368"
+    },
+    {
+      "group": "17148/17976/18372"
+    },
+    {
+      "group": "17148/17976/18377"
+    },
+    {
+      "group": "17148/17976/18387"
+    },
+    {
+      "group": "17148/17976/238034"
+    },
+    {
+      "group": "17148/17976/326065"
+    },
+    {
+      "group": "17148/17976/335365"
+    },
+    {
+      "group": "17148/17976/343221"
+    },
+    {
+      "group": "17148/17976/57313"
+    },
+    {
+      "group": "17148/17976/64345"
+    },
+    {
+      "group": "17148/17976/80473"
+    },
+    {
+      "group": "17148/17976/80476"
+    },
+    {
+      "group": "17148/18390/116299"
+    },
+    {
+      "group": "17148/18390/18398"
+    },
+    {
+      "group": "17148/18390/18407"
+    },
+    {
+      "group": "17148/18390/18419"
+    },
+    {
+      "group": "17148/18390/18429"
+    },
+    {
+      "group": "17148/18390/18432"
+    },
+    {
+      "group": "17148/18390/18434"
+    },
+    {
+      "group": "17148/18390/238378"
+    },
+    {
+      "group": "17148/18390/238395"
+    },
+    {
+      "group": "17148/18390/266430"
+    },
+    {
+      "group": "17148/18390/267621"
+    },
+    {
+      "group": "17148/18390/282027"
+    },
+    {
+      "group": "1790/1791/1834"
+    },
+    {
+      "group": "1790/1791/1836"
+    },
+    {
+      "group": "1790/1791/1843"
+    },
+    {
+      "group": "1790/1791/1847"
+    },
+    {
+      "group": "1790/1791/1866"
+    },
+    {
+      "group": "1790/1791/1870"
+    },
+    {
+      "group": "1790/1791/1883"
+    },
+    {
+      "group": "1790/1791/1950"
+    },
+    {
+      "group": "1790/1791/1966"
+    },
+    {
+      "group": "1790/1791/1978"
+    },
+    {
+      "group": "1790/2034/2072"
+    },
+    {
+      "group": "1790/2103/2104"
+    },
+    {
+      "group": "1790/2118/2124"
+    },
+    {
+      "group": "1790/2118/2129"
+    },
+    {
+      "group": "1790/2118/2150"
+    },
+    {
+      "group": "1790/2118/2182"
+    },
+    {
+      "group": "1790/2196/2197"
+    },
+    {
+      "group": "1790/2196/2200"
+    },
+    {
+      "group": "18438/18439/18442"
+    },
+    {
+      "group": "18438/18439/18451"
+    },
+    {
+      "group": "18438/18439/18453"
+    },
+    {
+      "group": "18438/18439/18465"
+    },
+    {
+      "group": "18438/18439/18481"
+    },
+    {
+      "group": "18438/18439/18494"
+    },
+    {
+      "group": "18438/18439/18504"
+    },
+    {
+      "group": "18438/18439/18526"
+    },
+    {
+      "group": "18438/18439/18534"
+    },
+    {
+      "group": "18438/18439/18540"
+    },
+    {
+      "group": "18438/18439/18558"
+    },
+    {
+      "group": "18438/18439/19671"
+    },
+    {
+      "group": "18438/18439/19697"
+    },
+    {
+      "group": "18438/18439/19706"
+    },
+    {
+      "group": "18438/18439/19755"
+    },
+    {
+      "group": "18438/18567/18578"
+    },
+    {
+      "group": "18438/18601/18602"
+    },
+    {
+      "group": "18438/18686/18701"
+    },
+    {
+      "group": "18438/18731/18748"
+    },
+    {
+      "group": "18438/18731/405889"
+    },
+    {
+      "group": "18438/18731/50870"
+    },
+    {
+      "group": "18438/18772/18776"
+    },
+    {
+      "group": "18438/18772/18856"
+    },
+    {
+      "group": "18438/18862/18863"
+    },
+    {
+      "group": "18438/18931/18932"
+    },
+    {
+      "group": "18438/18945/18585"
+    },
+    {
+      "group": "18438/18945/18948"
+    },
+    {
+      "group": "18438/18945/18953"
+    },
+    {
+      "group": "18438/18945/18961"
+    },
+    {
+      "group": "18438/18945/18965"
+    },
+    {
+      "group": "18438/18945/18967"
+    },
+    {
+      "group": "18438/18945/18991"
+    },
+    {
+      "group": "18438/18945/19004"
+    },
+    {
+      "group": "18438/18945/19019"
+    },
+    {
+      "group": "18438/18945/19021"
+    },
+    {
+      "group": "18438/18945/19026"
+    },
+    {
+      "group": "18438/18945/19028"
+    },
+    {
+      "group": "18438/18945/19049"
+    },
+    {
+      "group": "18438/18945/19053"
+    },
+    {
+      "group": "18438/18945/19066"
+    },
+    {
+      "group": "18438/18945/19080"
+    },
+    {
+      "group": "18438/18945/19090"
+    },
+    {
+      "group": "18438/19108/19115"
+    },
+    {
+      "group": "18438/19108/19118"
+    },
+    {
+      "group": "18438/19108/19126"
+    },
+    {
+      "group": "18438/19108/19131"
+    },
+    {
+      "group": "18438/19108/19134"
+    },
+    {
+      "group": "18438/19108/249833"
+    },
+    {
+      "group": "18438/19143/19144"
+    },
+    {
+      "group": "18438/19143/19151"
+    },
+    {
+      "group": "18438/19143/19154"
+    },
+    {
+      "group": "18438/19143/19184"
+    },
+    {
+      "group": "18438/19143/19190"
+    },
+    {
+      "group": "18438/19143/19198"
+    },
+    {
+      "group": "18438/19143/19215"
+    },
+    {
+      "group": "18438/19143/19229"
+    },
+    {
+      "group": "18438/19143/335360"
+    },
+    {
+      "group": "18438/19278/19289"
+    },
+    {
+      "group": "18438/19278/19293"
+    },
+    {
+      "group": "18438/19278/19302"
+    },
+    {
+      "group": "18438/19278/19327"
+    },
+    {
+      "group": "18438/19278/19333"
+    },
+    {
+      "group": "18438/19278/19335"
+    },
+    {
+      "group": "18438/19278/19341"
+    },
+    {
+      "group": "18438/19278/19347"
+    },
+    {
+      "group": "18438/19278/19351"
+    },
+    {
+      "group": "18438/19278/19357"
+    },
+    {
+      "group": "18438/19278/19361"
+    },
+    {
+      "group": "18438/19278/19366"
+    },
+    {
+      "group": "18438/19278/19371"
+    },
+    {
+      "group": "18438/19278/72858"
+    },
+    {
+      "group": "18438/19278/72878"
+    },
+    {
+      "group": "18438/19278/75423"
+    },
+    {
+      "group": "18438/19278/75433"
+    },
+    {
+      "group": "18438/19278/75441"
+    },
+    {
+      "group": "18438/19278/75443"
+    },
+    {
+      "group": "18438/19278/75445"
+    },
+    {
+      "group": "18438/19278/75477"
+    },
+    {
+      "group": "18438/19278/75481"
+    },
+    {
+      "group": "18438/19380/18491"
+    },
+    {
+      "group": "18438/19380/19381"
+    },
+    {
+      "group": "18438/19380/19383"
+    },
+    {
+      "group": "18438/19380/19393"
+    },
+    {
+      "group": "18438/19380/19428"
+    },
+    {
+      "group": "18438/19380/278351"
+    },
+    {
+      "group": "18438/19430/19485"
+    },
+    {
+      "group": "18438/19430/19523"
+    },
+    {
+      "group": "18438/19537/19538"
+    },
+    {
+      "group": "18438/19537/19546"
+    },
+    {
+      "group": "18438/19559/19563"
+    },
+    {
+      "group": "18438/19710/19711"
+    },
+    {
+      "group": "18438/19713/19714"
+    },
+    {
+      "group": "18438/19730/19731"
+    },
+    {
+      "group": "18438/19736/19737"
+    },
+    {
+      "group": "18438/19740/19741"
+    },
+    {
+      "group": "18438/19757/19766"
+    },
+    {
+      "group": "18438/19757/19791"
+    },
+    {
+      "group": "18438/19757/72354"
+    },
+    {
+      "group": "18438/19828/19829"
+    },
+    {
+      "group": "18438/19828/19833"
+    },
+    {
+      "group": "18438/19847/19850"
+    },
+    {
+      "group": "18438/19847/19858"
+    },
+    {
+      "group": "18438/19847/19874"
+    },
+    {
+      "group": "18438/19847/19877"
+    },
+    {
+      "group": "18438/19893/19894"
+    },
+    {
+      "group": "18438/19904/19908"
+    },
+    {
+      "group": "18438/19927/19948"
+    },
+    {
+      "group": "18438/19927/19950"
+    },
+    {
+      "group": "18438/19927/19964"
+    },
+    {
+      "group": "18438/19927/19968"
+    },
+    {
+      "group": "18438/19927/19971"
+    },
+    {
+      "group": "18438/19995/108636"
+    },
+    {
+      "group": "18438/19995/19996"
+    },
+    {
+      "group": "18438/19995/20003"
+    },
+    {
+      "group": "18438/19995/20011"
+    },
+    {
+      "group": "18438/19995/20018"
+    },
+    {
+      "group": "18438/19995/269680"
+    },
+    {
+      "group": "18438/20056/20063"
+    },
+    {
+      "group": "18438/20056/41102"
+    },
+    {
+      "group": "18438/20065/20066"
+    },
+    {
+      "group": "18438/20076/20077"
+    },
+    {
+      "group": "18438/20079/20080"
+    },
+    {
+      "group": "18438/20102/20103"
+    },
+    {
+      "group": "18438/20129/20130"
+    },
+    {
+      "group": "18438/20186/20221"
+    },
+    {
+      "group": "18438/20192/20193"
+    },
+    {
+      "group": "18438/20215/20216"
+    },
+    {
+      "group": "18438/336162/336163"
+    },
+    {
+      "group": "18438/343715/20119"
+    },
+    {
+      "group": "18438/343715/20125"
+    },
+    {
+      "group": "18438/343715/345678"
+    },
+    {
+      "group": "18438/47342/203994"
+    },
+    {
+      "group": "18438/47342/244968"
+    },
+    {
+      "group": "18438/47342/244970"
+    },
+    {
+      "group": "18438/47342/47343"
+    },
+    {
+      "group": "18438/47342/47344"
+    },
+    {
+      "group": "18438/47342/47349"
+    },
+    {
+      "group": "18438/47342/47351"
+    },
+    {
+      "group": "18438/50878/50879"
+    },
+    {
+      "group": "18438/50975/53862"
+    },
+    {
+      "group": "18438/50976/50883"
+    },
+    {
+      "group": "18438/50976/53865"
+    },
+    {
+      "group": "18438/50977/53879"
+    },
+    {
+      "group": "18438/72364/72517"
+    },
+    {
+      "group": "18438/72364/72524"
+    },
+    {
+      "group": "18438/72364/72530"
+    },
+    {
+      "group": "18438/72364/72545"
+    },
+    {
+      "group": "18438/72364/72553"
+    },
+    {
+      "group": "18438/72372/72443"
+    },
+    {
+      "group": "20225/20226/20244"
+    },
+    {
+      "group": "20225/20226/20249"
+    },
+    {
+      "group": "20225/20256/20260"
+    },
+    {
+      "group": "20225/20256/266876"
+    },
+    {
+      "group": "20225/20256/400542"
+    },
+    {
+      "group": "20225/20282/20283"
+    },
+    {
+      "group": "20225/20282/20304"
+    },
+    {
+      "group": "20225/6907/6913"
+    },
+    {
+      "group": "20225/6907/6917"
+    },
+    {
+      "group": "20323/20324/20325"
+    },
+    {
+      "group": "20323/20340/20341"
+    },
+    {
+      "group": "20323/20340/20350"
+    },
+    {
+      "group": "20323/20340/73177"
+    },
+    {
+      "group": "20323/20355/20356"
+    },
+    {
+      "group": "20323/20363/20364"
+    },
+    {
+      "group": "20323/20384/20399"
+    },
+    {
+      "group": "20323/20384/272064"
+    },
+    {
+      "group": "20323/20384/272086"
+    },
+    {
+      "group": "20323/20384/273493"
+    },
+    {
+      "group": "20323/20384/273494"
+    },
+    {
+      "group": "20323/20384/273553"
+    },
+    {
+      "group": "20323/20384/275104"
+    },
+    {
+      "group": "20323/20384/277390"
+    },
+    {
+      "group": "20323/20384/92827"
+    },
+    {
+      "group": "20323/20436/20453"
+    },
+    {
+      "group": "20323/20466/277161"
+    },
+    {
+      "group": "20323/20474/20475"
+    },
+    {
+      "group": "20323/20484/20487"
+    },
+    {
+      "group": "20323/20484/20496"
+    },
+    {
+      "group": "20323/20504/20505"
+    },
+    {
+      "group": "20323/20507/20515"
+    },
+    {
+      "group": "20323/20517/20526"
+    },
+    {
+      "group": "20323/20517/20530"
+    },
+    {
+      "group": "20323/20557/20558"
+    },
+    {
+      "group": "20323/20573/20580"
+    },
+    {
+      "group": "20323/20573/20582"
+    },
+    {
+      "group": "20323/20586/20623"
+    },
+    {
+      "group": "20323/20586/264365"
+    },
+    {
+      "group": "20323/20659/20660"
+    },
+    {
+      "group": "20323/20659/277205"
+    },
+    {
+      "group": "20323/20659/277208"
+    },
+    {
+      "group": "20323/20669/108676"
+    },
+    {
+      "group": "20323/20669/132170"
+    },
+    {
+      "group": "20323/20669/20677"
+    },
+    {
+      "group": "20323/20669/20699"
+    },
+    {
+      "group": "20323/20669/20704"
+    },
+    {
+      "group": "20323/20669/20720"
+    },
+    {
+      "group": "20323/20669/20735"
+    },
+    {
+      "group": "20323/20669/20774"
+    },
+    {
+      "group": "20323/20669/352878"
+    },
+    {
+      "group": "20323/20669/64853"
+    },
+    {
+      "group": "20323/20669/64854"
+    },
+    {
+      "group": "20323/20669/65205"
+    },
+    {
+      "group": "20323/20799/20802"
+    },
+    {
+      "group": "20323/20817/20818"
+    },
+    {
+      "group": "20323/20847/20852"
+    },
+    {
+      "group": "20323/20847/225751"
+    },
+    {
+      "group": "20323/20857/20863"
+    },
+    {
+      "group": "20323/20857/65370"
+    },
+    {
+      "group": "20323/20857/80755"
+    },
+    {
+      "group": "20323/20857/80944"
+    },
+    {
+      "group": "20323/271280/271281"
+    },
+    {
+      "group": "20323/271280/271488"
+    },
+    {
+      "group": "20323/271280/271495"
+    },
+    {
+      "group": "20323/271280/271526"
+    },
+    {
+      "group": "20323/271280/271536"
+    },
+    {
+      "group": "20323/271280/271543"
+    },
+    {
+      "group": "20323/272813/272815"
+    },
+    {
+      "group": "20323/272813/272821"
+    },
+    {
+      "group": "20323/272813/272917"
+    },
+    {
+      "group": "20323/272813/272918"
+    },
+    {
+      "group": "20323/273513/273514"
+    },
+    {
+      "group": "20323/273513/273532"
+    },
+    {
+      "group": "20323/273513/345699"
+    },
+    {
+      "group": "20323/273551/273555"
+    },
+    {
+      "group": "20323/273551/273556"
+    },
+    {
+      "group": "20323/273604/273610"
+    },
+    {
+      "group": "20323/273604/273612"
+    },
+    {
+      "group": "20323/273604/273636"
+    },
+    {
+      "group": "20323/273604/310643"
+    },
+    {
+      "group": "20323/273695/273701"
+    },
+    {
+      "group": "20323/277233/64901"
+    },
+    {
+      "group": "20323/277233/64902"
+    },
+    {
+      "group": "20323/277353/277383"
+    },
+    {
+      "group": "20323/54307/54308"
+    },
+    {
+      "group": "20323/80386/80514"
+    },
+    {
+      "group": "20323/80386/81147"
+    },
+    {
+      "group": "20323/80451/271127"
+    },
+    {
+      "group": "20323/80451/271134"
+    },
+    {
+      "group": "20323/80451/271136"
+    },
+    {
+      "group": "20323/80451/271140"
+    },
+    {
+      "group": "20323/80451/80456"
+    },
+    {
+      "group": "20323/80523/80524"
+    },
+    {
+      "group": "20876/20877/20891"
+    },
+    {
+      "group": "20876/20877/343894"
+    },
+    {
+      "group": "20876/20877/343912"
+    },
+    {
+      "group": "20876/20900/20901"
+    },
+    {
+      "group": "20876/20900/20912"
+    },
+    {
+      "group": "20876/20900/20950"
+    },
+    {
+      "group": "20876/20900/20954"
+    },
+    {
+      "group": "20876/20900/20956"
+    },
+    {
+      "group": "20876/20900/21018"
+    },
+    {
+      "group": "20876/20900/57156"
+    },
+    {
+      "group": "20876/21023/109943"
+    },
+    {
+      "group": "20876/21039/21040"
+    },
+    {
+      "group": "20876/21039/21070"
+    },
+    {
+      "group": "20876/21039/21077"
+    },
+    {
+      "group": "20876/21039/21081"
+    },
+    {
+      "group": "20876/21039/21083"
+    },
+    {
+      "group": "20876/21039/21088"
+    },
+    {
+      "group": "20876/21168/21172"
+    },
+    {
+      "group": "20876/21168/21184"
+    },
+    {
+      "group": "20876/21200/21225"
+    },
+    {
+      "group": "20876/21200/21232"
+    },
+    {
+      "group": "20876/21200/21236"
+    },
+    {
+      "group": "20876/21200/21256"
+    },
+    {
+      "group": "20876/21200/21264"
+    },
+    {
+      "group": "20876/21200/21266"
+    },
+    {
+      "group": "20876/21200/21268"
+    },
+    {
+      "group": "20876/21200/21276"
+    },
+    {
+      "group": "20876/21200/21278"
+    },
+    {
+      "group": "20876/21200/21307"
+    },
+    {
+      "group": "20876/21200/21321"
+    },
+    {
+      "group": "20876/21200/54434"
+    },
+    {
+      "group": "20876/21200/57166"
+    },
+    {
+      "group": "20876/21325/21343"
+    },
+    {
+      "group": "20876/21325/21355"
+    },
+    {
+      "group": "20876/21325/21359"
+    },
+    {
+      "group": "20876/21325/21367"
+    },
+    {
+      "group": "20876/21325/21371"
+    },
+    {
+      "group": "20876/21325/69546"
+    },
+    {
+      "group": "20876/21377/21378"
+    },
+    {
+      "group": "20876/21377/21380"
+    },
+    {
+      "group": "20876/21377/21382"
+    },
+    {
+      "group": "20876/21377/21384"
+    },
+    {
+      "group": "20876/21377/21388"
+    },
+    {
+      "group": "20876/21377/21398"
+    },
+    {
+      "group": "20876/21377/21414"
+    },
+    {
+      "group": "20876/21377/21416"
+    },
+    {
+      "group": "20876/21377/21420"
+    },
+    {
+      "group": "20876/399407/399408"
+    },
+    {
+      "group": "20876/71038/71040"
+    },
+    {
+      "group": "20876/71038/71160"
+    },
+    {
+      "group": "2203/2204/2212"
+    },
+    {
+      "group": "2203/2204/2223"
+    },
+    {
+      "group": "2203/2204/2231"
+    },
+    {
+      "group": "2203/2204/2245"
+    },
+    {
+      "group": "2203/2204/70998"
+    },
+    {
+      "group": "2203/2252/2253"
+    },
+    {
+      "group": "2203/2252/2269"
+    },
+    {
+      "group": "2203/2252/2290"
+    },
+    {
+      "group": "2203/2252/2305"
+    },
+    {
+      "group": "2203/2252/2315"
+    },
+    {
+      "group": "2203/2340/2351"
+    },
+    {
+      "group": "2203/2340/57149"
+    },
+    {
+      "group": "2203/2340/57151"
+    },
+    {
+      "group": "2203/2353/207822"
+    },
+    {
+      "group": "2203/2353/2365"
+    },
+    {
+      "group": "2203/2353/2367"
+    },
+    {
+      "group": "2203/2353/2381"
+    },
+    {
+      "group": "2203/2353/2422"
+    },
+    {
+      "group": "2203/2428/2429"
+    },
+    {
+      "group": "2203/2433/2472"
+    },
+    {
+      "group": "2203/2475/2489"
+    },
+    {
+      "group": "2203/2493/2494"
+    },
+    {
+      "group": "2203/2493/2497"
+    },
+    {
+      "group": "2508/2514/2515"
+    },
+    {
+      "group": "2508/2514/2580"
+    },
+    {
+      "group": "2508/2514/2604"
+    },
+    {
+      "group": "2508/2607/2608"
+    },
+    {
+      "group": "2508/2607/2643"
+    },
+    {
+      "group": "2508/2607/2650"
+    },
+    {
+      "group": "2508/2607/2671"
+    },
+    {
+      "group": "2508/2686/226338"
+    },
+    {
+      "group": "2508/2702/2710"
+    },
+    {
+      "group": "2508/2702/2715"
+    },
+    {
+      "group": "2508/2702/2744"
+    },
+    {
+      "group": "2508/2702/2747"
+    },
+    {
+      "group": "2508/2702/2768"
+    },
+    {
+      "group": "2508/2702/2816"
+    },
+    {
+      "group": "2508/2702/2859"
+    },
+    {
+      "group": "2508/2861/215328"
+    },
+    {
+      "group": "2508/2861/271634"
+    },
+    {
+      "group": "2508/2861/2862"
+    },
+    {
+      "group": "2508/2861/2867"
+    },
+    {
+      "group": "2508/2861/2917"
+    },
+    {
+      "group": "2508/2861/3037"
+    },
+    {
+      "group": "2508/2861/3085"
+    },
+    {
+      "group": "2508/2861/3087"
+    },
+    {
+      "group": "2508/2861/3089"
+    },
+    {
+      "group": "2508/2861/3091"
+    },
+    {
+      "group": "2508/2861/3137"
+    },
+    {
+      "group": "2508/2861/3151"
+    },
+    {
+      "group": "2508/2861/3183"
+    },
+    {
+      "group": "2508/2861/3247"
+    },
+    {
+      "group": "2508/2861/3251"
+    },
+    {
+      "group": "2508/2861/3266"
+    },
+    {
+      "group": "2508/2861/3271"
+    },
+    {
+      "group": "2508/3293/272871"
+    },
+    {
+      "group": "2508/3293/3312"
+    },
+    {
+      "group": "2508/3293/3326"
+    },
+    {
+      "group": "2508/3293/3366"
+    },
+    {
+      "group": "2508/3293/3392"
+    },
+    {
+      "group": "2508/3293/3407"
+    },
+    {
+      "group": "2508/3293/3412"
+    },
+    {
+      "group": "2508/3293/3449"
+    },
+    {
+      "group": "2508/3293/3531"
+    },
+    {
+      "group": "2508/3293/3538"
+    },
+    {
+      "group": "2508/3293/3548"
+    },
+    {
+      "group": "2508/3293/3550"
+    },
+    {
+      "group": "2508/3293/3568"
+    },
+    {
+      "group": "2508/3293/3613"
+    },
+    {
+      "group": "2508/3293/3653"
+    },
+    {
+      "group": "2508/3293/3656"
+    },
+    {
+      "group": "2508/3664/3665"
+    },
+    {
+      "group": "2508/3664/3675"
+    },
+    {
+      "group": "2508/3664/3731"
+    },
+    {
+      "group": "2508/3664/3771"
+    },
+    {
+      "group": "2508/3664/3805"
+    },
+    {
+      "group": "2508/3664/3808"
+    },
+    {
+      "group": "2508/3664/3815"
+    },
+    {
+      "group": "2508/3664/3839"
+    },
+    {
+      "group": "2508/3664/3894"
+    },
+    {
+      "group": "2508/3664/3932"
+    },
+    {
+      "group": "2508/3664/4001"
+    },
+    {
+      "group": "2508/3664/4014"
+    },
+    {
+      "group": "2508/3664/4068"
+    },
+    {
+      "group": "2508/3664/4095"
+    },
+    {
+      "group": "2508/3664/4109"
+    },
+    {
+      "group": "2508/3664/4123"
+    },
+    {
+      "group": "2508/4125/4126"
+    },
+    {
+      "group": "2508/4125/55979"
+    },
+    {
+      "group": "332995/332996/332997"
+    },
+    {
+      "group": "332995/358168/358169"
+    },
+    {
+      "group": "4141/4142/4143"
+    },
+    {
+      "group": "4141/4142/4149"
+    },
+    {
+      "group": "4141/4142/4152"
+    },
+    {
+      "group": "4141/4163/4171"
+    },
+    {
+      "group": "4141/4163/4288"
+    },
+    {
+      "group": "4141/4163/4290"
+    },
+    {
+      "group": "4141/4163/4298"
+    },
+    {
+      "group": "4141/4163/4302"
+    },
+    {
+      "group": "4141/4163/4306"
+    },
+    {
+      "group": "4141/4163/4308"
+    },
+    {
+      "group": "4141/4163/4335"
+    },
+    {
+      "group": "4141/4163/4337"
+    },
+    {
+      "group": "4141/4163/4396"
+    },
+    {
+      "group": "4141/4163/4398"
+    },
+    {
+      "group": "4141/4163/4409"
+    },
+    {
+      "group": "4141/4163/4411"
+    },
+    {
+      "group": "4141/4163/4420"
+    },
+    {
+      "group": "4141/4163/4427"
+    },
+    {
+      "group": "4141/4163/4456"
+    },
+    {
+      "group": "4141/4163/4473"
+    },
+    {
+      "group": "4141/4163/4480"
+    },
+    {
+      "group": "4141/4489/118056"
+    },
+    {
+      "group": "4141/4489/4498"
+    },
+    {
+      "group": "4141/4489/4503"
+    },
+    {
+      "group": "4141/4489/4507"
+    },
+    {
+      "group": "4141/4517/4518"
+    },
+    {
+      "group": "4141/4526/4540"
+    },
+    {
+      "group": "4141/4557/4595"
+    },
+    {
+      "group": "4141/4557/55612"
+    },
+    {
+      "group": "4141/4599/4608"
+    },
+    {
+      "group": "4632/270712/270717"
+    },
+    {
+      "group": "4632/272395/272396"
+    },
+    {
+      "group": "4632/272395/272397"
+    },
+    {
+      "group": "4632/272395/272398"
+    },
+    {
+      "group": "4632/272395/272415"
+    },
+    {
+      "group": "4632/272395/272416"
+    },
+    {
+      "group": "4632/272395/272417"
+    },
+    {
+      "group": "4632/272395/272431"
+    },
+    {
+      "group": "4632/272395/272432"
+    },
+    {
+      "group": "4632/272395/272435"
+    },
+    {
+      "group": "4632/272395/272448"
+    },
+    {
+      "group": "4632/272395/272449"
+    },
+    {
+      "group": "4632/272395/272450"
+    },
+    {
+      "group": "4632/272395/272459"
+    },
+    {
+      "group": "4632/272395/272461"
+    },
+    {
+      "group": "4632/272395/273734"
+    },
+    {
+      "group": "4632/277364/277367"
+    },
+    {
+      "group": "4632/277364/277368"
+    },
+    {
+      "group": "4632/46246/46248"
+    },
+    {
+      "group": "4632/46246/68935"
+    },
+    {
+      "group": "4632/46246/68961"
+    },
+    {
+      "group": "4632/4633/329338"
+    },
+    {
+      "group": "4632/4633/345494"
+    },
+    {
+      "group": "4632/4633/4704"
+    },
+    {
+      "group": "4632/4633/4826"
+    },
+    {
+      "group": "4632/4633/4834"
+    },
+    {
+      "group": "4632/4633/4891"
+    },
+    {
+      "group": "4632/4633/4998"
+    },
+    {
+      "group": "4632/4633/5036"
+    },
+    {
+      "group": "4632/4633/5053"
+    },
+    {
+      "group": "4632/4633/5160"
+    },
+    {
+      "group": "4632/4633/5182"
+    },
+    {
+      "group": "4632/4633/5197"
+    },
+    {
+      "group": "4632/4633/5213"
+    },
+    {
+      "group": "4632/5226/5229"
+    },
+    {
+      "group": "4632/5226/5311"
+    },
+    {
+      "group": "4632/5226/5317"
+    },
+    {
+      "group": "4632/5226/5350"
+    },
+    {
+      "group": "4632/5226/5359"
+    },
+    {
+      "group": "4632/5398/5403"
+    },
+    {
+      "group": "4632/5493/342982"
+    },
+    {
+      "group": "4632/5493/5494"
+    },
+    {
+      "group": "4632/5493/5572"
+    },
+    {
+      "group": "4632/5493/5587"
+    },
+    {
+      "group": "4632/5493/5589"
+    },
+    {
+      "group": "4632/5493/5617"
+    },
+    {
+      "group": "4632/5493/5620"
+    },
+    {
+      "group": "4632/5493/5622"
+    },
+    {
+      "group": "4632/5493/5751"
+    },
+    {
+      "group": "4632/5753/5765"
+    },
+    {
+      "group": "4632/5768/271665"
+    },
+    {
+      "group": "4632/5768/54086"
+    },
+    {
+      "group": "4632/5870/405410"
+    },
+    {
+      "group": "4632/5870/46349"
+    },
+    {
+      "group": "4632/5908/4293"
+    },
+    {
+      "group": "4632/5908/5909"
+    },
+    {
+      "group": "4632/5908/5930"
+    },
+    {
+      "group": "4632/5908/5938"
+    },
+    {
+      "group": "4632/5908/5959"
+    },
+    {
+      "group": "4632/5908/5969"
+    },
+    {
+      "group": "4632/5975/5985"
+    },
+    {
+      "group": "4632/5975/6050"
+    },
+    {
+      "group": "4632/5975/72362"
+    },
+    {
+      "group": "4632/6053/6054"
+    },
+    {
+      "group": "4632/6069/6070"
+    },
+    {
+      "group": "4632/6118/6119"
+    },
+    {
+      "group": "47461/47462/47482"
+    },
+    {
+      "group": "47461/47486/47505"
+    },
+    {
+      "group": "47461/47513/47496"
+    },
+    {
+      "group": "47461/47513/47520"
+    },
+    {
+      "group": "47461/47529/47530"
+    },
+    {
+      "group": "47461/47529/47561"
+    },
+    {
+      "group": "47461/47529/47568"
+    },
+    {
+      "group": "47598/159339/172010"
+    },
+    {
+      "group": "47598/159339/225715"
+    },
+    {
+      "group": "47598/168120/3592"
+    },
+    {
+      "group": "47598/205969/205970"
+    },
+    {
+      "group": "47598/266444/266445"
+    },
+    {
+      "group": "47598/47599/164337"
+    },
+    {
+      "group": "47598/47599/17949"
+    },
+    {
+      "group": "47598/47599/47620"
+    },
+    {
+      "group": "47598/47599/47645"
+    },
+    {
+      "group": "47598/47599/54872"
+    },
+    {
+      "group": "47598/47599/65760"
+    },
+    {
+      "group": "47598/47626/306033"
+    },
+    {
+      "group": "47598/47626/47627"
+    },
+    {
+      "group": "47598/54812/387718"
+    },
+    {
+      "group": "47598/54812/394596"
+    },
+    {
+      "group": "47598/54812/395063"
+    },
+    {
+      "group": "47598/54812/54813"
+    },
+    {
+      "group": "47598/54812/54834"
+    },
+    {
+      "group": "47598/65268/65269"
+    },
+    {
+      "group": "47598/65272/80934"
+    },
+    {
+      "group": "47598/65281/65282"
+    },
+    {
+      "group": "47598/65281/65283"
+    },
+    {
+      "group": "47598/65281/65285"
+    },
+    {
+      "group": "47598/65281/65286"
+    },
+    {
+      "group": "47598/65325/171727"
+    },
+    {
+      "group": "47598/65325/177513"
+    },
+    {
+      "group": "47598/65325/200567"
+    },
+    {
+      "group": "47598/65325/81008"
+    },
+    {
+      "group": "47598/65330/65331"
+    },
+    {
+      "group": "47598/80792/266453"
+    },
+    {
+      "group": "47598/80792/80820"
+    },
+    {
+      "group": "47598/80900/177504"
+    },
+    {
+      "group": "47598/80900/266455"
+    },
+    {
+      "group": "47598/80900/81006"
+    },
+    {
+      "group": "47598/80926/168423"
+    },
+    {
+      "group": "47598/80926/80928"
+    },
+    {
+      "group": "50641/20139/20140"
+    },
+    {
+      "group": "50641/20139/20153"
+    },
+    {
+      "group": "50641/20139/20156"
+    },
+    {
+      "group": "50641/20139/20169"
+    },
+    {
+      "group": "50641/46718/46719"
+    },
+    {
+      "group": "50641/46718/50647"
+    },
+    {
+      "group": "50641/46718/50650"
+    },
+    {
+      "group": "50641/46718/50652"
+    },
+    {
+      "group": "50641/46718/50653"
+    },
+    {
+      "group": "50641/46718/50655"
+    },
+    {
+      "group": "50641/46718/50656"
+    },
+    {
+      "group": "50641/50642/50659"
+    },
+    {
+      "group": "50641/50643/50663"
+    },
+    {
+      "group": "50641/50643/50665"
+    },
+    {
+      "group": "50641/50643/50672"
+    },
+    {
+      "group": "50641/50643/50673"
+    },
+    {
+      "group": "50641/50644/50676"
+    },
+    {
+      "group": "50641/50644/50678"
+    },
+    {
+      "group": "50641/50644/50736"
+    },
+    {
+      "group": "50641/50645/345583"
+    },
+    {
+      "group": "50641/50645/46727"
+    },
+    {
+      "group": "53940/53941/53943"
+    },
+    {
+      "group": "53940/53941/53964"
+    },
+    {
+      "group": "53940/53941/53994"
+    },
+    {
+      "group": "53940/53941/54003"
+    },
+    {
+      "group": "53940/53941/54027"
+    },
+    {
+      "group": "53940/53941/54041"
+    },
+    {
+      "group": "53940/53941/54129"
+    },
+    {
+      "group": "53940/53941/54272"
+    },
+    {
+      "group": "53940/53941/54700"
+    },
+    {
+      "group": "53940/54060/54303"
+    },
+    {
+      "group": "53940/54060/54708"
+    },
+    {
+      "group": "54145/54146/54147"
+    },
+    {
+      "group": "54145/54281/310436"
+    },
+    {
+      "group": "54152/1772/94942"
+    },
+    {
+      "group": "54152/310356/310357"
+    },
+    {
+      "group": "54152/310356/310395"
+    },
+    {
+      "group": "54152/310356/310439"
+    },
+    {
+      "group": "54152/310356/310455"
+    },
+    {
+      "group": "54152/54153/5758"
+    },
+    {
+      "group": "54152/54154/54096"
+    },
+    {
+      "group": "54152/54154/54122"
+    },
+    {
+      "group": "54152/54154/5428"
+    },
+    {
+      "group": "54152/54154/5458"
+    },
+    {
+      "group": "54152/54154/5475"
+    },
+    {
+      "group": "54236/280776/280782"
+    },
+    {
+      "group": "54236/280776/280783"
+    },
+    {
+      "group": "54236/54237/54238"
+    },
+    {
+      "group": "54236/54455/54456"
+    },
+    {
+      "group": "54236/54686/280786"
+    },
+    {
+      "group": "54236/54686/54687"
+    },
+    {
+      "group": "54236/54892/54893"
+    },
+    {
+      "group": "54887/10541/10542"
+    },
+    {
+      "group": "54887/10541/10642"
+    },
+    {
+      "group": "54887/10541/10695"
+    },
+    {
+      "group": "54887/10541/10716"
+    },
+    {
+      "group": "54887/10541/277282"
+    },
+    {
+      "group": "54887/10541/95183"
+    },
+    {
+      "group": "54887/190852/352412"
+    },
+    {
+      "group": "54887/54888/285343"
+    },
+    {
+      "group": "54887/54888/352332"
+    },
+    {
+      "group": "54887/54888/54889"
+    },
+    {
+      "group": "54887/54888/54891"
+    },
+    {
+      "group": "57171/124223/124224"
+    },
+    {
+      "group": "57171/124223/125791"
+    },
+    {
+      "group": "57171/240226/278282"
+    },
+    {
+      "group": "57171/57173/4201"
+    },
+    {
+      "group": "57171/57173/4205"
+    },
+    {
+      "group": "57171/57173/4253"
+    },
+    {
+      "group": "57171/57175/228532"
+    },
+    {
+      "group": "57171/57175/4440"
+    },
+    {
+      "group": "57171/57175/4442"
+    },
+    {
+      "group": "57171/72579/72724"
+    },
+    {
+      "group": "57171/72579/72726"
+    },
+    {
+      "group": "6129/203381/224206"
+    },
+    {
+      "group": "6129/203381/228451"
+    },
+    {
+      "group": "6129/203381/270430"
+    },
+    {
+      "group": "6129/203381/270466"
+    },
+    {
+      "group": "6129/270419/270420"
+    },
+    {
+      "group": "6129/270419/271172"
+    },
+    {
+      "group": "6129/270419/271173"
+    },
+    {
+      "group": "6129/270419/271187"
+    },
+    {
+      "group": "6129/45954/6256"
+    },
+    {
+      "group": "6129/55116/55117"
+    },
+    {
+      "group": "6129/6130/6131"
+    },
+    {
+      "group": "6129/6130/6142"
+    },
+    {
+      "group": "6129/6177/6190"
+    },
+    {
+      "group": "6129/6192/6195"
+    },
+    {
+      "group": "6129/6192/6199"
+    },
+    {
+      "group": "6129/6192/6203"
+    },
+    {
+      "group": "6129/6192/6206"
+    },
+    {
+      "group": "6129/6192/6217"
+    },
+    {
+      "group": "6129/6290/6297"
+    },
+    {
+      "group": "6129/6290/6305"
+    },
+    {
+      "group": "6129/6310/6313"
+    },
+    {
+      "group": "6129/6310/6317"
+    },
+    {
+      "group": "6129/6324/6330"
+    },
+    {
+      "group": "6129/6324/6337"
+    },
+    {
+      "group": "6129/6355/6382"
+    },
+    {
+      "group": "6129/6355/6385"
+    },
+    {
+      "group": "6129/6355/6409"
+    },
+    {
+      "group": "6129/6355/6414"
+    },
+    {
+      "group": "6129/6355/6416"
+    },
+    {
+      "group": "6129/6355/6418"
+    },
+    {
+      "group": "6129/6355/6424"
+    },
+    {
+      "group": "6129/6355/6429"
+    },
+    {
+      "group": "6129/6355/6450"
+    },
+    {
+      "group": "6129/6355/6452"
+    },
+    {
+      "group": "6129/6355/6463"
+    },
+    {
+      "group": "6129/6475/6476"
+    },
+    {
+      "group": "6129/6488/6325"
+    },
+    {
+      "group": "6129/6488/6515"
+    },
+    {
+      "group": "6129/6488/6519"
+    },
+    {
+      "group": "6129/6488/6532"
+    },
+    {
+      "group": "6129/6488/6550"
+    },
+    {
+      "group": "6129/6488/6557"
+    },
+    {
+      "group": "6129/6488/6565"
+    },
+    {
+      "group": "6129/6488/6601"
+    },
+    {
+      "group": "6129/6488/6606"
+    },
+    {
+      "group": "6129/6488/6609"
+    },
+    {
+      "group": "6129/6488/6635"
+    },
+    {
+      "group": "6129/6488/6656"
+    },
+    {
+      "group": "6129/6488/6660"
+    },
+    {
+      "group": "6129/6488/6666"
+    },
+    {
+      "group": "6129/6488/6669"
+    },
+    {
+      "group": "6129/6488/6673"
+    },
+    {
+      "group": "6129/6488/6677"
+    },
+    {
+      "group": "6129/6488/72253"
+    },
+    {
+      "group": "6129/6729/405327"
+    },
+    {
+      "group": "6129/6729/6732"
+    },
+    {
+      "group": "6129/6729/6753"
+    },
+    {
+      "group": "6129/6729/6763"
+    },
+    {
+      "group": "6129/6729/70863"
+    },
+    {
+      "group": "6129/6736/6737"
+    },
+    {
+      "group": "6129/6743/6744"
+    },
+    {
+      "group": "6129/70797/6287"
+    },
+    {
+      "group": "6129/70909/244921"
+    },
+    {
+      "group": "6129/70909/270499"
+    },
+    {
+      "group": "6129/70909/70910"
+    },
+    {
+      "group": "6129/72587/72578"
+    },
+    {
+      "group": "6129/72587/72588"
+    },
+    {
+      "group": "6129/72590/222539"
+    },
+    {
+      "group": "6129/72590/222732"
+    },
+    {
+      "group": "6129/72590/271185"
+    },
+    {
+      "group": "6129/72590/7678"
+    },
+    {
+      "group": "6129/72595/72596"
+    },
+    {
+      "group": "6129/72666/72667"
+    },
+    {
+      "group": "64662/128162/244974"
+    },
+    {
+      "group": "64662/399561/408069"
+    },
+    {
+      "group": "64662/64663/64664"
+    },
+    {
+      "group": "64662/64663/64668"
+    },
+    {
+      "group": "64662/64663/64669"
+    },
+    {
+      "group": "6751/6769/6781"
+    },
+    {
+      "group": "6751/6769/6803"
+    },
+    {
+      "group": "6751/6818/6825"
+    },
+    {
+      "group": "6751/6818/6828"
+    },
+    {
+      "group": "6751/6818/6830"
+    },
+    {
+      "group": "6751/6818/6839"
+    },
+    {
+      "group": "6751/6818/6847"
+    },
+    {
+      "group": "6751/6818/6850"
+    },
+    {
+      "group": "6751/6818/6866"
+    },
+    {
+      "group": "6751/6869/6870"
+    },
+    {
+      "group": "6751/6869/6883"
+    },
+    {
+      "group": "6751/6890/6891"
+    },
+    {
+      "group": "6751/6890/6904"
+    },
+    {
+      "group": "6751/6923/6924"
+    },
+    {
+      "group": "6751/6931/6932"
+    },
+    {
+      "group": "6751/6931/6941"
+    },
+    {
+      "group": "6751/6948/6949"
+    },
+    {
+      "group": "6952/171719/172000"
+    },
+    {
+      "group": "6952/171719/228518"
+    },
+    {
+      "group": "6952/171719/228528"
+    },
+    {
+      "group": "6952/6968/6975"
+    },
+    {
+      "group": "6952/6968/6981"
+    },
+    {
+      "group": "6952/6968/6989"
+    },
+    {
+      "group": "6952/6968/7008"
+    },
+    {
+      "group": "6952/6968/7011"
+    },
+    {
+      "group": "6952/6968/7037"
+    },
+    {
+      "group": "6952/6968/7139"
+    },
+    {
+      "group": "6952/6968/7142"
+    },
+    {
+      "group": "6952/7148/7149"
+    },
+    {
+      "group": "6952/7148/7170"
+    },
+    {
+      "group": "6952/7148/7172"
+    },
+    {
+      "group": "6952/7148/7205"
+    },
+    {
+      "group": "6952/7148/7228"
+    },
+    {
+      "group": "6952/7234/7255"
+    },
+    {
+      "group": "6952/7234/7298"
+    },
+    {
+      "group": "6952/7234/7309"
+    },
+    {
+      "group": "6952/7234/7317"
+    },
+    {
+      "group": "6952/7234/7333"
+    },
+    {
+      "group": "6952/7234/7339"
+    },
+    {
+      "group": "6952/7234/7347"
+    },
+    {
+      "group": "6952/72600/208305"
+    },
+    {
+      "group": "6952/72600/41139"
+    },
+    {
+      "group": "6952/72600/6966"
+    },
+    {
+      "group": "6952/72620/72621"
+    },
+    {
+      "group": "6952/72627/72767"
+    },
+    {
+      "group": "6952/72684/72685"
+    },
+    {
+      "group": "6952/72684/72686"
+    },
+    {
+      "group": "6952/7349/158091"
+    },
+    {
+      "group": "6952/7349/7350"
+    },
+    {
+      "group": "6952/7349/7359"
+    },
+    {
+      "group": "6952/7349/7363"
+    },
+    {
+      "group": "6952/7349/7367"
+    },
+    {
+      "group": "6952/7349/81012"
+    },
+    {
+      "group": "6952/7349/8469"
+    },
+    {
+      "group": "6952/7385/7393"
+    },
+    {
+      "group": "6952/7406/7407"
+    },
+    {
+      "group": "6952/7406/7418"
+    },
+    {
+      "group": "6952/7406/7423"
+    },
+    {
+      "group": "6952/7460/7461"
+    },
+    {
+      "group": "6952/7460/7505"
+    },
+    {
+      "group": "6952/7460/7507"
+    },
+    {
+      "group": "6952/7460/7522"
+    },
+    {
+      "group": "6952/7554/72692"
+    },
+    {
+      "group": "6952/7554/7576"
+    },
+    {
+      "group": "6952/7554/7595"
+    },
+    {
+      "group": "6952/7554/7618"
+    },
+    {
+      "group": "6952/7554/7622"
+    },
+    {
+      "group": "6952/7554/7633"
+    },
+    {
+      "group": "6952/7554/7656"
+    },
+    {
+      "group": "7685/70736/280909"
+    },
+    {
+      "group": "7685/70736/70737"
+    },
+    {
+      "group": "7685/70736/70738"
+    },
+    {
+      "group": "7685/70736/70743"
+    },
+    {
+      "group": "7685/70736/70747"
+    },
+    {
+      "group": "7685/70736/70748"
+    },
+    {
+      "group": "7685/70736/70749"
+    },
+    {
+      "group": "7685/70736/70750"
+    },
+    {
+      "group": "7685/70736/70751"
+    },
+    {
+      "group": "7685/7686/116223"
+    },
+    {
+      "group": "7685/7686/277067"
+    },
+    {
+      "group": "7685/7686/7687"
+    },
+    {
+      "group": "7685/7686/7694"
+    },
+    {
+      "group": "7685/7686/7703"
+    },
+    {
+      "group": "7685/7733/7737"
+    },
+    {
+      "group": "7685/7733/7752"
+    },
+    {
+      "group": "7685/7733/7766"
+    },
+    {
+      "group": "7685/7733/7771"
+    },
+    {
+      "group": "7685/7733/7784"
+    },
+    {
+      "group": "7685/7733/7786"
+    },
+    {
+      "group": "7685/7733/7799"
+    },
+    {
+      "group": "7685/7733/7802"
+    },
+    {
+      "group": "7685/7733/7812"
+    },
+    {
+      "group": "7819/238521/238522"
+    },
+    {
+      "group": "7819/287208/8337"
+    },
+    {
+      "group": "7819/54414/331956"
+    },
+    {
+      "group": "7819/54414/332600"
+    },
+    {
+      "group": "7819/54414/343944"
+    },
+    {
+      "group": "7819/54414/54415"
+    },
+    {
+      "group": "7819/7830/7831"
+    },
+    {
+      "group": "7819/7830/7893"
+    },
+    {
+      "group": "7819/7830/8044"
+    },
+    {
+      "group": "7819/7830/8049"
+    },
+    {
+      "group": "7819/7830/8055"
+    },
+    {
+      "group": "7819/7830/8163"
+    },
+    {
+      "group": "7819/7830/8168"
+    },
+    {
+      "group": "7819/7830/8228"
+    },
+    {
+      "group": "7819/7830/8231"
+    },
+    {
+      "group": "7819/7830/8238"
+    },
+    {
+      "group": "7819/7830/8241"
+    },
+    {
+      "group": "7819/7830/8275"
+    },
+    {
+      "group": "7819/7830/8297"
+    },
+    {
+      "group": "7819/7830/8360"
+    },
+    {
+      "group": "7819/7830/8364"
+    },
+    {
+      "group": "7819/8370/8410"
+    },
+    {
+      "group": "7819/8370/8442"
+    },
+    {
+      "group": "7819/8370/8458"
+    },
+    {
+      "group": "7819/8370/8460"
+    },
+    {
+      "group": "7819/8501/343231"
+    },
+    {
+      "group": "7819/8501/8507"
+    },
+    {
+      "group": "7819/8501/8522"
+    },
+    {
+      "group": "7819/8501/8531"
+    },
+    {
+      "group": "7819/8501/8558"
+    },
+    {
+      "group": "7819/8581/8600"
+    },
+    {
+      "group": "7819/8581/8637"
+    },
+    {
+      "group": "7819/8648/228549"
+    },
+    {
+      "group": "7819/8648/8654"
+    },
+    {
+      "group": "7819/8648/8664"
+    },
+    {
+      "group": "7819/8648/8690"
+    },
+    {
+      "group": "7819/8648/8724"
+    },
+    {
+      "group": "7819/8648/8727"
+    },
+    {
+      "group": "7819/8648/8731"
+    },
+    {
+      "group": "7819/8648/88565"
+    },
+    {
+      "group": "7819/8771/8772"
+    },
+    {
+      "group": "7819/8771/8785"
+    },
+    {
+      "group": "7819/8771/8789"
+    },
+    {
+      "group": "7819/8810/8811"
+    },
+    {
+      "group": "7819/8810/8825"
+    },
+    {
+      "group": "7819/8870/8871"
+    },
+    {
+      "group": "7819/8870/8885"
+    },
+    {
+      "group": "7819/8889/8902"
+    },
+    {
+      "group": "7819/8889/8908"
+    },
+    {
+      "group": "7819/8889/8911"
+    },
+    {
+      "group": "7819/8921/342964"
+    },
+    {
+      "group": "7819/8921/8931"
+    },
+    {
+      "group": "7819/8921/8938"
+    },
+    {
+      "group": "7819/8921/8945"
+    },
+    {
+      "group": "7819/8921/8947"
+    },
+    {
+      "group": "7819/8921/8964"
+    },
+    {
+      "group": "7819/8921/8981"
+    },
+    {
+      "group": "7819/9035/116290"
+    },
+    {
+      "group": "7819/9035/331962"
+    },
+    {
+      "group": "7819/9035/9044"
+    },
+    {
+      "group": "7819/9035/9048"
+    },
+    {
+      "group": "9065/10017/10073"
+    },
+    {
+      "group": "9065/10017/10098"
+    },
+    {
+      "group": "9065/10017/10108"
+    },
+    {
+      "group": "9065/10017/10142"
+    },
+    {
+      "group": "9065/10017/10177"
+    },
+    {
+      "group": "9065/10017/10246"
+    },
+    {
+      "group": "9065/10017/10293"
+    },
+    {
+      "group": "9065/10017/10319"
+    },
+    {
+      "group": "9065/10017/10410"
+    },
+    {
+      "group": "9065/10413/10431"
+    },
+    {
+      "group": "9065/10413/64545"
+    },
+    {
+      "group": "9065/10433/54763"
+    },
+    {
+      "group": "9065/10453/10460"
+    },
+    {
+      "group": "9065/10453/44018"
+    },
+    {
+      "group": "9065/10463/10475"
+    },
+    {
+      "group": "9065/71153/394686"
+    },
+    {
+      "group": "9065/72652/291289"
+    },
+    {
+      "group": "9065/72652/378341"
+    },
+    {
+      "group": "9065/72652/72654"
+    },
+    {
+      "group": "9065/9066/238454"
+    },
+    {
+      "group": "9065/9066/54565"
+    },
+    {
+      "group": "9065/9066/54968"
+    },
+    {
+      "group": "9065/9066/9093"
+    },
+    {
+      "group": "9065/9066/9103"
+    },
+    {
+      "group": "9065/9066/9119"
+    },
+    {
+      "group": "9065/9066/9137"
+    },
+    {
+      "group": "9065/9155/342132"
+    },
+    {
+      "group": "9065/9155/9189"
+    },
+    {
+      "group": "9065/9155/9311"
+    },
+    {
+      "group": "9065/9366/325790"
+    },
+    {
+      "group": "9065/9366/54446"
+    },
+    {
+      "group": "9065/9366/68856"
+    },
+    {
+      "group": "9065/9366/9367"
+    },
+    {
+      "group": "9065/9366/9375"
+    },
+    {
+      "group": "9065/9366/9402"
+    },
+    {
+      "group": "9065/9366/9408"
+    },
+    {
+      "group": "9065/9366/9432"
+    },
+    {
+      "group": "9065/9366/9441"
+    },
+    {
+      "group": "9065/9366/9482"
+    },
+    {
+      "group": "9065/9366/9485"
+    },
+    {
+      "group": "9065/9366/9488"
+    },
+    {
+      "group": "9065/9366/9493"
+    },
+    {
+      "group": "9065/9366/9496"
+    },
+    {
+      "group": "9065/9366/9504"
+    },
+    {
+      "group": "9065/9366/9509"
+    },
+    {
+      "group": "9065/9366/9512"
+    },
+    {
+      "group": "9065/9366/9518"
+    },
+    {
+      "group": "9065/9366/9527"
+    },
+    {
+      "group": "9065/9366/9541"
+    },
+    {
+      "group": "9065/9366/9550"
+    },
+    {
+      "group": "9065/9366/9555"
+    },
+    {
+      "group": "9065/9560/235533"
+    },
+    {
+      "group": "9065/9560/9561"
+    },
+    {
+      "group": "9065/9560/9645"
+    },
+    {
+      "group": "9065/9560/9702"
+    },
+    {
+      "group": "9065/9732/54051"
+    },
+    {
+      "group": "9065/9732/54185"
+    },
+    {
+      "group": "9065/9732/54216"
+    },
+    {
+      "group": "9065/9732/9789"
+    },
+    {
+      "group": "9065/9732/9803"
+    },
+    {
+      "group": "9065/9732/9807"
+    },
+    {
+      "group": "9065/9732/9860"
+    },
+    {
+      "group": "9065/9868/10000"
+    },
+    {
+      "group": "9065/9868/10015"
+    },
+    {
+      "group": "9065/9868/398568"
+    },
+    {
+      "group": "9065/9868/46039"
+    },
+    {
+      "group": "9065/9868/53986"
+    },
+    {
+      "group": "9065/9868/53999"
+    },
+    {
+      "group": "9065/9868/54295"
+    },
+    {
+      "group": "9065/9868/54503"
+    },
+    {
+      "group": "9065/9868/54589"
+    },
+    {
+      "group": "9065/9868/9871"
+    },
+    {
+      "group": "9065/9868/9873"
+    },
+    {
+      "group": "9065/9868/9939"
+    },
+    {
+      "group": "9065/9868/9946"
+    },
+    {
+      "group": "9065/9868/9965"
+    }
+  ],
+  "previous_numeric_events": [
+    {
+      "group": "1/1287/1346"
+    },
+    {
+      "group": "1/1634/1673"
+    },
+    {
+      "group": "1/303/304"
+    },
+    {
+      "group": "1/5/6"
+    },
+    {
+      "group": "10478/10527/10528"
+    },
+    {
+      "group": "10478/10778/10779"
+    },
+    {
+      "group": "10478/10814/10688"
+    },
+    {
+      "group": "10838/11525/11529"
+    },
+    {
+      "group": "10838/12414/12528"
+    },
+    {
+      "group": "10838/12938/13170"
+    },
+    {
+      "group": "10838/14758/200669"
+    },
+    {
+      "group": "14938/14939/14965"
+    },
+    {
+      "group": "14938/14939/15069"
+    },
+    {
+      "group": "14938/15122/15125"
+    },
+    {
+      "group": "14938/15822/15841"
+    },
+    {
+      "group": "16219/16478/16488"
+    },
+    {
+      "group": "16219/17081/17094"
+    },
+    {
+      "group": "16219/17124/17125"
+    },
+    {
+      "group": "17148/17280/17312"
+    },
+    {
+      "group": "17148/17280/17464"
+    },
+    {
+      "group": "17148/17976/18045"
+    },
+    {
+      "group": "17148/17976/18353"
+    },
+    {
+      "group": "1790/1791/1836"
+    },
+    {
+      "group": "1790/1791/1966"
+    },
+    {
+      "group": "1790/2034/2072"
+    },
+    {
+      "group": "18438/18945/19026"
+    },
+    {
+      "group": "18438/19278/19357"
+    },
+    {
+      "group": "18438/72364/72530"
+    },
+    {
+      "group": "18438/72372/72443"
+    },
+    {
+      "group": "20225/20226/20244"
+    },
+    {
+      "group": "20225/20282/20283"
+    },
+    {
+      "group": "20225/20282/20304"
+    },
+    {
+      "group": "20323/20436/20453"
+    },
+    {
+      "group": "20323/20669/64854"
+    },
+    {
+      "group": "20323/20669/65205"
+    },
+    {
+      "group": "20323/271280/271281"
+    },
+    {
+      "group": "20876/20900/21018"
+    },
+    {
+      "group": "20876/21039/21083"
+    },
+    {
+      "group": "2203/2204/2223"
+    },
+    {
+      "group": "2203/2252/2315"
+    },
+    {
+      "group": "2508/2607/2671"
+    },
+    {
+      "group": "2508/2686/226338"
+    },
+    {
+      "group": "2508/3664/4068"
+    },
+    {
+      "group": "332995/358168/358169"
+    },
+    {
+      "group": "4141/4163/4171"
+    },
+    {
+      "group": "4141/4163/4396"
+    },
+    {
+      "group": "4141/4163/4409"
+    },
+    {
+      "group": "4632/4633/4891"
+    },
+    {
+      "group": "4632/4633/5182"
+    },
+    {
+      "group": "4632/5493/5494"
+    },
+    {
+      "group": "4632/6069/6070"
+    },
+    {
+      "group": "47461/47486/47505"
+    },
+    {
+      "group": "47461/47513/47496"
+    },
+    {
+      "group": "47461/47513/47520"
+    },
+    {
+      "group": "47461/47529/47568"
+    },
+    {
+      "group": "47598/47626/47627"
+    },
+    {
+      "group": "47598/54812/54834"
+    },
+    {
+      "group": "47598/65325/177513"
+    },
+    {
+      "group": "47598/80926/80928"
+    },
+    {
+      "group": "50641/46718/50647"
+    },
+    {
+      "group": "50641/46718/50656"
+    },
+    {
+      "group": "50641/50645/46727"
+    },
+    {
+      "group": "53940/53941/54003"
+    },
+    {
+      "group": "53940/53941/54041"
+    },
+    {
+      "group": "53940/53941/54129"
+    },
+    {
+      "group": "53940/54060/54708"
+    },
+    {
+      "group": "54145/54146/54147"
+    },
+    {
+      "group": "54145/54281/310436"
+    },
+    {
+      "group": "54152/310356/310357"
+    },
+    {
+      "group": "54152/54154/54096"
+    },
+    {
+      "group": "54152/54154/5458"
+    },
+    {
+      "group": "54236/54237/54238"
+    },
+    {
+      "group": "54236/54686/54687"
+    },
+    {
+      "group": "54236/54892/54893"
+    },
+    {
+      "group": "54887/10541/10642"
+    },
+    {
+      "group": "54887/10541/10695"
+    },
+    {
+      "group": "54887/10541/95183"
+    },
+    {
+      "group": "57171/57175/228532"
+    },
+    {
+      "group": "57171/57175/4442"
+    },
+    {
+      "group": "6129/203381/270466"
+    },
+    {
+      "group": "6129/6130/6142"
+    },
+    {
+      "group": "6129/6488/6673"
+    },
+    {
+      "group": "64662/64663/64664"
+    },
+    {
+      "group": "64662/64663/64668"
+    },
+    {
+      "group": "6751/6769/6781"
+    },
+    {
+      "group": "6751/6818/6825"
+    },
+    {
+      "group": "6751/6818/6850"
+    },
+    {
+      "group": "6952/6968/7037"
+    },
+    {
+      "group": "6952/7349/8469"
+    },
+    {
+      "group": "6952/7554/7595"
+    },
+    {
+      "group": "6952/7554/7622"
+    },
+    {
+      "group": "7685/70736/70750"
+    },
+    {
+      "group": "7685/7686/7703"
+    },
+    {
+      "group": "7685/7733/7752"
+    },
+    {
+      "group": "7819/54414/54415"
+    },
+    {
+      "group": "7819/8370/8410"
+    },
+    {
+      "group": "7819/8648/8727"
+    },
+    {
+      "group": "7819/8648/88565"
+    },
+    {
+      "group": "9065/9366/9441"
+    },
+    {
+      "group": "9065/9560/9702"
+    },
+    {
+      "group": "9065/9868/9939"
+    },
+    {
+      "group": "9065/9868/9965"
+    }
+  ],
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "fresh_sources": {
+    "verified_supplier_confirmation": {
+      "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-confirmation.jsonl.gz",
+      "records": 166,
+      "sha256": "e3e1693c01bbd98365a6a8ec3446aa914505857b8ec233425ce75cab21032ca7",
+      "payload_sha256": "d507ac4bb1fc18df6758e5391d55361b2cbd906e59746b5165492ab5f613c8a8"
+    },
+    "golden_synthetic_confirmation": {
+      "path": ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz",
+      "records": 18541,
+      "sha256": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+      "payload_sha256": "91df3afb39b921cad4731d4ef3deecc9a39fd235b00e7b010de2971bd71fc86f"
+    }
+  },
+  "word_index": {
+    "catalog_version": "ezbase-574510655b86489b2bfb",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "index_format": 1,
+    "lancedb_version": "0.42.0",
+    "languages": [
+      "nl-NL",
+      "de",
+      "en",
+      "fr"
+    ],
+    "leaves": 25933,
+    "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771",
+    "reused": false
+  },
+  "compound_index": {
+    "catalog_version": "ezbase-574510655b86489b2bfb",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "index_format": 2,
+    "lancedb_version": "0.42.0",
+    "languages": [
+      "nl-NL",
+      "de",
+      "en",
+      "fr"
+    ],
+    "leaves": 25933,
+    "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd",
+    "reused": true
+  },
+  "additional_training": {
+    "id": "source-shaped-long-evidence-curriculum-v1",
+    "version": "1",
+    "split": "train",
+    "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-long-evidence-curriculum-v1-combined.jsonl.gz",
+    "records": 362968,
+    "sha256": "f6874b28b929f77b030959db8244bfeea47d5b3cc8371dfa0308c22a9f945fbf",
+    "payload_sha256": "fd4f89f7547c653274468fd7226f9262879fad7f9845f0cff286c1a6cdd8ff86",
+    "supplement": {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/source-shaped-long-evidence-curriculum-v1.jsonl.gz",
+      "records": 50000,
+      "sha256": "f90b9a9cd17bc19e750560b9e1ee445916667bc937719fcddeaefa54b7d43866",
+      "payload_sha256": "80c7b796aa808de0a20b5df49e7129417b7dd39c07e345b4e6c0dac540018046"
+    },
+    "parent_normalized": {
+      "path": ".artifacts/ezbaseclassification/teacher-hill-20261123/round-tripped-train.jsonl.gz",
+      "sha256": "e1e7359a80495b95f626cab5ad36fe83763afddd99dc22ab26d2e020309fa965",
+      "records": 312968
+    },
+    "original_source": "tasks/ezbaseclassification/datasets/syntheticdata/source-shaped-curriculum-v2.manifest.json",
+    "protected_manifests": [
+      "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-development-v2.manifest.json",
+      "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/source-shaped-golden-confirmation-v2.manifest.json",
+      "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/catalog-development-25000.manifest.json"
+    ],
+    "families": 1618,
+    "family_ids": [
+      "1/1090/1091",
+      "1/1104/1105",
+      "1/1104/1116",
+      "1/1104/1120",
+      "1/1104/1157",
+      "1/1104/1162",
+      "1/1104/1199",
+      "1/1104/1208",
+      "1/1104/1213",
+      "1/1104/1219",
+      "1/1104/1244",
+      "1/1104/1250",
+      "1/1104/215467",
+      "1/1254/1267",
+      "1/1254/1281",
+      "1/1287/1300",
+      "1/1287/1312",
+      "1/1287/1332",
+      "1/1287/1346",
+      "1/1287/1359",
+      "1/1287/1378",
+      "1/1287/1382",
+      "1/1386/1409",
+      "1/1386/1426",
+      "1/1386/1435",
+      "1/1386/1512",
+      "1/1386/1523",
+      "1/1386/230902",
+      "1/1634/1635",
+      "1/1634/1656",
+      "1/1634/1663",
+      "1/1634/1673",
+      "1/1634/1707",
+      "1/1634/1713",
+      "1/1780/1781",
+      "1/1780/1786",
+      "1/1780/1788",
+      "1/23/189",
+      "1/23/213",
+      "1/23/215531",
+      "1/23/217",
+      "1/23/24",
+      "1/23/287",
+      "1/23/29",
+      "1/23/297",
+      "1/23/46319",
+      "1/23/59",
+      "1/23/63",
+      "1/23/72",
+      "1/299450/299451",
+      "1/300021/300022",
+      "1/303/304",
+      "1/316/317",
+      "1/344/361",
+      "1/344/376",
+      "1/411/412",
+      "1/411/45891",
+      "1/417/209056",
+      "1/417/215347",
+      "1/417/225764",
+      "1/417/314343",
+      "1/417/422",
+      "1/417/432",
+      "1/417/434",
+      "1/417/560",
+      "1/5/6",
+      "1/568/622",
+      "1/568/626",
+      "1/568/676",
+      "1/568/678",
+      "1/568/80470",
+      "1/57294/222650",
+      "1/57294/321565",
+      "1/57294/57296",
+      "1/57294/57297",
+      "1/57294/57301",
+      "1/57294/57302",
+      "1/57294/57330",
+      "1/697/698",
+      "1/697/708",
+      "1/740/741",
+      "1/789/847",
+      "1/875/89857",
+      "1/880/1088",
+      "1/880/139350",
+      "1/880/208308",
+      "1/880/215350",
+      "1/880/235813",
+      "1/880/924",
+      "1/880/941",
+      "1/880/947",
+      "1/880/963",
+      "1/880/967",
+      "10478/10479/10493",
+      "10478/10479/10514",
+      "10478/10479/10520",
+      "10478/10527/10528",
+      "10478/10747/10748",
+      "10478/10747/203362",
+      "10478/10770/204003",
+      "10478/10770/81068",
+      "10478/10778/10779",
+      "10478/10778/135750",
+      "10478/10778/277284",
+      "10478/10778/333756",
+      "10478/10814/10688",
+      "10478/10829/229099",
+      "10478/204020/204021",
+      "10478/204020/204037",
+      "10478/204020/223989",
+      "10478/238458/238459",
+      "10478/43969/124592",
+      "10478/43969/270484",
+      "10478/80845/245763",
+      "10478/80845/245765",
+      "10478/80845/80846",
+      "10478/80845/80847",
+      "10478/80845/80849",
+      "10838/10855/10856",
+      "10838/10855/10861",
+      "10838/10855/10882",
+      "10838/10855/10930",
+      "10838/10855/10937",
+      "10838/10855/10950",
+      "10838/10855/45770",
+      "10838/10958/10959",
+      "10838/10958/10972",
+      "10838/10958/10978",
+      "10838/10958/10988",
+      "10838/11035/11038",
+      "10838/11035/11094",
+      "10838/11104/11105",
+      "10838/11122/110052",
+      "10838/11122/11128",
+      "10838/11130/11131",
+      "10838/11134/108705",
+      "10838/11134/11135",
+      "10838/11134/11137",
+      "10838/11134/11145",
+      "10838/11134/335358",
+      "10838/11204/11205",
+      "10838/11204/11306",
+      "10838/11204/11491",
+      "10838/11204/11497",
+      "10838/11525/11529",
+      "10838/11541/11547",
+      "10838/11554/11558",
+      "10838/11560/11563",
+      "10838/11560/11587",
+      "10838/11560/11594",
+      "10838/11560/11611",
+      "10838/11560/11629",
+      "10838/11560/11633",
+      "10838/11560/11635",
+      "10838/11560/11641",
+      "10838/11560/11656",
+      "10838/11560/11665",
+      "10838/11560/11677",
+      "10838/11560/11682",
+      "10838/11560/11693",
+      "10838/11560/11752",
+      "10838/11560/11764",
+      "10838/11560/11795",
+      "10838/11560/11815",
+      "10838/11560/11861",
+      "10838/11560/11863",
+      "10838/11560/11867",
+      "10838/11560/11885",
+      "10838/118618/20555",
+      "10838/11911/11928",
+      "10838/11911/11940",
+      "10838/11977/237857",
+      "10838/11993/12002",
+      "10838/11993/12020",
+      "10838/11993/12022",
+      "10838/11993/12024",
+      "10838/11993/12026",
+      "10838/11993/12053",
+      "10838/11993/12129",
+      "10838/12135/12142",
+      "10838/12135/149572",
+      "10838/12152/12153",
+      "10838/12152/12164",
+      "10838/12152/12173",
+      "10838/12152/12181",
+      "10838/12152/12188",
+      "10838/12152/12229",
+      "10838/12152/12233",
+      "10838/12152/12240",
+      "10838/12152/12274",
+      "10838/12152/12287",
+      "10838/12152/12310",
+      "10838/12152/12316",
+      "10838/12152/249543",
+      "10838/12152/45888",
+      "10838/12389/12392",
+      "10838/12414/12428",
+      "10838/12414/12430",
+      "10838/12414/12452",
+      "10838/12414/12456",
+      "10838/12414/12459",
+      "10838/12414/12471",
+      "10838/12414/12498",
+      "10838/12414/12505",
+      "10838/12414/12528",
+      "10838/12414/12537",
+      "10838/12414/12555",
+      "10838/12414/12572",
+      "10838/12414/12589",
+      "10838/12414/12607",
+      "10838/12414/12654",
+      "10838/12414/12660",
+      "10838/12414/12662",
+      "10838/12414/12665",
+      "10838/12414/12667",
+      "10838/12414/12669",
+      "10838/12414/14571",
+      "10838/12414/14580",
+      "10838/12414/179570",
+      "10838/12414/283502",
+      "10838/12414/313503",
+      "10838/12414/390938",
+      "10838/12414/405318",
+      "10838/12414/56756",
+      "10838/12414/68836",
+      "10838/12673/12679",
+      "10838/12673/12682",
+      "10838/12673/12688",
+      "10838/12673/12694",
+      "10838/12673/12699",
+      "10838/12673/12701",
+      "10838/12673/12710",
+      "10838/12673/12712",
+      "10838/12673/12858",
+      "10838/12673/147737",
+      "10838/12673/45882",
+      "10838/12869/12877",
+      "10838/12869/12884",
+      "10838/12869/12895",
+      "10838/12899/118613",
+      "10838/12921/12922",
+      "10838/12938/12971",
+      "10838/12938/13004",
+      "10838/12938/13035",
+      "10838/12938/13107",
+      "10838/12938/13110",
+      "10838/12938/13116",
+      "10838/12938/13119",
+      "10838/12938/13135",
+      "10838/12938/13142",
+      "10838/12938/13145",
+      "10838/12938/13153",
+      "10838/12938/13158",
+      "10838/12938/13170",
+      "10838/12938/13181",
+      "10838/12938/13214",
+      "10838/12938/13216",
+      "10838/12938/13222",
+      "10838/12938/54746",
+      "10838/12938/54858",
+      "10838/12938/69107",
+      "10838/13266/13271",
+      "10838/13266/13312",
+      "10838/13318/13319",
+      "10838/13318/13336",
+      "10838/13318/13339",
+      "10838/13318/13367",
+      "10838/13318/13373",
+      "10838/13318/13389",
+      "10838/13393/13394",
+      "10838/13393/13403",
+      "10838/13393/95025",
+      "10838/13437/13474",
+      "10838/13437/13522",
+      "10838/13437/13524",
+      "10838/13437/13563",
+      "10838/13437/13584",
+      "10838/13594/13595",
+      "10838/13594/13608",
+      "10838/13594/13620",
+      "10838/13594/13624",
+      "10838/13594/13665",
+      "10838/13594/13672",
+      "10838/13594/46523",
+      "10838/13594/47264",
+      "10838/13711/13729",
+      "10838/13748/13749",
+      "10838/13748/13755",
+      "10838/13748/13759",
+      "10838/13748/13768",
+      "10838/13748/13770",
+      "10838/13748/13772",
+      "10838/13748/13787",
+      "10838/13748/13793",
+      "10838/13748/13798",
+      "10838/13748/13846",
+      "10838/13748/54163",
+      "10838/13848/13466",
+      "10838/13848/13869",
+      "10838/13848/13879",
+      "10838/13881/13902",
+      "10838/13881/13908",
+      "10838/13914/13920",
+      "10838/13914/13922",
+      "10838/13914/13943",
+      "10838/13914/13946",
+      "10838/13914/13965",
+      "10838/13914/13971",
+      "10838/13914/13975",
+      "10838/13914/13983",
+      "10838/13914/13998",
+      "10838/13914/14001",
+      "10838/13914/14010",
+      "10838/13914/14014",
+      "10838/13914/14022",
+      "10838/13914/14028",
+      "10838/13914/14043",
+      "10838/13914/14048",
+      "10838/13914/14052",
+      "10838/13914/14055",
+      "10838/13914/14068",
+      "10838/14080/14081",
+      "10838/14080/14087",
+      "10838/14080/14090",
+      "10838/14105/277544",
+      "10838/14114/14115",
+      "10838/14114/14122",
+      "10838/14114/14125",
+      "10838/14114/14139",
+      "10838/14114/14158",
+      "10838/14181/14189",
+      "10838/14181/14199",
+      "10838/14181/14204",
+      "10838/14181/14213",
+      "10838/14181/14219",
+      "10838/14181/14264",
+      "10838/14181/14274",
+      "10838/14181/14280",
+      "10838/14181/14284",
+      "10838/14181/14294",
+      "10838/14181/14319",
+      "10838/14181/14335",
+      "10838/14181/14337",
+      "10838/14181/14345",
+      "10838/14181/14369",
+      "10838/14181/14392",
+      "10838/14181/14398",
+      "10838/14181/14400",
+      "10838/14181/14429",
+      "10838/14181/14452",
+      "10838/14181/14464",
+      "10838/14181/14480",
+      "10838/14181/14486",
+      "10838/14181/14506",
+      "10838/14181/14526",
+      "10838/14181/14541",
+      "10838/14181/14544",
+      "10838/14181/147732",
+      "10838/14181/230906",
+      "10838/14605/14614",
+      "10838/14605/14619",
+      "10838/14605/14628",
+      "10838/14605/14647",
+      "10838/14605/14649",
+      "10838/14605/14655",
+      "10838/14605/14665",
+      "10838/14605/14684",
+      "10838/14605/14688",
+      "10838/14605/14703",
+      "10838/14605/14714",
+      "10838/14605/14718",
+      "10838/14605/14721",
+      "10838/14605/14733",
+      "10838/14605/14739",
+      "10838/14605/208221",
+      "10838/14758/14759",
+      "10838/14758/14765",
+      "10838/14758/14767",
+      "10838/14758/14799",
+      "10838/14758/14806",
+      "10838/14758/14817",
+      "10838/14758/14850",
+      "10838/14758/14874",
+      "10838/14758/200669",
+      "10838/14888/14916",
+      "10838/14918/54429",
+      "10838/14921/14922",
+      "10838/14921/14931",
+      "10838/14921/225775",
+      "10838/14921/239291",
+      "10838/14921/239346",
+      "10838/14921/46547",
+      "10838/14921/46656",
+      "10838/14921/46662",
+      "10838/14921/54875",
+      "10838/14921/65742",
+      "10838/158073/158074",
+      "10838/343024/13440",
+      "10838/399552/399554",
+      "10838/45857/208333",
+      "10838/45857/45858",
+      "10838/45857/45886",
+      "10838/45857/46252",
+      "10838/45944/45964",
+      "14938/14939/14965",
+      "14938/14939/14973",
+      "14938/14939/14980",
+      "14938/14939/14986",
+      "14938/14939/14992",
+      "14938/14939/15018",
+      "14938/14939/15022",
+      "14938/14939/15050",
+      "14938/14939/15069",
+      "14938/15122/15125",
+      "14938/15122/15196",
+      "14938/15122/15213",
+      "14938/15122/15248",
+      "14938/15122/15250",
+      "14938/15122/15255",
+      "14938/15122/15262",
+      "14938/15275/15276",
+      "14938/15275/15291",
+      "14938/15275/15296",
+      "14938/15275/15336",
+      "14938/15275/15378",
+      "14938/15421/15447",
+      "14938/15449/15509",
+      "14938/15449/15519",
+      "14938/15449/15521",
+      "14938/15449/15527",
+      "14938/15449/15533",
+      "14938/15449/15537",
+      "14938/15449/15540",
+      "14938/15449/15543",
+      "14938/15449/15561",
+      "14938/15449/15575",
+      "14938/15449/15592",
+      "14938/15609/15610",
+      "14938/15609/15612",
+      "14938/15609/15622",
+      "14938/15609/15632",
+      "14938/15609/15641",
+      "14938/15609/15647",
+      "14938/15609/15650",
+      "14938/15609/15668",
+      "14938/15609/15700",
+      "14938/15609/15735",
+      "14938/15609/15741",
+      "14938/15609/15749",
+      "14938/15753/15754",
+      "14938/15757/15758",
+      "14938/15757/15774",
+      "14938/15785/15786",
+      "14938/15789/15809",
+      "14938/15822/15823",
+      "14938/15822/15841",
+      "14938/15822/15851",
+      "14938/15822/54335",
+      "14938/15857/15874",
+      "14938/15882/15903",
+      "14938/15882/15906",
+      "14938/15882/15908",
+      "14938/15882/15914",
+      "14938/15882/342135",
+      "14938/15882/64597",
+      "14938/15952/15953",
+      "14938/15952/15957",
+      "14938/15952/15962",
+      "14938/15952/15967",
+      "14938/15981/11526",
+      "14938/15981/15982",
+      "14938/15981/16009",
+      "14938/15981/16017",
+      "14938/15981/16025",
+      "14938/15981/16053",
+      "14938/15981/16092",
+      "14938/15981/366039",
+      "14938/15981/64711",
+      "14938/16100/16139",
+      "14938/16100/16158",
+      "14938/16100/16171",
+      "14938/16100/56231",
+      "14938/16175/16182",
+      "14938/16175/16184",
+      "14938/16186/16195",
+      "14938/16186/16207",
+      "14938/305780/305781",
+      "14938/320528/320532",
+      "14938/320528/374815",
+      "14938/320528/374820",
+      "14938/325782/325783",
+      "14938/343204/343205",
+      "14938/343204/400528",
+      "14938/69020/69021",
+      "16219/16267/16268",
+      "16219/16267/16283",
+      "16219/16267/16287",
+      "16219/16325/16326",
+      "16219/16335/207824",
+      "16219/16373/16385",
+      "16219/16373/16393",
+      "16219/16397/16398",
+      "16219/16397/16415",
+      "16219/16397/16425",
+      "16219/16397/16429",
+      "16219/16397/16440",
+      "16219/16397/16445",
+      "16219/16397/16447",
+      "16219/16397/16458",
+      "16219/16397/229189",
+      "16219/16478/16479",
+      "16219/16478/16488",
+      "16219/16498/16499",
+      "16219/16498/45854",
+      "16219/16509/16510",
+      "16219/16531/16532",
+      "16219/16550/16560",
+      "16219/16550/16565",
+      "16219/16579/16600",
+      "16219/16579/16631",
+      "16219/16579/16633",
+      "16219/16579/16649",
+      "16219/16666/16667",
+      "16219/16669/16676",
+      "16219/16691/16692",
+      "16219/16696/16718",
+      "16219/16696/16737",
+      "16219/16696/16740",
+      "16219/16696/16744",
+      "16219/16758/147816",
+      "16219/16758/16759",
+      "16219/16761/112145",
+      "16219/16761/16776",
+      "16219/16761/16791",
+      "16219/16761/16795",
+      "16219/16761/16805",
+      "16219/16761/16808",
+      "16219/16761/16810",
+      "16219/16761/16823",
+      "16219/16761/16834",
+      "16219/16761/16838",
+      "16219/16761/16857",
+      "16219/16761/16859",
+      "16219/16761/16861",
+      "16219/16761/16865",
+      "16219/16761/16876",
+      "16219/16761/16879",
+      "16219/16761/16915",
+      "16219/16761/16923",
+      "16219/16761/16926",
+      "16219/16761/16931",
+      "16219/16761/16935",
+      "16219/16761/16942",
+      "16219/16949/16950",
+      "16219/16957/16958",
+      "16219/16960/16961",
+      "16219/16991/17008",
+      "16219/16991/17029",
+      "16219/16991/17045",
+      "16219/17048/17049",
+      "16219/17055/16979",
+      "16219/17060/17068",
+      "16219/17081/17094",
+      "16219/17101/17102",
+      "16219/17105/17106",
+      "16219/17118/17119",
+      "16219/17118/17122",
+      "16219/17124/17125",
+      "16219/17128/17129",
+      "16219/17128/208342",
+      "16219/17137/17138",
+      "16219/17141/17144",
+      "16219/17141/70970",
+      "16219/18605/18606",
+      "16219/18605/18640",
+      "16219/18605/18679",
+      "16219/261935/261936",
+      "16219/262022/332989",
+      "16219/45912/45913",
+      "16219/45912/45914",
+      "16219/45912/68873",
+      "17148/17149/149436",
+      "17148/17149/17188",
+      "17148/17149/17211",
+      "17148/17149/17213",
+      "17148/17149/17215",
+      "17148/17149/17235",
+      "17148/17149/300679",
+      "17148/17149/399583",
+      "17148/17149/408049",
+      "17148/17280/17283",
+      "17148/17280/17312",
+      "17148/17280/17321",
+      "17148/17280/17351",
+      "17148/17280/17436",
+      "17148/17280/17444",
+      "17148/17280/17450",
+      "17148/17280/17464",
+      "17148/17280/17488",
+      "17148/17280/17497",
+      "17148/17280/17507",
+      "17148/17280/17510",
+      "17148/17280/17523",
+      "17148/17280/17532",
+      "17148/17280/17557",
+      "17148/17280/17585",
+      "17148/17280/181307",
+      "17148/17280/322245",
+      "17148/17280/46150",
+      "17148/17280/55286",
+      "17148/17280/68864",
+      "17148/17280/72682",
+      "17148/17624/121470",
+      "17148/17624/17647",
+      "17148/17624/17676",
+      "17148/17624/46148",
+      "17148/17624/54805",
+      "17148/17684/17691",
+      "17148/17744/168130",
+      "17148/17744/17759",
+      "17148/17744/17765",
+      "17148/17744/17767",
+      "17148/17744/17772",
+      "17148/17744/17776",
+      "17148/17744/17778",
+      "17148/17744/17781",
+      "17148/17744/17813",
+      "17148/17744/17829",
+      "17148/17744/17837",
+      "17148/17744/17853",
+      "17148/17744/17863",
+      "17148/17744/290603",
+      "17148/17744/34530",
+      "17148/17744/46386",
+      "17148/17744/64659",
+      "17148/17744/65372",
+      "17148/17744/72798",
+      "17148/17876/112356",
+      "17148/17876/124575",
+      "17148/17876/17891",
+      "17148/17876/17900",
+      "17148/17876/17910",
+      "17148/17876/17939",
+      "17148/17876/17955",
+      "17148/17876/17957",
+      "17148/17876/27705",
+      "17148/17976/112358",
+      "17148/17976/139347",
+      "17148/17976/147743",
+      "17148/17976/17984",
+      "17148/17976/17988",
+      "17148/17976/18006",
+      "17148/17976/18045",
+      "17148/17976/18075",
+      "17148/17976/18080",
+      "17148/17976/18135",
+      "17148/17976/18140",
+      "17148/17976/18155",
+      "17148/17976/18159",
+      "17148/17976/18168",
+      "17148/17976/18179",
+      "17148/17976/18238",
+      "17148/17976/18258",
+      "17148/17976/18294",
+      "17148/17976/18296",
+      "17148/17976/18299",
+      "17148/17976/18325",
+      "17148/17976/18348",
+      "17148/17976/18353",
+      "17148/17976/18360",
+      "17148/17976/18364",
+      "17148/17976/18366",
+      "17148/17976/18368",
+      "17148/17976/18372",
+      "17148/17976/18377",
+      "17148/17976/18387",
+      "17148/17976/238034",
+      "17148/17976/326065",
+      "17148/17976/335365",
+      "17148/17976/343221",
+      "17148/17976/56824",
+      "17148/17976/57313",
+      "17148/17976/64345",
+      "17148/17976/80473",
+      "17148/17976/80476",
+      "17148/18390/116299",
+      "17148/18390/18407",
+      "17148/18390/18415",
+      "17148/18390/18419",
+      "17148/18390/18429",
+      "17148/18390/18432",
+      "17148/18390/18434",
+      "17148/18390/238378",
+      "17148/18390/238395",
+      "17148/18390/266430",
+      "17148/18390/267621",
+      "17148/18390/282027",
+      "1790/1791/1834",
+      "1790/1791/1836",
+      "1790/1791/1843",
+      "1790/1791/1847",
+      "1790/1791/1866",
+      "1790/1791/1870",
+      "1790/1791/1883",
+      "1790/1791/1950",
+      "1790/1791/1966",
+      "1790/1791/1978",
+      "1790/2034/2072",
+      "1790/2103/2104",
+      "1790/2118/2124",
+      "1790/2118/2129",
+      "1790/2118/2150",
+      "1790/2118/2182",
+      "1790/2196/2197",
+      "1790/2196/2200",
+      "18438/18439/18442",
+      "18438/18439/18451",
+      "18438/18439/18453",
+      "18438/18439/18465",
+      "18438/18439/18481",
+      "18438/18439/18494",
+      "18438/18439/18504",
+      "18438/18439/18526",
+      "18438/18439/18534",
+      "18438/18439/18540",
+      "18438/18439/18558",
+      "18438/18439/19671",
+      "18438/18439/19697",
+      "18438/18439/19706",
+      "18438/18439/19755",
+      "18438/18567/18578",
+      "18438/18601/18602",
+      "18438/18686/18701",
+      "18438/18731/18748",
+      "18438/18731/405889",
+      "18438/18731/50870",
+      "18438/18772/18776",
+      "18438/18772/18856",
+      "18438/18862/18863",
+      "18438/18865/18873",
+      "18438/18931/18932",
+      "18438/18945/18585",
+      "18438/18945/18948",
+      "18438/18945/18953",
+      "18438/18945/18961",
+      "18438/18945/18965",
+      "18438/18945/18967",
+      "18438/18945/18991",
+      "18438/18945/19004",
+      "18438/18945/19019",
+      "18438/18945/19021",
+      "18438/18945/19026",
+      "18438/18945/19028",
+      "18438/18945/19049",
+      "18438/18945/19053",
+      "18438/18945/19066",
+      "18438/18945/19080",
+      "18438/18945/19090",
+      "18438/19108/19115",
+      "18438/19108/249833",
+      "18438/19143/19144",
+      "18438/19143/19154",
+      "18438/19143/19190",
+      "18438/19143/19198",
+      "18438/19143/19215",
+      "18438/19278/19289",
+      "18438/19278/19293",
+      "18438/19278/19302",
+      "18438/19278/19327",
+      "18438/19278/19333",
+      "18438/19278/19335",
+      "18438/19278/19341",
+      "18438/19278/19347",
+      "18438/19278/19351",
+      "18438/19278/19357",
+      "18438/19278/19361",
+      "18438/19278/19366",
+      "18438/19278/19371",
+      "18438/19278/72858",
+      "18438/19278/72878",
+      "18438/19278/75423",
+      "18438/19278/75433",
+      "18438/19278/75441",
+      "18438/19278/75443",
+      "18438/19278/75445",
+      "18438/19278/75477",
+      "18438/19278/75481",
+      "18438/19380/18491",
+      "18438/19380/19381",
+      "18438/19380/19383",
+      "18438/19380/19393",
+      "18438/19380/19428",
+      "18438/19380/278351",
+      "18438/19430/19485",
+      "18438/19430/19523",
+      "18438/19537/19538",
+      "18438/19537/19546",
+      "18438/19559/19563",
+      "18438/19710/19711",
+      "18438/19713/19714",
+      "18438/19730/19731",
+      "18438/19736/19737",
+      "18438/19740/19741",
+      "18438/19757/19766",
+      "18438/19757/19791",
+      "18438/19757/19793",
+      "18438/19757/72354",
+      "18438/19828/19829",
+      "18438/19828/19833",
+      "18438/19847/19850",
+      "18438/19847/19856",
+      "18438/19847/19858",
+      "18438/19847/19874",
+      "18438/19847/19877",
+      "18438/19893/19894",
+      "18438/19904/19908",
+      "18438/19927/19948",
+      "18438/19927/19950",
+      "18438/19927/19964",
+      "18438/19927/19968",
+      "18438/19927/19971",
+      "18438/19987/19988",
+      "18438/19995/108636",
+      "18438/19995/19996",
+      "18438/19995/20003",
+      "18438/19995/20011",
+      "18438/19995/20018",
+      "18438/19995/269680",
+      "18438/20056/20063",
+      "18438/20056/41102",
+      "18438/20065/20066",
+      "18438/20076/20077",
+      "18438/20079/20080",
+      "18438/20102/20103",
+      "18438/20129/20130",
+      "18438/20186/20221",
+      "18438/20192/20193",
+      "18438/20215/20216",
+      "18438/336162/336163",
+      "18438/343715/20119",
+      "18438/343715/20125",
+      "18438/343715/345678",
+      "18438/343955/343956",
+      "18438/47342/203994",
+      "18438/47342/244968",
+      "18438/47342/244970",
+      "18438/47342/47343",
+      "18438/47342/47344",
+      "18438/47342/47349",
+      "18438/47342/47351",
+      "18438/50878/50879",
+      "18438/50975/53862",
+      "18438/50976/50883",
+      "18438/50976/53865",
+      "18438/50977/53879",
+      "18438/72364/72517",
+      "18438/72364/72524",
+      "18438/72364/72530",
+      "18438/72364/72545",
+      "18438/72364/72553",
+      "18438/72372/72443",
+      "20225/20226/20244",
+      "20225/20226/20249",
+      "20225/20256/20260",
+      "20225/20256/266876",
+      "20225/20256/400542",
+      "20225/20282/20283",
+      "20225/20282/20304",
+      "20225/6907/6913",
+      "20225/6907/6917",
+      "20323/20324/20325",
+      "20323/20340/20341",
+      "20323/20340/20350",
+      "20323/20340/73177",
+      "20323/20355/20356",
+      "20323/20363/20364",
+      "20323/20373/20374",
+      "20323/20384/20399",
+      "20323/20384/272064",
+      "20323/20384/272086",
+      "20323/20384/273493",
+      "20323/20384/273494",
+      "20323/20384/273553",
+      "20323/20384/275104",
+      "20323/20384/277390",
+      "20323/20384/92827",
+      "20323/20436/20453",
+      "20323/20466/277161",
+      "20323/20474/20475",
+      "20323/20484/20487",
+      "20323/20484/20496",
+      "20323/20504/20505",
+      "20323/20507/20515",
+      "20323/20517/20526",
+      "20323/20517/20530",
+      "20323/20517/20536",
+      "20323/20557/20558",
+      "20323/20573/20580",
+      "20323/20573/20582",
+      "20323/20586/20623",
+      "20323/20586/264365",
+      "20323/20659/20660",
+      "20323/20659/277205",
+      "20323/20659/277208",
+      "20323/20669/108676",
+      "20323/20669/131394",
+      "20323/20669/132170",
+      "20323/20669/20677",
+      "20323/20669/20699",
+      "20323/20669/20704",
+      "20323/20669/20720",
+      "20323/20669/20735",
+      "20323/20669/20774",
+      "20323/20669/64853",
+      "20323/20669/64854",
+      "20323/20669/65205",
+      "20323/20799/20802",
+      "20323/20817/20818",
+      "20323/20847/20852",
+      "20323/20847/225751",
+      "20323/20857/20863",
+      "20323/20857/65370",
+      "20323/20857/80755",
+      "20323/20857/80944",
+      "20323/271280/271281",
+      "20323/271280/271488",
+      "20323/271280/271495",
+      "20323/271280/271526",
+      "20323/271280/271536",
+      "20323/271280/271543",
+      "20323/272813/272815",
+      "20323/272813/272821",
+      "20323/272813/272917",
+      "20323/272813/272918",
+      "20323/273513/273514",
+      "20323/273513/273532",
+      "20323/273513/345699",
+      "20323/273551/273555",
+      "20323/273604/273610",
+      "20323/273604/273612",
+      "20323/273604/273636",
+      "20323/273604/310643",
+      "20323/273695/273701",
+      "20323/277233/64901",
+      "20323/277233/64902",
+      "20323/277353/277383",
+      "20323/306297/306298",
+      "20323/54307/54308",
+      "20323/80386/80514",
+      "20323/80386/81147",
+      "20323/80451/271127",
+      "20323/80451/271134",
+      "20323/80451/271136",
+      "20323/80451/271140",
+      "20323/80451/80456",
+      "20323/80523/80524",
+      "20876/20877/20891",
+      "20876/20877/343894",
+      "20876/20877/343912",
+      "20876/20900/20901",
+      "20876/20900/20912",
+      "20876/20900/20950",
+      "20876/20900/20954",
+      "20876/20900/20956",
+      "20876/20900/21018",
+      "20876/20900/57156",
+      "20876/21023/109943",
+      "20876/21039/21070",
+      "20876/21039/21077",
+      "20876/21039/21081",
+      "20876/21039/21088",
+      "20876/21168/21172",
+      "20876/21168/21184",
+      "20876/21200/21225",
+      "20876/21200/21232",
+      "20876/21200/21236",
+      "20876/21200/21256",
+      "20876/21200/21264",
+      "20876/21200/21266",
+      "20876/21200/21268",
+      "20876/21200/21276",
+      "20876/21200/21278",
+      "20876/21200/21307",
+      "20876/21200/21321",
+      "20876/21200/54434",
+      "20876/21200/57166",
+      "20876/21325/21343",
+      "20876/21325/21355",
+      "20876/21325/21359",
+      "20876/21325/21367",
+      "20876/21325/21371",
+      "20876/21325/69546",
+      "20876/21377/21378",
+      "20876/21377/21380",
+      "20876/21377/21382",
+      "20876/21377/21384",
+      "20876/21377/21388",
+      "20876/21377/21398",
+      "20876/21377/21414",
+      "20876/21377/21420",
+      "20876/399407/399408",
+      "20876/71038/71040",
+      "20876/71038/71160",
+      "2203/2204/2212",
+      "2203/2204/2223",
+      "2203/2204/2231",
+      "2203/2204/2245",
+      "2203/2204/70998",
+      "2203/2252/2253",
+      "2203/2252/2269",
+      "2203/2252/2290",
+      "2203/2252/2305",
+      "2203/2252/2315",
+      "2203/2340/2351",
+      "2203/2340/57149",
+      "2203/2340/57151",
+      "2203/2353/207822",
+      "2203/2353/2365",
+      "2203/2353/2367",
+      "2203/2353/2381",
+      "2203/2353/2422",
+      "2203/2428/2429",
+      "2203/2433/2472",
+      "2203/2493/2494",
+      "2203/2493/2497",
+      "2508/2514/2515",
+      "2508/2514/2540",
+      "2508/2514/2580",
+      "2508/2514/2604",
+      "2508/2607/2608",
+      "2508/2607/2643",
+      "2508/2607/2650",
+      "2508/2607/2671",
+      "2508/2686/226338",
+      "2508/2702/2710",
+      "2508/2702/2715",
+      "2508/2702/2725",
+      "2508/2702/2728",
+      "2508/2702/2744",
+      "2508/2702/2747",
+      "2508/2702/2768",
+      "2508/2702/2816",
+      "2508/2702/2859",
+      "2508/2861/215328",
+      "2508/2861/271634",
+      "2508/2861/2862",
+      "2508/2861/2867",
+      "2508/2861/2917",
+      "2508/2861/3037",
+      "2508/2861/3137",
+      "2508/2861/3151",
+      "2508/2861/3183",
+      "2508/2861/3247",
+      "2508/2861/3251",
+      "2508/2861/3266",
+      "2508/2861/3271",
+      "2508/2861/73251",
+      "2508/3293/272871",
+      "2508/3293/3312",
+      "2508/3293/3326",
+      "2508/3293/3366",
+      "2508/3293/3392",
+      "2508/3293/3407",
+      "2508/3293/3412",
+      "2508/3293/3449",
+      "2508/3293/3531",
+      "2508/3293/3538",
+      "2508/3293/3548",
+      "2508/3293/3550",
+      "2508/3293/3568",
+      "2508/3293/3613",
+      "2508/3293/3653",
+      "2508/3293/3656",
+      "2508/3664/3665",
+      "2508/3664/3675",
+      "2508/3664/3731",
+      "2508/3664/3771",
+      "2508/3664/3805",
+      "2508/3664/3808",
+      "2508/3664/3815",
+      "2508/3664/3839",
+      "2508/3664/3894",
+      "2508/3664/3932",
+      "2508/3664/4001",
+      "2508/3664/4014",
+      "2508/3664/4068",
+      "2508/3664/4095",
+      "2508/3664/4109",
+      "2508/3664/4123",
+      "2508/4125/4126",
+      "2508/4125/55979",
+      "332995/332996/332997",
+      "332995/358168/358169",
+      "4141/4142/4143",
+      "4141/4142/4149",
+      "4141/4142/4152",
+      "4141/4163/4171",
+      "4141/4163/4288",
+      "4141/4163/4290",
+      "4141/4163/4298",
+      "4141/4163/4302",
+      "4141/4163/4308",
+      "4141/4163/4335",
+      "4141/4163/4337",
+      "4141/4163/4396",
+      "4141/4163/4398",
+      "4141/4163/4409",
+      "4141/4163/4420",
+      "4141/4163/4427",
+      "4141/4163/4456",
+      "4141/4163/4473",
+      "4141/4163/4480",
+      "4141/4489/118056",
+      "4141/4489/4498",
+      "4141/4489/4503",
+      "4141/4489/4507",
+      "4141/4517/4518",
+      "4141/4526/4540",
+      "4141/4557/4595",
+      "4141/4557/55612",
+      "4141/4599/4608",
+      "4632/270712/270717",
+      "4632/272395/272396",
+      "4632/272395/272397",
+      "4632/272395/272398",
+      "4632/272395/272415",
+      "4632/272395/272417",
+      "4632/272395/272431",
+      "4632/272395/272432",
+      "4632/272395/272448",
+      "4632/272395/272449",
+      "4632/272395/272450",
+      "4632/272395/272459",
+      "4632/272395/272461",
+      "4632/272395/273734",
+      "4632/277364/277367",
+      "4632/277364/277368",
+      "4632/46246/46248",
+      "4632/46246/68935",
+      "4632/46246/68961",
+      "4632/4633/329338",
+      "4632/4633/345494",
+      "4632/4633/4704",
+      "4632/4633/4826",
+      "4632/4633/4834",
+      "4632/4633/4837",
+      "4632/4633/4891",
+      "4632/4633/4998",
+      "4632/4633/5036",
+      "4632/4633/5053",
+      "4632/4633/5160",
+      "4632/4633/5182",
+      "4632/4633/5197",
+      "4632/4633/5213",
+      "4632/5226/5229",
+      "4632/5226/5311",
+      "4632/5226/5317",
+      "4632/5226/5359",
+      "4632/5398/5403",
+      "4632/5493/342982",
+      "4632/5493/5494",
+      "4632/5493/5572",
+      "4632/5493/5587",
+      "4632/5493/5589",
+      "4632/5493/5617",
+      "4632/5493/5620",
+      "4632/5493/5751",
+      "4632/5753/5765",
+      "4632/5768/271665",
+      "4632/5768/54086",
+      "4632/5870/405410",
+      "4632/5870/46349",
+      "4632/5908/4293",
+      "4632/5908/5909",
+      "4632/5908/5930",
+      "4632/5908/5938",
+      "4632/5908/5959",
+      "4632/5908/5969",
+      "4632/5975/5982",
+      "4632/5975/5985",
+      "4632/5975/6050",
+      "4632/5975/72362",
+      "4632/6053/6054",
+      "4632/6069/6070",
+      "4632/6118/6119",
+      "47461/47462/47482",
+      "47461/47486/47505",
+      "47461/47513/47496",
+      "47461/47513/47520",
+      "47461/47529/47530",
+      "47461/47529/47561",
+      "47461/47529/47568",
+      "47598/159339/172010",
+      "47598/159339/225715",
+      "47598/168120/3592",
+      "47598/205969/205970",
+      "47598/266444/266445",
+      "47598/47599/164337",
+      "47598/47599/17949",
+      "47598/47599/47620",
+      "47598/47599/47645",
+      "47598/47599/54872",
+      "47598/47599/65760",
+      "47598/47626/306033",
+      "47598/47626/47627",
+      "47598/54812/387718",
+      "47598/54812/394596",
+      "47598/54812/395063",
+      "47598/54812/54813",
+      "47598/54812/54834",
+      "47598/65268/65269",
+      "47598/65272/80934",
+      "47598/65281/65283",
+      "47598/65281/65285",
+      "47598/65281/65286",
+      "47598/65325/171727",
+      "47598/65325/177513",
+      "47598/65325/81008",
+      "47598/65330/65331",
+      "47598/80792/80820",
+      "47598/80900/177504",
+      "47598/80900/266455",
+      "47598/80900/81006",
+      "47598/80926/168423",
+      "47598/80926/80928",
+      "50641/20139/20140",
+      "50641/20139/20153",
+      "50641/20139/20156",
+      "50641/20139/20169",
+      "50641/46718/46719",
+      "50641/46718/50647",
+      "50641/46718/50650",
+      "50641/46718/50652",
+      "50641/46718/50653",
+      "50641/46718/50655",
+      "50641/46718/50656",
+      "50641/50642/50659",
+      "50641/50643/50665",
+      "50641/50643/50672",
+      "50641/50643/50673",
+      "50641/50644/50676",
+      "50641/50644/50678",
+      "50641/50644/50736",
+      "50641/50645/345583",
+      "50641/50645/46727",
+      "53940/53941/53943",
+      "53940/53941/53964",
+      "53940/53941/53994",
+      "53940/53941/54003",
+      "53940/53941/54027",
+      "53940/53941/54041",
+      "53940/53941/54129",
+      "53940/53941/54272",
+      "53940/53941/54700",
+      "53940/54060/54303",
+      "53940/54060/54708",
+      "54145/54146/54147",
+      "54145/54281/310436",
+      "54152/1772/94942",
+      "54152/310356/310357",
+      "54152/310356/310395",
+      "54152/310356/310439",
+      "54152/310356/310455",
+      "54152/54153/5758",
+      "54152/54154/54096",
+      "54152/54154/54122",
+      "54152/54154/5428",
+      "54152/54154/5458",
+      "54152/54154/5475",
+      "54236/280776/280782",
+      "54236/280776/280783",
+      "54236/54237/54238",
+      "54236/54455/54456",
+      "54236/54686/280786",
+      "54236/54686/54687",
+      "54236/54892/54893",
+      "54887/10541/10542",
+      "54887/10541/10642",
+      "54887/10541/10695",
+      "54887/10541/10716",
+      "54887/10541/277282",
+      "54887/10541/95183",
+      "54887/190852/352412",
+      "54887/54888/285343",
+      "54887/54888/352332",
+      "54887/54888/54889",
+      "54887/54888/54891",
+      "57171/124223/124224",
+      "57171/124223/125791",
+      "57171/240226/278282",
+      "57171/57173/4201",
+      "57171/57173/4205",
+      "57171/57173/4253",
+      "57171/57175/228532",
+      "57171/57175/4440",
+      "57171/57175/4442",
+      "57171/72579/72724",
+      "57171/72579/72726",
+      "6129/203381/224206",
+      "6129/203381/228451",
+      "6129/203381/270430",
+      "6129/203381/270466",
+      "6129/270419/270420",
+      "6129/270419/271172",
+      "6129/270419/271173",
+      "6129/270419/271187",
+      "6129/45954/6256",
+      "6129/55116/55117",
+      "6129/6130/6131",
+      "6129/6130/6142",
+      "6129/6177/6188",
+      "6129/6177/6190",
+      "6129/6192/6195",
+      "6129/6192/6199",
+      "6129/6192/6203",
+      "6129/6192/6206",
+      "6129/6192/6217",
+      "6129/6290/6297",
+      "6129/6290/6305",
+      "6129/6310/6313",
+      "6129/6310/6317",
+      "6129/6324/6330",
+      "6129/6324/6337",
+      "6129/6355/6382",
+      "6129/6355/6385",
+      "6129/6355/6409",
+      "6129/6355/6414",
+      "6129/6355/6418",
+      "6129/6355/6424",
+      "6129/6355/6429",
+      "6129/6355/6450",
+      "6129/6355/6452",
+      "6129/6355/6463",
+      "6129/6475/6476",
+      "6129/6488/6325",
+      "6129/6488/6515",
+      "6129/6488/6519",
+      "6129/6488/6532",
+      "6129/6488/6550",
+      "6129/6488/6557",
+      "6129/6488/6565",
+      "6129/6488/6601",
+      "6129/6488/6606",
+      "6129/6488/6609",
+      "6129/6488/6635",
+      "6129/6488/6656",
+      "6129/6488/6666",
+      "6129/6488/6669",
+      "6129/6488/6673",
+      "6129/6488/6677",
+      "6129/6488/72253",
+      "6129/6729/405327",
+      "6129/6729/6732",
+      "6129/6729/6753",
+      "6129/6729/6763",
+      "6129/6729/70863",
+      "6129/6736/6737",
+      "6129/6743/6744",
+      "6129/70797/6287",
+      "6129/70909/244921",
+      "6129/70909/270499",
+      "6129/70909/70910",
+      "6129/72587/72578",
+      "6129/72587/72588",
+      "6129/72590/222539",
+      "6129/72590/222732",
+      "6129/72590/271185",
+      "6129/72590/7678",
+      "6129/72595/72596",
+      "6129/72666/72667",
+      "64662/128162/244974",
+      "64662/399561/408069",
+      "64662/64663/64664",
+      "64662/64663/64668",
+      "64662/64663/64669",
+      "6751/6769/6781",
+      "6751/6769/6803",
+      "6751/6818/6825",
+      "6751/6818/6830",
+      "6751/6818/6839",
+      "6751/6818/6847",
+      "6751/6818/6850",
+      "6751/6818/6866",
+      "6751/6869/6870",
+      "6751/6869/6883",
+      "6751/6890/6891",
+      "6751/6890/6904",
+      "6751/6923/6924",
+      "6751/6931/6932",
+      "6751/6931/6941",
+      "6751/6948/6949",
+      "6952/171719/172000",
+      "6952/171719/228518",
+      "6952/171719/228528",
+      "6952/6968/6975",
+      "6952/6968/6981",
+      "6952/6968/6989",
+      "6952/6968/7008",
+      "6952/6968/7011",
+      "6952/6968/7037",
+      "6952/6968/7139",
+      "6952/6968/7142",
+      "6952/7148/7149",
+      "6952/7148/7170",
+      "6952/7148/7172",
+      "6952/7148/7205",
+      "6952/7148/7228",
+      "6952/7234/7255",
+      "6952/7234/7298",
+      "6952/7234/7309",
+      "6952/7234/7317",
+      "6952/7234/7325",
+      "6952/7234/7333",
+      "6952/7234/7339",
+      "6952/7234/7347",
+      "6952/72600/208305",
+      "6952/72600/41139",
+      "6952/72600/6966",
+      "6952/72620/72621",
+      "6952/72684/72685",
+      "6952/72684/72686",
+      "6952/7349/158091",
+      "6952/7349/7350",
+      "6952/7349/7359",
+      "6952/7349/7363",
+      "6952/7349/7367",
+      "6952/7349/81012",
+      "6952/7349/8469",
+      "6952/7385/7393",
+      "6952/7406/7407",
+      "6952/7406/7418",
+      "6952/7406/7423",
+      "6952/7406/7425",
+      "6952/7460/7461",
+      "6952/7460/7505",
+      "6952/7460/7507",
+      "6952/7460/7522",
+      "6952/7554/72692",
+      "6952/7554/7576",
+      "6952/7554/7595",
+      "6952/7554/7618",
+      "6952/7554/7622",
+      "6952/7554/7633",
+      "6952/7554/7656",
+      "7685/70736/280909",
+      "7685/70736/70737",
+      "7685/70736/70738",
+      "7685/70736/70743",
+      "7685/70736/70747",
+      "7685/70736/70748",
+      "7685/70736/70749",
+      "7685/70736/70750",
+      "7685/70736/70751",
+      "7685/7686/116223",
+      "7685/7686/277067",
+      "7685/7686/7687",
+      "7685/7686/7694",
+      "7685/7686/7703",
+      "7685/7733/7737",
+      "7685/7733/7752",
+      "7685/7733/7766",
+      "7685/7733/7771",
+      "7685/7733/7784",
+      "7685/7733/7786",
+      "7685/7733/7799",
+      "7685/7733/7802",
+      "7819/238521/238522",
+      "7819/287208/8337",
+      "7819/54414/331956",
+      "7819/54414/332600",
+      "7819/54414/343944",
+      "7819/54414/54415",
+      "7819/7830/190949",
+      "7819/7830/46699",
+      "7819/7830/7831",
+      "7819/7830/7893",
+      "7819/7830/8044",
+      "7819/7830/8049",
+      "7819/7830/8055",
+      "7819/7830/8163",
+      "7819/7830/8168",
+      "7819/7830/8228",
+      "7819/7830/8231",
+      "7819/7830/8241",
+      "7819/7830/8249",
+      "7819/7830/8264",
+      "7819/7830/8275",
+      "7819/7830/8297",
+      "7819/7830/8360",
+      "7819/7830/8364",
+      "7819/7830/89855",
+      "7819/8370/8410",
+      "7819/8370/8442",
+      "7819/8370/8458",
+      "7819/8370/8460",
+      "7819/8501/343231",
+      "7819/8501/8507",
+      "7819/8501/8522",
+      "7819/8501/8531",
+      "7819/8501/8558",
+      "7819/8581/8637",
+      "7819/8648/228549",
+      "7819/8648/8654",
+      "7819/8648/8664",
+      "7819/8648/8690",
+      "7819/8648/8717",
+      "7819/8648/8724",
+      "7819/8648/8727",
+      "7819/8648/8731",
+      "7819/8648/88565",
+      "7819/8771/8772",
+      "7819/8771/8785",
+      "7819/8771/8789",
+      "7819/8810/8811",
+      "7819/8810/8825",
+      "7819/8870/8871",
+      "7819/8870/8885",
+      "7819/8889/8902",
+      "7819/8889/8908",
+      "7819/8889/8911",
+      "7819/8921/342964",
+      "7819/8921/8931",
+      "7819/8921/8938",
+      "7819/8921/8945",
+      "7819/8921/8947",
+      "7819/8921/8964",
+      "7819/8921/8981",
+      "7819/9035/331962",
+      "7819/9035/9044",
+      "7819/9035/9048",
+      "9065/10017/10073",
+      "9065/10017/10098",
+      "9065/10017/10108",
+      "9065/10017/10142",
+      "9065/10017/10174",
+      "9065/10017/10177",
+      "9065/10017/10246",
+      "9065/10017/10293",
+      "9065/10017/10319",
+      "9065/10017/10328",
+      "9065/10017/10410",
+      "9065/10413/10420",
+      "9065/10413/10422",
+      "9065/10413/10425",
+      "9065/10413/10431",
+      "9065/10433/54763",
+      "9065/10453/10460",
+      "9065/10453/44018",
+      "9065/10463/10475",
+      "9065/71153/394686",
+      "9065/72652/378341",
+      "9065/72652/72654",
+      "9065/9066/238454",
+      "9065/9066/54565",
+      "9065/9066/54968",
+      "9065/9066/9093",
+      "9065/9066/9103",
+      "9065/9066/9119",
+      "9065/9066/9137",
+      "9065/9155/342132",
+      "9065/9155/9183",
+      "9065/9155/9189",
+      "9065/9155/9308",
+      "9065/9155/9311",
+      "9065/9155/9316",
+      "9065/9361/9362",
+      "9065/9366/325790",
+      "9065/9366/54446",
+      "9065/9366/68856",
+      "9065/9366/9367",
+      "9065/9366/9375",
+      "9065/9366/9402",
+      "9065/9366/9404",
+      "9065/9366/9408",
+      "9065/9366/9432",
+      "9065/9366/9441",
+      "9065/9366/9482",
+      "9065/9366/9485",
+      "9065/9366/9488",
+      "9065/9366/9493",
+      "9065/9366/9496",
+      "9065/9366/9504",
+      "9065/9366/9509",
+      "9065/9366/9512",
+      "9065/9366/9518",
+      "9065/9366/9527",
+      "9065/9366/9541",
+      "9065/9366/9550",
+      "9065/9366/9555",
+      "9065/9560/235533",
+      "9065/9560/9561",
+      "9065/9560/9645",
+      "9065/9560/9702",
+      "9065/9732/244957",
+      "9065/9732/54051",
+      "9065/9732/54185",
+      "9065/9732/54216",
+      "9065/9732/9789",
+      "9065/9732/9803",
+      "9065/9732/9807",
+      "9065/9732/9815",
+      "9065/9868/10000",
+      "9065/9868/10015",
+      "9065/9868/398568",
+      "9065/9868/46039",
+      "9065/9868/53986",
+      "9065/9868/53999",
+      "9065/9868/54295",
+      "9065/9868/54503",
+      "9065/9868/54589",
+      "9065/9868/9871",
+      "9065/9868/9873",
+      "9065/9868/9929",
+      "9065/9868/9939",
+      "9065/9868/9946",
+      "9065/9868/9963",
+      "9065/9868/9965",
+      "9065/9868/9977"
+    ],
+    "supplement_labeled_leaves": 6932,
+    "branches": 32,
+    "formats": {
+      "webshop-xml": 11180,
+      "webshop-zip-xml": 16159,
+      "supplier-xlsx": 6443,
+      "supplier-tsv": 3192,
+      "legacy-xml": 6563,
+      "flat-json": 3233,
+      "supplier-zip-tsv": 3230
+    },
+    "languages": {
+      "fr": 11402,
+      "nl-NL": 13573,
+      "en": 11288,
+      "de": 13737
+    },
+    "measurements": {
+      "generated": 50000,
+      "retained": 50000,
+      "review_control": 3156,
+      "missing_identifiers": 0
+    },
+    "target": 50000,
+    "seconds": 37.48107779212296,
+    "seed": 46131,
+    "configuration": "teacher-hill-20261123-14-expand-training"
+  },
+  "policy": "reserved_compound_200",
+  "limits": {
+    "retained_training": 115,
+    "extra_training": 65,
+    "verified_supplier_development": 75,
+    "golden_synthetic_exploration": 100,
+    "verified_supplier_confirmation": 38,
+    "golden_synthetic_confirmation": 192
+  },
+  "original_registration": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/original-registrations/configs-teacher-lancedb-ranking-followup-4h-20261201-03-freeze-disjoint-ranking-and-review-panels.json.gz",
+    "payload_sha256": "97ffdec3e179e1295d31962bf84c9305fd970656cd917d6fae92b451924b038f",
+    "sha256": "f05f2b12b3afe9a64f8abf7cd8ccaed3e9e124c8d5dd4c6df719fcf05eee5453",
+    "summary": "Versioned copy keeps each distinct family or group alias used by the experiment. The original registration remains archived."
+  }
+}

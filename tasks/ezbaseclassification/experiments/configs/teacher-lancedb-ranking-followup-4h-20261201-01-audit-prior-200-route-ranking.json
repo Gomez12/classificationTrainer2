@@ -1,0 +1,96 @@
+{
+  "id": "teacher-lancedb-ranking-followup-4h-20261201-01-audit-prior-200-route-ranking",
+  "config_version": "1",
+  "run_limit_seconds": 180,
+  "seed": 20261201,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "Top-ten failures among actually offered classes can identify suitable ranking supervision and a frozen validation metric.",
+  "scope": "Replay checksummed prior model scores as development evidence. Separate absent classes, missing families, and wrong siblings, and measure gains and losses at top ten. No inference or training.",
+  "implementations": {
+    "tools/hill_numeric_rank_audit.py": "09c03f67e802b1a14496739a12f3350efbeceb959d22500d50af539d32d0349f"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_rank_audit.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-ranking-followup-4h-20261201-01-audit-prior-200-route-ranking.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/evaluations/teacher-lancedb-numeric-fit-4h-20261201.json": "ec4c0197920dcc4ef7baf053b6ce0e7fa7b83ac28638bd54eb8118545af7d584",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-17-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "76d49d2bb69358610e171aec7e192ea021a79e6ec413259ec933c995b6be0920",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-18-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "85af56f990f79fcd93ff167921cd1b0620e6bdf96389cde0619496fbbbaacf1e",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-19-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "61ebe02f224b69d9c2e701dc2d387153a2ee9c87cbd2d354de058738cdc4eb2f",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-20-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "9a0e66cfe563f25d2176a29e717bcb077f519e375aa61a5c603ef89bc3f2e718",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-21-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "ce4eb8f24725cff6547f689ae28d6d9fe4ad5ea66ba2fca77d82b161136970a0",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-22-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "d8efe7e020541c2074805461a7e4f85bf1e1b75a87cd401ca10d01135519b90c",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-23-confirm-locked-wide-numeric-checkpoint.jsonl.gz": "8746f96e52776f0e196d6c19b27ce18df36f396174934a39a298e5e2237414df"
+  },
+  "traces": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-17-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "76d49d2bb69358610e171aec7e192ea021a79e6ec413259ec933c995b6be0920",
+      "payload_sha256": "412b33d48304eaf5786637ec7ef0748777b889b8ba23ebba10c4dcde71199d58"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-18-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "85af56f990f79fcd93ff167921cd1b0620e6bdf96389cde0619496fbbbaacf1e",
+      "payload_sha256": "ed234042d51c2ef95b76d9f9811b98cdd63c09f555d34e4da29a18e8f4b9b314"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-19-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 38,
+      "sha256": "61ebe02f224b69d9c2e701dc2d387153a2ee9c87cbd2d354de058738cdc4eb2f",
+      "payload_sha256": "7124c13066fe10e604f8a74690057bb7eb9312b75ebce8df8c7829b59adb6bfd"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-20-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 36,
+      "sha256": "9a0e66cfe563f25d2176a29e717bcb077f519e375aa61a5c603ef89bc3f2e718",
+      "payload_sha256": "db406e41a2bdc109527cf8c78541807bcbc0ff2c54e42c209b83e5918cda4c8e"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-21-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 38,
+      "sha256": "ce4eb8f24725cff6547f689ae28d6d9fe4ad5ea66ba2fca77d82b161136970a0",
+      "payload_sha256": "c275dd966f268166c11ba8ccc19536f0b67ccfb9c9781170459183612d36cece"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-22-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 37,
+      "sha256": "d8efe7e020541c2074805461a7e4f85bf1e1b75a87cd401ca10d01135519b90c",
+      "payload_sha256": "8db66af262c31b947147ac1b01c38bf2b64c3e60b5231e74f6df21be35a70a5f"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-23-confirm-locked-wide-numeric-checkpoint.jsonl.gz",
+      "records": 20,
+      "sha256": "8746f96e52776f0e196d6c19b27ce18df36f396174934a39a298e5e2237414df",
+      "payload_sha256": "ba39c72cbc4c98458614099fef748feaa3c925b2f307373fd722a034bcd7cea9"
+    }
+  ]
+}
