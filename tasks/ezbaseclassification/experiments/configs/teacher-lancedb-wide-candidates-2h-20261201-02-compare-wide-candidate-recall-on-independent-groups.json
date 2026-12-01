@@ -1,0 +1,89 @@
+{
+  "id": "teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups",
+  "config_version": "1",
+  "run_limit_seconds": 860,
+  "seed": 912,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "A 200-path hybrid pool expands exact label availability over the current eight candidates and an equally wide existing lexical pool.",
+  "scope": "One unlabeled WD-40 anchor, 330 verified supplier development examples, and a branch/language/format-diverse one-per-family sample from the frozen synthetic archive. Compare equal-width retrieval arms separately before model scoring.",
+  "implementations": {
+    "tools/hill_lancedb_retrieval.py": "0851b0aa54446149daefe133cd3a80266fa0cabbc6b3c1620ae33b5dbfb5a098",
+    "tools/lancedb_catalog.py": "34ef7450bb00a3d9b5231eca5a77bbe362dc0adc2769595caedde21ee5cbd970",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_lancedb_retrieval.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/wd40-anchor.jsonl.gz": "e54d20e08bc79375d3bf0ccf73ba208abb0d5f25c8c3c8f258f70189c6b2e4d0",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-development.jsonl.gz": "d86c34775b09a1e8be2742394fe21c230fcddfc108b686711ca1c8407b571772",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations.json": "87c6a68ddb33db25f213d1d64decb1620ace4ec34e22b0ad09602db38e57e870",
+    ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771/manifest.json": "fde4b2789857dc70e1a252e7a19e0324f54436628b657caee076a722216e26a1",
+    "tasks/ezbaseclassification/deliverables/Cliscript/classify.py": "76054fc96c4f1c3c0d4b59469d21a0f8469039ce1c69a5addc7f14b442215de8"
+  },
+  "index": {
+    "catalog_version": "ezbase-574510655b86489b2bfb",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "index_format": 1,
+    "lancedb_version": "0.42.0",
+    "languages": [
+      "nl-NL",
+      "de",
+      "en",
+      "fr"
+    ],
+    "leaves": 25933,
+    "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771",
+    "reused": false
+  },
+  "panels": {
+    "wd40_unlabeled_anchor": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/wd40-anchor.jsonl.gz",
+      "records": 1,
+      "sha256": "e54d20e08bc79375d3bf0ccf73ba208abb0d5f25c8c3c8f258f70189c6b2e4d0",
+      "payload_sha256": "47888c3cf54a9861481659fc67c34b097588770244657a63a9889d262beb7ae1"
+    },
+    "verified_supplier_development": {
+      "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-development.jsonl.gz",
+      "records": 330,
+      "sha256": "d86c34775b09a1e8be2742394fe21c230fcddfc108b686711ca1c8407b571772",
+      "payload_sha256": "9936a44621c66e560ebaadce92646b16f8fffe1f655bb6f0a42191088946dde2"
+    },
+    "golden_synthetic_exploration": {
+      "path": ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz",
+      "records": 18541,
+      "sha256": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+      "payload_sha256": "91df3afb39b921cad4731d4ef3deecc9a39fd235b00e7b010de2971bd71fc86f",
+      "limit": 320
+    }
+  }
+}

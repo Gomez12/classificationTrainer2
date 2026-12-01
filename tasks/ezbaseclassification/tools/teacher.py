@@ -30,6 +30,7 @@ RELEASE_HASH = "685d8947e3f02c059f61c7483afcbdcf949606933cefbf2ec05b27ae3e58880e
 CATALOG = TASK / "references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz"
 PROFILE_RECEIPT = SOURCE_TASK / "experiments/sessions/teacher-eight-hour-20261123-start.json"
 PROGRESS = FOLDER / "progress.json"
+CATALOG_INDEX = FOLDER.parent / "lancedb-catalogs"
 
 
 def render_session(progress, *, dashboard_only=False):
@@ -232,8 +233,35 @@ def verified_additional_profiles(current, original_profiles, state, supplied_pro
     return profiles
 
 
+def index_catalogs(state, refresh, refreshed):
+    from lancedb_catalog import build_index
+
+    selection = state["model_selection"]["latest_catalog_coverage"]
+    coverage_path = ROOT / selection["path"]
+    if digest(coverage_path) != selection["sha256"]:
+        raise ValueError("The preview catalog manifest changed")
+    configuration = read_json(coverage_path)["configuration"]
+    config_path = ROOT / configuration["path"]
+    if digest(config_path) != configuration["sha256"]:
+        raise ValueError("The preview catalog configuration changed")
+    config = read_json(config_path)
+    pinned = config["current_catalog"]
+    generations = {"preview": build_index(CATALOG_INDEX, ROOT / pinned, config["inputs"][pinned])}
+    if refresh is not None:
+        expected = f"{identifier(refreshed['version'])}.json.gz"
+        if refreshed["snapshot"] != expected:
+            raise ValueError("The publisher manifest names an unexpected snapshot")
+        generations["publisher"] = build_index(CATALOG_INDEX, refresh.parent / expected, refreshed["snapshot_sha256"])
+    elif (catalogs := CATALOG_INDEX / "selected.json").exists():
+        previous = read_json(catalogs)
+        if "publisher" in previous:
+            generations["publisher"] = previous["publisher"]
+    write_json(CATALOG_INDEX / "selected.json", generations)
+    return generations
+
+
 def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_pinned_catalog=False,
-          additional_input_profiles=None, run_limit_seconds=None):
+          additional_input_profiles=None, run_limit_seconds=None, lancedb_catalog=False):
     if budget <= 0 or (budget > 10800 and authorized_budget_seconds != budget):
         raise ValueError("A session beyond three hours requires the matching user-authorized budget")
     if run_limit_seconds is not None and not 0 < run_limit_seconds <= budget:
@@ -300,6 +328,8 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
     }
     if run_limit_seconds is not None:
         progress["run_limit_seconds"] = run_limit_seconds
+    if lancedb_catalog or (CATALOG_INDEX / "selected.json").exists():
+        progress["lancedb_catalogs"] = index_catalogs(state, refresh, refreshed)
     FOLDER.mkdir(exist_ok=False, parents=True)
     write_json(TASK / f"experiments/sessions/{SESSION}-start.json", progress)
     state["active_session"] = {"id": SESSION, "deadline": progress["deadline"],
@@ -402,11 +432,12 @@ if __name__ == "__main__":
         parser.add_argument("--run-limit-seconds", type=int)
         parser.add_argument("--retain-pinned-catalog", action="store_true")
         parser.add_argument("--additional-input-profiles", type=Path)
+        parser.add_argument("--lancedb-catalog", action="store_true", help="Prepare versioned LanceDB indexes")
         options = parser.parse_args(sys.argv[2:])
         start(options.budget, options.refresh, authorized_budget_seconds=options.authorized_budget_seconds,
               retain_pinned_catalog=options.retain_pinned_catalog,
               additional_input_profiles=read_json(options.additional_input_profiles) if options.additional_input_profiles else None,
-              run_limit_seconds=options.run_limit_seconds)
+              run_limit_seconds=options.run_limit_seconds, lancedb_catalog=options.lancedb_catalog)
     elif action == "dashboard":
         state = read_json(STATE)
         active = state.get("active_session")
