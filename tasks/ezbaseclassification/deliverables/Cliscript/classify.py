@@ -3,7 +3,7 @@
 import argparse
 from dataclasses import replace
 import json
-from math import isfinite
+from math import exp, isfinite
 import os
 from pathlib import Path
 import sys
@@ -31,7 +31,7 @@ from runtime.ingest import LANGUAGE_TAG, safe_parse
 from runtime.product_names import DESCRIPTION_FIELDS, TITLE_FIELDS
 from runtime.retrieval import ProductSearch, evidence_terms
 from runtime.role_retrieval import RoleRetrieval, product_fields
-from runtime.semantic import SemanticModel
+from runtime.semantic import ABSTAIN, CHOICES, SemanticModel
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.preview_input import iter_file_products
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_locale import CatalogChoiceLocale
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence import load_profile, runtime_identity
@@ -39,6 +39,10 @@ from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_con
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_features import features
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_pasted_supplier import confidence_evidence
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.sold_subject import SoldSubjectEvidence
+
+
+REVIEW_LIMIT = 10
+REVIEW_SCHEMA = TASK / "deliverables/agenttrained/schemas/review-possibilities.schema.json"
 
 
 def checked_file(path, sha256):
@@ -73,7 +77,7 @@ def load_reference(device="cpu"):
         identity = runtime_identity(device=device, reference=read_json(RELEASE / "model/reference.json"),
                                     recipe=recipe, catalog_sha256=inventory["inputs"][relative],
                                     typed_locale=typed_locale)
-        calibration = load_profile(ROOT, descriptor, identity)
+        calibration = load_profile(ROOT, descriptor.get("extended_output", descriptor), identity)
         if calibration is not None:
             meta["confidenceProfile"] = calibration.identifier
     return meta, recipe, catalog, checkpoint_dir, typed_locale, calibration
@@ -88,6 +92,13 @@ class ReferenceClassifier(Classifier):
         self.catalog = catalog
         self.recipe = recipe
         self.calibration = calibration
+        schema = self.validator.schema
+        review_schema = read_json(REVIEW_SCHEMA)
+        self.validator = self.validator.evolve(schema={
+            **schema,
+            "properties": {**schema["properties"], **review_schema["properties"]},
+            "allOf": [*schema.get("allOf", ()), review_schema],
+        })
         self.sold_subject = SoldSubjectEvidence(catalog, terms) if recipe.get("sold_subject_review") is True else None
         self.confidence_context = (ConfidenceContext(catalog, terms, TITLE_FIELDS, DESCRIPTION_FIELDS,
                                                      include_inline=calibration.requires_inline)
@@ -109,6 +120,39 @@ class ReferenceClassifier(Classifier):
                                                torch_device=model.device).eval()
         self.model = model
 
+    def review_possibilities(self, result, product, requested, menu, scores, wider_menu):
+        if len(wider_menu) > len(menu):
+            symbols = CHOICES[:len(wider_menu)]
+            conversation = prompt(product, self.catalog, wider_menu, self.instructions, symbols=symbols,
+                                  unknown_choice_locales=self.recipe["catalog_option_aliases_for_unknown_language"])
+            try:
+                wider_scores, _ = self.model.choose(conversation, len(wider_menu))
+                if wider_scores.keys() != set(symbols + ABSTAIN) or not all(map(isfinite, wider_scores.values())):
+                    raise ValueError("Invalid scores for the review shortlist")
+                menu, scores = wider_menu, wider_scores
+            except Exception as failure:
+                print(f"Extended review scoring failed: {failure}", file=sys.stderr)
+
+        maximum = max(scores.values())
+        weights = {symbol: exp(score - maximum) for symbol, score in scores.items()}
+        total = sum(weights.values())
+        ranked = sorted(zip(CHOICES, menu), key=lambda option: scores[option[0]], reverse=True)
+        primary = result["Classification"][0]
+        options = []
+        for symbol, leaf in ranked:
+            if language := self.catalog.language(requested, leaf):
+                options.append({"Classification": {
+                    "ClassificationSystem": primary["ClassificationSystem"],
+                    "ClassificationVersion": primary["ClassificationVersion"],
+                    "ModelVersion": primary["ModelVersion"],
+                    "Confidence": weights[symbol] / total,
+                    "ConfidenceMethod": "shortlist_softmax",
+                    "EzBaseClassification": self.catalog.result(leaf, language),
+                }})
+        result["ClassificationPossibilties"] = options
+        self.validator.validate(result)
+        return result
+
     def classify(self, product, requested="nl-NL"):
         if product.reason:
             status = "error" if product.reason == "input_unreadable" else "invalid_input"
@@ -117,7 +161,8 @@ class ReferenceClassifier(Classifier):
             return self.finish(product, "needs_review", "insufficient_information", requested=requested)
         row = {"evidence": product.evidence, "language": product.language}
         views = menu_views(self.weighted, row, terms, evidence_terms)
-        menu = candidate_menus(row, views, self.lexical, self.roles, product_fields)["fused_eight"]
+        menus = candidate_menus(row, views, self.lexical, self.roles, product_fields)
+        menu = menus["fused_eight"]
         if not menu:
             return self.finish(product, "needs_review", "no_candidates", requested=requested)
 
@@ -146,8 +191,11 @@ class ReferenceClassifier(Classifier):
         answer = max(scores, key=scores.get)
         leaf = choose({"menu": menu, "scores": scores, "answer": answer}, self.recipe["rank_margins"])["prediction"]
         if leaf is None:
-            reason = "no_supported_candidate" if answer == "X" else "ambiguous_product"
-            return self.finish(product, "needs_review", reason, requested=requested)
+            if answer == ABSTAIN:
+                return self.finish(product, "needs_review", "no_supported_candidate", requested=requested)
+            result = self.finish(product, "needs_review", "ambiguous_product", requested=requested)
+            return self.review_possibilities(result, prompt_product, requested, menu, scores,
+                                             menus["fused_twelve"][:REVIEW_LIMIT])
         language = self.catalog.language(requested, leaf)
         if language is None:
             return self.finish(product, "needs_review", "description_language_unavailable", requested=requested)

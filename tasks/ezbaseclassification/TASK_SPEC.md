@@ -14,7 +14,7 @@ The Teacher must persist this specification as the active task's `TASK_SPEC.md`.
 
 **Task ID:** `ezbaseclassification`  
 **Task name:** ezbaseclassification  
-**Task version:** `1.2.0`\
+**Task version:** `1.3.0`\
 **Initial target classification:** EZ-base  
 **Initial target language:** `nl-NL`
 
@@ -330,11 +330,19 @@ Include a structured reason for non-classification.
 
 When source identity is unavailable because extraction failed, `ProductId` may be null in an error result.
 
+## Ambiguous EZ-base Review Suggestions
+
+When an EZ-base result has `Status: "needs_review"` and `Reason.Code: "ambiguous_product"`, place the `ClassificationPossibilties` array at product level alongside `Classification`. This spelling is part of the JSON contract. The primary classification entry records the review outcome with null `Confidence` and null `EzBaseClassification`. All other outcomes use the ordinary result format.
+
+The array contains up to ten distinct valid level-4 catalog paths in descending model-score order. Each array item has a `Classification` object containing `ClassificationSystem`, `ClassificationVersion`, `ModelVersion`, `Confidence`, `ConfidenceMethod`, and `EzBaseClassification`. The latter contains the description language and the IDs and descriptions for all four levels. Return the available options when the valid shortlist contains fewer than ten.
+
+Use the ordinary classification decision to determine whether suggestions are needed. Scoring a wider shortlist supplies review suggestions while the primary outcome stays a review. Reuse the original scored shortlist if the wider pass fails.
+
 ## Confidence
 
-`Confidence` must either be:
+For an issued classification, `Confidence` is a validated value from 0 to 1 when calibration is available.
 
-- A validated, meaningful confidence value between 0 and 1.
+For a review suggestion, `Confidence` is a relative model score from 0 to 1. Set `ConfidenceMethod` to `shortlist_softmax` and normalize the scores over the scored candidates and the abstention option. Only catalog paths appear in the array. Treat suggestion scores as relative ranking evidence for manual review.
 
 ## Formal Schema
 
@@ -351,6 +359,8 @@ The Teacher must implement and maintain a formal JSON Schema defining:
 The runtime must validate all output against this schema.
 
 The JSON Schema must be included in the deployed AgentTrained artifacts.
+
+The [review possibilities extension](deliverables/agenttrained/schemas/review-possibilities.schema.json) augments the base result schema. `SchemaVersion` remains `1.0.0` for this additive extension. Readers can continue to validate archived results without suggestions.
 
 ## Future Classification Systems
 
@@ -405,6 +415,8 @@ All supported DirtyInputData examples must pass the ingestion pipeline without s
 ### Abstention Quality
 
 Measure whether the system appropriately abstains on insufficient or ambiguous input.
+
+For ambiguous EZ-base results, verify the suggestion array, ranked order, score bounds and valid catalog paths. On a labeled panel, report how often the verified path appears among the suggestions together with the eligible count. Use the primary `Classification` entry for issued accuracy and coverage.
 
 ### Inference Performance
 

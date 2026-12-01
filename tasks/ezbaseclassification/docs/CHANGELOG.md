@@ -1,5 +1,9 @@
 # Task history
 
+## Task definition 1.3.0
+
+- Added `ClassificationPossibilties` to ambiguous EZ-base review results. The local preview returns up to ten ranked catalog paths with relative model scores and the full level-4 hierarchy. The CLI and WebTest checks verified the suggestions, and the ordinary test result retained its exact path and calibrated confidence.
+
 ## Task definition 1.2.0
 
 - Improved the local EZ-base CPU preview during `teacher-confidence-6h-20261129`. Verified 595,196 identified article rows across 87 supplier downloads and preserved 307 exact decisions in the 678-case sold-subject review comparison. Added early review for compact model codes on recognized assortment-change worksheets. It referred all 20 known errors on the independent 24-article workbook sample. Evaluated backend precision and confidence calibration separately. The signed preview uses Context 912 and the v3 probability coefficients.

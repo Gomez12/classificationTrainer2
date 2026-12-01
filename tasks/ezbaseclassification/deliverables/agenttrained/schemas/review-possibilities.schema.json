@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EZ-base preview review possibilities",
+  "properties": {
+    "ClassificationPossibilties": {
+      "description": "Catalog options ranked by the model for manual review.",
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["Classification"],
+        "additionalProperties": false,
+        "properties": {
+          "Classification": {
+            "type": "object",
+            "required": [
+              "ClassificationSystem", "ClassificationVersion", "ModelVersion",
+              "Confidence", "ConfidenceMethod", "EzBaseClassification"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ClassificationSystem": {
+                "$ref": "#/$defs/ezbaseEntry/properties/ClassificationSystem"
+              },
+              "ClassificationVersion": {
+                "$ref": "#/$defs/ezbaseEntry/properties/ClassificationVersion"
+              },
+              "ModelVersion": {
+                "$ref": "#/$defs/ezbaseEntry/properties/ModelVersion"
+              },
+              "Confidence": {
+                "description": "Relative model score normalized across the scored shortlist and the abstention option.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "ConfidenceMethod": {
+                "const": "shortlist_softmax"
+              },
+              "EzBaseClassification": {
+                "$ref": "#/$defs/ezbaseEntry/properties/EzBaseClassification",
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "Classification": {
+        "contains": {
+          "properties": {
+            "Status": { "const": "needs_review" },
+            "Reason": {
+              "type": "object",
+              "properties": { "Code": { "const": "ambiguous_product" } },
+              "required": ["Code"]
+            }
+          },
+          "required": ["Status", "Reason"]
+        }
+      }
+    },
+    "required": ["Classification"]
+  },
+  "else": {
+    "not": { "required": ["ClassificationPossibilties"] }
+  }
+}
