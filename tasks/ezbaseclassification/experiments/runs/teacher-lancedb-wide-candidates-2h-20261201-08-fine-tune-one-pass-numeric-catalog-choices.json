@@ -1,0 +1,98 @@
+{
+  "id": "teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices",
+  "config_version": "1",
+  "run_limit_seconds": 890,
+  "seed": 912,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "Supervised numeric targets and explicit review examples teach direct selection from a single 200-path context.",
+  "scope": "Use immutable wide retrieval, a full FP16 base and a separate LoRA continuation with ordinary numeric next-token loss. Cycle through compact and exactly 200-path contexts. Save regular recovery checkpoints.",
+  "implementations": {
+    "tools/hill_numeric_model.py": "274679cdaf4e8484d4e2d399c74a2bbb445160b62fb4cd5fee83ece91422390b"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_model.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation-training.jsonl.gz": "286029e8ce0b0f2414452e6ccb87e5837272d245911e795c4517f7a032df35c1",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json": "35c9dec6f2b59b374d53af50dee6582f0e1c0cd2cde12246e9660778da0d16bd",
+    "tasks/ezbaseclassification/deliverables/Cliscript/classify.py": "76054fc96c4f1c3c0d4b59469d21a0f8469039ce1c69a5addc7f14b442215de8",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation-training.jsonl.gz",
+    "records": 192,
+    "sha256": "286029e8ce0b0f2414452e6ccb87e5837272d245911e795c4517f7a032df35c1",
+    "payload_sha256": "0fea47ed127b963e81bd2adffa1b6ca93fe6745c99d2bdc5d62f73a4dcd82b62"
+  },
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "policy": "reserved_compound_200",
+  "mode": "fit",
+  "learning_rate": 6e-05,
+  "widths": [
+    24,
+    64,
+    200,
+    40,
+    120,
+    200
+  ],
+  "maximum_updates": 96,
+  "checkpoint_every": 6,
+  "session_id": "teacher-lancedb-wide-candidates-2h-20261201",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-12-01T11:38:03.652194+00:00",
+  "status": "completed",
+  "elapsed_seconds": 820.478,
+  "reviews": [],
+  "wall_deadline": "2026-12-01T12:50:06.721648+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T11:51:44.505654+00:00"
+}

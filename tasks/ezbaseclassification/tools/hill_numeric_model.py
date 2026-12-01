@@ -110,7 +110,11 @@ def fit(config, progress, model, catalog, ids, stop, started):
     source = rows(config["training"])
     width_cycle = config["widths"]
     target = min(config["maximum_updates"], len(source) - offset)
+    numeric_weight = config.get("numeric_loss_weight", 0.0)
+    if not 0 <= numeric_weight <= 1:
+        raise ValueError("The numeric loss weight must be between zero and one")
     events, checkpoints = [], {}
+    last_progress = monotonic()
     for position in range(offset, offset + target):
         if monotonic() >= stop:
             break
@@ -121,6 +125,11 @@ def fit(config, progress, model, catalog, ids, stop, started):
         optimizer.zero_grad(set_to_none=True)
         predicted = logits(model, data)
         loss = torch.nn.functional.cross_entropy(predicted.unsqueeze(0), ids[answer:answer + 1])
+        if numeric_weight:
+            candidates = predicted[ids[:width + 1]].unsqueeze(0)
+            target_index = torch.tensor([answer], device=model.device)
+            restricted = torch.nn.functional.cross_entropy(candidates, target_index)
+            loss = numeric_weight * restricted + (1 - numeric_weight) * loss
         if not torch.isfinite(loss):
             raise ArithmeticError("A numeric update produced a non-finite loss")
         loss.backward()
@@ -130,11 +139,15 @@ def fit(config, progress, model, catalog, ids, stop, started):
                        "answer": answer, "tokens": data["input_ids"].size(1), "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"]})
         completed = len(events)
-        if completed in (1, 3) or completed % config["checkpoint_every"] == 0:
+        checkpoint_due = completed in (1, 3) or completed % config["checkpoint_every"] == 0
+        if checkpoint_due:
             checkpoints[str(offset + completed)] = save_checkpoint(config, progress, model, optimizer,
                                                                     previous_events + events)
-            update_current(phase=f"Trained on {completed} independent numeric examples", device="mps",
+        if checkpoint_due or monotonic() - last_progress >= 45:
+            last_progress = monotonic()
+            update_current(phase=f"Trained on {completed} additional independent numeric examples", device="mps",
                            hill_metrics={"training examples": completed,
+                                         "total numeric optimizer updates": offset + completed,
                                          "trained with 200 choices": sum(e["width"] == 200 for e in events),
                                          "latest loss": events[-1]["loss"]}, checkpoints=checkpoints)
     if not events:
@@ -262,9 +275,11 @@ def main():
         raise ValueError("The numeric model must use the pinned catalog")
     os.environ.setdefault("HF_MODULES_CACHE", str(ROOT / ".artifacts/ezbaseclassification/web-test/transformers-modules"))
     reference = progress["model"]
-    if not __import__("torch").backends.mps.is_available():
+    import torch
+
+    if not torch.backends.mps.is_available():
         raise RuntimeError("The numeric experiment requires the local PyTorch Metal device")
-    __import__("torch").manual_seed(config["seed"])
+    torch.manual_seed(config["seed"])
     update_current(phase="Loading the full-precision input checkpoint on Metal", device="mps")
     model = SemanticModel(ROOT / reference["download_path"], reference, device="mps")
     fitted = config["mode"] == "fit"

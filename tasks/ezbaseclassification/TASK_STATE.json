@@ -1026,7 +1026,19 @@
     "experiments/runs/teacher-review-possibilities-1h-20261201-04-score-independent-development-reviews-on-metal.json",
     "experiments/runs/teacher-review-possibilities-1h-20261201-05-score-independent-confirmation-reviews-on-metal.json",
     "experiments/runs/teacher-review-possibilities-1h-20261201-06-verify-focused-review-on-the-actual-xml.json",
-    "experiments/runs/teacher-review-possibilities-1h-20261201-07-verify-wd40-webtest-xml-upload.json"
+    "experiments/runs/teacher-review-possibilities-1h-20261201-07-verify-wd40-webtest-xml-upload.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-03-score-all-200-catalog-candidates-in-one-f16-prompt.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-04-score-all-200-catalog-candidates-in-one-f16-prompt.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-05-score-200-paths-in-anchored-letter-batches.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.json",
+    "experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1812,6 +1824,30 @@
         "sha256": "540ec9b67d43bedfc57448d7ad4f2aaa7deda04dddb309241b4e93f3a36f772a"
       },
       "status": "retained local experimental supplier-role adaptation"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0025",
+      "steps": 25,
+      "examples": 25,
+      "files": {
+        "adapter_model.safetensors": "958fc66ecae8f76014cf85e48799848e092a4c5982ddc0bc78a5a2e63087977f",
+        "training.json": "c6d37e0318a0227cc342d2517bbdbe9e5342b029ecfd16163bb60be4652add8b",
+        "optimizer.pt": "7b4506fe17ff15523207626c9c9d8880852af3242af505090cd9d9256562864b",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050",
+      "steps": 50,
+      "examples": 50,
+      "files": {
+        "adapter_model.safetensors": "85a75bd8465774d6b7f6ebcda2e333c62af8117f9d4614cbb33e1f600e275b55",
+        "training.json": "9eb361038df0dff0d895e52ea95f26c507aac6bfd8f6ee5bdb4c294a5e21d5a0",
+        "optimizer.pt": "e24254565d981472d3e4c54d35569bab51b524ff253a18641ccccdf60b71adf6",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
     }
   ],
   "evaluations": [
@@ -1855,7 +1891,8 @@
     "experiments/evaluations/teacher-improvement-4h-20261130.json",
     "experiments/evaluations/teacher-archive-closure-4h-20261130.json",
     "experiments/evaluations/teacher-breadth-and-quality-7h-20261201.json",
-    "experiments/evaluations/teacher-review-possibilities-1h-20261201.json"
+    "experiments/evaluations/teacher-review-possibilities-1h-20261201.json",
+    "experiments/evaluations/teacher-lancedb-wide-candidates-2h-20261201.json"
   ],
   "known_problems": [
     "Some exact supplier reference paths never enter the review shortlist. The development panel offered ten of 17 eligible targets, and the independent confirmation offered eight of ten. Tail filtering cannot recover absent paths.",
@@ -1882,10 +1919,12 @@
     "Context 1104 lost one exact result on each of the source-role confirmation, the recent native 34 and the broad 112-family sentinel.",
     "A native pressure transducer changed from review to an unrelated choice when an exact option was offered. Both tested checkpoints retained that error.",
     "A product registry can describe additional building products without a verified EZ-base match. Direct glossary augmentation produced six fewer correct reviews on the measured EPBD panel.",
-    "The option-agreement rule was derived from observed native transfer failures and replayed retrospectively. Its measured effects require fresh source confirmation."
+    "The option-agreement rule was derived from observed native transfer failures and replayed retrospectively. Its measured effects require fresh source confirmation.",
+    "The direct 200-path numeric prompt can emit valid identifiers while leaving supported exact candidates undecided. Current numeric fine-tuning has insufficient evidence for promotion."
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Preserve the versioned Teacher candidate indexes. Increase independent long-context supervision around hard sibling paths and numeric review decisions before reassessing the experimental route.",
     "Investigate the missing supplier review options using verified product aliases and typed evidence across independent product families before changing the main classification shortlist.",
     "Expand original-supplier verification for products whose proper choice is present at a low rank. Preserve the measured exact suggestion recall on the frozen review panels.",
     "Improve eight-choice composition using corroborated sold-item evidence and independent retrieval views. Benchmark a frozen candidate on unseen original supplier groups before promotion.",
@@ -2271,6 +2310,15 @@
       "evaluation": "experiments/evaluations/teacher-review-possibilities-1h-20261201.json",
       "report": "deliverables/CurrentState/session-teacher-review-possibilities-1h-20261201.html",
       "experimental_seconds": 3009.843,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201",
+      "started_at": "2026-12-01T10:50:06.721648+00:00",
+      "finished_at": "2026-12-01T12:48:58.822635+00:00",
+      "evaluation": "experiments/evaluations/teacher-lancedb-wide-candidates-2h-20261201.json",
+      "report": "deliverables/CurrentState/session-teacher-lancedb-wide-candidates-2h-20261201.html",
+      "experimental_seconds": 6129.389,
       "status": "completed"
     }
   ],

@@ -1,0 +1,4495 @@
+{
+  "session": "teacher-lancedb-wide-candidates-2h-20261201",
+  "task": "ezbaseclassification",
+  "task_version": "1.3.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "specification_commit": "809509c30b8d80445197d0ae11d6201919a10e25",
+  "starting_commit": "67236e7200d0a67041de50b4586b822a87a5a846",
+  "source_profile_origin": "tasks/product-classification/experiments/sessions/teacher-eight-hour-20261123-start.json",
+  "source_profile_origin_sha256": "2169722574203711b88d2bf50687fa6174510c2dc8b10a77630d4394454901f0",
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 281768
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 756199076
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 372001
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 249978317
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl"
+      ],
+      "normalized_bytes": 289904265
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 68204583
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "en"
+      ],
+      "normalized_bytes": 25282885
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "fr"
+      ],
+      "normalized_bytes": 414786654
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 115978134
+    }
+  },
+  "additional_input_profiles": {
+    "DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": {
+      "sha256": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+      "bytes": 14137622,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Assmann Electronic",
+      "articles": 2028,
+      "identified": 2028,
+      "description available": 2028,
+      "groups": 2028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 2028
+      },
+      "complete": true,
+      "supplier_group": "Assmann Electronic",
+      "failures": {},
+      "seconds": 0.896992249879986
+    },
+    "DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": {
+      "sha256": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+      "bytes": 68026191,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ABB AG",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.273874499835074
+    },
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de-SUJ.xml": {
+      "sha256": "ec9dbf4a3c02a76e617f3f8c194afc06ffa782ed342efb6ddb827a72fce3af54",
+      "bytes": 83573310,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ABB AG",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.6450142920948565
+    },
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de_en-SUJ.xml": {
+      "sha256": "26a61e0312656f443ef725f04b58fb94aa873b2be50a32fd6dc0b85dfe51047e",
+      "bytes": 87284742,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "supplier": "ABB AG",
+      "localized_evidence": [
+        "en"
+      ],
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de, en",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.784818541025743
+    },
+    "DirtyInputData/Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx": {
+      "sha256": "67ccdc45c5fd029595e861a5008ba303d10c870b5661db164ee1149f87bc75e4",
+      "bytes": 12075,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "sheets_without_article_header": [
+        "Übersicht"
+      ],
+      "articles": 0,
+      "identified": 0,
+      "groups": 0,
+      "declared_language": "und",
+      "detected_languages": {},
+      "complete": true,
+      "supplier_group": "Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx",
+      "failures": {
+        "no recognized product rows": 1
+      },
+      "seconds": 0.0033826250582933426
+    },
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": {
+      "sha256": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+      "bytes": 1312975,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "DATANORM",
+      "encoding": "cp850",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 0.10941174998879433
+    },
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": {
+      "sha256": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+      "bytes": 1312975,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "DATANORM",
+      "encoding": "cp850",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 0.116994374897331
+    },
+    "DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": {
+      "sha256": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+      "bytes": 2825772,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "sheets_without_article_header": [
+        "Info FR",
+        "Info NL",
+        "Classification (FR)",
+        "Classificatie (NL)"
+      ],
+      "articles": 14611,
+      "identified": 14597,
+      "description available": 14597,
+      "groups": 13932,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 14537,
+        "fr": 74
+      },
+      "complete": true,
+      "supplier_group": "Download/EPBD_Data_2026-11-25.xlsx",
+      "failures": {
+        "missing_product_id": 14
+      },
+      "seconds": 2.484977792017162
+    },
+    "DirtyInputData/Download/Excel-Preisliste_2026-10_EGH-SUJ.xlsx": {
+      "sha256": "25c94f2566351c2687da9d8f87b874064a1047a2a4112b703a23e12be1622a0b",
+      "bytes": 2072022,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 2627,
+        "de": 4401
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 1.9596480838954449
+    },
+    "DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": {
+      "sha256": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+      "bytes": 1028244,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 5181,
+      "identified": 5181,
+      "description available": 5181,
+      "groups": 5181,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 5181
+      },
+      "complete": true,
+      "supplier_group": "KAISER",
+      "failures": {},
+      "seconds": 1.0279329170007259
+    },
+    "DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": {
+      "sha256": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+      "bytes": 94633875,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "KAISER GmbH & Co. KG",
+      "localized_evidence": [
+        "de"
+      ],
+      "articles": 5182,
+      "identified": 5182,
+      "description available": 5182,
+      "groups": 5182,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 5182
+      },
+      "complete": true,
+      "supplier_group": "KAISER",
+      "failures": {},
+      "seconds": 4.190423290943727
+    },
+    "DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": {
+      "sha256": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+      "bytes": 45402861,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 352,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 4,
+          "text_characters": 128
+        },
+        "10": {
+          "nonempty_lines": 42,
+          "text_characters": 3837
+        },
+        "176": {
+          "nonempty_lines": 32,
+          "text_characters": 2154
+        },
+        "349": {
+          "nonempty_lines": 41,
+          "text_characters": 3831
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.577206082874909
+    },
+    "DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": {
+      "sha256": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+      "bytes": 3770046,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 9473,
+      "identified": 9473,
+      "description available": 9473,
+      "groups": 9473,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 9312,
+        "und": 161
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 5.300952707882971
+    },
+    "DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml": {
+      "sha256": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+      "bytes": 182821182,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 10.676922374870628
+    },
+    "DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml": {
+      "sha256": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+      "bytes": 201937346,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 12.378441917011514
+    },
+    "DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": {
+      "sha256": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+      "bytes": 196225170,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 11.92138195806183
+    },
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.pdf": {
+      "sha256": "ff068483cbad6b07f6fceb31e699856a9b30088c100c2054dc436f45783b4754",
+      "bytes": 2732726,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 54,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 64,
+          "text_characters": 12620
+        },
+        "10": {
+          "nonempty_lines": 64,
+          "text_characters": 12642
+        },
+        "27": {
+          "nonempty_lines": 64,
+          "text_characters": 12892
+        },
+        "51": {
+          "nonempty_lines": 64,
+          "text_characters": 12308
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.1823664999101311
+    },
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": {
+      "sha256": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+      "bytes": 306144,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 9473,
+      "identified": 9473,
+      "description available": 9473,
+      "groups": 9473,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 9473
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 0.9269631248898804
+    },
+    "DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": {
+      "sha256": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+      "bytes": 5210759,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 136,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 0,
+          "text_characters": 0
+        },
+        "10": {
+          "nonempty_lines": 34,
+          "text_characters": 3234
+        },
+        "68": {
+          "nonempty_lines": 35,
+          "text_characters": 2924
+        },
+        "133": {
+          "nonempty_lines": 10,
+          "text_characters": 1073
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.2147615000139922
+    },
+    "DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": {
+      "sha256": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+      "bytes": 22993460,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 1152,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 25,
+          "text_characters": 1672
+        },
+        "10": {
+          "nonempty_lines": 34,
+          "text_characters": 2771
+        },
+        "576": {
+          "nonempty_lines": 39,
+          "text_characters": 4544
+        },
+        "1149": {
+          "nonempty_lines": 31,
+          "text_characters": 1675
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.19240741687826812
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": {
+      "sha256": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+      "bytes": 32918693,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 3697,
+      "identified": 3697,
+      "description available": 3697,
+      "groups": 3697,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 3697
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 1.9210947919636965
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BEG.xml": {
+      "sha256": "b0bca9ebee804bb0bec638a97b6c50c28229ce72810037f669892bd13c53c04e",
+      "bytes": 4913873,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 384,
+      "identified": 384,
+      "description available": 384,
+      "groups": 384,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 384
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.28194391704164445
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BERKER+HAGER_KNX.xml": {
+      "sha256": "629483a7dc4f18e45d5e8df72f6230254dedcd7970bbca193b90e865b3f71bd3",
+      "bytes": 41929176,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 4024,
+      "identified": 4024,
+      "description available": 4024,
+      "groups": 4024,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 4024
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 2.356399375014007
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BRUMBERG.xml": {
+      "sha256": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+      "bytes": 140490161,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 8120,
+      "identified": 8120,
+      "description available": 8120,
+      "groups": 8120,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 8120
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 8.440361416898668
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": {
+      "sha256": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+      "bytes": 3043409,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 379,
+      "identified": 379,
+      "description available": 379,
+      "groups": 379,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 379
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.16775745805352926
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_E_MOBILITY.xml": {
+      "sha256": "f2a5cd7624837ec1b8dd05ddc24e73bf024e55878e5d35cc89feb01f3b2cf5fc",
+      "bytes": 1152803,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 116,
+      "identified": 116,
+      "description available": 116,
+      "groups": 116,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 116
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.0650920420885086
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": {
+      "sha256": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+      "bytes": 4533572,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 577,
+      "identified": 577,
+      "description available": 577,
+      "groups": 577,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 577
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.2513632499612868
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FISCHER.xml": {
+      "sha256": "d610281494dc8f8203970894a1a2d543b62a4fcdd9dd5515bbdf50a08ea91309",
+      "bytes": 6838298,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 574,
+      "identified": 574,
+      "description available": 574,
+      "groups": 574,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 574
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3978216249961406
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": {
+      "sha256": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+      "bytes": 2214461,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 349,
+      "identified": 349,
+      "description available": 349,
+      "groups": 349,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 349
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.1232480420731008
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_HOMEMATIC.xml": {
+      "sha256": "c2faf7b92582c261a9fb5bccb66246e81c8d030a49b06bcf428bb888a266d311",
+      "bytes": 2031756,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 203,
+      "identified": 203,
+      "description available": 203,
+      "groups": 203,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 203
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.10561566683463752
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": {
+      "sha256": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+      "bytes": 8900817,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1095,
+      "identified": 1095,
+      "description available": 1095,
+      "groups": 1095,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1095
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.498773125000298
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_LöFTUNG.xml": {
+      "sha256": "88c6a6d21262530f559e627ccbf135d13933423d8dd64edef895a8f0a9a4c15f",
+      "bytes": 12870081,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1578,
+      "identified": 1578,
+      "description available": 1578,
+      "groups": 1578,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1578
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.757474625017494
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": {
+      "sha256": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+      "bytes": 14506818,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1818,
+      "identified": 1818,
+      "description available": 1818,
+      "groups": 1818,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1818
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.8125985830556601
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_PHOTOVOLTAIK.xml": {
+      "sha256": "77852afa2c43098c6a6faf336bfa9bc72c2c7bcff4c1520c841d79b733c99bd5",
+      "bytes": 6060526,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 826,
+      "identified": 826,
+      "description available": 826,
+      "groups": 826,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 826
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3432057499885559
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_RUTENBECK.xml": {
+      "sha256": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+      "bytes": 3585670,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 501,
+      "identified": 501,
+      "description available": 501,
+      "groups": 501,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 501
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.19586224993690848
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SCHUCH.xml": {
+      "sha256": "6f7b20d4f5d46f6e5795f90536d044fae858de2ac9845e4bc25f6699ab30fc7a",
+      "bytes": 21738761,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1362,
+      "identified": 1362,
+      "description available": 1362,
+      "groups": 1362,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1362
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 1.2700944170355797
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SIRENA.xml": {
+      "sha256": "d446a966d47916b890b053f4915001504a9bf4dbfde6c3cb7201f7d2dfa5407c",
+      "bytes": 7158778,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1038,
+      "identified": 1038,
+      "description available": 1038,
+      "groups": 1038,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1038
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3892600410617888
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPEICHERSYSTEME.xml": {
+      "sha256": "aa930500c02d13e56ddcc10321e971b9c923cea7a486f551450b01e91f07b8dd",
+      "bytes": 307430,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 41,
+      "identified": 41,
+      "description available": 41,
+      "groups": 41,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 41
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.018521209014579654
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": {
+      "sha256": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+      "bytes": 15872925,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1480,
+      "identified": 1480,
+      "description available": 1480,
+      "groups": 1480,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1480
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.8788378748577088
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml": {
+      "sha256": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+      "bytes": 4163661,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 469,
+      "identified": 469,
+      "description available": 469,
+      "groups": 469,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 469
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.23537208302877843
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_WéRMEPUMPEN.xml": {
+      "sha256": "ac980f493d447e92528f3fe3fceaa5e828b1b597f669ee0cfd4609a59b5ef62e",
+      "bytes": 6706122,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 729,
+      "identified": 729,
+      "description available": 729,
+      "groups": 729,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 729
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.36600075010210276
+    },
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": {
+      "sha256": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+      "bytes": 60952,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 137,
+      "identified": 137,
+      "description available": 137,
+      "groups": 137,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 108,
+        "und": 29
+      },
+      "complete": true,
+      "supplier_group": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx",
+      "failures": {},
+      "seconds": 0.047198791056871414
+    },
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": {
+      "sha256": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+      "bytes": 2852453,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 36837,
+      "identified": 36837,
+      "groups": 36738,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 36837
+      },
+      "complete": true,
+      "supplier_group": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx",
+      "failures": {
+        "identified article lacks a mapped description": 36837
+      },
+      "seconds": 3.6574004169087857
+    },
+    "DirtyInputData/Download/bmecat_etim_5.0.xml": {
+      "sha256": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15",
+      "bytes": 7209430,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ALRE-IT Regeltechnik GmbH",
+      "articles": 566,
+      "identified": 566,
+      "description available": 566,
+      "groups": 566,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 566
+      },
+      "complete": true,
+      "supplier_group": "ALRE-IT Regeltechnik GmbH",
+      "failures": {},
+      "seconds": 0.42104645795188844
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass51.xml": {
+      "sha256": "2de9fc1888d1b5e7b38bb68fb2b07dc46c3a532d5ea4a5532f2c7650afef6158",
+      "bytes": 49576622,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.348503499990329
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass61.xml": {
+      "sha256": "21517922b73219c7b1952717238c40031fcc109f632b88c8a35d0823d6615b82",
+      "bytes": 54358961,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.5840634999331087
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": {
+      "sha256": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+      "bytes": 67306768,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.049506291979924
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml": {
+      "sha256": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923",
+      "bytes": 69486128,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1258915830403566
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass51.xml": {
+      "sha256": "83393b38f2f3dc694e9a7610c92e7aeac08b189ddc52a7848c1f3708f85c3586",
+      "bytes": 49720136,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.348973749903962
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass61.xml": {
+      "sha256": "78cedf3dc3efd8f85404c643d34aef8e1d95779b75a4852fdf33d8f2f6028356",
+      "bytes": 54502932,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.5950700419489294
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": {
+      "sha256": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+      "bytes": 67450739,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.0558990829158574
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass81.xml": {
+      "sha256": "5b2eb19d2d31c620e9c45b54a7ab460738de4e94392b96f07e325ccf0ad9c2ba",
+      "bytes": 69630099,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.10307962493971
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass51.xml": {
+      "sha256": "baccc6114530fcf133508f2cea64e7339cabb1525b7df9906e2199fa0ecec224",
+      "bytes": 49555302,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.352885709144175
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass61.xml": {
+      "sha256": "f7f3a77bbb5199d083900fa4c0b58c6334df6c5ad4e0bdae62d5186a04e6c293",
+      "bytes": 54337641,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.6691317500080913
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass71.xml": {
+      "sha256": "d1245d21d58a148bf352f238244072c10272f20589f51c37ac597a2080512b84",
+      "bytes": 67285444,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.0900347500573844
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass81.xml": {
+      "sha256": "44e414bfa23b3a07e32df332bcb7a119605637d7295515604b38c320dad48ce1",
+      "bytes": 69464804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.127588916802779
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass51.xml": {
+      "sha256": "29b1fad2c9b661c4d2bc762a356c9f9f11b7eedeece993e632f535468563d1b8",
+      "bytes": 49698816,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.367044874932617
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass61.xml": {
+      "sha256": "223a27db0e8de7a9d00343159a1250da29548f0d690f28eda5bca073e1bfdf27",
+      "bytes": 54481612,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.691507166950032
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass71.xml": {
+      "sha256": "b2bcca2b2546a2a86214624876a7d96e14cbf4e378f244dcb6ab678a44feb3ef",
+      "bytes": 67429415,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1044772500172257
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass81.xml": {
+      "sha256": "ad64635d7662671e63cf5f5f0cbc5a4ce18022acb65034f6b9cfdb873359c934",
+      "bytes": 69608775,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1558929171878844
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass51.csv": {
+      "sha256": "a4b1d7399813ecfa69af93561d86cd8b9ea5abdd955800fcb596654d1bc0df81",
+      "bytes": 4778954,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.26078270794823766
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass61.csv": {
+      "sha256": "ce9a19778e8d5b6a7014d8d6694e2d25d1731cc4486c20f40f8908ef7baf078c",
+      "bytes": 4778928,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24733741697855294
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass71.csv": {
+      "sha256": "41370b71acb6a3c3af59a08a5af0ef392db9e0b617646d21fa1d13539aa8c96c",
+      "bytes": 4779602,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24458691710606217
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass81.csv": {
+      "sha256": "d749ddfc075fd479d3399ecf1b1b92041e33b48ad59012b3c53db4a4f27194c8",
+      "bytes": 4779602,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24498125002719462
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass51.csv": {
+      "sha256": "8801a7f1ec1f76373981e7f9f8ea657324bb0cce89ff66621f5f068227a5c8d6",
+      "bytes": 4818953,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24602579209022224
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass61.csv": {
+      "sha256": "1b13a1c8117b017928e6c8632b5e5d6ff04d764ea2361d12889766835335b449",
+      "bytes": 4819000,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24912629113532603
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass71.csv": {
+      "sha256": "2b8e643a8282b0ee0fdf8927cf1f84b30f2f7c2b372914496b741183c09a5466",
+      "bytes": 4819674,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24541462492197752
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": {
+      "sha256": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+      "bytes": 4819674,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24636829202063382
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass51.xlsx": {
+      "sha256": "28583eb09d4c6eac9793ad5eacac5b309ec8422091c7e60f66443a0dcd744a4e",
+      "bytes": 1706144,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6178767499513924
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass61.xlsx": {
+      "sha256": "3b00c5615e7f3f346bcfe1f0a39f0345aab0688221c266262e136f4775a13c06",
+      "bytes": 1703862,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.7073491669725627
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass71.xlsx": {
+      "sha256": "8875a100d74827548485b84b0d484823e547e63f468323fe72cae54315015861",
+      "bytes": 1707124,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.633937083184719
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass81.xlsx": {
+      "sha256": "c7cee96d1c4deaa07261f117308160138b5f16738652f7d2a1fbfb740019ad68",
+      "bytes": 1707613,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6154416669160128
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass51.xlsx": {
+      "sha256": "d87fc026a51de2c228f579b4debb3bea14643d4c26fbb10e90726e5dbc290101",
+      "bytes": 1712275,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6785431660246104
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass61.xlsx": {
+      "sha256": "c9d75c0d1e84e939fa0bdc7588cf77b595b27c39ac966e11a507ea7d978d179d",
+      "bytes": 1710756,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6721202081535012
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass71.xlsx": {
+      "sha256": "fa5c44120ed26a6fd91a5ae82405ed0110213618b09204352867bfaf0e2c24b3",
+      "bytes": 1715208,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.626769875176251
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass81.xlsx": {
+      "sha256": "38bed88e8bfd4de2d87abc489e32033c136f805ac940d704830537199e541458",
+      "bytes": 1714693,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6554680420085788
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": {
+      "sha256": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+      "bytes": 38901434,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.9474162920378149
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": {
+      "sha256": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+      "bytes": 38901758,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.9682065828237683
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": {
+      "sha256": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+      "bytes": 38901758,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.0735018339473754
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": {
+      "sha256": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.1986225419677794
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": {
+      "sha256": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.20480725006200373
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": {
+      "sha256": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.22065458400174975
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": {
+      "sha256": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+      "bytes": 5283328,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.350231499876827
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": {
+      "sha256": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+      "bytes": 5274624,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.3520635839086026
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": {
+      "sha256": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+      "bytes": 5274624,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.2715628750156611
+    },
+    "DirtyInputData/Download/master-catalogue.pdf": {
+      "sha256": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+      "bytes": 58644731,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 1067,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 8,
+          "text_characters": 457
+        },
+        "10": {
+          "nonempty_lines": 74,
+          "text_characters": 11856
+        },
+        "533": {
+          "nonempty_lines": 36,
+          "text_characters": 4089
+        },
+        "1064": {
+          "nonempty_lines": 39,
+          "text_characters": 3063
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.35696108313277364
+    },
+    "DirtyInputData/Festo Product Catalog.pdf": {
+      "sha256": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+      "bytes": 14198012,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 296,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 23,
+          "text_characters": 761
+        },
+        "10": {
+          "nonempty_lines": 32,
+          "text_characters": 3300
+        },
+        "148": {
+          "nonempty_lines": 54,
+          "text_characters": 8012
+        },
+        "293": {
+          "nonempty_lines": 42,
+          "text_characters": 5367
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.17737062508240342
+    },
+    "Test-data/Schuil - webshopxml3.0 no class.xml": {
+      "sha256": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591",
+      "bytes": 124045,
+      "articles": 20,
+      "groups": 10,
+      "format": "WebshopXML 3.0",
+      "declared_language": "nl-NL",
+      "detected_languages": {
+        "und": 20
+      },
+      "identified": 20,
+      "failures": {},
+      "scope": "New supplier test file, reserved for inference diagnostics and independent label review."
+    }
+  },
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de-SUJ.xml": "ec9dbf4a3c02a76e617f3f8c194afc06ffa782ed342efb6ddb827a72fce3af54",
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de_en-SUJ.xml": "26a61e0312656f443ef725f04b58fb94aa873b2be50a32fd6dc0b85dfe51047e",
+    "DirtyInputData/Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx": "67ccdc45c5fd029595e861a5008ba303d10c870b5661db164ee1149f87bc75e4",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+    "DirtyInputData/Download/Excel-Preisliste_2026-10_EGH-SUJ.xlsx": "25c94f2566351c2687da9d8f87b874064a1047a2a4112b703a23e12be1622a0b",
+    "DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+    "DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+    "DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+    "DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+    "DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+    "DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.pdf": "ff068483cbad6b07f6fceb31e699856a9b30088c100c2054dc436f45783b4754",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+    "DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+    "DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BEG.xml": "b0bca9ebee804bb0bec638a97b6c50c28229ce72810037f669892bd13c53c04e",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BERKER+HAGER_KNX.xml": "629483a7dc4f18e45d5e8df72f6230254dedcd7970bbca193b90e865b3f71bd3",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BRUMBERG.xml": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_E_MOBILITY.xml": "f2a5cd7624837ec1b8dd05ddc24e73bf024e55878e5d35cc89feb01f3b2cf5fc",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FISCHER.xml": "d610281494dc8f8203970894a1a2d543b62a4fcdd9dd5515bbdf50a08ea91309",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_HOMEMATIC.xml": "c2faf7b92582c261a9fb5bccb66246e81c8d030a49b06bcf428bb888a266d311",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_LöFTUNG.xml": "88c6a6d21262530f559e627ccbf135d13933423d8dd64edef895a8f0a9a4c15f",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_PHOTOVOLTAIK.xml": "77852afa2c43098c6a6faf336bfa9bc72c2c7bcff4c1520c841d79b733c99bd5",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_RUTENBECK.xml": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SCHUCH.xml": "6f7b20d4f5d46f6e5795f90536d044fae858de2ac9845e4bc25f6699ab30fc7a",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SIRENA.xml": "d446a966d47916b890b053f4915001504a9bf4dbfde6c3cb7201f7d2dfa5407c",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPEICHERSYSTEME.xml": "aa930500c02d13e56ddcc10321e971b9c923cea7a486f551450b01e91f07b8dd",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_WéRMEPUMPEN.xml": "ac980f493d447e92528f3fe3fceaa5e828b1b597f669ee0cfd4609a59b5ef62e",
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+    "DirtyInputData/Download/bmecat_etim_5.0.xml": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass51.xml": "2de9fc1888d1b5e7b38bb68fb2b07dc46c3a532d5ea4a5532f2c7650afef6158",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass61.xml": "21517922b73219c7b1952717238c40031fcc109f632b88c8a35d0823d6615b82",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass51.xml": "83393b38f2f3dc694e9a7610c92e7aeac08b189ddc52a7848c1f3708f85c3586",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass61.xml": "78cedf3dc3efd8f85404c643d34aef8e1d95779b75a4852fdf33d8f2f6028356",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass81.xml": "5b2eb19d2d31c620e9c45b54a7ab460738de4e94392b96f07e325ccf0ad9c2ba",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass51.xml": "baccc6114530fcf133508f2cea64e7339cabb1525b7df9906e2199fa0ecec224",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass61.xml": "f7f3a77bbb5199d083900fa4c0b58c6334df6c5ad4e0bdae62d5186a04e6c293",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass71.xml": "d1245d21d58a148bf352f238244072c10272f20589f51c37ac597a2080512b84",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass81.xml": "44e414bfa23b3a07e32df332bcb7a119605637d7295515604b38c320dad48ce1",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass51.xml": "29b1fad2c9b661c4d2bc762a356c9f9f11b7eedeece993e632f535468563d1b8",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass61.xml": "223a27db0e8de7a9d00343159a1250da29548f0d690f28eda5bca073e1bfdf27",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass71.xml": "b2bcca2b2546a2a86214624876a7d96e14cbf4e378f244dcb6ab678a44feb3ef",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass81.xml": "ad64635d7662671e63cf5f5f0cbc5a4ce18022acb65034f6b9cfdb873359c934",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass51.csv": "a4b1d7399813ecfa69af93561d86cd8b9ea5abdd955800fcb596654d1bc0df81",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass61.csv": "ce9a19778e8d5b6a7014d8d6694e2d25d1731cc4486c20f40f8908ef7baf078c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass71.csv": "41370b71acb6a3c3af59a08a5af0ef392db9e0b617646d21fa1d13539aa8c96c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass81.csv": "d749ddfc075fd479d3399ecf1b1b92041e33b48ad59012b3c53db4a4f27194c8",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass51.csv": "8801a7f1ec1f76373981e7f9f8ea657324bb0cce89ff66621f5f068227a5c8d6",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass61.csv": "1b13a1c8117b017928e6c8632b5e5d6ff04d764ea2361d12889766835335b449",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass71.csv": "2b8e643a8282b0ee0fdf8927cf1f84b30f2f7c2b372914496b741183c09a5466",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass51.xlsx": "28583eb09d4c6eac9793ad5eacac5b309ec8422091c7e60f66443a0dcd744a4e",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass61.xlsx": "3b00c5615e7f3f346bcfe1f0a39f0345aab0688221c266262e136f4775a13c06",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass71.xlsx": "8875a100d74827548485b84b0d484823e547e63f468323fe72cae54315015861",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass81.xlsx": "c7cee96d1c4deaa07261f117308160138b5f16738652f7d2a1fbfb740019ad68",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass51.xlsx": "d87fc026a51de2c228f579b4debb3bea14643d4c26fbb10e90726e5dbc290101",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass61.xlsx": "c9d75c0d1e84e939fa0bdc7588cf77b595b27c39ac966e11a507ea7d978d179d",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass71.xlsx": "fa5c44120ed26a6fd91a5ae82405ed0110213618b09204352867bfaf0e2c24b3",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass81.xlsx": "38bed88e8bfd4de2d87abc489e32033c136f805ac940d704830537199e541458",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+    "DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Festo Product Catalog.pdf": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+    "Test-data/Schuil - webshopxml3.0 no class.xml": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591"
+  },
+  "changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "source_articles": 3129680,
+  "synthetic_target": 312968,
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-23T07:28:43.147354+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "catalog_refresh": {
+    "version": "ezbase-8a21fb5156338caa153a",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "b4883eb3bdf0751115edf24a2c26a8818c09cfc6346289a3f57a2b3373fb78f8",
+        "bytes": 1098277,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "47db4c95ed40694c8e434f98e320affa71db82f70c1dce338756e3efa3734a58",
+        "bytes": 1102562,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "e009d14305e338e8000cbd6ed5348c56ec2030f6eea317b5ad0bfb496b683da0",
+        "bytes": 1105065,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "5b545965503ef725a5e2ef57ae3161c3801072894096bb5270f8f825c954ac6e",
+        "bytes": 1126247,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4687,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-12-01T10:49:55.049028+00:00",
+    "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+    "snapshot": "ezbase-8a21fb5156338caa153a.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks.",
+    "comparison": {
+      "retained_experimental_version": "ezbase-2c326a7942e50dfe69df",
+      "added_paths": [
+        "20323/20669/20712/408326",
+        "20876/21377/21401/400525"
+      ],
+      "removed_paths": [
+        "20876/21377/21420/21421",
+        "20876/21377/400524",
+        "20876/21377/400524/400525"
+      ],
+      "changed_descriptions": [
+        "18438/18901/18902/18903"
+      ],
+      "protected_affected_families": [
+        "18438/18901/18902",
+        "20323/20669/20712",
+        "20876/21377/21401",
+        "20876/21377/400524"
+      ],
+      "affected_training_families": [
+        "20876/21377/21420"
+      ],
+      "affected_families": [
+        "18438/18901/18902",
+        "20323/20669/20712",
+        "20876/21377/21401",
+        "20876/21377/21420",
+        "20876/21377/400524"
+      ],
+      "refresh_manifest": ".artifacts/ezbaseclassification/catalog-checks/teacher-lancedb-wide-candidates-2h-20261201/ezbase-8a21fb5156338caa153a.source.json",
+      "refresh_manifest_sha256": "b22218aa58fa0dd029b9506c607932f974a1d12dbbef68427448c00de591ce9a",
+      "comparison_scope": "The existing catalog remains pinned for reproducible experiments. Any affected training or evaluation data requires review before migration."
+    }
+  },
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "stable_at_start": null,
+  "budget_seconds": 7200,
+  "review_interval_seconds": 900,
+  "authorized_budget_seconds": null,
+  "started_at": "2026-12-01T10:50:06.721648+00:00",
+  "deadline": "2026-12-01T12:50:06.721648+00:00",
+  "phase": "Session completed at a Teacher review checkpoint",
+  "status": "completed",
+  "environment": {
+    "machine": "arm64",
+    "cpu_threads": 8,
+    "ram_bytes": null,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "free_disk_bytes": 15286075392,
+    "acceleration": "Apple MPS tested in the previous task",
+    "network": "Four publisher downloads verified"
+  },
+  "runs": [
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations",
+      "hypothesis": "The Teacher can publish a verified independent LanceDB generation for each known catalog snapshot and reuse it on an unchanged refresh.",
+      "status": "completed",
+      "phase": "Verified separate reusable preview and publisher LanceDB indexes",
+      "device": "cpu",
+      "lancedb_catalogs": {
+        "preview": {
+          "catalog_version": "ezbase-574510655b86489b2bfb",
+          "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+          "index_format": 1,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25933,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771",
+          "reused": false
+        },
+        "publisher": {
+          "catalog_version": "ezbase-8a21fb5156338caa153a",
+          "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+          "index_format": 1,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25934,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-8a21fb5156338caa153a-29e20347e0aec86cee142c40",
+          "reused": false
+        }
+      },
+      "hill_metrics": {
+        "indexed preview leaves": 25933,
+        "indexed publisher leaves": 25934
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations.json",
+        "sha256": "87c6a68ddb33db25f213d1d64decb1620ace4ec34e22b0ad09602db38e57e870"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 6.207,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations",
+        "assessment": "Two complete catalog generations with 25,933 and 25,934 leaves passed all four locale search probes. Both were reused on an identical refresh. Indexed 51,867 catalog rows in 4.28 seconds including verification and repeat open. No paired product decisions were attempted at setup.",
+        "examples": [
+          "Dutch lubricant spray returned 6952/7460/7524/7532 in each catalog.",
+          "German wood screws, English angle grinders and French drill terms all returned real catalog paths."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations.json",
+          "sha256": "87c6a68ddb33db25f213d1d64decb1620ace4ec34e22b0ad09602db38e57e870"
+        },
+        "decision": "Compare recall of current, wide legacy, LanceDB BM25 and hybrid candidate pools on matched independent development families."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups",
+      "hypothesis": "A 200-path hybrid pool expands exact label availability over the current eight candidates and an equally wide existing lexical pool.",
+      "status": "completed",
+      "phase": "Measured candidate recall for 651 frozen paired cases",
+      "device": "cpu",
+      "hill_metrics": {
+        "paired cases": 651,
+        "pairs per minute": 234.13478019354915
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups.json",
+        "sha256": "70123060aab00597774298dccb8177b96dcbbf00a96b89c3dc9e441f9adf4080"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 171.308,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups",
+        "assessment": "Compared 651 matched cases across 651 groups with 147 verified supplier families and 266 labeled synthetic families, at 234 pairs/minute. On verified supplier labels, current eight contained 125/147, wide legacy 137/147, pure LanceDB 130/147, and hybrid 136/147. Hybrid eight contained 129/147. On synthetic labels, current eight contained 262/266 and every 200-wide arm contained 266/266. The next bottleneck is model selection inside the larger pool.",
+        "examples": [
+          "LanceDB fusion recovered DIN 7603A aluminium sealing washers and hammer handles in the first eight.",
+          "A specific electronic pressure sensor survived wide legacy retrieval and was displaced from the hybrid pool.",
+          "The unlabeled WD-40 anchor still puts unrelated products in the generic hybrid prefix while the published focused menu offers Smeerspray, Smeerolie and Lossingsmiddel."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-02-compare-wide-candidate-recall-on-independent-groups.json",
+          "sha256": "70123060aab00597774298dccb8177b96dcbbf00a96b89c3dc9e441f9adf4080"
+        },
+        "decision": "Test direct numeric scoring of all 200 candidates against the current letter-based preview, a numeric eight-choice control and a compact hybrid eight on one matched F16 panel."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-03-score-all-200-catalog-candidates-in-one-f16-prompt",
+      "hypothesis": "The tuned model can score the full 200-path hybrid pool in one prompt and preserve enough precision and appropriate abstention to improve exact agreement.",
+      "status": "failed",
+      "run_status": "failed",
+      "elapsed_seconds": 0.437,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-03-score-all-200-catalog-candidates-in-one-f16-prompt",
+        "assessment": "Verification stopped before Metal loaded. Zero examples were measured. The sole mismatch was a prior session template that pinned the CLI before commit 67236e7 introduced the currently published review menu. The current CLI hash matches the run-02 retrieval configuration.",
+        "examples": [
+          "The checkpoint, F16 file, tokenizer, runtime, schemas, and all other registered input hashes matched."
+        ],
+        "evidence": {
+          "path": "tasks/ezbaseclassification/experiments/runs/teacher-lancedb-wide-candidates-2h-20261201-03-score-all-200-catalog-candidates-in-one-f16-prompt.log",
+          "sha256": "e1e9e8e454aff9cc3913672a166f21938efd3b20db23fdc7a7223832d6e34f04"
+        },
+        "decision": "Repeat the planned direct 200-candidate run with its baseline receipt pinned to the current CLI revision."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-04-score-all-200-catalog-candidates-in-one-f16-prompt",
+      "hypothesis": "The tuned model can score the full 200-path hybrid pool in one prompt and preserve enough precision and appropriate abstention to improve exact agreement.",
+      "status": "completed",
+      "phase": "Scored 23 matched F16 articles",
+      "device": "f16-metal",
+      "hill_metrics": {
+        "paired cases": 23,
+        "pairs per minute": 1.666435922062582
+      },
+      "scores": {
+        "golden_synthetic_exploration": {
+          "baseline": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 6,
+            "wrong": 1,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 0,
+            "top_ten": 0,
+            "fully_screened": 0,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 2,
+            "eligible_groups": 9,
+            "group_weighted_correct": 6.0,
+            "median_seconds": 2.0072172917425632
+          },
+          "replayed_8": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 6,
+            "wrong": 1,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 7,
+            "top_ten": 9,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 1,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 2,
+            "eligible_groups": 9,
+            "group_weighted_correct": 6.0,
+            "median_seconds": 1.2019341671839356
+          },
+          "hybrid_8": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 6,
+            "wrong": 1,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 6,
+            "top_ten": 9,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 2,
+            "eligible_groups": 9,
+            "group_weighted_correct": 6.0,
+            "median_seconds": 1.7164999167434871
+          },
+          "same_pool_numeric_8": {
+            "pairs": 11,
+            "issued": 9,
+            "eligible": 9,
+            "correct": 7,
+            "wrong": 1,
+            "reviewed_controls": 1,
+            "controls": 2,
+            "top_one": 7,
+            "top_ten": 9,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 1,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 1,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 2,
+            "eligible_groups": 9,
+            "group_weighted_correct": 7.0,
+            "median_seconds": 1.8213892923668027
+          },
+          "all_numeric_200": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 4,
+            "wrong": 3,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 5,
+            "top_ten": 7,
+            "fully_screened": 10,
+            "forwards": 11,
+            "candidate_rows": 2177,
+            "exact_gains": 0,
+            "exact_losses": 2,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 4.0,
+            "median_seconds": 26.24699908401817
+          }
+        },
+        "verified_supplier_development": {
+          "baseline": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 3,
+            "wrong": 3,
+            "reviewed_controls": 1,
+            "controls": 2,
+            "top_one": 0,
+            "top_ten": 0,
+            "fully_screened": 0,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 3,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 2.8136252500116825
+          },
+          "replayed_8": {
+            "pairs": 11,
+            "issued": 7,
+            "eligible": 9,
+            "correct": 3,
+            "wrong": 3,
+            "reviewed_controls": 1,
+            "controls": 2,
+            "top_one": 3,
+            "top_ten": 4,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 3,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 1.9542697500437498
+          },
+          "hybrid_8": {
+            "pairs": 11,
+            "issued": 4,
+            "eligible": 9,
+            "correct": 2,
+            "wrong": 2,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 2,
+            "top_ten": 5,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 0,
+            "exact_losses": 1,
+            "eligible_original_ambiguous": 3,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 2.0,
+            "median_seconds": 2.1987084159627557
+          },
+          "same_pool_numeric_8": {
+            "pairs": 11,
+            "issued": 6,
+            "eligible": 9,
+            "correct": 3,
+            "wrong": 1,
+            "reviewed_controls": 0,
+            "controls": 2,
+            "top_one": 4,
+            "top_ten": 4,
+            "fully_screened": 0,
+            "forwards": 11,
+            "candidate_rows": 88,
+            "exact_gains": 1,
+            "exact_losses": 1,
+            "eligible_original_ambiguous": 3,
+            "review_exact_top_one": 1,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 2.2414087909273803
+          },
+          "all_numeric_200": {
+            "pairs": 11,
+            "issued": 1,
+            "eligible": 9,
+            "correct": 1,
+            "wrong": 0,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 3,
+            "top_ten": 4,
+            "fully_screened": 11,
+            "forwards": 11,
+            "candidate_rows": 2200,
+            "exact_gains": 0,
+            "exact_losses": 2,
+            "eligible_original_ambiguous": 3,
+            "review_exact_top_one": 1,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 9,
+            "group_weighted_correct": 1.0,
+            "median_seconds": 27.188724750187248
+          }
+        },
+        "wd40_unlabeled_anchor": {
+          "baseline": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 6.088475625030696
+          },
+          "replayed_8": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": true,
+            "candidate_rows": 8,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 1.472039374988526
+          },
+          "hybrid_8": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": true,
+            "candidate_rows": 8,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 3.570710875093937
+          },
+          "same_pool_numeric_8": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": true,
+            "candidate_rows": 8,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 2.5539818750694394
+          },
+          "all_numeric_200": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": true,
+            "forwards": true,
+            "candidate_rows": 200,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 25.31339683290571
+          }
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-04-score-all-200-catalog-candidates-in-one-f16-prompt.json",
+        "sha256": "539897d01d4e39e36caaeaf1b401458a7cb2bed584f7c5c4f7bb31cbfd1f5dcb"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 836.342,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-04-score-all-200-catalog-candidates-in-one-f16-prompt",
+        "assessment": "Twenty-three matched groups completed at 1.67 pairs/minute, including 18 verified labels in 18 product families, four independent review controls, and the unlabeled WD-40 anchor. The direct full prompt scored 200 candidates on 22 products and 199 or fewer on one. It reduced exact decisions from 9/18 to 5/18, including 3/9 to 1/9 on supplier cases. Numeric eight recovered 10/18 but reviewed only 1/4 controls. Compact hybrid eight reached 8/18 and reviewed 4/4 controls. The long contexts cost about 26–27 seconds for the numeric forward alone.",
+        "examples": [
+          "A stretcher and a metal seal buckle still ranked first among numeric choices, but their margins fell below the current decision threshold.",
+          "A toilet-roll dispenser changed to toilet accessories.",
+          "WD-40 offered lamp oil and chain oil as its numeric leaders. The current review menu retained Smeerspray, Smeerolie and Lossingsmiddel."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-04-score-all-200-catalog-candidates-in-one-f16-prompt.json",
+          "sha256": "539897d01d4e39e36caaeaf1b401458a7cb2bed584f7c5c4f7bb31cbfd1f5dcb"
+        },
+        "decision": "Compare anchored seven-challenger batches over the same up-to-200 paths against the fingerprint-matched baseline. Also rerank the cached numeric top eight with trained letter options to distinguish weak numeric decision margins from weak candidate ordering."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-05-score-200-paths-in-anchored-letter-batches",
+      "hypothesis": "Using the trained letter choices in anchored batches across the full 200-path pool gives more useful exact decisions and review options than one numeric prompt.",
+      "status": "budget_exhausted",
+      "phase": "Scored 14 matched F16 articles",
+      "device": "f16-metal",
+      "hill_metrics": {
+        "paired cases": 14,
+        "pairs per minute": 0.9496794778884219
+      },
+      "scores": {
+        "golden_synthetic_exploration": {
+          "baseline": {
+            "pairs": 6,
+            "issued": 4,
+            "eligible": 5,
+            "correct": 3,
+            "wrong": 1,
+            "reviewed_controls": 1,
+            "controls": 1,
+            "top_one": 0,
+            "top_ten": 0,
+            "fully_screened": 0,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 1,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 0,
+            "review_exact_offered": 1,
+            "eligible_groups": 5,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 1.858875917037949
+          },
+          "numeric_top_8_letters": {
+            "pairs": 6,
+            "issued": 5,
+            "eligible": 5,
+            "correct": 2,
+            "wrong": 3,
+            "reviewed_controls": 1,
+            "controls": 1,
+            "top_one": 2,
+            "top_ten": 2,
+            "fully_screened": 0,
+            "forwards": 6,
+            "candidate_rows": 48,
+            "exact_gains": 0,
+            "exact_losses": 1,
+            "eligible_original_ambiguous": 1,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 0,
+            "review_exact_offered": 0,
+            "eligible_groups": 5,
+            "group_weighted_correct": 2.0,
+            "median_seconds": 1.3263738956302404
+          },
+          "anchored_200": {
+            "pairs": 6,
+            "issued": 4,
+            "eligible": 5,
+            "correct": 3,
+            "wrong": 1,
+            "reviewed_controls": 1,
+            "controls": 1,
+            "top_one": 4,
+            "top_ten": 4,
+            "fully_screened": 6,
+            "forwards": 180,
+            "candidate_rows": 1200,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 1,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 0,
+            "review_exact_offered": 0,
+            "eligible_groups": 5,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 51.46462345961481
+          }
+        },
+        "verified_supplier_development": {
+          "baseline": {
+            "pairs": 7,
+            "issued": 4,
+            "eligible": 5,
+            "correct": 2,
+            "wrong": 1,
+            "reviewed_controls": 1,
+            "controls": 2,
+            "top_one": 0,
+            "top_ten": 0,
+            "fully_screened": 0,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 5,
+            "group_weighted_correct": 2.0,
+            "median_seconds": 2.8136252500116825
+          },
+          "numeric_top_8_letters": {
+            "pairs": 7,
+            "issued": 3,
+            "eligible": 5,
+            "correct": 2,
+            "wrong": 1,
+            "reviewed_controls": 2,
+            "controls": 2,
+            "top_one": 2,
+            "top_ten": 3,
+            "fully_screened": 0,
+            "forwards": 7,
+            "candidate_rows": 56,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 0,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 5,
+            "group_weighted_correct": 2.0,
+            "median_seconds": 2.1633836668916047
+          },
+          "anchored_200": {
+            "pairs": 7,
+            "issued": 5,
+            "eligible": 5,
+            "correct": 3,
+            "wrong": 1,
+            "reviewed_controls": 1,
+            "controls": 2,
+            "top_one": 3,
+            "top_ten": 3,
+            "fully_screened": 7,
+            "forwards": 210,
+            "candidate_rows": 1400,
+            "exact_gains": 1,
+            "exact_losses": 0,
+            "eligible_original_ambiguous": 2,
+            "review_exact_top_one": 1,
+            "review_exact_top_three": 1,
+            "review_exact_offered": 1,
+            "eligible_groups": 5,
+            "group_weighted_correct": 3.0,
+            "median_seconds": 65.21846325322986
+          }
+        },
+        "wd40_unlabeled_anchor": {
+          "baseline": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": 0,
+            "candidate_rows": 0,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 6.088475625030696
+          },
+          "numeric_top_8_letters": {
+            "pairs": 1,
+            "issued": false,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": true,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": false,
+            "forwards": true,
+            "candidate_rows": 8,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 1.1581331668421626
+          },
+          "anchored_200": {
+            "pairs": 1,
+            "issued": true,
+            "eligible": false,
+            "correct": false,
+            "wrong": false,
+            "reviewed_controls": false,
+            "controls": true,
+            "top_one": false,
+            "top_ten": false,
+            "fully_screened": true,
+            "forwards": 30,
+            "candidate_rows": 200,
+            "exact_gains": false,
+            "exact_losses": false,
+            "median_seconds": 77.89412929071113
+          }
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-05-score-200-paths-in-anchored-letter-batches.json",
+        "sha256": "a89683e71ba10cd56a9eb16483933cd5e82b559c0231a9ac15727ed108372b66"
+      },
+      "run_status": "budget_exhausted",
+      "elapsed_seconds": 890.081,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-05-score-200-paths-in-anchored-letter-batches",
+        "assessment": "The parent runner reached its limit after the child persisted and fingerprinted all 14 complete pairs and the dashboard receipt. Fourteen separate groups included ten labeled families, three review controls, and the unlabeled anchor. Every bracket scored exactly 200 paths with 30 model forwards and reused the validated baseline. At 0.95 pairs/minute, the original exact count was 5/10, numeric one-prompt 2/10, numeric leaders rescored with letters 4/10, and anchored letters 6/10. Each of the original and anchor methods gave two wrong eligible decisions and reviewed two of three controls. Anchored suggestions lost one of the baseline two exact options on three originally ambiguous labeled inputs.",
+        "examples": [
+          "The wide letter sweep recovered the previously reviewed electric vehicle charger.",
+          "Neither wide label protocol resolved the verified DIN 7603A aluminium sealing washer.",
+          "WD-40 was issued as guide lubricant by the wide staged prototype, while the actual preview retained ambiguous_product and its original focused list."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-05-score-200-paths-in-anchored-letter-batches.json",
+          "sha256": "a89683e71ba10cd56a9eb16483933cd5e82b559c0231a9ac15727ed108372b66"
+        },
+        "decision": "Keep all early 200-path results experimental. Improve retrieval at equal widths using compound character search, cross-language captions, unit filtering, and a reserved incumbent prefix before choosing a broader confirmation policy."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval",
+      "hypothesis": "Compound character search, cross-language captions, unit filtering and a preserved incumbent prefix add useful candidates at equal width.",
+      "status": "completed",
+      "phase": "Measured compound candidate search across 651 matched products",
+      "device": "cpu",
+      "hill_metrics": {
+        "paired cases": 651,
+        "pairs per minute": 673.585441480525
+      },
+      "lancedb_catalogs": {
+        "preview": {
+          "catalog_version": "ezbase-574510655b86489b2bfb",
+          "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+          "index_format": 2,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25933,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd",
+          "reused": false
+        },
+        "publisher": {
+          "catalog_version": "ezbase-8a21fb5156338caa153a",
+          "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+          "index_format": 2,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25934,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-8a21fb5156338caa153a-6cd8af88e36613fb6c207650",
+          "reused": false
+        }
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.json",
+        "sha256": "26687221c98c734c7a7a9203e1194f80741f2462920688b80315416fe21eca28"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 60.899,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval",
+        "assessment": "The Teacher built distinct version-2 preview and publisher indexes and retrieved 651 paired groups at 674 pairs per minute with reused reference candidates. Reserved compound retrieval found 138/147 native labels, versus 125/147 at eight, 137/147 for legacy at 200, and 136/147 for the first hybrid. All three wide strategies found 266/266 synthetic labels. Compound retrieval alone made the verified label first on 227 versus 177 synthetic cases. The native equal-width increment is a single case.",
+        "examples": [
+          "Cross-language search recovered a French sheet carrier whose source included the Dutch term Platendrager.",
+          "The protected prefix retained the Dutch pressure sensor lost by the previous hybrid."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.json",
+          "sha256": "26687221c98c734c7a7a9203e1194f80741f2462920688b80315416fe21eca28"
+        },
+        "decision": "Follow the user’s clarified requirement of 200 numeric options in one model pass. Freeze independently sourced training and matched confirmation groups for full-precision adapter tuning and evaluation. Use the reserved compound pool for both arms."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation",
+      "hypothesis": "Independent source-shaped labels and true review controls can teach direct numeric 200-choice scoring without exposing the evaluation groups.",
+      "status": "completed",
+      "phase": "Froze 532 separated training and confirmation examples",
+      "device": "cpu",
+      "hill_metrics": {
+        "prepared cases": 532,
+        "cases per minute": 215.75368970706756
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json",
+        "sha256": "35c9dec6f2b59b374d53af50dee6582f0e1c0cd2cde12246e9660778da0d16bd"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 151.88,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation",
+        "assessment": "Froze 192 training groups, 120 native confirmation groups and 220 synthetic confirmation groups at 216 cases/minute and excluded 3,191 protected or evaluation family/group identities. All training prompts can draw 200 valid options. Confirmation preserves 44 verified native labeled families and 183 protected synthetic labeled families alongside review controls. The 200-path pool retrieved 41/44 and 183/183 exactly. The scoped training pool contains five language tags, with German absent from this first curriculum.",
+        "examples": [
+          "Training includes supplied product variants and explicitly unselected option controls from verified teaching data.",
+          "Both paired evaluation arms will receive the same frozen candidate lists and actual product evidence."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json",
+          "sha256": "35c9dec6f2b59b374d53af50dee6582f0e1c0cd2cde12246e9660778da0d16bd"
+        },
+        "decision": "Initialize a new full-precision LoRA fit from Context 912. Train one integer from 0 to 200 per example, include full-width examples in every six-update cycle, and keep the preview checkpoint available for a matched baseline."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices",
+      "hypothesis": "Supervised numeric targets and explicit review examples teach direct selection from a single 200-path context.",
+      "status": "completed",
+      "phase": "Saved numeric model training evidence",
+      "device": "mps",
+      "hill_metrics": {
+        "training examples": 24,
+        "trained with 200 choices": 8,
+        "latest loss": 7.095605850219727
+      },
+      "checkpoints": {
+        "1": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0001",
+          "steps": 1,
+          "examples": 1,
+          "files": {
+            "adapter_model.safetensors": "bfb0380300251ca817e25c3163f835c7ed284c7a6ad84beaee3c2a8cc07d424a",
+            "training.json": "ade0a5bbc4a93650b6d635af990d1b3746ed01c360310ab62926028e0a20d457",
+            "optimizer.pt": "d695a56967f5e43a7c78100b27b8c0b86f66811da06b21e1e96cc9a695eded57",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "3": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0003",
+          "steps": 3,
+          "examples": 3,
+          "files": {
+            "adapter_model.safetensors": "9050e54ad560ec681cd6d02142785ce6857c66925dce0b74141321f90d9059ee",
+            "training.json": "efb9405d155557b992b9dc6be6ad62d7397130040a5f7472c059f0b90afc7b57",
+            "optimizer.pt": "00beba3c302d1dc5c3be617395e3815fc62d7dc1b4c939da05c55cd6335e7e2a",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "6": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0006",
+          "steps": 6,
+          "examples": 6,
+          "files": {
+            "adapter_model.safetensors": "2ad7b9217d96829c653d7f48b4d98f7d7ffa292a5457d53a49a5ad2ae2f697dd",
+            "training.json": "f6f7f357b1914cf863da43a7147511fead9d3f91ae7e0e5e8f07cad0ceb2eb8c",
+            "optimizer.pt": "d72adefa447546ad51980852c1cb196c59a6217f4913fcb19766b65134ab0f79",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "12": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0012",
+          "steps": 12,
+          "examples": 12,
+          "files": {
+            "adapter_model.safetensors": "88e6d2a3a5db1730f7b03ad643af4c352deafeeff9fd1d7680ccf54cd9212e89",
+            "training.json": "88e98fbf5c921dc6cbe8723a01d6e295ddb7d6a7d0d915606acc41845afeca19",
+            "optimizer.pt": "1f65769dfb5ec447e3ef6f3d6a97522e84fa75066b948a87ee778b06e4f12af0",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "18": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0018",
+          "steps": 18,
+          "examples": 18,
+          "files": {
+            "adapter_model.safetensors": "b8c30787ba2ef952fecb929cd7630eb7dce45765be26b608e1cd940da49b613c",
+            "training.json": "ddef676b7dd2bc913b24c007adfe6f07259f20672eb2dafb50638477575d12fc",
+            "optimizer.pt": "606cddfff6ee303e5058d631449ab6b8f05faba86199493a0b661da7b7327021",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "24": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0024",
+          "steps": 24,
+          "examples": 24,
+          "files": {
+            "adapter_model.safetensors": "782a7a1aa6a9317cc30f5e5398f66a54ea59b93de152fd419e296a75ce30c2af",
+            "training.json": "d6e8f2d236b38f566a5083e5b707ca497464479b2ab6748aa7ae617de6babe56",
+            "optimizer.pt": "81ea412441d0289a641f2e8e00a518cbce81522f7469e487b2f7f8aed1b1d8af",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        }
+      },
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0025",
+        "steps": 25,
+        "examples": 25,
+        "files": {
+          "adapter_model.safetensors": "958fc66ecae8f76014cf85e48799848e092a4c5982ddc0bc78a5a2e63087977f",
+          "training.json": "c6d37e0318a0227cc342d2517bbdbe9e5342b029ecfd16163bb60be4652add8b",
+          "optimizer.pt": "7b4506fe17ff15523207626c9c9d8880852af3242af505090cd9d9256562864b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "training": {
+        "examples": 25,
+        "wide_examples": 8,
+        "updates": 25,
+        "total_updates": 25,
+        "review_targets": 6,
+        "languages": {
+          "fr": 4,
+          "und": 7,
+          "nl-NL": 5,
+          "nl": 6,
+          "en": 3
+        },
+        "formats": {
+          "webshop-zip-xml": 7,
+          "supplier-tsv": 5,
+          "supplier-zip-tsv": 5,
+          "webshop-xml": 3,
+          "legacy-xml": 3,
+          "supplier-xlsx": 2
+        },
+        "widths": {
+          "24": 5,
+          "64": 4,
+          "200": 8,
+          "40": 4,
+          "120": 4
+        },
+        "maximum_tokens": 4831,
+        "mean_first_loss": 6.294827239587903,
+        "mean_last_loss": 3.8514039512474483,
+        "seconds": 811.716267041862,
+        "examples_per_minute": 1.8479363552321684
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices.json",
+        "sha256": "6b5314314dbce72f873d00a48659eea22ade96eac178b1aef6b5496eb947bb9b"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 820.478,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices",
+        "assessment": "The FP16 reference and its trainable LoRA weights completed 25 optimizer updates on individual groups at 1.85 examples per minute. Eight examples passed exactly 200 paths and six trials used the numeric review target. Training covered five language tags and six layouts. The prompt maximum was 4,831 tokens. The mean loss fell from 6.29 for the first eight updates to 3.85 for the final eight. Mixed widths and review targets prevent treating this as a quality claim. Full-context backpropagation was the bottleneck.",
+        "examples": [
+          "A 200-choice review example was fitted with loss 0.01 while several exact-path targets remained substantially harder.",
+          "The latest local adapter and its optimizer were re-opened and fingerprinted after 25 updates."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices.json",
+          "sha256": "6b5314314dbce72f873d00a48659eea22ade96eac178b1aef6b5496eb947bb9b"
+        },
+        "decision": "Compare the unmodified checkpoint and the new 25-update adapter on exactly the same 200-option numeric prompts. Measure exact assignment, review controls, model ranking and unrestricted numeric output."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development",
+      "hypothesis": "Numeric fine-tuning improves exact catalog selection in one 200-path prompt while 0 remains usable for review.",
+      "status": "completed",
+      "phase": "Saved matched numeric comparison evidence",
+      "device": "mps",
+      "hill_metrics": {
+        "paired cases": 20
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.jsonl.gz",
+        "records": 22,
+        "sha256": "a39a4338531af98fadf352903c56cf07f28164d2b16d185bbef4f4d87812f854",
+        "payload_sha256": "c91bea41994c998da36fb712ae415a1b2357c43d5762d0eb864f67f243c25ae6"
+      },
+      "scores": {
+        "wd40_unlabeled_anchor": {
+          "original": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 19.81204183306545,
+            "groups": 0,
+            "group_weighted_correct": 0
+          },
+          "fitted": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 20.74657062534243,
+            "groups": 0,
+            "group_weighted_correct": 0
+          }
+        },
+        "verified_supplier_development": {
+          "original": {
+            "eligible": 9,
+            "correct": 4,
+            "wrong": 1,
+            "issued": 7,
+            "controls": 2,
+            "reviewed": 0,
+            "eligible_candidate": 9,
+            "top_one": 5,
+            "top_three": 5,
+            "top_ten": 6,
+            "offered": 5,
+            "free_numeric_format": 8,
+            "free_numeric_exact": 5,
+            "full_200": 11,
+            "median_seconds": 18.324565374758095,
+            "groups": 9,
+            "group_weighted_correct": 4.0
+          },
+          "fitted": {
+            "eligible": 9,
+            "correct": 3,
+            "wrong": 0,
+            "issued": 4,
+            "controls": 2,
+            "reviewed": 1,
+            "eligible_candidate": 9,
+            "top_one": 5,
+            "top_three": 5,
+            "top_ten": 6,
+            "offered": 5,
+            "free_numeric_format": 10,
+            "free_numeric_exact": 4,
+            "full_200": 11,
+            "median_seconds": 18.368867250159383,
+            "groups": 9,
+            "group_weighted_correct": 3.0
+          }
+        },
+        "golden_synthetic_exploration": {
+          "original": {
+            "eligible": 8,
+            "correct": 3,
+            "wrong": 3,
+            "issued": 7,
+            "controls": 2,
+            "reviewed": 1,
+            "eligible_candidate": 8,
+            "top_one": 4,
+            "top_three": 6,
+            "top_ten": 7,
+            "offered": 3,
+            "free_numeric_format": 8,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 17.246068604290485,
+            "groups": 8,
+            "group_weighted_correct": 3.0
+          },
+          "fitted": {
+            "eligible": 8,
+            "correct": 3,
+            "wrong": 3,
+            "issued": 7,
+            "controls": 2,
+            "reviewed": 1,
+            "eligible_candidate": 8,
+            "top_one": 4,
+            "top_three": 5,
+            "top_ten": 6,
+            "offered": 3,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 16.799976396141574,
+            "groups": 8,
+            "group_weighted_correct": 3.0
+          }
+        }
+      },
+      "pairs": 22,
+      "target": 81,
+      "seconds": 797.7553687919863,
+      "pairs_per_minute": 1.6546425779607488,
+      "maximum_prompt_tokens": 4729,
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.json",
+        "sha256": "529d27cccb54e970be819edbbd4df8a125e36bc814297b282b6d23a906cb3957"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 802.369,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development",
+        "assessment": "Twenty-two paired groups finished at 1.65 pairs per minute with 17 labeled families, four review controls and the WD-40 diagnostic. Number-only tokens were freely emitted on 20/22 after fitting versus 17/22 before. Exact at the frozen 0.75 margin was 6/17 after versus 7/17 before, with wrong eligible decisions reduced from four to three and appropriate reviews increased from one to two. The unrestricted top numeric path was correct on 9/17 for each version. The first loss improved format more than catalog selection. Each 200-path forward took roughly 17–20 seconds.",
+        "examples": [
+          "An exact pendant luminaire moved below the decision margin, and an incorrect sealing washer proposal also moved below it.",
+          "Both numeric models selected 0 for 31709/NBA, while their raw highest options remained broad."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-09-compare-trained-and-original-numeric-model-on-development.json",
+          "sha256": "529d27cccb54e970be819edbbd4df8a125e36bc814297b282b6d23a906cb3957"
+        },
+        "decision": "Continue the same checkpoint and frozen curriculum on additional independent families. Emphasize cross-entropy over the eligible numeric options while retaining unrestricted vocabulary supervision for valid numeric generation. Keep the 0.75 decision margin for the untouched confirmation."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination",
+      "hypothesis": "An option-weighted objective can improve relative selection among all supplied numeric catalog paths.",
+      "status": "completed",
+      "phase": "Saved numeric model training evidence",
+      "device": "mps",
+      "hill_metrics": {
+        "training examples": 25,
+        "total numeric optimizer updates": 50,
+        "trained with 200 choices": 8,
+        "latest loss": 0.0011204697657376528
+      },
+      "checkpoints": {
+        "26": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0026",
+          "steps": 26,
+          "examples": 26,
+          "files": {
+            "adapter_model.safetensors": "49a8e06d18ed1a8e2e7d970181a7416460a48a11ed9851893d035c34980de8a3",
+            "training.json": "cc05ef8cb60994211d0d430101ad5c63b12e98852b0b30c8e9b630c7726cbda4",
+            "optimizer.pt": "7c5979191de653e16f1af9113f782002ca33f6d6c88c59c8b33b769481c2d7ad",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "28": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0028",
+          "steps": 28,
+          "examples": 28,
+          "files": {
+            "adapter_model.safetensors": "fb305a8bc681a61afaaee16b5e5c8bfd7ce9536f853c977ae063f8fbfc495a57",
+            "training.json": "7c514a6c4a891bec072677410c48ec8cad5a7a1de202c4c5a59f59e25f416e61",
+            "optimizer.pt": "84eee125bda4381d47b397f8d07b195849b43e4ddb63b9be41373b068f591903",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "31": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0031",
+          "steps": 31,
+          "examples": 31,
+          "files": {
+            "adapter_model.safetensors": "27b6226c3eba0608ea1f323a98aead3b150d911501561efef722a57ea7027ea6",
+            "training.json": "200d07b04a3571ec1cada64f7a7ff7d229c570bf240bcc16b6b64427a43943c9",
+            "optimizer.pt": "95cb1d2e1550e5161ab459a58376c576ab5348f53bcf15a93ba40e2243e95d18",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "37": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0037",
+          "steps": 37,
+          "examples": 37,
+          "files": {
+            "adapter_model.safetensors": "506d1d92f26216cc918ec204fa65e3fd7e9a58f566e4a1078f49da1e1d41d26c",
+            "training.json": "1702ab3e472171c41c4b6f5acf5aa72ef23d1d6607946a3c65f9063ea84bc629",
+            "optimizer.pt": "0003b16197ec153c8d903a698f44a65ff6347ac70a652b0c5a7c26dc1e454311",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "43": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0043",
+          "steps": 43,
+          "examples": 43,
+          "files": {
+            "adapter_model.safetensors": "f7c137b639c3d28c6491a99b0ede2ba3bb04fcd619fd34ba63ebd9a7d10d8004",
+            "training.json": "70655aeb99b5f2cca94c00b4479a143ec33a484ffde097ae94c8f4f073936122",
+            "optimizer.pt": "77948b34332e054c2c02974da28b922ebbc6cedb1110eda1cfef3ef98f4ec885",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        },
+        "49": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0049",
+          "steps": 49,
+          "examples": 49,
+          "files": {
+            "adapter_model.safetensors": "b7eb62b9b35c90c685c24f6ac48ee7f7a2e143f423b42a21bfa1a5ae73f16608",
+            "training.json": "6eaed599fbcad92d13feb6f97520640696720f2a6de1933f4a32eddfcce4613e",
+            "optimizer.pt": "32646071f00e44f98628b892d7f84d39b0349fab5573c4d378526ef0ba5ee275",
+            "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+            "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+          }
+        }
+      },
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050",
+        "steps": 50,
+        "examples": 50,
+        "files": {
+          "adapter_model.safetensors": "85a75bd8465774d6b7f6ebcda2e333c62af8117f9d4614cbb33e1f600e275b55",
+          "training.json": "9eb361038df0dff0d895e52ea95f26c507aac6bfd8f6ee5bdb4c294a5e21d5a0",
+          "optimizer.pt": "e24254565d981472d3e4c54d35569bab51b524ff253a18641ccccdf60b71adf6",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "training": {
+        "examples": 25,
+        "wide_examples": 8,
+        "updates": 25,
+        "total_updates": 50,
+        "review_targets": 6,
+        "languages": {
+          "nl": 10,
+          "fr": 3,
+          "und": 6,
+          "en": 3,
+          "nl-NL": 3
+        },
+        "formats": {
+          "supplier-zip-tsv": 4,
+          "webshop-zip-xml": 6,
+          "supplier-xlsx": 4,
+          "webshop-xml": 3,
+          "legacy-xml": 3,
+          "supplier-tsv": 5
+        },
+        "widths": {
+          "64": 5,
+          "200": 8,
+          "40": 4,
+          "120": 4,
+          "24": 4
+        },
+        "maximum_tokens": 5059,
+        "mean_first_loss": 4.137818714021705,
+        "mean_last_loss": 2.7698276024452753,
+        "seconds": 802.6033016247675,
+        "examples_per_minute": 1.8689183024333968
+      },
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination.json",
+        "sha256": "e46739e67884a8b26ea1092e9f64c5383116d47153bc5eb3739383fb4fa5ccc0"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 807.933,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination",
+        "assessment": "The weighted continuation restored the optimizer and fitted 25 further independent product groups at 1.87 examples per minute. The verified checkpoint contains 50 cumulative updates, 16 full-width examples and 12 numeric review targets. Contexts reached 5,059 tokens. The weighted training loss in this block went from a 4.14 to a 2.77 eight-update mean. Full-context backpropagation still determined breadth.",
+        "examples": [
+          "Several classes and review examples converged rapidly, while the largest long-context variant decisions were still difficult.",
+          "No confirmation products were used to select the second-stage loss."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination.json",
+          "sha256": "e46739e67884a8b26ea1092e9f64c5383116d47153bc5eb3739383fb4fa5ccc0"
+        },
+        "decision": "Lock the 50-update checkpoint and decision margin. Compare it with the original on unchanged, independent 200-path prompts, with separate WD-40 diagnostics for the raw and evidence-enriched lists."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups",
+      "hypothesis": "Compare exact classification and review behavior before and after the locked numeric fit on independently frozen source groups.",
+      "status": "completed",
+      "phase": "Saved matched numeric comparison evidence",
+      "device": "mps",
+      "hill_metrics": {
+        "paired cases": 20
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+        "records": 21,
+        "sha256": "e867a73defb7bd69c7c187e1e15283bb84e5a847fefc42ba6d8791103a7c8330",
+        "payload_sha256": "f1a3b84688a2fedb88c4072cc9f2749ebfbdcae1aebb293b2eeda18b4bc98309"
+      },
+      "scores": {
+        "wd40_unlabeled_anchor": {
+          "original": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 20.51262424979359,
+            "groups": 0,
+            "group_weighted_correct": 0
+          },
+          "fitted": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 21.257317708339542,
+            "groups": 0,
+            "group_weighted_correct": 0
+          }
+        },
+        "wd40_grounded_unlabeled_anchor": {
+          "original": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 20.199685500003397,
+            "groups": 0,
+            "group_weighted_correct": 0
+          },
+          "fitted": {
+            "eligible": 0,
+            "correct": 0,
+            "wrong": 0,
+            "issued": 0,
+            "controls": 1,
+            "reviewed": 1,
+            "eligible_candidate": 0,
+            "top_one": 0,
+            "top_three": 0,
+            "top_ten": 0,
+            "offered": 0,
+            "free_numeric_format": 1,
+            "free_numeric_exact": 0,
+            "full_200": 1,
+            "median_seconds": 20.923795249778777,
+            "groups": 0,
+            "group_weighted_correct": 0
+          }
+        },
+        "verified_supplier_confirmation": {
+          "original": {
+            "eligible": 8,
+            "correct": 4,
+            "wrong": 0,
+            "issued": 4,
+            "controls": 2,
+            "reviewed": 2,
+            "eligible_candidate": 7,
+            "top_one": 6,
+            "top_three": 6,
+            "top_ten": 7,
+            "offered": 4,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 19.25435064639896,
+            "groups": 8,
+            "group_weighted_correct": 4.0
+          },
+          "fitted": {
+            "eligible": 8,
+            "correct": 2,
+            "wrong": 0,
+            "issued": 2,
+            "controls": 2,
+            "reviewed": 2,
+            "eligible_candidate": 7,
+            "top_one": 5,
+            "top_three": 6,
+            "top_ten": 7,
+            "offered": 3,
+            "free_numeric_format": 10,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 18.89223856269382,
+            "groups": 8,
+            "group_weighted_correct": 2.0
+          }
+        },
+        "golden_synthetic_confirmation": {
+          "original": {
+            "eligible": 7,
+            "correct": 4,
+            "wrong": 2,
+            "issued": 6,
+            "controls": 2,
+            "reviewed": 2,
+            "eligible_candidate": 7,
+            "top_one": 5,
+            "top_three": 7,
+            "top_ten": 7,
+            "offered": 5,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 5,
+            "full_200": 9,
+            "median_seconds": 17.51355391740799,
+            "groups": 7,
+            "group_weighted_correct": 4.0
+          },
+          "fitted": {
+            "eligible": 7,
+            "correct": 3,
+            "wrong": 2,
+            "issued": 5,
+            "controls": 2,
+            "reviewed": 2,
+            "eligible_candidate": 7,
+            "top_one": 5,
+            "top_three": 7,
+            "top_ten": 7,
+            "offered": 3,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 3,
+            "full_200": 9,
+            "median_seconds": 17.14269920764491,
+            "groups": 7,
+            "group_weighted_correct": 3.0
+          }
+        }
+      },
+      "pairs": 21,
+      "target": 166,
+      "seconds": 808.9586624172516,
+      "pairs_per_minute": 1.5575579551061243,
+      "maximum_prompt_tokens": 4828,
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.json",
+        "sha256": "c52df9a059239cbb0ddc910aa5050b411076f33cc8cf38a18e68496e4b5047a5"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 814.62,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups",
+        "assessment": "The first independent batch completed 19 benchmark groups and two WD-40 diagnostic views at 1.56 pairs per minute. Across 15 independently labeled families the locked adapter made five exact decisions versus eight from the numeric original. Both correctly reviewed all four review controls and had the true class in their top ten for 14/15. The fitted adapter freely emitted a valid numeric token for 19/19 formal cases, compared with 18/19. Roughly half a minute per pair limited measurement breadth.",
+        "examples": [
+          "The fitted model still ranked the table fan, PVD door knocker and HSS circular saw blade first but assigned them insufficient margin.",
+          "Both WD-40 views remained under review. The evidence-enriched candidate pool ranked release agent first, while the unseeded broad pool ranked motor oil first."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.json",
+          "sha256": "c52df9a059239cbb0ddc910aa5050b411076f33cc8cf38a18e68496e4b5047a5"
+        },
+        "decision": "Expand the locked comparison to new independent groups with the same model, candidate pool policy and cutoff. Take no tuning evidence from confirmation."
+      }
+    },
+    {
+      "id": "teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups",
+      "hypothesis": "Compare exact classification and review behavior before and after the locked numeric fit on independently frozen source groups.",
+      "status": "completed",
+      "phase": "Saved matched numeric comparison evidence",
+      "device": "mps",
+      "hill_metrics": {
+        "paired cases": 20
+      },
+      "trace": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+        "records": 20,
+        "sha256": "8447dc71b606f85a73ffe8a2a2f60a50f0cce7aaccc51f5459ea3318b07bc073",
+        "payload_sha256": "dd7f199afbe1c759b75d8cb5cb127a64a6825bb98250c4ac31bd25a0aab757a7"
+      },
+      "scores": {
+        "golden_synthetic_confirmation": {
+          "original": {
+            "eligible": 8,
+            "correct": 3,
+            "wrong": 3,
+            "issued": 7,
+            "controls": 2,
+            "reviewed": 1,
+            "eligible_candidate": 8,
+            "top_one": 4,
+            "top_three": 6,
+            "top_ten": 8,
+            "offered": 3,
+            "free_numeric_format": 7,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 17.5852004585322,
+            "groups": 8,
+            "group_weighted_correct": 3.0
+          },
+          "fitted": {
+            "eligible": 8,
+            "correct": 2,
+            "wrong": 1,
+            "issued": 3,
+            "controls": 2,
+            "reviewed": 2,
+            "eligible_candidate": 8,
+            "top_one": 4,
+            "top_three": 6,
+            "top_ten": 6,
+            "offered": 2,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 2,
+            "full_200": 10,
+            "median_seconds": 17.863239562371746,
+            "groups": 8,
+            "group_weighted_correct": 2.0
+          }
+        },
+        "verified_supplier_confirmation": {
+          "original": {
+            "eligible": 7,
+            "correct": 3,
+            "wrong": 1,
+            "issued": 6,
+            "controls": 3,
+            "reviewed": 1,
+            "eligible_candidate": 6,
+            "top_one": 4,
+            "top_three": 5,
+            "top_ten": 5,
+            "offered": 3,
+            "free_numeric_format": 7,
+            "free_numeric_exact": 2,
+            "full_200": 10,
+            "median_seconds": 18.79957089549862,
+            "groups": 7,
+            "group_weighted_correct": 3.0
+          },
+          "fitted": {
+            "eligible": 7,
+            "correct": 3,
+            "wrong": 1,
+            "issued": 5,
+            "controls": 3,
+            "reviewed": 2,
+            "eligible_candidate": 6,
+            "top_one": 5,
+            "top_three": 5,
+            "top_ten": 5,
+            "offered": 3,
+            "free_numeric_format": 9,
+            "free_numeric_exact": 3,
+            "full_200": 10,
+            "median_seconds": 19.030159832909703,
+            "groups": 7,
+            "group_weighted_correct": 3.0
+          }
+        }
+      },
+      "pairs": 20,
+      "target": 145,
+      "seconds": 761.0310537498444,
+      "pairs_per_minute": 1.5768081921062413,
+      "maximum_prompt_tokens": 4830,
+      "provenance": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.json",
+        "sha256": "66c896342226203a322c03a41bdce07d379a7c718d30e0c8f62fce44d634dbe7"
+      },
+      "run_status": "completed",
+      "elapsed_seconds": 766.835,
+      "review": {
+        "id": "teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups",
+        "assessment": "The final batch added 20 distinct groups with 15 labeled families at 1.58 pairs per minute. Paired exact decisions were 6/15 for the original and 5/15 after fitting. Across both confirmation batches exact decisions were 14/30 and 10/30. The fixed candidate lists and the time per paired forward determined feasible confirmation breadth.",
+        "examples": [
+          "The fitted model retained the exact galvanized thimble as its first ranked path but reduced its score margin enough to leave the item under review.",
+          "A German catalog label for spreading granules was still ranked below a handle. The fitted adapter reviewed the item and avoided the original unsupported exact assignment.",
+          "The tied mixed-nozzle control correctly stayed in review after the fit."
+        ],
+        "evidence": {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.json",
+          "sha256": "66c896342226203a322c03a41bdce07d379a7c718d30e0c8f62fce44d634dbe7"
+        },
+        "decision": "Keep the numeric fit experimental. Close the budgeted session with the Teacher-owned index and both model checkpoints available for further trials."
+      }
+    }
+  ],
+  "run_limit_seconds": 900,
+  "updated_at": "2026-12-01T12:48:58.871437+00:00",
+  "finished_at": "2026-12-01T12:48:58.822635+00:00",
+  "final": {
+    "report": [
+      "The Teacher checked all four official workbooks. A pinned preview generation contains 25,933 catalog leaves and the current publisher generation contains 25,934. Both carry the verified catalog hash. The Teacher reuses an unchanged generation and publishes a new immutable generation for a different verified snapshot.",
+      "On 651 matched development inputs, the correct path was found on 125 of 147 labeled supplier items with the original eight options, 137 with the previous retrieval widened to 200, and 138 with the reserved LanceDB compound pool. The held-out supplier figures were 37, 39 and 41 of 44. Golden Synthetic retrieval covered 266 of 266 labels on development and 183 of 183 frozen labels with the wider pool.",
+      "The exploratory single numeric 200-choice JSON prompt issued 5 of 18 exact labels versus 9 for the then-current preview. A small anchored letter comparison was completed before the user specified the direct numeric-only design. The final protocol presents all 200 paths in one compact prompt and uses the integers 1 through 200 plus 0 for review.",
+      "The fit used full FP16 base weights and a separate LoRA continuation. It completed two blocks of 25 real optimizer steps on 50 independent training groups. Sixteen prompts used all 200 paths. Twelve steps supervised the review target. Training groups were excluded from evaluation, including related labeled families.",
+      "The fixed before/after confirmation measured 39 independent groups and 30 labeled families, with all 200 options on every case. The verified supplier outcome was 7/15 originally and 5/15 after fitting. Golden Synthetic was 7/15 originally and 5/15 after fitting.",
+      "Across matched confirmation families, exact level-four decisions went from 14/30 to 10/30. Wrong eligible assignments went from 6 to 4. Appropriate reviews went from 6/9 to 8/9. The correct path was in the model's top ten 27/30 and 25/30 times respectively.",
+      "The unrestricted next token was a valid numeric ID on 32/39 reference prompts and 37/39 fitted prompts. The complete compact prompts took a median 18.4 seconds per original forward and 18.2 seconds per fitted forward on the local Metal device. This is a bounded confirmation sample.",
+      "WD-40 31709/NBA remained a review in both fitted diagnostic views. The broad list ranked Motorolie first. Including the three corroborated existing options moved Lossingsmiddel to first place. This supplier article has no verified exact label in the trial.",
+      "The confirmation provided no exact-classification improvement for the tuned variant, so the variant remains an experimental checkpoint.",
+      "All 81 task tests and five framework tests passed. One initial run rejected an outdated input checksum and was repeated with the current preview fingerprint. The earlier bounded letter trial persisted its complete measured pairs before its process limit."
+    ],
+    "datasets": {},
+    "checkpoints": [
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices-step-0025",
+        "steps": 25,
+        "examples": 25,
+        "files": {
+          "adapter_model.safetensors": "958fc66ecae8f76014cf85e48799848e092a4c5982ddc0bc78a5a2e63087977f",
+          "training.json": "c6d37e0318a0227cc342d2517bbdbe9e5342b029ecfd16163bb60be4652add8b",
+          "optimizer.pt": "7b4506fe17ff15523207626c9c9d8880852af3242af505090cd9d9256562864b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050",
+        "steps": 50,
+        "examples": 50,
+        "files": {
+          "adapter_model.safetensors": "85a75bd8465774d6b7f6ebcda2e333c62af8117f9d4614cbb33e1f600e275b55",
+          "training.json": "9eb361038df0dff0d895e52ea95f26c507aac6bfd8f6ee5bdb4c294a5e21d5a0",
+          "optimizer.pt": "e24254565d981472d3e4c54d35569bab51b524ff253a18641ccccdf60b71adf6",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      }
+    ],
+    "known_problems": [
+      "Some exact supplier reference paths never enter the review shortlist. The development panel offered ten of 17 eligible targets, and the independent confirmation offered eight of ten. Tail filtering cannot recover absent paths.",
+      "The oil rule is limited to corroborated oil wording in a lubricant section. The WD-40 source annotation is Lossingsmiddel and the multilingual catalog labels leave the exact application open. The primary outcome stays a review.",
+      "The original supplier baseline produced 149 exact results among 222 eligible cases and 151 appropriate reviews among 274 controls. Adding broadly available companion text made review handling worse.",
+      "The neutral top-choice recovery activates on authored catalog-shaped evidence. No activation was seen on 496 genuine original supplier articles.",
+      "One frozen original supplier reference uses the generic LED lamp path despite explicit vintage filament evidence. The exact sibling reference merits fresh catalog adjudication before training.",
+      "The full protected archive replay measured 83.7% exact level-4 classification on 16,523 distinct paths. 1,441 wrong outcomes used the correct level-three family.",
+      "The independent supplier review guard transferred on one corrected wrong path. Its observed quality supports scoped experimentation.",
+      "The independent difficult supplier panel offered only six of thirteen exact paths. Explicit role projection had no activations on original supplier inputs.",
+      "The breadth-first archival replay reached 1,208/1,476 exact level-4 labels. Most misses already had the exact leaf available. The archived controls and historical menus are retrospective synthetic evidence.",
+      "The independent 192-family synthetic confirmation returned 84.0 percent overall level-4 exactness, below the 90 percent broadening guide. Six eligible abstentions had the correct option at the top of the raw model scores.",
+      "The current confidence profile was underconfident on the independent structured synthetic test. Its average forecast was 0.8321 and 94.5 percent of the issued paths were exact.",
+      "Eleven underconfident exact results had the typed-field conflict flag when a generic title was followed by its qualified supplied variant. The feature needs genuine original examples for transfer verification.",
+      "Compact model changes outside the measured XLSX boundary can still produce implausible low-confidence issues. The workbook supplies change metadata for 29,809 rows without a verified same-order-number and current-GTIN reference in the matched EGH export.",
+      "The independent DATANORM repair confirmation was 10 known wrong issues in both arms. Sparse independent examples often lack a supported exact option. Broad source-format robustness needs longer product evidence or independently corroborated retrieval.",
+      "On deliberately difficult original supplier evidence, the average confidence was 0.654 with five correct paths out of 28 issued decisions. Sparse spare-part and compatibility cases can still receive high confidence for a wrong path.",
+      "The current CLI retains up to 480 characters per text field. The independent clipped paste check has nine issued decisions, and clipping can remove product evidence.",
+      "The active profile is for the PyTorch CPU preview. The portable Windows GGUF backend needs scores and calibration from that backend.",
+      "The explicit supplier-role policy matched none of the 212 reviewed original native strings. Its demonstrated quality applies to the specific structured statements in the protected layout panels.",
+      "The guarded native type policy was revised after seeing two control activations. Treat the combined replay as development evidence.",
+      "In the 212-article guarded native replay, 23 eligible exact paths were unavailable in the model menu.",
+      "The independent 39-article source cohort is targeted and small. Eight of seventeen eligible exact paths remain absent after the tested menu changes.",
+      "Context 1104 lost one exact result on each of the source-role confirmation, the recent native 34 and the broad 112-family sentinel.",
+      "A native pressure transducer changed from review to an unrelated choice when an exact option was offered. Both tested checkpoints retained that error.",
+      "A product registry can describe additional building products without a verified EZ-base match. Direct glossary augmentation produced six fewer correct reviews on the measured EPBD panel.",
+      "The option-agreement rule was derived from observed native transfer failures and replayed retrospectively. Its measured effects require fresh source confirmation.",
+      "The direct 200-path numeric prompt can emit valid identifiers while leaving supported exact candidates undecided. Current numeric fine-tuning has insufficient evidence for promotion."
+    ],
+    "next_steps": [
+      "Preserve the versioned Teacher candidate indexes. Increase independent long-context supervision around hard sibling paths and numeric review decisions before reassessing the experimental route.",
+      "Investigate the missing supplier review options using verified product aliases and typed evidence across independent product families before changing the main classification shortlist.",
+      "Expand original-supplier verification for products whose proper choice is present at a low rank. Preserve the measured exact suggestion recall on the frozen review panels.",
+      "Improve eight-choice composition using corroborated sold-item evidence and independent retrieval views. Benchmark a frozen candidate on unseen original supplier groups before promotion.",
+      "Add verifiable full source evidence for sparse stock-name rows and preserve a separate comparison against the original parsed input.",
+      "Retain the explicit supplied-item projection as a scoped experimental candidate. Seek independently verified real inputs that activate it and measure its raw-input reach.",
+      "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
+      "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
+      "Investigate the remaining broad exact-choice misses and explicit sold-item cues before relaxing decision margins. Confirm any candidate policy on independent negative and exact source articles.",
+      "Collect additional independently reviewed negative and exact original products outside the tested French and ABB cohorts. Prioritize high-confidence wrong classes and exact catalogue options missing from the eight-choice menu.",
+      "Use verified same-order-number and GTIN pairs to evaluate optional, explicit companion descriptions for more sparse exports. Keep original rows and unmatched identities visible.",
+      "Measure the F16 candidate on the Windows x64 engine and revalidate the score backend before distributing native confidence.",
+      "Admit independently reviewed sparse supplier and spare-part groups with explicit host and compatibility evidence to measure how confidence transfers under incomplete inputs.",
+      "Collect matched raw GGUF forwards before considering a confidence profile for the portable WebTest.",
+      "Independently verify the native menu rules on additional manufacturers and layouts before deployment.",
+      "Preserve the verified full-catalog breadth ledger and expand real reviewed evidence by independent source group.",
+      "Keep evaluated checkpoints and source-role options pinned when checking future native retrieval and abstention changes."
+    ],
+    "numeric_200": {
+      "held_out_confirmation": {
+        "verified_supplier_confirmation": {
+          "original": {
+            "eligible": 15,
+            "correct": 7,
+            "wrong": 1,
+            "issued": 10,
+            "controls": 5,
+            "reviewed": 3,
+            "eligible_candidate": 13,
+            "top_one": 10,
+            "top_three": 11,
+            "top_ten": 12,
+            "offered": 7,
+            "free_numeric_format": 16,
+            "free_numeric_exact": 5,
+            "full_200": 20,
+            "median_seconds": 18.79957089549862,
+            "groups": 15,
+            "group_weighted_correct": 7.0
+          },
+          "fitted": {
+            "eligible": 15,
+            "correct": 5,
+            "wrong": 1,
+            "issued": 7,
+            "controls": 5,
+            "reviewed": 4,
+            "eligible_candidate": 13,
+            "top_one": 10,
+            "top_three": 11,
+            "top_ten": 12,
+            "offered": 6,
+            "free_numeric_format": 19,
+            "free_numeric_exact": 6,
+            "full_200": 20,
+            "median_seconds": 19.030159832909703,
+            "groups": 15,
+            "group_weighted_correct": 5.0
+          },
+          "groups": 20,
+          "families": 15,
+          "pairs": 20,
+          "languages": {
+            "nl-NL": 2,
+            "nl": 4,
+            "fr": 2,
+            "de": 4,
+            "und": 4,
+            "en": 4
+          },
+          "formats": {
+            "Legacy XLS matched to BMEcat XML": 2,
+            "supplier-zip-tsv": 1,
+            "webshop-zip-xml": 4,
+            "Supplier CSV": 1,
+            "BMEcat XML": 1,
+            "supplier-tsv": 3,
+            "EPBD Excel workbook": 1,
+            "webshop-xml": 2,
+            "reviewed PDF catalogue table": 1,
+            "native distributor BMEcat XML": 1,
+            "DATANORM 4 and BMEcat native cross-format match": 1,
+            "Würth PDF product description": 1,
+            "Printed LTS price catalogue matched to BMEcat": 1
+          },
+          "changes": {
+            "exact_loss": 2
+          },
+          "original_review_group": {
+            "original": {
+              "eligible": 7,
+              "in_top_three": 4,
+              "in_top_ten": 5,
+              "above_review_option": 0
+            },
+            "fitted": {
+              "eligible": 7,
+              "in_top_three": 4,
+              "in_top_ten": 5,
+              "above_review_option": 0
+            }
+          }
+        },
+        "golden_synthetic_confirmation": {
+          "original": {
+            "eligible": 15,
+            "correct": 7,
+            "wrong": 5,
+            "issued": 13,
+            "controls": 4,
+            "reviewed": 3,
+            "eligible_candidate": 15,
+            "top_one": 9,
+            "top_three": 13,
+            "top_ten": 15,
+            "offered": 8,
+            "free_numeric_format": 16,
+            "free_numeric_exact": 8,
+            "full_200": 19,
+            "median_seconds": 17.51355391740799,
+            "groups": 15,
+            "group_weighted_correct": 7.0
+          },
+          "fitted": {
+            "eligible": 15,
+            "correct": 5,
+            "wrong": 3,
+            "issued": 8,
+            "controls": 4,
+            "reviewed": 4,
+            "eligible_candidate": 15,
+            "top_one": 9,
+            "top_three": 13,
+            "top_ten": 13,
+            "offered": 5,
+            "free_numeric_format": 18,
+            "free_numeric_exact": 5,
+            "full_200": 19,
+            "median_seconds": 17.657850791700184,
+            "groups": 15,
+            "group_weighted_correct": 5.0
+          },
+          "groups": 19,
+          "families": 15,
+          "pairs": 19,
+          "languages": {
+            "de": 2,
+            "nl-NL": 3,
+            "en": 3,
+            "nl": 1,
+            "und": 6,
+            "fr": 4
+          },
+          "formats": {
+            "legacy-xml": 3,
+            "webshop-xml": 2,
+            "webshop-zip-xml": 7,
+            "supplier-xlsx": 3,
+            "supplier-zip-tsv": 2,
+            "supplier-tsv": 2
+          },
+          "changes": {
+            "exact_loss": 2
+          },
+          "original_review_group": {
+            "original": {
+              "eligible": 3,
+              "in_top_three": 3,
+              "in_top_ten": 3,
+              "above_review_option": 1
+            },
+            "fitted": {
+              "eligible": 3,
+              "in_top_three": 3,
+              "in_top_ten": 3,
+              "above_review_option": 0
+            }
+          }
+        },
+        "all": {
+          "original": {
+            "eligible": 30,
+            "correct": 14,
+            "wrong": 6,
+            "issued": 23,
+            "controls": 9,
+            "reviewed": 6,
+            "eligible_candidate": 28,
+            "top_one": 19,
+            "top_three": 24,
+            "top_ten": 27,
+            "offered": 15,
+            "free_numeric_format": 32,
+            "free_numeric_exact": 13,
+            "full_200": 39,
+            "median_seconds": 18.372034375090152,
+            "groups": 30,
+            "group_weighted_correct": 14.0
+          },
+          "fitted": {
+            "eligible": 30,
+            "correct": 10,
+            "wrong": 4,
+            "issued": 15,
+            "controls": 9,
+            "reviewed": 8,
+            "eligible_candidate": 28,
+            "top_one": 19,
+            "top_three": 24,
+            "top_ten": 25,
+            "offered": 11,
+            "free_numeric_format": 37,
+            "free_numeric_exact": 11,
+            "full_200": 39,
+            "median_seconds": 18.23604691727087,
+            "groups": 30,
+            "group_weighted_correct": 10.0
+          },
+          "groups": 39,
+          "families": 30,
+          "pairs": 39,
+          "languages": {
+            "nl-NL": 5,
+            "de": 6,
+            "nl": 5,
+            "fr": 6,
+            "en": 7,
+            "und": 10
+          },
+          "formats": {
+            "Legacy XLS matched to BMEcat XML": 2,
+            "legacy-xml": 3,
+            "supplier-zip-tsv": 3,
+            "webshop-xml": 4,
+            "webshop-zip-xml": 11,
+            "Supplier CSV": 1,
+            "BMEcat XML": 1,
+            "supplier-xlsx": 3,
+            "supplier-tsv": 5,
+            "EPBD Excel workbook": 1,
+            "reviewed PDF catalogue table": 1,
+            "native distributor BMEcat XML": 1,
+            "DATANORM 4 and BMEcat native cross-format match": 1,
+            "Würth PDF product description": 1,
+            "Printed LTS price catalogue matched to BMEcat": 1
+          },
+          "changes": {
+            "exact_loss": 4
+          },
+          "original_review_group": {
+            "original": {
+              "eligible": 10,
+              "in_top_three": 7,
+              "in_top_ten": 8,
+              "above_review_option": 1
+            },
+            "fitted": {
+              "eligible": 10,
+              "in_top_three": 7,
+              "in_top_ten": 8,
+              "above_review_option": 0
+            }
+          }
+        }
+      },
+      "wd40_diagnostics": {
+        "31709/NBA": {
+          "original": {
+            "selection": 0,
+            "prediction": null,
+            "top_three": [
+              "Wisselplaat ML",
+              "T-stuk 90° binnen/binnen/binnen, brons",
+              "Apparaatwiel los, rubber band"
+            ]
+          },
+          "fitted": {
+            "selection": 0,
+            "prediction": null,
+            "top_three": [
+              "Motorolie",
+              "Wisselplaat ML",
+              "Kruisknop, aluminium gepolijst"
+            ]
+          }
+        },
+        "31709/NBA-grounded-diagnostic": {
+          "original": {
+            "selection": 0,
+            "prediction": null,
+            "top_three": [
+              "Lossingsmiddel",
+              "Smeerolie",
+              "Deurnaaldrubber"
+            ]
+          },
+          "fitted": {
+            "selection": 0,
+            "prediction": null,
+            "top_three": [
+              "Lossingsmiddel",
+              "Applicator",
+              "Applicator"
+            ]
+          }
+        }
+      },
+      "fit": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-08-fine-tune-one-pass-numeric-catalog-choices.json",
+          "sha256": "6b5314314dbce72f873d00a48659eea22ade96eac178b1aef6b5496eb947bb9b"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination.json",
+          "sha256": "e46739e67884a8b26ea1092e9f64c5383116d47153bc5eb3739383fb4fa5ccc0"
+        }
+      ],
+      "frozen_splits": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json",
+        "sha256": "35c9dec6f2b59b374d53af50dee6582f0e1c0cd2cde12246e9660778da0d16bd"
+      },
+      "retrieval": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.json",
+        "sha256": "26687221c98c734c7a7a9203e1194f80741f2462920688b80315416fe21eca28"
+      },
+      "confirmations": [
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+          "records": 21,
+          "sha256": "e867a73defb7bd69c7c187e1e15283bb84e5a847fefc42ba6d8791103a7c8330",
+          "payload_sha256": "f1a3b84688a2fedb88c4072cc9f2749ebfbdcae1aebb293b2eeda18b4bc98309"
+        },
+        {
+          "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-12-confirm-locked-numeric-200-on-independent-groups.jsonl.gz",
+          "records": 20,
+          "sha256": "8447dc71b606f85a73ffe8a2a2f60a50f0cce7aaccc51f5459ea3318b07bc073",
+          "payload_sha256": "dd7f199afbe1c759b75d8cb5cb127a64a6825bb98250c4ac31bd25a0aab757a7"
+        }
+      ],
+      "lancedb_generations": {
+        "preview": {
+          "catalog_version": "ezbase-574510655b86489b2bfb",
+          "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+          "index_format": 2,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25933,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd",
+          "reused": false
+        },
+        "publisher": {
+          "catalog_version": "ezbase-8a21fb5156338caa153a",
+          "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+          "index_format": 2,
+          "lancedb_version": "0.42.0",
+          "languages": [
+            "nl-NL",
+            "de",
+            "en",
+            "fr"
+          ],
+          "leaves": 25934,
+          "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-8a21fb5156338caa153a-6cd8af88e36613fb6c207650",
+          "reused": false
+        }
+      },
+      "fitted_checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-10-continue-fit-on-numeric-path-discrimination-step-0050",
+        "steps": 50,
+        "examples": 50,
+        "files": {
+          "adapter_model.safetensors": "85a75bd8465774d6b7f6ebcda2e333c62af8117f9d4614cbb33e1f600e275b55",
+          "training.json": "9eb361038df0dff0d895e52ea95f26c507aac6bfd8f6ee5bdb4c294a5e21d5a0",
+          "optimizer.pt": "e24254565d981472d3e4c54d35569bab51b524ff253a18641ccccdf60b71adf6",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      }
+    }
+  }
+}
