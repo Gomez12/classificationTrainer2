@@ -49,6 +49,7 @@ SESSION_TOPICS = (
     ("archive-replay", "Brede vergelijking met Teacher-archief"),
     ("breadth-8h", "Dekking van het Teacher-archief"),
     ("breadth-5h", "Dekking van het Teacher-archief"),
+    ("breadth-and-quality-7h", "Brede Teacher-meting en verbeterproeven"),
     ("improvement-4h", "Teacher-vergelijking en verbeterproeven"),
     ("acceleration-validation", "Snelheidsproef en brede kwaliteitsmeting"),
     ("gguf-one-hour", "F16 en Q8 op Apple M1"),
@@ -166,6 +167,26 @@ def additional_replay_panel(archives, catalog, checkpoint):
             results.append(f"<h3>{title}</h3>{details}<p class='note'>{session_link(session, 'Meting en methode')}</p>")
             break
     return "".join(results)
+
+
+def backend_replay_panel(archives, catalog, checkpoint):
+    for session, archive in reversed(archives.items()):
+        data = archive.get("final", {}).get("backend_paired_replay")
+        if not data or data["catalog"] != catalog or data["checkpoint"] != checkpoint:
+            continue
+        scores = data["matched"]
+        details = table(("Uitvoer", "Exact niveau 4", "Terechte reviews"), [
+            (label, exact_text(scores[key]["correct"], scores[key]["eligible"]),
+             exact_text(scores[key]["reviewed"], scores[key]["controls"]))
+            for key, label in (("mps", "PyTorch MPS"), ("f16", "F16 GGUF Metal"))
+        ])
+        return (
+            "<h3>F16 GGUF en PyTorch MPS op dezelfde artikelen</h3>"
+            f"<p>{exact_text(data['model_forward_pairs'], data['available_pairs'])} archiefartikelen "
+            f"met dezelfde prompt en keuzelijst · {number(scores['f16']['eligible_families'])} productfamilies.</p>"
+            f"{details}<p class='note'>{session_link(session, 'Meting en methode')}</p>"
+        )
+    return ""
 
 
 def evidence_reach(task, archives, selection, catalog, selected, preview):
@@ -686,13 +707,15 @@ def render_dashboard(task, state, progress, path):
         date = local_time(sessions[latest_confirmed]["finished_at"]).strftime("%d-%m-%Y")
         confirmation = f"<p class='note'>Laatste kwaliteitsmeting {session_link(latest_confirmed, date)}.</p>"
     replay_result = archive_replay_panel(*latest_replay) if latest_replay else ""
-    additional_replays = additional_replay_panel(archives, catalog, selection.get("reference_checkpoint"))
+    checkpoint = selection.get("reference_checkpoint")
+    additional_replays = additional_replay_panel(archives, catalog, checkpoint)
+    backend_replays = backend_replay_panel(archives, catalog, checkpoint)
     overview = (
         f"{confirmation}{replay_result}<div class='stats'>{cards}</div>"
         "<p class='note overview-note'>De scores gelden voor de genoemde proeven. "
         "De balken tellen elk getoetst niveau-4-pad één keer binnen de beschikbare, beoordeelde meetdata. "
         "Bij leveranciersartikelen tellen alleen bevestigde referentiepaden mee.</p>"
-        f"{additional_replays}"
+        f"{additional_replays}{backend_replays}"
     )
     if not latest_replay and (replay_path := state["datasets"].get("protected_catalog_replay")):
         replay_file = task / replay_path
