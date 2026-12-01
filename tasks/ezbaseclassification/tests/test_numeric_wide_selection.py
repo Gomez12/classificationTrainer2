@@ -3,7 +3,7 @@ import unittest
 
 from hill_numeric_followup_panels import complete_menu
 from hill_numeric_margin_audit import classify_numeric
-from hill_numeric_selective import top_ten_loss
+from hill_numeric_selective import selective_loss, top_ten_loss
 from hill_numeric_suffix import tree_prompt
 
 
@@ -57,3 +57,21 @@ class WideNumericSelectionTests(unittest.TestCase):
         self.assertLess(scores.grad[50].item(), 0)
         self.assertGreater(scores.grad[48].item(), 0)
         self.assertGreater(scores.grad[191].item(), 0)
+
+    def test_positive_review_weight_only_separates_review_on_positive_labels(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Torch is required for numerical training tests")
+        scores = torch.zeros(201, requires_grad=True)
+        choices = torch.arange(201)
+        settings = {"top_ten_target": 0.6, "sibling_target": 1.0, "class_over_review_target": 0.75,
+                    "review_over_class_target": 1.0}
+        balanced = {**settings, "positive_review_weight": 0.28}
+        for target in (0, 100):
+            ordinary, = torch.autograd.grad(selective_loss(torch, scores, choices, target, settings), scores)
+            adjusted, = torch.autograd.grad(selective_loss(torch, scores, choices, target, balanced), scores)
+            if target:
+                self.assertGreater(adjusted[0].item(), ordinary[0].item())
+            else:
+                self.assertTrue(torch.equal(ordinary, adjusted))

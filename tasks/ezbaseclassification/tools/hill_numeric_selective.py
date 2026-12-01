@@ -74,7 +74,12 @@ def selective_loss(torch, full_logits, ids, target, settings, siblings=()):
         sibling = torch.nn.functional.softplus(other - correct + settings["sibling_target"])
         if top_ten:
             scope = top_ten_loss(torch, options, target, siblings, settings)
-            return numeric * 0.35 + format_loss * 0.15 + sibling * 0.15 + scope * 0.35
+            ranking = numeric * 0.35 + format_loss * 0.15 + sibling * 0.15 + scope * 0.35
+            weight = settings.get("positive_review_weight", 0.0)
+            if not weight:
+                return ranking
+            review_separation = torch.nn.functional.softplus(options[0] - correct + settings["class_over_review_target"])
+            return (1 - weight) * ranking + weight * review_separation
         if rank_only:
             return numeric * 0.65 + format_loss * 0.15 + sibling * 0.20
         review = options[0]

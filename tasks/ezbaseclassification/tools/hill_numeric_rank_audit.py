@@ -22,6 +22,7 @@ def rank_band(index):
 def audit(cases):
     counts = defaultdict(Counter)
     profiles = defaultdict(Counter)
+    retrieval = Counter()
     differences = Counter()
     examples = []
     for row in cases:
@@ -30,6 +31,9 @@ def audit(cases):
             raise ValueError(f"Expected a complete 200-path prompt for {row['id']}")
         offered = paths.index(expected) + 1 if expected in paths else 201
         parent = expected.rpartition("/")[0] if expected else None
+        if expected:
+            retrieval.update(eligible=1, top1=int(offered == 1), top10=int(offered <= 10),
+                             covered=int(offered <= 200))
         old = arms["original"]
         ranks = {}
         for arm, result in arms.items():
@@ -42,11 +46,11 @@ def audit(cases):
             ranks[arm] = rank
             for scope in ("all", row["cohort"], "retrieval-" + rank_band(offered) if expected else "controls"):
                 c = counts[arm, scope]
-                c.update(eligible=bool(expected), top1=rank == 1, top3=rank <= 3, top10=rank <= 10,
-                         top25=rank <= 25, covered=offered <= 200,
-                         correct=bool(expected and result["prediction"] == expected),
-                         wrong=bool(expected and result["prediction"] and result["prediction"] != expected),
-                         right_review=bool(not expected and not result["prediction"]), controls=not expected)
+                c.update(eligible=int(bool(expected)), top1=int(rank == 1), top3=int(rank <= 3), top10=int(rank <= 10),
+                         top25=int(rank <= 25), covered=int(offered <= 200),
+                         correct=int(bool(expected and result["prediction"] == expected)),
+                         wrong=int(bool(expected and result["prediction"] and result["prediction"] != expected)),
+                         right_review=int(not expected and not result["prediction"]), controls=int(not expected))
             if expected and rank > 10:
                 if offered > 200:
                     reason = "omitted"
@@ -56,17 +60,18 @@ def audit(cases):
                     reason = "family_absent"
                 profiles[arm][reason] += 1
             if expected and not old["prediction"]:
-                counts[arm, "original_deferred"].update(eligible=1, top1=rank == 1, top10=rank <= 10)
+                counts[arm, "original_deferred"].update(eligible=1, top1=int(rank == 1), top10=int(rank <= 10))
         if expected:
             before, after = ranks["original"], ranks["candidate"]
-            differences.update({"enter_top10": before > 10 >= after, "leave_top10": after > 10 >= before,
-                                "enter_top1": before > 1 == after, "leave_top1": after > 1 == before})
+            differences.update({"enter_top10": int(before > 10 >= after), "leave_top10": int(after > 10 >= before),
+                                "enter_top1": int(before > 1 == after), "leave_top1": int(after > 1 == before)})
             if after > 10 or before > 10 >= after:
                 examples.append({"id": row["id"], "cohort": row["cohort"], "locale": row["language"],
                                  "expected": expected, "retrieval_rank": offered, "ranks": ranks,
                                  "top_paths": {arm: result["ranked"][:3] for arm, result in arms.items()}})
     return {"counts": {arm: {scope: count for (name, scope), count in counts.items() if name == arm}
                        for arm in cases[0]["arms"]}, "top10_failures": profiles, "paired_changes": differences,
+            "retrieval": retrieval,
             "examples": examples, "groups": len({row["group"] for row in cases}),
             "families": len({row["expected"].rpartition("/")[0] for row in cases if row["expected"]}),
             "median_tokens": median(row["tokens"] for row in cases)}
