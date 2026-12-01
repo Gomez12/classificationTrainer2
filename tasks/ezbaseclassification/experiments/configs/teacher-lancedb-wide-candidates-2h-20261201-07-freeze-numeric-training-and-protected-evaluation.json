@@ -1,0 +1,137 @@
+{
+  "id": "teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation",
+  "config_version": "1",
+  "run_limit_seconds": 860,
+  "seed": 912,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "Independent source-shaped labels and true review controls can teach direct numeric 200-choice scoring without exposing the evaluation groups.",
+  "scope": "Freeze a bounded numeric training curriculum and disjoint supplier and protected synthetic final evaluations. Preserve the same 200-path policy and source hashes for both model arms.",
+  "implementations": {
+    "tools/hill_numeric_data.py": "fbb50136fcb1b1a4762ede4c04871b2b0946173619433f1817b57f8c5912eee2",
+    "tools/hill_lancedb_compounds.py": "fea4fe1f4a7adb7bb4c25ba5af4b845b95e4eb16ca09c3eec34d770c4f8d8c32",
+    "tools/hill_lancedb_retrieval.py": "0851b0aa54446149daefe133cd3a80266fa0cabbc6b3c1620ae33b5dbfb5a098",
+    "tools/lancedb_catalog.py": "cbdb0c2fdc2929447771acda5b339011e61428b66b2280a963473e0e1d5e1bbf"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_data.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-wide-candidates-2h-20261201-07-freeze-numeric-training-and-protected-evaluation.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.jsonl.gz": "ab01300572b2ae0bffab00cd9099be3f318acf74568b9363db19e19279e42462",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.json": "26687221c98c734c7a7a9203e1194f80741f2462920688b80315416fe21eca28",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-01-build-and-verify-teacher-catalog-generations.json": "87c6a68ddb33db25f213d1d64decb1620ace4ec34e22b0ad09602db38e57e870",
+    ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771/manifest.json": "fde4b2789857dc70e1a252e7a19e0324f54436628b657caee076a722216e26a1",
+    ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd/manifest.json": "5d1a2e95b5ea23c16fe03672c38e6cbfd0b13aab72fa27d93219e1c649b1c3d1",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-06-add-registered-native-replay-training.jsonl.gz": "1f83f1edc26e27953e125412df024e52e5f657d8371383e0781370a7ad99017e",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-confirmation.jsonl.gz": "e3e1693c01bbd98365a6a8ec3446aa914505857b8ec233425ce75cab21032ca7",
+    ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/deliverables/Cliscript/classify.py": "76054fc96c4f1c3c0d4b59469d21a0f8469039ce1c69a5addc7f14b442215de8",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+  },
+  "word_index": {
+    "catalog_version": "ezbase-574510655b86489b2bfb",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "index_format": 1,
+    "lancedb_version": "0.42.0",
+    "languages": [
+      "nl-NL",
+      "de",
+      "en",
+      "fr"
+    ],
+    "leaves": 25933,
+    "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-822b086bd90a9d91aa9a2771",
+    "reused": false
+  },
+  "compound_index": {
+    "catalog_version": "ezbase-574510655b86489b2bfb",
+    "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "index_format": 2,
+    "lancedb_version": "0.42.0",
+    "languages": [
+      "nl-NL",
+      "de",
+      "en",
+      "fr"
+    ],
+    "leaves": 25933,
+    "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd",
+    "reused": false
+  },
+  "training_source": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-06-add-registered-native-replay-training.jsonl.gz",
+    "records": 27554,
+    "sha256": "1f83f1edc26e27953e125412df024e52e5f657d8371383e0781370a7ad99017e",
+    "payload_sha256": "ef7d0620df620471183cdd2cfac25515fbeff3271c87b966320ecdac14bf2abd"
+  },
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "protected": [
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json"
+  ],
+  "development": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/teacher-lancedb-wide-candidates-2h-20261201-06-compare-compound-and-multilingual-lancedb-retrieval.jsonl.gz",
+    "records": 651,
+    "sha256": "ab01300572b2ae0bffab00cd9099be3f318acf74568b9363db19e19279e42462",
+    "payload_sha256": "e26053e169e369508be7ddf5aee0bcc1794c3bd0b17d549239470df54ae4bd7f"
+  },
+  "native_confirmation": {
+    "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130-preparation/verified-supplier-pool-confirmation.jsonl.gz",
+    "records": 166,
+    "sha256": "e3e1693c01bbd98365a6a8ec3446aa914505857b8ec233425ce75cab21032ca7",
+    "payload_sha256": "d507ac4bb1fc18df6758e5391d55361b2cbd906e59746b5165492ab5f613c8a8"
+  },
+  "synthetic_confirmation": {
+    "path": ".artifacts/ezbaseclassification/teacher-acceleration-validation-20261129/teacher-acceleration-validation-20261129-04-audit-existing-labeled-catalog-replay-corpus.jsonl.gz",
+    "records": 18541,
+    "sha256": "aae1e7337360f72c66a450964db7c659ce07bdca9878547c4b9868c8db48a8d3",
+    "payload_sha256": "91df3afb39b921cad4731d4ef3deecc9a39fd235b00e7b010de2971bd71fc86f"
+  },
+  "training_limit": 192,
+  "confirmation_limits": {
+    "verified_supplier_confirmation": 120,
+    "golden_synthetic_confirmation": 220
+  }
+}
