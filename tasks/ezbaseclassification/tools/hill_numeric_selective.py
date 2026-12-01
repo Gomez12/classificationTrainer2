@@ -16,6 +16,7 @@ from hill_model import assert_inputs, bounded_stop
 from hill_numeric_data import families
 from hill_numeric_margin_audit import classify_numeric
 from hill_numeric_model import logits, numeric_prompt, summarize, token_ids, training_menu
+from hill_numeric_review_suggestions import offer_review_alternatives, review_suggestions_loss, suggestion_metrics
 from hill_numeric_suffix import SharedAdapterSuffix, load_models, selected_scores, tree_prompt
 from tasks.ezbaseclassification.deliverables.Cliscript.classify import load_reference
 from teacher import FOLDER, PROGRESS, update_current
@@ -61,7 +62,7 @@ def top_ten_loss(torch, options, target, siblings, settings):
     return scope
 
 
-def selective_loss(torch, full_logits, ids, target, settings, siblings=()):
+def selective_loss(torch, full_logits, ids, target, settings, siblings=(), possible=()):
     options = full_logits[ids]
     top_ten = target and "top_ten_target" in settings
     rank_only = bool(target and (settings.get("rank_focus") or top_ten))
@@ -86,7 +87,13 @@ def selective_loss(torch, full_logits, ids, target, settings, siblings=()):
         separation = (sibling + torch.nn.functional.softplus(review - correct + settings["class_over_review_target"])) / 2
     else:
         separation = torch.nn.functional.softplus(options[1:].amax() - correct + settings["review_over_class_target"])
-    return numeric * 0.5 + format_loss * 0.15 + separation * 0.35
+    primary = numeric * 0.5 + format_loss * 0.15 + separation * 0.35
+    if not target and possible:
+        weight = settings["review_suggestions_weight"]
+        margin = settings["top_ten_target"]
+        ranking = review_suggestions_loss(torch, options, possible, margin)
+        return (1 - weight) * primary + weight * ranking
+    return primary
 
 
 def anchored_loss(torch, loss, logits, anchor, ids, target, weight):
@@ -172,8 +179,16 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
             break
         step_started = monotonic()
         row = source[position]
+        possible = ()
+        policy = config["policy"]
+        if not row["expected"] and config["loss"].get("review_suggestions_weight"):
+            recorded = tuple(dict.fromkeys(row.get("possible_leaves", ())))
+            if len(recorded) == 2:
+                menu = offer_review_alternatives(row["menus"][policy], recorded)
+                row = {**row, "menus": {**row["menus"], policy: menu}}
+                possible = recorded
         retain_order = config.get("retain_retrieval_order", False) and position % 3 != 2
-        paths, answer = training_menu(row, 200, catalog, config["seed"], position, config["policy"],
+        paths, answer = training_menu(row, 200, catalog, config["seed"], position, policy,
                                       withholding_period=config["withholding_period"], shuffle=not retain_order)
         if len(set(paths)) != 200 or set(paths) - valid_paths:
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
@@ -193,7 +208,8 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
             model.model.set_adapter("default")
             model.model.train()
         full = logits(model, data)
-        loss = selective_loss(torch, full, ids, answer, config["loss"], siblings)
+        possible_ids = [paths.index(path) + 1 for path in possible]
+        loss = selective_loss(torch, full, ids, answer, config["loss"], siblings, possible_ids)
         anchored = False
         if anchor is not None:
             loss, anchored = anchored_loss(torch, loss, full, anchor, ids, answer, config["ranking_anchor_weight"])
@@ -206,7 +222,7 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
                        "retrieval_order": retain_order, "retained_reference_ranking": anchored,
-                       "supervised_siblings": len(siblings)})
+                       "supervised_siblings": len(siblings), "supervised_review_suggestions": len(possible_ids)})
         if config.get("release_working_buffers"):
             optimizer.zero_grad(set_to_none=True)
             del data, full, loss, anchor
@@ -228,6 +244,7 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     return {"checkpoint": final, "checkpoints": saved, "training": {
         "new_groups": len(events), "total_updates": len(previous) + len(events), "width": 200,
         "review_targets": sum(event["answer"] == 0 for event in events),
+        "review_suggestion_targets": sum(bool(event["supervised_review_suggestions"]) for event in events),
         "rank_anchored_steps": sum(event["retained_reference_ranking"] for event in events),
         "languages": Counter(row["language"] for row in events), "formats": Counter(row["format"] for row in events),
         "mean_tokens": fmean(row["tokens"] for row in events), "mean_loss": fmean(row["loss"] for row in events),
@@ -309,7 +326,7 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
                 arms[arm] = result
         measured.append({"id": case_id, "group": case["group"], "expected": case["expected"], "cohort": case["cohort"],
                          "format": case["format"], "language": case["language"], "paths": paths, "arms": arms,
-                         "tokens": data["input_ids"].shape[1]})
+                         "tokens": data["input_ids"].shape[1], "possible_leaves": case.get("possible_leaves", [])})
         if len(measured) == 1 or len(measured) % 4 == 0:
             update_current(phase=f"Compared numeric models on {len(measured)} new 200-route inputs", device="mps",
                            hill_metrics={"paired cases": len(measured)})
@@ -323,6 +340,7 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
     seconds = monotonic() - started
     return {"trace": trace, "scores": scores, "pairs": len(measured), "seconds": seconds,
             "pairs_per_minute": 60 * len(measured) / seconds, "reused_scores": reused,
+            "suggestion_scores": {arm: suggestion_metrics(measured, arm) for arm in config["adapters"]},
             "candidate_replay_verified": bool(config.get("verify_candidate_replay") and not verify_replay)}
 
 

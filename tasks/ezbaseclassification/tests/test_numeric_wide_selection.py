@@ -3,6 +3,7 @@ import unittest
 
 from hill_numeric_followup_panels import complete_menu
 from hill_numeric_margin_audit import classify_numeric
+from hill_numeric_review_suggestions import offer_review_alternatives, review_suggestions_loss
 from hill_numeric_selective import selective_loss, top_ten_loss
 from hill_numeric_suffix import tree_prompt
 
@@ -75,3 +76,22 @@ class WideNumericSelectionTests(unittest.TestCase):
                 self.assertGreater(adjusted[0].item(), ordinary[0].item())
             else:
                 self.assertTrue(torch.equal(ordinary, adjusted))
+
+    def test_review_training_includes_both_supported_variants_with_fixed_menu_width(self):
+        paths = [f"1/2/3/{i}" for i in range(200)]
+        supported = [paths[-1], "1/2/3/300"]
+        result = offer_review_alternatives(paths, supported)
+        self.assertEqual(len(set(result)), 200)
+        self.assertEqual(result[:198], paths[:198])
+        self.assertEqual(result[-2:], supported)
+
+    def test_review_suggestion_loss_promotes_both_variants_independently_of_option_zero(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Torch is required for numerical training tests")
+        scores = torch.linspace(0, 3, 201, requires_grad=True)
+        review_suggestions_loss(torch, scores, [30, 200], 0.6).backward()
+        self.assertEqual(scores.grad[0].item(), 0)
+        self.assertLess(scores.grad[30].item(), 0)
+        self.assertLess(scores.grad[200].item(), 0)

@@ -4,6 +4,8 @@ import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 from random import Random
+import sys
+from tempfile import TemporaryDirectory
 from time import monotonic
 
 from breadth_retrieval import normalized_rows
@@ -42,9 +44,54 @@ def reviewed_supplier_panel(config, catalog):
     return {"verified_supplier_additional_confirmation": panel}, 0, 0
 
 
+def ambiguity_panels(config, catalog):
+    from breadth_ingestion import expected_cues, write_fixture
+    from runtime.supplier_input import iter_file_products
+
+    occupied = families(config["previous_events"])
+    for desc in config["protected_panels"]:
+        occupied.update(families(rows(desc)))
+    sys.path.append(str(ROOT / "tasks/product-classification/tools"))
+    result = {}
+    for name in ("ambiguous_synthetic_development", "ambiguous_synthetic_confirmation"):
+        source = []
+        for row in normalized_rows(config["ambiguous_sources"][name]):
+            alternatives = row.get("possible_leaves", [])
+            if row["expected"] or len(set(alternatives)) != 2:
+                continue
+            if all(path in catalog.nodes and path.rpartition("/")[0] == row["group"] for path in alternatives):
+                source.append({**row, "fixture_language": row["language"]})
+        selected = distinct(source, occupied, config["limits"][name], config["seed"])
+        batches = defaultdict(list)
+        for row in selected:
+            batches[row["format"], row["language"]].append(row)
+        observed = {}
+        with TemporaryDirectory(prefix="ezbase-ambiguity-") as temp:
+            for index, ((format_name, locale), batch) in enumerate(batches.items()):
+                folder = Path(temp) / str(index)
+                folder.mkdir()
+                fixture = write_fixture(batch, folder, format_name, locale)
+                for article in iter_file_products(fixture, fixture.suffix.lower()):
+                    if article.reason or article.product_id in observed:
+                        raise ValueError(f"Invalid or duplicate parsed ambiguity fixture: {article.product_id}")
+                    observed[article.product_id] = article
+        if not selected or observed.keys() != {row["id"] for row in selected}:
+            raise ValueError(f"The {name} panel has missing ambiguous articles")
+        ready = []
+        for row in selected:
+            article = observed[row["id"]]
+            if not expected_cues(catalog, row, article):
+                raise ValueError(f"The product source lost a review cue for {row['id']}")
+            ready.append({**row, "language": article.language, "evidence": article.evidence})
+        result[name] = ready
+    return result, 0, 0
+
+
 def collect(config, catalog):
     if "supplier_verification" in config:
         return reviewed_supplier_panel(config, catalog)
+    if "ambiguous_sources" in config:
+        return ambiguity_panels(config, catalog)
     prior = {key: rows(value) for key, value in config["previous_panels"].items()}
     visited = set().union(*(families(panel) for panel in prior.values()))
     for desc in config["previous_scores"]:
@@ -158,8 +205,11 @@ def main():
             if count % 40 == 0:
                 update_current(phase=f"Prepared {count} cases with 200 catalog paths", device="cpu",
                                hill_metrics={"frozen cases": count})
+        ambiguous = [row for row in ready if len(row.get("possible_leaves", [])) >= 2 and not row["expected"]]
+        both = sum(set(row["possible_leaves"]) <= set(row["menus"][config["policy"]]) for row in ambiguous)
         result[name] = {"trace": persist(FOLDER / f"{config['id']}-{name}.jsonl.gz", ready),
-                        "profile": counters(ready), "recall": recall(ready)}
+                        "profile": counters(ready), "recall": recall(ready),
+                        "ambiguity": {"labeled_controls": len(ambiguous), "both_routes_offered": both}}
     seconds = monotonic() - started
     receipt = FOLDER / f"{config['id']}.json"
     write_json(receipt, {"catalog": catalog.version, "splits": result, "retained_training_groups": retained,
