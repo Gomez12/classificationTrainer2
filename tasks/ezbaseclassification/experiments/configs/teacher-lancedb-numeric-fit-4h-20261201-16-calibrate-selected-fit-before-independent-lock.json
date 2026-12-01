@@ -1,0 +1,2577 @@
+{
+  "id": "teacher-lancedb-numeric-fit-4h-20261201-16-calibrate-selected-fit-before-independent-lock",
+  "config_version": "1",
+  "run_limit_seconds": 180,
+  "seed": 20261201,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "A calibrated view of the selected numeric adapter improves supported decisions while preserving exact rank and review coverage.",
+  "scope": "Replay only the selected branch’s 53 matched development outputs. Compare fixed candidate mixtures and independent margins. The held out sequence and all weights remain untouched.",
+  "implementations": {
+    "tools/hill_numeric_policy_replay.py": "2a6cb31b619047db70db90dcd2fe350f99f0eede6508d6f850b8602363295cb3",
+    "tools/hill_numeric_margin_audit.py": "b177f8a163b5599a30cbcaff3b9be33e8c39b51861e398eb6f434091edde6394"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_policy_replay.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-numeric-fit-4h-20261201-16-calibrate-selected-fit-before-independent-lock.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-15-compare-expanded-ranking-fit-before-lock.json": "c2fdd5bbe47e1e02b6aaafd9e95c3baf1b3266ad65526adbaf6993cb85b65ede",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-15-compare-expanded-ranking-fit-before-lock.jsonl.gz": "ab430573877804efa14b85320ba0297e5089a1e7ce403a3b1d528aafd1b213d5"
+  },
+  "traces": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-15-compare-expanded-ranking-fit-before-lock.jsonl.gz",
+      "records": 53,
+      "sha256": "ab430573877804efa14b85320ba0297e5089a1e7ce403a3b1d528aafd1b213d5",
+      "payload_sha256": "d4c6be2358d08732f22568cfa477b3191f5d621f2de68b30430262dd3728a4f1"
+    }
+  ],
+  "rules": [
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.25,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.5,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 0.75,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 0.75,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.5,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 0.75,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1,
+      "review_margin": 1.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -1
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": -0.5
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.4
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 0.75
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.25
+    },
+    {
+      "fit_weight": 1,
+      "retrieval_prior": 1.5,
+      "sibling_margin": 1.5,
+      "review_margin": 1.75
+    }
+  ]
+}

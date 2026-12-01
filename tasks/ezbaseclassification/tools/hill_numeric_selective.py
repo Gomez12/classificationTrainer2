@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import os
 from pathlib import Path
+import re
 from statistics import fmean
 from time import monotonic
 
@@ -50,15 +51,18 @@ def save(config, progress, model, optimizer, events):
 
 def selective_loss(torch, full_logits, ids, target, settings):
     options = full_logits[ids]
-    truth = torch.tensor([target], device=options.device)
-    numeric = torch.nn.functional.cross_entropy(options.unsqueeze(0), truth)
+    rank_only = bool(target and settings.get("rank_focus"))
+    truth = torch.tensor([target - int(rank_only)], device=options.device)
+    numeric = torch.nn.functional.cross_entropy(options[int(rank_only):].unsqueeze(0), truth)
     format_loss = torch.nn.functional.cross_entropy(full_logits.unsqueeze(0), ids[target:target + 1])
     correct = options[target]
     if target:
         other = torch.cat((options[1:target], options[target + 1:])).amax()
+        sibling = torch.nn.functional.softplus(other - correct + settings["sibling_target"])
+        if rank_only:
+            return numeric * 0.65 + format_loss * 0.15 + sibling * 0.20
         review = options[0]
-        separation = (torch.nn.functional.softplus(other - correct + settings["sibling_target"])
-                      + torch.nn.functional.softplus(review - correct + settings["class_over_review_target"])) / 2
+        separation = (sibling + torch.nn.functional.softplus(review - correct + settings["class_over_review_target"])) / 2
     else:
         separation = torch.nn.functional.softplus(options[1:].amax() - correct + settings["review_over_class_target"])
     return numeric * 0.5 + format_loss * 0.15 + separation * 0.35
@@ -81,6 +85,29 @@ def anchored_loss(torch, loss, logits, anchor, ids, target, weight):
     return (1 - weight) * loss + weight * temperature**2 * divergence, True
 
 
+def expand_adapter(model, directory, layers):
+    from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft_model_state_dict
+    from peft.utils.save_and_load import load_peft_weights
+
+    selected = "|".join(str(int(layer)) for layer in layers)
+    targets = rf".*layers\.(?:{selected})\.self_attn\.(q_proj|v_proj)"
+    if sum(bool(re.fullmatch(targets, name)) for name, _ in model.model.named_modules()) != 2 * len(layers):
+        raise ValueError("The expanded adapter targets do not match the pinned model")
+    geometry = LoraConfig.from_pretrained(directory)
+    geometry.target_modules = targets
+    geometry.inference_mode = False
+    weights = load_peft_weights(directory, device="cpu")
+    adapted = get_peft_model(model.model, geometry)
+    set_peft_model_state_dict(adapted, weights)
+    result = get_peft_model_state_dict(adapted)
+    if not weights.keys() < result.keys() or any(not model.torch.equal(value, result[name].detach().cpu())
+                                                  for name, value in weights.items()):
+        raise ValueError("The expanded initialization did not preserve the original adapter tensors")
+    if any(bool(value.detach().count_nonzero()) for name, value in result.items() if name not in weights and ".lora_B" in name):
+        raise ValueError("New adapter modules must start with zero weight contribution")
+    return adapted
+
+
 def fit(config, progress, catalog, prompt_builder, stop, started):
     from peft import PeftModel
 
@@ -89,7 +116,12 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     torch = model.torch
     torch.manual_seed(config["seed"])
     directory, previous = checkpoint_to_load(config)
-    model.model = PeftModel.from_pretrained(model.model, directory, is_trainable=True, local_files_only=True)
+    if layers := config.get("expand_layers"):
+        if config.get("resume"):
+            raise ValueError("Expanding adapter geometry requires a new optimizer")
+        model.model = expand_adapter(model, directory, layers)
+    else:
+        model.model = PeftModel.from_pretrained(model.model, directory, is_trainable=True, local_files_only=True)
     if target := config.get("ranking_anchor"):
         model.model.load_adapter(verify_checkpoint(target), adapter_name="ranking_anchor", local_files_only=True)
         model.model.set_adapter("default")
@@ -204,6 +236,7 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
     matched = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
     measured = []
     reused = Counter()
+    verify_replay = config.get("verify_candidate_replay", False)
     for case_id in config["selection"]:
         if monotonic() >= stop:
             break
@@ -236,6 +269,10 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
                         captured = True
                     else:
                         values = cache.logits()
+                        if verify_replay and arm == "candidate":
+                            if not model.torch.equal(values, logits(model, data)):
+                                raise ValueError("The expanded adapter differs under shared-prefix scoring")
+                            verify_replay = False
                     model.torch.mps.synchronize()
                     result = selected_scores(model, values, ids, paths, monotonic() - start)
                 native = result["free_option"]
@@ -258,7 +295,8 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
     trace = persist(FOLDER / f"{config['id']}.jsonl.gz", measured)
     seconds = monotonic() - started
     return {"trace": trace, "scores": scores, "pairs": len(measured), "seconds": seconds,
-            "pairs_per_minute": 60 * len(measured) / seconds, "reused_scores": reused}
+            "pairs_per_minute": 60 * len(measured) / seconds, "reused_scores": reused,
+            "candidate_replay_verified": bool(config.get("verify_candidate_replay") and not verify_replay)}
 
 
 def main():
