@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import replace
+from functools import cached_property
 import json
 from math import exp, isfinite
 import os
@@ -38,6 +39,7 @@ from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence imp
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_context import ConfidenceContext
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_features import features
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.confidence_pasted_supplier import confidence_evidence
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.review_shortlist import ReviewShortlist
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.sold_subject import SoldSubjectEvidence
 
 
@@ -120,8 +122,12 @@ class ReferenceClassifier(Classifier):
                                                torch_device=model.device).eval()
         self.model = model
 
+    @cached_property
+    def review_shortlist(self):
+        return ReviewShortlist(self.catalog, TITLE_FIELDS, DESCRIPTION_FIELDS)
+
     def review_possibilities(self, result, product, requested, menu, scores, wider_menu):
-        if len(wider_menu) > len(menu):
+        if wider_menu != menu:
             symbols = CHOICES[:len(wider_menu)]
             conversation = prompt(product, self.catalog, wider_menu, self.instructions, symbols=symbols,
                                   unknown_choice_locales=self.recipe["catalog_option_aliases_for_unknown_language"])
@@ -140,6 +146,8 @@ class ReferenceClassifier(Classifier):
         primary = result["Classification"][0]
         options = []
         for symbol, leaf in ranked:
+            if len(options) >= 3 and weights[symbol] < weights[ABSTAIN]:
+                break
             if language := self.catalog.language(requested, leaf):
                 options.append({"Classification": {
                     "ClassificationSystem": primary["ClassificationSystem"],
@@ -194,8 +202,12 @@ class ReferenceClassifier(Classifier):
             if answer == ABSTAIN:
                 return self.finish(product, "needs_review", "no_supported_candidate", requested=requested)
             result = self.finish(product, "needs_review", "ambiguous_product", requested=requested)
-            return self.review_possibilities(result, prompt_product, requested, menu, scores,
-                                             menus["fused_twelve"][:REVIEW_LIMIT])
+            review_menu = menus["fused_twelve"][:REVIEW_LIMIT]
+            if "kruipolie" in product.evidence.casefold():
+                support, candidates = self.review_shortlist.proposals(product.evidence)
+                if support == "penetrating oil with declared lubricant type":
+                    review_menu = candidates[:REVIEW_LIMIT]
+            return self.review_possibilities(result, prompt_product, requested, menu, scores, review_menu)
         language = self.catalog.language(requested, leaf)
         if language is None:
             return self.finish(product, "needs_review", "description_language_unavailable", requested=requested)

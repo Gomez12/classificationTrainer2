@@ -1019,7 +1019,14 @@
     "experiments/runs/teacher-breadth-and-quality-7h-20261201-16-confirm-projection-on-remeasured-protected-families.json",
     "experiments/runs/teacher-breadth-and-quality-7h-20261201-17-remeasure-mps-archive-on-f16.json",
     "experiments/runs/teacher-breadth-and-quality-7h-20261201-18-remeasure-mps-archive-on-f16.json",
-    "experiments/runs/teacher-breadth-and-quality-7h-20261201-19-remeasure-mps-archive-on-f16.json"
+    "experiments/runs/teacher-breadth-and-quality-7h-20261201-19-remeasure-mps-archive-on-f16.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-01-reproduce-wd40-and-isolate-candidate-retrieval.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-02-compare-corroborated-review-retrieval.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-03-score-focused-wd40-and-independent-development.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-04-score-independent-development-reviews-on-metal.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-05-score-independent-confirmation-reviews-on-metal.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-06-verify-focused-review-on-the-actual-xml.json",
+    "experiments/runs/teacher-review-possibilities-1h-20261201-07-verify-wd40-webtest-xml-upload.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1847,9 +1854,12 @@
     "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
     "experiments/evaluations/teacher-improvement-4h-20261130.json",
     "experiments/evaluations/teacher-archive-closure-4h-20261130.json",
-    "experiments/evaluations/teacher-breadth-and-quality-7h-20261201.json"
+    "experiments/evaluations/teacher-breadth-and-quality-7h-20261201.json",
+    "experiments/evaluations/teacher-review-possibilities-1h-20261201.json"
   ],
   "known_problems": [
+    "Some exact supplier reference paths never enter the review shortlist. The development panel offered ten of 17 eligible targets, and the independent confirmation offered eight of ten. Tail filtering cannot recover absent paths.",
+    "The oil rule is limited to corroborated oil wording in a lubricant section. The WD-40 source annotation is Lossingsmiddel and the multilingual catalog labels leave the exact application open. The primary outcome stays a review.",
     "The original supplier baseline produced 149 exact results among 222 eligible cases and 151 appropriate reviews among 274 controls. Adding broadly available companion text made review handling worse.",
     "The neutral top-choice recovery activates on authored catalog-shaped evidence. No activation was seen on 496 genuine original supplier articles.",
     "One frozen original supplier reference uses the generic LED lamp path despite explicit vintage filament evidence. The exact sibling reference merits fresh catalog adjudication before training.",
@@ -1876,6 +1886,8 @@
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Investigate the missing supplier review options using verified product aliases and typed evidence across independent product families before changing the main classification shortlist.",
+    "Expand original-supplier verification for products whose proper choice is present at a low rank. Preserve the measured exact suggestion recall on the frozen review panels.",
     "Improve eight-choice composition using corroborated sold-item evidence and independent retrieval views. Benchmark a frozen candidate on unseen original supplier groups before promotion.",
     "Add verifiable full source evidence for sparse stock-name rows and preserve a separate comparison against the original parsed input.",
     "Retain the explicit supplied-item projection as a scoped experimental candidate. Seek independently verified real inputs that activate it and measure its raw-input reach.",
@@ -2250,6 +2262,15 @@
       "evaluation": "experiments/evaluations/teacher-breadth-and-quality-7h-20261201.json",
       "report": "deliverables/CurrentState/session-teacher-breadth-and-quality-7h-20261201.html",
       "experimental_seconds": 24200.617,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-review-possibilities-1h-20261201",
+      "started_at": "2026-12-01T09:47:43.122201+00:00",
+      "finished_at": "2026-12-01T10:46:09.730719+00:00",
+      "evaluation": "experiments/evaluations/teacher-review-possibilities-1h-20261201.json",
+      "report": "deliverables/CurrentState/session-teacher-review-possibilities-1h-20261201.html",
+      "experimental_seconds": 3009.843,
       "status": "completed"
     }
   ],
@@ -3695,8 +3716,8 @@
       "path": "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1.json",
       "sha256": "0a00e7930da80574353ee3b7bd51e6918effd3fa09787f160d19d581b15e9967",
       "extended_output": {
-        "path": "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1-review-possibilities.json",
-        "sha256": "0b717374a860893702334c6b82e1f7712d6fe5153429a791d54a39936c68fd4e"
+        "path": "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1-focused-review.json",
+        "sha256": "0212afd8188306e5d9d591754432970d10c6eb6f5e2a498d37b2b2ed1ca3a8d6"
       }
     },
     "latest_confidence_calibration": {
@@ -4018,6 +4039,47 @@
       "independent_reviews": 4,
       "independent_review_controls": 4,
       "original_supplier_activations": 0
+    },
+    "review_suggestion_policy": {
+      "status": "active_experimental_cpu_preview",
+      "catalog": "ezbase-574510655b86489b2bfb",
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+        "steps": 912,
+        "examples": 11434,
+        "files": {
+          "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+          "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+          "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "profile": {
+        "path": "tasks/ezbaseclassification/deliverables/agenttrained/resources/ezbase-context-912-confidence-cpu-v3-input3-role1-focused-review.json",
+        "sha256": "0212afd8188306e5d9d591754432970d10c6eb6f5e2a498d37b2b2ed1ca3a8d6"
+      },
+      "penetrating_oil_scope": "A Dutch penetrating-oil title and independent short description must agree with the declared lubricant type. Aerosol packaging can add the lubricating-spray option.",
+      "tail_policy": {
+        "kind": "abstention",
+        "minimum": 3
+      },
+      "development": {
+        "path": ".artifacts/ezbaseclassification/teacher-review-possibilities-1h-20261201/teacher-review-possibilities-1h-20261201-04-score-independent-development-reviews-on-metal.json",
+        "sha256": "57a7d35aa8854cebcb62f5961171fdd15e803bf6ca115b451ef94b62a9085e67"
+      },
+      "confirmation": {
+        "path": ".artifacts/ezbaseclassification/teacher-review-possibilities-1h-20261201/teacher-review-possibilities-1h-20261201-05-score-independent-confirmation-reviews-on-metal.json",
+        "sha256": "53f06be39ce7f34782efcd4a902f7f3c78be66a93013136aa0af27dfb0bd76b2"
+      },
+      "live_verification": {
+        "path": ".artifacts/ezbaseclassification/teacher-review-possibilities-1h-20261201/teacher-review-possibilities-1h-20261201-06-verify-focused-review-on-the-actual-xml.json",
+        "sha256": "96f0a1cb2ef8b8bec83765b0ff8633463b5026a364fecf54456919e214060733"
+      },
+      "webtest_verification": {
+        "path": ".artifacts/ezbaseclassification/teacher-review-possibilities-1h-20261201/teacher-review-possibilities-1h-20261201-07-verify-wd40-webtest-xml-upload.json",
+        "sha256": "8766b41cdb1b0cb67e75dd54cb5a9884a574c29ead930d033009049879129b6b"
+      }
     }
   },
   "teacher_followup_series": {
