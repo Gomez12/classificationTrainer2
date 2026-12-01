@@ -986,7 +986,21 @@
     "experiments/runs/teacher-improvement-4h-20261130-06-supplier-low-score-confirmation.json",
     "experiments/runs/teacher-improvement-4h-20261130-07-continue-archive-coverage.json",
     "experiments/runs/teacher-improvement-4h-20261130-08-continue-archive-coverage.json",
-    "experiments/runs/teacher-improvement-4h-20261130-09-continue-archive-coverage.json"
+    "experiments/runs/teacher-improvement-4h-20261130-09-continue-archive-coverage.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-01-complete-protected-teacher-archive.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-02-measure-reviewed-original-suppliers.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-03-audit-native-option-depth.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-04-test-second-supplier-shortlist.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-05-fit-evidence-dependent-supplier-review.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-06-confirm-evidence-dependent-supplier-review.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-07-verify-supplemental-teacher-cases.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-08-replay-supplemental-unfitted-leaves.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-09-complete-supplemental-unfitted-leaves.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-10-isolate-historical-candidate-menu-effect.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-11-replay-supplemental-fitted-families.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-12-expand-supplied-item-confirmation.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-13-extend-supplemental-fitted-paths.json",
+    "experiments/runs/teacher-archive-closure-4h-20261130-14-final-fitted-variant-window.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1812,10 +1826,13 @@
     "experiments/evaluations/teacher-mlx-quantized-20261130.json",
     "experiments/evaluations/teacher-gguf-precision-metal-20261130.json",
     "experiments/evaluations/teacher-gguf-one-hour-20261130.json",
-    "experiments/evaluations/teacher-improvement-4h-20261130.json"
+    "experiments/evaluations/teacher-improvement-4h-20261130.json",
+    "experiments/evaluations/teacher-archive-closure-4h-20261130.json"
   ],
   "known_problems": [
-    "The cumulative archive replay measured 83.7% exact level-four classifications on 15,629 evaluated reference paths. Most misses involve a nearby offered class or an eligible review.",
+    "The full protected archive replay measured 83.7% exact level-4 classification on 16,523 distinct paths. 1,441 wrong outcomes used the correct level-three family.",
+    "The original supplier baseline issued 123 unsupported classes for review controls. The exact option was absent for 30 eligible supplier cases.",
+    "The independent supplier review guard transferred on one corrected wrong path. Its observed quality supports scoped experimentation.",
     "The independent difficult supplier panel offered only six of thirteen exact paths. Explicit role projection had no activations on original supplier inputs.",
     "The breadth-first archival replay reached 1,208/1,476 exact level-4 labels. Most misses already had the exact leaf available. The archived controls and historical menus are retrospective synthetic evidence.",
     "The independent 192-family synthetic confirmation returned 84.0 percent overall level-4 exactness, below the 90 percent broadening guide. Six eligible abstentions had the correct option at the top of the raw model scores.",
@@ -1837,9 +1854,10 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Score the remaining 894 protected exact archive paths using the locked F16 baseline, prioritizing unseen strata.",
+    "Improve eight-choice composition using corroborated sold-item evidence and independent retrieval views. Benchmark a frozen candidate on unseen original supplier groups before promotion.",
+    "Add verifiable full source evidence for sparse stock-name rows and preserve a separate comparison against the original parsed input.",
+    "Continue the 4,432 missing positively fitted diagnostic paths using the frozen supplemental corpus when wider replay is useful.",
     "Retain the explicit supplied-item projection as a scoped experimental candidate. Seek independently verified real inputs that activate it and measure its raw-input reach.",
-    "Investigate retrieval of exact variant options on original suppliers and high-risk sibling errors before changing the general review threshold.",
     "Test sibling selection and the ambiguity margin on fresh matched catalog and reviewed supplier panels. Prioritize explicit supplied-item variants, compare against the signed preview, and preserve appropriate review controls.",
     "Validate generic-title and qualified-variant confidence on original supplier records containing both actual corroboration and explicit text conflicts.",
     "Investigate the remaining broad exact-choice misses and explicit sold-item cues before relaxing decision margins. Confirm any candidate policy on independent negative and exact source articles.",
@@ -2193,6 +2211,15 @@
       "evaluation": "experiments/evaluations/teacher-improvement-4h-20261130.json",
       "report": "deliverables/CurrentState/session-teacher-improvement-4h-20261130.html",
       "experimental_seconds": 13776.08,
+      "status": "completed"
+    },
+    {
+      "id": "teacher-archive-closure-4h-20261130",
+      "started_at": "2026-11-30T20:48:17.488317+00:00",
+      "finished_at": "2026-12-01T00:47:07.850276+00:00",
+      "evaluation": "experiments/evaluations/teacher-archive-closure-4h-20261130.json",
+      "report": "deliverables/CurrentState/session-teacher-archive-closure-4h-20261130.html",
+      "experimental_seconds": 13515.657,
       "status": "completed"
     }
   ],
@@ -3798,7 +3825,70 @@
         "control_regressions": 0,
         "independent_supplier_articles": 113,
         "independent_supplier_activations": 0
+      },
+      "expanded_f16_confirmation": {
+        "receipt": {
+          "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-12-expand-supplied-item-confirmation.json",
+          "sha256": "78e8de0ee9326e729967fa59f67f2c56ea3b44d00d0a7986a94d43a81c671b89"
+        },
+        "scoped": {
+          "cases": 267,
+          "before": 171,
+          "after": 246,
+          "correct_gains": 75,
+          "correct_regressions": 0,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 42
+        },
+        "ordinary_cases": 100,
+        "control_cases": 44,
+        "new_correct_reviews": 0,
+        "lost_correct_reviews": 0
       }
+    },
+    "evidence_dependent_supplier_review_candidate": {
+      "status": "retained_scoped_experiment",
+      "catalog": "ezbase-574510655b86489b2bfb",
+      "backend": "f16-metal",
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+        "steps": 912,
+        "examples": 11434,
+        "files": {
+          "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+          "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+          "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+          "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+          "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+        }
+      },
+      "activation": "Apply the fixed review guard to an issued original supplier path only when the profile score is at most 0.05, fewer than half of its caption terms appear in supplied evidence, and none of four retrieval views ranks the path in its first five options.",
+      "policy": {
+        "maximum_confidence": 0.05,
+        "minimum_caption_coverage": 0.5,
+        "minimum_votes": 1
+      },
+      "development": {
+        "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-05-fit-evidence-dependent-supplier-review.json",
+        "sha256": "7b2a8c221775584c393ed98b58e8825aea7c3263b1cb83976c17655b814cbd7a"
+      },
+      "confirmation": {
+        "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-06-confirm-evidence-dependent-supplier-review.json",
+        "sha256": "7a671ba9b90014329bc7355a3c92dd2cd733953a1ef660a2094f2284f4180bc1"
+      },
+      "paired_confirmation": {
+        "eligible": {
+          "correct_gains": 0,
+          "correct_regressions": 0,
+          "extra_wrong_issues": 0,
+          "fewer_wrong_issues": 1
+        },
+        "review_controls": {
+          "new_correct_reviews": 0,
+          "lost_correct_reviews": 0
+        }
+      },
+      "confirmation_cases": 166
     }
   },
   "teacher_followup_series": {

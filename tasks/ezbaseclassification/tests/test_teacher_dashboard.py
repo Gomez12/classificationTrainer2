@@ -9,8 +9,8 @@ import unittest
 
 from framework.methodology.state import digest
 from teacher_dashboard import (
-    CURRENT_SUPPLIER, SUPPLIER, Coverage, archive_replay_panel, catalog_panel, coverage_changes, coverage_history,
-    evidence_reach, reach_bar, reviewed_archive_replays, segment_results,
+    CURRENT_SUPPLIER, SUPPLIER, Coverage, additional_replay_panel, archive_replay_panel, catalog_panel, coverage_changes,
+    coverage_history, evidence_reach, reach_bar, reviewed_archive_replays, segment_results,
 )
 
 
@@ -146,6 +146,26 @@ class DashboardTests(unittest.TestCase):
             self.assertIn("50,0% van de productfamilies", html)
             journal.write_text(json.dumps({**config, "inputs": {selected["path"]: "earlier-hash"}}))
             self.assertEqual(list(reviewed_archive_replays(*args)), [])
+
+    def test_supplemental_and_original_supplier_replays_have_separate_denominators(self):
+        identity = {"catalog": "a", "checkpoint": {"steps": 912}}
+        end = {
+            "supplemental_archive_replay": {
+                **identity,
+                "unfitted": {"current_exact": 6, "historical_exact": 7, "eligible": 8, "pairs": 8, "available": 8},
+                "fitted": {"current_exact": 9, "historical_exact": 10, "eligible": 11, "pairs": 11, "available": 30},
+            },
+            "reviewed_supplier_replay": {
+                **identity, "records": 15, "correct": 5, "eligible": 7, "reviewed": 4, "controls": 8,
+            },
+        }
+        archives = {"session": {"final": end}}
+        html = additional_replay_panel(archives, "a", identity["checkpoint"])
+        self.assertIn("6 / 8", html)
+        self.assertIn("11 / 30", html)
+        self.assertIn("5 / 7 exacte classificaties", html)
+        self.assertIn("4 / 8 terechte reviews", html)
+        self.assertEqual(additional_replay_panel(archives, "a", {"steps": 1104}), "")
 
 
 if __name__ == "__main__":

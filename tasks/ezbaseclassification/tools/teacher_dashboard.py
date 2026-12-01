@@ -142,6 +142,32 @@ def reviewed_archive_replays(task, archives, catalog, selection, selected, previ
                 break
 
 
+def additional_replay_panel(archives, catalog, checkpoint):
+    results = []
+    for key, title in (("supplemental_archive_replay", "Aanvullende Teacher-vergelijkingen"),
+                       ("reviewed_supplier_replay", "Beoordeelde leveranciersartikelen")):
+        for session, archive in reversed(archives.items()):
+            data = archive.get("final", {}).get(key)
+            if not data or data["catalog"] != catalog or data["checkpoint"] != checkpoint:
+                continue
+            if key == "supplemental_archive_replay":
+                details = table(("Trainingsblootstelling per pad", "F16 exact", "Teacher exact", "Getest"), [
+                    (label, exact_text(item["current_exact"], item["eligible"]),
+                     exact_text(item["historical_exact"], item["eligible"]), exact_text(item["pairs"], item["available"]))
+                    for label, item in (("Zonder positief trainingsvoorbeeld", data["unfitted"]),
+                                        ("Met positief trainingsvoorbeeld", data["fitted"]))
+                ])
+            else:
+                details = (
+                    f"<p>{number(data['records'])} productgroepen · "
+                    f"{exact_text(data['correct'], data['eligible'])} exacte classificaties · "
+                    f"{exact_text(data['reviewed'], data['controls'])} terechte reviews.</p>"
+                )
+            results.append(f"<h3>{title}</h3>{details}<p class='note'>{session_link(session, 'Meting en methode')}</p>")
+            break
+    return "".join(results)
+
+
 def evidence_reach(task, archives, selection, catalog, selected, preview):
     synthetic, supplier = EvidenceReach(), EvidenceReach()
     matching = set()
@@ -660,11 +686,13 @@ def render_dashboard(task, state, progress, path):
         date = local_time(sessions[latest_confirmed]["finished_at"]).strftime("%d-%m-%Y")
         confirmation = f"<p class='note'>Laatste kwaliteitsmeting {session_link(latest_confirmed, date)}.</p>"
     replay_result = archive_replay_panel(*latest_replay) if latest_replay else ""
+    additional_replays = additional_replay_panel(archives, catalog, selection.get("reference_checkpoint"))
     overview = (
         f"{confirmation}{replay_result}<div class='stats'>{cards}</div>"
         "<p class='note overview-note'>De scores gelden voor de genoemde proeven. "
         "De balken tellen elk getoetst niveau-4-pad één keer binnen de beschikbare, beoordeelde meetdata. "
         "Bij leveranciersartikelen tellen alleen bevestigde referentiepaden mee.</p>"
+        f"{additional_replays}"
     )
     if not latest_replay and (replay_path := state["datasets"].get("protected_catalog_replay")):
         replay_file = task / replay_path
@@ -714,8 +742,8 @@ def render_dashboard(task, state, progress, path):
             f"Laatste update {updated}. "
             f"{session_link(progress['session'], 'Actief sessieverslag')}.</p>"
         )
-        latest = progress["runs"][-1] if progress["runs"] else {}
-        breadth = running.get("hill_metrics") or latest.get("hill_metrics", {})
+        recent_metrics = (run.get("hill_metrics", {}) for run in (running, *reversed(progress["runs"])))
+        breadth = max(recent_metrics, key=lambda metrics: metrics.get("cumulative_pairs", 0))
         if "cumulative_pairs" in breadth:
             paths = (f"{number(breadth['cumulative_exact_paths'])} geteste niveau-4-paden · "
                      if "cumulative_exact_paths" in breadth else "")

@@ -1,0 +1,56 @@
+{
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+    "steps": 912,
+    "examples": 11434,
+    "files": {
+      "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+      "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+      "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+      "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+      "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+    }
+  },
+  "current_catalog": ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz",
+  "models": [
+    {
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871"
+    }
+  ],
+  "id": "teacher-archive-closure-4h-20261130-03-audit-native-option-depth",
+  "config_version": "1",
+  "run_limit_seconds": 360,
+  "panels": {
+    "reviewed original supply": {
+      "path": ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-03-audit-native-option-depth-panel.jsonl.gz",
+      "records": 330,
+      "sha256": "bb4fb3a103ba4ba65d725c8bc874468f527b6942e9369aeefc9871a314bd2471",
+      "payload_sha256": "708cecdd2833b7aea90c6fec6f181b36726d06245a2aa7d80ed6c5feec98bf15"
+    }
+  },
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-direct-catalog-9h-20261128-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-03-audit-native-option-depth-panel.jsonl.gz": "bb4fb3a103ba4ba65d725c8bc874468f527b6942e9369aeefc9871a314bd2471",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-02-measure-reviewed-original-suppliers.json": "ccda75aec579d826bd1bb767685e864398c2535893390d8fceb11a95d6fb8508",
+    ".artifacts/ezbaseclassification/teacher-archive-closure-4h-20261130/teacher-archive-closure-4h-20261130-02-measure-reviewed-original-suppliers.jsonl.gz": "3406f7736167ad135f56cd368f39af8dd93418f237db5d92c30f758400d80c89"
+  },
+  "implementations": {
+    "tools/hill_native_shortlist_depth.py": "4a2abbbc78227495913afcfbc2d952700e6cc0b470e06cdea167135179766665",
+    "tools/breadth_retrieval.py": "d4cf97516f42ba53f0df400eee24c5323e35dd4d9411ebf122545c4a9ca98654",
+    "tools/hill_panels.py": "683fc8c7474a08b66ada127579432a2c48271ecf93cb9f1c43cdbc4dbe4cec4a",
+    "tools/hill_native_retrieval.py": "170cc61084f3b27cdc348b56ecdf72e350800d81a91319dd4270821e3c62d55f",
+    "tools/hill_multiview_menus.py": "c16e0f985417de8230a9eff1df5852ce85b99d5c76a13f7700231b2853f394f8"
+  },
+  "hypothesis": "Profiling the existing independent retrieval views to 48 options will identify how many verified missing leaves can be recovered through ranking and how many still require new input evidence or retrieval signals.",
+  "scope": "CPU-only option audit on all 330 frozen development groups and their measured eight-choice menus. No confirmation groups or model forwards.",
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_native_shortlist_depth.py",
+    "--config",
+    "experiments/configs/teacher-archive-closure-4h-20261130-03-audit-native-option-depth.json"
+  ]
+}
