@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter, defaultdict
-from hashlib import sha256
 import json
 from math import exp, isfinite
 import os
@@ -72,8 +71,8 @@ def logits(model, batch):
     return model.model(**batch, use_cache=False, logits_to_keep=1).logits[0, -1].float()
 
 
-def save_checkpoint(config, progress, model, optimizer, events, offsets):
-    step = offsets + len(events)
+def save_checkpoint(config, progress, model, optimizer, events):
+    step = len(events)
     output = FOLDER / f"{config['id']}-step-{step:04d}"
     model.model.save_pretrained(output, safe_serialization=True)
     model.torch.save(optimizer.state_dict(), output / "optimizer.pt")
@@ -95,16 +94,19 @@ def fit(config, progress, model, catalog, ids, stop, started):
     if not trainable:
         raise ValueError("The continuation adapter has no trainable parameters")
     optimizer = torch.optim.AdamW(trainable, lr=config["learning_rate"])
-    offset = 0
+    previous_events = []
     if config.get("resume"):
         previous = read_json(inherited / "training.json")
         if previous["training_sha256"] != config["training"]["sha256"]:
             raise ValueError("The inherited numeric curriculum changed")
-        offset = previous["optimizer_steps"]
+        previous_events = previous["events"]
+        if len(previous_events) != previous["optimizer_steps"]:
+            raise ValueError("The numeric checkpoint lacks its cumulative optimizer history")
         optimizer.load_state_dict(torch.load(inherited / "optimizer.pt", weights_only=True, map_location="cpu"))
         for state in optimizer.state.values():
             for name in ("exp_avg", "exp_avg_sq"):
                 state[name] = state[name].to(model.device)
+    offset = len(previous_events)
     source = rows(config["training"])
     width_cycle = config["widths"]
     target = min(config["maximum_updates"], len(source) - offset)
@@ -129,7 +131,8 @@ def fit(config, progress, model, catalog, ids, stop, started):
                        "language": row["language"], "format": row["format"]})
         completed = len(events)
         if completed in (1, 3) or completed % config["checkpoint_every"] == 0:
-            checkpoints[str(offset + completed)] = save_checkpoint(config, progress, model, optimizer, events, offset)
+            checkpoints[str(offset + completed)] = save_checkpoint(config, progress, model, optimizer,
+                                                                    previous_events + events)
             update_current(phase=f"Trained on {completed} independent numeric examples", device="mps",
                            hill_metrics={"training examples": completed,
                                          "trained with 200 choices": sum(e["width"] == 200 for e in events),
@@ -137,7 +140,8 @@ def fit(config, progress, model, catalog, ids, stop, started):
     if not events:
         raise TimeoutError("No numeric optimizer update finished")
     final_step = str(offset + len(events))
-    final_checkpoint = checkpoints.get(final_step) or save_checkpoint(config, progress, model, optimizer, events, offset)
+    final_checkpoint = checkpoints.get(final_step) or save_checkpoint(config, progress, model, optimizer,
+                                                                        previous_events + events)
     seconds = monotonic() - started
     return {"checkpoint": final_checkpoint, "checkpoints": checkpoints, "training": {
         "examples": len(events), "wide_examples": sum(e["width"] == 200 for e in events), "updates": len(events),
@@ -177,6 +181,8 @@ def summarize(measured, arm):
                         "top_three": int(bool(expected and expected in answer["ranked"][:3])),
                         "top_ten": int(bool(expected and expected in answer["ranked"])),
                         "offered": int(bool(expected and expected in answer["offered"])),
+                        "free_numeric_format": int(answer["free_option"] is not None),
+                        "free_numeric_exact": int(bool(expected and answer["free_prediction"] == expected)),
                         "full_200": int(len(row["paths"]) == MAX_OPTIONS)})
         if expected:
             groups[row["group"]].update({"eligible": 1, "correct": int(prediction == expected)})
@@ -199,6 +205,7 @@ def compare(config, progress, model, catalog, ids, stop, started):
     train = rows(config["training"])
     blocked = {case["group"] for case in train} | {case["expected"].rpartition("/")[0] for case in train if case["expected"]}
     source = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
+    valid_tokens = {token: number for number, token in enumerate(ids.tolist())}
     measured = []
     for case_id in config["selection"]:
         if monotonic() >= stop:
@@ -216,10 +223,14 @@ def compare(config, progress, model, catalog, ids, stop, started):
             model.model.set_adapter(arm)
             arm_start = monotonic()
             with model.torch.inference_mode():
-                scores = logits(model, data)[ids[:len(paths) + 1]].tolist()
+                full_logits = logits(model, data)
+                scores = full_logits[ids[:len(paths) + 1]].tolist()
+                greedy = valid_tokens.get(int(full_logits.argmax()))
             if not all(map(isfinite, scores)):
                 raise ValueError("The evaluated numeric scores are non-finite")
-            outcomes[arm] = decision(scores, paths, config["decision_margin"], monotonic() - arm_start)
+            native = greedy if greedy is not None and greedy <= len(paths) else None
+            outcomes[arm] = {**decision(scores, paths, config["decision_margin"], monotonic() - arm_start),
+                             "free_option": native, "free_prediction": paths[native - 1] if native else None}
         measured.append({"id": case_id, "group": case["group"], "expected": expected, "cohort": case["cohort"],
                          "format": case["format"], "language": case["language"], "paths": paths, "arms": outcomes,
                          "prompt_tokens": data["input_ids"].size(1)})
@@ -253,6 +264,7 @@ def main():
     reference = progress["model"]
     if not __import__("torch").backends.mps.is_available():
         raise RuntimeError("The numeric experiment requires the local PyTorch Metal device")
+    __import__("torch").manual_seed(config["seed"])
     update_current(phase="Loading the full-precision input checkpoint on Metal", device="mps")
     model = SemanticModel(ROOT / reference["download_path"], reference, device="mps")
     fitted = config["mode"] == "fit"
