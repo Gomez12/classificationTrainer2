@@ -51,10 +51,12 @@ def token_ids(model):
     return model.torch.tensor([ids[0] for ids in options], device=model.device)
 
 
-def training_menu(row, width, catalog, seed, position, policy):
+def training_menu(row, width, catalog, seed, position, policy, *, withholding_period=11):
     rng = Random(f"{seed}|{position}|{row['id']}")
     expected = row["expected"]
-    protected_target = expected if position % 11 != 7 else None
+    protected_target = expected
+    if withholding_period and position % withholding_period == withholding_period - 4:
+        protected_target = None
     available = [path for path in row["menus"][policy] if path != expected]
     menu = available[:width - bool(protected_target)]
     if protected_target:

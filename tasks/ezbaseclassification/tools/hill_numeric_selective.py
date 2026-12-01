@@ -1,0 +1,216 @@
+"""Fit and compare single-prompt, 200-path numeric decisions with separate review supervision."""
+
+import argparse
+from collections import Counter
+import os
+from pathlib import Path
+from statistics import fmean
+from time import monotonic
+
+from development_scale import persist
+from framework.methodology.state import ROOT, digest, read_json, write_json
+from hill_confidence_fit import rows
+from hill_evaluate import verify_checkpoint
+from hill_model import assert_inputs, bounded_stop
+from hill_numeric_data import families
+from hill_numeric_margin_audit import classify_numeric
+from hill_numeric_model import logits, numeric_prompt, summarize, token_ids, training_menu
+from hill_numeric_suffix import SharedAdapterSuffix, load_models, selected_scores, tree_prompt
+from tasks.ezbaseclassification.deliverables.Cliscript.classify import load_reference
+from teacher import FOLDER, PROGRESS, update_current
+
+from runtime.semantic import SemanticModel
+
+
+def checkpoint_to_load(config):
+    resume = config.get("resume")
+    if not resume:
+        return verify_checkpoint(config["initialize_adapter"]), []
+    path = verify_checkpoint(resume)
+    prior = read_json(path / "training.json")
+    previous = prior["config"]
+    if prior["training_sha256"] != config["training"]["sha256"] or previous["seed"] != config["seed"]:
+        raise ValueError("The restored optimizer uses a different numeric schedule")
+    if prior["optimizer_steps"] != len(prior["events"]):
+        raise ValueError("The restored optimizer misses its history")
+    return path, prior["events"]
+
+
+def save(config, progress, model, optimizer, events):
+    step = len(events)
+    path = FOLDER / f"{config['id']}-step-{step:04d}"
+    model.model.save_pretrained(path, safe_serialization=True)
+    model.torch.save(optimizer.state_dict(), path / "optimizer.pt")
+    write_json(path / "training.json", {"events": events, "config": config, "optimizer_steps": step,
+                                       "training_sha256": config["training"]["sha256"],
+                                       "model_revision": progress["model"]["revision"]})
+    return {"path": path.relative_to(ROOT).as_posix(), "steps": step, "examples": len(events),
+            "files": {file.name: digest(file) for file in path.iterdir() if file.is_file()}}
+
+
+def selective_loss(torch, full_logits, ids, target, settings):
+    options = full_logits[ids]
+    truth = torch.tensor([target], device=options.device)
+    numeric = torch.nn.functional.cross_entropy(options.unsqueeze(0), truth)
+    format_loss = torch.nn.functional.cross_entropy(full_logits.unsqueeze(0), ids[target:target + 1])
+    correct = options[target]
+    if target:
+        other = torch.cat((options[1:target], options[target + 1:])).amax()
+        review = options[0]
+        separation = (torch.nn.functional.softplus(other - correct + settings["sibling_target"])
+                      + torch.nn.functional.softplus(review - correct + settings["class_over_review_target"])) / 2
+    else:
+        separation = torch.nn.functional.softplus(options[1:].amax() - correct + settings["review_over_class_target"])
+    return numeric * 0.5 + format_loss * 0.15 + separation * 0.35
+
+
+def fit(config, progress, catalog, prompt_builder, stop, started):
+    from peft import PeftModel
+
+    reference = progress["model"]
+    model = SemanticModel(ROOT / reference["download_path"], reference, device="mps")
+    torch = model.torch
+    torch.manual_seed(config["seed"])
+    directory, previous = checkpoint_to_load(config)
+    model.model = PeftModel.from_pretrained(model.model, directory, is_trainable=True, local_files_only=True)
+    if config.get("resume") and config.get("reset_optimizer"):
+        raise ValueError("Use a separate initialization when resetting the optimizer")
+    parameters = [parameter for parameter in model.model.parameters() if parameter.requires_grad]
+    if not parameters:
+        raise ValueError("The numeric fit requires trainable adapter weights")
+    optimizer = torch.optim.AdamW(parameters, lr=config["learning_rate"])
+    if config.get("resume"):
+        optimizer.load_state_dict(torch.load(directory / "optimizer.pt", weights_only=True, map_location="cpu"))
+        for state in optimizer.state.values():
+            for name in ("exp_avg", "exp_avg_sq"):
+                state[name] = state[name].to(model.device)
+    source = rows(config["training"])
+    if [row["id"] for row in source[:len(previous)]] != [row["id"] for row in previous]:
+        raise ValueError("The current schedule differs from the restored training history")
+    model.model.train()
+    ids = token_ids(model)
+    events = []
+    saved = {}
+    recent = monotonic()
+    end = min(len(source), len(previous) + config["updates"])
+    valid_paths = set(catalog.leaves)
+    for position in range(len(previous), end):
+        if monotonic() >= stop:
+            break
+        row = source[position]
+        paths, answer = training_menu(row, 200, catalog, config["seed"], position, config["policy"],
+                                      withholding_period=config["withholding_period"])
+        if len(set(paths)) != 200 or set(paths) - valid_paths:
+            raise ValueError("Each training instruction must contain 200 valid catalog classes")
+        data = model.encode(prompt_builder(catalog, row["evidence"], row["language"], paths))
+        optimizer.zero_grad(set_to_none=True)
+        full = logits(model, data)
+        loss = selective_loss(torch, full, ids, answer, config["loss"])
+        if not bool(torch.isfinite(loss)):
+            raise ArithmeticError("The selective training loss is not finite")
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(parameters, 1.0, error_if_nonfinite=True)
+        optimizer.step()
+        events.append({"id": row["id"], "group": row["group"], "expected": row["expected"], "width": 200,
+                       "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
+                       "language": row["language"], "format": row["format"]})
+        count = len(events)
+        if count == 1 or count % 4 == 0:
+            saved[str(position + 1)] = save(config, progress, model, optimizer, previous + events)
+        if count == 1 or monotonic() - recent >= 50:
+            recent = monotonic()
+            update_current(phase=f"Fitted {count} new examples with exactly 200 numeric options", device="mps",
+                           hill_metrics={"new training families": count, "cumulative updates": position + 1,
+                                         "latest loss": events[-1]["loss"]}, checkpoints=saved)
+    if not events:
+        raise TimeoutError("The 200-route fit completed no optimizer updates")
+    final = saved.get(str(len(previous) + len(events))) or save(config, progress, model, optimizer, previous + events)
+    seconds = monotonic() - started
+    return {"checkpoint": final, "checkpoints": saved, "training": {
+        "new_groups": len(events), "total_updates": len(previous) + len(events), "width": 200,
+        "review_targets": sum(event["answer"] == 0 for event in events),
+        "languages": Counter(row["language"] for row in events), "formats": Counter(row["format"] for row in events),
+        "mean_tokens": fmean(row["tokens"] for row in events), "mean_loss": fmean(row["loss"] for row in events),
+        "seconds": seconds, "groups_per_minute": 60 * len(events) / seconds}}
+
+
+def compare(config, progress, catalog, prompt_builder, stop, started):
+    model = load_models(progress, config)
+    ids = token_ids(model)
+    cache = SharedAdapterSuffix(model.model) if config.get("shared_prefix") else None
+    training = rows(config["training"])
+    blocked = families(training)
+    matched = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
+    measured = []
+    for case_id in config["selection"]:
+        if monotonic() >= stop:
+            break
+        case = matched[case_id]
+        if families([case]) & blocked:
+            raise ValueError("The registered scoring panel overlaps the numeric curriculum")
+        paths = case["menus"][config["policy"]]
+        if len(paths) != 200 or len(set(paths)) != 200:
+            raise ValueError("Each paired prompt must present exactly 200 distinct classes")
+        data = model.encode(prompt_builder(catalog, case["evidence"], case["language"], paths))
+        arms = {}
+        with model.torch.inference_mode():
+            for i, arm in enumerate(config["adapters"]):
+                model.model.set_adapter(arm)
+                start = monotonic()
+                if cache is None:
+                    values = logits(model, data)
+                elif i == 0:
+                    with cache.capture():
+                        values = logits(model, data)
+                else:
+                    values = cache.logits()
+                model.torch.mps.synchronize()
+                result = selected_scores(model, values, ids, paths, monotonic() - start)
+                native = result["free_option"]
+                result["free_prediction"] = paths[native - 1] if native else None
+                policy = config["decision"][arm]
+                result["prediction"] = classify_numeric(paths, result["scores"], policy["sibling_margin"], policy["review_margin"])
+                arms[arm] = result
+        measured.append({"id": case_id, "group": case["group"], "expected": case["expected"], "cohort": case["cohort"],
+                         "format": case["format"], "language": case["language"], "paths": paths, "arms": arms,
+                         "tokens": data["input_ids"].shape[1]})
+        if len(measured) == 1 or len(measured) % 4 == 0:
+            update_current(phase=f"Compared numeric models on {len(measured)} new 200-route inputs", device="mps",
+                           hill_metrics={"paired cases": len(measured)})
+    if not measured:
+        raise TimeoutError("The fixed comparison completed no paired inputs")
+    scores = {}
+    for cohort in {row["cohort"] for row in measured}:
+        records = [row for row in measured if row["cohort"] == cohort]
+        scores[cohort] = {arm: summarize(records, arm) for arm in config["adapters"]}
+    trace = persist(FOLDER / f"{config['id']}.jsonl.gz", measured)
+    seconds = monotonic() - started
+    return {"trace": trace, "scores": scores, "pairs": len(measured), "seconds": seconds,
+            "pairs_per_minute": 60 * len(measured) / seconds}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", required=True, type=Path)
+    config = read_json(parser.parse_args().config)
+    assert_inputs(config)
+    started = monotonic()
+    progress = read_json(PROGRESS)
+    training = config["mode"] == "fit"
+    stop = bounded_stop(started, config, progress, reserve=100 if training else 65)
+    catalog = load_reference()[2]
+    if catalog.version != config["catalog"]:
+        raise ValueError("The registered catalog differs from the loaded reference")
+    os.environ.setdefault("HF_MODULES_CACHE", str(ROOT / ".artifacts/ezbaseclassification/web-test/transformers-modules"))
+    builder = {"tree": tree_prompt, "previous": numeric_prompt}[config["prompt_layout"]]
+    method = fit if training else compare
+    result = method(config, progress, catalog, builder, stop, started)
+    output = FOLDER / f"{config['id']}.json"
+    write_json(output, {"catalog": catalog.version, **result})
+    summary = {"paired cases": result["pairs"], "pairs per minute": result["pairs_per_minute"]} if not training else {}
+    update_current(phase="Saved the 200-route numeric experiment", device="mps", **result, hill_metrics=summary,
+                   provenance={"path": output.relative_to(ROOT).as_posix(), "sha256": digest(output)})
+
+
+if __name__ == "__main__":
+    main()
