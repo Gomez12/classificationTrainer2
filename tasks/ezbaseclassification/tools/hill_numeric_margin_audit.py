@@ -22,7 +22,9 @@ def best_path(paths, scores):
 
 def classify_numeric(paths, scores, margin, review_margin):
     answer, lead, review_lead = best_path(paths, scores)
-    return answer if answer and lead >= margin and review_lead > review_margin else None
+    if answer and lead >= margin and review_lead >= review_margin and (review_margin < 0 or review_lead > 0):
+        return answer
+    return None
 
 
 def audit(cases, rules):
@@ -44,7 +46,8 @@ def audit(cases, rules):
                                 "offered_exact": int(bool(expected and expected in paths)),
                                 "ranking_exact": int(bool(expected and top == expected))})
                 if expected and top == expected and not choice:
-                    outcome.update({"exact_blocked_by_review": int(review_lead <= review_margin),
+                    blocked_by_review = review_lead < review_margin or (review_margin >= 0 and review_lead == 0)
+                    outcome.update({"exact_blocked_by_review": int(blocked_by_review),
                                     "exact_blocked_by_sibling": int(lead < margin)})
             if expected and top == expected and not result["prediction"] and len(examples) < 18:
                 examples.append({"id": row["id"], "group": row["group"], "cohort": row["cohort"], "arm": arm,
