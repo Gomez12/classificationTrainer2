@@ -20,7 +20,31 @@ from tasks.ezbaseclassification.deliverables.Cliscript.classify import Reference
 from teacher import FOLDER, PROGRESS, update_current
 
 
+def reviewed_supplier_panel(config, catalog):
+    manifest = read_json(ROOT / config["supplier_verification"])
+    archive = {row["id"]: row for row in rows(manifest["source"])}
+    occupied = families(config["previous_events"])
+    for desc in config["protected_panels"]:
+        occupied.update(families(rows(desc)))
+    panel = []
+    for native_case in manifest["verified"]:
+        row = archive[native_case["id"]]
+        if (row["expected"] != native_case["expected"] or row["expected"] not in catalog.nodes
+                or row["evidence_sha256"] != native_case["evidence_sha256"]):
+            raise ValueError(f"Reviewed truth changed for {row['id']}")
+        keys = families([row])
+        if keys & occupied:
+            raise ValueError(f"The reviewed article {row['id']} overlaps a registered family")
+        occupied.update(keys)
+        panel.append({**row, "rationale": native_case["rationale"], "label_status": "teacher_verified"})
+    if not panel:
+        raise ValueError("The supplier supplement has no verified cases")
+    return {"verified_supplier_additional_confirmation": panel}, 0, 0
+
+
 def collect(config, catalog):
+    if "supplier_verification" in config:
+        return reviewed_supplier_panel(config, catalog)
     prior = {key: rows(value) for key, value in config["previous_panels"].items()}
     visited = set().union(*(families(panel) for panel in prior.values()))
     for desc in config["previous_scores"]:
