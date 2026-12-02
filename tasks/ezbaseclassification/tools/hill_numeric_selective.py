@@ -279,13 +279,17 @@ def reference_cache(config):
 
 
 def compare(config, progress, catalog, prompt_builder, stop, started):
+    training = rows(config["training"])
+    training_probe = config.get("training_probe", False)
+    if training_probe and (config["panels"] != [config["training"]] or
+                           any(case["cohort"] != "training" for case in training)):
+        raise ValueError("Training probes may only score the registered training partition")
+    blocked = set() if training_probe else families(training)
+    matched = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
     model = load_models(progress, config)
     ids = token_ids(model)
     cache = SharedAdapterSuffix(model.model) if config.get("shared_prefix") else None
     archive, reused_arms = reference_cache(config)
-    training = rows(config["training"])
-    blocked = families(training)
-    matched = {case["id"]: case for descriptor in config["panels"] for case in rows(descriptor)}
     measured = []
     reused = Counter()
     verify_replay = config.get("verify_candidate_replay", False)
@@ -336,8 +340,9 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
                          "format": case["format"], "language": case["language"], "paths": paths, "arms": arms,
                          "tokens": data["input_ids"].shape[1], "possible_leaves": case.get("possible_leaves", [])})
         if len(measured) == 1 or len(measured) % 4 == 0:
-            update_current(phase=f"Compared numeric models on {len(measured)} new 200-route inputs", device="mps",
-                           hill_metrics={"paired cases": len(measured)})
+            phase = "Profiled training difficulty for" if training_probe else "Compared numeric models on"
+            update_current(phase=f"{phase} {len(measured)} new 200-route inputs", device="mps",
+                           hill_metrics={"training cases" if training_probe else "paired cases": len(measured)})
     if not measured:
         raise TimeoutError("The fixed comparison completed no paired inputs")
     scores = {}
@@ -347,6 +352,7 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
     trace = persist(FOLDER / f"{config['id']}.jsonl.gz", measured)
     seconds = monotonic() - started
     return {"trace": trace, "scores": scores, "pairs": len(measured), "seconds": seconds,
+            "training_probe": training_probe,
             "pairs_per_minute": 60 * len(measured) / seconds, "reused_scores": reused,
             "suggestion_scores": {arm: suggestion_metrics(measured, arm) for arm in config["adapters"]},
             "candidate_replay_verified": bool(config.get("verify_candidate_replay") and not verify_replay)}
@@ -373,7 +379,11 @@ def main():
     result = method(config, progress, catalog, builder, stop, started)
     output = FOLDER / f"{config['id']}.json"
     write_json(output, {"catalog": catalog.version, **result})
-    summary = {"paired cases": result["pairs"], "pairs per minute": result["pairs_per_minute"]} if not training else {}
+    summary = {}
+    if not training:
+        summary = ({"training cases": result["pairs"], "training cases per minute": result["pairs_per_minute"]}
+                   if result["training_probe"] else
+                   {"paired cases": result["pairs"], "pairs per minute": result["pairs_per_minute"]})
     update_current(phase="Saved the 200-route numeric experiment", device="mps", **result, hill_metrics=summary,
                    provenance={"path": output.relative_to(ROOT).as_posix(), "sha256": digest(output)})
 
