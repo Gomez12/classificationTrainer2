@@ -1,0 +1,3 @@
+# Semantic contrasts before confirmation
+
+The contrast arm reached 0.5805 character similarity and one literal-token failure on the 18 original development requests. It was broadly tied with the weighted source continuation and slightly behind the expanded reference. Technical failures persisted on compressed labels. The contrast arm was selected as the single challenger because it was the strongest unmodified new checkpoint by the paired tie-break and trained directly on critical meaning distinctions. Freeze greedy decoding and compare against the expanded reference before inspecting any results on the new source panel.

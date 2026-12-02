@@ -32,3 +32,5 @@ The first session compares the pinned base model and four LoRA curricula on CUDA
 To rerun the initial development benchmark with the verified checkpoint and dependencies in the task's local `assets/` directory, run `tools/run-experiment baseline` from this directory. The model revision and file hashes are in [the model configuration](experiments/configs/lfm3-1.7b.json).
 
 The second session compares technical prose, terminology hints, literal placeholders, compressed product titles and longer formatted passages. The previous expanded adapter remains the general experimental reference. The terminology continuation with the conditional copy prompt is a separate placeholder-focused candidate. The latest dashboard links to the evidence for each.
+
+The full half-hour session added original-source and contrast training. Its [session report](deliverables/CurrentState/teacher-translation-full30-20261202.html) records matched meaning review on original supplier passages and isolated tests for context, literal placeholders and compact titles.

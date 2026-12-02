@@ -86,6 +86,58 @@
     {
       "stage": "long",
       "receipt": "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json"
+    },
+    {
+      "stage": "decode",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "adapt",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "prompts",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "brief",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "cycle",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "contrast",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "confirm",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "regression",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "context",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "context-transfer",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "context-cue",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "abbreviation",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+    },
+    {
+      "stage": "templates",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
     }
   ],
   "datasets": {
@@ -221,11 +273,69 @@
         "adapter_model.safetensors": "43096bdaa64eeb7219c06758c6d1af78f717999646a54c0619fbabc9513028bb",
         "adapter_config.json": "61d90153f6cbc8cb2e70c7cc8a0baba8913e668a765a348c6c0b141991211042"
       }
+    },
+    {
+      "updates": 792,
+      "exposures": 3168,
+      "epochs_requested": 2,
+      "groups": 75,
+      "seed": 31,
+      "learning_rate": 3e-05,
+      "initial_adapter": "expanded",
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 1.192732572555542,
+      "last_loss": 0.976648211479187,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-full30-20261202/lora-source",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "3468d39d22f30313655723e32725d992f45368628c15016f4e9253f1d0740d3f",
+        "adapter_config.json": "61d90153f6cbc8cb2e70c7cc8a0baba8913e668a765a348c6c0b141991211042"
+      }
+    },
+    {
+      "updates": 1008,
+      "exposures": 4032,
+      "epochs_requested": 2,
+      "groups": 107,
+      "seed": 31,
+      "learning_rate": 3e-05,
+      "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-full30-20261202/lora-source",
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 1.2269257307052612,
+      "last_loss": 1.5016988515853882,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-full30-20261202/lora-brief",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "c001a7858ee9e5e590c08721e4bc8ee0987ca13a96485181c020541885815957",
+        "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+      }
+    },
+    {
+      "updates": 744,
+      "exposures": 2976,
+      "epochs_requested": 2,
+      "groups": 87,
+      "seed": 31,
+      "learning_rate": 3e-05,
+      "initial_adapter": "expanded",
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 0.9300090670585632,
+      "last_loss": 0.7531014084815979,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-full30-20261202/lora-contrast",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "93f4b2493ce948f0f2c96f8d77190cc3bd7f45f3e42de1a76dad19efd5ba73c6",
+        "adapter_config.json": "61d90153f6cbc8cb2e70c7cc8a0baba8913e668a765a348c6c0b141991211042"
+      }
     }
   ],
   "evaluations": [
     "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json",
-    "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json"
+    "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json",
+    "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
   ],
   "known_problems": [
     "Current model makes terminology errors in held-out translation.",
@@ -236,9 +346,9 @@
     "Build the production inference interface after model validation."
   ],
   "next_steps": [
-    "Collect independently reviewed parallel technical texts and native German supplier passages.",
-    "Check meaning, domain terms and condition preservation on a larger real panel.",
-    "Add protected evaluation for longer technical text and formatting preservation."
+    "Expand independently reviewed source passages and native German prose.",
+    "Measure contextual sense accuracy inside complete technical passages.",
+    "Validate the abbreviation rules on independent supplier title families before deployment."
   ],
   "sessions": [
     {
@@ -250,6 +360,11 @@
       "id": "teacher-translation-1h-20261202",
       "status": "completed",
       "record": "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json"
+    },
+    {
+      "id": "teacher-translation-full30-20261202",
+      "status": "completed",
+      "record": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
     }
   ],
   "input_fingerprints": {
@@ -268,8 +383,10 @@
   "dataset_manifest_fingerprints": {
     "checkdata/goldensynthetic/teacher-translation-1h.manifest.json": "a65f5012385f17270b3975a2f233ea5723fc1f2f19c05f7473fb61eae9a5c948",
     "checkdata/goldensynthetic/teacher-translation-30m.manifest.json": "0f9484553b79290d2724887c93a43863bf04e25c72bbaa25c01a85ce5f307d36",
+    "checkdata/goldensynthetic/teacher-translation-full30.manifest.json": "fcf16e43cddfc6d24852d5c5e6cb1f803996d52bbdbdef155b075c3cf47a3617",
     "syntheticdata/teacher-translation-1h.manifest.json": "cd190026af0fa62661dd23c6bac2ba96783b38e5e28b7ce824ff4f1110653d1f",
-    "syntheticdata/teacher-translation-30m.manifest.json": "161ed60ea4f38b3f1929c39dc869f0c0d550a9bddbc2f410149a4b2538332bcf"
+    "syntheticdata/teacher-translation-30m.manifest.json": "161ed60ea4f38b3f1929c39dc869f0c0d550a9bddbc2f410149a4b2538332bcf",
+    "syntheticdata/teacher-translation-full30.manifest.json": "d139584ce1ae55860b35396bf856a5ddc16ee7a5514a7d7fdbfc851183fa5e3f"
   },
   "task_history": [],
   "best_experimental_checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-expanded",
@@ -278,5 +395,17 @@
     "prompt": "copy",
     "evaluation": "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json"
   },
-  "best_experimental_prompt": "plain"
+  "best_experimental_prompt": "plain",
+  "context_experimental_candidate": {
+    "checkpoint": "tasks/translation/assets/sessions/teacher-translation-full30-20261202/lora-contrast",
+    "scope": "isolated ambiguous terms",
+    "plain_prompt": true,
+    "evaluation": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+  },
+  "short_title_experimental_candidate": {
+    "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-expanded",
+    "preprocessing": "tasks/translation/tools/full30_short.py",
+    "scope": "reviewed abbreviations in compact catalog titles",
+    "evaluation": "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json"
+  }
 }
