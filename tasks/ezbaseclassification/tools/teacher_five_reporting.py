@@ -1,0 +1,75 @@
+"""Render the five-hour Teacher journal with the existing task dashboard."""
+
+import argparse
+from pathlib import Path
+
+from framework.methodology.state import ROOT, read_json, write_json
+from teacher import STATE, render_session
+
+
+def phase(review):
+    elapsed = review.get("seconds")
+    if elapsed is None and (rate := review.get("paired_cases_per_minute")):
+        elapsed = round(60 * review.get("paired_cases", 0) / rate, 2)
+    result = {
+        "id": review["run"],
+        "hypothesis": review.get("hypothesis", review.get("bottleneck", "")),
+        "status": review["status"],
+        "elapsed_seconds": elapsed if elapsed is not None else "—",
+        "review": {"decision": review["decision"], "assessment": review.get("finding", ""),
+                   "examples": review.get("examples", [])},
+        "hill_metrics": {label.replace("_", " "): review[key] for key, label in (
+            ("new_groups", "new evaluation groups"), ("new_families", "new catalog families"),
+            ("paired_cases", "paired cases"), ("paired_cases_per_minute", "paired cases per minute"),
+            ("cached_pairs_per_minute", "cached pairs per minute")) if key in review},
+    }
+    if training := review.get("training"):
+        result["training"] = training
+    if scores := review.get("scores"):
+        result["scores"] = scores
+    return result
+
+
+def render(directory, archive=None):
+    journal = read_json(directory / "progress.json")
+    intake = read_json(directory / "intake.json")
+    original, extra = {}, {}
+    for name, row in intake["files"].items():
+        filename = name.removeprefix("DirtyInputData/")
+        (original if "ingestion_sample" in row else extra)[filename] = row
+    fit_dir = directory / "07-large-training"
+    fit_cfg = read_json(fit_dir / "fit-config.json")
+    action = journal.get("active_run")
+    current = None
+    if action:
+        current = {"id": action["id"], "hypothesis": fit_cfg.get("hypothesis", ""),
+                   "status": action.get("status", "running")}
+        if receipt := action.get("checkpoints"):
+            if (path := ROOT / receipt).is_file():
+                fit = read_json(path)
+                current["hill_metrics"] = {"new training families": fit["independent_groups"]}
+                current["training"] = {key: fit[key] for key in (
+                    "updates", "examples", "independent_groups", "languages", "seconds", "peak_gpu_bytes")}
+    model = fit_cfg["models"][0]
+    state = read_json(STATE)
+    progress = {**journal, "session": journal["id"], "model": model,
+                "source_profile": original, "additional_input_profiles": extra,
+                "runs": [phase(review) for review in journal["reviews"]], "current": current,
+                "environment": {"accelerator": journal.get("accelerator", "NVIDIA GeForce RTX 5090")}}
+    # The dashboard launcher can read the same progress file on subsequent refreshes.
+    write_json(directory / "progress.json", progress)
+    if archive:
+        write_json(archive, progress)
+    render_session(progress)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--archive", type=Path)
+    options = parser.parse_args()
+    render(options.directory, options.archive)
+
+
+if __name__ == "__main__":
+    main()
