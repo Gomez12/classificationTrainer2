@@ -1,0 +1,44 @@
+{
+  "id": "etim-five-20261202-14-structured-title-screen",
+  "anchors": {
+    "path": "datasets/syntheticdata/ordered-class-anchors-v2.tsv",
+    "sha256": "9f49d07987fb41f4b42c24c4748cf9a9557ca22ea30d67f3d7a2bff69ad23ab4"
+  },
+  "development": [
+    {
+      "path": "etim-embedding-20261202-11-frozen-webtest.json",
+      "sha256": "c65bea37f0b8cc19543399e0a6ba0d78e6f55c9daa9a6ac33978c514e5bc39b4",
+      "name": "historical"
+    },
+    {
+      "path": "etim-five-20261202-05-class-confirmation.json",
+      "sha256": "6c2e9cdedb60cd60b201dbf7376b759843297ecb35ad2ea54ccd2216f4b0e1a5",
+      "name": "core-development",
+      "fresh_comparison": true
+    }
+  ],
+  "hypothesis": "A richer role vocabulary and defensively selected article heading can improve exact class decisions within the same product scope.",
+  "method": "Compare title evidence restricted to the old 256 with evidence selecting a valid class anywhere in the requested catalog. Use the second field only when the first is an opaque article code. Compare to released and earlier title policies.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_title_screen",
+    "experiments/configs/five-14-structured-title-screen.json"
+  ],
+  "decision_from_previous": "The larger groupwise checkpoint blend improved verified supplier products from 3 to 6 of 41 and kept 15 of 28 authored products, while provisional agreement fell from 4 to 2 of 60. Compare more precise role evidence before locking a policy for a fresh product confirmation.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 200,
+  "started_at": "2026-12-02T17:52:11.384088+00:00",
+  "status": "completed",
+  "elapsed_seconds": 17.11,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T17:52:28.507887+00:00"
+}

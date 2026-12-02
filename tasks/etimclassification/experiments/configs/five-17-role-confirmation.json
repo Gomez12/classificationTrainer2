@@ -1,0 +1,56 @@
+{
+  "id": "etim-five-20261202-17-role-confirmation",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "anchors": {
+    "path": "datasets/syntheticdata/ordered-class-anchors-v2.tsv",
+    "sha256": "9f49d07987fb41f4b42c24c4748cf9a9557ca22ea30d67f3d7a2bff69ad23ab4"
+  },
+  "frozen": true,
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "panels": [
+    {
+      "path": "etim-five-20261202-role-authored.jsonl",
+      "sha256": "5fb6d4a9c329ec49a46dfdd8eb3b32f9b7331f4d199658be72ed1629f23931ff",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-role-reviewed.jsonl",
+      "sha256": "dcd9ffebbf1caad6cee28fdaa71f13007ed7b827ab26a93d919489c69281c933",
+      "name": "reviewed-supplier",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-role-provisional.jsonl",
+      "sha256": "ff02b32c90abf6542c4a54cd39ff7a3f5ff0effc974e6724984dc7640db8a3c4",
+      "name": "provisional-supplier",
+      "features": false
+    }
+  ],
+  "hypothesis": "Exact titles improve end-product class selection in fresh groups, and the larger groupwise checkpoint can add recovery when no title rule fires.",
+  "decision_from_previous": "Blind review verified 69 new supplier groups and 202 directly supported typed values. Freeze the specific title policy and blend_2 weight chosen entirely on the earlier development screens.",
+  "method": "Pair the released rc.4 reference, exact roles, and exact roles plus the frozen groupwise verifier where no title matches. Keep the class shortlist and shared feature extraction policies fixed. Use the authored and reviewed supplier panels to select the class policy.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_evaluate",
+    "experiments/configs/five-17-role-confirmation.json"
+  ],
+  "anchor_scope": "catalog",
+  "secondary_title": true,
+  "verifier": {
+    "directory": ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850",
+    "files": {
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_model.safetensors": "c453014882f40d6d9f4509012c7408546e786bf59a970f1b998112cd955c0361"
+    },
+    "width": 80,
+    "batch_size": 6,
+    "panels": [
+      "authored",
+      "reviewed-supplier"
+    ],
+    "blend": "blend_2"
+  }
+}

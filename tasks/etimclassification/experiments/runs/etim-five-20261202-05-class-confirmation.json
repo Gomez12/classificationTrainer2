@@ -1,0 +1,54 @@
+{
+  "id": "etim-five-20261202-05-class-confirmation",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "anchors": {
+    "path": "datasets/syntheticdata/ordered-class-anchors.tsv",
+    "sha256": "fba5ef024202d60141d788c64e7b69ab813f9e02952b59b176834e0c5540695e"
+  },
+  "frozen": true,
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "panels": [
+    {
+      "path": "etim-five-20261202-authored.jsonl",
+      "sha256": "106d842f1302ddc8b364861d9bfdb0106567c5d90da7e816e79eddc535b36f35",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-reviewed.jsonl",
+      "sha256": "1a3eed811fd8f49168e98d680c0abfb5b666634caac5922a37af624b4e62bfd8",
+      "name": "reviewed-supplier",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-provisional.jsonl",
+      "sha256": "8dce2c8f284bc911c2ccb4eec28d712b20bf2f94d194796546b38047b6543cc1",
+      "name": "provisional-supplier",
+      "features": false
+    }
+  ],
+  "hypothesis": "Catalog-specific German sold-item title evidence recovers exact product classes without degrading other observed roles.",
+  "decision_from_previous": "The matched-scope blind audit verified 55 independent product classes and 135 typed values. Historical titles yielded positive exact changes while generated hints offered no gain.",
+  "method": "Compare unchanged rc.4 to a title gate within each unchanged 256-class pool. Use the matching installed feature adapter for both arms.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_evaluate",
+    "experiments/configs/five-05-class-confirmation.json"
+  ],
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 780,
+  "started_at": "2026-12-02T17:09:31.832360+00:00",
+  "status": "completed",
+  "elapsed_seconds": 182.437,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T17:12:34.277484+00:00"
+}

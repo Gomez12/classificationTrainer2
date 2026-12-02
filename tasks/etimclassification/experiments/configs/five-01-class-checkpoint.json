@@ -1,0 +1,24 @@
+{
+  "id": "etim-five-20261202-01-class-checkpoint",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "seed": 119,
+  "development": {
+    "path": "etim-embedding-20261202-11-frozen-webtest.json",
+    "sha256": "c65bea37f0b8cc19543399e0a6ba0d78e6f55c9daa9a6ac33978c514e5bc39b4"
+  },
+  "hypothesis": "The early narrow-menu checkpoint recovers exact class choice inside the unchanged rc.4 decision menu.",
+  "method": "Use the same 209 historical development products, pinned menus, and class head, then add frozen eight-way challenger scores at fixed weights.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_classes",
+    "experiments/configs/five-01-class-checkpoint.json"
+  ],
+  "narrow_checkpoint": ".artifacts/etim-ordered-20261202-03-class-tune/step-0080",
+  "checkpoint_files": {
+    ".artifacts/etim-ordered-20261202-03-class-tune/step-0080/adapter_model.safetensors": "c2fb434dd73d2d1361aef70c38c11886139358f13d013e73a01c4f64a5114eb3",
+    ".artifacts/etim-ordered-20261202-03-class-tune/step-0080/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913"
+  },
+  "decision_from_previous": "The previous bounded run ended cleanly at 480 steps. Step 80 reached 43/124 eligible short-menu choices versus 32/124, with lower overall correctness including no-fit chunks. Compare product-level outcomes before adopting."
+}

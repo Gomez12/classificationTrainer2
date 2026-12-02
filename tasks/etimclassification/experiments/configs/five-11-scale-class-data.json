@@ -1,0 +1,58 @@
+{
+  "id": "etim-five-20261202-11-scale-class-data",
+  "mode": "prepare",
+  "seed": 2214,
+  "negatives": 4,
+  "training": {
+    "path": "etim-embedding-20261202-08-native-breadth.jsonl",
+    "sha256": "d233f2447d91f4bba681cd078208c778c80dad643ae0e3fec003fca9875f1198"
+  },
+  "exclude": [
+    {
+      "path": "etim-five-20261202-authored.jsonl",
+      "sha256": "106d842f1302ddc8b364861d9bfdb0106567c5d90da7e816e79eddc535b36f35",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-reviewed.jsonl",
+      "sha256": "1a3eed811fd8f49168e98d680c0abfb5b666634caac5922a37af624b4e62bfd8",
+      "name": "reviewed-supplier",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-provisional.jsonl",
+      "sha256": "8dce2c8f284bc911c2ccb4eec28d712b20bf2f94d194796546b38047b6543cc1",
+      "name": "provisional-supplier",
+      "features": false
+    }
+  ],
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "hypothesis": "More independent labeled groups and neighboring class negatives can accelerate transferable class learning.",
+  "method": "Deduplicate the approved native, realistic and catalog-derived source groups. Add multiple similarity and same-family negatives. Preserve the original 179 group validation cohort exactly.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_verify",
+    "experiments/configs/five-11-scale-class-data.json"
+  ],
+  "decision_from_previous": "The lexical learner produced no net gain and confused emergency luminaire with its pictogram. The user asked to scale the training data. Add existing catalog-authorized groups using the same old validation groups and final product test panels.",
+  "additional_training": [
+    {
+      "path": "catalog-expanded-train.jsonl",
+      "sha256": "cfba14d12af533d7244f7c25c54e51127fa32e0f61db17a3273eb6643ff9332e"
+    },
+    {
+      "path": "etim-rank-20261202-13-final-class-curriculum.jsonl",
+      "sha256": "7bed4a8600bbaf7e7930bd635780789ca8a04803bdeaa9f48f3c37ea1ab507ef"
+    }
+  ],
+  "fixed_validation": {
+    "path": "etim-five-20261202-06-verification-curriculum-development.jsonl",
+    "sha256": "cfa9fe6a541022a4e8978e47855ccf07789f3e9298ca4e491eef8d2ad6e95487"
+  }
+}

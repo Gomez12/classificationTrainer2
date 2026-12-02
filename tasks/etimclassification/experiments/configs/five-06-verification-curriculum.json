@@ -1,0 +1,44 @@
+{
+  "id": "etim-five-20261202-06-verification-curriculum",
+  "mode": "prepare",
+  "seed": 2214,
+  "negatives": 3,
+  "training": {
+    "path": "etim-embedding-20261202-08-native-breadth.jsonl",
+    "sha256": "d233f2447d91f4bba681cd078208c778c80dad643ae0e3fec003fca9875f1198"
+  },
+  "exclude": [
+    {
+      "path": "etim-five-20261202-authored.jsonl",
+      "sha256": "106d842f1302ddc8b364861d9bfdb0106567c5d90da7e816e79eddc535b36f35",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-reviewed.jsonl",
+      "sha256": "1a3eed811fd8f49168e98d680c0abfb5b666634caac5922a37af624b4e62bfd8",
+      "name": "reviewed-supplier",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-provisional.jsonl",
+      "sha256": "8dce2c8f284bc911c2ccb4eec28d712b20bf2f94d194796546b38047b6543cc1",
+      "name": "provisional-supplier",
+      "features": false
+    }
+  ],
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "hypothesis": "Per-candidate verification learns product role independently of distractor order.",
+  "method": "One positive and up to three hard nonmatching classes per existing training group. Include authoritative class labels, family, synonyms and a few attribute names. Split by source product group.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_verify",
+    "experiments/configs/five-06-verification-curriculum.json"
+  ],
+  "decision_from_previous": "The fresh title gate improved exact scores by one on each verified cohort and two on provisional groups. The terminal-box example still received a sibling enclosure class. Test a separate position-independent role verifier."
+}
