@@ -1,0 +1,285 @@
+{
+  "id": "teacher-lancedb-exact-ranking-6h-20261202-01-audit-wide-exact-and-review-errors",
+  "config_version": "1",
+  "run_limit_seconds": 180,
+  "seed": 20261201,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "The archived 200-choice evaluation can separate true ranking errors from recoverable margin deferrals.",
+  "scope": "Replay the previous confirmation as development evidence only. Attribute outcomes to each adapter on identical article groups and separate class-vs-review and class-vs-sibling margins.",
+  "implementations": {
+    "tools/hill_numeric_margin_audit.py": "b177f8a163b5599a30cbcaff3b9be33e8c39b51861e398eb6f434091edde6394"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_margin_audit.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-exact-ranking-6h-20261202-01-audit-wide-exact-and-review-errors.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/experiments/evaluations/teacher-lancedb-ranking-followup-4h-20261201.json": "a0abded2e20aa4e17db7cff40b277137f5d020a6b3732e1ad221762023c0ff64",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-16-confirm-locked-sibling-ranking-and-review.jsonl.gz": "0300efeffc37a21a4b5f22a93742cc6eef8e6f65986f842cd3fc578ae5bc47ac",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-17-confirm-locked-sibling-ranking-and-review.jsonl.gz": "4797e70fad5f44aca6fa2420853a989848cf68ebdcdf537538093b007af131f6",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-18-confirm-locked-sibling-ranking-and-review.jsonl.gz": "0f5e657eb7c418842de7f836fb6c1cf8d8ea4fcd34ef69459edfd97545a3d31b",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-19-confirm-locked-sibling-ranking-and-review.jsonl.gz": "b52b3af4e102206e18bbb67ee51e823517c91a4ead0bc5108e2e1031aac4c2c5",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-20-confirm-locked-sibling-ranking-and-review.jsonl.gz": "5fa9dd0f6deecb88d0feaefcb7075d161083c4b6d04a9be2ffb7d26fa7e631fc",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-21-confirm-locked-sibling-ranking-and-review.jsonl.gz": "9785bc2691bbe9e54fda6e63022838dee4b74a30f5f1e68a9703aad2fd95cecf",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-22-confirm-locked-sibling-ranking-and-review.jsonl.gz": "cece44a316c640056782d749f721287372841f5d423166a62845bb3601ce72cf",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-23-confirm-locked-sibling-ranking-and-review.jsonl.gz": "1118814ca1f9b54358763d81440b0076672a3efb4ee3843de0d4d5805915f9b0",
+    ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-24-confirm-locked-sibling-ranking-and-review.jsonl.gz": "2452841e8c104ac014ffad047b862a26d53415cf04af315ab3da90954e7dfc01"
+  },
+  "traces": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-16-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 27,
+      "sha256": "0300efeffc37a21a4b5f22a93742cc6eef8e6f65986f842cd3fc578ae5bc47ac",
+      "payload_sha256": "693dd00700faf96fa8e70832d7c7efd3082484800e1a496e724d29a12076a16d"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-17-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 27,
+      "sha256": "4797e70fad5f44aca6fa2420853a989848cf68ebdcdf537538093b007af131f6",
+      "payload_sha256": "00f8d9fa7cdbc2b74d49bc21e1c9522bb5cc217869bf8139f4d86ffc770757c2"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-18-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 27,
+      "sha256": "0f5e657eb7c418842de7f836fb6c1cf8d8ea4fcd34ef69459edfd97545a3d31b",
+      "payload_sha256": "73d31644e003651b734129c103d5d495cafe03c500c1ecd5925625eff30113dc"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-19-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 29,
+      "sha256": "b52b3af4e102206e18bbb67ee51e823517c91a4ead0bc5108e2e1031aac4c2c5",
+      "payload_sha256": "e721b219ea4b340d66b4ed497d79eb4fbdc771fad3001a2f2ca4358beddd1ffb"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-20-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 29,
+      "sha256": "5fa9dd0f6deecb88d0feaefcb7075d161083c4b6d04a9be2ffb7d26fa7e631fc",
+      "payload_sha256": "ce0450b920d14bf171c7eb8cc3773d66dd446d736bbfa15735279d2f899645d2"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-21-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 28,
+      "sha256": "9785bc2691bbe9e54fda6e63022838dee4b74a30f5f1e68a9703aad2fd95cecf",
+      "payload_sha256": "762d7f477f5cffa01f1ecab3d55ea2c6e7f9965d11402f4234ea9216fbb9badb"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-22-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 27,
+      "sha256": "cece44a316c640056782d749f721287372841f5d423166a62845bb3601ce72cf",
+      "payload_sha256": "600a145d728b977c48e0a13fcfdbbe2ced68c2b45ab852a804c9cccbf02e21d0"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-23-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 28,
+      "sha256": "1118814ca1f9b54358763d81440b0076672a3efb4ee3843de0d4d5805915f9b0",
+      "payload_sha256": "6dcf13fe7050610ecea92fbf5144231c20a081cd4de3f9b70549e2c88e4cb8fd"
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-ranking-followup-4h-20261201/teacher-lancedb-ranking-followup-4h-20261201-24-confirm-locked-sibling-ranking-and-review.jsonl.gz",
+      "records": 27,
+      "sha256": "2452841e8c104ac014ffad047b862a26d53415cf04af315ab3da90954e7dfc01",
+      "payload_sha256": "4653c9895c2640b08bc982f5711d9ce5853774d724e185fbf0430a363dc62e51"
+    }
+  ],
+  "rules": [
+    [
+      "sibling=0.35,review=-1.25",
+      0.35,
+      -1.25
+    ],
+    [
+      "sibling=0.35,review=-0.75",
+      0.35,
+      -0.75
+    ],
+    [
+      "sibling=0.35,review=-0.25",
+      0.35,
+      -0.25
+    ],
+    [
+      "sibling=0.35,review=0",
+      0.35,
+      0
+    ],
+    [
+      "sibling=0.35,review=0.4",
+      0.35,
+      0.4
+    ],
+    [
+      "sibling=0.35,review=0.75",
+      0.35,
+      0.75
+    ],
+    [
+      "sibling=0.35,review=1.25",
+      0.35,
+      1.25
+    ],
+    [
+      "sibling=0.35,review=2",
+      0.35,
+      2
+    ],
+    [
+      "sibling=0.75,review=-1.25",
+      0.75,
+      -1.25
+    ],
+    [
+      "sibling=0.75,review=-0.75",
+      0.75,
+      -0.75
+    ],
+    [
+      "sibling=0.75,review=-0.25",
+      0.75,
+      -0.25
+    ],
+    [
+      "sibling=0.75,review=0",
+      0.75,
+      0
+    ],
+    [
+      "sibling=0.75,review=0.4",
+      0.75,
+      0.4
+    ],
+    [
+      "sibling=0.75,review=0.75",
+      0.75,
+      0.75
+    ],
+    [
+      "sibling=0.75,review=1.25",
+      0.75,
+      1.25
+    ],
+    [
+      "sibling=0.75,review=2",
+      0.75,
+      2
+    ],
+    [
+      "sibling=1.25,review=-1.25",
+      1.25,
+      -1.25
+    ],
+    [
+      "sibling=1.25,review=-0.75",
+      1.25,
+      -0.75
+    ],
+    [
+      "sibling=1.25,review=-0.25",
+      1.25,
+      -0.25
+    ],
+    [
+      "sibling=1.25,review=0",
+      1.25,
+      0
+    ],
+    [
+      "sibling=1.25,review=0.4",
+      1.25,
+      0.4
+    ],
+    [
+      "sibling=1.25,review=0.75",
+      1.25,
+      0.75
+    ],
+    [
+      "sibling=1.25,review=1.25",
+      1.25,
+      1.25
+    ],
+    [
+      "sibling=1.25,review=2",
+      1.25,
+      2
+    ],
+    [
+      "sibling=1.75,review=-1.25",
+      1.75,
+      -1.25
+    ],
+    [
+      "sibling=1.75,review=-0.75",
+      1.75,
+      -0.75
+    ],
+    [
+      "sibling=1.75,review=-0.25",
+      1.75,
+      -0.25
+    ],
+    [
+      "sibling=1.75,review=0",
+      1.75,
+      0
+    ],
+    [
+      "sibling=1.75,review=0.4",
+      1.75,
+      0.4
+    ],
+    [
+      "sibling=1.75,review=0.75",
+      1.75,
+      0.75
+    ],
+    [
+      "sibling=1.75,review=1.25",
+      1.75,
+      1.25
+    ],
+    [
+      "sibling=1.75,review=2",
+      1.75,
+      2
+    ]
+  ],
+  "session_id": "teacher-lancedb-exact-ranking-6h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-12-02T02:24:24.570270+00:00",
+  "status": "completed",
+  "elapsed_seconds": 1.647,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T08:23:42.656637+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T02:24:26.411505+00:00"
+}

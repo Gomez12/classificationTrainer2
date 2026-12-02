@@ -87,11 +87,58 @@ def ambiguity_panels(config, catalog):
     return result, 0, 0
 
 
+def exact_transfer_panels(config, catalog):
+    held = set().union(*(families(rows(desc)) for desc in config["protected_panels"]))
+    train_history = set(config["numeric_training_families"])
+    observed = held | train_history | set(config["inherited_families"])
+    leaves = set(catalog.leaves)
+
+    def usable(row):
+        return row["evidence"] and (row["expected"] is None or row["expected"] in leaves)
+
+    def sample(source, occupied, size, seed):
+        return [*distinct((row for row in source if row["expected"]), occupied, size[0], seed),
+                *distinct((row for row in source if not row["expected"]), occupied, size[1], seed)]
+
+    gold = [row for row in rows(config["golden_source"]) if usable(row)]
+    panels = {name: sample(gold, observed, config["limits"][name], config["seed"] + offset)
+              for offset, name in enumerate(("golden_synthetic_confirmation", "golden_synthetic_exploration"))}
+    source_families = families(gold)
+    protected = held | train_history | source_families
+    for path in config["protected"]:
+        manifest = read_json(ROOT / path)
+        protected.update(manifest.get("family_ids", manifest.get("reserved_families", ())))
+
+    training = []
+    retained = 0
+    for name, descriptor in config["training_sources"].items():
+        pool = []
+        for row in normalized_rows(descriptor):
+            if name == "german" and row.get("language") != "de":
+                continue
+            if usable(row) and not families([row]) & protected:
+                pool.append(row)
+        selected = sample(pool, protected, config["limits"][name], config["seed"] + len(training))
+        training.extend(selected)
+        if name == "retained":
+            retained = len(selected)
+    panels["training"] = training
+    occupied = set()
+    for name, panel in panels.items():
+        keys = families(panel)
+        if not panel or keys & occupied:
+            raise ValueError(f"The exact-transfer {name} panel is empty or overlaps another split")
+        occupied.update(keys)
+    return panels, retained, len(training) - retained
+
+
 def collect(config, catalog):
     if "supplier_verification" in config:
         return reviewed_supplier_panel(config, catalog)
     if "ambiguous_sources" in config:
         return ambiguity_panels(config, catalog)
+    if "golden_source" in config:
+        return exact_transfer_panels(config, catalog)
     prior = {key: rows(value) for key, value in config["previous_panels"].items()}
     visited = set().union(*(families(panel) for panel in prior.values()))
     for desc in config["previous_scores"]:

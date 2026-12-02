@@ -1,0 +1,2493 @@
+{
+  "session": "teacher-lancedb-exact-ranking-6h-20261202",
+  "task": "ezbaseclassification",
+  "task_version": "1.3.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "specification_commit": "809509c30b8d80445197d0ae11d6201919a10e25",
+  "starting_commit": "af2878859b94c2333df959ca70905774c0c90cd1",
+  "source_profile_origin": "tasks/product-classification/experiments/sessions/teacher-eight-hour-20261123-start.json",
+  "source_profile_origin_sha256": "2169722574203711b88d2bf50687fa6174510c2dc8b10a77630d4394454901f0",
+  "source_profile": {
+    "247jeans.xlsx": {
+      "articles": 1739,
+      "groups": 72,
+      "format": "xlsx",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 281768
+    },
+    "mascot.xml": {
+      "articles": 47511,
+      "groups": 1359,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 756199076
+    },
+    "wd40.xml": {
+      "articles": 36,
+      "groups": 17,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl",
+        "und"
+      ],
+      "normalized_bytes": 372001
+    },
+    "asf-fischer.xml": {
+      "articles": 37414,
+      "groups": 4135,
+      "format": "WebshopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 249978317
+    },
+    "Makita.xml": {
+      "articles": 57822,
+      "groups": 54608,
+      "format": "legacy-WebShopXML",
+      "declared_language": "nl-NL",
+      "baseline_route": "readable",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+      "baseline_route_evidence": {
+        "source_sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.21-xml-group-lead-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 52
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "nl"
+      ],
+      "normalized_bytes": 289904265
+    },
+    "Bär.txt": {
+      "articles": 34705,
+      "groups": 12127,
+      "format": "TSV",
+      "declared_language": "und",
+      "baseline_route": "readable",
+      "sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+      "baseline_route_evidence": {
+        "source_sha256": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 68204583
+    },
+    "Dump-English-webshopxml3.1.xml.zip": {
+      "articles": 88294,
+      "groups": 13055,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "en",
+      "baseline_route": "readable",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "en"
+      ],
+      "normalized_bytes": 25282885
+    },
+    "dump-french-webshopxml.xml.zip": {
+      "articles": 1420264,
+      "groups": 308315,
+      "format": "ZIP-WebshopXML",
+      "declared_language": "fr",
+      "baseline_route": "readable",
+      "sha256": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "fr"
+      ],
+      "normalized_bytes": 414786654
+    },
+    "Dump-dutch-webshop.txt.zip": {
+      "sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+      "articles": 1441895,
+      "groups": 338529,
+      "supplier_count": 372,
+      "unique_article_ids": 1441895,
+      "columns": 121,
+      "format": "ZIP-supplier-TSV",
+      "declared_language": "nl-NL",
+      "language_basis": "Export identity and Dutch evidence in a local sample; the header fields are English.",
+      "baseline_route": "readable",
+      "archive_member_bytes": 1887023174,
+      "archive_bytes": 115978134,
+      "counts": {
+        "physical_rows": 1441895,
+        "articles": 1441895,
+        "populated_source_annotations": 1441895
+      },
+      "supplier_annotation_branch_counts": {},
+      "seconds": 11.140482292044908,
+      "baseline_route_evidence": {
+        "source_sha256": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+        "release": "v0.4.19-xml-standard-review-rc.1",
+        "verified_same_parser_as": "v0.4.15-table-provenance-rc.1",
+        "receipt": "experiments/evaluations/teacher-six-hour-20261120.json",
+        "round": 15
+      },
+      "ingestion_sample": 8,
+      "identified_sample": 8,
+      "observed_languages": [
+        "und"
+      ],
+      "normalized_bytes": 115978134
+    }
+  },
+  "additional_input_profiles": {
+    "DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": {
+      "sha256": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+      "bytes": 14137622,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Assmann Electronic",
+      "articles": 2028,
+      "identified": 2028,
+      "description available": 2028,
+      "groups": 2028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 2028
+      },
+      "complete": true,
+      "supplier_group": "Assmann Electronic",
+      "failures": {},
+      "seconds": 0.896992249879986
+    },
+    "DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": {
+      "sha256": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+      "bytes": 68026191,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ABB AG",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.273874499835074
+    },
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de-SUJ.xml": {
+      "sha256": "ec9dbf4a3c02a76e617f3f8c194afc06ffa782ed342efb6ddb827a72fce3af54",
+      "bytes": 83573310,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ABB AG",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.6450142920948565
+    },
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de_en-SUJ.xml": {
+      "sha256": "26a61e0312656f443ef725f04b58fb94aa873b2be50a32fd6dc0b85dfe51047e",
+      "bytes": 87284742,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "supplier": "ABB AG",
+      "localized_evidence": [
+        "en"
+      ],
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "de, en",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 3.784818541025743
+    },
+    "DirtyInputData/Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx": {
+      "sha256": "67ccdc45c5fd029595e861a5008ba303d10c870b5661db164ee1149f87bc75e4",
+      "bytes": 12075,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "sheets_without_article_header": [
+        "Übersicht"
+      ],
+      "articles": 0,
+      "identified": 0,
+      "groups": 0,
+      "declared_language": "und",
+      "detected_languages": {},
+      "complete": true,
+      "supplier_group": "Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx",
+      "failures": {
+        "no recognized product rows": 1
+      },
+      "seconds": 0.0033826250582933426
+    },
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": {
+      "sha256": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+      "bytes": 1312975,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "DATANORM",
+      "encoding": "cp850",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 0.10941174998879433
+    },
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": {
+      "sha256": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+      "bytes": 1312975,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "DATANORM",
+      "encoding": "cp850",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 7028
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 0.116994374897331
+    },
+    "DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": {
+      "sha256": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+      "bytes": 2825772,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "sheets_without_article_header": [
+        "Info FR",
+        "Info NL",
+        "Classification (FR)",
+        "Classificatie (NL)"
+      ],
+      "articles": 14611,
+      "identified": 14597,
+      "description available": 14597,
+      "groups": 13932,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 14537,
+        "fr": 74
+      },
+      "complete": true,
+      "supplier_group": "Download/EPBD_Data_2026-11-25.xlsx",
+      "failures": {
+        "missing_product_id": 14
+      },
+      "seconds": 2.484977792017162
+    },
+    "DirtyInputData/Download/Excel-Preisliste_2026-10_EGH-SUJ.xlsx": {
+      "sha256": "25c94f2566351c2687da9d8f87b874064a1047a2a4112b703a23e12be1622a0b",
+      "bytes": 2072022,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 7028,
+      "identified": 7028,
+      "description available": 7028,
+      "groups": 7028,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 2627,
+        "de": 4401
+      },
+      "complete": true,
+      "supplier_group": "EGH-SUJ",
+      "failures": {},
+      "seconds": 1.9596480838954449
+    },
+    "DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": {
+      "sha256": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+      "bytes": 1028244,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 5181,
+      "identified": 5181,
+      "description available": 5181,
+      "groups": 5181,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 5181
+      },
+      "complete": true,
+      "supplier_group": "KAISER",
+      "failures": {},
+      "seconds": 1.0279329170007259
+    },
+    "DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": {
+      "sha256": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+      "bytes": 94633875,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "KAISER GmbH & Co. KG",
+      "localized_evidence": [
+        "de"
+      ],
+      "articles": 5182,
+      "identified": 5182,
+      "description available": 5182,
+      "groups": 5182,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 5182
+      },
+      "complete": true,
+      "supplier_group": "KAISER",
+      "failures": {},
+      "seconds": 4.190423290943727
+    },
+    "DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": {
+      "sha256": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+      "bytes": 45402861,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 352,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 4,
+          "text_characters": 128
+        },
+        "10": {
+          "nonempty_lines": 42,
+          "text_characters": 3837
+        },
+        "176": {
+          "nonempty_lines": 32,
+          "text_characters": 2154
+        },
+        "349": {
+          "nonempty_lines": 41,
+          "text_characters": 3831
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.577206082874909
+    },
+    "DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": {
+      "sha256": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+      "bytes": 3770046,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 9473,
+      "identified": 9473,
+      "description available": 9473,
+      "groups": 9473,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 9312,
+        "und": 161
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 5.300952707882971
+    },
+    "DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml": {
+      "sha256": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+      "bytes": 182821182,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 10.676922374870628
+    },
+    "DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml": {
+      "sha256": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+      "bytes": 201937346,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 12.378441917011514
+    },
+    "DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": {
+      "sha256": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+      "bytes": 196225170,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "LTS Licht & Leuchten GmbH",
+      "articles": 9453,
+      "identified": 9453,
+      "description available": 9453,
+      "groups": 9453,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 9453
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 11.92138195806183
+    },
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.pdf": {
+      "sha256": "ff068483cbad6b07f6fceb31e699856a9b30088c100c2054dc436f45783b4754",
+      "bytes": 2732726,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 54,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 64,
+          "text_characters": 12620
+        },
+        "10": {
+          "nonempty_lines": 64,
+          "text_characters": 12642
+        },
+        "27": {
+          "nonempty_lines": 64,
+          "text_characters": 12892
+        },
+        "51": {
+          "nonempty_lines": 64,
+          "text_characters": 12308
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.1823664999101311
+    },
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": {
+      "sha256": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+      "bytes": 306144,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 9473,
+      "identified": 9473,
+      "description available": 9473,
+      "groups": 9473,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 9473
+      },
+      "complete": true,
+      "supplier_group": "LTS",
+      "failures": {},
+      "seconds": 0.9269631248898804
+    },
+    "DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": {
+      "sha256": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+      "bytes": 5210759,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 136,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 0,
+          "text_characters": 0
+        },
+        "10": {
+          "nonempty_lines": 34,
+          "text_characters": 3234
+        },
+        "68": {
+          "nonempty_lines": 35,
+          "text_characters": 2924
+        },
+        "133": {
+          "nonempty_lines": 10,
+          "text_characters": 1073
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.2147615000139922
+    },
+    "DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": {
+      "sha256": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+      "bytes": 22993460,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 1152,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 25,
+          "text_characters": 1672
+        },
+        "10": {
+          "nonempty_lines": 34,
+          "text_characters": 2771
+        },
+        "576": {
+          "nonempty_lines": 39,
+          "text_characters": 4544
+        },
+        "1149": {
+          "nonempty_lines": 31,
+          "text_characters": 1675
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.19240741687826812
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": {
+      "sha256": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+      "bytes": 32918693,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 3697,
+      "identified": 3697,
+      "description available": 3697,
+      "groups": 3697,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 3697
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 1.9210947919636965
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BEG.xml": {
+      "sha256": "b0bca9ebee804bb0bec638a97b6c50c28229ce72810037f669892bd13c53c04e",
+      "bytes": 4913873,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 384,
+      "identified": 384,
+      "description available": 384,
+      "groups": 384,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 384
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.28194391704164445
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BERKER+HAGER_KNX.xml": {
+      "sha256": "629483a7dc4f18e45d5e8df72f6230254dedcd7970bbca193b90e865b3f71bd3",
+      "bytes": 41929176,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 4024,
+      "identified": 4024,
+      "description available": 4024,
+      "groups": 4024,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 4024
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 2.356399375014007
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BRUMBERG.xml": {
+      "sha256": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+      "bytes": 140490161,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 8120,
+      "identified": 8120,
+      "description available": 8120,
+      "groups": 8120,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 8120
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 8.440361416898668
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": {
+      "sha256": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+      "bytes": 3043409,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 379,
+      "identified": 379,
+      "description available": 379,
+      "groups": 379,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 379
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.16775745805352926
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_E_MOBILITY.xml": {
+      "sha256": "f2a5cd7624837ec1b8dd05ddc24e73bf024e55878e5d35cc89feb01f3b2cf5fc",
+      "bytes": 1152803,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 116,
+      "identified": 116,
+      "description available": 116,
+      "groups": 116,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 116
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.0650920420885086
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": {
+      "sha256": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+      "bytes": 4533572,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 577,
+      "identified": 577,
+      "description available": 577,
+      "groups": 577,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 577
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.2513632499612868
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FISCHER.xml": {
+      "sha256": "d610281494dc8f8203970894a1a2d543b62a4fcdd9dd5515bbdf50a08ea91309",
+      "bytes": 6838298,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 574,
+      "identified": 574,
+      "description available": 574,
+      "groups": 574,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 574
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3978216249961406
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": {
+      "sha256": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+      "bytes": 2214461,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 349,
+      "identified": 349,
+      "description available": 349,
+      "groups": 349,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 349
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.1232480420731008
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_HOMEMATIC.xml": {
+      "sha256": "c2faf7b92582c261a9fb5bccb66246e81c8d030a49b06bcf428bb888a266d311",
+      "bytes": 2031756,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 203,
+      "identified": 203,
+      "description available": 203,
+      "groups": 203,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 203
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.10561566683463752
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": {
+      "sha256": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+      "bytes": 8900817,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1095,
+      "identified": 1095,
+      "description available": 1095,
+      "groups": 1095,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1095
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.498773125000298
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_LöFTUNG.xml": {
+      "sha256": "88c6a6d21262530f559e627ccbf135d13933423d8dd64edef895a8f0a9a4c15f",
+      "bytes": 12870081,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1578,
+      "identified": 1578,
+      "description available": 1578,
+      "groups": 1578,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1578
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.757474625017494
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": {
+      "sha256": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+      "bytes": 14506818,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1818,
+      "identified": 1818,
+      "description available": 1818,
+      "groups": 1818,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1818
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.8125985830556601
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_PHOTOVOLTAIK.xml": {
+      "sha256": "77852afa2c43098c6a6faf336bfa9bc72c2c7bcff4c1520c841d79b733c99bd5",
+      "bytes": 6060526,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 826,
+      "identified": 826,
+      "description available": 826,
+      "groups": 826,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 826
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3432057499885559
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_RUTENBECK.xml": {
+      "sha256": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+      "bytes": 3585670,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 501,
+      "identified": 501,
+      "description available": 501,
+      "groups": 501,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 501
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.19586224993690848
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SCHUCH.xml": {
+      "sha256": "6f7b20d4f5d46f6e5795f90536d044fae858de2ac9845e4bc25f6699ab30fc7a",
+      "bytes": 21738761,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1362,
+      "identified": 1362,
+      "description available": 1362,
+      "groups": 1362,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1362
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 1.2700944170355797
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SIRENA.xml": {
+      "sha256": "d446a966d47916b890b053f4915001504a9bf4dbfde6c3cb7201f7d2dfa5407c",
+      "bytes": 7158778,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1038,
+      "identified": 1038,
+      "description available": 1038,
+      "groups": 1038,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1038
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.3892600410617888
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPEICHERSYSTEME.xml": {
+      "sha256": "aa930500c02d13e56ddcc10321e971b9c923cea7a486f551450b01e91f07b8dd",
+      "bytes": 307430,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 41,
+      "identified": 41,
+      "description available": 41,
+      "groups": 41,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 41
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.018521209014579654
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": {
+      "sha256": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+      "bytes": 15872925,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 1480,
+      "identified": 1480,
+      "description available": 1480,
+      "groups": 1480,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 1480
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.8788378748577088
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml": {
+      "sha256": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+      "bytes": 4163661,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 469,
+      "identified": 469,
+      "description available": 469,
+      "groups": 469,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 469
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.23537208302877843
+    },
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_WéRMEPUMPEN.xml": {
+      "sha256": "ac980f493d447e92528f3fe3fceaa5e828b1b597f669ee0cfd4609a59b5ef62e",
+      "bytes": 6706122,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "Siblik Elektrik GmbH & Co. KG",
+      "articles": 729,
+      "identified": 729,
+      "description available": 729,
+      "groups": 729,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 729
+      },
+      "complete": true,
+      "supplier_group": "Siblik",
+      "failures": {},
+      "seconds": 0.36600075010210276
+    },
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": {
+      "sha256": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+      "bytes": 60952,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 137,
+      "identified": 137,
+      "description available": 137,
+      "groups": 137,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 108,
+        "und": 29
+      },
+      "complete": true,
+      "supplier_group": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx",
+      "failures": {},
+      "seconds": 0.047198791056871414
+    },
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": {
+      "sha256": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+      "bytes": 2852453,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 36837,
+      "identified": 36837,
+      "groups": 36738,
+      "declared_language": "und",
+      "detected_languages": {
+        "und": 36837
+      },
+      "complete": true,
+      "supplier_group": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx",
+      "failures": {
+        "identified article lacks a mapped description": 36837
+      },
+      "seconds": 3.6574004169087857
+    },
+    "DirtyInputData/Download/bmecat_etim_5.0.xml": {
+      "sha256": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15",
+      "bytes": 7209430,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ALRE-IT Regeltechnik GmbH",
+      "articles": 566,
+      "identified": 566,
+      "description available": 566,
+      "groups": 566,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 566
+      },
+      "complete": true,
+      "supplier_group": "ALRE-IT Regeltechnik GmbH",
+      "failures": {},
+      "seconds": 0.42104645795188844
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass51.xml": {
+      "sha256": "2de9fc1888d1b5e7b38bb68fb2b07dc46c3a532d5ea4a5532f2c7650afef6158",
+      "bytes": 49576622,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.348503499990329
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass61.xml": {
+      "sha256": "21517922b73219c7b1952717238c40031fcc109f632b88c8a35d0823d6615b82",
+      "bytes": 54358961,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.5840634999331087
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": {
+      "sha256": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+      "bytes": 67306768,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.049506291979924
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml": {
+      "sha256": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923",
+      "bytes": 69486128,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1258915830403566
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass51.xml": {
+      "sha256": "83393b38f2f3dc694e9a7610c92e7aeac08b189ddc52a7848c1f3708f85c3586",
+      "bytes": 49720136,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.348973749903962
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass61.xml": {
+      "sha256": "78cedf3dc3efd8f85404c643d34aef8e1d95779b75a4852fdf33d8f2f6028356",
+      "bytes": 54502932,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.5950700419489294
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": {
+      "sha256": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+      "bytes": 67450739,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.0558990829158574
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass81.xml": {
+      "sha256": "5b2eb19d2d31c620e9c45b54a7ab460738de4e94392b96f07e325ccf0ad9c2ba",
+      "bytes": 69630099,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "2005",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.10307962493971
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass51.xml": {
+      "sha256": "baccc6114530fcf133508f2cea64e7339cabb1525b7df9906e2199fa0ecec224",
+      "bytes": 49555302,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.352885709144175
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass61.xml": {
+      "sha256": "f7f3a77bbb5199d083900fa4c0b58c6334df6c5ad4e0bdae62d5186a04e6c293",
+      "bytes": 54337641,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.6691317500080913
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass71.xml": {
+      "sha256": "d1245d21d58a148bf352f238244072c10272f20589f51c37ac597a2080512b84",
+      "bytes": 67285444,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.0900347500573844
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass81.xml": {
+      "sha256": "44e414bfa23b3a07e32df332bcb7a119605637d7295515604b38c320dad48ce1",
+      "bytes": 69464804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "de"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "de",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.127588916802779
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass51.xml": {
+      "sha256": "29b1fad2c9b661c4d2bc762a356c9f9f11b7eedeece993e632f535468563d1b8",
+      "bytes": 49698816,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.367044874932617
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass61.xml": {
+      "sha256": "223a27db0e8de7a9d00343159a1250da29548f0d690f28eda5bca073e1bfdf27",
+      "bytes": 54481612,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.691507166950032
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass71.xml": {
+      "sha256": "b2bcca2b2546a2a86214624876a7d96e14cbf4e378f244dcb6ab678a44feb3ef",
+      "bytes": 67429415,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1044772500172257
+    },
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass81.xml": {
+      "sha256": "ad64635d7662671e63cf5f5f0cbc5a4ce18022acb65034f6b9cfdb873359c934",
+      "bytes": 69608775,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "en"
+      ],
+      "supplier": "ifm electronic gmbh",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "en",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 3.1558929171878844
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass51.csv": {
+      "sha256": "a4b1d7399813ecfa69af93561d86cd8b9ea5abdd955800fcb596654d1bc0df81",
+      "bytes": 4778954,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.26078270794823766
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass61.csv": {
+      "sha256": "ce9a19778e8d5b6a7014d8d6694e2d25d1731cc4486c20f40f8908ef7baf078c",
+      "bytes": 4778928,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24733741697855294
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass71.csv": {
+      "sha256": "41370b71acb6a3c3af59a08a5af0ef392db9e0b617646d21fa1d13539aa8c96c",
+      "bytes": 4779602,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24458691710606217
+    },
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass81.csv": {
+      "sha256": "d749ddfc075fd479d3399ecf1b1b92041e33b48ad59012b3c53db4a4f27194c8",
+      "bytes": 4779602,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24498125002719462
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass51.csv": {
+      "sha256": "8801a7f1ec1f76373981e7f9f8ea657324bb0cce89ff66621f5f068227a5c8d6",
+      "bytes": 4818953,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24602579209022224
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass61.csv": {
+      "sha256": "1b13a1c8117b017928e6c8632b5e5d6ff04d764ea2361d12889766835335b449",
+      "bytes": 4819000,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24912629113532603
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass71.csv": {
+      "sha256": "2b8e643a8282b0ee0fdf8927cf1f84b30f2f7c2b372914496b741183c09a5466",
+      "bytes": 4819674,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24541462492197752
+    },
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": {
+      "sha256": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+      "bytes": 4819674,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.24636829202063382
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass51.xlsx": {
+      "sha256": "28583eb09d4c6eac9793ad5eacac5b309ec8422091c7e60f66443a0dcd744a4e",
+      "bytes": 1706144,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6178767499513924
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass61.xlsx": {
+      "sha256": "3b00c5615e7f3f346bcfe1f0a39f0345aab0688221c266262e136f4775a13c06",
+      "bytes": 1703862,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.7073491669725627
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass71.xlsx": {
+      "sha256": "8875a100d74827548485b84b0d484823e547e63f468323fe72cae54315015861",
+      "bytes": 1707124,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.633937083184719
+    },
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass81.xlsx": {
+      "sha256": "c7cee96d1c4deaa07261f117308160138b5f16738652f7d2a1fbfb740019ad68",
+      "bytes": 1707613,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "de": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6154416669160128
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass51.xlsx": {
+      "sha256": "d87fc026a51de2c228f579b4debb3bea14643d4c26fbb10e90726e5dbc290101",
+      "bytes": 1712275,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6785431660246104
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass61.xlsx": {
+      "sha256": "c9d75c0d1e84e939fa0bdc7588cf77b595b27c39ac966e11a507ea7d978d179d",
+      "bytes": 1710756,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10663,
+      "identified": 10663,
+      "description available": 10663,
+      "groups": 10663,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10663
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6721202081535012
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass71.xlsx": {
+      "sha256": "fa5c44120ed26a6fd91a5ae82405ed0110213618b09204352867bfaf0e2c24b3",
+      "bytes": 1715208,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.626769875176251
+    },
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass81.xlsx": {
+      "sha256": "38bed88e8bfd4de2d87abc489e32033c136f805ac940d704830537199e541458",
+      "bytes": 1714693,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Excel workbook",
+      "articles": 10665,
+      "identified": 10665,
+      "description available": 10665,
+      "groups": 10665,
+      "declared_language": "und",
+      "detected_languages": {
+        "en": 10665
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.6554680420085788
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": {
+      "sha256": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+      "bytes": 38901434,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.9474162920378149
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": {
+      "sha256": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+      "bytes": 38901758,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 1.9682065828237683
+    },
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": {
+      "sha256": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+      "bytes": 38901758,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "BMEcat XML",
+      "version": "1.2",
+      "languages": [
+        "nl"
+      ],
+      "supplier": "ifm electronic b.v.",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "nl",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 2.0735018339473754
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": {
+      "sha256": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.1986225419677794
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": {
+      "sha256": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.20480725006200373
+    },
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": {
+      "sha256": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+      "bytes": 4101804,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Supplier CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.22065458400174975
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": {
+      "sha256": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+      "bytes": 5283328,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.350231499876827
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": {
+      "sha256": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+      "bytes": 5274624,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.3520635839086026
+    },
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": {
+      "sha256": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+      "bytes": 5274624,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "Legacy Excel workbook",
+      "sheets_without_article_header": [
+        "Tabelle2",
+        "Tabelle3"
+      ],
+      "articles": 7843,
+      "identified": 7843,
+      "description available": 7843,
+      "groups": 7843,
+      "declared_language": "und",
+      "detected_languages": {
+        "nl": 7843
+      },
+      "complete": true,
+      "supplier_group": "ifm",
+      "failures": {},
+      "seconds": 0.2715628750156611
+    },
+    "DirtyInputData/Download/master-catalogue.pdf": {
+      "sha256": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+      "bytes": 58644731,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 1067,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 8,
+          "text_characters": 457
+        },
+        "10": {
+          "nonempty_lines": 74,
+          "text_characters": 11856
+        },
+        "533": {
+          "nonempty_lines": 36,
+          "text_characters": 4089
+        },
+        "1064": {
+          "nonempty_lines": 39,
+          "text_characters": 3063
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.35696108313277364
+    },
+    "DirtyInputData/Festo Product Catalog.pdf": {
+      "sha256": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+      "bytes": 14198012,
+      "scope": "downloaded source with no assigned EZ-base labels",
+      "format": "PDF catalog",
+      "pages": 296,
+      "sampled_pages": {
+        "2": {
+          "nonempty_lines": 23,
+          "text_characters": 761
+        },
+        "10": {
+          "nonempty_lines": 32,
+          "text_characters": 3300
+        },
+        "148": {
+          "nonempty_lines": 54,
+          "text_characters": 8012
+        },
+        "293": {
+          "nonempty_lines": 42,
+          "text_characters": 5367
+        }
+      },
+      "articles": null,
+      "groups": null,
+      "identified": 0,
+      "declared_language": "und",
+      "failures": {
+        "article boundaries not established": 1
+      },
+      "seconds": 0.17737062508240342
+    },
+    "Test-data/Schuil - webshopxml3.0 no class.xml": {
+      "sha256": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591",
+      "bytes": 124045,
+      "articles": 20,
+      "groups": 10,
+      "format": "WebshopXML 3.0",
+      "declared_language": "nl-NL",
+      "detected_languages": {
+        "und": 20
+      },
+      "identified": 20,
+      "failures": {},
+      "scope": "New supplier test file, reserved for inference diagnostics and independent label review."
+    }
+  },
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/Bär.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Download/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "DirtyInputData/Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de-SUJ.xml": "ec9dbf4a3c02a76e617f3f8c194afc06ffa782ed342efb6ddb827a72fce3af54",
+    "DirtyInputData/Download/BMEcat5/BMEcat5.0_ETIM10_2026-10_EGH_de_en-SUJ.xml": "26a61e0312656f443ef725f04b58fb94aa873b2be50a32fd6dc0b85dfe51047e",
+    "DirtyInputData/Download/BMEcat5/Mapping-Änderungen BMEcat5.0.xlsx": "67ccdc45c5fd029595e861a5008ba303d10c870b5661db164ee1149f87bc75e4",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+    "DirtyInputData/Download/Excel-Preisliste_2026-10_EGH-SUJ.xlsx": "25c94f2566351c2687da9d8f87b874064a1047a2a4112b703a23e12be1622a0b",
+    "DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+    "DirtyInputData/Download/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+    "DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+    "DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "DirtyInputData/Download/LTS_BMEcat_7.0_2026-11-23_de.xml": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+    "DirtyInputData/Download/LTS_BMEcat_8.0_2026-11-23_de.xml": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+    "DirtyInputData/Download/LTS_BMEcat_9.0_2026-11-23_de.xml": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.pdf": "ff068483cbad6b07f6fceb31e699856a9b30088c100c2054dc436f45783b4754",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+    "DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+    "DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BEG.xml": "b0bca9ebee804bb0bec638a97b6c50c28229ce72810037f669892bd13c53c04e",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BERKER+HAGER_KNX.xml": "629483a7dc4f18e45d5e8df72f6230254dedcd7970bbca193b90e865b3f71bd3",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_BRUMBERG.xml": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_E_MOBILITY.xml": "f2a5cd7624837ec1b8dd05ddc24e73bf024e55878e5d35cc89feb01f3b2cf5fc",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_FISCHER.xml": "d610281494dc8f8203970894a1a2d543b62a4fcdd9dd5515bbdf50a08ea91309",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_HOMEMATIC.xml": "c2faf7b92582c261a9fb5bccb66246e81c8d030a49b06bcf428bb888a266d311",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_KAISER.xml": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_LöFTUNG.xml": "88c6a6d21262530f559e627ccbf135d13933423d8dd64edef895a8f0a9a4c15f",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_PHOTOVOLTAIK.xml": "77852afa2c43098c6a6faf336bfa9bc72c2c7bcff4c1520c841d79b733c99bd5",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_RUTENBECK.xml": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SCHUCH.xml": "6f7b20d4f5d46f6e5795f90536d044fae858de2ac9845e4bc25f6699ab30fc7a",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SIRENA.xml": "d446a966d47916b890b053f4915001504a9bf4dbfde6c3cb7201f7d2dfa5407c",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPEICHERSYSTEME.xml": "aa930500c02d13e56ddcc10321e971b9c923cea7a486f551450b01e91f07b8dd",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_THEBEN.xml": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+    "DirtyInputData/Download/Siblik_BMECAT_ETIM_WéRMEPUMPEN.xml": "ac980f493d447e92528f3fe3fceaa5e828b1b597f669ee0cfd4609a59b5ef62e",
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+    "DirtyInputData/Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+    "DirtyInputData/Download/bmecat_etim_5.0.xml": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass51.xml": "2de9fc1888d1b5e7b38bb68fb2b07dc46c3a532d5ea4a5532f2c7650afef6158",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass61.xml": "21517922b73219c7b1952717238c40031fcc109f632b88c8a35d0823d6615b82",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass51.xml": "83393b38f2f3dc694e9a7610c92e7aeac08b189ddc52a7848c1f3708f85c3586",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass61.xml": "78cedf3dc3efd8f85404c643d34aef8e1d95779b75a4852fdf33d8f2f6028356",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass81.xml": "5b2eb19d2d31c620e9c45b54a7ab460738de4e94392b96f07e325ccf0ad9c2ba",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass51.xml": "baccc6114530fcf133508f2cea64e7339cabb1525b7df9906e2199fa0ecec224",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass61.xml": "f7f3a77bbb5199d083900fa4c0b58c6334df6c5ad4e0bdae62d5186a04e6c293",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass71.xml": "d1245d21d58a148bf352f238244072c10272f20589f51c37ac597a2080512b84",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass81.xml": "44e414bfa23b3a07e32df332bcb7a119605637d7295515604b38c320dad48ce1",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass51.xml": "29b1fad2c9b661c4d2bc762a356c9f9f11b7eedeece993e632f535468563d1b8",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass61.xml": "223a27db0e8de7a9d00343159a1250da29548f0d690f28eda5bca073e1bfdf27",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass71.xml": "b2bcca2b2546a2a86214624876a7d96e14cbf4e378f244dcb6ab678a44feb3ef",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass81.xml": "ad64635d7662671e63cf5f5f0cbc5a4ce18022acb65034f6b9cfdb873359c934",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass51.csv": "a4b1d7399813ecfa69af93561d86cd8b9ea5abdd955800fcb596654d1bc0df81",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass61.csv": "ce9a19778e8d5b6a7014d8d6694e2d25d1731cc4486c20f40f8908ef7baf078c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass71.csv": "41370b71acb6a3c3af59a08a5af0ef392db9e0b617646d21fa1d13539aa8c96c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass81.csv": "d749ddfc075fd479d3399ecf1b1b92041e33b48ad59012b3c53db4a4f27194c8",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass51.csv": "8801a7f1ec1f76373981e7f9f8ea657324bb0cce89ff66621f5f068227a5c8d6",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass61.csv": "1b13a1c8117b017928e6c8632b5e5d6ff04d764ea2361d12889766835335b449",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass71.csv": "2b8e643a8282b0ee0fdf8927cf1f84b30f2f7c2b372914496b741183c09a5466",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass51.xlsx": "28583eb09d4c6eac9793ad5eacac5b309ec8422091c7e60f66443a0dcd744a4e",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass61.xlsx": "3b00c5615e7f3f346bcfe1f0a39f0345aab0688221c266262e136f4775a13c06",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass71.xlsx": "8875a100d74827548485b84b0d484823e547e63f468323fe72cae54315015861",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass81.xlsx": "c7cee96d1c4deaa07261f117308160138b5f16738652f7d2a1fbfb740019ad68",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass51.xlsx": "d87fc026a51de2c228f579b4debb3bea14643d4c26fbb10e90726e5dbc290101",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass61.xlsx": "c9d75c0d1e84e939fa0bdc7588cf77b595b27c39ac966e11a507ea7d978d179d",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass71.xlsx": "fa5c44120ed26a6fd91a5ae82405ed0110213618b09204352867bfaf0e2c24b3",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass81.xlsx": "38bed88e8bfd4de2d87abc489e32033c136f805ac940d704830537199e541458",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+    "DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Festo Product Catalog.pdf": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+    "Test-data/Schuil - webshopxml3.0 no class.xml": "6b3dd2d88c7b387aac48d3238957a7982bf3ba61fd94fab0b853b57a37427591"
+  },
+  "changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "source_articles": 3129680,
+  "synthetic_target": 312968,
+  "catalog": {
+    "version": "ezbase-2c326a7942e50dfe69df",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "a22376abee7afd525e5e7908784d46efe3269d1beaeeddef56a58a320228602f",
+        "bytes": 1098204,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "a401653b5740f200504fcf7fe6bef81203c23c4b7b1004251b9e872ee58e35c0",
+        "bytes": 1102607,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "1ec9cac129a49a3315865e11eaac35f3bebd8d70c94e786b0ee51147e8f45088",
+        "bytes": 1105059,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "236c2cefed93ea03a1479552e0d01e7ce199db745146d7faa7e082c23319550a",
+        "bytes": 1126259,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4688,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31240,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-11-23T07:28:43.147354+00:00",
+    "snapshot_sha256": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "snapshot": "ezbase-2c326a7942e50dfe69df.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks."
+  },
+  "catalog_refresh": {
+    "version": "ezbase-8a21fb5156338caa153a",
+    "sources": {
+      "nl-NL": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationNL.xlsx",
+        "sha256": "b4883eb3bdf0751115edf24a2c26a8818c09cfc6346289a3f57a2b3373fb78f8",
+        "bytes": 1098277,
+        "rows": 25934
+      },
+      "de": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationDE.xlsx",
+        "sha256": "47db4c95ed40694c8e434f98e320affa71db82f70c1dce338756e3efa3734a58",
+        "bytes": 1102562,
+        "rows": 25934
+      },
+      "en": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationEN.xlsx",
+        "sha256": "e009d14305e338e8000cbd6ed5348c56ec2030f6eea317b5ad0bfb496b683da0",
+        "bytes": 1105065,
+        "rows": 25934
+      },
+      "fr": {
+        "url": "https://file.ez-base.nl/Reports/Classification/EZ-baseClassificationFR.xlsx",
+        "sha256": "5b545965503ef725a5e2ef57ae3161c3801072894096bb5270f8f825c954ac6e",
+        "bytes": 1126247,
+        "rows": 25934
+      }
+    },
+    "validation": {
+      "compatible_hierarchies": true,
+      "description_conflicts": 0,
+      "nodes_by_depth": {
+        "1": 32,
+        "2": 586,
+        "3": 4687,
+        "4": 25934
+      },
+      "descriptions": {
+        "nl-NL": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "de": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "en": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        },
+        "fr": {
+          "described": 31239,
+          "missing": 0,
+          "missing_paths": []
+        }
+      }
+    },
+    "checked_at": "2026-12-02T02:23:37.885396+00:00",
+    "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+    "snapshot": "ezbase-8a21fb5156338caa153a.json.gz",
+    "source_license": "No redistribution license identified in the source workbooks.",
+    "comparison": {
+      "retained_experimental_version": "ezbase-2c326a7942e50dfe69df",
+      "added_paths": [
+        "20323/20669/20712/408326",
+        "20876/21377/21401/400525"
+      ],
+      "removed_paths": [
+        "20876/21377/21420/21421",
+        "20876/21377/400524",
+        "20876/21377/400524/400525"
+      ],
+      "changed_descriptions": [
+        "18438/18901/18902/18903"
+      ],
+      "protected_affected_families": [
+        "18438/18901/18902",
+        "20323/20669/20712",
+        "20876/21377/21401",
+        "20876/21377/400524"
+      ],
+      "affected_training_families": [
+        "20876/21377/21420"
+      ],
+      "affected_families": [
+        "18438/18901/18902",
+        "20323/20669/20712",
+        "20876/21377/21401",
+        "20876/21377/21420",
+        "20876/21377/400524"
+      ],
+      "refresh_manifest": ".artifacts/ezbaseclassification/catalog-checks/teacher-lancedb-exact-ranking-6h-20261202/ezbase-8a21fb5156338caa153a.source.json",
+      "refresh_manifest_sha256": "46687f7e1579df97e94211bfafacaf89c0815c903790caa718b8d0134a3909bb",
+      "comparison_scope": "The existing catalog remains pinned for reproducible experiments. Any affected training or evaluation data requires review before migration."
+    }
+  },
+  "model": {
+    "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+    "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+    "adaptation": "none",
+    "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+    }
+  },
+  "stable_at_start": null,
+  "budget_seconds": 21600,
+  "review_interval_seconds": 900,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-12-02T02:23:42.656637+00:00",
+  "deadline": "2026-12-02T08:23:42.656637+00:00",
+  "phase": "Teacher reviewing the freshly verified source inventory",
+  "status": "ready",
+  "environment": {
+    "machine": "arm64",
+    "cpu_threads": 8,
+    "ram_bytes": 17179869184,
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.13",
+    "free_disk_bytes": 16359628800,
+    "acceleration": "Apple MPS tested in the previous task",
+    "network": "Four publisher downloads verified"
+  },
+  "runs": [],
+  "lancedb_catalogs": {
+    "preview": {
+      "catalog_version": "ezbase-574510655b86489b2bfb",
+      "snapshot_sha256": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+      "index_format": 2,
+      "lancedb_version": "0.42.0",
+      "languages": [
+        "nl-NL",
+        "de",
+        "en",
+        "fr"
+      ],
+      "leaves": 25933,
+      "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-574510655b86489b2bfb-bf7537a4ec3e7121a14835dd",
+      "reused": true
+    },
+    "publisher": {
+      "catalog_version": "ezbase-8a21fb5156338caa153a",
+      "snapshot_sha256": "f489808ffcce02643ba32e85c0b0026984d515dbf5fe702949e3e27d13dc00bf",
+      "index_format": 2,
+      "lancedb_version": "0.42.0",
+      "languages": [
+        "nl-NL",
+        "de",
+        "en",
+        "fr"
+      ],
+      "leaves": 25934,
+      "path": ".artifacts/ezbaseclassification/lancedb-catalogs/ezbase-8a21fb5156338caa153a-6cd8af88e36613fb6c207650",
+      "reused": true
+    }
+  }
+}

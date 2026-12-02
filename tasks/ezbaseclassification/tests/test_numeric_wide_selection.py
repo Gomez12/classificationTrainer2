@@ -95,3 +95,18 @@ class WideNumericSelectionTests(unittest.TestCase):
         self.assertEqual(scores.grad[0].item(), 0)
         self.assertLess(scores.grad[30].item(), 0)
         self.assertLess(scores.grad[200].item(), 0)
+
+    def test_exact_choice_supervises_the_strongest_family_rival_and_review(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Torch is required for numerical training tests")
+        scores = torch.zeros(201)
+        scores[[20, 40]] = 2
+        scores[50] = 4
+        scores.requires_grad_()
+        settings = {"exact_ranking": True, "sibling_target": 1.25, "class_over_review_target": 0.85}
+        selective_loss(torch, scores, torch.arange(201), 90, settings, siblings=(40,)).backward()
+        self.assertGreater(scores.grad[40].item(), scores.grad[20].item())
+        self.assertGreater(scores.grad[0].item(), 0)
+        self.assertLess(scores.grad[90].item(), 0)

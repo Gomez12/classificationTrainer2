@@ -64,8 +64,9 @@ def top_ten_loss(torch, options, target, siblings, settings):
 
 def selective_loss(torch, full_logits, ids, target, settings, siblings=(), possible=()):
     options = full_logits[ids]
+    exact_ranking = target and settings.get("exact_ranking", False)
     top_ten = target and "top_ten_target" in settings
-    rank_only = bool(target and (settings.get("rank_focus") or top_ten))
+    rank_only = bool(target and (exact_ranking or settings.get("rank_focus") or top_ten))
     truth = torch.tensor([target - int(rank_only)], device=options.device)
     numeric = torch.nn.functional.cross_entropy(options[int(rank_only):].unsqueeze(0), truth)
     format_loss = torch.nn.functional.cross_entropy(full_logits.unsqueeze(0), ids[target:target + 1])
@@ -73,6 +74,11 @@ def selective_loss(torch, full_logits, ids, target, settings, siblings=(), possi
     if target:
         other = torch.cat((options[1:target], options[target + 1:])).amax()
         sibling = torch.nn.functional.softplus(other - correct + settings["sibling_target"])
+        if exact_ranking:
+            family_rival = options[list(siblings)].amax() if siblings else other
+            same_family = torch.nn.functional.softplus(family_rival - correct + settings["sibling_target"])
+            review = torch.nn.functional.softplus(options[0] - correct + settings["class_over_review_target"])
+            return numeric * 0.35 + format_loss * 0.125 + sibling * 0.25 + same_family * 0.125 + review * 0.15
         if top_ten:
             scope = top_ten_loss(torch, options, target, siblings, settings)
             ranking = numeric * 0.35 + format_loss * 0.15 + sibling * 0.15 + scope * 0.35
@@ -187,13 +193,14 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
                 menu = offer_review_alternatives(row["menus"][policy], recorded)
                 row = {**row, "menus": {**row["menus"], policy: menu}}
                 possible = recorded
-        retain_order = config.get("retain_retrieval_order", False) and position % 3 != 2
+        keep_periodic_order = position % 3 != 2 or not config.get("shuffle_every_third", True)
+        retain_order = config.get("retain_retrieval_order", False) and keep_periodic_order
         paths, answer = training_menu(row, 200, catalog, config["seed"], position, policy,
                                       withholding_period=config["withholding_period"], shuffle=not retain_order)
         if len(set(paths)) != 200 or set(paths) - valid_paths:
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
         siblings = []
-        if answer and "top_ten_target" in config["loss"]:
+        if answer and ("top_ten_target" in config["loss"] or config["loss"].get("exact_ranking")):
             family = paths[answer - 1].rpartition("/")[0]
             siblings = [index for index, path in enumerate(paths, 1)
                         if index != answer and path.rpartition("/")[0] == family]
