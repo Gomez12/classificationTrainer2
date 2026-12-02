@@ -22,6 +22,11 @@ def authored_rows(spec, catalogs):
         for row in csv.DictReader(stream, delimiter="\t"):
             cls = catalogs[row["version"]]["Class"][row["class_id"]]
             expected = json.loads(row.pop("features"))
+            if unsupported := row.get("unsupported"):
+                values = set(json.loads(unsupported))
+                if values - cls["features"].keys() or values & expected.keys():
+                    raise ValueError(f"Invalid unsupported feature: {row['id']}")
+                row["unsupported"] = sorted(values)
             for code, value in expected.items():
                 feature = cls["features"][code]
                 kind = catalogs[row["version"]]["Feature"][code]["type"]

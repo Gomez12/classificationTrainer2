@@ -1,0 +1,38 @@
+{
+  "id": "etim-five-20261202-28-field-witness",
+  "predictions": {
+    "path": "etim-five-20261202-27-feature-model-screen.json",
+    "sha256": "7996cbf49fde29a9b48945ec518d52dfc612c92f81fd280008de3d82b144a650"
+  },
+  "panels": [
+    {
+      "path": "etim-five-20261202-role-authored.jsonl",
+      "sha256": "5fb6d4a9c329ec49a46dfdd8eb3b32f9b7331f4d199658be72ed1629f23931ff",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-role-reviewed.jsonl",
+      "sha256": "dcd9ffebbf1caad6cee28fdaa71f13007ed7b827ab26a93d919489c69281c933",
+      "name": "reviewed-supplier",
+      "features": true
+    }
+  ],
+  "baseline": "binding_safe",
+  "trained": [
+    "trained_80_safe",
+    "trained_330_safe",
+    "trained_330_safe_3",
+    "trained_330_safe_5"
+  ],
+  "hypothesis": "Only admitting newly chosen values with distinct field evidence retains useful trained improvements and suppresses cross-field assignments.",
+  "decision_from_previous": "On 202 audited supplier values, exact known-class recovery grew from 33 to 52 with direct binding and to 67 with the trained challenger, while emitted reviewed incorrect values and unknown fields increased considerably. The model assigned cable diameters to wall thickness and 36 rack spaces to number of phases. Require mapped source cues and add rather than replace values.",
+  "method": "Replay model-produced values from the fixed development screen with a field-specific localized witness, keeping incumbent extracted values. Inspect both verified and out-of-audit additions.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_feature_witness",
+    "experiments/configs/five-28-field-witness.json"
+  ]
+}

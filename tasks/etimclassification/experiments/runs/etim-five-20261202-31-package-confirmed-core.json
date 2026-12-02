@@ -1,0 +1,75 @@
+{
+  "id": "etim-five-20261202-31-package-confirmed-core",
+  "release": "v0.1.0-rc.5",
+  "baseline": "deliverables/candidates/v0.1.0-rc.4.json",
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "verified_panels": [
+    "authored",
+    "reviewed-supplier"
+  ],
+  "class_evaluation": {
+    "path": ".artifacts/etim-five-20261202-17-role-confirmation.json",
+    "run": "etim-five-20261202-17-role-confirmation",
+    "sha256": "9fc3778e489ccb309b44fc367d0616f3a23e808c020d1ec712c8a8dc3c7c3acf"
+  },
+  "feature_evaluation": {
+    "path": ".artifacts/etim-five-20261202-30-feature-confirmation.json",
+    "run": "etim-five-20261202-30-feature-confirmation",
+    "sha256": "8f1a2269b6af76afd4043198cbaea7bde7276da5e3ec4efd8a078efc6247f374"
+  },
+  "class_arm": "title_and_verifier",
+  "feature_arm": "strict_binding_witness",
+  "class_roles": {
+    "path": "datasets/syntheticdata/ordered-class-anchors-v2.tsv",
+    "sha256": "9f49d07987fb41f4b42c24c4748cf9a9557ca22ea30d67f3d7a2bff69ad23ab4"
+  },
+  "verifier": {
+    "path": ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850",
+    "files": {
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_model.safetensors": "c453014882f40d6d9f4509012c7408546e786bf59a970f1b998112cd955c0361"
+    }
+  },
+  "feature_witness": {
+    "path": ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330",
+    "files": {
+      ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+      ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_model.safetensors": "15937f938cffbc07e716ae7a766b15ebb1fff0cb3ac1dac85aac25a8ab346e8a"
+    }
+  },
+  "policy": {
+    "class_verifier": {
+      "width": 80,
+      "weight": 2
+    },
+    "feature_evidence": "safe_direct",
+    "feature_witness": {
+      "name": "feature_witness",
+      "margin": 5
+    }
+  },
+  "hypothesis": "The core class and feature gains can be reproduced using a sealed task-local candidate.",
+  "decision_from_previous": "Fresh fixed-class feature results rose from 22 to 38 of 67 authored and from 2 to 8 of 179 verified supplier expected values, with no lost exact matches and no unsupported authored values emitted. Use the measured executable core as the transfer reference for breadth.",
+  "method": "Build a separately selectable sealed candidate from the frozen class and feature policies. Copy unchanged index tensors and bind them to the new manifest for task-local WebTest and CLI use.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_install",
+    "experiments/configs/five-31-package-confirmed-core.json"
+  ],
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 380,
+  "started_at": "2026-12-02T18:43:07.711954+00:00",
+  "status": "completed",
+  "elapsed_seconds": 2.971,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T18:43:10.693617+00:00"
+}

@@ -4,7 +4,7 @@ import argparse
 from contextlib import closing, nullcontext
 from io import BufferedReader
 from itertools import islice
-from math import log1p
+from math import isfinite, log1p
 import json
 from pathlib import Path
 import re
@@ -16,7 +16,7 @@ from defusedxml.common import DefusedXmlException
 import torch
 
 from .class_names import localized_catalogs, read_class_names
-from .decisions import (CLASS_LIMIT, MAX_CLASS_LIMIT, ClassSearch, MultiViewClassSearch, class_prompt, compact,
+from .decisions import (CLASS_LIMIT, FEATURE_LIMIT, MAX_CLASS_LIMIT, ClassSearch, MultiViewClassSearch, class_prompt, compact,
                         feature_options, feature_prompt, label)
 from .dense import HybridSearch
 from .model import ChoiceModel, verify_model_files
@@ -127,9 +127,24 @@ def blend_ranked_classes(menu, scores, prefix, width, prior, *, tail_only=False,
     return sorted(choices, key=positions.__getitem__) if in_order else choices
 
 
+def verified_class(model, catalog, version, evidence, locale, shortlist, finalists, margin, settings):
+    from .class_verification import blend_prior, proposal_confidence, select_blend, verifier_menu, verify_prompt
+
+    menu = verifier_menu(finalists, shortlist, max(settings["width"], len(finalists)))
+    baseline_prompt = class_prompt(catalog, version, evidence, finalists, locale)
+    baseline, = score_decisions(model, [(baseline_prompt, len(finalists))])
+    proposals = [(verify_prompt(catalog, version, evidence, code, locale), 2) for code in menu]
+    with model.use_adapter("verifier"):
+        logits = torch.cat(list(score_decisions(model, proposals, batch_size=settings["batch_size"]))).cpu()
+    confidence = dict(zip(menu, proposal_confidence(logits), strict=True))
+    prior = blend_prior(finalists, confidence)
+    return select_blend(finalists, baseline[0].cpu(), prior, margin, settings["weight"])
+
+
 def infer_row(row, version, versions, search, model, class_margin, feature_margin,
               search_mode="original", class_unknown_bias=0, class_rank_prior=0, precomputed_terms=None, use_feature_adapter=False, feature_scores=None, catalog_options=None,
-              class_catalog=None, rerank_prefix=None, rerank_prior=.35, expanded_numeric=False, rerank_locale=None):
+              class_catalog=None, rerank_prefix=None, rerank_prior=.35, expanded_numeric=False, rerank_locale=None,
+              class_roles=None, class_verifier=None, feature_evidence=None, feature_witness=None):
     if not row.get("product_id"):
         return error_result(row, version, row.get("input_error", "missing_product_id"))
     if version not in versions:
@@ -139,6 +154,15 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
     if not compact(evidence):
         return error_result(row, version, "missing_product_evidence", status="abstained")
     catalog = versions[version]
+    if class_roles:
+        from .class_roles import title_anchor
+
+        anchored = title_anchor(locale, evidence, catalog["Class"], class_roles, secondary=True)
+        if anchored:
+            return extract_features(row, version, catalog, model, anchored, locale, evidence, feature_margin,
+                                    use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
+                                    expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
+                                    feature_witness=feature_witness)
     if catalog_options is not None:
         options = catalog_options
     elif search_mode in {"normalized", "dense_fusion"}:
@@ -148,6 +172,7 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         options = search.lookup(version, evidence)
     if not options:
         return error_result(row, version, "no_class_candidates", status="abstained")
+    shortlist = options
     if rerank_prefix is not None and len(options) > CLASS_LIMIT:
         if rerank_locale is None or locale.lower().split("-")[0] == rerank_locale:
             with model.use_adapter("reranker"):
@@ -157,41 +182,85 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         else:
             options = options[:CLASS_LIMIT]
     prompt_locale = locale.lower().split("-")[0] if class_catalog is not None else locale
-    prompt = class_prompt(class_catalog if class_catalog is not None else catalog, version, evidence, options,
-                          prompt_locale)
-    position, margin = next(choice(model, [(prompt, len(options))], unknown_bias=class_unknown_bias,
-                                   rank_prior=class_rank_prior))
-    if position >= len(options) or margin < class_margin:
+    decision_catalog = class_catalog if class_catalog is not None else catalog
+    if class_verifier and len(options) > 1:
+        class_id = verified_class(model, decision_catalog, version, evidence, locale.lower().split("-")[0],
+                                  shortlist, options, class_margin, class_verifier)
+    else:
+        prompt = class_prompt(decision_catalog, version, evidence, options, prompt_locale)
+        position, margin = next(choice(model, [(prompt, len(options))], unknown_bias=class_unknown_bias,
+                                       rank_prior=class_rank_prior))
+        class_id = None if position >= len(options) or margin < class_margin else options[position]
+    if class_id is None:
         return error_result(row, version, "uncertain_class", status="abstained")
-    return extract_features(row, version, catalog, model, options[position], locale, evidence, feature_margin,
+    return extract_features(row, version, catalog, model, class_id, locale, evidence, feature_margin,
                             use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
-                            expanded_numeric=expanded_numeric)
+                            expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
+                            feature_witness=feature_witness)
 
 
 def extract_features(row, version, catalog, model, class_id, locale, evidence, feature_margin, *,
-                     use_feature_adapter=False, feature_scores=None, expanded_numeric=False):
+                     use_feature_adapter=False, feature_scores=None, expanded_numeric=False,
+                     feature_evidence=None, evidence_trace=None, feature_witness=None,
+                     eligible_features=None):
     """Extract supported values after a class has been selected for this release."""
     cls = catalog["Class"][class_id]
     unresolved = []
     choices = []
+    features = []
+    witnessed_candidates = {}
+    feature_text = evidence
+    if feature_evidence:
+        from .feature_evidence import axis_values, defined_value, product_evidence
+
+        strict_evidence = feature_evidence.startswith("safe_")
+        feature_locale = locale.split("-")[0].lower()
+        snippets = list(product_evidence(evidence, strict_evidence))
+        dimensions = axis_values(snippets, feature_locale if strict_evidence else None)
+        if strict_evidence:
+            feature_text = " | ".join(snippets)
+    if feature_witness:
+        from .feature_evidence import product_evidence
+        from .feature_witness import fixed_value, witnessed_values
+
+        witness_spans = list(product_evidence(evidence, strict=True))
     for code, spec in cls["features"].items():
+        if eligible_features is not None and code not in eligible_features:
+            continue
         entry = catalog["Feature"][code]
         kind = entry["type"]
-        values = feature_options(catalog, spec, kind, evidence, locale, expanded_numeric=expanded_numeric)
+        values = feature_options(catalog, spec, kind, feature_text, locale, expanded_numeric=expanded_numeric)
         # A generic yes/no in a source record does not establish an arbitrary property.
         if kind == "Logical":
             names = set(entry["labels"].values()) - {""}
             explicit = any(re.search(r"(?<!\w)" + re.escape(name) +
                                      r"\s*[:=]\s*(?:yes|no|true|false|ja|nein|nee|oui|non)\b",
-                                     evidence, re.IGNORECASE) for name in names)
+                                     feature_text, re.IGNORECASE) for name in names)
             if not explicit:
                 values = []
+        if feature_evidence:
+            explicit_options = defined_value(catalog, code, spec, feature_locale, snippets, dimensions, strict_evidence)
+            if len(explicit_options) == 1 and feature_evidence in {"direct", "safe_direct"}:
+                feature = {"feature_id": code, "value": explicit_options[0][0]}
+                if spec["unit"]:
+                    feature["unit_id"] = spec["unit"]
+                features.append(feature)
+                if evidence_trace is not None:
+                    evidence_trace[code] = [explicit_options[0][0]]
+                continue
+            values = (explicit_options + [item for item in values
+                                         if not any(item[0] == option[0] for option in explicit_options)])[:FEATURE_LIMIT]
+        if evidence_trace is not None:
+            evidence_trace[code] = [value for value, _ in values]
         if values:
-            prompt = feature_prompt(catalog, version, evidence, class_id, code, values, locale)
+            if feature_witness:
+                supported = witnessed_values(catalog, cls, code, witness_spans, [value for value, _ in values])
+                if supported:
+                    witnessed_candidates[code] = supported
+            prompt = feature_prompt(catalog, version, feature_text, class_id, code, values, locale)
             choices.append((code, spec, values, prompt))
         else:
             unresolved.append({"feature_id": code, "reason": "no_candidate_in_evidence"})
-    features = []
     context = model.feature_adapter() if use_feature_adapter and choices else nullcontext()
     with context:
         picked = choice(model, [(prompt, len(values)) for _, _, values, prompt in choices],
@@ -206,6 +275,18 @@ def extract_features(row, version, catalog, model, class_id, locale, evidence, f
             features.append(feature)
             if feature_scores is not None:
                 feature_scores[code] = margin
+    unseen = witnessed_candidates.keys() & {field["feature_id"] for field in unresolved}
+    if unseen:
+        with model.use_adapter(feature_witness["name"]):
+            proposed = extract_features(row, version, catalog, model, class_id, locale, evidence,
+                                        feature_witness["margin"], expanded_numeric=expanded_numeric,
+                                        feature_evidence=feature_evidence, eligible_features=unseen)
+        supported = [item for item in proposed["features"]
+                     if fixed_value(item["value"]) in witnessed_candidates[item["feature_id"]]]
+        if supported:
+            new_codes = {item["feature_id"] for item in supported}
+            features.extend(supported)
+            unresolved = [item for item in unresolved if item["feature_id"] not in new_codes]
     return {"product_id": row["product_id"], "supplier_id": row.get("supplier_id"),
             "source_locator": {"source": row["source"], "record": row["ordinal"]},
             "etim_version": version, "status": "classified", "class_id": class_id,
@@ -222,7 +303,13 @@ def main():
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--dense-adapter", type=Path)
     parser.add_argument("--feature-adapter", type=Path)
+    parser.add_argument("--feature-witness", type=Path)
+    parser.add_argument("--feature-witness-margin", type=float, default=5)
     parser.add_argument("--german-class-names", type=Path)
+    parser.add_argument("--class-roles", type=Path)
+    parser.add_argument("--class-verifier", type=Path)
+    parser.add_argument("--verifier-width", type=int, default=80)
+    parser.add_argument("--verifier-weight", type=float, default=2)
     parser.add_argument("--rerank-adapter", type=Path)
     parser.add_argument("--rerank-prefix", type=int, default=32)
     parser.add_argument("--rerank-prior", type=float, default=.35)
@@ -236,6 +323,7 @@ def main():
     parser.add_argument("--class-rank-prior", type=float, default=0)
     parser.add_argument("--feature-margin", type=float, default=0)
     parser.add_argument("--expanded-numeric", action="store_true")
+    parser.add_argument("--feature-evidence", choices=("candidates", "direct", "safe_candidates", "safe_direct"))
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if not 1 <= args.class_limit <= MAX_CLASS_LIMIT:
@@ -244,7 +332,19 @@ def main():
         parser.error("--class-limit requires --search dense_fusion")
     if args.rerank_adapter and (args.class_limit <= CLASS_LIMIT or not 0 <= args.rerank_prefix <= CLASS_LIMIT):
         parser.error("Reranking requires a wide class limit and a valid original-prefix size")
+    if args.class_verifier:
+        if not 1 <= args.verifier_width <= MAX_CLASS_LIMIT or not isfinite(args.verifier_weight):
+            parser.error("Class verification requires a valid width and finite weight")
+        if args.class_unknown_bias or args.class_rank_prior:
+            parser.error("Class verification requires neutral baseline bias and rank prior")
+    if args.feature_witness and not isfinite(args.feature_witness_margin):
+        parser.error("Feature witness margin must be finite")
     versions = load_catalogs(args.catalog)
+    roles = None
+    if args.class_roles:
+        from .class_roles import load_class_roles
+
+        roles = load_class_roles(args.class_roles, versions)
     localized = localized_catalogs(versions, read_class_names(args.german_class_names)) if args.german_class_names else {}
     if args.etim_version in versions:
         rows = []
@@ -255,8 +355,14 @@ def main():
         model = ChoiceModel(args.model, args.adapter)
         if args.feature_adapter:
             model.load_feature_adapter(args.feature_adapter)
+        if args.feature_witness:
+            model.load_inference_adapter(args.feature_witness, "feature_witness")
         if args.rerank_adapter:
             model.load_inference_adapter(args.rerank_adapter, "reranker")
+        if args.class_verifier:
+            model.load_inference_adapter(args.class_verifier, "verifier")
+        verifier = ({"width": args.verifier_width, "weight": args.verifier_weight, "batch_size": 4}
+                    if args.class_verifier else None)
         active = {args.etim_version: versions[args.etim_version]}
         if args.search == "dense_fusion":
             if not args.dense_adapter:
@@ -268,6 +374,8 @@ def main():
             search = MultiViewClassSearch(active)
     else:
         model = search = None
+        verifier = None
+    witness = ({"name": "feature_witness", "margin": args.feature_witness_margin} if args.feature_witness else None)
     try:
         source = source_records(args.input)
         with closing(source):
@@ -281,7 +389,9 @@ def main():
                                            class_catalog=localized.get(args.etim_version),
                                            rerank_prefix=args.rerank_prefix if args.rerank_adapter else None,
                                            rerank_prior=args.rerank_prior, expanded_numeric=args.expanded_numeric,
-                                           rerank_locale=args.rerank_locale),
+                                           rerank_locale=args.rerank_locale, class_roles=roles,
+                                           class_verifier=verifier, feature_evidence=args.feature_evidence,
+                                           feature_witness=witness),
                                  ensure_ascii=True))
             if not seen and args.limit != 0:
                 raise ValueError("No products found in source")

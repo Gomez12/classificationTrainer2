@@ -11,9 +11,11 @@ from contextlib import nullcontext
 
 import torch
 from torch.nn.functional import cross_entropy
+from torch.utils.checkpoint import checkpoint as recompute
 
 from runtime.decisions import CLASS_CHOICES, UNKNOWN
 from runtime.model import ChoiceModel, verify_model_files
+from tools.gpu_capacity import wait_for_gpu
 from tools.prepare_cases import ARTIFACTS, read_rows
 
 
@@ -111,6 +113,8 @@ def main():
     parser.add_argument("config", type=Path)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
+    if memory := config.get("gpu_headroom_mib"):
+        wait_for_gpu(memory, config["gpu_wait_seconds"])
     checkpoint = ARTIFACTS / config["id"]
     checkpoint.mkdir(exist_ok=True)
     seed = config["seed"]
@@ -120,6 +124,10 @@ def main():
     model_path = configured_path(reference["download_path"])
     verify_model_files(model_path, reference["files"])
     adapter = configured_path(config["adapter"]) if config.get("adapter") else None
+    if expected := config.get("adapter_sha256"):
+        with (adapter / "adapter_model.safetensors").open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != expected:
+                raise ValueError("Starting adapter changed after the run was configured")
     model = ChoiceModel(model_path, adapter, training=config["steps"] > 0)
     def encoded(split):
         rows = read_rows(split + ".jsonl")
@@ -171,6 +179,8 @@ def main():
     only = config.get("train_kind")
     if only:
         train = [row for row in train if row["kind"] == only]
+    if max_tokens := config.get("max_train_tokens"):
+        train = [row for row in train if len(row["tokens"]) <= max_tokens]
     print(f"Training on {len(train)} decisions; median tokens {sorted(len(row['tokens']) for row in train)[len(train)//2]}", flush=True)
     optimizer = torch.optim.AdamW((p for p in model.model.parameters() if p.requires_grad),
                                   lr=config["learning_rate"], fused=True)
@@ -182,19 +192,33 @@ def main():
         weights = torch.ones(len(ALPHABET), device=model.device)
         weights[-1] = unknown_weight
     step, losses = 0, []
+    observed_groups = set()
     train_start = monotonic()
     model.model.train()
+    microbatch_size = config.get("microbatch_size", config["batch_size"])
     while step < config["steps"]:
         for batch in batches(train, config["batch_size"], rng=rng):
             optimizer.zero_grad(set_to_none=True)
-            logits = model.logits([row["tokens"] for row in batch], [len(row["options"]) for row in batch])
-            expected = torch.tensor([ALPHABET.index(row["answer"]) for row in batch], device="cuda")
-            loss = cross_entropy(logits, expected, weight=weights)
-            loss.backward()
+            observed_groups.update(row["group_id"] for row in batch)
+            targets = torch.tensor([ALPHABET.index(row["answer"]) for row in batch], device=model.device)
+            normalizer = len(batch) if weights is None else weights[targets].sum()
+            batch_loss = 0.
+            for index in range(0, len(batch), microbatch_size):
+                microbatch = batch[index:index + microbatch_size]
+                tokens = [row["tokens"] for row in microbatch]
+                widths = [len(row["options"]) for row in microbatch]
+                if config.get("recompute"):
+                    logits = recompute(model.logits, tokens, widths, use_reentrant=False)
+                else:
+                    logits = model.logits(tokens, widths)
+                expected = targets[index:index + microbatch_size]
+                loss = cross_entropy(logits, expected, weight=weights, reduction="sum") / normalizer
+                loss.backward()
+                batch_loss += loss.item()
             torch.nn.utils.clip_grad_norm_(model.model.parameters(), 1.0)
             optimizer.step()
             step += 1
-            losses.append(loss.item())
+            losses.append(batch_loss)
             if step % 20 == 0:
                 print(f"step={step} loss={sum(losses[-20:])/len(losses[-20:]):.5f} "
                       f"elapsed={monotonic()-train_start:.1f}s", flush=True)
@@ -204,7 +228,8 @@ def main():
                 evaluation = evaluate(model, panel, config["evaluation_batch_size"])
                 evaluation.update(training_seconds=monotonic()-train_start,
                                   recent_training_loss=sum(losses[-20:])/len(losses[-20:]),
-                                  peak_gpu_bytes=torch.cuda.max_memory_allocated())
+                                  peak_gpu_bytes=torch.cuda.max_memory_allocated(),
+                                  unique_training_groups=len(observed_groups))
                 result["evaluations"][saved.name] = evaluation
                 if extra:
                     extra_evaluation = evaluate(model, extra, config["evaluation_batch_size"])

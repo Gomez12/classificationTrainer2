@@ -1,0 +1,66 @@
+{
+  "id": "etim-five-20261202-29b-feature-classes-retry",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "anchors": {
+    "path": "datasets/syntheticdata/ordered-class-anchors-v2.tsv",
+    "sha256": "9f49d07987fb41f4b42c24c4748cf9a9557ca22ea30d67f3d7a2bff69ad23ab4"
+  },
+  "frozen": true,
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "panels": [
+    {
+      "path": "etim-five-20261202-feature-authored.jsonl",
+      "sha256": "092ad67961dec04e282bace7582a02ecf8c8586287ece016ad4c4373fa5f042f",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-feature-reviewed.jsonl",
+      "sha256": "cda159528ef61fbbd2b7220c6c5b9c4f293c78db518248bf0dea2fdc66c981b5",
+      "name": "reviewed-supplier",
+      "features": true
+    }
+  ],
+  "hypothesis": "The same frozen product classifier establishes class decisions for an untouched feature confirmation.",
+  "decision_from_previous": "The first frozen feature-class run could not load the model under shared GPU contention. Repeat the same frozen evaluation with a bounded capacity guard before loading.",
+  "method": "Apply the fixed title and checkpoint-850 class policy to audited feature groups before comparing extraction. Preserve the class reference fingerprint and guard that all output decisions are valid.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_evaluate",
+    "experiments/configs/five-29b-feature-classes-retry.json"
+  ],
+  "anchor_scope": "catalog",
+  "secondary_title": true,
+  "verifier": {
+    "directory": ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850",
+    "files": {
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_model.safetensors": "c453014882f40d6d9f4509012c7408546e786bf59a970f1b998112cd955c0361"
+    },
+    "width": 80,
+    "batch_size": 6,
+    "panels": [
+      "authored",
+      "reviewed-supplier"
+    ],
+    "blend": "blend_2"
+  },
+  "gpu_headroom_mib": 6200,
+  "gpu_wait_seconds": 400,
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 1630,
+  "started_at": "2026-12-02T18:32:59.058870+00:00",
+  "status": "failed",
+  "elapsed_seconds": 107.005,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-02T18:34:46.074663+00:00"
+}

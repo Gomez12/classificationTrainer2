@@ -38,10 +38,12 @@ class Engine:
         self.lock = Lock()
         self.model = self.catalogs = self.search = None
         self.class_catalogs = {}
+        self.class_roles = None
         self.search_release = None
 
-    def load_model(self):
+    def load_model(self, cuda_capacity=None):
         from runtime.class_names import localized_catalogs, read_class_names
+        from runtime.class_roles import load_class_roles
         from runtime.model import ChoiceModel, verify_model_files
         from runtime.sources import load_catalogs
         if self.model is None:
@@ -49,16 +51,24 @@ class Engine:
             path = task_path(ref["download_path"])
             verify_model_files(path, ref["files"])
             catalogs = load_catalogs(self.catalog_paths)
-            model = ChoiceModel(path, self.bundle / "model/adapter", device=self.device)
+            model = ChoiceModel(path, self.bundle / "model/adapter", device=self.device, cuda_capacity=cuda_capacity)
             model.load_feature_adapter(self.bundle / "model/feature_adapter")
+            if "feature_witness" in self.policy:
+                model.load_inference_adapter(self.bundle / "model/feature_witness", "feature_witness")
             model.load_inference_adapter(self.bundle / "model/retrieval_adapter", "retrieval")
             model.feature_batch_size = 4
             if "rerank_prefix" in self.policy:
                 model.load_inference_adapter(self.bundle / "model/reranker", "reranker")
                 model.class_rank_batch_size = 2 if self.device != "cuda" else 8
+            if "class_verifier" in self.policy:
+                model.load_inference_adapter(self.bundle / "model/verifier", "verifier")
+                self.policy["class_verifier"]["batch_size"] = 6 if self.device == "cuda" else 4
             names = self.bundle / "resources/german-class-names.tsv"
             if names.is_file():
                 self.class_catalogs = localized_catalogs(catalogs, read_class_names(names))
+            roles = self.bundle / "resources/class-roles.tsv"
+            if roles.is_file():
+                self.class_roles = load_class_roles(roles, catalogs)
             self.catalogs, self.model = catalogs, model
 
     def prepare(self, release):
@@ -108,7 +118,10 @@ class Engine:
                          rerank_prefix=self.policy.get("rerank_prefix"),
                          rerank_prior=self.policy.get("rerank_prior", .35),
                          expanded_numeric=self.policy.get("expanded_numeric", False),
-                         rerank_locale=self.policy.get("rerank_locale"))
+                         rerank_locale=self.policy.get("rerank_locale"), class_roles=self.class_roles,
+                         class_verifier=self.policy.get("class_verifier"),
+                         feature_evidence=self.policy.get("feature_evidence"),
+                         feature_witness=self.policy.get("feature_witness"))
 
 
 class Handler(BaseHTTPRequestHandler):

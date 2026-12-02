@@ -1,0 +1,63 @@
+{
+  "id": "etim-five-20261202-27-feature-model-screen",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "class_confirmation": {
+    "path": "etim-five-20261202-17-role-confirmation.json",
+    "sha256": "9fc3778e489ccb309b44fc367d0616f3a23e808c020d1ec712c8a8dc3c7c3acf",
+    "arm": "title_and_verifier"
+  },
+  "panels": [
+    "authored",
+    "reviewed-supplier"
+  ],
+  "policies": {
+    "incumbent": {},
+    "binding_direct": {
+      "evidence": "direct"
+    },
+    "binding_safe": {
+      "evidence": "safe_direct"
+    },
+    "trained_80_safe": {
+      "evidence": "safe_direct",
+      "adapter": {
+        "path": ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0080",
+        "files": {
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0080/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0080/adapter_model.safetensors": "a06f1ea37324d753ddf2efa5cd32585f7b0fb4f25e1c56b845848d2e79169e02"
+        },
+        "name": "feature_80"
+      },
+      "higher_margins": [
+        3.0,
+        5.0
+      ]
+    },
+    "trained_330_safe": {
+      "evidence": "safe_direct",
+      "adapter": {
+        "path": ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330",
+        "files": {
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_model.safetensors": "15937f938cffbc07e716ae7a766b15ebb1fff0cb3ac1dac85aac25a8ab346e8a"
+        },
+        "name": "feature_330"
+      },
+      "higher_margins": [
+        3.0,
+        5.0
+      ]
+    }
+  },
+  "hypothesis": "The rapidly improved feature adapter adds exact reviewed product facts beyond deterministic field binding without reducing retention.",
+  "decision_from_previous": "After step 330 the held-out synthetic decision score changed only 722 to 724/728 compared with step 80, retaining 147/147 old feature decisions. Remaining errors include an accessory-only material and French accessory-only boolean. Stop early at the saved checkpoint and compare both on realistic source text.",
+  "method": "With product class output fixed, measure the candidate binding and early feature adapter on held-out development products. Split oracle and end-to-end type-specific matching and retain catalog validity. Use higher effective feature thresholds without repeating forward passes.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_feature_screen",
+    "experiments/configs/five-27-feature-model-screen.json"
+  ]
+}

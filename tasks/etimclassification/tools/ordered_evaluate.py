@@ -1,6 +1,7 @@
 """Compare class policies through versioned ETIM WebTest outputs."""
 
 import argparse
+from functools import partial
 from collections import Counter
 from time import monotonic
 
@@ -10,6 +11,7 @@ from runtime.infer import error_result, extract_features
 from tools.embedding_confirmation import exact_strata, loaded_indexes, run_outcomes
 from tools.embedding_session import lexical_channels, rank_candidates, retrieve
 from tools.evaluate_runtime import summary
+from tools.gpu_capacity import wait_for_gpu
 from tools.half_confirmation import audited_feature_metrics
 from tools.ordered_anchors import load_anchors, title_anchor
 from tools.prepare_cases import ARTIFACTS
@@ -66,7 +68,9 @@ def main():
     if engine.pointer["manifest_sha256"] != cfg["baseline_manifest"]:
         raise ValueError("The released WebTest manifest changed")
     started = monotonic()
-    engine.load_model()
+    memory = cfg.get("gpu_headroom_mib")
+    capacity = partial(wait_for_gpu, memory, cfg["gpu_wait_seconds"]) if memory else None
+    engine.load_model(cuda_capacity=capacity)
     engine.policy["search"] = "original"
     verifier = cfg.get("verifier")
     if verifier:

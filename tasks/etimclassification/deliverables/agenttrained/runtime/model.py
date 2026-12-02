@@ -18,7 +18,7 @@ def verify_model_files(model_path, files):
 
 
 class ChoiceModel:
-    def __init__(self, model_path, adapter=None, *, training=False, device="cuda"):
+    def __init__(self, model_path, adapter=None, *, training=False, device="cuda", cuda_capacity=None):
         self.device = torch.device(device)
         dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float16
         self.tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True, trust_remote_code=True)
@@ -29,7 +29,7 @@ class ChoiceModel:
                if self.device.type != "cuda" else {}),
         )
         if self.device.type == "cuda":
-            self.base.to(self.device)
+            self.load_cuda(cuda_capacity)
         self.model = self.base
         if adapter is not None:
             from peft import PeftModel
@@ -44,6 +44,19 @@ class ChoiceModel:
             raise ValueError("Each answer must have exactly one token")
         self.choice_ids = torch.tensor([token[0] for token in alphabet], device=self.device)
         self.model.train(training)
+
+    def load_cuda(self, capacity):
+        for attempt in range(3):
+            if capacity:
+                capacity()
+            try:
+                self.base.to(self.device)
+                return
+            except torch.OutOfMemoryError:
+                if not capacity or attempt == 2:
+                    raise
+            self.base.to("cpu")
+            torch.cuda.empty_cache()
 
     def load_feature_adapter(self, path):
         self.load_inference_adapter(path, "feature")

@@ -62,9 +62,15 @@ def main():
     feature = bundle / "model/feature_adapter"
     if feature.is_dir():
         args.extend(("--feature-adapter", str(feature)))
+    if witness := settings.get("feature_witness"):
+        args.extend(("--feature-witness", str(bundle / "model/feature_witness"),
+                     "--feature-witness-margin", str(witness["margin"])))
     names = bundle / "resources/german-class-names.tsv"
     if names.is_file():
         args.extend(("--german-class-names", str(names)))
+    roles = bundle / "resources/class-roles.tsv"
+    if roles.is_file():
+        args.extend(("--class-roles", str(roles)))
     if "class_limit" in settings:
         args.extend(("--class-limit", str(settings["class_limit"])))
     if "rerank_prefix" in settings:
@@ -73,8 +79,13 @@ def main():
                      "--rerank-prior", str(settings["rerank_prior"])))
     if settings.get("rerank_locale"):
         args.extend(("--rerank-locale", settings["rerank_locale"]))
+    if verifier := settings.get("class_verifier"):
+        args.extend(("--class-verifier", str(bundle / "model/verifier"),
+                     "--verifier-width", str(verifier["width"]), "--verifier-weight", str(verifier["weight"])))
     if settings.get("expanded_numeric"):
         args.append("--expanded-numeric")
+    if evidence := settings.get("feature_evidence"):
+        args.extend(("--feature-evidence", evidence))
     env = {**os.environ, "PYTHONPATH": f"{bundle}{os.pathsep}{os.environ.get('PYTHONPATH', '')}"}
     os.execve(sys.executable, args, env)
 

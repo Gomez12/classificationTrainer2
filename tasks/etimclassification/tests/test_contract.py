@@ -7,6 +7,8 @@ from runtime.class_names import localized_catalogs
 from runtime.decisions import (CHOICES, CLASS_LIMIT, FEATURE_LIMIT, MAX_CLASS_LIMIT, ClassSearch,
                                class_prompt, feature_options, feature_prompt, numeric_options)
 from runtime.dense import widen_rankings
+from runtime.feature_evidence import axis_values, product_evidence
+from runtime.feature_witness import value_supported
 from runtime.infer import blend_ranked_classes
 from runtime.sources import explicit_source_locale, product_rows, webshop_rows
 
@@ -80,6 +82,22 @@ class ChoiceContractTest(unittest.TestCase):
         self.assertEqual(row["product_id"], "00017")
         self.assertEqual(row["annotations"][0][:2], ("ETIM-10.0", "EC000032"))
         self.assertNotIn("EC000032", next(iter(row["evidence"].values())))
+
+    def test_product_axes_ignore_packaging_and_separately_available_items(self):
+        snippets = list(product_evidence(
+            "Bauteil LxBxH 80 × 37 × 12 mm. Versandkarton LxBxH 120 × 52 × 19 mm. "
+            "Deckel LxBxH 87 × 42 × 14 mm separat erhältlich.", strict=True))
+        self.assertEqual(axis_values(snippets),
+                         {"EF001438": ["80 mm"], "EF000008": ["37 mm"], "EF000040": ["12 mm"]})
+
+    def test_witness_rejects_a_range_for_a_different_field(self):
+        code = "EF007789"
+        catalog = {"Unit": {"mm": {"symbols": {"EN": "mm"}}},
+                   "Feature": {code: {"type": "Range", "labels": {"EN": "For wall thickness"}}}}
+        cls = {"features": {code: {"unit": "mm"}}}
+        evidence = "Kabelverschraubung für Kabel Ø 9–14 mm. Wandstärke: 3–5 mm."
+        self.assertTrue(value_supported(catalog, cls, code, "de", evidence, [3., 5.]))
+        self.assertFalse(value_supported(catalog, cls, code, "de", evidence, [9., 14.]))
 
     def test_locale_suffix_in_table_filename(self):
         self.assertEqual(explicit_source_locale("price-list-de.csv"), "de")

@@ -1,0 +1,60 @@
+{
+  "id": "etim-five-20261202-30-feature-confirmation",
+  "candidate": "deliverables/candidates/v0.1.0-rc.4.json",
+  "baseline_manifest": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1",
+  "gpu_headroom_mib": 5600,
+  "gpu_wait_seconds": 540,
+  "frozen": true,
+  "all_classified": true,
+  "class_confirmation": {
+    "arm": "title_and_verifier",
+    "path": "etim-five-20261202-29c-feature-classes-capacity.json",
+    "sha256": "8d252bb072a92f2435df76e76861642921c2cd75e6dcc67c191784a6f0c0af24"
+  },
+  "panels": [
+    "authored",
+    "reviewed-supplier"
+  ],
+  "policies": {
+    "incumbent": {},
+    "strict_binding": {
+      "evidence": "safe_direct"
+    },
+    "strict_binding_witness": {
+      "evidence": "safe_direct",
+      "witness": {
+        "path": ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330",
+        "files": {
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_model.safetensors": "15937f938cffbc07e716ae7a766b15ebb1fff0cb3ac1dac85aac25a8ab346e8a"
+        },
+        "name": "feature_witness",
+        "margin": 5
+      }
+    }
+  },
+  "hypothesis": "Explicit product field binding recovers verified features on untouched products, and a grounded feature adapter adds independently supported values.",
+  "method": "Hold the exact same classification decisions in all feature arms, including class misses and abstentions. Measure the default feature adapter, strict evidence binding, and that policy plus witnessed checkpoint-330 additions. Compare end-to-end features, features with known classes, and unsupported control emissions.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_feature_screen",
+    "experiments/configs/five-30-feature-confirmation.json"
+  ],
+  "decision_from_previous": "The locked class policy recovered seven authored and six audited supplier classes over the same baseline on the frozen feature panels. Use exactly those class outputs in each extraction comparison. The feature gate and margin were locked on earlier cases.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 1460,
+  "started_at": "2026-12-02T18:40:49.560099+00:00",
+  "status": "completed",
+  "elapsed_seconds": 96.921,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T18:42:26.491729+00:00"
+}
