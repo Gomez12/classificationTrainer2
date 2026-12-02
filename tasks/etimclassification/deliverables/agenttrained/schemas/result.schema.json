@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ETIM product classification result",
+  "type": "object",
+  "required": ["product_id", "etim_version", "status", "class_id", "features", "source_locator"],
+  "properties": {
+    "product_id": {"type": ["string", "null"]},
+    "supplier_id": {"type": ["string", "null"]},
+    "source_locator": {
+      "type": "object",
+      "required": ["source", "record"],
+      "properties": {
+        "source": {"type": "string"},
+        "record": {"type": ["integer", "null"]}
+      }
+    },
+    "etim_version": {"type": "string"},
+    "status": {"enum": ["classified", "abstained", "error"]},
+    "reason": {"type": "string"},
+    "class_id": {"type": ["string", "null"], "pattern": "^EC[0-9]+$"},
+    "class_label": {"type": "string"},
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature_id", "value"],
+        "properties": {
+          "feature_id": {"type": "string", "pattern": "^EF[0-9]+$"},
+          "value": {
+            "oneOf": [
+              {"type": "string", "pattern": "^EV[0-9]+$"},
+              {"type": "boolean"},
+              {"type": "number"},
+              {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+            ]
+          },
+          "unit_id": {"type": "string", "pattern": "^EU[0-9]+$"}
+        }
+      }
+    },
+    "unresolved_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature_id", "reason"],
+        "properties": {
+          "feature_id": {"type": "string", "pattern": "^EF[0-9]+$"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  },
+  "if": {"properties": {"status": {"const": "classified"}}},
+  "then": {
+    "properties": {"product_id": {"type": "string"}, "class_id": {"type": "string"}},
+    "required": ["unresolved_features"]
+  },
+  "else": {
+    "properties": {"class_id": {"type": "null"}, "features": {"maxItems": 0}},
+    "required": ["reason"]
+  }
+}

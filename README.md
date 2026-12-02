@@ -13,3 +13,4 @@ The framework CLI runs on Python 3.11 or newer. Start a session with `python -m 
 
 - [Multilingual Product Classification](tasks/product-classification/README.md) has a runnable, offline EZ-base release candidate. See the [dashboard](tasks/product-classification/deliverables/CurrentState/index.html) and [bootstrap session report](tasks/product-classification/deliverables/CurrentState/session-bootstrap.html) for the synthetic comparisons and release decision.
 - [ezbaseclassification](tasks/ezbaseclassification/README.md) is an independent task initialized for user-supplied DirtyInput files.
+- [ETIM Product Classification and Feature Extraction](tasks/etimclassification/README.md) is initialized for product exports and versioned ETIM catalogs.

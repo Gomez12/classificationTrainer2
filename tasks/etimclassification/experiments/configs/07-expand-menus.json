@@ -1,0 +1,18 @@
+{
+  "id": "etim-hour-20261202-07-expand-menus",
+  "hypothesis": "A full 64-class menu increases catalog recall and learning with 128 candidate feature values improves discrimination among valid values.",
+  "decision_from_retrieval": "Model-normalized 8-class retrieval offered the right answer in 18/21 natural development cases versus 12/21 originally, but the eight-way LoRA classified just 8. Rebuild with the user-requested limits and fine-tune on the corresponding indexed answer contract.",
+  "method": "Freeze expanded menus with one tokenizer token per option, preserving disjoint groups and protected inputs",
+  "menu_limits": {
+    "class": 64,
+    "feature": 128
+  },
+  "seed": 2712,
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.prepare_cases",
+    "--protected-input"
+  ]
+}

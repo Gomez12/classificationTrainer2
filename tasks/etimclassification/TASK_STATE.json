@@ -1,0 +1,279 @@
+{
+  "task_id": "etimclassification",
+  "title": "ETIM Product Classification and Feature Extraction",
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "stable_release": null,
+  "candidate": "v0.1.0-rc.2",
+  "experiments": [
+    "experiments/runs/etim-hour-20261202-01-profile.json",
+    "experiments/runs/etim-hour-20261202-02-cases.json",
+    "experiments/runs/etim-hour-20261202-02b-cases.json",
+    "experiments/runs/etim-hour-20261202-03-current-profile.json",
+    "experiments/runs/etim-hour-20261202-04-protected-panels.json",
+    "experiments/runs/etim-hour-20261202-05-lora-initial.json",
+    "experiments/runs/etim-hour-20261202-06-retrieval-development.json",
+    "experiments/runs/etim-hour-20261202-07-expand-menus.json",
+    "experiments/runs/etim-hour-20261202-08-lora-wide.json",
+    "experiments/runs/etim-hour-20261202-09-wide-natural-development.json",
+    "experiments/runs/etim-hour-20261202-10-generate-paraphrases.json",
+    "experiments/runs/etim-hour-20261202-11-lora-continuation.json",
+    "experiments/runs/etim-hour-20261202-12-train-retriever.json",
+    "experiments/runs/etim-hour-20261202-13-retrieval-fusion.json",
+    "experiments/runs/etim-hour-20261202-14-catalog-breadth.json",
+    "experiments/runs/etim-hour-20261202-15-lora-breadth.json",
+    "experiments/runs/etim-hour-20261202-16-select-judge.json",
+    "experiments/runs/etim-hour-20261202-17-select-early-breadth.json",
+    "experiments/runs/etim-hour-20261202-18-calibrate-features.json",
+    "experiments/runs/etim-hour-20261202-19-feature-binding-data.json",
+    "experiments/runs/etim-hour-20261202-20-feature-lora.json",
+    "experiments/runs/etim-hour-20261202-20b-feature-lora.json",
+    "experiments/runs/etim-hour-20261202-21-calibrate-specialist.json",
+    "experiments/runs/etim-hour-20261202-22-frozen-runtime-confirmation.json",
+    "experiments/runs/etim-hour-20261202-23-ingestion-audit.json",
+    "experiments/runs/etim-hour-20261202-23b-ingestion-audit.json"
+  ],
+  "datasets": {
+    "synthetic_and_protected_panels": {
+      "train": {
+        "decisions": 5367,
+        "groups": 1688,
+        "families": 252,
+        "synthetic_groups": 1688,
+        "kinds": {
+          "feature": 3067,
+          "class": 2300
+        },
+        "releases": {
+          "10.0": 1128,
+          "8.0": 1072,
+          "9.0": 1083,
+          "7.0": 950,
+          "11.0": 1134
+        },
+        "locales": {
+          "nl": 1800,
+          "en": 1792,
+          "fr": 1775
+        },
+        "sha256": "121268d70e77d7e698439e9419e8b9e06b4c13f7caff95a7aaab6ccf3a8ab033"
+      },
+      "development": {
+        "decisions": 257,
+        "groups": 101,
+        "families": 67,
+        "synthetic_groups": 101,
+        "kinds": {
+          "feature": 147,
+          "class": 110
+        },
+        "releases": {
+          "11.0": 56,
+          "8.0": 57,
+          "9.0": 46,
+          "10.0": 63,
+          "7.0": 35
+        },
+        "locales": {
+          "fr": 67,
+          "en": 100,
+          "nl": 90
+        },
+        "sha256": "1cde09d329d3139144e6df1158b85c525b491401e6b3c9750123c66e018c3ddb"
+      },
+      "confirmation": {
+        "decisions": 420,
+        "groups": 148,
+        "families": 98,
+        "synthetic_groups": 148,
+        "kinds": {
+          "class": 180,
+          "feature": 240
+        },
+        "releases": {
+          "11.0": 106,
+          "8.0": 81,
+          "9.0": 64,
+          "10.0": 94,
+          "7.0": 75
+        },
+        "locales": {
+          "fr": 123,
+          "nl": 141,
+          "en": 156
+        },
+        "sha256": "f5ae3db2063dcbf26bb1965ae4154b92ac2ed51a29891550e911c14950b8bb30"
+      },
+      "protected": {
+        "decisions": 434,
+        "groups": 241,
+        "families": 69,
+        "synthetic_groups": 0,
+        "kinds": {
+          "class": 260,
+          "feature": 174
+        },
+        "releases": {
+          "9.0": 227,
+          "10.0": 153,
+          "7.0": 28,
+          "8.0": 26
+        },
+        "locales": {
+          "de": 381,
+          "en": 53
+        },
+        "sha256": "cd71161389281aa243c11878d347dfed4fd671a6872c35af8546d6ac65cf01f1"
+      },
+      "authored": {
+        "decisions": 72,
+        "groups": 12,
+        "families": 14,
+        "sha256": "efbf2247303671e045df6bbc5347141f4b45f04348a9ffb6e1d7143f9fcde495"
+      }
+    },
+    "judge_training": {
+      "sha256": "00eeea6eec677e60402d7b1c0f3bc5ae1665ca4008aa4e23c9abf466374712f7"
+    }
+  },
+  "checkpoints": [
+    ".artifacts/etimclassification/etim-hour-20261202-11-lora-continuation/step-0420",
+    ".artifacts/etimclassification/etim-hour-20261202-12-train-retriever/step-0220",
+    ".artifacts/etimclassification/etim-hour-20261202-20b-feature-lora/step-0580"
+  ],
+  "evaluations": [
+    "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json"
+  ],
+  "known_problems": [
+    "Held-out supplier classes and features span ETIM 7.0 through 10.0.",
+    "Supplier annotations remain provisional outside the independently reviewed subset.",
+    "Generic, scanned, and multi-layout PDF catalogs need additional item-boundary adapters.",
+    "Closed menus can omit a correct class and explicit measurement units can be absent from source evidence."
+  ],
+  "unfinished_work": [],
+  "next_steps": [
+    "Review the remaining real-product class errors and expand verified ETIM 11.0 examples.",
+    "Broaden evidence-bound feature measurements on unrelated product groups and source formats."
+  ],
+  "sessions": [
+    {
+      "id": "etim-hour-20261202",
+      "budget_seconds": 3600,
+      "experimental_seconds": 2640.6,
+      "report": "deliverables/CurrentState/etim-hour-20261202.html",
+      "completed_at": "2026-12-02T13:09:57.586709+00:00"
+    }
+  ],
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/B\udce4r.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/DataNorm4_2026-10_EGH-SUJ/DataNorm4_2026-10_EGH_KurztextinklTyp-SUJ.001": "07eae2989e919ee5a2b8956fd6cf81e5432a3f01fb93801e9b7dbe1a2f923418",
+    "DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906",
+    "DirtyInputData/Download/Excel-Preisliste_2026-10_EGH-SUJ.xlsx": "25c94f2566351c2687da9d8f87b874064a1047a2a4112b703a23e12be1622a0b",
+    "DirtyInputData/Download/Excel_DE-Kaiser-Preisdaten_2027-01-01.xlsx": "85c00a378b4282b3d0f4d28705154b9b12ee6850ce6063a0c4d1755d08f26d3b",
+    "DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c",
+    "DirtyInputData/Download/LTS_Artikelstamm_aktiv_export_2026-11-23.xlsx": "50f8fef1cd8931dd0dc734c7182055d9190d11c1dc9509aaad37fe90a2c34408",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.pdf": "ff068483cbad6b07f6fceb31e699856a9b30088c100c2054dc436f45783b4754",
+    "DirtyInputData/Download/LTS_pricelist_2026-11-23_de.xlsx": "babe9c2084bab1bbfa092975fef6c4475218aa9c4a0f9c302ace99d53d0c38a5",
+    "DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305",
+    "DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2",
+    "DirtyInputData/Download/Sortiments\udce4nderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Neue Produkte mit abweichenden Preisen bis 31.10.xlsx": "2e5f7aa360db3088dce9ddae0bd9d9a5d5fed601e0b3e1503f935d8ca3064c8b",
+    "DirtyInputData/Download/Sortiments\udce4nderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortiments\udce4nderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass51.xml": "2de9fc1888d1b5e7b38bb68fb2b07dc46c3a532d5ea4a5532f2c7650afef6158",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass61.xml": "21517922b73219c7b1952717238c40031fcc109f632b88c8a35d0823d6615b82",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass71.xml": "5f370069ad11d9dfb4574502235ae1968bc9ad915a81a40141cb1771b1317742",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass51.xml": "83393b38f2f3dc694e9a7610c92e7aeac08b189ddc52a7848c1f3708f85c3586",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass61.xml": "78cedf3dc3efd8f85404c643d34aef8e1d95779b75a4852fdf33d8f2f6028356",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass71.xml": "68bb5435a93155daeaebc2494ec57f3a6b33b62bc71c10820ea06c9bc202215c",
+    "DirtyInputData/Download/ifm_DE_BMEcat_2005_ENG_eclass81.xml": "5b2eb19d2d31c620e9c45b54a7ab460738de4e94392b96f07e325ccf0ad9c2ba",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass51.xml": "baccc6114530fcf133508f2cea64e7339cabb1525b7df9906e2199fa0ecec224",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass61.xml": "f7f3a77bbb5199d083900fa4c0b58c6334df6c5ad4e0bdae62d5186a04e6c293",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass71.xml": "d1245d21d58a148bf352f238244072c10272f20589f51c37ac597a2080512b84",
+    "DirtyInputData/Download/ifm_DE_BMEcat_DEU_eclass81.xml": "44e414bfa23b3a07e32df332bcb7a119605637d7295515604b38c320dad48ce1",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass51.xml": "29b1fad2c9b661c4d2bc762a356c9f9f11b7eedeece993e632f535468563d1b8",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass61.xml": "223a27db0e8de7a9d00343159a1250da29548f0d690f28eda5bca073e1bfdf27",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass71.xml": "b2bcca2b2546a2a86214624876a7d96e14cbf4e378f244dcb6ab678a44feb3ef",
+    "DirtyInputData/Download/ifm_DE_BMEcat_ENG_eclass81.xml": "ad64635d7662671e63cf5f5f0cbc5a4ce18022acb65034f6b9cfdb873359c934",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass51.csv": "a4b1d7399813ecfa69af93561d86cd8b9ea5abdd955800fcb596654d1bc0df81",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass61.csv": "ce9a19778e8d5b6a7014d8d6694e2d25d1731cc4486c20f40f8908ef7baf078c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass71.csv": "41370b71acb6a3c3af59a08a5af0ef392db9e0b617646d21fa1d13539aa8c96c",
+    "DirtyInputData/Download/ifm_DE_csv_DEU_eclass81.csv": "d749ddfc075fd479d3399ecf1b1b92041e33b48ad59012b3c53db4a4f27194c8",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass51.csv": "8801a7f1ec1f76373981e7f9f8ea657324bb0cce89ff66621f5f068227a5c8d6",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass61.csv": "1b13a1c8117b017928e6c8632b5e5d6ff04d764ea2361d12889766835335b449",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass71.csv": "2b8e643a8282b0ee0fdf8927cf1f84b30f2f7c2b372914496b741183c09a5466",
+    "DirtyInputData/Download/ifm_DE_csv_ENG_eclass81.csv": "945115febe7b9c3cd671ad35940991f556a3ff45c26b4c58334cbaa96e4f869d",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass51.xlsx": "28583eb09d4c6eac9793ad5eacac5b309ec8422091c7e60f66443a0dcd744a4e",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass61.xlsx": "3b00c5615e7f3f346bcfe1f0a39f0345aab0688221c266262e136f4775a13c06",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass71.xlsx": "8875a100d74827548485b84b0d484823e547e63f468323fe72cae54315015861",
+    "DirtyInputData/Download/ifm_DE_excel_DEU_eclass81.xlsx": "c7cee96d1c4deaa07261f117308160138b5f16738652f7d2a1fbfb740019ad68",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass51.xlsx": "d87fc026a51de2c228f579b4debb3bea14643d4c26fbb10e90726e5dbc290101",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass61.xlsx": "c9d75c0d1e84e939fa0bdc7588cf77b595b27c39ac966e11a507ea7d978d179d",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass71.xlsx": "fa5c44120ed26a6fd91a5ae82405ed0110213618b09204352867bfaf0e2c24b3",
+    "DirtyInputData/Download/ifm_DE_excel_ENG_eclass81.xlsx": "38bed88e8bfd4de2d87abc489e32033c136f805ac940d704830537199e541458",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass51.xml": "95d99a18a433f7cf52224cd31306a59cddfc2facc610722774b227082d75394c",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass60.xml": "7906d98f163dde2472ca9010071bce005545eff27a17e557818d9f1f030efe63",
+    "DirtyInputData/Download/ifm_NL_BMEcat_DUT_eclass71.xml": "70e6c92db9df280de97d95ba9dd0e31bfa7bd456a4fec93086c75e1909a3442e",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass51.csv": "09af834a10af88fefc22331564b2fd7150d154327beda09d30333c607ddd445c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass60.csv": "9a00683071156632b6e2f1829c04bf9ae3d96f6496f24f8a14d3e3c37078b32c",
+    "DirtyInputData/Download/ifm_NL_csv_DUT_eclass71.csv": "b8b8c7d46a4f1f269fb8415bd94db7fe8d16ad3c5bd5cc347877627973defdf2",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass51.xls": "452e84ab5b16701ac804d2a469962054040d36fd970693784bdcabbc4fb96c60",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass60.xls": "c997b54413b54569228c2cd216fd14668b510faa69411b227d43b8be01a22101",
+    "DirtyInputData/Download/ifm_NL_excel_DUT_eclass71.xls": "272f26d031a32f105d2dee3f20fde029fa2945d511df84dd60be04b9212070ca",
+    "DirtyInputData/Download/master-catalogue.pdf": "5106db8c31bff7d793a37c0f6e20ef64e012fd80040cf00eecd89680f422ad20",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Festo Product Catalog.pdf": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe",
+    "GoldenInputData/ASSMANN_AEG_BMEcat_DE_2026-11-27.xml": "2c0433dbd53cfd01fbc94b01b286a418e7c170467d751e03d3565ca856003673",
+    "GoldenInputData/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291",
+    "GoldenInputData/BMEcat5.0_ETIM10_2026-10_EGH_de-SUJ.xml": "ec9dbf4a3c02a76e617f3f8c194afc06ffa782ed342efb6ddb827a72fce3af54",
+    "GoldenInputData/BMEcat5.0_ETIM10_2026-10_EGH_de_en-SUJ.xml": "26a61e0312656f443ef725f04b58fb94aa873b2be50a32fd6dc0b85dfe51047e",
+    "GoldenInputData/KAISER2027_BMEcat5_ETIM10_20270101_OD_D.xml": "03015324a87cfea72b0017c5f71373da6b262c2eea00aa366c93e2224284e7b9",
+    "GoldenInputData/LTS_BMEcat_7.0_2026-11-23_de.xml": "c50728cfc9e7751cdbfe6aa77872e8a8df7363e49a2d945344e6bbeb0d55cb8f",
+    "GoldenInputData/LTS_BMEcat_8.0_2026-11-23_de.xml": "bbc7a232b8fda67d3aae42695d4c12ac4a56b1f6c1567e1931a45b720787c469",
+    "GoldenInputData/LTS_BMEcat_9.0_2026-11-23_de.xml": "30253840d985e35735574c7b27f659aa9a77cb97352b2f4069decd803e9cdeb8",
+    "GoldenInputData/Mapping-\udcc4nderungen BMEcat5.0.xlsx": "67ccdc45c5fd029595e861a5008ba303d10c870b5661db164ee1149f87bc75e4",
+    "GoldenInputData/Siblik_BMECAT_ETIM_AGRO.xml": "331e35a3bc8547955e1cab4b2719aaee4097f15a86589878c49381204fdc2ad8",
+    "GoldenInputData/Siblik_BMECAT_ETIM_BEG.xml": "b0bca9ebee804bb0bec638a97b6c50c28229ce72810037f669892bd13c53c04e",
+    "GoldenInputData/Siblik_BMECAT_ETIM_BERKER+HAGER_KNX.xml": "629483a7dc4f18e45d5e8df72f6230254dedcd7970bbca193b90e865b3f71bd3",
+    "GoldenInputData/Siblik_BMECAT_ETIM_BRUMBERG.xml": "7f3e0d21c4d0f0fe526f5d8a9c8a78b7c49267e49cf6fc25d2a0ca44d9291003",
+    "GoldenInputData/Siblik_BMECAT_ETIM_ELCOM.xml": "237d95050a29f2f46e099ed6679b09e5b469787b81a2f8abd04027897a009846",
+    "GoldenInputData/Siblik_BMECAT_ETIM_E_MOBILITY.xml": "f2a5cd7624837ec1b8dd05ddc24e73bf024e55878e5d35cc89feb01f3b2cf5fc",
+    "GoldenInputData/Siblik_BMECAT_ETIM_FERMAX.xml": "1df3684f0a839145f2088873870d947bffd00ce14ca9fd09426e5b4e81eccad2",
+    "GoldenInputData/Siblik_BMECAT_ETIM_FISCHER.xml": "d610281494dc8f8203970894a1a2d543b62a4fcdd9dd5515bbdf50a08ea91309",
+    "GoldenInputData/Siblik_BMECAT_ETIM_GROTHE.xml": "b1596aca44e5db3fd08d06500a5c960da8e06b3bda83faa4e7eddbd06dd88d39",
+    "GoldenInputData/Siblik_BMECAT_ETIM_HOMEMATIC.xml": "c2faf7b92582c261a9fb5bccb66246e81c8d030a49b06bcf428bb888a266d311",
+    "GoldenInputData/Siblik_BMECAT_ETIM_KAISER.xml": "58f85c6cc55093a87a066278f2cfe0ac5088bd3b7b2b36ec28a57052ed0a2b17",
+    "GoldenInputData/Siblik_BMECAT_ETIM_L\udcf6FTUNG.xml": "88c6a6d21262530f559e627ccbf135d13933423d8dd64edef895a8f0a9a4c15f",
+    "GoldenInputData/Siblik_BMECAT_ETIM_MENNEKES.xml": "beaa5e5fe9743673a8e2ca5da6cacbffcaacca08dece26629096b3a55125d645",
+    "GoldenInputData/Siblik_BMECAT_ETIM_PHOTOVOLTAIK.xml": "77852afa2c43098c6a6faf336bfa9bc72c2c7bcff4c1520c841d79b733c99bd5",
+    "GoldenInputData/Siblik_BMECAT_ETIM_RUTENBECK.xml": "d8f5f06c6a107f597898d5c9484ef0f0251aadb15ea92c789bb7c94b7139cfa9",
+    "GoldenInputData/Siblik_BMECAT_ETIM_SCHUCH.xml": "6f7b20d4f5d46f6e5795f90536d044fae858de2ac9845e4bc25f6699ab30fc7a",
+    "GoldenInputData/Siblik_BMECAT_ETIM_SIRENA.xml": "d446a966d47916b890b053f4915001504a9bf4dbfde6c3cb7201f7d2dfa5407c",
+    "GoldenInputData/Siblik_BMECAT_ETIM_SPEICHERSYSTEME.xml": "aa930500c02d13e56ddcc10321e971b9c923cea7a486f551450b01e91f07b8dd",
+    "GoldenInputData/Siblik_BMECAT_ETIM_SPELSBERG.xml": "9eadcc2b8bacdf6f46747909ca9fc8fa938b843c8956596c26c23ac8b93431a8",
+    "GoldenInputData/Siblik_BMECAT_ETIM_THEBEN.xml": "1746608d9fe0bcc81e5fde606eeebd2605e3d76fa1a6e557a75d1332f806588e",
+    "GoldenInputData/Siblik_BMECAT_ETIM_W\udce9RMEPUMPEN.xml": "ac980f493d447e92528f3fe3fceaa5e828b1b597f669ee0cfd4609a59b5ef62e",
+    "GoldenInputData/bmecat_etim_5.0.xml": "8f17012f47842a60e8a013585b94605839b8cb2d157a82020b46bee22749bd15"
+  },
+  "reference_fingerprints": {
+    "catalog-sources.json": "ad3c1d952bbc131ffded20790a299749ed6c2840cb6913c2e84d4950dadc8e46",
+    "raw/10.0/ETIM-10.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-BE.zip": "7cedf2c7def795be13f172aaa57295cb15ef244a1d6ff3d35dcfea743670db26",
+    "raw/10.0/ETIM-10.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2024-12-05.zip": "d5dcdfa87a5712656ade9f09513506f84b167f494affda586bad939de68dd42c",
+    "raw/11.0/ETIM-11.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2026-12-01.zip": "6ca5f937a03b1e5758b42d19771f8b8b265f1567826c9ab50a99e2ea83f0076d",
+    "raw/7.0/ETIM-7.0-ALL-SECTORS-IXF-METRIC-EINL-2017-09-01.zip": "3bd301fc02cc76958dcb6ef31379ec7083fb73121bf48d2320655fdebeda9d62",
+    "raw/8.0/ETIM-8.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2020-11-02.zip": "5036bd7103ee1fdcdcf2494f8c5fc1acfa343e5ed7bb2159c12d027973b66b43",
+    "raw/9.0/ETIM-9.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2022-12-05.zip": "7c32fb359e6b3717d60e7c5cd307a333d100803e5bc942334451a3c45b1b675a"
+  },
+  "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/session-panels-v1.manifest.json": "e5809af3747d97b8f99d4144ed0cbc28589d095d5457cfc8b2e0c0baf0fac1d2"
+  },
+  "task_history": []
+}
