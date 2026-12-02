@@ -1,0 +1,90 @@
+{
+  "id": "teacher-broad-input-15m-20261202-07-new-native-language-continuation",
+  "hypothesis": "Fresh French and English supplier evidence improves over the broad continuation without degrading prior breadth.",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_broad_supplier_fit.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-broad-input-15m-20261202-07-new-native-language-continuation.json"
+  ],
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "exclusions": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "intake": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/english-french-reviewed-intake.json",
+  "holdout": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/reserved-panel-and-screening.json",
+  "protected_panels": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv"
+  ],
+  "training_families": "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json",
+  "initialize_adapter": {
+    "path": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-03-batched-native-continuation-step-0112",
+    "steps": 112,
+    "groups": 882,
+    "files": {
+      "README.md": "ddac61ca030e73a17d470df488a1bb607400eee2ff1b0dc44edbceafa66a2d6c",
+      "adapter_config.json": "0f98744622d75f8832fa19ae01da41d39f9a5752f0a7b5821220ef2f19b4dacd",
+      "adapter_model.safetensors": "2966aacbddda272b68fcb1160cd6e214b0c3e74d7fb6d1ec774e57e5015d6794",
+      "optimizer.pt": "8215d36002f9895b95699bedf13ee1f20ed6b86a43246069cf451f605eb1e73c"
+    }
+  },
+  "instructions": "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md",
+  "min_groups": 20,
+  "minimum_groups": 10,
+  "output": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-07-new-native-language-continuation.json",
+  "stop_at": "2026-12-02T12:06:05.437778+00:00",
+  "batch_size": 6,
+  "window_size": 24,
+  "epochs": 4,
+  "review_every": 8,
+  "synthetic_groups": 0,
+  "max_groups": 220,
+  "seed": 2026120202,
+  "learning_rate": 2e-05,
+  "checkpoint_steps": [
+    8,
+    16
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_shortlist_model.py": "92998c58f359333421f94d446588f84e601b5d30e5746d35b8e010d60e7813c2",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/instructions/select-catalog-option.md": "af61f1a4104bb290207e3d024ee7826c889166cd960c6448e40ce2fc43055690",
+    "tasks/product-classification/deliverables/agenttrained/runtime/semantic.py": "29b31827bff9530f55d2e5550b1689968f849b808226ac9b6cae60af67f7f078",
+    "tasks/product-classification/deliverables/agenttrained/requirements.lock.txt": "6f33faebc1576546dae0041e4ce43b55147452763238cc6c5db4a6de743015b4",
+    "tasks/ezbaseclassification/tools/teacher_shortlist_prompt.py": "2249c71db18a5ef8752d5d825abb808f96443fc5fb987df83ab673dc4aed8328",
+    "tasks/ezbaseclassification/tools/teacher_shortlist_oracle.py": "81d40238872cfae609a939aaaa51882a6615a3b9d921c851cb9383d054d06d40",
+    "tasks/ezbaseclassification/datasets/syntheticdata/dirtyinput-grounded-training-catalog-expanded-v1.manifest.json": "93b0c31cdf7a8c10dd4e60213ef1385c14d2197ef7f4c6ade39c8ba986a74fc1",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv": "e10e9860b15372a93c66fecc366d0a1d59600db9732e2d9baccab75da46dd3d9",
+    "tasks/ezbaseclassification/tools/teacher_shortlist_fit.py": "891f9d030cbd0bb6a557620369dfbc92f5b65c5513057834cac5e11858585d41",
+    "tasks/ezbaseclassification/tools/teacher_broad_supplier_fit.py": "7925cd463803e75299a912002bf3818cbc7afbc3aa1b1c6032e9456b3d1db1bd",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv": "fc41c176f55b80a94a6b7a47a1c197ef4d1e735dd82acc0643d1ae0c38bf159e",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/reserved-panel-and-screening.json": "39e92a48b123a4ed66db5f9f5da4ff082844e8baea1e78a22726b6b387aa7632",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-02-broaden-native-anchors.json": "3a89dfe8a1013976a481c325f338c84233eb6a811bd3dcd28790b2a0303d3000",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/english-french-reviewed-intake.json": "c794250164315b2de75ca672fe3f9deeb22e60b48d55260ac2b7fe3893be4df0"
+  }
+}
