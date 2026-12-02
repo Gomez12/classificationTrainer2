@@ -1,0 +1,57 @@
+{
+  "inputs": [
+    "asf-fischer.xml",
+    "Dump-dutch-webshop.txt.zip",
+    "Dump-English-webshopxml3.1.xml.zip",
+    "dump-french-webshopxml.xml.zip"
+  ],
+  "description": "Supplier-authored product text pairs joined on product group and vendor. One direction per stored pair, with the reverse during fitting.",
+  "processing": [
+    "Group-field alignment uses supplier identity, field identity, and stable group IDs.",
+    "Screening checks language evidence, translation word association, length ratio and aligned numeric values.",
+    "Vendor round-robin selection and text similarity filtering reduce variants.",
+    "A Teacher sampled the resulting pairs. Supplier translation errors may remain."
+  ],
+  "artifact": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-diverse-v1.tsv",
+  "provenance_receipt": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-data-audit.json",
+  "private_data": "User-provided export text is stored locally inside the translation task.",
+  "extraction": {
+    "xml_pairs": 7870,
+    "dutch_text_to_xml_candidate_pairs": 140934
+  },
+  "screened": 14780,
+  "selection": {
+    "pairs": 5049,
+    "groups": 4494,
+    "suppliers": 242,
+    "directions": {
+      "nl-fr": {
+        "pairs": 3000,
+        "suppliers": 242
+      },
+      "en-fr": {
+        "pairs": 1147,
+        "suppliers": 12
+      },
+      "nl-en": {
+        "pairs": 902,
+        "suppliers": 11
+      }
+    }
+  },
+  "files": {
+    "group-alignment-full.tsv": "652698e5152102316724f303eadf1ecfec66118d06782f2b9a553a3304af0d75",
+    "dutch-group-alignment.tsv": "faea3876b0aa0b127874ac9206fef591fa6b8f12c9802bdebeaeb46cdcda8b40",
+    "supplier-screened-v2.tsv": "b578a1c6cc7984d9f551e2c5ff598d70759ae74543433a9a7b6bb646a675285d",
+    "supplier-diverse-v1.tsv": "9e9bd873ea5bd629d2dde3fc83f9e75ec53e4d2d189879144acf67633c2b33c6",
+    "real-confirmation-suppliers.tsv": "1a7001cbc8381999c9f85598c54baca45f306cdb82116c2021f19a04a2374f18"
+  },
+  "confirmation": {
+    "excluded_suppliers": 16,
+    "protected_groups": 27
+  },
+  "potential_limitations": [
+    "Parallel source is supplier-provided and can have errors, digit-equivalent paraphrases, or omitted noncritical details.",
+    "No German supplier training pairs were verified in this pool."
+  ]
+}

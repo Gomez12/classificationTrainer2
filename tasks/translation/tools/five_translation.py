@@ -7,10 +7,10 @@ from pathlib import Path
 from time import perf_counter
 
 from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
 from experiment import (ROOT, TASK, digest, evaluate, read_json, read_rows, summarize, torch,
-                        train, verified_checkpoint, verify_models, write_json)
+                        train, verified_checkpoint, write_json)
+from five_baseline import cache_path, fingerprint, persist, reused
+from five_model import load
 from full30 import originals
 
 SESSION = TASK / "assets/sessions/teacher-translation-5h-20261202"
@@ -56,13 +56,18 @@ def main():
     parser.add_argument("--fit", type=Path, action="append", default=[])
     parser.add_argument("--panel", type=Path, action="append", required=True)
     parser.add_argument("--parent", default="expanded")
+    parser.add_argument("--model", choices=("instruct", "base"), default="instruct")
+    parser.add_argument("--rank", type=int, choices=(8, 16, 32), default=16)
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--seconds", type=int, default=650)
     parser.add_argument("--batch-size", type=int, choices=(4, 8, 16, 24), default=4)
     parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--eval-batch", type=int, choices=(1, 4, 8), default=1)
     args = parser.parse_args()
     if not args.name.replace("-", "").isalnum() or (SESSION / f"{args.name}.json").exists():
         raise ValueError("Specify a new stage identifier")
+    if args.parent == "fresh" and (not args.fit or args.batch_size <= 4):
+        raise ValueError("A fresh adapter requires fitting with the compact training path")
     started = perf_counter()
     deadline = datetime.fromisoformat(read_json(SESSION / "window.json")["end"])
     available = (deadline - datetime.now(timezone.utc)).total_seconds()
@@ -78,18 +83,16 @@ def main():
     if {row["group"] for row in data} & {row["group"] for rows in panels.values() for row in rows}:
         raise ValueError("Evaluation groups intersect training")
     torch.manual_seed(31)
-    config = TASK / "experiments/configs/lfm3-1.7b.json"
-    reference = read_json(config)
-    verify_models([reference])
-    folder = ROOT / reference["download_path"]
-    for file, expected in reference["files"].items():
-        if digest(folder / file) != expected:
-            raise ValueError(f"Changed model artifact: {file}")
-    tokenizer = AutoTokenizer.from_pretrained(folder, local_files_only=True)
-    base = AutoModelForCausalLM.from_pretrained(
-        folder, trust_remote_code=True, local_files_only=True, use_safetensors=True,
-        dtype=torch.bfloat16, device_map={"": "cuda"}).eval()
-    checkpoint = verified_checkpoint("expanded") if args.parent == "expanded" else verified_stage(args.parent)
+    baseline_config = TASK / "experiments/configs/lfm3-1.7b.json"
+    config = baseline_config if args.model == "instruct" else baseline_config.with_name("lfm3-1.7b-base.json")
+    baseline = verified_checkpoint("expanded")
+    checkpoint = None
+    if args.parent != "fresh":
+        checkpoint = baseline if args.parent == "expanded" else verified_stage(args.parent)
+        model_path = ROOT / read_json(config)["download_path"]
+        if Path(read_json(checkpoint / "adapter_config.json")["base_model_name_or_path"]) != model_path:
+            raise ValueError("The initial adapter was trained for a different base model")
+    reference, tokenizer, base = load(config)
     if data:
         available = (deadline - datetime.now(timezone.utc)).total_seconds()
         cutoff = perf_counter() + min(args.seconds, available - 110)
@@ -98,27 +101,67 @@ def main():
             from five_train import fit
 
             model, training = fit(base, tokenizer, data, cutoff, args.epochs, output, checkpoint,
-                                  args.batch_size, args.learning_rate)
+                                  args.batch_size, args.learning_rate, args.rank)
         else:
             model, training = train(base, tokenizer, data, cutoff, args.epochs, output, initial=checkpoint)
     else:
         model = PeftModel.from_pretrained(base, checkpoint, adapter_name="candidate").eval()
         training = None
-    predictions = {}
-    results = {}
+    predictions, results, decoding = {}, {}, {}
+    fast_evaluation = args.eval_batch > 1
+
+    def run_panel(arm, name, rows):
+        if not fast_evaluation:
+            return evaluate(model, tokenizer, rows, max_new_tokens=140)
+        from five_decode import batch_decode, compare
+
+        sample = rows[:args.eval_batch]
+        outputs, check = compare(model, tokenizer, sample, args.eval_batch, 140)
+        decoding[f"{name}/{arm}"] = check
+        if check["identical"] == len(sample):
+            return [*outputs["batched"], *batch_decode(model, tokenizer, rows[len(sample):], args.eval_batch, 140)]
+        return [*outputs["sequential"], *evaluate(model, tokenizer, rows[len(sample):], max_new_tokens=140)]
+
     for name, rows in panels.items():
-        predictions[name] = {"candidate": evaluate(model, tokenizer, rows, max_new_tokens=140)}
-    model.load_adapter(verified_checkpoint("expanded"), adapter_name="expanded")
-    model.set_adapter("expanded")
+        predictions[name] = {"candidate": run_panel("candidate", name, rows)}
+    baseline_fingerprint = fingerprint(baseline_config, baseline, args.eval_batch, 140)
+    cache_dir = SESSION / "baseline-predictions"
+    cached = {}
+    pending = {}
     for name, rows in panels.items():
-        predictions[name]["expanded"] = evaluate(model, tokenizer, rows, max_new_tokens=140)
+        path = cache_path(cache_dir, baseline_fingerprint, rows)
+        outputs = reused(path)
+        if outputs is None:
+            pending[name] = path
+        else:
+            cached[name] = path.name
+            predictions[name]["expanded"] = outputs
+    if pending:
+        if args.model == "base":
+            del model, base, tokenizer
+            torch.cuda.empty_cache()
+            _, tokenizer, base = load(baseline_config)
+            model = PeftModel.from_pretrained(base, baseline, adapter_name="expanded").eval()
+        else:
+            model.load_adapter(baseline, adapter_name="expanded")
+            model.set_adapter("expanded")
+        for name, path in pending.items():
+            outputs = run_panel("expanded", name, panels[name])
+            persist(path, args.name, outputs)
+            predictions[name]["expanded"] = outputs
+    for name in panels:
         results[name] = {arm: summarize(data) for arm, data in predictions[name].items()}
     write_json(SESSION / f"{args.name}-outputs.json", predictions)
     write_json(SESSION / f"{args.name}.json", {
         "stage": args.name, "parent": args.parent, "training": training, "results": results,
         "model": reference["id"], "seconds": perf_counter() - started,
+        "decoding_equivalence": decoding,
+        "baseline_decode_fingerprint": baseline_fingerprint, "baseline_cache_hits": cached,
         "fit_files": [p.resolve().relative_to(ROOT).as_posix() for p in args.fit],
-        "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in (*paths, config, Path(__file__))},
+        "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in
+                   (*paths, config, Path(__file__), TASK / "tools/experiment.py", TASK / "tools/five_train.py",
+                    TASK / "tools/five_decode.py", TASK / "tools/five_model.py", TASK / "tools/five_baseline.py",
+                    TASK / "tools/five_adapter.py")},
         "gpu": torch.cuda.get_device_name(), "peak_gpu_bytes": torch.cuda.max_memory_allocated(),
     })
     for name, arms in results.items():

@@ -3,11 +3,11 @@
 from random import Random
 from time import perf_counter
 
-from peft import PeftModel
 import torch
 from torch.nn import functional as F
 
 from experiment import ROOT, digest, prompt
+from five_adapter import trainable
 
 
 def encode_rows(tokenizer, rows):
@@ -39,8 +39,8 @@ def supervised_loss(base, input_ids, labels, mask):
     return F.cross_entropy(logits, target[selected])
 
 
-def fit(base, tokenizer, rows, stop, epochs, checkpoint, parent, batch_size, learning_rate):
-    model = PeftModel.from_pretrained(base, parent, is_trainable=True)
+def fit(base, tokenizer, rows, stop, epochs, checkpoint, parent, batch_size, learning_rate, rank):
+    model = trainable(base, parent, rank)
     model.train()
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     network = model.get_base_model()
@@ -94,6 +94,10 @@ def fit(base, tokenizer, rows, stop, epochs, checkpoint, parent, batch_size, lea
         "exposures_per_second": exposures / duration, "batch_size": batch_size, "epochs_requested": epochs,
         "loss_equivalence_delta": equivalence, "first_loss": first_loss, "last_loss": last_loss,
         "groups": len({row["group"] for row in rows}), "learning_rate": learning_rate, "seed": 31,
-        "initial_adapter": parent.relative_to(ROOT).as_posix(), "checkpoint": checkpoint.relative_to(ROOT).as_posix(),
+        "initial_adapter": parent.relative_to(ROOT).as_posix() if parent else None,
+        "rank": model.peft_config["default"].r,
+        "target_modules": sorted(model.peft_config["default"].target_modules),
+        "trainable_parameters": sum(param.numel() for param in model.parameters() if param.requires_grad),
+        "checkpoint": checkpoint.relative_to(ROOT).as_posix(),
         "files": {file.name: digest(file) for file in checkpoint.iterdir() if file.is_file()},
     }
