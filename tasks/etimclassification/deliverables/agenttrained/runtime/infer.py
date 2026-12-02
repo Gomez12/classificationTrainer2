@@ -145,7 +145,7 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
               search_mode="original", class_unknown_bias=0, class_rank_prior=0, precomputed_terms=None, use_feature_adapter=False, feature_scores=None, catalog_options=None,
               class_catalog=None, rerank_prefix=None, rerank_prior=.35, expanded_numeric=False, rerank_locale=None,
               class_roles=None, class_verifier=None, feature_evidence=None, feature_witness=None,
-              native_pdf_roles=None, epbd_fields=False, epbd_verifier=None):
+              native_pdf_roles=None, epbd_fields=False, epbd_verifier=None, epbd_hrv=None):
     if not row.get("product_id"):
         return error_result(row, version, row.get("input_error", "missing_product_id"))
     if version not in versions:
@@ -161,7 +161,18 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         fields = feature_text(row, locale, evidence)
     catalog = versions[version]
     anchored = None
-    if native_pdf_roles:
+    source_logicals = None
+    if epbd_hrv:
+        from .hrv import combine_role, declared_features, eligible_pair, rank_pair
+
+        if codes := eligible_pair(row, locale, evidence, catalog):
+            code, margin = rank_pair(model, catalog, version, evidence, locale, codes,
+                                     epbd_hrv["adapter"], epbd_hrv.get("prompt", "catalog"))
+            code, margin = combine_role(evidence, code, margin, epbd_hrv.get("profile"))
+            if margin >= epbd_hrv["margin"]:
+                anchored = code
+                source_logicals = declared_features(evidence, locale, epbd_hrv)
+    if native_pdf_roles and not anchored:
         from .class_roles import catalog_native_role, native_pdf_source
 
         if native_rules := native_pdf_roles.get(native_pdf_source(row)):
@@ -174,7 +185,7 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         return extract_features(row, version, catalog, model, anchored, locale, fields, feature_margin,
                                 use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
                                 expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
-                                feature_witness=feature_witness)
+                                feature_witness=feature_witness, source_logicals=source_logicals)
     if catalog_options is not None:
         options = catalog_options
     elif search_mode in {"normalized", "dense_fusion"}:
@@ -219,7 +230,7 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
 def extract_features(row, version, catalog, model, class_id, locale, evidence, feature_margin, *,
                      use_feature_adapter=False, feature_scores=None, expanded_numeric=False,
                      feature_evidence=None, evidence_trace=None, feature_witness=None,
-                     eligible_features=None):
+                     eligible_features=None, source_logicals=None):
     """Extract supported values after a class has been selected for this release."""
     cls = catalog["Class"][class_id]
     unresolved = []
@@ -246,6 +257,12 @@ def extract_features(row, version, catalog, model, class_id, locale, evidence, f
             continue
         entry = catalog["Feature"][code]
         kind = entry["type"]
+        if kind == "Logical" and source_logicals and code in source_logicals:
+            value = source_logicals[code]
+            features.append({"feature_id": code, "value": value})
+            if evidence_trace is not None:
+                evidence_trace[code] = [value]
+            continue
         values = feature_options(catalog, spec, kind, feature_text, locale, expanded_numeric=expanded_numeric)
         # A generic yes/no in a source record does not establish an arbitrary property.
         if kind == "Logical":
@@ -329,6 +346,12 @@ def main():
     parser.add_argument("--native-pdf-roles", type=Path)
     parser.add_argument("--class-verifier", type=Path)
     parser.add_argument("--epbd-verifier", type=Path)
+    parser.add_argument("--epbd-hrv-verifier", type=Path)
+    parser.add_argument("--epbd-hrv-margin", type=float, default=0)
+    parser.add_argument("--epbd-hrv-prompt", choices=("catalog", "application"), default="catalog")
+    parser.add_argument("--epbd-hrv-bypass-feature", action="store_true")
+    parser.add_argument("--epbd-hrv-legacy-motor-feature", action="store_true")
+    parser.add_argument("--epbd-hrv-profile", type=json.loads)
     parser.add_argument("--verifier-width", type=int, default=80)
     parser.add_argument("--verifier-weight", type=float, default=2)
     parser.add_argument("--rerank-adapter", type=Path)
@@ -361,6 +384,15 @@ def main():
             parser.error("Class verification requires neutral baseline bias and rank prior")
     if args.feature_witness and not isfinite(args.feature_witness_margin):
         parser.error("Feature witness margin must be finite")
+    if args.epbd_hrv_verifier and (not isfinite(args.epbd_hrv_margin) or args.epbd_hrv_margin < 0):
+        parser.error("EPBD heat-recovery margin must be finite and non-negative")
+    if (profile := args.epbd_hrv_profile) is not None:
+        if (not isinstance(profile, dict) or set(profile) != {"weights", "semantic_weight"}
+                or not isinstance(profile["weights"], list) or len(profile["weights"]) != 4
+                or not all(type(value) in (int, float) and isfinite(value)
+                           for value in [*profile["weights"], profile["semantic_weight"]])
+                or profile["semantic_weight"] < 0):
+            parser.error("EPBD heat-recovery profile requires four finite weights and a non-negative semantic weight")
     versions = load_catalogs(args.catalog)
     roles = None
     if args.class_roles:
@@ -390,6 +422,8 @@ def main():
             model.load_inference_adapter(args.class_verifier, "verifier")
         if args.epbd_verifier:
             model.load_inference_adapter(args.epbd_verifier, "epbd_verifier")
+        if args.epbd_hrv_verifier:
+            model.load_inference_adapter(args.epbd_hrv_verifier, "hrv_verifier")
         verifier = ({"width": args.verifier_width, "weight": args.verifier_weight, "batch_size": 4}
                     if args.class_verifier else None)
         active = {args.etim_version: versions[args.etim_version]}
@@ -423,6 +457,11 @@ def main():
         model = search = None
         verifier = None
     witness = ({"name": "feature_witness", "margin": args.feature_witness_margin} if args.feature_witness else None)
+    epbd_hrv = ({"adapter": "hrv_verifier", "margin": args.epbd_hrv_margin,
+                 "prompt": args.epbd_hrv_prompt, "bypass_feature": args.epbd_hrv_bypass_feature,
+                 "legacy_motor_feature": args.epbd_hrv_legacy_motor_feature,
+                 "profile": args.epbd_hrv_profile}
+                if args.epbd_hrv_verifier else None)
     try:
         source = source_records(args.input)
         with closing(source):
@@ -440,7 +479,8 @@ def main():
                                            class_verifier=verifier, feature_evidence=args.feature_evidence,
                                            feature_witness=witness, native_pdf_roles=native_roles,
                                            epbd_fields=args.epbd_fields,
-                                           epbd_verifier="epbd_verifier" if args.epbd_verifier else None),
+                                           epbd_verifier="epbd_verifier" if args.epbd_verifier else None,
+                                           epbd_hrv=epbd_hrv),
                                  ensure_ascii=True))
             if not seen and args.limit != 0:
                 raise ValueError("No products found in source")

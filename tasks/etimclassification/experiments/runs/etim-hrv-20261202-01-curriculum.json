@@ -1,0 +1,77 @@
+{
+  "id": "etim-hrv-20261202-01-curriculum",
+  "source": {
+    "path": "etim-five-20261202-44-epbd-typed-coverage.jsonl",
+    "sha256": "324af33f3ab1b6a28e899e5ba6ab59d010753d2c5246b188b3fadfe488cb58c1"
+  },
+  "evidence": {
+    "path": "datasets/syntheticdata/hrv-followup-evidence.tsv",
+    "sha256": "1e29e08e6e602772e15965dcf2b246dca80c10d9eed6aa873040f1f35757277c"
+  },
+  "seed": 621710,
+  "previous_held": [
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-development.jsonl",
+      "sha256": "362bd2a09af023f00549361750379730b2ca7ff381f8d06bf6adb066d8672599",
+      "pairs": 22,
+      "native_groups": 22,
+      "held_families": 3,
+      "by_class": {
+        "EC010879": 14,
+        "EC011285": 8
+      },
+      "by_release": {
+        "11.0": 3,
+        "7.0": 6,
+        "9.0": 4,
+        "8.0": 7,
+        "10.0": 2
+      },
+      "features": 23
+    },
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "pairs": 43,
+      "native_groups": 43,
+      "held_families": 7,
+      "by_class": {
+        "EC010879": 25,
+        "EC011285": 6,
+        "EC011286": 12
+      },
+      "by_release": {
+        "11.0": 9,
+        "7.0": 9,
+        "8.0": 9,
+        "10.0": 9,
+        "9.0": 7
+      },
+      "features": 56
+    }
+  ],
+  "hypothesis": "Source-backed product cohorts plus contextual paired examples can improve the residential versus non-residential class distinction.",
+  "decision_from_previous": "Input, reference and dataset fingerprints are unchanged. The verified rc.8 work inherited only 2 residential and zero non-residential exact outcomes out of 36 ventilation views despite full shortlist coverage.",
+  "method": "Read the existing workbook rows deterministically, apply separately sourced manufacturer declarations as labels, keep both translations and related series in one split, and create balanced contextual class pairs.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_data",
+    "experiments/configs/hrv-01-curriculum.json"
+  ],
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 220,
+  "started_at": "2026-12-02T22:36:57.454709+00:00",
+  "status": "failed",
+  "elapsed_seconds": 6.068,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-02T22:37:03.536903+00:00"
+}

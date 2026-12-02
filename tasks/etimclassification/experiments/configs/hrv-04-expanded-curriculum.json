@@ -1,0 +1,65 @@
+{
+  "id": "etim-hrv-20261202-04-expanded-curriculum",
+  "source": {
+    "path": "etim-five-20261202-44-epbd-typed-coverage.jsonl",
+    "sha256": "324af33f3ab1b6a28e899e5ba6ab59d010753d2c5246b188b3fadfe488cb58c1"
+  },
+  "evidence": {
+    "path": "datasets/syntheticdata/hrv-followup-evidence-expanded.tsv",
+    "sha256": "cc791978778c3b4d0da797fb298ce7e44e86c862a3113a4c077335e6802001c5"
+  },
+  "seed": 621710,
+  "previous_held": [
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-development.jsonl",
+      "sha256": "362bd2a09af023f00549361750379730b2ca7ff381f8d06bf6adb066d8672599",
+      "pairs": 22,
+      "native_groups": 22,
+      "held_families": 3,
+      "by_class": {
+        "EC010879": 14,
+        "EC011285": 8
+      },
+      "by_release": {
+        "11.0": 3,
+        "7.0": 6,
+        "9.0": 4,
+        "8.0": 7,
+        "10.0": 2
+      },
+      "features": 23
+    },
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "pairs": 43,
+      "native_groups": 43,
+      "held_families": 7,
+      "by_class": {
+        "EC010879": 25,
+        "EC011285": 6,
+        "EC011286": 12
+      },
+      "by_release": {
+        "11.0": 9,
+        "7.0": 9,
+        "8.0": 9,
+        "10.0": 9,
+        "9.0": 7
+      },
+      "features": 56
+    }
+  ],
+  "hypothesis": "Broader source-backed training and more non-residential development products improve the next paired checkpoint selection.",
+  "decision_from_previous": "On the original development panel, the complete rc.8 runtime scored 3/18, the scoped starting verifier scored 9/18, and the step-354 verifier scored 16/18. The last checkpoint resolved both Trox views and missed two Dutch DUCO views. Add independent development series and weight documented native training before choosing a decoder.",
+  "method": "Deduplicate documented alternate model naming. Expand training and development with source-verified series and add independent Zehnder cases. Preserve the original frozen confirmation separately.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_data",
+    "experiments/configs/hrv-04-expanded-curriculum.json"
+  ],
+  "deduplicate_models": true,
+  "native_sampling": true
+}

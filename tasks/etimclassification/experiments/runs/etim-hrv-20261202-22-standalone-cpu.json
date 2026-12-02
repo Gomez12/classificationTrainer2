@@ -1,0 +1,53 @@
+{
+  "id": "etim-hrv-20261202-22-standalone-cpu",
+  "candidate": "deliverables/candidates/v0.1.0-rc.10.json",
+  "device": "cpu",
+  "isolated": true,
+  "products": [],
+  "uploads": [
+    {
+      "path": ".artifacts/etim-hrv-renson-webtest.xlsx",
+      "release": "10.0",
+      "product_id": "Endura Delta 380",
+      "class_id": "EC011285",
+      "features": {
+        "EF022201": true,
+        "EF002735": "EV000461"
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-daikin-webtest.xlsx",
+      "release": "7.0",
+      "product_id": "Modular L Size 3",
+      "class_id": "EC011286",
+      "features": {
+        "EF022201": true,
+        "EF022074": true
+      }
+    }
+  ],
+  "hypothesis": "The independently packaged CPU fallback retains the two workbook classifications and audited typed fields.",
+  "method": "Run the ordinary offline WebTest launcher in a standalone task copy with CPU inference for the residential Renson and non-residential Daikin worksheets.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/hrv-22-standalone-cpu.json"
+  ],
+  "decision_from_previous": "The reduced fallback gained on the artificially incomplete primary panel but regressed on the hard-source panel, including all Swentibold models. Keep rc.10 and verify the unmodified CPU execution path.",
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 400,
+  "started_at": "2026-12-02T23:25:48.894369+00:00",
+  "status": "failed",
+  "elapsed_seconds": 212.627,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-02T23:29:21.538876+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "etim-hrv-20261202-03-runtime-development",
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "baseline_manifest": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 360,
+  "adapters": [
+    {
+      "name": "hrv_175",
+      "path": ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0175",
+      "files": {
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0175/adapter_config.json": "9491b5224e5d51135db8a1f8238c73018269a692357e14f89ed98ae0d4390b97",
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0175/adapter_model.safetensors": "1fd1754771995622a01fe3342f8601d736c31553dcc64023ade6e718d3f39580"
+      }
+    },
+    {
+      "name": "hrv_236",
+      "path": ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0236",
+      "files": {
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0236/adapter_config.json": "9491b5224e5d51135db8a1f8238c73018269a692357e14f89ed98ae0d4390b97",
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0236/adapter_model.safetensors": "6f05d070d404916c56cbbd8e6317d024e56441a5871c8be1fcb61a39a9d5187f"
+      }
+    },
+    {
+      "name": "hrv_354",
+      "path": ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354",
+      "files": {
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354/adapter_config.json": "9491b5224e5d51135db8a1f8238c73018269a692357e14f89ed98ae0d4390b97",
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354/adapter_model.safetensors": "f1f3c6e049d80df25bc91ac3d07708ed10463c5ac5e723370f08cb637ebaa20e"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "development",
+      "path": "etim-hrv-20261202-01b-curriculum-development.jsonl",
+      "sha256": "14c77c57d5a55d1640195062213656a9eef04a9e0a82caa9dd1aa084bbe67527"
+    }
+  ],
+  "policies": {
+    "scope-only": {
+      "adapter": "verifier",
+      "margin": 0.0
+    },
+    "hrv_175-m0": {
+      "adapter": "hrv_175",
+      "margin": 0.0
+    },
+    "hrv_175-m1": {
+      "adapter": "hrv_175",
+      "margin": 1.0
+    },
+    "hrv_236-m0": {
+      "adapter": "hrv_236",
+      "margin": 0.0
+    },
+    "hrv_236-m1": {
+      "adapter": "hrv_236",
+      "margin": 1.0
+    },
+    "hrv_354-m0": {
+      "adapter": "hrv_354",
+      "margin": 0.0
+    },
+    "hrv_354-m1": {
+      "adapter": "hrv_354",
+      "margin": 1.0
+    }
+  },
+  "hypothesis": "The trained verifier improves class selection over the incumbent verifier evaluated on exactly the same scoped pair.",
+  "decision_from_previous": "Checkpoint 354 reached 16/18 development pair decisions versus 9/18 for the starting verifier, with only two non-residential views in the panel. Checkpoints 175 and 236 each reached 15/18.",
+  "method": "Compare the full sealed runtime, scoped general verifier, and three byte-pinned checkpoints with matched class and feature validity diagnostics.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_evaluate",
+    "experiments/configs/hrv-03-runtime-development.json"
+  ],
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 590,
+  "started_at": "2026-12-02T22:42:59.294251+00:00",
+  "status": "completed",
+  "elapsed_seconds": 202.698,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T22:46:22.007235+00:00"
+}

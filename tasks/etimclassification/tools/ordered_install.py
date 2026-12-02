@@ -31,6 +31,59 @@ def aggregate(records, before, after, panels):
     return measurements
 
 
+def without_feature(result, code):
+    return {**result, **{key: [entry for entry in result[key] if entry["feature_id"] != code]
+                         for key in ("features", "unresolved_features") if key in result}}
+
+
+def confirmed_hrv(task, cfg):
+    spec = cfg["hrv_evaluation"]
+    evaluation = verified_json(task, spec)
+    frozen = verified_json(task, spec["config"])
+    arm = spec["arm"]
+    policy = cfg["policy"]["epbd_hrv"]
+    confirmed = frozen["policies"][arm]
+    adapter = next(item for item in frozen["adapters"] if item["name"] == confirmed["adapter"])
+    if (not evaluation["complete"] or not frozen["frozen"] or evaluation["production_arm"] != arm
+            or frozen["baseline_manifest"] != cfg["baseline_manifest"]
+            or evaluation["config_sha256"] != spec["config"]["sha256"]
+            or policy != {**confirmed, "adapter": "hrv_verifier"}
+            or cfg["hrv_verifier"] != {key: adapter[key] for key in ("path", "files")}):
+        raise ValueError("The planned workbook verifier differs from frozen confirmation")
+    measurements = aggregate(evaluation, "incumbent", arm, spec["panels"])
+    only_feature = spec.get("feature_only")
+    added_matches = 0
+    for panel, counts in measurements.items():
+        before, after = (counts[name]["runtime"] for name in ("incumbent", arm))
+        outputs = evaluation["panels"][panel]["arms"]
+        base_classes = outputs["incumbent"]["correct_by_class"]
+        new_classes = outputs[arm]["correct_by_class"]
+        if only_feature:
+            paired = zip(outputs["incumbent"]["outcomes"], outputs[arm]["outcomes"], strict=True)
+            if any(without_feature(earlier, only_feature) != without_feature(later, only_feature)
+                   for earlier, later in paired):
+                raise ValueError(f"The update changed an output outside {only_feature} on {panel}")
+        added_matches += after["audited_features"]["matched"] - before["audited_features"]["matched"]
+        if (after["correct"] < before["correct"]
+                or after["audited_features"]["matched"] < before["audited_features"]["matched"]
+                or any(new_classes.get(code, 0) < count for code, count in base_classes.items())):
+            raise ValueError(f"The workbook verifier regressed on {panel}")
+    if only_feature and added_matches == 0:
+        raise ValueError("The feature update did not add any audited matches")
+    return measurements
+
+
+def verify_hrv_payload(previous, candidate):
+    changed_files = {"runtime/hrv.py", "runtime/infer.py", "resources/inference-policy.json",
+                     "resources/evaluation-summary.json"}
+    inventories = []
+    for descriptor in (previous, candidate):
+        inventories.append({name: item["sha256"] for name, item in descriptor["artifacts"].items()
+                            if name not in changed_files and not name.startswith("model/hrv_verifier/")})
+    if inventories[0] != inventories[1]:
+        raise ValueError("The heat-recovery candidate changed files outside its confirmed scope")
+
+
 def rebuild_indexes(task, staging, bundle, candidate, cfg):
     from deliverables.WebTest.server import Engine
     from tools.gpu_capacity import wait_for_gpu
@@ -89,6 +142,10 @@ def main():
             before, after = (panel[name]["runtime"] for name in ("incumbent", arm))
             if after["correct"] < before["correct"] or after.get("matched_features", 0) < before.get("matched_features", 0):
                 raise ValueError("The multilingual policy regressed in class or feature decisions")
+    hrv_spec = cfg.get("hrv_evaluation")
+    if bool(cfg["policy"].get("epbd_hrv")) != bool(hrv_spec) or bool(cfg.get("hrv_verifier")) != bool(hrv_spec):
+        raise ValueError("The heat-recovery policy requires its checkpoint and frozen confirmation")
+    hrv = confirmed_hrv(task, cfg) if hrv_spec else {}
     retrieval = {}
     retrieval_spec = cfg.get("retrieval_evaluation")
     if retrieval_spec:
@@ -116,7 +173,7 @@ def main():
     if digest(task / roles["path"]) != roles["sha256"]:
         raise ValueError("The class role table changed")
     adapters = {slot: cfg[slot] for slot in ("verifier", "feature_adapter", "feature_witness",
-                                            "epbd_verifier", "retrieval_adapter")
+                                            "epbd_verifier", "retrieval_adapter", "hrv_verifier")
                 if cfg.get(slot)}
     if bool(cfg["policy"].get("epbd_verifier")) != ("epbd_verifier" in adapters):
         raise ValueError("The workbook verifier policy and checkpoint must be packaged together")
@@ -144,12 +201,17 @@ def main():
         for slot, entry in adapters.items():
             replace_adapter(bundle, slot, task / entry["path"])
         settings = read_json(bundle / "resources/inference-policy.json")
+        if hrv_spec and any(key != "epbd_hrv" and value != settings.get(key)
+                            for key, value in cfg["policy"].items()):
+            raise ValueError("The heat-recovery candidate changed an inherited inference setting")
         settings.update(cfg["policy"])
         write_json(bundle / "resources/inference-policy.json", settings)
-        write_json(bundle / "resources/evaluation-summary.json", {"class": classes, "feature": features,
-                                                                    "breadth": breadth, "language": language,
-                                                                    "retrieval": retrieval})
-        seal(bundle, {
+        summary = {"class": classes, "feature": features, "breadth": breadth, "language": language,
+                   "retrieval": retrieval}
+        if hrv:
+            summary["hrv"] = hrv
+        write_json(bundle / "resources/evaluation-summary.json", summary)
+        manifest = seal(bundle, {
             "task_id": "etimclassification", "task_version": reference_manifest["task_version"],
             "release_id": release, "status": "experimental", "models": reference_manifest["models"],
             "entrypoint": reference_manifest["entrypoint"], "menu_limits": reference_manifest["menu_limits"],
@@ -159,15 +221,20 @@ def main():
             "additional_breadth_evaluations": additional_breadth,
             "language_evaluation": cfg.get("language_evaluation"),
             "retrieval_evaluation": retrieval_spec,
+            **({"hrv_evaluation": hrv_spec} if hrv_spec else {}),
+            **({"hrv_parent_evaluation": reference_manifest["hrv_evaluation"]}
+               if hrv_spec and "hrv_evaluation" in reference_manifest else {}),
         })
-        selected = (additional_breadth[-1] if additional_breadth else
+        selected = hrv_spec or (additional_breadth[-1] if additional_breadth else
                     retrieval_spec or cfg.get("language_evaluation") or cfg.get("breadth_evaluation"))
         selected = selected or cfg["feature_evaluation"]
         candidate = {
             "release_id": release, "manifest_sha256": digest(bundle / "manifest.json"),
             "evaluation_run": selected["run"], "index_directory": f".artifacts/webtest-index/{release}",
         }
-        indexes = rebuild_indexes(task, staging, bundle, candidate, cfg) if retrieval_spec else None
+        if hrv_spec:
+            verify_hrv_payload(reference_manifest, manifest)
+        indexes = rebuild_indexes(task, staging, bundle, candidate, cfg) if retrieval_spec and not hrv_spec else None
         ready = install(bundle, artifacts / "releases")
         candidate["installed_path"] = ready.relative_to(task).as_posix()
         if indexes:

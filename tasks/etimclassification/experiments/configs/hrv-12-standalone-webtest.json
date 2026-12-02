@@ -1,0 +1,98 @@
+{
+  "id": "etim-hrv-20261202-12-standalone-webtest",
+  "candidate": "deliverables/candidates/v0.1.0-rc.9.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 420,
+  "products": [
+    {
+      "product_id": "manual-tie-7.0",
+      "locale": "en",
+      "release": "7.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-8.0",
+      "locale": "en",
+      "release": "8.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-9.0",
+      "locale": "en",
+      "release": "9.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-10.0",
+      "locale": "en",
+      "release": "10.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-11.0",
+      "locale": "en",
+      "release": "11.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    }
+  ],
+  "fixture": {
+    "path": "deliverables/WebTest/example.xml",
+    "release": "10.0",
+    "product_id": "00017",
+    "class_id": "EC000046"
+  },
+  "uploads": [
+    {
+      "path": ".artifacts/etim-five-20261202-knipex-smoke.pdf",
+      "release": "10.0",
+      "product_id": "11 92 140",
+      "class_id": "EC002109"
+    },
+    {
+      "path": ".artifacts/etim-five-20261202-epbd-smoke.xlsx",
+      "release": "10.0",
+      "product_id": "00007",
+      "class_id": "EC010879",
+      "features": {
+        "EF010216": true,
+        "EF000125": 32
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-renson-webtest.xlsx",
+      "release": "10.0",
+      "product_id": "Endura Delta 380",
+      "class_id": "EC011285",
+      "features": {
+        "EF022201": true,
+        "EF002735": "EV000461"
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-daikin-webtest.xlsx",
+      "release": "7.0",
+      "product_id": "Modular L Size 3",
+      "class_id": "EC011286",
+      "features": {
+        "EF022201": true
+      }
+    }
+  ],
+  "hypothesis": "The isolated WebTest opens the installed candidate, classifies both ventilation roles and preserves inherited fixtures.",
+  "method": "Start the candidate offline in a temporary standalone task copy. Verify manual products across five ETIM releases, BMEcat, PDF, insulation XLSX, and two one-row XLSX extracts retaining original ventilation evidence.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/hrv-12-standalone-webtest.json"
+  ],
+  "decision_from_previous": "rc.9 sealed successfully with identical five dense vector payloads and all inherited policy files. Replay both native workbook roles through the ordinary upload path and rerun the controls."
+}

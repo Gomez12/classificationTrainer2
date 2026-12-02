@@ -1,0 +1,122 @@
+{
+  "id": "etim-hrv-20261202-18-legacy-motor-webtest",
+  "candidate": "deliverables/candidates/v0.1.0-rc.10.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 420,
+  "products": [
+    {
+      "product_id": "manual-tie-7.0",
+      "locale": "en",
+      "release": "7.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-8.0",
+      "locale": "en",
+      "release": "8.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-9.0",
+      "locale": "en",
+      "release": "9.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-10.0",
+      "locale": "en",
+      "release": "10.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-11.0",
+      "locale": "en",
+      "release": "11.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    }
+  ],
+  "fixture": {
+    "path": "deliverables/WebTest/example.xml",
+    "release": "10.0",
+    "product_id": "00017",
+    "class_id": "EC000046"
+  },
+  "uploads": [
+    {
+      "path": ".artifacts/etim-five-20261202-knipex-smoke.pdf",
+      "release": "10.0",
+      "product_id": "11 92 140",
+      "class_id": "EC002109"
+    },
+    {
+      "path": ".artifacts/etim-five-20261202-epbd-smoke.xlsx",
+      "release": "10.0",
+      "product_id": "00007",
+      "class_id": "EC010879",
+      "features": {
+        "EF010216": true,
+        "EF000125": 32
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-renson-webtest.xlsx",
+      "release": "10.0",
+      "product_id": "Endura Delta 380",
+      "class_id": "EC011285",
+      "features": {
+        "EF022201": true,
+        "EF002735": "EV000461"
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-daikin-webtest.xlsx",
+      "release": "7.0",
+      "product_id": "Modular L Size 3",
+      "class_id": "EC011286",
+      "features": {
+        "EF022201": true,
+        "EF022074": true
+      }
+    },
+    {
+      "path": ".artifacts/etim-hrv-mitsubishi-webtest.xlsx",
+      "release": "7.0",
+      "product_id": "VL-80",
+      "features": {
+        "EF022201": false,
+        "EF022074": false
+      }
+    }
+  ],
+  "hypothesis": "Both Boolean motor values survive the standalone WebTest while the previous test cases retain their expected results.",
+  "method": "Replay the ten isolated WebTest checks and add an original Mitsubishi Electric workbook row with an explicitly alternating-current motor and absent bypass.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/hrv-18-legacy-motor-webtest.json"
+  ],
+  "decision_from_previous": "rc.10 is sealed after frozen confirmation added 20 exact motor flags with no other result changes. Verify both motor types and the earlier recipes in a standalone copy.",
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 520,
+  "started_at": "2026-12-02T23:18:48.821791+00:00",
+  "status": "completed",
+  "elapsed_seconds": 117.178,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T23:20:46.017814+00:00"
+}

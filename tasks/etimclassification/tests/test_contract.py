@@ -12,12 +12,44 @@ from runtime.dense import widen_rankings
 from runtime.epbd import epbd_records, feature_text
 from runtime.feature_evidence import axis_values, product_evidence
 from runtime.feature_witness import value_supported
+from runtime.hrv import bypass_feature, combine_role, declared_features, eligible_pair
 from runtime.infer import blend_ranked_classes
 from runtime.pdf_products import knipex_rows, wurth_metric_bolt_rows
 from runtime.sources import explicit_source_locale, product_rows, webshop_rows
 
 
 class ChoiceContractTest(unittest.TestCase):
+    def test_heat_recovery_scope_requires_workbook_category_and_both_classes(self):
+        product = {"group_id": "epbd:fixture", "source": "fixture.xlsx!4-4"}
+        category = "Groupe de ventilation double avec récupération de chaleur"
+        catalog = {"Class": {"EC011285": {}, "EC011286": {}}}
+        self.assertEqual(eligible_pair(product, "fr", category + " | Unit", catalog), ("EC011285", "EC011286"))
+        self.assertFalse(eligible_pair(product, "fr", "Ventilateur à flux simple", catalog))
+        self.assertFalse(eligible_pair(product, "fr", category, {"Class": {"EC011285": {}}}))
+        self.assertFalse(eligible_pair({**product, "source": "fixture.xlsx!4-5"}, "fr", category, catalog))
+
+    def test_heat_recovery_bypass_preserves_explicit_absence(self):
+        self.assertEqual(bypass_feature("Unit | Zomer by-pass: No by-pass", "nl"), {"EF022201": False})
+        self.assertEqual(bypass_feature("Unit | By-pass été: Incomplete", "fr"), {"EF022201": True})
+        self.assertEqual(bypass_feature("Unit | Zomer by-pass: Complete | Zomer by-pass: No by-pass", "nl"), {})
+
+    def test_heat_recovery_profile_preserves_verifier_when_power_is_missing(self):
+        profile = {"weights": [1.0, 0.0, 0.0, 0.0], "semantic_weight": 0.15}
+        evidence = "Category | Unit | Brand | Débit 1: 500 m³/h | Rendement 1: 80 %"
+        self.assertEqual(combine_role(evidence, "EC011285", 2.0, profile), ("EC011285", 2.0))
+        evidence += " | Puissance max. ventilateur 1: 160 W"
+        self.assertEqual(combine_role(evidence, "EC011285", 2.0, profile), ("EC011286", 0.7))
+
+    def test_legacy_motor_requires_two_consistent_declarations(self):
+        policy = {"legacy_motor_feature": True}
+        product = "Category | Unit | Brand | "
+        self.assertEqual(declared_features(product + "Motortype 1: DC | Motortype 2: DC", "nl", policy),
+                         {"EF022074": True})
+        self.assertEqual(declared_features(product + "Type moteur 1: AC | Type moteur 2: CA", "fr", policy),
+                         {"EF022074": False})
+        self.assertEqual(declared_features(product + "Motortype 1: DC | Motortype 2: AC", "nl", policy), {})
+        self.assertEqual(declared_features(product + "Motortype 1: DC", "nl", policy), {})
+
     def test_class_limit(self):
         classes = {f"EC{i:06d}": {"labels": {"EN": f"Bracket variant {i}"}, "synonyms": []}
                    for i in range(130)}

@@ -1,0 +1,30 @@
+{
+  "id": "etim-hrv-20261202-22b-standalone-cpu-daikin",
+  "candidate": "deliverables/candidates/v0.1.0-rc.10.json",
+  "device": "cpu",
+  "isolated": true,
+  "products": [],
+  "uploads": [
+    {
+      "path": ".artifacts/etim-hrv-daikin-webtest.xlsx",
+      "release": "7.0",
+      "product_id": "Modular L Size 3",
+      "class_id": "EC011286",
+      "features": {
+        "EF022201": true,
+        "EF022074": true
+      }
+    }
+  ],
+  "hypothesis": "The independently packaged CPU fallback retains the two workbook classifications and audited typed fields.",
+  "method": "Run the isolated CPU WebTest with a single confirmed ETIM 7 upload and require the same identifier, class, bypass and Boolean motor value.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/hrv-22b-standalone-cpu-daikin.json"
+  ],
+  "decision_from_previous": "The Linux CPU request for the ETIM 10 residential worksheet hit the HTTP inactivity timeout after 120 seconds. Retry once with only the shorter ETIM 7 worksheet and a longer measurement timeout.",
+  "upload_timeout_seconds": 210
+}

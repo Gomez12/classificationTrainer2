@@ -1,0 +1,160 @@
+{
+  "id": "etim-hrv-20261202-10-frozen-confirmation",
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "baseline_manifest": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 360,
+  "adapters": [
+    {
+      "name": "application_63",
+      "path": ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063",
+      "files": {
+        ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+        ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_model.safetensors": "87425f86629d5a878e786edc52b582aa29a8824495c392737204c6ae447a2597"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "path": "etim-hrv-20261202-01b-curriculum-confirmation.jsonl",
+      "sha256": "7b9de70815fe7dba4dbd946f9c8f4f701b838be423d3fa48629abfb4e3634f70",
+      "rows": 18,
+      "groups": 9,
+      "by_class": {
+        "EC011286": 12,
+        "EC011285": 6
+      },
+      "families": [
+        "daikin-modular-l",
+        "renson-endura"
+      ],
+      "name": "new-renson-daikin",
+      "audit_bypass": true
+    },
+    {
+      "path": "etim-hrv-20261202-04-expanded-curriculum-confirmation.jsonl",
+      "sha256": "235ee8db0653ac2e3eeb263c052989a991e716a26bc9cbf9ee2a267a759becfb",
+      "rows": 22,
+      "groups": 11,
+      "by_class": {
+        "EC011285": 10,
+        "EC011286": 12
+      },
+      "families": [
+        "zehnder-comfoair-flex"
+      ],
+      "name": "new-zehnder-flex",
+      "audit_bypass": true
+    },
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "pairs": 43,
+      "native_groups": 43,
+      "held_families": 7,
+      "by_class": {
+        "EC010879": 25,
+        "EC011285": 6,
+        "EC011286": 12
+      },
+      "by_release": {
+        "11.0": 9,
+        "7.0": 9,
+        "8.0": 9,
+        "10.0": 9,
+        "9.0": 7
+      },
+      "features": 56,
+      "name": "previous-held-heat-recovery",
+      "heat_recovery_only": true,
+      "audit_bypass": true
+    },
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "pairs": 43,
+      "native_groups": 43,
+      "held_families": 7,
+      "by_class": {
+        "EC010879": 25,
+        "EC011285": 6,
+        "EC011286": 12
+      },
+      "by_release": {
+        "11.0": 9,
+        "7.0": 9,
+        "8.0": 9,
+        "10.0": 9,
+        "9.0": 7
+      },
+      "features": 56,
+      "name": "non-heat-recovery-controls",
+      "controls_only": true,
+      "limit": 8
+    }
+  ],
+  "policies": {
+    "scope-catalog": {
+      "adapter": "verifier",
+      "margin": 0.0
+    },
+    "application_63_bypass": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "bypass_feature": true
+    },
+    "application_63_profile_0": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "profile": {
+        "weights": [
+          3.577342460488287,
+          0.46072412901104187,
+          0.4270551614441086,
+          -0.11264864148243008
+        ],
+        "semantic_weight": 0
+      },
+      "bypass_feature": true
+    },
+    "application_63_profile_0.15": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "profile": {
+        "weights": [
+          3.577342460488287,
+          0.46072412901104187,
+          0.4270551614441086,
+          -0.11264864148243008
+        ],
+        "semantic_weight": 0.15
+      },
+      "bypass_feature": true
+    }
+  },
+  "hypothesis": "The sealed blend improves the two heat-recovery classes and source-supported bypass features on independent native product families, while controls preserve the existing runtime output.",
+  "decision_from_previous": "On the expanded development set, numeric-only and both low-weight step-63 blends reached 28/28 exact classes and 52/52 audited features. Step 63 alone reached 19/28 and the old runtime reached 1/28. Fix the moderate 0.15 semantic contribution before considering frozen data; test numeric-only and pure semantic alongside for attribution.",
+  "method": "Verify exact output parity between the selected policy and the normal runtime for each product. Compare rc.8, scope-only, trained language, numeric-only, and the locked blend on independent native families and unchanged controls across ETIM 7\u201311.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_evaluate",
+    "experiments/configs/hrv-10-frozen-confirmation.json"
+  ],
+  "profiles": [
+    {
+      "path": ".artifacts/etim-hrv-20261202-08-fit-operating-profile.json",
+      "sha256": "e795a6a7409db56215aeeaf27d0234f6ddd3b0ffd3f8b85cd40ad61eda082821",
+      "arms": [
+        "application_63_profile_0",
+        "application_63_profile_0.15"
+      ]
+    }
+  ],
+  "frozen": true,
+  "production_arm": "application_63_profile_0.15"
+}

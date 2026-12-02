@@ -1,0 +1,104 @@
+{
+  "id": "etim-hrv-20261202-15-robustness-confirmation",
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "baseline_manifest": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 360,
+  "adapters": [
+    {
+      "name": "application_63",
+      "path": ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063",
+      "files": {
+        ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+        ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_model.safetensors": "87425f86629d5a878e786edc52b582aa29a8824495c392737204c6ae447a2597"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "path": "etim-hrv-20261202-14-robustness-cohort-confirmation.jsonl",
+      "sha256": "2693091c28311c3f1001c50a91014a500addcc210e696edd577be66762d5d4d1",
+      "rows": 26,
+      "groups": 13,
+      "by_class": {
+        "EC011285": 10,
+        "EC011286": 16
+      },
+      "families": [
+        "cairox-freetime",
+        "cairox-silvertop",
+        "flexit-pronordic",
+        "swentibold-euroair-kb",
+        "vasco-d275-iii",
+        "vasco-dx",
+        "viessmann-vitoair-ct"
+      ],
+      "name": "new-native-robustness",
+      "audit_bypass": true
+    }
+  ],
+  "policies": {
+    "scope-catalog": {
+      "adapter": "verifier",
+      "margin": 0.0
+    },
+    "application_63_bypass": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "bypass_feature": true
+    },
+    "application_63_profile_0": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "profile": {
+        "weights": [
+          3.577342460488287,
+          0.46072412901104187,
+          0.4270551614441086,
+          -0.11264864148243008
+        ],
+        "semantic_weight": 0
+      },
+      "bypass_feature": true
+    },
+    "application_63_profile_0.15": {
+      "adapter": "application_63",
+      "prompt": "application",
+      "margin": 0.0,
+      "profile": {
+        "weights": [
+          3.577342460488287,
+          0.46072412901104187,
+          0.4270551614441086,
+          -0.11264864148243008
+        ],
+        "semantic_weight": 0.15
+      },
+      "bypass_feature": true
+    }
+  },
+  "hypothesis": "The locked rc.9 policy improves a new set that covers absent wattage, explicitly absent bypass and overlapping device sizes.",
+  "decision_from_previous": "The independent cohort includes 13 products in seven series, including three lacking wattage and two explicitly without bypass. The group IDs are disjoint from every earlier training and validation panel.",
+  "method": "Apply the same locked policy, unchanged, to new French and Dutch workbook views, verify runtime parity and report sensitivity to genuinely missing measurements.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_evaluate",
+    "experiments/configs/hrv-15-robustness-confirmation.json"
+  ],
+  "profiles": [
+    {
+      "path": ".artifacts/etim-hrv-20261202-08-fit-operating-profile.json",
+      "sha256": "e795a6a7409db56215aeeaf27d0234f6ddd3b0ffd3f8b85cd40ad61eda082821",
+      "arms": [
+        "application_63_profile_0",
+        "application_63_profile_0.15"
+      ]
+    }
+  ],
+  "frozen": true,
+  "production_arm": "application_63_profile_0.15"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "etim-hrv-20261202-20-fit-missing-wattage-profile",
+  "training": {
+    "path": "etim-hrv-20261202-06-application-curriculum-train.jsonl",
+    "sha256": "45c50c180ab0503094d9f092839720818e700b0a84af720d1c4b297cc2247653",
+    "rows": 78,
+    "groups": 39,
+    "by_class": {
+      "EC011286": 36,
+      "EC011285": 42
+    },
+    "families": [
+      "airmaster-am-nrvu",
+      "atrea-duplex-flexi",
+      "cairox-hrs",
+      "caladair-hexamotion",
+      "dantherm-hch",
+      "mitsubishi-lossnay",
+      "orcon-hrc",
+      "pichler-lg-commercial",
+      "salda-rirs",
+      "sp-pureclass",
+      "systemair-save",
+      "titon-q-plus",
+      "wolf-cwl2"
+    ]
+  },
+  "regularization": [
+    0.015,
+    0.05,
+    0.15
+  ],
+  "hypothesis": "A two-measurement model can help large commercial units when the workbook omits fan power.",
+  "method": "Fit on the same native training cohort, with regularization selected by held training families. Separately compare the exploratory scores for confirmed records with and without usable fan wattage. Keep installed candidates frozen.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_profile_fit",
+    "experiments/configs/hrv-20-fit-missing-wattage-profile.json"
+  ],
+  "decision_from_previous": "rc.10 passed the isolated WebTest and CLI with typed legacy motor values. The supplemental test exposed three misses on six actual views without usable wattage. Fit a reduced profile for exploratory comparison while retaining the verified release.",
+  "without_power": true,
+  "comparison": [
+    {
+      "path": ".artifacts/etim-hrv-20261202-10-frozen-confirmation.json",
+      "sha256": "e5c8caea348447a588dfbeede8d9b2c3d575027c61fdf0524a87a05b99a19166",
+      "arm": "application_63_profile_0.15",
+      "panels": [
+        "new-renson-daikin",
+        "new-zehnder-flex",
+        "previous-held-heat-recovery"
+      ]
+    },
+    {
+      "path": ".artifacts/etim-hrv-20261202-15-robustness-confirmation.json",
+      "sha256": "0e9aa2bf17eebd25a8cc7df82b79ac20c88a25ad4fe56452f1739f4e1662a80b",
+      "arm": "application_63_profile_0.15",
+      "panels": [
+        "new-native-robustness"
+      ]
+    }
+  ]
+}

@@ -38,12 +38,13 @@ def observations(runs, review):
             checkpoints.append({"directory": weights.parent.relative_to(TASK).as_posix(), "sha256": digest(weights)})
     for name in ("class_confirmation", "feature_class_confirmation", "feature_confirmation",
                  "breadth_confirmation", "language_confirmation", "retrieval_confirmation",
-                 "metric_bolt_confirmation"):
+                 "metric_bolt_confirmation", "hrv_development", "hrv_confirmation", "hrv_robustness",
+                 "hrv_legacy_features", "hrv_masked_wattage"):
         if source := review.get(name):
             report = read_json(ARTIFACTS / f"{source}.json")
             result = {}
             for panel, data in report["panels"].items():
-                result[panel] = {k: v for k, v in data.items() if k not in {"rows", "arms"}}
+                result[panel] = {k: v for k, v in data.items() if k not in {"rows", "arms", "scores"}}
                 result[panel]["arms"] = {
                     arm: {k: v for k, v in item.items()
                           if k not in {"rows", "outcomes", "gaps", "predictions", "known_class_details"}}
@@ -124,6 +125,20 @@ def main():
     sections = []
     if review.get("decision"):
         sections.append(("Decision", bullets([review["decision"]])))
+    profile = None
+    if profile_run := review.get("hrv_profile"):
+        profile = read_json(ARTIFACTS / f"{profile_run}.json")
+        folds = profile["leave_family_out"][str(profile["regularization"])]
+        sections.append(("Operating measurement training", table(
+            ("Held training series", "Exact share"), [(family, f"{score:.1%}") for family, score in folds.items()])))
+    missing_wattage = None
+    if missing_run := review.get("hrv_missing_wattage"):
+        missing_wattage = read_json(ARTIFACTS / f"{missing_run}.json")
+        comparisons = [(panel, evidence.replace("_", " "), counts["cases"], counts["current"], counts["reduced_profile"])
+                       for panel, splits in missing_wattage["comparison"].items()
+                       for evidence, counts in splits.items()]
+        sections.append(("Exploratory model without fan wattage", table(
+            ("Panel", "Source fields", "Cases", "Installed class policy", "Reduced profile"), comparisons)))
     if sources := review.get("native_input_coverage"):
         sections.append(("New native product coverage", table(
             ("Source", "Layout", "Languages", "Product identifiers", "Groups", "Verified GTINs"),
@@ -143,11 +158,24 @@ def main():
         classes, feature_values, releases = class_results(evaluation)
         sections.append((title.replace("_", " ").capitalize(), table(
             ("Panel", "Arm", "Families", "Exact classes", "Cases", "Valid", "Abstained", "Pairs per minute"), classes)))
-        sections.append(("Exact classes by release", table(("Panel", "Arm", "ETIM release", "Exact", "Cases"), releases)))
+        if releases:
+            sections.append(("Exact classes by release", table(("Panel", "Arm", "ETIM release", "Exact", "Cases"), releases)))
+        exact_by_class = [(panel, arm, code, item["correct_by_class"].get(code, 0), cases)
+                          for panel, data in evaluation["panels"].items()
+                          for arm, item in data["arms"].items()
+                          for code, cases in sorted(item.get("cases_by_class", {}).items())]
+        if exact_by_class:
+            sections.append(("Exact decisions by ETIM class", table(
+                ("Panel", "Arm", "Expected class", "Exact", "Cases"), exact_by_class)))
         if feature_values:
             sections.append(("Typed feature matches", table(
                 ("Panel", "Arm", "Matched", "Expected", "Emitted on reviewed codes", "Expected on correct classes"),
                 feature_values)))
+        timings = [(panel, arm, round(seconds / data["cases"], 3))
+                   for panel, data in evaluation["panels"].items()
+                   for arm, seconds in data.get("runtime_seconds", {}).items()]
+        if timings:
+            sections.append(("Warm inference latency", table(("Panel", "Arm", "Seconds per view"), timings)))
         oracle, unsupported, release_features = [], [], []
         for panel, data in evaluation["panels"].items():
             for arm, item in data["arms"].items():
@@ -188,10 +216,11 @@ def main():
                     pairs.append((panel, arm, counts["pairs"], counts["both_exact"],
                                   counts["one_exact"], counts["same_decision"]))
                     language_strata.extend((panel, arm, locale, values["exact"], values["cases"])
-                                           for locale, values in item["by_locale"].items())
+                                           for locale, values in item.get("by_locale", {}).items())
         if pairs:
             sections.append(("Paired French and Dutch products", table(
                 ("Panel", "Arm", "Products", "Both exact", "One exact", "Same decision"), pairs)))
+        if language_strata:
             sections.append(("Exact classes by language", table(
                 ("Panel", "Arm", "Language", "Exact", "Cases"), language_strata)))
     if rank_training:
@@ -232,6 +261,8 @@ def main():
         write_json(evaluation, {**review, "measurements": measures, "checkpoints": checkpoints,
                                "groupwise_development": rank_training, "feature_development": feature_training,
                                "retrieval_development": retrieval_training,
+                               **({"operating_profile": profile} if profile else {}),
+                               **({"missing_wattage_exploration": missing_wattage} if missing_wattage else {}),
                                "runs": [{k: r[k] for k in ("id","status","elapsed_seconds","method")} for r in runs]})
         persist(review, runs, checkpoints, destination.relative_to(TASK).as_posix(),
                 evaluation.relative_to(TASK).as_posix())

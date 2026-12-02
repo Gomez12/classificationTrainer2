@@ -1,0 +1,43 @@
+{
+  "id": "etim-hrv-20261202-08-fit-operating-profile",
+  "training": {
+    "path": "etim-hrv-20261202-06-application-curriculum-train.jsonl",
+    "sha256": "45c50c180ab0503094d9f092839720818e700b0a84af720d1c4b297cc2247653",
+    "rows": 78,
+    "groups": 39,
+    "by_class": {
+      "EC011286": 36,
+      "EC011285": 42
+    },
+    "families": [
+      "airmaster-am-nrvu",
+      "atrea-duplex-flexi",
+      "cairox-hrs",
+      "caladair-hexamotion",
+      "dantherm-hch",
+      "mitsubishi-lossnay",
+      "orcon-hrc",
+      "pichler-lg-commercial",
+      "salda-rirs",
+      "sp-pureclass",
+      "systemair-save",
+      "titon-q-plus",
+      "wolf-cwl2"
+    ]
+  },
+  "regularization": [
+    0.015,
+    0.05,
+    0.15
+  ],
+  "hypothesis": "A family-balanced model of operating measurements can complement the language verifier for short native catalog rows.",
+  "method": "Use the larger real-data training split only. Parse airflow, fan power and efficiency deterministically, collapse French and Dutch views to one product, select regularization by leaving entire training families out, and fit a logistic classifier.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_profile_fit",
+    "experiments/configs/hrv-08-fit-operating-profile.json"
+  ],
+  "decision_from_previous": "Application-prompt checkpoints 63 and 315 improved the same development panel to 19/28, but several later checkpoints fell back to 16/28. Short workbook records consistently include airflow, fan power and efficiency, with observed overlap in every measurement. Test a complementary model without using the development products to fit it."
+}

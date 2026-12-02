@@ -48,6 +48,16 @@ This candidate supports ETIM 7.0 through 11.0, retrieves up to 256 classes and c
 
 PDF readers cover the supported KNIPEX, SKF and REYHER tables and the metric hex bolt section of the Würth Canada catalog. The metric bolt class follows the requested ETIM release. EPBD workbook uploads preserve product identifiers and use French or Dutch category and specification fields from the workbook. See the [five-hour session report](../CurrentState/etim-five-20261202.html) for the evaluated product groups and results.
 
+## Optional candidate for heat-recovery ventilation workbooks
+
+Start `v0.1.0-rc.10` from the task directory with the same offline launcher.
+
+```sh
+./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.10.json
+```
+
+Upload an EPBD workbook and select an ETIM release from 7.0 through 11.0. For products explicitly declared as double-flow heat recovery units, this candidate combines a trained language verifier with a fitted model of the workbook's airflow, fan power and thermal efficiency. A complete, partial or explicitly absent summer bypass produces the corresponding typed ETIM value. When both fan motor declarations agree, ETIM 7 includes the Boolean direct-current motor field. The [session report](../CurrentState/etim-hrv-20261202.html) lists the confirmation results and remaining class errors.
+
 ## Try the candidate
 
 Select an ETIM release and enter a product ID with descriptions and specifications, or upload a file of up to 64 MB. The WebTest streams up to 100 results per request. Each result shows the class and typed values or the reason it needs review. Expand the JSON view to inspect unresolved features and source locators.

@@ -169,7 +169,33 @@
     "experiments/runs/etim-five-20261202-62-trained-live-workbook.json",
     "experiments/runs/etim-five-20261202-63-package-versioned-bolt-role.json",
     "experiments/runs/etim-five-20261202-64-bolt-role-webtest.json",
-    "experiments/runs/etim-five-20261202-65-bolt-role-cli.json"
+    "experiments/runs/etim-five-20261202-65-bolt-role-cli.json",
+    "experiments/runs/etim-hrv-20261202-01-curriculum.json",
+    "experiments/runs/etim-hrv-20261202-01b-curriculum.json",
+    "experiments/runs/etim-hrv-20261202-02-pair-verifier.json",
+    "experiments/runs/etim-hrv-20261202-03-runtime-development.json",
+    "experiments/runs/etim-hrv-20261202-04-expanded-curriculum.json",
+    "experiments/runs/etim-hrv-20261202-05-expanded-verifier.json",
+    "experiments/runs/etim-hrv-20261202-05b-expanded-development.json",
+    "experiments/runs/etim-hrv-20261202-06-application-curriculum.json",
+    "experiments/runs/etim-hrv-20261202-07-application-verifier.json",
+    "experiments/runs/etim-hrv-20261202-08-fit-operating-profile.json",
+    "experiments/runs/etim-hrv-20261202-09-matched-development.json",
+    "experiments/runs/etim-hrv-20261202-10-frozen-confirmation.json",
+    "experiments/runs/etim-hrv-20261202-11-package-candidate.json",
+    "experiments/runs/etim-hrv-20261202-11b-package-candidate.json",
+    "experiments/runs/etim-hrv-20261202-12-standalone-webtest.json",
+    "experiments/runs/etim-hrv-20261202-13-standalone-cli.json",
+    "experiments/runs/etim-hrv-20261202-14-robustness-cohort.json",
+    "experiments/runs/etim-hrv-20261202-15-robustness-confirmation.json",
+    "experiments/runs/etim-hrv-20261202-16-legacy-motor-confirmation.json",
+    "experiments/runs/etim-hrv-20261202-17-package-legacy-motor.json",
+    "experiments/runs/etim-hrv-20261202-18-legacy-motor-webtest.json",
+    "experiments/runs/etim-hrv-20261202-19-legacy-motor-cli.json",
+    "experiments/runs/etim-hrv-20261202-20-fit-missing-wattage-profile.json",
+    "experiments/runs/etim-hrv-20261202-21-masked-wattage-stress.json",
+    "experiments/runs/etim-hrv-20261202-22-standalone-cpu.json",
+    "experiments/runs/etim-hrv-20261202-22b-standalone-cpu-daikin.json"
   ],
   "datasets": {
     "synthetic_and_protected_panels": {
@@ -293,6 +319,14 @@
         "datasets/checkdata/goldensynthetic/ordered-native-epbd-v1.manifest.json",
         "datasets/syntheticdata/ordered-retrieval-training-v1.manifest.json"
       ]
+    },
+    "etim-hrv-20261202": {
+      "manifests": [
+        ".artifacts/etim-hrv-20261202-01b-curriculum.json",
+        ".artifacts/etim-hrv-20261202-04-expanded-curriculum.json",
+        ".artifacts/etim-hrv-20261202-06-application-curriculum.json",
+        ".artifacts/etim-hrv-20261202-14-robustness-cohort.json"
+      ]
     }
   },
   "checkpoints": [
@@ -347,14 +381,30 @@
     ".artifacts/etim-five-20261202-47-bilingual-training/step-0300",
     ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0080",
     ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170",
-    ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0260"
+    ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0260",
+    ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0085",
+    ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0175",
+    ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0236",
+    ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354",
+    ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0080",
+    ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0160",
+    ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0262",
+    ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0390",
+    ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0524",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0126",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0189",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0252",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0315",
+    ".artifacts/etim-hrv-20261202-07-application-verifier/step-0378"
   ],
   "evaluations": [
     "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json",
     "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json",
     "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
     "experiments/evaluations/etim-embedding-20261202.json",
-    "experiments/evaluations/etim-five-20261202.json"
+    "experiments/evaluations/etim-five-20261202.json",
+    "experiments/evaluations/etim-hrv-20261202.json"
   ],
   "known_problems": [
     "Held-out supplier classes and features span ETIM 7.0 through 10.0.",
@@ -370,13 +420,17 @@
     "Workbook heat-recovery classes remain difficult. The selected retriever reached 2 of 12 residential views and 0 of 24 non-residential views, with the correct class retrieved for all of them.",
     "Feature accuracy is measured on audited fields. Supplier known-class emissions outside the earlier feature audit increased from 22 to 34 and were not manually verified.",
     "The W\u00fcrth reader supports the metric hex bolt tables only. The Festo series brochure has no discrete article numbers, so it does not produce product IDs.",
-    "Linux CUDA WebTest and CLI execution passed in an isolated task directory. Apple Silicon executables and all 52 Python 3.12 pins were verified offline for macOS 14. An actual M1 machine was not available."
+    "Linux CUDA WebTest and CLI execution passed in an isolated task directory. Apple Silicon executables and all 52 Python 3.12 pins were verified offline for macOS 14. An actual M1 machine was not available.",
+    "The measured gain applies to declared double-flow heat-recovery units in the EPBD workbook. The source does not generally describe intended building use.",
+    "Two primary product groups still miss both translations. In the supplemental set, compact Swentibold KB 500 and incomplete Cairox declarations account for all seven class misses.",
+    "Only three independently labelled models in the supplemental cohort genuinely lacked fan wattage. A much larger sample is needed before releasing a different fallback.",
+    "Standalone WebTest and CLI verification ran on Linux CUDA. The task contains offline arm64 uv, Python and wheels. Physical Apple Silicon validation was unavailable.",
+    "CPU speed varies with the product and host. The isolated ETIM 7 CPU fixture passed with an extended timeout, and the ETIM 10 CPU fixture exceeded the original timeout."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Add distinct audited supplier product groups for repeatedly confused ETIM families and hold them apart from training.",
-    "For workbook heat-recovery products, capture documented intended use before tuning final class selection.",
-    "Perform a physical Apple Silicon test with the sealed local runtime and bundled uv environment."
+    "Confirm the wattage-free classifier on additional independently documented product families with naturally incomplete measurements.",
+    "Collect intended-use descriptions and representative low-capacity commercial units to distinguish ratings that overlap residential equipment."
   ],
   "sessions": [
     {
@@ -424,6 +478,17 @@
       "started_at": "2026-12-02T17:03:56+00:00",
       "experimental_deadline": "2026-12-02T22:03:56+00:00",
       "completed_at": "2026-12-02T22:04:07.193524+00:00"
+    },
+    {
+      "id": "etim-hrv-20261202",
+      "budget_seconds": 3600,
+      "experimental_seconds": 2862.294,
+      "report": "deliverables/CurrentState/etim-hrv-20261202.html",
+      "evaluation": "experiments/evaluations/etim-hrv-20261202.json",
+      "decision": "Install rc.10 as the experimental ETIM candidate for EPBD double-flow heat-recovery units. The locked class policy improves the primary and supplemental confirmations, and the final release adds the separately verified legacy motor feature. The reduced numeric profile remains exploratory.",
+      "started_at": "2026-12-02T22:35:04+00:00",
+      "experimental_deadline": "2026-12-02T23:35:04+00:00",
+      "completed_at": "2026-12-02T23:33:57.595487+00:00"
     }
   ],
   "input_fingerprints": {
@@ -578,6 +643,16 @@
       "pointer": "deliverables/candidates/v0.1.0-rc.8.json",
       "evaluation": "experiments/evaluations/etim-five-20261202.json",
       "manifest_sha256": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f"
+    },
+    "v0.1.0-rc.9": {
+      "pointer": "deliverables/candidates/v0.1.0-rc.9.json",
+      "evaluation": "experiments/evaluations/etim-hrv-20261202.json",
+      "manifest_sha256": "fa99fc51f84c0cb7a3a07376f05ee01211cd25ec7c96f89c0ac39b288df0fb35"
+    },
+    "v0.1.0-rc.10": {
+      "pointer": "deliverables/candidates/v0.1.0-rc.10.json",
+      "evaluation": "experiments/evaluations/etim-hrv-20261202.json",
+      "manifest_sha256": "e48b4716c4e55a78c7bd42631027fcd06a146b81d030b2346a731333418ca027"
     }
   }
 }

@@ -21,10 +21,10 @@ from tools.retrieval_session import read_json
 
 
 def verify_output(address, payload, content_type, product_id, release, catalogs, expected_class=None,
-                  expected_features=None):
+                  expected_features=None, timeout=120):
     started = monotonic()
     request = Request(f"{address}/api/classify", payload, {"Content-Type": content_type})
-    with urlopen(request, timeout=120) as stream:
+    with urlopen(request, timeout=timeout) as stream:
         events = [json.loads(line) for line in stream]
     errors = [event["error"] for event in events if "error" in event]
     outputs = [event["result"] for event in events if "result" in event]
@@ -73,7 +73,7 @@ def link_or_copy(source, target):
     return target
 
 
-def smoke_upload(address, fixture, catalogs):
+def smoke_upload(address, fixture, catalogs, timeout=120):
     path = Path(fixture["path"])
     boundary = "ETIMTeacherFixture"
     release = fixture["release"]
@@ -85,7 +85,7 @@ def smoke_upload(address, fixture, catalogs):
     payload = metadata + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode("ascii")
     verify_output(address, payload, f"multipart/form-data; boundary={boundary}",
                   fixture["product_id"], release, catalogs, fixture.get("class_id"),
-                  fixture.get("features"))
+                  fixture.get("features"), timeout)
 
 
 def smoke(settings):
@@ -129,7 +129,7 @@ def smoke(settings):
             if fixture := settings.get("fixture"):
                 uploads = [fixture, *uploads]
             for fixture in uploads:
-                smoke_upload(address, fixture, catalogs)
+                smoke_upload(address, fixture, catalogs, settings.get("upload_timeout_seconds", 120))
                 rows += 1
             print(f"{pointer['release_id']} · {settings['device']} · {rows} catalog-valid WebTest results", flush=True)
         finally:

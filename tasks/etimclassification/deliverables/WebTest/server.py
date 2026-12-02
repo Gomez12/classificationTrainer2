@@ -66,6 +66,8 @@ class Engine:
                 self.policy["class_verifier"]["batch_size"] = 6 if self.device == "cuda" else 4
             if name := self.policy.get("epbd_verifier"):
                 model.load_inference_adapter(self.bundle / "model/epbd_verifier", name)
+            if self.policy.get("epbd_hrv"):
+                model.load_inference_adapter(self.bundle / "model/hrv_verifier", "hrv_verifier")
             names = self.bundle / "resources/german-class-names.tsv"
             if names.is_file():
                 self.class_catalogs = localized_catalogs(catalogs, read_class_names(names))
@@ -129,7 +131,7 @@ class Engine:
                          feature_evidence=self.policy.get("feature_evidence"),
                          feature_witness=self.policy.get("feature_witness"), native_pdf_roles=self.native_pdf_roles,
                          epbd_fields=self.policy.get("epbd_fields", False),
-                         epbd_verifier=self.policy.get("epbd_verifier"))
+                         epbd_verifier=self.policy.get("epbd_verifier"), epbd_hrv=self.policy.get("epbd_hrv"))
 
 
 class Handler(BaseHTTPRequestHandler):

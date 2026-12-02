@@ -1,0 +1,165 @@
+{
+  "id": "etim-hrv-20261202-11-package-candidate",
+  "release": "v0.1.0-rc.9",
+  "baseline": "deliverables/candidates/v0.1.0-rc.8.json",
+  "baseline_manifest": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f",
+  "verified_panels": [
+    "authored",
+    "reviewed-supplier"
+  ],
+  "class_evaluation": {
+    "path": ".artifacts/etim-five-20261202-17-role-confirmation.json",
+    "run": "etim-five-20261202-17-role-confirmation",
+    "sha256": "9fc3778e489ccb309b44fc367d0616f3a23e808c020d1ec712c8a8dc3c7c3acf"
+  },
+  "feature_evaluation": {
+    "path": ".artifacts/etim-five-20261202-30-feature-confirmation.json",
+    "run": "etim-five-20261202-30-feature-confirmation",
+    "sha256": "8f1a2269b6af76afd4043198cbaea7bde7276da5e3ec4efd8a078efc6247f374"
+  },
+  "class_arm": "title_and_verifier",
+  "feature_arm": "strict_binding_witness",
+  "class_roles": {
+    "path": "datasets/syntheticdata/ordered-class-anchors-v2.tsv",
+    "sha256": "9f49d07987fb41f4b42c24c4748cf9a9557ca22ea30d67f3d7a2bff69ad23ab4"
+  },
+  "verifier": {
+    "path": ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850",
+    "files": {
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-five-20261202-12-groupwise-class-training/step-0850/adapter_model.safetensors": "c453014882f40d6d9f4509012c7408546e786bf59a970f1b998112cd955c0361"
+    }
+  },
+  "feature_witness": {
+    "path": ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330",
+    "files": {
+      ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+      ".artifacts/etim-five-20261202-26-feature-training-microbatch/step-0330/adapter_model.safetensors": "15937f938cffbc07e716ae7a766b15ebb1fff0cb3ac1dac85aac25a8ab346e8a"
+    }
+  },
+  "policy": {
+    "epbd_hrv": {
+      "adapter": "hrv_verifier",
+      "prompt": "application",
+      "margin": 0.0,
+      "profile": {
+        "weights": [
+          3.577342460488287,
+          0.46072412901104187,
+          0.4270551614441086,
+          -0.11264864148243008
+        ],
+        "semantic_weight": 0.15
+      },
+      "bypass_feature": true
+    }
+  },
+  "hypothesis": "The confirmed scoped ventilation policy can be sealed with the same five official catalogs and trained retrieval indexes.",
+  "decision_from_previous": "The locked policy produced 54/58 correct class decisions and 90/98 audited feature matches, versus 2/58 and 2/98 for rc.8. Eight out-of-scope controls were identical. Two product groups still miss both language views.",
+  "method": "Seal the verified model and role policy, enforce byte equality for inherited model payloads, source role rules and catalogs, and bind copies of the existing dense vectors to the new manifest.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_install",
+    "experiments/configs/hrv-11-package-candidate.json"
+  ],
+  "native_pdf_roles": {
+    "path": "datasets/syntheticdata/ordered-native-class-rules-v2.tsv",
+    "sha256": "0bc1ea17184cb132346f6c6a746ea7cc2d6f6045aa0c01d927f4dad54a47fab7"
+  },
+  "breadth_evaluation": {
+    "path": ".artifacts/etim-five-20261202-42-native-confirmation.json",
+    "sha256": "beeb8a09bf3df4958a43964f1125e11ac62774bc065318b2da14921640858984",
+    "run": "etim-five-20261202-42-native-confirmation",
+    "arm": "exact_roles_only",
+    "panels": [
+      "native-pdf-reviewed"
+    ]
+  },
+  "language_evaluation": {
+    "run": "etim-five-20261202-49b-epbd-frozen-confirmation",
+    "path": ".artifacts/etim-five-20261202-49b-epbd-frozen-confirmation.json",
+    "sha256": "49fe725a5f0654b4690d85693ee78de4a7fab203483ea81fc579bf34681dcf73",
+    "arm": "scoped_class_fields",
+    "panels": [
+      "epbd-language-frozen",
+      "epbd-production-native"
+    ]
+  },
+  "epbd_verifier": {
+    "path": ".artifacts/etim-five-20261202-47-bilingual-training/step-0300",
+    "files": {
+      ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+      ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_model.safetensors": "4eb0ed8497eb6d064ca6ccbea94a3405df66dbe36d9955f5e84e341987323a79"
+    }
+  },
+  "retrieval_adapter": {
+    "path": ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170",
+    "files": {
+      ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170/adapter_model.safetensors": "69effe1286fa9d1a57961dbd7dc9be017128ab88d4a3dc2799d84f52bb9bf03a"
+    }
+  },
+  "retrieval_evaluation": {
+    "run": "etim-five-20261202-58-frozen-retrieval-output",
+    "path": ".artifacts/etim-five-20261202-58-frozen-retrieval-output.json",
+    "sha256": "e16095a8265cb548dbfef635f4f627b3cb39428763de0e6fd1c6c8cd212322d5",
+    "arm": "trained_retrieval",
+    "panels": [
+      "held-epbd-language-pairs",
+      "authored",
+      "reviewed-supplier"
+    ]
+  },
+  "gpu_headroom_mib": 6200,
+  "gpu_wait_seconds": 390,
+  "additional_breadth_evaluations": [
+    {
+      "path": ".artifacts/etim-five-20261202-57-versioned-metric-bolts.json",
+      "run": "etim-five-20261202-57-versioned-metric-bolts",
+      "sha256": "5cde3114c49b9f26f8be517a68af99d13118d9bca9b8599357f0386340dfda82",
+      "arm": "exact_source_role",
+      "panels": [
+        "wurth-metric-bolt-versions"
+      ]
+    }
+  ],
+  "hrv_verifier": {
+    "path": ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063",
+    "files": {
+      ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+      ".artifacts/etim-hrv-20261202-07-application-verifier/step-0063/adapter_model.safetensors": "87425f86629d5a878e786edc52b582aa29a8824495c392737204c6ae447a2597"
+    }
+  },
+  "hrv_evaluation": {
+    "path": ".artifacts/etim-hrv-20261202-10-frozen-confirmation.json",
+    "sha256": "e5c8caea348447a588dfbeede8d9b2c3d575027c61fdf0524a87a05b99a19166",
+    "run": "etim-hrv-20261202-10-frozen-confirmation",
+    "arm": "application_63_profile_0.15",
+    "panels": [
+      "new-renson-daikin",
+      "new-zehnder-flex",
+      "previous-held-heat-recovery",
+      "non-heat-recovery-controls"
+    ],
+    "config": {
+      "path": "experiments/configs/hrv-10-frozen-confirmation.json",
+      "sha256": "1d5d145574909053874bc4e397b870bfcd4811b553ba5c72b96266d94801171f"
+    }
+  },
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 360,
+  "started_at": "2026-12-02T23:07:01.839509+00:00",
+  "status": "failed",
+  "elapsed_seconds": 2.268,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-02T23:07:04.124679+00:00"
+}

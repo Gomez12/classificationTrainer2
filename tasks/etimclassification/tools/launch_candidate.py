@@ -90,6 +90,16 @@ def main():
                      "--verifier-width", str(verifier["width"]), "--verifier-weight", str(verifier["weight"])))
     if settings.get("epbd_verifier"):
         args.extend(("--epbd-verifier", str(bundle / "model/epbd_verifier")))
+    if hrv := settings.get("epbd_hrv"):
+        args.extend(("--epbd-hrv-verifier", str(bundle / "model/hrv_verifier"),
+                     "--epbd-hrv-margin", str(hrv["margin"]),
+                     "--epbd-hrv-prompt", hrv.get("prompt", "catalog")))
+        if hrv.get("bypass_feature"):
+            args.append("--epbd-hrv-bypass-feature")
+        if hrv.get("legacy_motor_feature"):
+            args.append("--epbd-hrv-legacy-motor-feature")
+        if profile := hrv.get("profile"):
+            args.extend(("--epbd-hrv-profile", json.dumps(profile)))
     if settings.get("expanded_numeric"):
         args.append("--expanded-numeric")
     if evidence := settings.get("feature_evidence"):

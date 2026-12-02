@@ -1,0 +1,111 @@
+{
+  "id": "etim-hrv-20261202-05b-expanded-development",
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "baseline_manifest": "afa85f3d39bddc629a441585a4649251799c27c74f00735cb9d4bcc255f8eb3f",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 360,
+  "adapters": [
+    {
+      "name": "hrv_354",
+      "path": ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354",
+      "files": {
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354/adapter_config.json": "9491b5224e5d51135db8a1f8238c73018269a692357e14f89ed98ae0d4390b97",
+        ".artifacts/etim-hrv-20261202-02-pair-verifier/step-0354/adapter_model.safetensors": "f1f3c6e049d80df25bc91ac3d07708ed10463c5ac5e723370f08cb637ebaa20e"
+      }
+    },
+    {
+      "name": "expanded_80",
+      "path": ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0080",
+      "files": {
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0080/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0080/adapter_model.safetensors": "26e3a7a3d53a12491497e917067da8ffe0a68b86729f0036cc7fdfdf26d38e16"
+      }
+    },
+    {
+      "name": "expanded_390",
+      "path": ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0390",
+      "files": {
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0390/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0390/adapter_model.safetensors": "ce8059da24c140510d23260c529bdbad2ae3563de1923189b7882a1791d510e3"
+      }
+    },
+    {
+      "name": "expanded_524",
+      "path": ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0524",
+      "files": {
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0524/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+        ".artifacts/etim-hrv-20261202-05-expanded-verifier/step-0524/adapter_model.safetensors": "f2ce894dbc3c62bcab5e79e8d8171f4c550698b037b329965969676a51c9b063"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "path": "etim-hrv-20261202-04-expanded-curriculum-development.jsonl",
+      "sha256": "94d39cf042c9d05d69def305d392ef64e7641445ed72e1bf660cc7c045518e97",
+      "rows": 28,
+      "groups": 14,
+      "by_class": {
+        "EC011285": 16,
+        "EC011286": 12
+      },
+      "families": [
+        "aldes-dfe",
+        "duco-energy-comfort",
+        "swegon-global-lp",
+        "trox-schoolair"
+      ],
+      "name": "expanded-development"
+    }
+  ],
+  "policies": {
+    "scope-catalog": {
+      "adapter": "verifier",
+      "margin": 0.0
+    },
+    "scope-application": {
+      "adapter": "verifier",
+      "margin": 0.0,
+      "prompt": "application"
+    },
+    "hrv_354": {
+      "adapter": "hrv_354",
+      "margin": 0.0
+    },
+    "expanded_80": {
+      "adapter": "expanded_80",
+      "margin": 0.0
+    },
+    "expanded_390": {
+      "adapter": "expanded_390",
+      "margin": 0.0
+    },
+    "expanded_524": {
+      "adapter": "expanded_524",
+      "margin": 0.0
+    }
+  },
+  "hypothesis": "The broader panel identifies per-class failures and tests explicit role descriptions independently of training.",
+  "decision_from_previous": "All five checkpoints scored 16/28 on expanded development, although training loss fell. Compare first, early and late continuation alongside two scope-only controls.",
+  "method": "Run the full rc.8 reference and compare matched verifiers on four held development series and five ETIM releases.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.hrv_followup_evaluate",
+    "experiments/configs/hrv-05b-expanded-development.json"
+  ],
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 620,
+  "started_at": "2026-12-02T22:51:48.284376+00:00",
+  "status": "completed",
+  "elapsed_seconds": 179.036,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T22:54:47.335635+00:00"
+}

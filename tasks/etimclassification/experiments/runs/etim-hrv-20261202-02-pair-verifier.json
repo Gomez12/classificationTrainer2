@@ -1,0 +1,88 @@
+{
+  "id": "etim-hrv-20261202-02-pair-verifier",
+  "models": [
+    {
+      "id": "LFM3-1.7B",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "adapter": ".artifacts/releases/v0.1.0-rc.8/model/verifier",
+  "adapter_sha256": "c453014882f40d6d9f4509012c7408546e786bf59a970f1b998112cd955c0361",
+  "training": {
+    "path": "etim-hrv-20261202-01b-curriculum-training-proposals.jsonl",
+    "sha256": "c25a81099fbd495b8d2ebeb33a309dcd4f8b326c504ce710ce5a4beade02ec2e",
+    "rows": 472,
+    "groups": 236,
+    "by_class": {
+      "EC011286": 224,
+      "EC011285": 248
+    },
+    "families": []
+  },
+  "development": {
+    "path": "etim-hrv-20261202-01b-curriculum-development-proposals.jsonl",
+    "sha256": "a3afadd7a20cd2b8f070aa6918618eeda9614f4116565ee3f4f9e7eb9fd91961",
+    "rows": 36,
+    "groups": 18,
+    "by_class": {
+      "EC011285": 32,
+      "EC011286": 4
+    },
+    "families": []
+  },
+  "seed": 268603,
+  "steps": 354,
+  "checkpoints": [
+    85,
+    175,
+    236
+  ],
+  "microbatch": 1,
+  "eval_batch_size": 4,
+  "binary_weight": 0.3,
+  "learning_rate": 1.4e-05,
+  "hypothesis": "Focused continuation on documented native products and paired contextual examples improves ranking between the two heat-recovery classes.",
+  "decision_from_previous": "The locked corpus contains 22 verified native training products across five series plus 96 contextual synthetic examples. Both language views are kept together. The development and fresh confirmation cohorts each contain nine separate products.",
+  "method": "Start from the sealed rc.8 class verifier and train the paired ordering and independent fit objective, with microbatch one and fixed development checks.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_margin",
+    "experiments/configs/hrv-02-pair-verifier.json"
+  ],
+  "gpu_headroom_mib": 6600,
+  "gpu_wait_seconds": 380,
+  "sampling_priorities": {
+    "EPBD native": 5.0
+  },
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 1070,
+  "started_at": "2026-12-02T22:37:42.589778+00:00",
+  "status": "completed",
+  "elapsed_seconds": 274.019,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T22:42:16.627661+00:00"
+}

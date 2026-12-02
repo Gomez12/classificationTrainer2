@@ -1,0 +1,43 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.10.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_wait_seconds": 420,
+  "id": "etim-hrv-20261202-19-legacy-motor-cli",
+  "entrypoint": "cli",
+  "gpu_headroom_mib": 6800,
+  "fixture": {
+    "path": ".artifacts/etim-hrv-daikin-webtest.xlsx",
+    "release": "7.0",
+    "product_id": "Modular L Size 3",
+    "class_id": "EC011286",
+    "features": {
+      "EF022201": true,
+      "EF022074": true
+    }
+  },
+  "hypothesis": "The installed CLI routes both the fitted profile and the legacy motor binding through its ordinary launcher.",
+  "method": "Pass the preserved Daikin workbook row through the isolated candidate CLI. Validate the original identifier, ETIM 7 class, bypass and direct-current flag.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/hrv-19-legacy-motor-cli.json"
+  ],
+  "decision_from_previous": "The ordinary isolated WebTest passed all eleven fixtures, including Daikin true and Mitsubishi false for the legacy motor flag. Confirm that the isolated CLI also forwards the flag.",
+  "session_id": "etim-hrv-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 370,
+  "started_at": "2026-12-02T23:20:57.893903+00:00",
+  "status": "completed",
+  "elapsed_seconds": 94.3,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T23:35:04+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T23:22:32.210033+00:00"
+}
