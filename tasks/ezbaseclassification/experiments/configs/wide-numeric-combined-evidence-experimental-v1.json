@@ -1,0 +1,49 @@
+{
+  "id": "wide-numeric-combined-evidence-experimental-v1",
+  "status": "experimental",
+  "candidate_count": 200,
+  "model_orders": 2,
+  "precedence": [
+    "explicit official context",
+    "typed motor",
+    "paired-order agreement",
+    "reference"
+  ],
+  "conflicting_proof": "reference",
+  "components": [
+    {
+      "path": "tasks/ezbaseclassification/experiments/configs/wide-numeric-order-agreement-experimental-v1.json",
+      "sha256": "0f0cf426432e8e7344bf6576a8dc1ab3be055c4200feced777236a778d99612a"
+    },
+    {
+      "path": "tasks/ezbaseclassification/experiments/configs/wide-numeric-explicit-duplicate-context-experimental-v1.json",
+      "sha256": "26371e38152122bcada349672efbd630ece9bc0942abe3efbe92825f737383a7"
+    },
+    {
+      "path": "tasks/ezbaseclassification/experiments/configs/wide-numeric-typed-power-context-experimental-v1.json",
+      "sha256": "57d4ca8cb7a8f623f989d5153e3a8379b886828ec622de768eddf4e692002d1c"
+    }
+  ],
+  "implementation": {
+    "path": "tasks/ezbaseclassification/tools/teacher_five_policy_replay.py",
+    "sha256": "4e777ad1354bf3186e10ce50057f7069d7d002d9e937b622b7835984863ce45b"
+  },
+  "replay_config": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-five-hour-20261202-67-policy-compatibility-replay.json",
+    "sha256": "aa5364cc0c3f226bd0b2310c1b1265eeb1792d146fd930c574465914b09cfb8d"
+  },
+  "compatibility_replay": {
+    "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/67-policy-compatibility-replay/results.json",
+    "sha256": "d256b417a131075cdd137bd01148e649cf15c4e611c10edf953dfed86f615523"
+  },
+  "replayed_cases": 621,
+  "activations": {
+    "reference": 477,
+    "order agreement": 1,
+    "explicit context": 72,
+    "unspecified duplicate context": 36,
+    "typed motor": 35
+  },
+  "valid_catalog_choices": true,
+  "scope": "An output-contract compatibility replay on the earlier confirmation and diagnostic panels."
+}
