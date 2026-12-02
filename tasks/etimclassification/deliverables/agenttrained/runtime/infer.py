@@ -14,8 +14,8 @@ from defusedxml.common import DefusedXmlException
 
 import torch
 
-from .decisions import (ClassSearch, MultiViewClassSearch, class_prompt, compact, feature_options,
-                        feature_prompt, label)
+from .decisions import (CLASS_LIMIT, MAX_CLASS_LIMIT, ClassSearch, MultiViewClassSearch, class_prompt, compact,
+                        feature_options, feature_prompt, label)
 from .dense import HybridSearch
 from .model import ChoiceModel, verify_model_files
 from .sources import (archive_members, datanorm_records, delimited_records, load_catalogs,
@@ -142,7 +142,8 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
     features = []
     context = model.feature_adapter() if use_feature_adapter and choices else nullcontext()
     with context:
-        picked = choice(model, [(prompt, len(values)) for _, _, values, prompt in choices])
+        picked = choice(model, [(prompt, len(values)) for _, _, values, prompt in choices],
+                        batch_size=getattr(model, "feature_batch_size", 12))
         for (code, spec, values, _), (position, margin) in zip(choices, picked, strict=True):
             if position >= len(values) or margin < feature_margin:
                 unresolved.append({"feature_id": code, "reason": "uncertain_value"})
@@ -171,12 +172,18 @@ def main():
     parser.add_argument("--feature-adapter", type=Path)
     parser.add_argument("--retrieval-examples", type=Path)
     parser.add_argument("--search", choices=("original", "multiview", "normalized", "dense_fusion"), default="original")
+    parser.add_argument("--class-limit", type=int, default=CLASS_LIMIT,
+                        help=f"Dense fusion candidate count, up to {MAX_CLASS_LIMIT}")
     parser.add_argument("--class-margin", type=float, default=0)
     parser.add_argument("--class-unknown-bias", type=float, default=0)
     parser.add_argument("--class-rank-prior", type=float, default=0)
     parser.add_argument("--feature-margin", type=float, default=0)
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if not 1 <= args.class_limit <= MAX_CLASS_LIMIT:
+        parser.error(f"--class-limit must be between 1 and {MAX_CLASS_LIMIT}")
+    if args.class_limit != CLASS_LIMIT and args.search != "dense_fusion":
+        parser.error("--class-limit requires --search dense_fusion")
     versions = load_catalogs(args.catalog)
     if args.etim_version in versions:
         rows = []
@@ -191,7 +198,7 @@ def main():
         if args.search == "dense_fusion":
             if not args.dense_adapter:
                 parser.error("Dense fusion requires --dense-adapter")
-            search = HybridSearch(active, ChoiceModel(args.model, args.dense_adapter))
+            search = HybridSearch(active, ChoiceModel(args.model, args.dense_adapter), class_limit=args.class_limit)
         elif args.search == "original":
             search = ClassSearch(active, rows)
         else:

@@ -13,9 +13,11 @@ def main():
     parser.add_argument("config", type=Path)
     parser.add_argument("--run-seconds", type=int, required=True)
     parser.add_argument("--deadline", type=datetime.fromisoformat)
+    parser.add_argument("--session", default="etim-hour-20261202")
+    parser.add_argument("--budget-seconds", type=int, default=3600)
     args = parser.parse_args()
-    result = run(task_path("etimclassification"), read_json(args.config), "etim-hour-20261202",
-                 budget_seconds=3600, run_limit_seconds=args.run_seconds, wall_deadline=args.deadline)
+    result = run(task_path("etimclassification"), read_json(args.config), args.session,
+                 budget_seconds=args.budget_seconds, run_limit_seconds=args.run_seconds, wall_deadline=args.deadline)
     print(result["status"], result["elapsed_seconds"])
 
 

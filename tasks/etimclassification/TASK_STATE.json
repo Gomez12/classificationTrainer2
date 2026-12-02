@@ -32,7 +32,21 @@
     "experiments/runs/etim-hour-20261202-21-calibrate-specialist.json",
     "experiments/runs/etim-hour-20261202-22-frozen-runtime-confirmation.json",
     "experiments/runs/etim-hour-20261202-23-ingestion-audit.json",
-    "experiments/runs/etim-hour-20261202-23b-ingestion-audit.json"
+    "experiments/runs/etim-hour-20261202-23b-ingestion-audit.json",
+    "experiments/runs/etim-half-20261202-01-panels.json",
+    "experiments/runs/etim-half-20261202-02-retrieval-views.json",
+    "experiments/runs/etim-half-20261202-03-german-aliases.json",
+    "experiments/runs/etim-half-20261202-04-alias-shortlist.json",
+    "experiments/runs/etim-half-20261202-05-german-curriculum.json",
+    "experiments/runs/etim-half-20261202-05b-german-curriculum.json",
+    "experiments/runs/etim-half-20261202-06-german-judge-lora.json",
+    "experiments/runs/etim-half-20261202-07-german-retrieval-lora.json",
+    "experiments/runs/etim-half-20261202-07b-german-retrieval-lora.json",
+    "experiments/runs/etim-half-20261202-08-wide-curriculum.json",
+    "experiments/runs/etim-half-20261202-09-wide-judge-lora.json",
+    "experiments/runs/etim-half-20261202-09b-wide-judge-lora.json",
+    "experiments/runs/etim-half-20261202-10-wide-calibration.json",
+    "experiments/runs/etim-half-20261202-11-wide-confirmation.json"
   ],
   "datasets": {
     "synthetic_and_protected_panels": {
@@ -135,26 +149,42 @@
     },
     "judge_training": {
       "sha256": "00eeea6eec677e60402d7b1c0f3bc5ae1665ca4008aa4e23c9abf466374712f7"
+    },
+    "etim-half-20261202": {
+      "manifest": "datasets/checkdata/goldensynthetic/half-confirmation-v1.manifest.json"
     }
   },
   "checkpoints": [
-    ".artifacts/etimclassification/etim-hour-20261202-11-lora-continuation/step-0420",
-    ".artifacts/etimclassification/etim-hour-20261202-12-train-retriever/step-0220",
-    ".artifacts/etimclassification/etim-hour-20261202-20b-feature-lora/step-0580"
+    ".artifacts/etim-hour-20261202-11-lora-continuation/step-0420",
+    ".artifacts/etim-hour-20261202-12-train-retriever/step-0220",
+    ".artifacts/etim-hour-20261202-20b-feature-lora/step-0580",
+    ".artifacts/etim-half-20261202-06-german-judge-lora/step-0140",
+    ".artifacts/etim-half-20261202-06-german-judge-lora/step-0320",
+    ".artifacts/etim-half-20261202-06-german-judge-lora/step-0550",
+    ".artifacts/etim-half-20261202-06-german-judge-lora/step-0880",
+    ".artifacts/etim-half-20261202-09b-wide-judge-lora/step-0120",
+    ".artifacts/etim-half-20261202-09b-wide-judge-lora/step-0260",
+    ".artifacts/etim-half-20261202-09b-wide-judge-lora/step-0420",
+    ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0140",
+    ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0300",
+    ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0480"
   ],
   "evaluations": [
-    "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json"
+    "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json",
+    "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json"
   ],
   "known_problems": [
     "Held-out supplier classes and features span ETIM 7.0 through 10.0.",
     "Supplier annotations remain provisional outside the independently reviewed subset.",
     "Generic, scanned, and multi-layout PDF catalogs need additional item-boundary adapters.",
-    "Closed menus can omit a correct class and explicit measurement units can be absent from source evidence."
+    "Closed menus can omit a correct class and explicit measurement units can be absent from source evidence.",
+    "Local official ETIM catalogs contain no German class captions; generated synonyms are provisional.",
+    "Real ETIM 11.0 evidence is still absent from the newly frozen supplier panels."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Review the remaining real-product class errors and expand verified ETIM 11.0 examples.",
-    "Broaden evidence-bound feature measurements on unrelated product groups and source formats."
+    "Train a class reranker on realistic long descriptions with hard product-type, part and accessory distinctions. Score choices beyond menu position 64 on a separately frozen panel.",
+    "Expand evidence-backed feature review across suppliers, formats and ETIM releases, with independently verified ETIM 11.0 cases."
   ],
   "sessions": [
     {
@@ -163,6 +193,16 @@
       "experimental_seconds": 2640.6,
       "report": "deliverables/CurrentState/etim-hour-20261202.html",
       "completed_at": "2026-12-02T13:09:57.586709+00:00"
+    },
+    {
+      "id": "etim-half-20261202",
+      "budget_seconds": 1800,
+      "experimental_seconds": 1253.0,
+      "report": "deliverables/CurrentState/etim-half-20261202.html",
+      "evaluation": "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json",
+      "decision": "The 256-class setting is available for experiments. The Mac WebTest uses the 64-class v0.1.0-rc.2 candidate because it scored higher on frozen supplier and synthetic products.",
+      "confirmation_complete": true,
+      "completed_at": "2026-12-02T14:48:05.834167+00:00"
     }
   ],
   "input_fingerprints": {
@@ -273,6 +313,7 @@
     "raw/9.0/ETIM-9.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2022-12-05.zip": "7c32fb359e6b3717d60e7c5cd307a333d100803e5bc942334451a3c45b1b675a"
   },
   "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/half-confirmation-v1.manifest.json": "1459d189173ca9b3178675c2561653c42fa1740bb9dd01c6e21d2509dbe8d14a",
     "checkdata/goldensynthetic/session-panels-v1.manifest.json": "e5809af3747d97b8f99d4144ed0cbc28589d095d5457cfc8b2e0c0baf0fac1d2"
   },
   "task_history": []

@@ -3,7 +3,9 @@
 from io import BytesIO
 import unittest
 
-from runtime.decisions import CHOICES, CLASS_LIMIT, FEATURE_LIMIT, ClassSearch, class_prompt, feature_options, feature_prompt
+from runtime.decisions import (CHOICES, CLASS_LIMIT, FEATURE_LIMIT, MAX_CLASS_LIMIT, ClassSearch,
+                               class_prompt, feature_options, feature_prompt)
+from runtime.dense import widen_rankings
 from runtime.sources import explicit_source_locale, product_rows, webshop_rows
 
 
@@ -16,6 +18,15 @@ class ChoiceContractTest(unittest.TestCase):
         menu = search.lookup("10.0", "Bracket")
         self.assertEqual(len(set(menu)), CLASS_LIMIT)
         self.assertIn("064: Bracket", class_prompt(catalog, "10.0", "Bracket", menu, "en"))
+
+    def test_wide_menu_retains_all_original_candidates(self):
+        codes = [f"EC{i:06d}" for i in range(MAX_CLASS_LIMIT)]
+        classes = {code: {"labels": {"EN": f"Bracket variant {i}"}} for i, code in enumerate(codes)}
+        baseline = codes[:CLASS_LIMIT]
+        menu = widen_rankings(baseline, list(reversed(codes)), codes, MAX_CLASS_LIMIT)
+        self.assertEqual(menu[:CLASS_LIMIT], baseline)
+        self.assertEqual(len(set(menu)), MAX_CLASS_LIMIT)
+        self.assertIn("256: Bracket variant", class_prompt({"Class": classes}, "10.0", "Bracket", menu, "en"))
 
     def test_feature_limit(self):
         values = {f"EV{i:06d}": {"labels": {"EN": f"Compound grade {i}"}} for i in range(150)}

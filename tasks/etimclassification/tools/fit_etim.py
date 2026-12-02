@@ -12,12 +12,12 @@ from contextlib import nullcontext
 import torch
 from torch.nn.functional import cross_entropy
 
-from runtime.decisions import CHOICES, UNKNOWN
+from runtime.decisions import CLASS_CHOICES, UNKNOWN
 from runtime.model import ChoiceModel, verify_model_files
 from tools.prepare_cases import ARTIFACTS, read_rows
 
 
-ALPHABET = (*CHOICES, UNKNOWN)
+ALPHABET = (*CLASS_CHOICES, UNKNOWN)
 
 
 def batches(rows, size, *, rng=None):
@@ -101,6 +101,11 @@ def evaluate(model, rows, size, use_base=False):
             "predictions": [predictions[row["ordinal"]] for row in rows]}
 
 
+def configured_path(value):
+    path = Path(value)
+    return path if path.exists() else Path("../..") / path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
@@ -112,9 +117,9 @@ def main():
     torch.manual_seed(seed)
     rng = Random(seed)
     reference = config["models"][0]
-    model_path = Path("../..") / reference["download_path"]
+    model_path = configured_path(reference["download_path"])
     verify_model_files(model_path, reference["files"])
-    adapter = Path("../..") / config["adapter"] if config.get("adapter") else None
+    adapter = configured_path(config["adapter"]) if config.get("adapter") else None
     model = ChoiceModel(model_path, adapter, training=config["steps"] > 0)
     def encoded(split):
         rows = read_rows(split + ".jsonl")
@@ -136,10 +141,10 @@ def main():
     result = {"config": config["id"], "panel": config["panel"], "panel_cases": len(panel),
               "panel_sha256": panel_sha256, "model_revision": reference["revision"],
               "model_files": reference["files"], "evaluations": {}}
-    result["retrieval_baseline"] = summarize(panel, {row["ordinal"]: CHOICES[0] for row in panel})
+    result["retrieval_baseline"] = summarize(panel, {row["ordinal"]: CLASS_CHOICES[0] for row in panel})
     out = checkpoint / "metrics.json"
     if config.get("reuse_base"):
-        prior = json.loads((Path("../..") / config["reuse_base"]).read_text())
+        prior = json.loads(configured_path(config["reuse_base"]).read_text())
         if any(prior[key] != result[key] for key in ("panel", "panel_sha256", "panel_cases",
                                                      "model_revision", "model_files")):
             raise ValueError("Incompatible baseline panel")

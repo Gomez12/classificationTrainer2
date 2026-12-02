@@ -11,8 +11,10 @@ from sklearn.preprocessing import normalize as sparse_normalize
 
 
 CLASS_LIMIT = 64
+MAX_CLASS_LIMIT = 256
 FEATURE_LIMIT = 128
-CHOICES = tuple(f"{index:03d}" for index in range(1, FEATURE_LIMIT + 1))
+CLASS_CHOICES = tuple(f"{index:03d}" for index in range(1, MAX_CLASS_LIMIT + 1))
+CHOICES = CLASS_CHOICES[:FEATURE_LIMIT]
 UNKNOWN = "X"
 RELEASE = re.compile(r"ETIM\s*[- ]?\s*(\d+)(?:\.0)?", re.IGNORECASE)
 NUMBER = r"(?<![\w.,])[-+]?\d+(?:[.,]\d+)?(?!\w|[.,]\d)"
@@ -87,7 +89,7 @@ def safe_evidence(text):
 
 def class_prompt(catalog, release, evidence, options, locale):
     captions = []
-    for choice, code in zip(CHOICES, options):
+    for choice, code in zip(CLASS_CHOICES, options):
         entry = catalog["Class"][code]
         captions.append(f"{choice}: {label(entry, locale)}")
     return (f"Select the ETIM {release} class for the product itself. "
