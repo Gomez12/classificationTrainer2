@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GS1 WebTest</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><h1>GS1 WebTest</h1><p id="environment">Checking local candidate…</p></div>
+  </header>
+  <div class="workspace">
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading">Product input</h2>
+      <label for="market">Requirements preview</label>
+      <select id="market">
+        <option value="">Classification only</option>
+        <option value="528">Benelux DIY · Netherlands</option>
+        <option value="056">Benelux DIY · Belgium</option>
+        <option value="442">Benelux DIY · Luxembourg</option>
+      </select>
+      <label class="check"><input id="draft" type="checkbox"> Suggest draft attributes and quantities</label>
+      <form id="product">
+        <label for="product-id">Product ID</label>
+        <input id="product-id" required maxlength="128" placeholder="00017">
+        <label for="locale">Product language</label>
+        <select id="locale">
+          <option value="">Unspecified</option><option value="nl">Nederlands</option>
+          <option value="fr">Français</option><option value="en">English</option>
+        </select>
+        <label for="description">Description and specifications</label>
+        <textarea id="description" rows="5" required maxlength="8000"
+          placeholder="Cordless hammer drill with a selectable percussion mode for masonry."></textarea>
+        <button disabled>Classify product</button>
+      </form>
+      <form id="upload">
+        <label for="file">Supplier export</label>
+        <input id="file" type="file" accept=".xml,.txt,.tsv,.csv,.xlsx,.zip" required>
+        <p class="hint">Up to 10 MB and 100 results. <a href="/example.xml" download>Download example XML</a></p>
+        <button disabled>Classify file</button>
+      </form>
+    </section>
+    <section aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading">Results</h2>
+        <button id="download" class="secondary" disabled>Download JSON</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Submit a product or upload a supplier export.</p>
+      <div id="results"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

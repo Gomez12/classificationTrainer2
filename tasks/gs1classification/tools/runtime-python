@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task_dir="$(cd "$(dirname -- "$0")/.." && pwd)"
+export UV_CACHE_DIR="$task_dir/assets/cache/uv"
+export UV_PYTHON_INSTALL_DIR="$task_dir/assets/python/uv-managed"
+export UV_PYTHON_BIN_DIR="$task_dir/assets/python/bin"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONHOME GS1_USE_VENV_PACKAGES
+
+if [[ "$(uname -s)" == Darwin ]]; then
+    if [[ "$(uname -m)" != arm64 ]]; then
+        echo "Start GS1 WebTest from a native Apple Silicon terminal." >&2
+        exit 1
+    fi
+    bundle="$task_dir/assets/runtime/macos-arm64"
+    uv_bin="$bundle/uv"
+    python_bin="$bundle/python/bin/python3.12"
+    wheels="$bundle/wheels"
+    requirements="$task_dir/tools/macos-arm64.requirements.txt"
+    venv="$task_dir/.venv/runtime-macos-arm64"
+    stamp="$venv/gs1-requirements.txt"
+    if [[ ! -x "$uv_bin" || ! -x "$python_bin" || ! -d "$wheels" ]]; then
+        echo "Copy the full GS1 task folder with the Apple Silicon runtime in assets/runtime/macos-arm64." >&2
+        exit 1
+    fi
+    if [[ ! -x "$venv/bin/python" ]] || ! "$venv/bin/python" -c \
+        'import sys; from pathlib import Path; sys.exit(Path(sys.base_prefix).resolve() != Path(sys.argv[1]).resolve())' \
+        "$bundle/python"; then
+        "$uv_bin" --no-config --offline venv --allow-existing --no-project --no-python-downloads \
+            --python "$python_bin" "$venv" >&2
+        needs_sync=1
+    else
+        needs_sync=0
+    fi
+    if [[ "$needs_sync" == 1 ]] || ! cmp -s "$requirements" "$stamp"; then
+        "$uv_bin" --no-config --offline pip sync --python "$venv/bin/python" --no-index \
+            --find-links "$wheels" "$requirements" >&2
+        cp "$requirements" "$stamp"
+    fi
+    export GS1_USE_VENV_PACKAGES=1 PYTORCH_ENABLE_MPS_FALLBACK=1
+else
+    venv="$task_dir/.venv/runtime"
+    if ! command -v uv >/dev/null 2>&1; then
+        echo "Install uv or make it available on PATH to start the GS1 runtime." >&2
+        exit 1
+    fi
+    if [[ ! -x "$venv/bin/python" ]]; then
+        uv --no-config venv --no-project --python 3.12 "$venv" >&2
+    fi
+    if ! "$venv/bin/python" -c 'import sys; from importlib.metadata import version; sys.exit(version("torch") != "2.8.0+cu129")' 2>/dev/null; then
+        uv --no-config pip install --python "$venv/bin/python" \
+            --index https://download.pytorch.org/whl/cu129 'torch==2.8.0+cu129' >&2
+    fi
+    if ! "$venv/bin/python" -c 'import sys; from importlib.metadata import version; sys.exit(version("psutil") != "7.2.2")' 2>/dev/null; then
+        uv --no-config pip install --python "$venv/bin/python" 'psutil==7.2.2' >&2
+    fi
+fi
+
+export VIRTUAL_ENV="$venv"
+export PATH="$venv/bin:$PATH"
+exec "$venv/bin/python" "$@"

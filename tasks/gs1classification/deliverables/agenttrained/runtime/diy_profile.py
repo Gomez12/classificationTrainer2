@@ -1,6 +1,7 @@
 """Resolve Benelux DIY trade item requirements from the pinned GS1 workbook."""
 
 from collections import defaultdict
+from decimal import Decimal
 from hashlib import file_digest
 from io import BytesIO
 import json
@@ -52,7 +53,8 @@ def compile_diy(bundle):
             if yes(r[1]) and (code := text(r[0])).isdigit():
                 bricks[code] = {"title_en": text(r[2]), "title_nl": text(r[3]), "title_fr": text(r[17]),
                                 "path": [text(r[i]) for i in (8, 11, 14)],
-                                "includes_en": text(r[4]), "excludes_en": text(r[6])}
+                                "includes_en": text(r[4]), "excludes_en": text(r[6]),
+                                "includes_nl": text(r[5]), "includes_fr": text(r[21])}
 
         fixed = [text(r[1]) for r in workbook["Fixed attribs for all Bricks"].iter_rows(
                  min_row=5, values_only=True) if yes(r[2]) and text(r[1]) in fields]
@@ -87,10 +89,10 @@ def load_diy():
         raise ValueError("The sector profile workbook does not match its reference checksum")
     if CACHE.is_file():
         cached = json.loads(CACHE.read_text())
-        if cached.get("source_sha256") == digest and cached.get("parser_version") == 1:
+        if cached.get("source_sha256") == digest and cached.get("parser_version") == 2:
             return cached
     data = compile_diy(BUNDLE)
-    data.update(source_sha256=digest, parser_version=1)
+    data.update(source_sha256=digest, parser_version=2)
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     # Atomic replacement allows a simultaneous reader to observe a complete inventory.
     from tempfile import NamedTemporaryFile
@@ -148,10 +150,9 @@ def check_draft(data, observed, brick, catalog_entry):
             field["profile_field_id"] = condition["field_id"]
             if code == "67":
                 field["value"] = field["value"].zfill(14)
-            if isinstance(field["value"], str) and (maximum := condition["max_length"]):
-                if len(field["value"]) > maximum:
-                    issues.append({"kind": "invalid_value", "field_id": condition["field_id"],
-                                   "bms_id": code, "reason": "profile_maximum_length_exceeded"})
+            for reason in invalid_profile_value(field, condition, report["picklists"]):
+                issues.append({"kind": "invalid_value", "field_id": condition["field_id"],
+                               "bms_id": code, "reason": reason})
     if missing:
         issues.append({"kind": "missing_evidence", "reason": "declared_profile_required_fields",
                        "fields": missing})
@@ -159,6 +160,34 @@ def check_draft(data, observed, brick, catalog_entry):
         issues.append({"kind": "unresolved_applicability", "reason": "local_dependencies_pending",
                        "rules": [rule["rule_id"] for rule in report["conditional_rules"]]})
     return issues
+
+
+def invalid_profile_value(field, condition, picklists):
+    """Check the explicit limits and codes supplied by the selected profile."""
+    value = field["value"]
+    value_format = condition["format"].casefold()
+    if isinstance(value, str):
+        minimum, maximum = condition["min_length"], condition["max_length"]
+        if minimum is not None and len(value) < minimum:
+            yield "profile_minimum_length_not_met"
+        if maximum is not None and len(value) > maximum:
+            yield "profile_maximum_length_exceeded"
+    if value_format == "numberpicklist" and type(value) in (float, int):
+        precision = condition["precision"]
+        amount = Decimal(str(value))
+        if not amount.is_finite():
+            yield "profile_non_finite_number"
+        elif precision is not None and amount.normalize().as_tuple().exponent < -precision:
+            yield "profile_decimal_precision_exceeded"
+    if not (entries := picklists.get(condition["picklist"])):
+        return
+    allowed = {entry[0] for entry in entries if entry and entry[0]}
+    if not allowed:
+        return
+    if value_format == "numberpicklist" and field.get("unit_code") not in allowed:
+        yield "profile_unit_not_in_picklist"
+    elif value_format == "picklist" and str(value) not in allowed:
+        yield "profile_value_not_in_picklist"
 
 
 def flag_required(condition):

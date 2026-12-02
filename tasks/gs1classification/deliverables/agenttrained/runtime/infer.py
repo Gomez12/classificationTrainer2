@@ -19,7 +19,7 @@ from diy_profile import PROFILE, check_draft, load_diy
 from semantic import ABSTAIN, setup
 from semantic_attributes import options, selection
 from semantic_reranker import add_localized_titles, scores_in_chunks
-from semantic_retrieval import normalize, query_vectors
+from semantic_retrieval import description_head, normalize, query_vectors
 from supplier_sources import source_rows
 from trade_fields import (FIELDS, GDM_VERSION, GDSN_RULES_VERSION, MEASUREMENT_NAMES,
                           basic_fields, check_mass_pair, measurement_options)
@@ -44,78 +44,139 @@ class ProductText(HTMLParser):
 
 
 class Engine:
-    def __init__(self, config, with_enrichment, requirements_profile):
+    def __init__(self, config, with_enrichment, requirements_profile, device="auto"):
         self.config = config
         self.catalog = load_catalog()
         if config.get("localized_titles"):
             add_localized_titles(self.catalog)
         self.profile = load_diy() if requirements_profile == PROFILE else None
-        self.torch, self.tok, base = setup(config["revision"])
+        self.torch, self.tok, base = setup(config["revision"], device)
         from peft import PeftModel
 
-        artifacts = self.torch.load(TASK / config["catalog_index"], weights_only=True)
+        artifacts = self.torch.load(TASK / config["catalog_index"], map_location="cpu", weights_only=True)
         self.codes = artifacts["codes"]
         if sorted(self.catalog) != self.codes:
             raise ValueError("The installed catalog index does not match the pinned GPC codes")
-        raw = artifacts["vectors"].cuda()
-        self.center = raw.mean(dim=0)
-        self.index = normalize(self.torch, raw - self.center)
+        model_device = next(base.parameters()).device
+        if "normalized_vectors" in artifacts:
+            self.index = artifacts["normalized_vectors"].to(model_device)
+            self.center = artifacts["center"].to(model_device)
+            if self.index.shape != (len(self.codes), self.center.numel()):
+                raise ValueError("The installed prototype index dimensions do not match the pinned catalog")
+        else:
+            raw = artifacts["vectors"].to(model_device)
+            self.center = raw.mean(dim=0)
+            self.index = normalize(self.torch, raw - self.center)
+        self.evidence_gate = None
+        if artifact := config.get("evidence_gate"):
+            gate = self.torch.load(TASK / artifact, map_location=model_device, weights_only=True)
+            weight, bias = gate["weight"], gate["bias"]
+            cutoff = float(config["evidence_gate_cutoff"])
+            if weight.shape != self.center.shape or bias.shape != (1,) or not 0 < cutoff < 1:
+                raise ValueError("The installed evidence gate is incompatible with the query encoder")
+            self.evidence_gate = weight, bias, cutoff
         self.verifier = PeftModel.from_pretrained(
-            base, TASK / config["query_adapter"], adapter_name="query",
+            base, TASK / config["query_adapter"], adapter_name="query", torch_device="cpu",
             key_mapping={r"^layers\.": "model.layers."},
         ).eval()
+        if config.get("secondary_query_adapter"):
+            self.verifier.load_adapter(
+                TASK / config["secondary_query_adapter"], adapter_name="query_secondary",
+                torch_device="cpu", key_mapping={r"^layers\.": "model.layers."},
+            )
         self.query = self.verifier.get_base_model().model
         self.with_enrichment = with_enrichment
         if with_enrichment:
-            self.verifier.load_adapter(TASK / config["attribute_adapter"], adapter_name="attribute")
-            self.verifier.load_adapter(TASK / config["quantity_adapter"], adapter_name="quantity")
+            self.verifier.load_adapter(TASK / config["attribute_adapter"], adapter_name="attribute", torch_device="cpu")
+            self.verifier.load_adapter(TASK / config["quantity_adapter"], adapter_name="quantity", torch_device="cpu")
         if config.get("reranker_adapter"):
-            self.verifier.load_adapter(TASK / config["reranker_adapter"], adapter_name="brick")
+            self.verifier.load_adapter(TASK / config["reranker_adapter"], adapter_name="brick", torch_device="cpu")
+            if "reranker_lora_scale" in config:
+                from peft.tuners.lora.layer import LoraLayer
+
+                for layer in self.verifier.modules():
+                    if isinstance(layer, LoraLayer) and "brick" in layer.scaling:
+                        layer.set_scale("brick", config["reranker_lora_scale"])
 
     def classify(self, evidence, limit):
-        self.tok.padding_side = "right"
-        self.verifier.set_adapter("query")
-        query = query_vectors(self.torch, self.tok, self.query, [evidence], self.center,
-                              self.config["use_views"])
-        depth = min(limit, self.config["depth"])
-        cosine, indices = (query @ self.index.T)[0].topk(depth)
-        menu = [self.codes[ix] for ix in indices.tolist()]
+        menu, cosine = self.shortlist(evidence, limit, check_evidence=True)
+        if not menu:
+            return ABSTAIN
         if not self.config.get("rerank"):
             return menu[0]
-        self.tok.padding_side = "left"
         menu.append(ABSTAIN)
-        if self.config.get("reranker_adapter"):
-            self.verifier.set_adapter("brick")
-            scores = self.score_menu(evidence, menu)
-        else:
-            with self.verifier.disable_adapter():
-                scores = self.score_menu(evidence, menu)
+        scores = self.verify_menu(evidence, menu)
+        return self.choose_brick(menu, cosine, scores)
+
+    def choose_brick(self, menu, cosine, scores):
         scores[:-1] += self.config["rerank_weight"] * (cosine - cosine.mean())
+        if "abstain_logit_bias" in self.config:
+            scores[-1] += self.config["abstain_logit_bias"]
         ranking = scores.topk(2)
         if float(ranking.values[0] - ranking.values[1]) < self.config.get("brick_margin", 0):
             return ABSTAIN
         return menu[int(ranking.indices[0])]
 
-    def score_menu(self, evidence, menu):
-        return scores_in_chunks(self.torch, self.tok, self.verifier, evidence, menu, self.catalog)
+    def shortlist(self, evidence, limit, *, check_evidence=False):
+        self.tok.padding_side = "right"
+        self.verifier.set_adapter("query")
+        query = query_vectors(self.torch, self.tok, self.query, [evidence], self.center,
+                              self.config["use_views"])
+        if check_evidence and self.evidence_gate is not None:
+            weight, bias, cutoff = self.evidence_gate
+            if float((query @ weight + bias).sigmoid()) < cutoff:
+                return [], None
+        similarities = query @ self.index.T
+        if self.config.get("secondary_query_adapter"):
+            self.verifier.set_adapter("query_secondary")
+            secondary = query_vectors(self.torch, self.tok, self.query, [evidence], self.center,
+                                      self.config["use_views"])
+            similarities = (similarities + secondary @ self.index.T) * 0.5
+        depth = min(limit, self.config["depth"])
+        cosine, indices = similarities[0].topk(depth)
+        return [self.codes[ix] for ix in indices.tolist()], cosine
 
-    def enrich(self, code, evidence):
+    def verify_menu(self, evidence, menu):
+        self.tok.padding_side = "left"
+        if self.config.get("reranker_adapter"):
+            self.verifier.set_adapter("brick")
+            scores = self.score_menu(evidence, menu)
+            if "reranker_adapter_weight" in self.config:
+                with self.verifier.disable_adapter():
+                    base_scores = self.score_menu(evidence, menu)
+                scores = self.torch.lerp(
+                    base_scores, scores, self.config["reranker_adapter_weight"])
+        else:
+            with self.verifier.disable_adapter():
+                scores = self.score_menu(evidence, menu)
+        return scores
+
+    def score_menu(self, evidence, menu):
+        if self.config.get("rerank_description_head"):
+            evidence = description_head(evidence)
+        return scores_in_chunks(self.torch, self.tok, self.verifier, evidence, menu, self.catalog,
+                                self.config.get("rerank_batch_size"))
+
+    def enrich(self, code, evidence, quantity_evidence=None):
         attrs, fields, issues = [], [], []
+        attribute_evidence = evidence[:850]
+        measurement_evidence = (quantity_evidence or evidence)[:self.config.get("measurement_evidence_limit", 850)]
         self.tok.padding_side = "left"
         self.verifier.set_adapter("attribute")
         for attr in self.config["attributes"].get(code, []):
             brick, name, allowed = options(self.catalog, {"brick": code, "attribute": attr})
-            label = self.choose(evidence, brick, name, allowed, self.config["attribute_margin"])
+            label = self.choose(attribute_evidence, brick, name, allowed, self.config["attribute_margin"])
             if label == ABSTAIN:
                 issues.append({"kind": "missing_evidence", "attribute_code": attr})
             else:
-                attrs.append({"attribute_code": attr, "value_code": label, "evidence_excerpt": evidence})
-        candidates = measurement_options(evidence)
+                attrs.append({"attribute_code": attr, "value_code": label,
+                              "evidence_excerpt": attribute_evidence})
+        candidates = measurement_options(measurement_evidence)
         if candidates and len(candidates) <= 20:
             self.verifier.set_adapter("quantity")
             labels = {key: item["label"] for key, item in candidates.items()}
             for ident, name in MEASUREMENT_NAMES.items():
-                label = self.choose(evidence, "The individual listed trade item", name,
+                label = self.choose(measurement_evidence, "The individual listed trade item", name,
                                     labels, self.config["quantity_margin"])
                 if label != ABSTAIN:
                     item = {k: v for k, v in candidates[label].items() if k != "label"}
@@ -143,7 +204,10 @@ def result(engine, row, args):
         code = engine.classify(evidence, engine.config["depth"]) if evidence else ABSTAIN
         attrs = []
         if evidence and engine.with_enrichment:
-            attrs, enriched, extra_issues = engine.enrich(code, evidence[:850])
+            quantity_evidence = None
+            if engine.config.get("xml_property_units") and row.get("quantity_evidence"):
+                quantity_evidence = ProductText.clean(row["quantity_evidence"])
+            attrs, enriched, extra_issues = engine.enrich(code, evidence, quantity_evidence)
             fields.extend(enriched)
             issues.extend(extra_issues)
     if code == ABSTAIN:
@@ -195,6 +259,7 @@ def main():
     parser.add_argument("input_file", type=Path)
     parser.add_argument("--gpc-release", default=RELEASE, choices=[RELEASE])
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--device", choices=("auto", "mps", "cpu", "cuda"), default="auto")
     parser.add_argument("--draft-enrichment", action="store_true",
                         help="Include experimental learned GPC attribute and measurement fields")
     parser.add_argument("--requirements-profile", choices=[PROFILE])
@@ -219,7 +284,7 @@ def main():
             raise ValueError("No identifiable records in source")
         from itertools import chain
 
-        engine = Engine(config, args.draft_enrichment, args.requirements_profile)
+        engine = Engine(config, args.draft_enrichment, args.requirements_profile, args.device)
         for row in islice(chain([first], records), args.limit):
             print(json.dumps(result(engine, row, args), allow_nan=False))
     except (BadZipFile, DefusedXmlException, DelimitedError, OSError, ValueError, SyntaxError) as error:

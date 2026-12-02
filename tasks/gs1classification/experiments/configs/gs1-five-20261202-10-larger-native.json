@@ -1,0 +1,23 @@
+{
+  "id": "gs1-five-20261202-10-larger-native",
+  "hypothesis": "A substantially larger reviewed supplier curriculum improves hard-negative contrastive retrieval.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 117,
+  "steps": 560,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "assets/sessions/gs1-five-20261202/development.tsv",
+  "confirmation": "datasets/checkdata/golden/supplier-brick-panel-v4.tsv",
+  "decision": "Retain the incumbent initialization, optimizer settings and development panel from the prior continuation so data expansion is the changed factor.",
+  "batch_size": 4,
+  "lr": 1e-05,
+  "index_batch_size": 12,
+  "hard_negatives": 20,
+  "training_extra": "datasets/syntheticdata/brick-curriculum-v2-extra.tsv",
+  "initial_adapter": "assets/sessions/gs1-hour-20261202/native/adapter",
+  "use_views": true,
+  "training_native": "assets/sessions/gs1-five-20261202/native-curriculum-v3.tsv",
+  "single_view_training": true,
+  "activation_checkpointing": true
+}

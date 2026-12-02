@@ -34,7 +34,7 @@ def selection(torch, tok, model, evidence, brick, attribute, values):
         ])
     prompts = [tok.apply_chat_template(message, tokenize=False, add_generation_prompt=True,
                                        enable_thinking=False) for message in messages]
-    inputs = tok(prompts, add_special_tokens=False, padding=True, return_tensors="pt").to("cuda")
+    inputs = tok(prompts, add_special_tokens=False, padding=True, return_tensors="pt").to(next(model.parameters()).device)
     answer = [tok.encode(word, add_special_tokens=False) for word in ("Yes", "No")]
     if any(len(seq) != 1 for seq in answer):
         raise ValueError("Expected single-token Yes and No answers")
@@ -77,20 +77,31 @@ def main(args):
     rng = Random(config["seed"])
     catalog = load_catalog()
     rows = read_tsv(config[args.split])
-    baseline = evaluate(torch, tok, model, rows, catalog)
-    print(f"Pretrained attributes: {baseline['correct']}/{baseline['n']}", flush=True)
-
     from peft import LoraConfig, PeftModel, get_peft_model
+    initial_adapter = config.get("initial_adapter")
+    if initial_adapter:
+        model = PeftModel.from_pretrained(model, TASK / initial_adapter,
+                                         is_trainable=not args.adapter)
+    baseline = evaluate(torch, tok, model, rows, catalog)
+    print(f"Baseline attributes: {baseline['correct']}/{baseline['n']}", flush=True)
+
     if args.adapter:
-        model = PeftModel.from_pretrained(model, output / args.adapter)
+        if initial_adapter:
+            model.load_adapter(output / args.adapter, adapter_name="challenger")
+            model.set_adapter("challenger")
+        else:
+            model = PeftModel.from_pretrained(model, output / args.adapter)
     else:
         if args.split != "development":
             raise ValueError("Use the saved adapter for a frozen evaluation")
         curriculum = read_tsv(config["training"])
-        model = get_peft_model(model, LoraConfig(
-            task_type="CAUSAL_LM", r=8, lora_alpha=16,
-            target_modules=["q_proj", "v_proj", "o_proj", "w1", "w2", "w3"],
-        ))
+        if not initial_adapter:
+            model = get_peft_model(model, LoraConfig(
+                task_type="CAUSAL_LM", r=8, lora_alpha=16,
+                target_modules=["q_proj", "v_proj", "o_proj", "w1", "w2", "w3"],
+            ))
+        if config.get("activation_checkpointing"):
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=config["lr"])
         model.train()
         losses = []

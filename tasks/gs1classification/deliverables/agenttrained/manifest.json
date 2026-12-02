@@ -1,5 +1,5 @@
 {
-  "version": "v0.1.0-exp.1",
+  "version": "v0.1.0-exp.2",
   "status": "experimental",
   "model": "LiquidAI/LFM3-1.7B",
   "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
@@ -10,12 +10,12 @@
   "use_views": true,
   "rerank": true,
   "depth": 24,
-  "rerank_weight": 8.0,
+  "rerank_weight": 26.88912806303794,
   "localized_titles": true,
-  "catalog_index": "assets/sessions/gs1-hour-20261202/native/catalog-vectors.pt",
-  "query_adapter": "assets/sessions/gs1-hour-20261202/native/adapter",
+  "catalog_index": "assets/sessions/gs1-five-20261202/scaled-prototype-fit/catalog-prototypes.pt",
+  "query_adapter": "assets/sessions/gs1-five-20261202/query-adaptation-to-prototypes/adapter",
   "attribute_adapter": "assets/sessions/gs1-hour-20261202/attributes/adapter",
-  "quantity_adapter": "assets/sessions/gs1-hour-20261202/measurements/adapter",
+  "quantity_adapter": "assets/sessions/gs1-five-20261202/quantity-scope-continuation/adapter",
   "attributes": {
     "10001335": [
       "20001131"
@@ -72,17 +72,30 @@
     "pypdf": "7.2.0"
   },
   "artifact_sha256": {
-    "assets/sessions/gs1-hour-20261202/native/catalog-vectors.pt": "60b8cf087dd1052b900ba8ba46e3d2a38f3cd9ebe251f8aaa404c593e1027bf0",
     "assets/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871/model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
     "assets/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871/config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
     "assets/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871/tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
     "assets/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871/chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
     "assets/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
-    "assets/sessions/gs1-hour-20261202/native/adapter/adapter_config.json": "36b1a97d457d2648512acf696ddf58934ce5c0ffcf8d8a1fd9992fb9f5b43c20",
-    "assets/sessions/gs1-hour-20261202/native/adapter/adapter_model.safetensors": "2d3cc25e7ae63ac4e77484b16678699f5ebe69368f44265db0c8e4f38e0269a1",
     "assets/sessions/gs1-hour-20261202/attributes/adapter/adapter_config.json": "12fbb49f1262787328351ab916f079b0878816cac0ac9df876ebec0e4d7f6c59",
     "assets/sessions/gs1-hour-20261202/attributes/adapter/adapter_model.safetensors": "91c5e57d020a88a61b7438efe2bcecc278267e9305c3ce0d7e1428bba7533cbd",
-    "assets/sessions/gs1-hour-20261202/measurements/adapter/adapter_config.json": "b5fb4f456865e169d54ce8a88fd7fcd2cf8f9da302258139dc36691a837e11c0",
-    "assets/sessions/gs1-hour-20261202/measurements/adapter/adapter_model.safetensors": "17bd6f1b75bf94328fd96b3a1bca5096c3dd1c8a39ef601ba373ca6868771fe2"
+    "assets/sessions/gs1-five-20261202/scaled-prototype-fit/catalog-prototypes.pt": "e13a942b6fd4f60229a5e6fff223aa4574076c1f5fe49454615cf619087db4cb",
+    "assets/sessions/gs1-five-20261202/query-adaptation-to-prototypes/adapter/adapter_config.json": "2983c34a365191a74887d2c1d024267d2bc072057de801bedf07598891524aae",
+    "assets/sessions/gs1-five-20261202/query-adaptation-to-prototypes/adapter/adapter_model.safetensors": "e1d843d32a52df0defac53fdc92688b5d598fb4de6a6c5782e9192feaab1f515",
+    "assets/sessions/gs1-five-20261202/evidence-gate-development/evidence-gate.pt": "55df6d5bf6d619f054791827bbcd336c5a8724c6bd1c7f37d0fe000cdd868ed9",
+    "assets/sessions/gs1-five-20261202/quantity-scope-continuation/adapter/adapter_config.json": "e000ba74399fa80a34658ed56413581ff0c10d65709c0de6d4bf69a72077eb49",
+    "assets/sessions/gs1-five-20261202/quantity-scope-continuation/adapter/adapter_model.safetensors": "95301e7df7a26a88b523e40ff03e48281eaa412fb77ed6c776375ead3b7b8df8"
+  },
+  "abstain_logit_bias": 0.12766107391443032,
+  "evidence_gate": "assets/sessions/gs1-five-20261202/evidence-gate-development/evidence-gate.pt",
+  "evidence_gate_cutoff": 0.4825,
+  "xml_property_units": true,
+  "macos_runtime_versions": {
+    "python": "3.12",
+    "torch": "2.8.0",
+    "transformers": "5.23.0",
+    "peft": "0.21.3",
+    "accelerate": "1.16.0",
+    "minimum_macos": "14.0"
   }
 }

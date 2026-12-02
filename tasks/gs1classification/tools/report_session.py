@@ -41,19 +41,23 @@ def display_name(value):
     return value
 
 
-def run_summary(receipts):
+def run_summary(receipts, session=SESSION):
     rows = []
     for path, note in receipts:
         baseline, challenger = note.get("baseline", {}), note.get("challenger", {})
         reference = note.get("incumbent", baseline)
+        if isinstance(reference, int):
+            reference = {"correct": reference, "n": note["n"]}
+        if isinstance(challenger, int):
+            challenger = {"correct": challenger, "n": note["n"]}
         if "full_recall" in challenger:
             a = f"{reference['full_recall'].get('1', 0)}/{reference['n']} exact"
             b = f"{challenger['full_recall'].get('1', 0)}/{challenger['n']} exact"
             depth = f"{reference['full_recall'].get('20', 0)} → {challenger['full_recall'].get('20', 0)}"
         else:
             a, b, depth = counts(reference, "correct"), counts(challenger, "correct"), "—"
-        rows.append((path.stem.removeprefix(SESSION + "-"), note.get("status", "reviewed"),
-                     a, b, depth, speed(reference, challenger), note["decision"]))
+        rows.append((path.stem.removeprefix(session + "-"), note.get("status", "reviewed"),
+                     a, b, depth, speed(reference, challenger), note.get("decision", "")))
     return table(("Run", "Status", "Comparator", "Challenger", "Top-20 hits", "Paired cases/min", "Teacher decision"), rows)
 
 

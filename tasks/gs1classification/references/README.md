@@ -10,7 +10,7 @@
 | [GS1 global GDSN validation rules](https://gdsn.gs1-germany.de/downloads?id=DW-GSSe-1980935) | 3.1.37 issue 6 | Machine-readable workbook with rule IDs, applicability, requiredness, and pass/fail examples. Match its network release and the recipient profile before using it for submission. |
 | [GDSN Navigator](https://navigator.gs1.org/gdsn) | Recipient release to confirm | Technical field paths, message schemas, code lists and validation rules. Pin the applicable release assets when creating the first GDSN profile. |
 
-The downloaded snapshots are under `raw/`. [sources.json](sources.json) records their URLs and SHA-256 checksums. Raw references are ignored by Git. From the repository root run `python tasks/gs1classification/tools/fetch_references.py` to restore or verify the pinned files.
+The downloaded snapshots are under `raw/`. The reference inventory records their URLs and SHA-256 checksums. Raw references are ignored by Git. From the repository root run `tasks/gs1classification/tools/runtime-python tasks/gs1classification/tools/fetch_references.py` to restore or verify the pinned files. [Reference inventory](sources.json)
 
 ## Applying requirements
 

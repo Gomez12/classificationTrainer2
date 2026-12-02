@@ -24,9 +24,10 @@ def read_tsv(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
-def setup(revision):
-    for package in ("teacher-transformers", "teacher-peft", "teacher-accelerate"):
-        sys.path.insert(0, str(ASSETS / "python" / package))
+def setup(revision, device="cuda"):
+    if not os.environ.get("GS1_USE_VENV_PACKAGES"):
+        for package in ("teacher-transformers", "teacher-peft", "teacher-accelerate"):
+            sys.path.insert(0, str(ASSETS / "python" / package))
     for name in ("HF_HOME", "HF_MODULES_CACHE", "XDG_CACHE_HOME", "TORCH_HOME",
                  "TRITON_CACHE_DIR", "CUDA_CACHE_PATH"):
         os.environ[name] = str(ASSETS / "cache" / name.lower())
@@ -34,12 +35,30 @@ def setup(revision):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    if device == "auto":
+        device = ("cuda" if torch.cuda.is_available() else
+                  "mps" if torch.backends.mps.is_available() else "cpu")
+    if device == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA is unavailable on this machine.")
+    if device == "mps" and not torch.backends.mps.is_available():
+        raise ValueError("Metal (MPS) is unavailable. Try --device cpu.")
+    dtype = torch.bfloat16 if device == "cuda" else torch.float32
+    if device == "mps" or (device == "cpu" and sys.platform == "darwin"):
+        dtype = torch.float16
+    if device != "cuda":
+        torch.set_num_threads(4)
+
     model_path = ASSETS / "models/lfm3-1.7b" / revision
     tok = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    if sys.platform == "darwin":
+        placement = {"device_map": {"": device}, "attn_implementation": "eager"}
+    else:
+        placement = {"attn_implementation": "sdpa"}
     model = AutoModelForCausalLM.from_pretrained(
-        model_path, local_files_only=True, trust_remote_code=True,
-        dtype=torch.bfloat16, attn_implementation="sdpa",
-    ).cuda()
+        model_path, local_files_only=True, trust_remote_code=True, dtype=dtype, **placement,
+    )
+    if sys.platform != "darwin":
+        model.to(device)
     return torch, tok, model
 
 

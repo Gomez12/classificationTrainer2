@@ -19,7 +19,16 @@ MEASUREMENT_NAMES = {
 }
 UNITS = {"kg": "KGM", "g": "GRM", "ml": "MLT", "l": "LTR"}
 MASS = {"GRM": Decimal(1), "KGM": Decimal(1000)}
-MEASUREMENT = re.compile(r"(?<![\w.,/+-])([0-9]{1,7}(?:[.,][0-9]{1,4})?)\s*(kg|ml|g|l)\b", re.I)
+MEASUREMENT = re.compile(
+    r"(?<![\w.,/+-])([0-9]{1,7}(?:[.,][0-9]{1,4})?)\s*(kg|ml|g|l)\b"
+    r"(?!\s*[/²³])", re.I,
+)
+UNIT_IN_LABEL = re.compile(
+    r"(?:^|(?<=\|))(?P<field>[^|():]+)\((?P<unit>kg|ml|g|l)\)\s*:\s*"
+    r"(?P<number>[0-9]{1,7}(?:[.,][0-9]{1,4})?)"
+    r"(?=\s*(?:\||$))", re.I,
+)
+LENGTH_FIELD = re.compile(r"\b(?:length|lengte|longueur)\b", re.I)
 
 
 def valid_gtin(gtin):
@@ -33,8 +42,13 @@ def valid_gtin(gtin):
 def measurement_options(evidence):
     """Surface literal numbers as candidates without deciding what they measure."""
     choices = {}
-    for match in MEASUREMENT.finditer(evidence):
-        number, unit = match.groups()
+    spans = [(match, *match.groups(), match[0]) for match in MEASUREMENT.finditer(evidence)]
+    for match in UNIT_IN_LABEL.finditer(evidence):
+        number, unit = match.group("number", "unit")
+        if unit.casefold() == "l" and LENGTH_FIELD.search(match["field"]):
+            continue
+        spans.append((match, number, unit, f"{number} {unit}"))
+    for match, number, unit, label in sorted(spans, key=lambda span: span[0].start()):
         frac = re.split(r"[.,]", number)[-1]
         if len(frac) == 3 and frac != number and int(re.split(r"[.,]", number)[0]):
             # Separators can be decimals or digit grouping.
@@ -47,7 +61,7 @@ def measurement_options(evidence):
         start = max(0, match.start() - 70)
         end = min(len(evidence), match.end() + 50)
         choices.setdefault(key, {
-            "label": match[0], "value": float(amount) if amount % 1 else int(amount),
+            "label": label, "value": float(amount) if amount % 1 else int(amount),
             "unit_code": code, "evidence_excerpt": evidence[start:end],
         })
     return choices

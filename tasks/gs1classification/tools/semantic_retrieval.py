@@ -1,7 +1,7 @@
 """Adapt LFM3 to retrieve GPC bricks by comparing learned representations."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from random import Random
@@ -17,7 +17,7 @@ def description(entry):
 
 def embed(torch, tokenizer, decoder, texts):
     batch = tokenizer(texts, padding=True, truncation=True, max_length=160,
-                      return_tensors="pt").to("cuda")
+                      return_tensors="pt").to(next(decoder.parameters()).device)
     token_vectors = decoder(**batch, use_cache=False).last_hidden_state.float()
     mask = batch.attention_mask.unsqueeze(-1)
     mean = (token_vectors * mask).sum(dim=1) / mask.sum(dim=1).clamp_min(1)
@@ -108,9 +108,15 @@ def main(args):
         native = read_tsv(config["training_native"])
         native_cases = [(row["brick"], row["evidence"]) for row in native if row["brick"] != ABSTAIN]
         train_rows.extend(native_cases * 2)
+    by_brick = defaultdict(list)
+    if config.get("balance_bricks"):
+        for code, evidence in train_rows:
+            by_brick[code].append(evidence)
+    training_bricks = sorted(by_brick)
     use_views = config.get("use_views", False)
     domain = sorted({code_indices[code] for code, _ in train_rows})
     translated = []
+    translation_order = []
     if config.get("training_translations"):
         allowed_segments = set(config.get("translation_segments", []))
         translations = read_tsv(config["training_translations"])
@@ -118,9 +124,17 @@ def main(args):
                       if not allowed_segments or row["segment"] in allowed_segments]
     rows = [row for row in read_tsv(config[args.split]) if row["brick"] != ABSTAIN]
     decoder = model.model.eval()
-    vectors = catalog_index(torch, tok, decoder, catalog, codes, output, config["index_batch_size"])
-    center = vectors.mean(dim=0)
-    index = normalize(torch, vectors - center)
+    if prototype_index := config.get("prototype_index"):
+        stored = torch.load(TASK / prototype_index, map_location="cpu", weights_only=True)
+        if stored["codes"] != codes:
+            raise ValueError("The prototype index must use the pinned GPC codes in catalog order")
+        device = next(decoder.parameters()).device
+        center = stored["center"].to(device)
+        index = stored["normalized_vectors"].to(device)
+    else:
+        vectors = catalog_index(torch, tok, decoder, catalog, codes, output, config["index_batch_size"])
+        center = vectors.mean(dim=0)
+        index = normalize(torch, vectors - center)
     baseline = metrics(torch, tok, decoder, rows, codes, index, center, domain, use_views)
     print(f"Pretrained retrieval: {baseline['correct']}/{baseline['n']} in domain; "
           f"full catalog hits {baseline['full_recall']}", flush=True)
@@ -146,10 +160,22 @@ def main(args):
             decoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         optimizer = torch.optim.AdamW((p for p in decoder.parameters() if p.requires_grad), lr=config["lr"])
         decoder.train()
+        n_translated = config.get("translations_per_batch", 0)
+        if n_translated and config.get("translation_without_replacement"):
+            translation_order = rng.sample(translated, len(translated))
+            if n_translated * config["steps"] > len(translation_order):
+                raise ValueError("Training needs more unique translated rows than the selected curriculum contains")
         for step in range(config["steps"]):
-            n_translated = config.get("translations_per_batch", 0)
-            batch = rng.sample(train_rows, config["batch_size"] - n_translated)
-            if n_translated:
+            batch_size = config["batch_size"] - n_translated
+            if training_bricks:
+                batch = [(code, rng.choice(by_brick[code]))
+                         for code in rng.sample(training_bricks, batch_size)]
+            else:
+                batch = rng.sample(train_rows, batch_size)
+            if translation_order:
+                start = step * n_translated
+                batch += translation_order[start:start + n_translated]
+            elif n_translated:
                 batch += rng.sample(translated, n_translated)
             evidence = [text for _, text in batch]
             if config.get("single_view_training"):
@@ -171,6 +197,8 @@ def main(args):
             torch.nn.utils.clip_grad_norm_((p for p in decoder.parameters() if p.requires_grad), 1.0)
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
+            if (step + 1) in config.get("save_steps", ()):
+                decoder.save_pretrained(output / f"adapter-step-{step + 1}")
             if (step + 1) % 20 == 0:
                 print(f"Step {step + 1}: loss {loss.item():.3f}", flush=True)
         decoder.save_pretrained(output / "adapter")
@@ -181,8 +209,14 @@ def main(args):
               "model": config["model"], "revision": config["revision"], "seconds_total": monotonic() - started,
               "peak_cuda_bytes": torch.cuda.max_memory_allocated(), "seed": config["seed"],
               "dataset_sha256": {key: digest(TASK / config[key]) for key in ("training", "training_extra", "training_native", "training_translations", args.split) if key in config}}
+    if prototype_index:
+        result["prototype_index_sha256"] = digest(TASK / prototype_index)
     if incumbent is not None:
         result["incumbent"] = incumbent
+    if translation_order:
+        consumed = translation_order[:n_translated * config["steps"]]
+        result["localized_training"] = {"examples": len(consumed),
+                                        "bricks": len({code for code, _ in consumed})}
     (output / f"{args.split}-paired.json").write_text(json.dumps(result, indent=2) + "\n")
 
 

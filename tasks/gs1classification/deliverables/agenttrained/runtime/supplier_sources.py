@@ -12,6 +12,10 @@ import re
 from zipfile import ZipFile
 
 from defusedxml.ElementTree import iterparse
+from trade_fields import UNITS
+
+
+PROPERTY_NUMBER = re.compile(r"[0-9]{1,7}(?:[.,][0-9]{1,4})?")
 
 
 def tag(node):
@@ -89,12 +93,20 @@ def webshop_rows(stream, source, metadata):
                 yield {"source": source, "ordinal": ordinal, "product_id": None}
                 continue
             evidence = [child_text(node, "ProductDescription" if old else "Description"), *group_evidence]
+            quantity_evidence = evidence.copy()
+            has_quantity_units = False
             for prop in node.iter():
                 key = prop.get("header") if tag(prop) == "Property" else prop.get("ID") if old and tag(prop) == "Value" else None
                 if key in headers and headers[key]:
                     value = text(prop) if old else child_text(prop, "Value")
                     if value:
-                        evidence.append(f"{headers[key]}: {value}")
+                        field = f"{headers[key]}: {value}"
+                        evidence.append(field)
+                        unit = prop.get("unit", "").strip()
+                        if unit.casefold() in UNITS and PROPERTY_NUMBER.fullmatch(value):
+                            field = f"{field} {unit}"
+                            has_quantity_units = True
+                        quantity_evidence.append(field)
             gtin_field = "ProductGTIN" if old else "ArticleGtin"
             gtin = child_text(node, gtin_field)
             description_field = "ProductDescription" if old else "Description"
@@ -109,11 +121,14 @@ def webshop_rows(stream, source, metadata):
             if "3517" in explicit and locale:
                 explicit["3517"][0]["language_code"] = locale
             group_evidence_key = sha256(f"{supplier_id}|{group_id}".encode()).hexdigest()[:20]
-            yield {"source": source, "ordinal": ordinal, "product_id": ident, "supplier_id": supplier_id,
+            row = {"source": source, "ordinal": ordinal, "product_id": ident, "supplier_id": supplier_id,
                    "manufacturer": supplier_id or "", "gtin": gtin, "group_id": group_evidence_key,
                    "gtin_source_field": gtin_field, "explicit_fields": explicit,
                    "evidence": {locale: " | ".join(dict.fromkeys(filter(None, evidence)))[:1800]},
                    "annotations": []}
+            if has_quantity_units:
+                row["quantity_evidence"] = " | ".join(dict.fromkeys(filter(None, quantity_evidence)))[:1800]
+            yield row
 
 
 TABLE_IDS = ("supplierarticlenumber", "supplieraid", "supplierpid", "artikelnummer",

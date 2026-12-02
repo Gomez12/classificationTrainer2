@@ -63,8 +63,37 @@ class InputTests(unittest.TestCase):
         self.assertEqual(record["source"], "archive.zip!supplier.xml")
         self.assertEqual(record["explicit_fields"]["3517"][0]["language_code"], "fr")
 
+    def test_webshop_preserves_explicit_units_for_quantity_selection(self):
+        content = b"""<Webshop version="3.1" language="9">
+          <ArticleGroup id="00"><Name>Lubricant</Name>
+            <ArticleTableHeader headerId="1"><Name>Net content</Name></ArticleTableHeader>
+            <ArticleTableHeader headerId="2"><Name>Gross weight</Name></ArticleTableHeader>
+            <Articles><Article id="a"><ArticleNumber>001</ArticleNumber>
+              <SupplierProperties>
+                <Property header="1" unit="ml"><Value>400</Value></Property>
+                <Property header="2" unit="KG"><Value>0.525</Value></Property>
+              </SupplierProperties>
+            </Article><Article id="b"><ArticleNumber>002</ArticleNumber>
+              <SupplierProperties><Property header="2"><Value>525</Value></Property></SupplierProperties>
+            </Article></Articles>
+          </ArticleGroup></Webshop>"""
+        item, no_unit = xml_rows(BufferedReader(BytesIO(content)), "example.xml", {})
+        self.assertEqual(item["evidence"]["en"], "Lubricant | Net content: 400 | Gross weight: 0.525")
+        self.assertEqual(set(measurement_options(item["quantity_evidence"])), {"400 MLT", "0.525 KGM"})
+        self.assertNotIn("quantity_evidence", no_unit)
+
 
 class FieldTests(unittest.TestCase):
+    def test_measurement_unit_in_supplier_field_name(self):
+        evidence = "Fasteners | Net weight (g): 1890 | Net weight: 1,89 | Volume (l): 1,5"
+        fields = measurement_options(evidence)
+        self.assertEqual(set(fields), {"1890 GRM", "1.5 LTR"})
+        self.assertIn(fields["1890 GRM"]["evidence_excerpt"], evidence)
+        self.assertEqual(set(measurement_options("Weight (kg): 3 kg")), {"3 KGM"})
+        self.assertFalse(measurement_options("Gross weight: 5 | Force (N): 50"))
+        self.assertFalse(measurement_options("Fabric: 300 g/m² | Length (L): 8.0 mm"))
+        self.assertFalse(measurement_options("Diameter: 3.2 | Totale lengte (L): 40"))
+
     def test_gtin_digit_checks(self):
         self.assertTrue(valid_gtin("00012345600012"))
         self.assertTrue(valid_gtin("96385074"))

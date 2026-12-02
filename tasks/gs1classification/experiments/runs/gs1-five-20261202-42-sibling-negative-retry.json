@@ -1,0 +1,37 @@
+{
+  "split": "development",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seconds_total": 483.8540649790084,
+  "peak_cuda_bytes": 4619640832,
+  "seed": 481,
+  "dataset_sha256": {
+    "training_native": "d0d91de94fcd642b86586140bfee09f5bbc79e4add6aa65a959a3b126449c1a7",
+    "abstention_curriculum": "b656267cb9c03decbef7f17a412e1420664596dd9919e70a999f949160a55617",
+    "development": "f007c261a02507e484cb993c8b68321fb03278c17c5b0713d77ff46a687f0798"
+  },
+  "run_id": "gs1-five-20261202-42-sibling-negative-retry",
+  "status": "reviewed",
+  "wins": 3,
+  "losses": 7,
+  "assessment": "Additional same-class negatives reduced exact classification from 36/90 to 32/90; they also failed to match the prior-aware verifier without the sampling change.",
+  "decision": "Reject this checkpoint. Compare the learned score fusion at normal batching using the exact runtime.",
+  "baseline": {
+    "n": 90,
+    "correct": 36,
+    "retrieval_top1": 33,
+    "reach": 69,
+    "abstained": 1,
+    "correctly_abstained": 0,
+    "seconds": 75.81353777897311
+  },
+  "challenger": {
+    "n": 90,
+    "correct": 32,
+    "retrieval_top1": 33,
+    "reach": 69,
+    "abstained": 3,
+    "correctly_abstained": 0,
+    "seconds": 97.6683998189983
+  }
+}
