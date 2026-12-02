@@ -9,6 +9,7 @@ from time import perf_counter
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from runtime.catalog import terms
 from runtime.retrieval import ProductSearch
+from teacher_five_guard import training_exclusions
 from teacher_wide_breadth_dataset import balanced, make_menu, priority, unique_paths
 from teacher_wide_numeric import Catalog, WIDTH
 
@@ -74,8 +75,7 @@ def main():
             raise ValueError(f"Input changed: {name}")
     started = perf_counter()
     catalog = Catalog(ROOT / config["catalog"])
-    blocked = set(config["protected_families"])
-    blocked_paths = set(config["blocked_leaves"])
+    blocked, blocked_paths = training_exclusions(config)
     source = read_json(ROOT / config["prior_training"])
     seen = {row["family"] for row in source}
     allowed = {path for path in catalog.leaves if path not in blocked_paths and path.rsplit("/", 1)[0] not in blocked}

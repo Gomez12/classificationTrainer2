@@ -9,6 +9,7 @@ from time import perf_counter
 
 from framework.methodology.state import ROOT, digest, read_json, write_json
 from runtime.catalog import terms
+from teacher_five_guard import training_exclusions
 from teacher_wide_breadth_dataset import balanced, priority, unique_paths
 from teacher_wide_numeric import Catalog, SemanticModel
 
@@ -26,11 +27,11 @@ SYSTEM = (
 
 
 def rows(catalog, config):
-    excluded = set(config["protected_families"])
+    excluded, blocked_leaves = training_exclusions(config)
     by_family = defaultdict(list)
     for leaf in catalog.leaves:
         family = leaf.rsplit("/", 1)[0]
-        if family not in excluded and leaf not in config["blocked_leaves"]:
+        if family not in excluded and leaf not in blocked_leaves:
             by_family[family].append(leaf)
     unique = unique_paths(catalog)
     ordered = balanced(by_family, config["seed"])
