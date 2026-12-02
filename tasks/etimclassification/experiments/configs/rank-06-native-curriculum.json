@@ -1,0 +1,38 @@
+{
+  "id": "etim-rank-20261202-06-native-curriculum",
+  "seed": 684034,
+  "version": "10.0",
+  "per_class": 19,
+  "rules": {
+    "path": "datasets/syntheticdata/rank-native-label-rules.tsv",
+    "sha256": "f444d0bd9835112dd19ad76e007d96a61113c8aa90e7d611c82135964d4c5438"
+  },
+  "inputs": {
+    "ifm": {
+      "path": "input/DirtyInputData/Download/ifm_DE_BMEcat_2005_DEU_eclass81.xml",
+      "sha256": "e17b063569c18dfb79279b5518a84e4292fdcdc6f05e73353918cdca32fc0923"
+    },
+    "makita": {
+      "path": "input/DirtyInputData/Makita.xml",
+      "sha256": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d"
+    }
+  },
+  "authored": {
+    "path": "etim-rank-20261202-authored.jsonl",
+    "sha256": "0641d3b5dac072bdb64710ac0a94da4ba324fd38a6a805e8a94863566eb19d65"
+  },
+  "retention": {
+    "path": "etim-rank-20261202-03b-compact-curriculum.jsonl",
+    "sha256": "e295060e7f5db2a8a76aff50ce49e8d16e3e21521746cdcdeeff45eeb5514904"
+  },
+  "hypothesis": "Native evidence with verified title and body terminology can improve short-menu ranking on authentic supplier language.",
+  "decision_from_previous": "The learned 256-to-64 policy selected three correct tail classes but lost some busbar and LED-driver hits. Add real Dutch and German product evidence from DirtyInput independent of protected supplier groups.",
+  "method": "Select narrowly identifiable product types from two unlabelled DirtyInput XML sources, guard duplicate Golden evidence, cap product variants and mix with synthetic cases.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_native",
+    "experiments/configs/rank-06-native-curriculum.json"
+  ]
+}

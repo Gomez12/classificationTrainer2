@@ -4,6 +4,7 @@ import argparse
 from contextlib import closing, nullcontext
 from io import BufferedReader
 from itertools import islice
+from math import log1p
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,7 @@ from defusedxml.common import DefusedXmlException
 
 import torch
 
+from .class_names import localized_catalogs, read_class_names
 from .decisions import (CLASS_LIMIT, MAX_CLASS_LIMIT, ClassSearch, MultiViewClassSearch, class_prompt, compact,
                         feature_options, feature_prompt, label)
 from .dense import HybridSearch
@@ -93,8 +95,41 @@ def choice(model, prompts, batch_size=12, unknown_bias=0, rank_prior=0):
         yield from choose_scores(scores, unknown_bias, rank_prior)
 
 
+def compact_class_scores(model, cases, chunk_size=32, batch_size=16):
+    """Score each class against the no-fit response in an interleaved compact menu."""
+    prompts, owner, by_case = [], [], []
+    for catalog, release, evidence, locale, menu in cases:
+        position = len(by_case)
+        by_case.append({})
+        chunks = (len(menu) + chunk_size - 1) // chunk_size
+        for index in range(chunks):
+            options = menu[index::chunks]
+            prompt = class_prompt(catalog, release, evidence, options, locale)
+            prompts.append((prompt, len(options)))
+            owner.append((position, options))
+    if not prompts:
+        return by_case
+    logits = torch.cat(list(score_decisions(model, prompts, batch_size=batch_size))).cpu()
+    for (position, options), scores in zip(owner, logits, strict=True):
+        by_case[position].update(zip(options, (scores[:len(options)] - scores[-1]).tolist(), strict=True))
+    return by_case
+
+
+def blend_ranked_classes(menu, scores, prefix, width, prior, *, tail_only=False, anchor=None, in_order=True):
+    """Combine the original leading classes with high-scoring alternatives."""
+    positions = {code: index for index, code in enumerate(menu)}
+    eligible = menu[CLASS_LIMIT:] if tail_only else menu
+    ranked = sorted(eligible, key=lambda code: -(scores[code] - prior * log1p(positions[code])))
+    selected = [*menu[:prefix], *ranked]
+    if anchor:
+        selected.insert(0, anchor)
+    choices = list(dict.fromkeys(selected))[:width]
+    return sorted(choices, key=positions.__getitem__) if in_order else choices
+
+
 def infer_row(row, version, versions, search, model, class_margin, feature_margin,
-              search_mode="original", class_unknown_bias=0, class_rank_prior=0, precomputed_terms=None, use_feature_adapter=False, feature_scores=None, catalog_options=None):
+              search_mode="original", class_unknown_bias=0, class_rank_prior=0, precomputed_terms=None, use_feature_adapter=False, feature_scores=None, catalog_options=None,
+              class_catalog=None, rerank_prefix=None, rerank_prior=.35, expanded_numeric=False, rerank_locale=None):
     if not row.get("product_id"):
         return error_result(row, version, row.get("input_error", "missing_product_id"))
     if version not in versions:
@@ -113,19 +148,36 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         options = search.lookup(version, evidence)
     if not options:
         return error_result(row, version, "no_class_candidates", status="abstained")
-    prompt = class_prompt(catalog, version, evidence, options, locale)
+    if rerank_prefix is not None and len(options) > CLASS_LIMIT:
+        if rerank_locale is None or locale.lower().split("-")[0] == rerank_locale:
+            with model.use_adapter("reranker"):
+                scores, = compact_class_scores(model, [(catalog, version, evidence, locale, options)],
+                                               batch_size=getattr(model, "class_rank_batch_size", 8))
+            options = blend_ranked_classes(options, scores, rerank_prefix, CLASS_LIMIT, rerank_prior)
+        else:
+            options = options[:CLASS_LIMIT]
+    prompt_locale = locale.lower().split("-")[0] if class_catalog is not None else locale
+    prompt = class_prompt(class_catalog if class_catalog is not None else catalog, version, evidence, options,
+                          prompt_locale)
     position, margin = next(choice(model, [(prompt, len(options))], unknown_bias=class_unknown_bias,
                                    rank_prior=class_rank_prior))
     if position >= len(options) or margin < class_margin:
         return error_result(row, version, "uncertain_class", status="abstained")
-    class_id = options[position]
+    return extract_features(row, version, catalog, model, options[position], locale, evidence, feature_margin,
+                            use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
+                            expanded_numeric=expanded_numeric)
+
+
+def extract_features(row, version, catalog, model, class_id, locale, evidence, feature_margin, *,
+                     use_feature_adapter=False, feature_scores=None, expanded_numeric=False):
+    """Extract supported values after a class has been selected for this release."""
     cls = catalog["Class"][class_id]
     unresolved = []
     choices = []
     for code, spec in cls["features"].items():
         entry = catalog["Feature"][code]
         kind = entry["type"]
-        values = feature_options(catalog, spec, kind, evidence, locale)
+        values = feature_options(catalog, spec, kind, evidence, locale, expanded_numeric=expanded_numeric)
         # A generic yes/no in a source record does not establish an arbitrary property.
         if kind == "Logical":
             names = set(entry["labels"].values()) - {""}
@@ -170,6 +222,11 @@ def main():
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--dense-adapter", type=Path)
     parser.add_argument("--feature-adapter", type=Path)
+    parser.add_argument("--german-class-names", type=Path)
+    parser.add_argument("--rerank-adapter", type=Path)
+    parser.add_argument("--rerank-prefix", type=int, default=32)
+    parser.add_argument("--rerank-prior", type=float, default=.35)
+    parser.add_argument("--rerank-locale", choices=("de", "en", "fr", "nl"))
     parser.add_argument("--retrieval-examples", type=Path)
     parser.add_argument("--search", choices=("original", "multiview", "normalized", "dense_fusion"), default="original")
     parser.add_argument("--class-limit", type=int, default=CLASS_LIMIT,
@@ -178,13 +235,17 @@ def main():
     parser.add_argument("--class-unknown-bias", type=float, default=0)
     parser.add_argument("--class-rank-prior", type=float, default=0)
     parser.add_argument("--feature-margin", type=float, default=0)
+    parser.add_argument("--expanded-numeric", action="store_true")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if not 1 <= args.class_limit <= MAX_CLASS_LIMIT:
         parser.error(f"--class-limit must be between 1 and {MAX_CLASS_LIMIT}")
     if args.class_limit != CLASS_LIMIT and args.search != "dense_fusion":
         parser.error("--class-limit requires --search dense_fusion")
+    if args.rerank_adapter and (args.class_limit <= CLASS_LIMIT or not 0 <= args.rerank_prefix <= CLASS_LIMIT):
+        parser.error("Reranking requires a wide class limit and a valid original-prefix size")
     versions = load_catalogs(args.catalog)
+    localized = localized_catalogs(versions, read_class_names(args.german_class_names)) if args.german_class_names else {}
     if args.etim_version in versions:
         rows = []
         if args.retrieval_examples:
@@ -194,6 +255,8 @@ def main():
         model = ChoiceModel(args.model, args.adapter)
         if args.feature_adapter:
             model.load_feature_adapter(args.feature_adapter)
+        if args.rerank_adapter:
+            model.load_inference_adapter(args.rerank_adapter, "reranker")
         active = {args.etim_version: versions[args.etim_version]}
         if args.search == "dense_fusion":
             if not args.dense_adapter:
@@ -214,7 +277,12 @@ def main():
                 print(json.dumps(infer_row(row, args.etim_version, versions, search, model,
                                            args.class_margin, args.feature_margin, args.search,
                                            args.class_unknown_bias, args.class_rank_prior,
-                                           use_feature_adapter=bool(args.feature_adapter)), ensure_ascii=True))
+                                           use_feature_adapter=bool(args.feature_adapter),
+                                           class_catalog=localized.get(args.etim_version),
+                                           rerank_prefix=args.rerank_prefix if args.rerank_adapter else None,
+                                           rerank_prior=args.rerank_prior, expanded_numeric=args.expanded_numeric,
+                                           rerank_locale=args.rerank_locale),
+                                 ensure_ascii=True))
             if not seen and args.limit != 0:
                 raise ValueError("No products found in source")
     except (ValueError, OSError, BadZipFile, ParseError, DefusedXmlException) as error:

@@ -4,22 +4,51 @@ from hashlib import file_digest
 import json
 import os
 import sys
+from pathlib import Path
 
-from framework.methodology.state import ROOT, read_json, task_path
-from framework.release_management.releases import verify
+TASK = Path(__file__).resolve().parents[1]
+
+
+def checksum(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def task_path(relative):
+    path = (TASK / relative).resolve()
+    if not path.is_relative_to(TASK):
+        raise ValueError(f"Artifact path escapes the task directory: {relative}")
+    return path
+
+
+def verify_bundle(bundle, pointer):
+    manifest_path = bundle / "manifest.json"
+    if checksum(manifest_path) != pointer["manifest_sha256"]:
+        raise ValueError("The local candidate manifest differs from its published pointer")
+    manifest = json.loads(manifest_path.read_text())
+    if manifest["release_id"] != pointer["release_id"]:
+        raise ValueError("The candidate release ID differs from its published pointer")
+    actual = {}
+    for path in bundle.rglob("*"):
+        relative = path.relative_to(bundle)
+        if path.is_symlink():
+            raise ValueError(f"Unexpected release symlink: {relative}")
+        if path.is_file() and not path.name.startswith(".") and "__pycache__" not in relative.parts:
+            if path != manifest_path:
+                actual[relative.as_posix()] = checksum(path)
+    expected = {name: artifact["sha256"] for name, artifact in manifest["artifacts"].items()}
+    if actual != expected:
+        raise ValueError("Bundle inventory differs from the sealed manifest")
+    return manifest
 
 
 def main():
-    task = task_path("etimclassification")
-    pointer = read_json(task / "deliverables/candidate.json")
-    bundle = ROOT / pointer["installed_path"]
-    with (bundle / "manifest.json").open("rb") as stream:
-        if file_digest(stream, "sha256").hexdigest() != pointer["manifest_sha256"]:
-            raise ValueError("The local candidate manifest differs from its published pointer")
-    manifest = verify(bundle)
+    pointer = json.loads(task_path(os.environ.get("ETIM_CANDIDATE", "deliverables/candidate.json")).read_text())
+    bundle = task_path(pointer["installed_path"])
+    manifest = verify_bundle(bundle, pointer)
     settings = json.loads((bundle / "resources/inference-policy.json").read_text())
     reference = bundle / "model/reference.json"
-    model = ROOT / manifest["models"][0]["download_path"]
+    model = task_path(manifest["models"][0]["download_path"])
     catalogs = sorted((bundle / "resources/catalogs").glob("*/*.zip"))
     args = [sys.executable, "-m", "runtime.infer", *sys.argv[1:], "--catalog", *map(str, catalogs),
             "--model", str(model), "--model-reference", str(reference),
@@ -33,6 +62,19 @@ def main():
     feature = bundle / "model/feature_adapter"
     if feature.is_dir():
         args.extend(("--feature-adapter", str(feature)))
+    names = bundle / "resources/german-class-names.tsv"
+    if names.is_file():
+        args.extend(("--german-class-names", str(names)))
+    if "class_limit" in settings:
+        args.extend(("--class-limit", str(settings["class_limit"])))
+    if "rerank_prefix" in settings:
+        args.extend(("--rerank-adapter", str(bundle / "model/reranker"),
+                     "--rerank-prefix", str(settings["rerank_prefix"]),
+                     "--rerank-prior", str(settings["rerank_prior"])))
+    if settings.get("rerank_locale"):
+        args.extend(("--rerank-locale", settings["rerank_locale"]))
+    if settings.get("expanded_numeric"):
+        args.append("--expanded-numeric")
     env = {**os.environ, "PYTHONPATH": f"{bundle}{os.pathsep}{os.environ.get('PYTHONPATH', '')}"}
     os.execve(sys.executable, args, env)
 

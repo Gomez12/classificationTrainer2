@@ -1,0 +1,33 @@
+# ETIM WebTest on Apple Silicon
+
+The WebTest runs the local ETIM candidate with the same catalog releases, adapters and inference policy as the command-line candidate. It follows the EZ-base WebTest workflow with manual entry, file upload, streamed results and JSON download.
+
+## Start on a Mac M1
+
+Use macOS 14 or newer on Apple Silicon. The task includes native arm64 builds of uv and Python 3.12. Copy the entire `etimclassification` directory, including its hidden `.artifacts/` directory. From inside the task directory, run:
+
+```sh
+./deliverables/WebTest/start.command
+```
+
+Open [http://127.0.0.1:3940](http://127.0.0.1:3940). The launcher binds to loopback. Stop it with Ctrl+C. Use `--port 3941` to select a different port, or `--device cpu` to run inference on the CPU. On a supported Mac, automatic device selection uses Metal via PyTorch MPS. [PyTorch MPS documentation](https://docs.pytorch.org/docs/main/notes/mps.html)
+
+On first launch, uv uses the bundled Python 3.12 interpreter to create `.venv/WebTest-uv-py312/` and installs the pinned dependencies from the local Apple Silicon wheels. Setup and inference run offline. [uv 0.13.4](https://github.com/astral-sh/uv/releases/tag/0.13.4) · [Standalone Python 3.12.15](https://github.com/astral-sh/python-build-standalone/releases/tag/20261013)
+
+Model files, adapters and catalogs are read locally. First classification loads the model and the supplied search index for the selected ETIM release. Subsequent requests for that release reuse both. The default candidate uses three adapters. The optional German ranking candidate adds one adapter. The adapters share one FP16 base model on Apple Silicon.
+
+## Optional German ranking candidate
+
+Start the sealed experimental profile from the same task directory.
+
+```sh
+./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.3.json
+```
+
+Choose **Deutsch** for German manual entries. For uploads, the source parser determines the product language. The experimental German route examines up to 256 classes and ranks them into a 64-option decision menu. Other languages take the standard class route. The feature specialist and its 128-option limit are shared. The standard launcher opens the default candidate.
+
+## Try the candidate
+
+Select an ETIM release and enter a product ID with descriptions and specifications, or upload a file of up to 10 MB. The WebTest streams up to 100 results per request. Each result shows the class and typed values or the reason it needs review. Expand the JSON view to inspect unresolved features and source locators.
+
+Try [example.xml](example.xml) with release 10.0. It describes cable tie `00017` with three measurements. For details on supported layouts and measured performance, see the [task guide](../../README.md) and [evaluation dashboard](../CurrentState/index.html).

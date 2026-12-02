@@ -1,0 +1,41 @@
+{
+  "id": "etim-rank-20261202-20-standalone-webtest",
+  "candidate": "deliverables/candidates/v0.1.0-rc.3.json",
+  "device": "cuda",
+  "isolated": true,
+  "hypothesis": "The packaged German-routed candidate loads and streams valid products using only task-local data and code.",
+  "decision_from_previous": "The sealed optional candidate contains the 256-to-64 German route, unchanged feature policy and five release-specific index files. Test both manual entry and an actual XML file outside the repository.",
+  "products": [
+    {
+      "product_id": "00031",
+      "locale": "de",
+      "release": "10.0",
+      "description": "Sammelschiene aus Kupfer für den Schaltschrank. Stromschiene mit rechteckigem Querschnitt. Breite 25 mm, Länge 450 mm."
+    },
+    {
+      "product_id": "00032",
+      "locale": "fr",
+      "release": "9.0",
+      "description": "Ruban adhésif pour imprimante d’étiquettes, en cassette. Bande de 12 mm sur 8 m."
+    },
+    {
+      "product_id": "00033",
+      "locale": "en",
+      "release": "11.0",
+      "description": "Recessed box for an electrical outlet under plaster. Depth 42 mm and diameter 60 mm."
+    }
+  ],
+  "fixture": {
+    "path": "deliverables/WebTest/example.xml",
+    "product_id": "00017",
+    "release": "10.0"
+  },
+  "method": "Launch the actual loopback HTTP server in an isolated copy and verify streaming, catalog contract and leading-zero IDs.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/rank-20-standalone-webtest.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "etim-rank-20261202-13-final-class-curriculum",
+  "seed": 362575,
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "training": {
+    "path": "etim-rank-20261202-06-native-curriculum.jsonl",
+    "sha256": "791701c84df0add468888d4042f75a8bbb146c544d0130784f9c46361bd6eca1"
+  },
+  "development": {
+    "path": "etim-rank-20261202-09-native-selection-dev.json",
+    "sha256": "7f885e30c8c07d98ae15d512bfce61be8dccbd572bdfe9edb7bb01a0464bf680"
+  },
+  "development_arm": "native_german_labels",
+  "hypothesis": "A final chooser trained in the same bilingual compact-menu presentation can improve selection of product type over related parts.",
+  "decision_from_previous": "German class captions improved both provisional supplier development panels. Using the trained 256-candidate reranker plus the German captions gave the strongest overall results, while most offered tail classes were still not selected.",
+  "method": "Prepare multilingual 64-choice decisions with reviewed German captions. Keep both real development inventory panels independent.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_final_curriculum",
+    "experiments/configs/rank-13-final-class-curriculum.json"
+  ]
+}

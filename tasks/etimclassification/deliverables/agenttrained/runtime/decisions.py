@@ -97,7 +97,7 @@ def class_prompt(catalog, release, evidence, options, locale):
             f"Product: {safe_evidence(evidence)}\n" + "\n".join(captions))
 
 
-def feature_options(catalog, spec, kind, evidence, locale):
+def feature_options(catalog, spec, kind, evidence, locale, *, expanded_numeric=False):
     if kind == "Alphanumeric":
         evidence_words = compact(evidence)
         padded = f" {evidence_words} "
@@ -116,7 +116,7 @@ def feature_options(catalog, spec, kind, evidence, locale):
         return [(value, caption) for _, _, value, caption in sorted(ranked)[:FEATURE_LIMIT]]
     if kind == "Logical":
         return [(True, "Yes"), (False, "No")]
-    return numeric_options(catalog, spec["unit"], kind, evidence)
+    return numeric_options(catalog, spec["unit"], kind, evidence, expanded=expanded_numeric)
 
 
 MEASUREMENT_SCALES = (
@@ -128,7 +128,7 @@ MEASUREMENT_SCALES = (
 )
 
 
-def numeric_options(catalog, unit_id, kind, evidence):
+def numeric_options(catalog, unit_id, kind, evidence, *, expanded=False):
     unit = catalog["Unit"].get(unit_id, {})
     symbols = {symbol.casefold(): 1.0 for symbol in unit.get("symbols", {}).values() if symbol}
     for group in MEASUREMENT_SCALES:
@@ -139,8 +139,9 @@ def numeric_options(catalog, unit_id, kind, evidence):
     suffix = (r"\s*(" + "|".join(sorted(map(re.escape, symbols), key=lambda symbol: (-len(symbol), symbol)))
               + r")(?!\w)") if symbols else ""
     number = NUMBER if not suffix else r"(?<![\w.,])[-+]?\d+(?:[.,]\d+)?"
+    range_pattern = f"({NUMBER})\\s*(?:–|—|…|\\.\\.|to|bis|tot|à|-)\\s*({number}){suffix}"
     if kind == "Range":
-        pattern = f"({NUMBER})\\s*(?:–|—|…|\\.\\.|to|bis|tot|à|-)\\s*({number}){suffix}"
+        pattern = range_pattern
     elif kind == "Numeric":
         pattern = f"({number}){suffix}"
     else:
@@ -171,6 +172,23 @@ def numeric_options(catalog, unit_id, kind, evidence):
                 result = typed_values("Numeric", [value])
                 if result is not None:
                     add(round(result * multiplier, 12), f"{value} {found.group(4)} (dimension {index} of {found.group()})")
+    if expanded and kind == "Numeric" and symbols:
+        if set(symbols) & {"mm", "cm", "m"}:
+            pair = f"({number})\\s*[×x]\\s*({number}){suffix}"
+            for found in re.finditer(pair, evidence, flags=re.IGNORECASE):
+                multiplier = symbols[found.group(3).casefold()]
+                for index, value in enumerate(found.groups()[:2], 1):
+                    parsed = typed_values("Numeric", [value])
+                    if parsed is not None:
+                        add(round(parsed * multiplier, 12),
+                            f"{value} {found.group(3)} (dimension {index} of {found.group()})")
+        for found in re.finditer(range_pattern, evidence, flags=re.IGNORECASE):
+            bounds = typed_values("Range", list(found.groups()[:2]))
+            if bounds is None:
+                continue
+            multiplier = symbols[found.group(3).casefold()]
+            for endpoint, value in zip(("lower", "upper"), bounds, strict=True):
+                add(round(value * multiplier, 12), f"{value:g} {found.group(3)} ({endpoint} bound of {found.group()})")
     return options
 
 

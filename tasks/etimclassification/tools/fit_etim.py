@@ -174,6 +174,13 @@ def main():
     print(f"Training on {len(train)} decisions; median tokens {sorted(len(row['tokens']) for row in train)[len(train)//2]}", flush=True)
     optimizer = torch.optim.AdamW((p for p in model.model.parameters() if p.requires_grad),
                                   lr=config["learning_rate"], fused=True)
+    unknown_weight = config.get("unknown_loss_weight")
+    weights = None
+    if unknown_weight is not None:
+        if not 0 < unknown_weight <= 1:
+            raise ValueError("Unknown loss weight must be in (0, 1]")
+        weights = torch.ones(len(ALPHABET), device=model.device)
+        weights[-1] = unknown_weight
     step, losses = 0, []
     train_start = monotonic()
     model.model.train()
@@ -182,7 +189,7 @@ def main():
             optimizer.zero_grad(set_to_none=True)
             logits = model.logits([row["tokens"] for row in batch], [len(row["options"]) for row in batch])
             expected = torch.tensor([ALPHABET.index(row["answer"]) for row in batch], device="cuda")
-            loss = cross_entropy(logits, expected)
+            loss = cross_entropy(logits, expected, weight=weights)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.model.parameters(), 1.0)
             optimizer.step()
@@ -202,8 +209,8 @@ def main():
                 if extra:
                     extra_evaluation = evaluate(model, extra, config["evaluation_batch_size"])
                     result["extra_evaluations"][saved.name] = extra_evaluation
-                    print("Natural development", saved.name, extra_evaluation["metrics"]["class"]["correct"],
-                          "/", len(extra), flush=True)
+                    primary = extra_evaluation["metrics"].get("class", extra_evaluation["metrics"].get("feature"))
+                    print("Extra development", saved.name, primary["correct"], "/", primary["cases"], flush=True)
                 write(out, result)
                 print(saved.name, {k: (v["correct"], v["cases"]) for k, v in evaluation["metrics"].items() if k in ("class","feature","overall:end_to_end_feature")},
                       flush=True)

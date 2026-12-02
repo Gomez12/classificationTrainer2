@@ -1,0 +1,52 @@
+{
+  "id": "etim-rank-20261202-10-feature-curriculum",
+  "seed": 891227,
+  "limit": 3200,
+  "retention_cases": 2600,
+  "source": {
+    "path": "catalog-expanded-train.jsonl",
+    "sha256": "cfba14d12af533d7244f7c25c54e51127fa32e0f61db17a3273eb6643ff9332e"
+  },
+  "retention": {
+    "path": "feature-binding-train.jsonl",
+    "sha256": "e67dd30d9e6dbb8333c370528c034a0ae11c66c36334ef08ddee433e7c7a0480"
+  },
+  "validation": [
+    {
+      "path": "etim-half-20261202-reviewed.jsonl",
+      "sha256": "184102d85453d6c4f4d9d041100d87b18d9632c54503f1c05b713f8d7447bf12"
+    },
+    {
+      "path": "etim-half-20261202-authored.jsonl",
+      "sha256": "ac934e9cfdeaf0bf609329f36eb43a2468a7f358a35df47e4f3ecff66bb1416b"
+    }
+  ],
+  "held_out": [
+    {
+      "path": "etim-half-20261202-reviewed.jsonl",
+      "sha256": "184102d85453d6c4f4d9d041100d87b18d9632c54503f1c05b713f8d7447bf12"
+    },
+    {
+      "path": "etim-half-20261202-authored.jsonl",
+      "sha256": "ac934e9cfdeaf0bf609329f36eb43a2468a7f358a35df47e4f3ecff66bb1416b"
+    },
+    {
+      "path": "etim-rank-20261202-authored.jsonl",
+      "sha256": "0641d3b5dac072bdb64710ac0a94da4ba324fd38a6a805e8a94863566eb19d65"
+    }
+  ],
+  "native": {
+    "path": "etim-rank-20261202-06-native-curriculum.jsonl",
+    "sha256": "791701c84df0add468888d4042f75a8bbb146c544d0130784f9c46361bd6eca1"
+  },
+  "hypothesis": "Exposure to realistic numeric fields and same-unit distractors improves evidence binding on correctly classified products.",
+  "method": "Generate positive and no-value controls using official applicable ETIM features and add unambiguous numeric fields from independently sourced DirtyInput.",
+  "decision_from_previous": "Past verified real cases with correct classes lost the system power and light output values because the specialist abstained. Keep original features as retention and prioritize numeric evidence roles.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_features",
+    "experiments/configs/rank-10-feature-curriculum.json"
+  ]
+}

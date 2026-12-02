@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-repository="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
+task="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 python_bin="${ETIM_PYTHON:-python3}"
-dependencies="$repository/.artifacts/etim-stack:$repository/.artifacts/etim-compatible:$repository/.artifacts/etim-deps"
-export PYTHONPATH="$repository:$dependencies${PYTHONPATH:+:$PYTHONPATH}"
-exec "$python_bin" -m tasks.etimclassification.tools.launch_candidate "$@"
+dependencies="$task/.artifacts/etim-stack:$task/.artifacts/etim-compatible:$task/.artifacts/etim-deps"
+export PYTHONPATH="$dependencies${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1
+export HF_MODULES_CACHE="$task/.artifacts/hf-modules"
+exec "$python_bin" "$task/tools/launch_candidate.py" "$@"

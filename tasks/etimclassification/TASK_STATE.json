@@ -46,7 +46,32 @@
     "experiments/runs/etim-half-20261202-09-wide-judge-lora.json",
     "experiments/runs/etim-half-20261202-09b-wide-judge-lora.json",
     "experiments/runs/etim-half-20261202-10-wide-calibration.json",
-    "experiments/runs/etim-half-20261202-11-wide-confirmation.json"
+    "experiments/runs/etim-half-20261202-11-wide-confirmation.json",
+    "experiments/runs/etim-rank-20261202-01-compact.json",
+    "experiments/runs/etim-rank-20261202-02-realistic-synthesis.json",
+    "experiments/runs/etim-rank-20261202-02b-realistic-synthesis.json",
+    "experiments/runs/etim-rank-20261202-03-compact-curriculum.json",
+    "experiments/runs/etim-rank-20261202-03b-compact-curriculum.json",
+    "experiments/runs/etim-rank-20261202-04-compact-lora.json",
+    "experiments/runs/etim-rank-20261202-05-selection-dev.json",
+    "experiments/runs/etim-rank-20261202-06-native-curriculum.json",
+    "experiments/runs/etim-rank-20261202-07-native-lora.json",
+    "experiments/runs/etim-rank-20261202-08-development-expansion.json",
+    "experiments/runs/etim-rank-20261202-09-native-selection-dev.json",
+    "experiments/runs/etim-rank-20261202-10-feature-curriculum.json",
+    "experiments/runs/etim-rank-20261202-11-feature-lora.json",
+    "experiments/runs/etim-rank-20261202-12-feature-selection-dev.json",
+    "experiments/runs/etim-rank-20261202-13-final-class-curriculum.json",
+    "experiments/runs/etim-rank-20261202-14-final-class-lora.json",
+    "experiments/runs/etim-rank-20261202-15-final-class-calibration.json",
+    "experiments/runs/etim-rank-20261202-16-frozen-confirmation.json",
+    "experiments/runs/etim-rank-20261202-17-transfer-panels.json",
+    "experiments/runs/etim-rank-20261202-17b-transfer-panels.json",
+    "experiments/runs/etim-rank-20261202-17c-transfer-panels.json",
+    "experiments/runs/etim-rank-20261202-18-language-transfer.json",
+    "experiments/runs/etim-rank-20261202-19-package-candidate.json",
+    "experiments/runs/etim-rank-20261202-20-standalone-webtest.json",
+    "experiments/runs/etim-rank-20261202-21-cli-verification.json"
   ],
   "datasets": {
     "synthetic_and_protected_panels": {
@@ -152,6 +177,9 @@
     },
     "etim-half-20261202": {
       "manifest": "datasets/checkdata/goldensynthetic/half-confirmation-v1.manifest.json"
+    },
+    "etim-rank-20261202": {
+      "manifest": "datasets/checkdata/goldensynthetic/rank-confirmation-v1.manifest.json"
     }
   },
   "checkpoints": [
@@ -167,11 +195,28 @@
     ".artifacts/etim-half-20261202-09b-wide-judge-lora/step-0420",
     ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0140",
     ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0300",
-    ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0480"
+    ".artifacts/etim-half-20261202-07b-german-retrieval-lora/step-0480",
+    ".artifacts/etim-rank-20261202-04-compact-lora/step-0220",
+    ".artifacts/etim-rank-20261202-04-compact-lora/step-0480",
+    ".artifacts/etim-rank-20261202-04-compact-lora/step-0900",
+    ".artifacts/etim-rank-20261202-04-compact-lora/step-1520",
+    ".artifacts/etim-rank-20261202-07-native-lora/step-0200",
+    ".artifacts/etim-rank-20261202-07-native-lora/step-0440",
+    ".artifacts/etim-rank-20261202-07-native-lora/step-0760",
+    ".artifacts/etim-rank-20261202-07-native-lora/step-1080",
+    ".artifacts/etim-rank-20261202-11-feature-lora/step-0150",
+    ".artifacts/etim-rank-20261202-11-feature-lora/step-0370",
+    ".artifacts/etim-rank-20261202-11-feature-lora/step-0670",
+    ".artifacts/etim-rank-20261202-11-feature-lora/step-1040",
+    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0120",
+    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0280",
+    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0460",
+    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0620"
   ],
   "evaluations": [
     "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json",
-    "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json"
+    "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json",
+    "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json"
   ],
   "known_problems": [
     "Held-out supplier classes and features span ETIM 7.0 through 10.0.",
@@ -183,8 +228,9 @@
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Train a class reranker on realistic long descriptions with hard product-type, part and accessory distinctions. Score choices beyond menu position 64 on a separately frozen panel.",
-    "Expand evidence-backed feature review across suppliers, formats and ETIM releases, with independently verified ETIM 11.0 cases."
+    "Verify product classes and typed features on additional independent real product groups with ETIM 11.0 labels, including non-German examples.",
+    "Increase audited feature coverage where the class is correct. Add difficult numeric ranges, dimension order and article identifiers to the development panels.",
+    "Measure warmed latency and memory for the German ranking route on a physical Apple Silicon Mac."
   ],
   "sessions": [
     {
@@ -203,6 +249,15 @@
       "decision": "The 256-class setting is available for experiments. The Mac WebTest uses the 64-class v0.1.0-rc.2 candidate because it scored higher on frozen supplier and synthetic products.",
       "confirmation_complete": true,
       "completed_at": "2026-12-02T14:48:05.834167+00:00"
+    },
+    {
+      "id": "etim-rank-20261202",
+      "budget_seconds": 3600,
+      "experimental_seconds": 2497.4,
+      "report": "deliverables/CurrentState/etim-rank-20261202.html",
+      "evaluation": "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
+      "decision": "A sealed rc.3 experiment uses the trained 256-to-64 reranker for German product records. The default WebTest pointer selects rc.2.",
+      "completed_at": "2026-12-02T15:51:05.568553+00:00"
     }
   ],
   "input_fingerprints": {
@@ -314,7 +369,15 @@
   },
   "dataset_manifest_fingerprints": {
     "checkdata/goldensynthetic/half-confirmation-v1.manifest.json": "1459d189173ca9b3178675c2561653c42fa1740bb9dd01c6e21d2509dbe8d14a",
+    "checkdata/goldensynthetic/rank-confirmation-v1.manifest.json": "2c0e1f2444a74dfe91af2763a6fbf09c4e6bef4da9362de0cb8ca10b1af0b991",
     "checkdata/goldensynthetic/session-panels-v1.manifest.json": "e5809af3747d97b8f99d4144ed0cbc28589d095d5457cfc8b2e0c0baf0fac1d2"
   },
-  "task_history": []
+  "task_history": [],
+  "experimental_candidates": {
+    "v0.1.0-rc.3": {
+      "pointer": "deliverables/candidates/v0.1.0-rc.3.json",
+      "evaluation": "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
+      "manifest_sha256": "e07d9f4eb48cf52b35ef37d6e6e238d2599f95417b826c0c94bb38f0e5ce4387"
+    }
+  }
 }
