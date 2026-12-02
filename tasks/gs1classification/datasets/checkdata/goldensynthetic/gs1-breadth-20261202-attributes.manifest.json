@@ -1,0 +1,38 @@
+{
+  "status": "frozen",
+  "splits": {
+    "training": {
+      "path": "datasets/syntheticdata/gs1-breadth-20261202-attribute-curriculum.tsv",
+      "sha256": "1d801865cc285d14e3499674b02fa107ad38ad24861959143d8a478d1ffae1af",
+      "groups": 37,
+      "tested_bricks": 12,
+      "fields": 12,
+      "abstain": 12
+    },
+    "development": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-attributes-development.tsv",
+      "sha256": "b8e9df6a85fe677ca0b7a2f3a078b514a74cd42913e7a48ded4b26a4c9473a8c",
+      "groups": 24,
+      "tested_bricks": 12,
+      "fields": 12,
+      "abstain": 10
+    },
+    "confirmation": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-attributes-confirmation.tsv",
+      "sha256": "323068b26e2a1ad983081ec7ff6e0c6593f6ada82373639a9fd151fc8e480625",
+      "groups": 24,
+      "tested_bricks": 12,
+      "fields": 12,
+      "abstain": 10
+    }
+  },
+  "replay_groups": 72,
+  "training_mix_sha256": "060e4553f094aa58502e1e41f1f28448994b2baff2e81f55d132caa676da6b1c",
+  "method": "Known GPC brick, one authored product per row, explicit field evidence checked against allowed codes. Evaluation groups include unknown fields.",
+  "training_mix": {
+    "output": "assets/sessions/gs1-breadth-20261202/attribute-replay.tsv",
+    "replay_source": "assets/sessions/gs1-five-20261202/attribute-curriculum-native-v2.tsv",
+    "replay_sha256": "7f864f429b35d16ddd64f991341d25e4c1fd9aac6707a4e6872811b6030d6c12",
+    "method": "Project the replay source onto brick, attribute, value, locale and evidence, then append the 37 breadth rows. Keep the original row order using UTF-8, tabs and LF line endings."
+  }
+}

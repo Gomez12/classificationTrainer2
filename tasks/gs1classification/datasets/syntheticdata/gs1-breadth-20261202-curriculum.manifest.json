@@ -1,0 +1,40 @@
+{
+  "dataset": "datasets/syntheticdata/gs1-breadth-20261202-curriculum.tsv",
+  "sha256": "8094d82ba67cf240c9f1c6f760c3e37600f5828afb09ee96d1d3d02c671123cd",
+  "training_group_count": 35,
+  "description_count": 105,
+  "groups_per_brick": 1,
+  "bricks_before": 78,
+  "bricks_after": 109,
+  "new_bricks": 31,
+  "families_before": 13,
+  "families_after": 20,
+  "target_families": {
+    "Cleaning Products": 1,
+    "Health Treatments/Aids": 2,
+    "Waste Management Products": 2,
+    "Household/Office Furniture": 6,
+    "Plumbing/Heating/Ventilation/Air Conditioning": 5,
+    "Automotive Accessories and Maintenance": 2,
+    "Lawn/Garden Supplies": 1,
+    "Tools/Equipment": 2,
+    "Protective Wear": 4,
+    "Small Domestic Appliances": 2,
+    "Electrical Connection/Distribution": 3,
+    "Electrical Cabling/Wiring": 2,
+    "Storage/Haulage Boxes/Crates/Trays (Empty)": 3
+  },
+  "scope": "Each group owns all of its multilingual descriptions. Dataset separated from synthetic and supplier confirmation.",
+  "derived_training": {
+    "query_replay": {
+      "output": "assets/sessions/gs1-breadth-20261202/replay-and-breadth.tsv",
+      "sha256": "2ffbacf8d11ad2fe73e0f2b84b2a7f4d78ef14b21cf0a68285b5b634a3b45581",
+      "method": "Concatenate the data rows of brick-curriculum-v2-extra.tsv and the breadth curriculum in that order under their shared header."
+    },
+    "prototypes": {
+      "output": "assets/sessions/gs1-breadth-20261202/multilingual-prototype-training.tsv",
+      "sha256": "4138a8816867570fee579e9f743270e14888f698ab4acea0b209b3310e9bf96f",
+      "method": "Use one row per breadth curriculum row in its original order. Assign sequential synthetic-breadth-NN group IDs and join English, Dutch and French with a spaced vertical bar. Use Synthetic breadth training as the supplier ID and teacher_reviewed as the review status."
+    }
+  }
+}

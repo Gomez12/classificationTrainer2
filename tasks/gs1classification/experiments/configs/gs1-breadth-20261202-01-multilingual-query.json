@@ -1,0 +1,31 @@
+{
+  "id": "gs1-breadth-20261202-01-multilingual-query",
+  "hypothesis": "A multilingual curriculum adds breadth to the existing semantic query adapter under replay.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 119,
+  "steps": 320,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-development.tsv",
+  "decision": "Hold the catalog and verifier fixed. Compare retrieval on one separately authored product per target brick, then assess the full runtime.",
+  "batch_size": 4,
+  "lr": 1.5e-06,
+  "index_batch_size": 12,
+  "hard_negatives": 20,
+  "training_extra": "assets/sessions/gs1-breadth-20261202/replay-and-breadth.tsv",
+  "initial_adapter": "assets/sessions/gs1-five-20261202/query-adaptation-to-prototypes/adapter",
+  "use_views": true,
+  "training_native": "assets/sessions/gs1-five-20261202/native-curriculum-v8.tsv",
+  "single_view_training": true,
+  "activation_checkpointing": true,
+  "prototype_index": "assets/sessions/gs1-five-20261202/scaled-prototype-fit/catalog-prototypes.pt",
+  "fingerprints": {
+    "datasets/syntheticdata/gs1-breadth-20261202-curriculum.tsv": "8094d82ba67cf240c9f1c6f760c3e37600f5828afb09ee96d1d3d02c671123cd",
+    "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-development.tsv": "412de75893c44f254c1c9560b7e18a3e7f21a92b885b3f3fa16238e52df85ae0",
+    "assets/sessions/gs1-breadth-20261202/replay-and-breadth.tsv": "2ffbacf8d11ad2fe73e0f2b84b2a7f4d78ef14b21cf0a68285b5b634a3b45581",
+    "deliverables/agenttrained/manifest.json": "07cfdafd59e42eeeb9a3fdf3019cb1067cde5ad1ffafe0fb2d6a8a656bd8a247"
+  },
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1"
+}

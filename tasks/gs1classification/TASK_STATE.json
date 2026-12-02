@@ -129,7 +129,38 @@
     "experiments/runs/gs1-five-20261202-88-broader-contrastive-query-training.json",
     "experiments/runs/gs1-five-20261202-89-packaged-supplier-audit.json",
     "experiments/runs/gs1-five-20261202-90-source-replay-audit.json",
-    "experiments/runs/gs1-five-20261202-91-source-replay-audit-retry.json"
+    "experiments/runs/gs1-five-20261202-91-source-replay-audit-retry.json",
+    "experiments/runs/gs1-breadth-20261202-01-multilingual-query.json",
+    "experiments/runs/gs1-breadth-20261202-02-query-runtime-development.json",
+    "experiments/runs/gs1-breadth-20261202-03-prototype-fit.json",
+    "experiments/runs/gs1-breadth-20261202-04-prototype-runtime-development.json",
+    "experiments/runs/gs1-breadth-20261202-05-established-regression.json",
+    "experiments/runs/gs1-breadth-20261202-06-stronger-prototype-fit.json",
+    "experiments/runs/gs1-breadth-20261202-07-stronger-runtime-development.json",
+    "experiments/runs/gs1-breadth-20261202-08-stronger-established-regression.json",
+    "experiments/runs/gs1-breadth-20261202-09-synthetic-brick-confirmation.json",
+    "experiments/runs/gs1-breadth-20261202-10-supplier-brick-confirmation.json",
+    "experiments/runs/gs1-breadth-20261202-11-attribute-breadth.json",
+    "experiments/runs/gs1-breadth-20261202-12-attribute-confirmation.json",
+    "experiments/runs/gs1-breadth-20261202-13-attribute-supplier-regression.json",
+    "experiments/runs/gs1-breadth-20261202-14-end-to-end-baseline.json",
+    "experiments/runs/gs1-breadth-20261202-15-end-to-end-combination.json",
+    "experiments/runs/gs1-breadth-20261202-16-established-pipeline-baseline.json",
+    "experiments/runs/gs1-breadth-20261202-17-established-pipeline-combination.json",
+    "experiments/runs/gs1-breadth-20261202-18-localized-supplier-screen.json",
+    "experiments/runs/gs1-breadth-20261202-19-localized-prototype-fit.json",
+    "experiments/runs/gs1-breadth-20261202-20-localized-development.json",
+    "experiments/runs/gs1-breadth-20261202-21-evidence-gate-fit.json",
+    "experiments/runs/gs1-breadth-20261202-22-evidence-gate-confirmation.json",
+    "experiments/runs/gs1-breadth-20261202-23-evidence-runtime-regression.json",
+    "experiments/runs/gs1-breadth-20261202-24-native-query-continuation.json",
+    "experiments/runs/gs1-breadth-20261202-25-native-query-runtime.json",
+    "experiments/runs/gs1-breadth-20261202-26-localized-supplier-confirmation.json",
+    "experiments/runs/gs1-breadth-20261202-27-localized-incumbent-comparison.json",
+    "experiments/runs/gs1-breadth-20261202-28-native-established-pipeline.json",
+    "experiments/runs/gs1-breadth-20261202-29-native-breadth-pipeline.json",
+    "experiments/runs/gs1-breadth-20261202-30-native-established-supplier.json",
+    "experiments/runs/gs1-breadth-20261202-31-verification.json"
   ],
   "datasets": {
     "brick_synthetic_development_v1": {
@@ -245,6 +276,65 @@
       "families": 6,
       "scope": "Independently authored multilingual Webshop ZIP fixture",
       "sha256": "f99e6b4e987abebbb3361f4fd4aeaa8691a6b349245e30d2eea477fc0b6856b4"
+    },
+    "breadth_20261202_brick_training": {
+      "path": "datasets/syntheticdata/gs1-breadth-20261202-curriculum.manifest.json",
+      "manifest_sha256": "fc62de7d14d11238bf2fc2ba5f827a6c43591a2cc1e2f4cfaa5973c4139f4fa5",
+      "groups": 35,
+      "scope": "Synthetic training in three languages.",
+      "bricks": 35,
+      "families": 13
+    },
+    "breadth_20261202_synthetic_confirmation": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-confirmation.manifest.json",
+      "manifest_sha256": "32b81f7388d8ff7938177ed83f3f5e7640b452b6821bbd30f34b36bade7a8179",
+      "groups": 43,
+      "scope": "Frozen synthetic classification and abstention.",
+      "eligible": 40
+    },
+    "breadth_20261202_supplier_confirmation": {
+      "path": "datasets/checkdata/supplier-brick-panel-v10.manifest.json",
+      "manifest_sha256": "274661669f6076b6d669c271bd72a105f89fe7543455e2853ef6fc1222737167",
+      "groups": 27,
+      "scope": "Frozen original supplier products in three languages.",
+      "bricks": 21,
+      "families": 13,
+      "eligible": 26
+    },
+    "breadth_20261202_attributes": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-attributes.manifest.json",
+      "manifest_sha256": "0cfa8f12b8ae020f082deac8506184cdd7bc3905d5c3cd1a3bab3b205dcf6d58",
+      "groups": 85,
+      "scope": "Synthetic training, development and confirmation for 12 brick and field pairs.",
+      "fields": 12
+    },
+    "breadth_20261202_pipeline": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-end-to-end.manifest.json",
+      "manifest_sha256": "caedee3f6bf7bd799f163ab283369fcf585ee463cf3d6d5bd424f1be7bc20688",
+      "groups": 15,
+      "scope": "Independent synthetic ZIP source-to-result check.",
+      "eligible": 14
+    },
+    "breadth_20261202_localized_supplier": {
+      "path": "datasets/checkdata/gs1-breadth-20261202-localized-supplier.manifest.json",
+      "manifest_sha256": "011eb08ec7bfe4bdcf6f202653c32f74ef97a14fcabb2b30b9a4c21de3ac5d28",
+      "groups": 43,
+      "scope": "Reviewed original Dutch and French training and development."
+    },
+    "breadth_20261202_evidence_gate": {
+      "path": "datasets/checkdata/goldensynthetic/gs1-breadth-20261202-evidence.manifest.json",
+      "manifest_sha256": "1d3d42b1b29c7bcc0ccc7da040c35071c9922099deae4e598b1553f97da4f4d2",
+      "groups": 78,
+      "scope": "Synthetic evidence-sufficiency training, development and confirmation."
+    },
+    "breadth_20261202_localized_supplier_confirmation": {
+      "path": "datasets/checkdata/supplier-localized-breadth-panel-v1.manifest.json",
+      "manifest_sha256": "58289f83838d511f587e7112f0c4077c79a608df08b4552d62709da1df16ff06",
+      "groups": 18,
+      "scope": "Frozen independent Dutch and French supplier confirmation.",
+      "eligible": 17,
+      "bricks": 16,
+      "families": 13
     }
   },
   "checkpoints": [
@@ -426,6 +516,87 @@
         "physical_mac_verified": false
       },
       "decision": "Retain the experimentally validated combined candidate and keep the previous checkpoint available."
+    },
+    {
+      "id": "gs1-breadth-20261202",
+      "started_at": "2026-12-02T22:20:40+00:00",
+      "completed_at": "2026-12-02T23:20:50.714050+00:00",
+      "budget_seconds": 3600,
+      "elapsed_wall_seconds": 3611,
+      "report": "deliverables/CurrentState/gs1-breadth-20261202.html",
+      "candidate": "v0.1.0-exp.2",
+      "stable_release": null,
+      "incumbent_manifest_sha256": "07cfdafd59e42eeeb9a3fdf3019cb1067cde5ad1ffafe0fb2d6a8a656bd8a247",
+      "experimental_checkpoint": {
+        "path": "assets/sessions/gs1-breadth-20261202/combined-candidate.json",
+        "sha256": "f0c045770657fb80efc9466625d1871143625c7dd2a78e11d64df33c338c9192",
+        "version": "v0.1.0-exp.3"
+      },
+      "training_bricks": {
+        "start": 78,
+        "end": 118
+      },
+      "training_families": {
+        "start": 13,
+        "end": 22
+      },
+      "synthetic_exact": {
+        "baseline": 6,
+        "candidate": 13,
+        "groups": 43
+      },
+      "supplier_exact": {
+        "baseline": 5,
+        "candidate": 8,
+        "groups": 27
+      },
+      "new_pipeline_attributes": {
+        "baseline": 2,
+        "breadth": 7,
+        "localized": 8,
+        "expected": 14
+      },
+      "new_pipeline_bricks": {
+        "baseline": 3,
+        "breadth": 7,
+        "localized": 9,
+        "eligible": 14
+      },
+      "established_pipeline_attributes": {
+        "baseline": 6,
+        "breadth": 5,
+        "localized": 5,
+        "expected": 10
+      },
+      "established_pipeline_bricks": {
+        "baseline": 14,
+        "breadth": 14,
+        "localized": 13,
+        "eligible": 21
+      },
+      "localized_checkpoint": {
+        "path": "assets/sessions/gs1-breadth-20261202/combined-native-candidate.json",
+        "sha256": "f30d8aca52ed582cd3484215b7259e6d1ad15fd8647bc64faf4adebee2b9bc41",
+        "version": "v0.1.0-exp.3-native"
+      },
+      "decision": "Keep v0.1.0-exp.2 active and preserve the two experimental combinations locally. The established full-pipeline regression lost an exact brick under the localized variant and one exact attribute under both.",
+      "next_step": "Build reviewed and balanced Dutch and French contrast sets for sibling bricks and insufficient evidence. Establish matched development improvements before another frozen run.",
+      "localized_confirmation": {
+        "groups": 18,
+        "incumbent": 5,
+        "breadth": 8,
+        "native_query": 9,
+        "by_locale": {
+          "nl": {
+            "total": 9,
+            "correct": 3
+          },
+          "fr": {
+            "total": 9,
+            "correct": 6
+          }
+        }
+      }
     }
   ],
   "input_fingerprints": {
@@ -469,7 +640,15 @@
     "structured-quantity-confirmation.manifest.json": "f5d2a7bf0a5691da49710a5fe4b0cbaca965b76c6bb1f9dabf15e5b3853b984c",
     "end-to-end-v4.manifest.json": "0752e7512371e27d74964bc1feb4d7e45e2490661237138ea09b0cf0e07953a7",
     "gs1-five-native-curriculum-v9.manifest.json": "a05c515e66986797de3479970b1f653cf8beafa8fdbf8eecf43bf4bb52785ae7",
-    "gs1-five-quantity-scope-v4.manifest.json": "2e3391347f9bd276655bdfd87656d1b0ff6a186c4f23856c9d36874d5a0bdda2"
+    "gs1-five-quantity-scope-v4.manifest.json": "2e3391347f9bd276655bdfd87656d1b0ff6a186c4f23856c9d36874d5a0bdda2",
+    "gs1-breadth-20261202-attributes.manifest.json": "0cfa8f12b8ae020f082deac8506184cdd7bc3905d5c3cd1a3bab3b205dcf6d58",
+    "gs1-breadth-20261202-confirmation.manifest.json": "32b81f7388d8ff7938177ed83f3f5e7640b452b6821bbd30f34b36bade7a8179",
+    "gs1-breadth-20261202-end-to-end.manifest.json": "caedee3f6bf7bd799f163ab283369fcf585ee463cf3d6d5bd424f1be7bc20688",
+    "gs1-breadth-20261202-evidence.manifest.json": "1d3d42b1b29c7bcc0ccc7da040c35071c9922099deae4e598b1553f97da4f4d2",
+    "gs1-breadth-20261202-localized-supplier.manifest.json": "011eb08ec7bfe4bdcf6f202653c32f74ef97a14fcabb2b30b9a4c21de3ac5d28",
+    "gs1-breadth-20261202-curriculum.manifest.json": "fc62de7d14d11238bf2fc2ba5f827a6c43591a2cc1e2f4cfaa5973c4139f4fa5",
+    "supplier-brick-panel-v10.manifest.json": "274661669f6076b6d669c271bd72a105f89fe7543455e2853ef6fc1222737167",
+    "supplier-localized-breadth-panel-v1.manifest.json": "58289f83838d511f587e7112f0c4077c79a608df08b4552d62709da1df16ff06"
   },
   "task_history": [],
   "pipeline_summary": [
