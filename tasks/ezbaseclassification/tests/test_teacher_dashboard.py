@@ -10,7 +10,7 @@ import unittest
 from framework.methodology.state import digest
 from teacher_dashboard import (
     CURRENT_SUPPLIER, SUPPLIER, Coverage, additional_replay_panel, archive_replay_panel, catalog_panel, coverage_changes,
-    coverage_history, evidence_reach, reach_bar, reviewed_archive_replays, segment_results,
+    coverage_history, evidence_reach, numeric_experiment_panel, reach_bar, reviewed_archive_replays, segment_results,
 )
 
 
@@ -166,6 +166,21 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("5 / 7 exacte classificaties", html)
         self.assertIn("4 / 8 terechte reviews", html)
         self.assertEqual(additional_replay_panel(archives, "a", {"steps": 1104}), "")
+
+    def test_numeric_comparison_uses_frozen_group_and_review_denominators(self):
+        baseline = {"correct": 5, "eligible": 12, "wrong": 2, "reviewed": 4, "controls": 6, "top_ten": 11}
+        suggestions = {"review_with_both_suggestions": 2, "controls": 3}
+        confirmation = {
+            "arms": {"original": baseline, "previous": baseline, "candidate": {**baseline, "correct": 7}},
+            "review_suggestions": dict.fromkeys(("original", "previous", "candidate"), suggestions),
+        }
+        data = {"locked_settings": {"catalog": "a"}, "confirmation": {"all": confirmation},
+                "verified_group_count": 18, "unscored_groups": 2}
+        archives = {"comparison": {"final": {"numeric_200_exact_6h": data}}}
+        html = numeric_experiment_panel(archives, "a")
+        for value in ("18 / 20", "7 / 12", "4 / 6", "11 / 12", "2 / 3", "session-comparison.html"):
+            self.assertIn(value, html)
+        self.assertEqual(numeric_experiment_panel(archives, "b"), "")
 
 
 if __name__ == "__main__":

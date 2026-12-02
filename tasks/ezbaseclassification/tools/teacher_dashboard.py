@@ -189,6 +189,35 @@ def backend_replay_panel(archives, catalog, checkpoint):
     return ""
 
 
+def numeric_experiment_panel(archives, catalog):
+    for session, archive in reversed(archives.items()):
+        data = archive.get("final", {}).get("numeric_200_exact_6h")
+        if not data or data["locked_settings"]["catalog"] != catalog:
+            continue
+        confirmation = data["confirmation"]["all"]
+        rows = []
+        for arm, label in (("original", "Oorspronkelijk model"), ("previous", "Vorige finetuning"),
+                           ("candidate", "Nieuwe finetuning")):
+            score = confirmation["arms"][arm]
+            suggestions = confirmation["review_suggestions"][arm]
+            rows.append((label, exact_text(score["correct"], score["eligible"]), score["wrong"],
+                         exact_text(score["reviewed"], score["controls"]),
+                         exact_text(score["top_ten"], score["eligible"]),
+                         exact_text(suggestions["review_with_both_suggestions"], suggestions["controls"])
+                         if suggestions else "—"))
+        results = table(("Model", "Exact niveau 4", "Fout geclassificeerd", "Terecht in review",
+                         "Exacte klasse in top 10", "Review met beide alternatieven"), rows)
+        measured = data["verified_group_count"]
+        planned = measured + data["unscored_groups"]
+        return (
+            "<h3>Experimentele finetuning met 200 LanceDB-kandidaten</h3>"
+            f"<p>{exact_text(measured, planned)} vooraf geselecteerde productgroepen gemeten op dezelfde "
+            f"artikelen en keuzelijsten.</p>{results}"
+            f"<p class='note'>{session_link(session, 'Sessieverslag en meetmethode')}</p>"
+        )
+    return ""
+
+
 def evidence_reach(task, archives, selection, catalog, selected, preview):
     synthetic, supplier = EvidenceReach(), EvidenceReach()
     matching = set()
@@ -710,12 +739,13 @@ def render_dashboard(task, state, progress, path):
     checkpoint = selection.get("reference_checkpoint")
     additional_replays = additional_replay_panel(archives, catalog, checkpoint)
     backend_replays = backend_replay_panel(archives, catalog, checkpoint)
+    numeric_experiment = numeric_experiment_panel(archives, catalog)
     overview = (
         f"{confirmation}{replay_result}<div class='stats'>{cards}</div>"
         "<p class='note overview-note'>De scores gelden voor de genoemde proeven. "
         "De balken tellen elk getoetst niveau-4-pad één keer binnen de beschikbare, beoordeelde meetdata. "
         "Bij leveranciersartikelen tellen alleen bevestigde referentiepaden mee.</p>"
-        f"{additional_replays}{backend_replays}"
+        f"{numeric_experiment}{additional_replays}{backend_replays}"
     )
     if not latest_replay and (replay_path := state["datasets"].get("protected_catalog_replay")):
         replay_file = task / replay_path
