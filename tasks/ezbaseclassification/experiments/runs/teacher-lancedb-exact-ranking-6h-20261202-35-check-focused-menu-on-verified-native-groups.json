@@ -1,0 +1,165 @@
+{
+  "id": "teacher-lancedb-exact-ranking-6h-20261202-35-check-focused-menu-on-verified-native-groups",
+  "config_version": "1",
+  "run_limit_seconds": 495,
+  "seed": 80261202,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "An article-focused prefix might improve relevance for ambiguous products while exact native routes remain sensitive to order.",
+  "scope": "Score the selected checkpoint with the same focused ordering used in development. Compare its outputs with the hashed natural-order scores and the verified supplier reference routes.",
+  "implementations": {
+    "tools/hill_numeric_selective.py": "65e0ded1f0fee81a34f731c992902d4089eb1cef95d62b28249e77df007308b2",
+    "tools/hill_numeric_model.py": "8fc71802e2db6d03a71a5f832e1d56cc8dfdaafc513556e78d0caaec8412ebde",
+    "tools/hill_numeric_suffix.py": "2dcf43a55e213cb08613e494e2df209cc1274c15707f12cacb9795bf1fb03ec5",
+    "tools/hill_numeric_margin_audit.py": "b177f8a163b5599a30cbcaff3b9be33e8c39b51861e398eb6f434091edde6394",
+    "tools/hill_numeric_data.py": "fbb50136fcb1b1a4762ede4c04871b2b0946173619433f1817b57f8c5912eee2",
+    "tools/hill_numeric_review_suggestions.py": "eee23a044ac73410a62d4df93e011f122f4deb86a5f8ad241ef8c80f0ffcc088"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_selective.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-exact-ranking-6h-20261202-35-check-focused-menu-on-verified-native-groups.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/deliverables/Cliscript/classify.py": "76054fc96c4f1c3c0d4b59469d21a0f8469039ce1c69a5addc7f14b442215de8",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families.json": "7df65e46b381221dbaaf31f07510d3b7e18292f7bcc124f846d9bc9be4f35fa7",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families-training.jsonl.gz": "9720b6e767d863c29ffbcfa808de978f1a8acbcffe0f5e8ac8ab9eb7cdcb5281",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/focus-native-evaluation.jsonl.gz": "946626f9974f75c075ad04896dee421ee296d3ac6834d4a1b2993bc5b3af8965",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/focus-native-reference-scores.jsonl.gz": "ef960966b1660aef8523863e4ef27180bfa7dadf28930fe4a260a0f1846d771a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/locked-exact-ranking-confirmation.json": "bebeb1e6732f080ffe2482729f8d97d072bc8443c4c845bf2a40cf2df31db946",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/adapter_model.safetensors": "4a1166e4b4b2c9de0ffc293867a9d25c0d6d90267c2fba7efea0ee516d189ef6",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/training.json": "6f2f81188fd6c6733b140058ef94d9e02f7a41b037b14c88e16a15021ffdaa1a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/optimizer.pt": "c7bfc3508563584011a76b9f5f64d6c964d217e2b7086461b58b98226d1e4171",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-24-confirm-locked-200-exact-ranking.json": "9232d8d3a66853f2a7f0e8b9a9cf9985309e1ea24e9ac838865bde9abec09fd2",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-25-confirm-locked-200-exact-ranking.json": "a2e50c488695983bb037db263a5daddcb821cc88379826208391bae3f126fb00",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-26-confirm-locked-200-exact-ranking.json": "0b2e3e30f8b7d5c170003f93c0c1bc1df066e322cdd9ad5c73478937df366cb4",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-27-confirm-locked-200-exact-ranking.json": "9cbbb0293a5ee202bc6db1ecf423d94bf0c9a8f9819edbbedeee3575294f4a99",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-28-confirm-locked-200-exact-ranking.json": "e0c5ed54cfe48605bb96b0c62bece44f1376c14a3bd298f93350fb1ec0c81a38",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-29-confirm-locked-200-exact-ranking.json": "b3131ea66638faa43c26b96e002ca809ab442abe2a48fcf9e7b0c5ad9f289a56",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-30-confirm-locked-200-exact-ranking.json": "446b441e47b5ee98487beae7efbfcb6ddac7de6da6aa496cbde50b664b6f4c8d",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-31-confirm-locked-200-exact-ranking.json": "5504e47811579ff4bbd1ae108443e317c008847a9923a591bae02dc07772d4f5",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-32-confirm-locked-200-exact-ranking.json": "c4c90ca1eab15c571d1bafcc0583dc5d7bbd6a756e1d3a395292b29ae1fbed86",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-33-confirm-locked-200-exact-ranking.json": "50335e13f00a2bb222e1e2c08477ab3fa5b5312e7c01222b2d39c1f8461c524e",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-24-confirm-locked-200-exact-ranking.jsonl.gz": "33bf9116fea5402b11097730fc191fd31795d12c6b98a997b2a8aca6611df09d",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-25-confirm-locked-200-exact-ranking.jsonl.gz": "5e60083ef34b17e90f2af9f28cc6169de0b26917dc36b40df9d44132340a7561",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-26-confirm-locked-200-exact-ranking.jsonl.gz": "68663aac0b67e8493dff8a82ea98c5b15c60fb60ed3bec2d614400d3ee763d80",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-27-confirm-locked-200-exact-ranking.jsonl.gz": "aeef5397b611a989f4235993c575247339f03c6b2d7818efa035797df768a7d8",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-28-confirm-locked-200-exact-ranking.jsonl.gz": "16059fcb224fe9025365d5a14f57fe97d044a3cbca31506dbe7177617b5ead9c",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-29-confirm-locked-200-exact-ranking.jsonl.gz": "7872787fcb5715b0f9a0eb74345679be915075c1899b8b714ebc7035e50ce5bb",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-30-confirm-locked-200-exact-ranking.jsonl.gz": "c79abdb6df43266326e1113bcc2cee3f271de23a8dcad37be713340449ca81b9",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-31-confirm-locked-200-exact-ranking.jsonl.gz": "eec7d6d53320307e0b678c187db02392239b1c6cf204ba782d671afa580e0ce5",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-32-confirm-locked-200-exact-ranking.jsonl.gz": "81ab2df816a03f905392ea236e217953ec8cdf508b390bb8867613cf1bab651c",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-33-confirm-locked-200-exact-ranking.jsonl.gz": "5d972e889379dd6649ab0be472cefc5c36a8d3cf81d50e04d5b3e2fef67150db"
+  },
+  "mode": "compare",
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "policy": "reserved_compound_200",
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families-training.jsonl.gz",
+    "records": 252,
+    "sha256": "9720b6e767d863c29ffbcfa808de978f1a8acbcffe0f5e8ac8ab9eb7cdcb5281",
+    "payload_sha256": "f0fd4ec5a0e07656d05567a7ede0994a625c20df4dd4c94540f997b64010dcfe"
+  },
+  "panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/focus-native-evaluation.jsonl.gz",
+      "records": 24,
+      "sha256": "946626f9974f75c075ad04896dee421ee296d3ac6834d4a1b2993bc5b3af8965",
+      "payload_sha256": "61d354d61a22f1c97fa950cfee651815e86dfc7c0a071916b5cd319e7d710827"
+    }
+  ],
+  "selection": [
+    "native-3f574f3f6d31b873bdfa",
+    "native-b41ad4c473e531e0863d",
+    "native-33827df502e265a5d10c",
+    "native-c1b89478893537480c1f",
+    "native-a83a4f7ac2fac1dff754",
+    "native-b50d21aa3afbfc421fb3",
+    "native-a885bd4bf1646491866f",
+    "native-53db90b7b3942b03cbfb",
+    "native-d36a0d9ed79cb34b0b0c",
+    "native-9f9d0f5608f5ec9daf55",
+    "native-7bca44f4ac2ad6c3a97c",
+    "native-92d57abc51ff87e4f1fa",
+    "native-94ca193c229e93bf2ba0",
+    "native-9c077ddfe99a7b37c5d2",
+    "native-ac70cd236277ecbd0e4c",
+    "native-1c2001b15cd1f6a10a3a",
+    "native-e00da733acc3f1aca4ad",
+    "native-cdf7d8574e9f0ca521d8",
+    "native-0f13eeabf91f1571e212",
+    "native-89e54fc52df449be80a7",
+    "native-22b0b84de385fb33b284",
+    "native-25f2917140bea0a90997",
+    "native-85380666c6d649e16ad9",
+    "native-d5910c86eab1f4c77264"
+  ],
+  "shared_prefix": true,
+  "prompt_layout": "tree",
+  "adapters": {
+    "candidate": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031",
+      "steps": 31,
+      "examples": 31,
+      "files": {
+        "adapter_model.safetensors": "4a1166e4b4b2c9de0ffc293867a9d25c0d6d90267c2fba7efea0ee516d189ef6",
+        "training.json": "6f2f81188fd6c6733b140058ef94d9e02f7a41b037b14c88e16a15021ffdaa1a",
+        "optimizer.pt": "c7bfc3508563584011a76b9f5f64d6c964d217e2b7086461b58b98226d1e4171",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+      }
+    }
+  },
+  "decision": {
+    "candidate": {
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    }
+  },
+  "diagnostic_natural_native": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/focus-native-reference-scores.jsonl.gz",
+    "records": 24,
+    "sha256": "ef960966b1660aef8523863e4ef27180bfa7dadf28930fe4a260a0f1846d771a",
+    "payload_sha256": "1a9d1ef85b11edb3aacf497ab15835cfdc0fc9354fda960e438170c5146b23b8"
+  },
+  "session_id": "teacher-lancedb-exact-ranking-6h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 21600,
+  "authorized_budget_seconds": 21600,
+  "started_at": "2026-12-02T08:13:31.591696+00:00",
+  "status": "completed",
+  "elapsed_seconds": 346.139,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T08:23:42.656637+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T08:19:18.041179+00:00"
+}
