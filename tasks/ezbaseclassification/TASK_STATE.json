@@ -1143,7 +1143,21 @@
     "experiments/runs/teacher-broad-input-15m-20261202-07-new-native-language-continuation.json",
     "experiments/runs/teacher-broad-input-15m-20261202-08-compare-language-continuation.json",
     "experiments/runs/teacher-broad-input-15m-20261202-09-frozen-synthetic-confirmation.json",
-    "experiments/runs/teacher-broad-input-15m-20261202-10-confirm-reviewed-supplier.json"
+    "experiments/runs/teacher-broad-input-15m-20261202-10-confirm-reviewed-supplier.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-01-freeze-200-choice-panels.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-03-compare-pilot.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-04-compare-200-retrieval-policies.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-05-remix-full-training.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-07-compare-broad-numeric.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-08-measure-model-query-retrieval.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-09-prepare-balanced-positions.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-10-position-balanced-numeric-fit.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-11-freeze-confirmation-fusion.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-13-compare-position-checkpoints.json",
+    "experiments/runs/teacher-wide-numeric-30m-20261202-14-confirm-wide-numeric.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1231,7 +1245,8 @@
     "numeric_exact_200_reviewed_suppliers_20261202": "datasets/checkdata/numeric-exact-200-reviewed-suppliers-20261202-v1.manifest.json",
     "numeric_exact_200_reviewed_suppliers_extra_20261202": "datasets/checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json",
     "teacher_15m_source_breadth_v1": "datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.manifest.json",
-    "teacher_broad_input_frozen_v1": "datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.manifest.json"
+    "teacher_broad_input_frozen_v1": "datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.manifest.json",
+    "teacher_wide_numeric_frozen_v1": "datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -2243,6 +2258,96 @@
         "adapter_model.safetensors": "a4dbb3898894d7ece179d64d3a46557bd80f41483c23b85db324be927a2968f8",
         "optimizer.pt": "b2c2259f4cd4c2c2310ec741405b2106ffeb7a0822251f8778e3ede42c73cc18"
       }
+    },
+    {
+      "steps": 16,
+      "examples": 32,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0016/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "9055d70469d756b9b36acee9f7800abca35e073ccf664fa2287efe750346dee2",
+        "optimizer.pt": "a343d30c112fcb1b5258cf044aae62fd9403fbb304917be7ff3c173771d367ac"
+      }
+    },
+    {
+      "steps": 40,
+      "examples": 80,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+        "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+      }
+    },
+    {
+      "steps": 80,
+      "examples": 160,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0080/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "1740dd87be8160b4fcf932ebd4f04beb33b7c89af87435f0d07942d57e276d63",
+        "optimizer.pt": "dec173bca95653a2e77e1c18ebd9ae346b24f67bb99cb8994d40777ed59f4dc5"
+      }
+    },
+    {
+      "steps": 24,
+      "examples": 96,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200-step-0024/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "50861fa0c442e8d943f98b6d3e66d3795a6e54152581b1950980238fdae2b079",
+        "optimizer.pt": "130bcb1648e0335009173f8e7a8576dffd2d69849cf1f69b666a5c48b108feb9"
+      }
+    },
+    {
+      "steps": 60,
+      "examples": 240,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200-step-0060/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "e02dbd71d6b78c5db4aa42d735881b051c11d4241bcfc2b5bc77933c0e251c79",
+        "optimizer.pt": "aa1d7784ae459c5ce0d47d13964b205edb3af666b206362a8199ca34d908a1f0"
+      }
+    },
+    {
+      "steps": 116,
+      "examples": 464,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200-step-0116/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "5d85cd1ef815e6240edd9e779b51d6ff8cf59675edd0a468a422ab8c4b1a5a41",
+        "optimizer.pt": "dcd1820146996b4484aec185cdd993ccb840f4d3e28e7b4d175b9d084932d272"
+      }
+    },
+    {
+      "steps": 20,
+      "examples": 80,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric-step-0020/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "d4fcd0f59895c31fe95e6f5d81ccab2577f033536d421fc9fa76977e12122f19",
+        "optimizer.pt": "06ce217afb13a6aeaf3c2178f2f47fcc3b7b765b0b5e0e7c30f9fb2b96a8119f"
+      }
+    },
+    {
+      "steps": 45,
+      "examples": 180,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric-step-0045/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "b4b6009ff412e6011da2ecd75431f0fd285ba578160208ab027d2890252554f9",
+        "optimizer.pt": "671b63a362d884933da5560fc92113621af88161d12c86812f26c2ab3a68310a"
+      }
+    },
+    {
+      "steps": 81,
+      "examples": 324,
+      "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric-step-0081/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "63eac709d1ce0a9367dbe7a2e972ede7474b2569effc73a968d41e066684e813",
+        "optimizer.pt": "4d355f3916a38054a4131ccf3078b7286cb98ba4c374f580ed5f7f60d45812fd"
+      }
     }
   ],
   "evaluations": [
@@ -2302,7 +2407,9 @@
     "experiments/evaluations/teacher-broad-input-15m-20261202.json",
     "experiments/evaluations/teacher-broad-input-15m-20261202-04-compare-batched-checkpoints.json",
     "experiments/evaluations/teacher-broad-input-15m-20261202-08-compare-language-continuation.json",
-    "experiments/evaluations/teacher-broad-input-15m-20261202-09-frozen-synthetic-confirmation.json"
+    "experiments/evaluations/teacher-broad-input-15m-20261202-09-frozen-synthetic-confirmation.json",
+    "experiments/evaluations/teacher-wide-numeric-30m-20261202.json",
+    "experiments/evaluations/teacher-wide-numeric-30m-20261202-14-confirm-wide-numeric.json"
   ],
   "known_problems": [
     "Some exact supplier reference paths never enter the review shortlist. The development panel offered ten of 17 eligible targets, and the independent confirmation offered eight of ten. Tail filtering cannot recover absent paths.",
@@ -2336,10 +2443,13 @@
     "Wide LanceDB menus can cover the correct path while the numeric model still selects a close sibling or abstains.",
     "The confirmed 128-step adapter reached 13/20 exact on the small synthetic confirmation panel. Some exact paths still never reach the model.",
     "On the strict new synthetic confirmation, only 3/16 verified leaves entered the shortlist. Both adapters were 1/16 exact.",
-    "Supplier caption anchors remain provisional for training. A substantial share of scanned articles requires reviewed labels or richer evidence."
+    "Supplier caption anchors remain provisional for training. A substantial share of scanned articles requires reviewed labels or richer evidence.",
+    "Protected fusion offered only 21/30 exact paths on the new synthetic confirmation, limiting numeric selection.",
+    "Repeated training on catalog-caption examples reduced independent development coverage despite completing the broad curriculum."
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Continue at 200 candidates from the selected numeric adapter. Expand real supplier supervision and improve missing-option recall on new independent families before any promotion.",
     "Broaden verified supplier labels and improve top-eight candidate retrieval for the omitted families before another broad fine-tune. Preserve a new group-disjoint confirmation set.",
     "Continue from the retained 128-step adapter after assembling source-shaped, independently reviewed training groups with hard same-family negatives and ambiguous cases. Use a fresh protected set and compare against both the retained adapter and the selected preview.",
     "Evaluate the selected review ranking under the existing classification gate on additional verified native ambiguities.",
@@ -2787,6 +2897,15 @@
       "evaluation": "experiments/evaluations/teacher-broad-input-15m-20261202.json",
       "report": "deliverables/Reports/session-teacher-broad-input-15m-20261202.html",
       "status": "completed"
+    },
+    {
+      "id": "teacher-wide-numeric-30m-20261202",
+      "started_at": "2026-12-02T12:14:43.000847+00:00",
+      "finished_at": "2026-12-02T12:39:57.557254+00:00",
+      "experimental_seconds": 1035.175,
+      "evaluation": "experiments/evaluations/teacher-wide-numeric-30m-20261202.json",
+      "report": "deliverables/Reports/session-teacher-wide-numeric-30m-20261202.html",
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -2992,7 +3111,8 @@
     "checkdata/numeric-exact-200-reviewed-suppliers-20261202-v1.manifest.json": "90c85bcddaea1c6ec4ab5726f434cfb62a4f8d213d1c3538a031acb13d404b23",
     "checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json": "ad6291d6c18285cc967fb56bd9c614fcb087e6d5862f087cdcd9ac763e7f8026",
     "checkdata/goldensynthetic/teacher-15m-source-breadth-v1.manifest.json": "5558522e42b0e50b40e9f33d1365daaf19a588f3f053e89f84be75226fabdbb5",
-    "checkdata/goldensynthetic/teacher-broad-input-frozen-v1.manifest.json": "6829333cedd5a066d72b107bf8057522a6b27404ad7d896e60406e77d49a6fef"
+    "checkdata/goldensynthetic/teacher-broad-input-frozen-v1.manifest.json": "6829333cedd5a066d72b107bf8057522a6b27404ad7d896e60406e77d49a6fef",
+    "checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.manifest.json": "35df46661813f52d189ed69f282b19e7eda1701e0e45b5e3dbaa4fdec76851fe"
   },
   "task_history": [
     {
@@ -4936,6 +5056,92 @@
         }
       },
       "promotion": "experimental only"
+    },
+    "wide_numeric_cuda_teacher_route": {
+      "status": "held_out_numeric_adaptation_measured",
+      "selected": {
+        "checkpoint": {
+          "steps": 40,
+          "examples": 80,
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+          "files": {
+            "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+            "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+            "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+          }
+        },
+        "margin": 2.0,
+        "reference_margin": 2.0,
+        "retrieval": "protected_fusion",
+        "source": "Locked after review of all three fitting runs on identical development menus. Pilot step 40 retained 14/46 synthetic exact, 12 wrong and 9/10 correct reviews, with 14/15 exact and zero wrong on the known original supplier regression.",
+        "confirmation": {
+          "path": "tasks/ezbaseclassification/experiments/evaluations/teacher-wide-numeric-30m-20261202-14-confirm-wide-numeric.json",
+          "sha256": "4677c49a7b98b44e993c07e8aad2d5e9c44f79d956e89abe9766fdeceba31786"
+        }
+      },
+      "evaluations": {
+        "teacher-wide-numeric-30m-20261202-01-freeze-200-choice-panels": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/manifest.json",
+          "sha256": "99ab43a259f0b93cccc2be8e89df8bc316a51e1b47f11aa895281a87e85432d2"
+        },
+        "teacher-wide-numeric-30m-20261202-02-pilot-numeric-200": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200.json",
+          "sha256": "15ebc5270669e8c48fda9b1d937472257854f33f5c6c036dcec420d03a5204b7"
+        },
+        "teacher-wide-numeric-30m-20261202-03-compare-pilot": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-03-compare-pilot.json",
+          "sha256": "6ded8bf4c975d5331390e54008b879b787b6177477eb6bafe8e8c48d91404f7b"
+        },
+        "teacher-wide-numeric-30m-20261202-04-compare-200-retrieval-policies": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-04-compare-200-retrieval-policies.json",
+          "sha256": "fdd2cbb79ef4e4e05aa4e54ab359634359e10cfce33caa4372a9f71ade31a2a3"
+        },
+        "teacher-wide-numeric-30m-20261202-05-remix-full-training": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-05-remix-full-training-manifest.json",
+          "sha256": "e2078757d3bc0358511e37062b4002ecb192f70cac6a492f9525442ee0a2ec0d"
+        },
+        "teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-06-fit-broad-numeric-200.json",
+          "sha256": "ac5cd5a6bc9065df5674c7474f44212e7be982cd44ebe58401888fb1645f3ea8"
+        },
+        "teacher-wide-numeric-30m-20261202-07-compare-broad-numeric": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-07-compare-broad-numeric.json",
+          "sha256": "b0e7360f238733ac3625909b9d168afd7e3979d76028103cb9b795b9112e4729"
+        },
+        "teacher-wide-numeric-30m-20261202-08-measure-model-query-retrieval": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-08-measure-model-query-retrieval.json",
+          "sha256": "69feaa829d8669dbb128adbb7aa7c945b3c29e12712b49930e587c2a02507eba"
+        },
+        "teacher-wide-numeric-30m-20261202-09-prepare-balanced-positions": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-09-prepare-balanced-positions-manifest.json",
+          "sha256": "deda1c6e3e44900dd9acfc9a72e76247738b2ad1b28f5fbfa79266bd4ffa7ce5"
+        },
+        "teacher-wide-numeric-30m-20261202-11-freeze-confirmation-fusion": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-11-freeze-confirmation-fusion.json",
+          "sha256": "1eb3e8c6d19bc3e53b857ccde4ce5cf862869612b849f7161199968916912a54"
+        },
+        "teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-12-retry-position-balanced-numeric.json",
+          "sha256": "a65f01ff7a3cd8ae617f777a96c3c9700ea41ac7b8f5df2b55465921dc74c95b"
+        },
+        "teacher-wide-numeric-30m-20261202-13-compare-position-checkpoints": {
+          "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-13-compare-position-checkpoints.json",
+          "sha256": "3fee062b1510a56ff622b1c87d1a7be9426b1d77b3e7920ecf6035393edf3020"
+        },
+        "teacher-wide-numeric-30m-20261202-14-confirm-wide-numeric": {
+          "path": "tasks/ezbaseclassification/experiments/evaluations/teacher-wide-numeric-30m-20261202-14-confirm-wide-numeric.json",
+          "sha256": "4677c49a7b98b44e993c07e8aad2d5e9c44f79d956e89abe9766fdeceba31786"
+        }
+      },
+      "candidate_policy": {
+        "path": "tasks/ezbaseclassification/experiments/configs/wide-numeric-teacher-policy-v1.json",
+        "sha256": "f8f0a0e1148f32bdd56744610daa68596b8b2b98ad66a5431d272746a7446d0a"
+      },
+      "training_manifest": {
+        "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-05-remix-full-training-manifest.json",
+        "sha256": "e2078757d3bc0358511e37062b4002ecb192f70cac6a492f9525442ee0a2ec0d"
+      },
+      "promotion": "experimental only"
     }
   },
   "teacher_followup_series": {
@@ -4969,5 +5175,11 @@
       "status": "paused_at_review",
       "reason": "The previous workspace-local model adapter and experiment payloads were unavailable. The committed review remains recoverable."
     }
+  },
+  "teacher_candidate_policy": {
+    "path": "experiments/configs/wide-numeric-teacher-policy-v1.json",
+    "sha256": "f8f0a0e1148f32bdd56744610daa68596b8b2b98ad66a5431d272746a7446d0a",
+    "candidate_count": 200,
+    "review_label": 0
   }
 }

@@ -6,6 +6,8 @@ The [task specification](TASK_SPEC.md) is a copy of the current product-classifi
 
 ## Teacher session
 
+Use **200 level-4 candidates** for EZ-base fine-tuning, development evaluation, and frozen confirmation. The numeric route scores candidates 1 through 200 with a separate review option 0. Keep the candidate paths and order identical across comparison arms. The versioned [Teacher candidate policy](experiments/configs/wide-numeric-teacher-policy-v1.json) records this default.
+
 The [CurrentState dashboard](deliverables/CurrentState/index.html) shows model quality, training outcomes, and progress through the catalog. The [report archive](deliverables/Reports/index.html) retains the detailed session pages. The [first session report](deliverables/Reports/session-teacher-30m-20261123.html) covers the 30-minute baseline. The [two-hour session report](deliverables/Reports/session-teacher-hill-20261123.html) covers the source breadth and adaptation experiments.
 
 The [session archive](experiments/evaluations/teacher-30m-20261123.json) pins the task definition, official catalog, model revision, experiment configurations and recorded results. Training data and retained checkpoints are referenced by local path and content hash. The authored [Golden Synthetic dataset](datasets/checkdata/goldensynthetic/teacher-breadth-v1.manifest.json) includes separately frozen development and confirmation sets.

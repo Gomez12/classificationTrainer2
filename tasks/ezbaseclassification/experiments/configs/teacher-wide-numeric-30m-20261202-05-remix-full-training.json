@@ -1,0 +1,36 @@
+{
+  "id": "teacher-wide-numeric-30m-20261202-05-remix-full-training",
+  "hypothesis": "Training negatives can reflect the selected 200-path search while respecting reserved families and fixed answers.",
+  "mode": "remix",
+  "width": 200,
+  "models": [],
+  "seed": 2026120230,
+  "retrieval_policy": "protected_fusion",
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "exclusions": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "protected_panels": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv"
+  ],
+  "training": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/training.json",
+  "output": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-05-remix-full-training.json",
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_remix.py": "864aa692c76aeb6004fad14581db3cfe66ff16d6b64f25df59e7e5857f6263a6",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_retrieval.py": "6e8bad9330539437c34aff0e7c60cf9ec1b0a6080348739dd86f65cf6c82081e",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/training.json": "6fab7d97f7c54fe9638c8b37b4dc50cb01dff25aab0aa40a472063862d40e46c",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv": "e10e9860b15372a93c66fecc366d0a1d59600db9732e2d9baccab75da46dd3d9",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv": "fc41c176f55b80a94a6b7a47a1c197ef4d1e735dd82acc0643d1ae0c38bf159e",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv": "941a0860f901aeb664c0d272c1c422a7807f2e746d026606e7e97cf3837daf0f"
+  },
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_remix.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-wide-numeric-30m-20261202-05-remix-full-training.json"
+  ]
+}

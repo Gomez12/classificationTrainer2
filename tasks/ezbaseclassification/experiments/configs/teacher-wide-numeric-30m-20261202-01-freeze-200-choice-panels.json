@@ -1,0 +1,49 @@
+{
+  "id": "teacher-wide-numeric-30m-20261202-01-freeze-200-choice-panels",
+  "hypothesis": "Widening the common retrieval menu to 200 recovers exact candidates for the previously omitted cases.",
+  "width": 200,
+  "mode": "freeze",
+  "models": [],
+  "seed": 2026120230,
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_numeric.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-wide-numeric-30m-20261202-01-freeze-200-choice-panels.json"
+  ],
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "exclusions": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "minimum_family_count": 320,
+  "curricula": [
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-03-batched-native-continuation-curriculum.json",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-07-new-native-language-continuation-curriculum.json"
+  ],
+  "panels": {
+    "original development": "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+    "source development": "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv",
+    "difficult synthetic regression": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/strict-frozen-synthetic.tsv",
+    "original supplier regression": ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/strict-reviewed-original-supplier.tsv",
+    "frozen confirmation": "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv"
+  },
+  "protected_panels": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-03-batched-native-continuation-curriculum.json": "ed27f48e139ce364437d10c0b49125594555b08a03534957c87a54334c56336f",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/teacher-broad-input-15m-20261202-07-new-native-language-continuation-curriculum.json": "92d4e9a41fd41a28aa95419f854753e156b18a66eaaed44e124300da8b8b3fc7",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv": "e10e9860b15372a93c66fecc366d0a1d59600db9732e2d9baccab75da46dd3d9",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/strict-frozen-synthetic.tsv": "04f359afe1bc4012a0d8b6d5c68b682ebae356470041d6fb00cfe8bb7acb3b31",
+    ".artifacts/ezbaseclassification/teacher-broad-input-15m-20261202/strict-reviewed-original-supplier.tsv": "6315d9bc45bb63367ee573071ce9e81d3edc8e03fd4806cf336fb492d4894180",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv": "941a0860f901aeb664c0d272c1c422a7807f2e746d026606e7e97cf3837daf0f",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv": "fc41c176f55b80a94a6b7a47a1c197ef4d1e735dd82acc0643d1ae0c38bf159e",
+    "tasks/product-classification/deliverables/agenttrained/runtime/retrieval.py": "92ad33858d7191913fa3a067a4f945d680666cbc3bdf6164cd540dea3818a0f9",
+    "tasks/product-classification/deliverables/agenttrained/runtime/catalog.py": "9d58572587f646f80c7dc6ad2c579945f060d662291e0dea1136a45248cc07b6"
+  },
+  "output": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen"
+}
