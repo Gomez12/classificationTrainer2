@@ -1,0 +1,57 @@
+{
+  "initial_scores": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-08-score-cuda-reference.json",
+  "alternate_scores": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-37-score-reordered-development.json",
+  "arm": "reference",
+  "panel": "development",
+  "decision": {
+    "class_margin": 0.5,
+    "review_margin": 1.5,
+    "weight": 0.5
+  },
+  "grid": {
+    "class_gap": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "review_gap": [
+      3,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "review_strength": [
+      2,
+      3,
+      4,
+      6,
+      10,
+      99
+    ]
+  },
+  "id": "teacher-breadth-first-2h-20261202-44-assess-adaptive-order",
+  "mode": "analysis",
+  "hypothesis": "Look for a second-score trigger that preserves the full two-order exact, wrong and appropriate review counts on prior development.",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [],
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-44-assess-adaptive-order.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_adaptive_order.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-44-assess-adaptive-order.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_adaptive_order.py": "996a13f0f8795d69610289eee5743bc0e4ae873145d7a99f8e2f717e2afc6db1",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-08-score-cuda-reference.json": "2ef6e5b8a2439467ae28b80b74a52a470e2424b41b783b0a20463a0f0212eb2b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-37-score-reordered-development.json": "f328f38c63bb79ba05cec383fa87613de8d3a04c25d39fbf2aaa4774a0490320",
+    "tasks/ezbaseclassification/tools/teacher_wide_calibration.py": "a531330d1671287b994590714b131734642e4586616d47daf3e54da5687a1fb8",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814"
+  }
+}

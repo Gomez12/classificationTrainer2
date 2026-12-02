@@ -1,0 +1,86 @@
+{
+  "id": "teacher-breadth-first-2h-20261202-62-confirm-qualifier-pairs",
+  "mode": "evaluate",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "batch_size": 4,
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-62-confirm-qualifier-pairs.json",
+  "hypothesis": "Confirm whether explicit qualifier contrast improves both-variant exact outcomes on 48 previously unopened families.",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_numeric.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-62-confirm-qualifier-pairs.json"
+  ],
+  "panels": {
+    "qualifiers": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-59-freeze-qualifier-pairs-confirmation.json",
+    "qualifiers_rotated": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/62-confirm-qualifier-pairs-confirmation-rotated.json"
+  },
+  "challengers": [
+    {
+      "steps": 48,
+      "examples": 192,
+      "path": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-60-fit-qualifier-pairs-step-0048/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "e1acc042b731d24330d7b4c780b2b9a0c32090d5c90cef71eb2d0cf7954a6a30",
+        "optimizer.pt": "632f13d16628bf54d14261cfcf27a5782147ab027428b5231cb16613f1193436"
+      }
+    }
+  ],
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "margins": {
+    "reference": 2.0,
+    "step_48": 2.0
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/configs/wide-numeric-teacher-policy-v1.json": "f8f0a0e1148f32bdd56744610daa68596b8b2b98ad66a5431d272746a7446d0a",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/development.json": "bf90ad804f75e2a09470b0428a37f8c79951ba6997bbaa1b12fd4af8358c0d3c",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-59-freeze-qualifier-pairs-confirmation.json": "a6b5111cc9c60e704acf4baf1f0b1cf54704aa374c020a086a79bec5073cf0fd",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/62-confirm-qualifier-pairs-confirmation-rotated.json": "c7040aa4df5498103433046424a24eac5ace8ea6b20be3a34a80313e12a30123",
+    "tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-62-confirm-qualifier-pairs-protocol.json": "560be23daaef4e1261ec7e7e032d2e4e056631c28a498961439e029feb6a7e98"
+  }
+}

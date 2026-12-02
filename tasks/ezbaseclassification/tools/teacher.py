@@ -61,6 +61,10 @@ def render_session_report(progress, state, report):
         ("Task definition", state["task_version"]), ("Framework", state["framework_version"]),
         ("Model", progress["model"]["id"]), ("Scheduled end (UTC)", progress["deadline"]),
         ("Authorized experimental budget", f"{progress['budget_seconds'] / 60:g} minutes"),
+        *([("Elapsed session time", f"{progress['wall_seconds'] / 60:.1f} minutes")] if "wall_seconds" in progress else []),
+        *([("Bounded experiment runtime", f"{progress['experimental_seconds'] / 60:.1f} minutes")]
+          if "experimental_seconds" in progress else []),
+        *([("Accelerator", accelerator)] if (accelerator := progress.get("environment", {}).get("accelerator")) else []),
         ("Cadence", cadence),
         ("Stable release", state["stable_release"] or "Pending"),
     ])), ("DirtyInput inventory", table(("Archive", "Articles", "Source groups", "Format", "Declared language",
@@ -156,7 +160,7 @@ def render_session_report(progress, state, report):
                 [(name, row["eligible"], row["historical_exact"], row["current_exact"], row["current_offered"],
                   f"{row['current_reviewed']}/{row['controls']}") for name, row in groups.items()],
             )))
-    sections.insert(0, ("Overview", "<p><a href='index.html'>Open the progress dashboard</a></p>"))
+    sections.insert(0, ("Overview", "<p><a href='../CurrentState/index.html'>Open the progress dashboard</a></p>"))
     draft = report.with_suffix(".tmp")
     render(draft, "EZ-base classification", progress["phase"], sections)
     if progress["status"] not in TERMINAL:

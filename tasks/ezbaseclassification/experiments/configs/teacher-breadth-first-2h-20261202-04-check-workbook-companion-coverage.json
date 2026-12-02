@@ -1,0 +1,41 @@
+{
+  "id": "teacher-breadth-first-2h-20261202-04-check-workbook-companion-coverage",
+  "width": 200,
+  "models": [],
+  "mode": "workbook-coverage",
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "exclusions": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "previous_panels": [
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv"
+  ],
+  "source_root": "tasks/ezbaseclassification/input/DirtyInputData",
+  "workbook": {
+    "name": "Download/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE/Sortimentsänderungen_2026-10_ABB_AEG_BJE_SUJ_EVE.xlsx",
+    "sha256": "6dbc733fb4e3bc3343217deb0baeb57058ea176dc5c2af9be0f8c10494e0c866"
+  },
+  "bmecat": {
+    "name": "Download/BMEcat3.1_ETIM10_2026-10_EGH-SUJ.xml",
+    "sha256": "eecf2c8c606f1429ea57bea24af6da29faf79528c777af143e1f21e8ced27291"
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_workbook_join.py": "0cd9bbece22479ff208dcf08276365828c498e4eb3468b85fc59ef65dc2c5b73",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-breadth-v1.tsv": "c5519fb79b626b6345f9bf99f813adc6fd11e8169292ed89f5745f53bd6afe0b",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.tsv": "e10e9860b15372a93c66fecc366d0a1d59600db9732e2d9baccab75da46dd3d9",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-broad-input-frozen-v1.tsv": "fc41c176f55b80a94a6b7a47a1c197ef4d1e735dd82acc0643d1ae0c38bf159e",
+    "tasks/ezbaseclassification/datasets/checkdata/goldensynthetic/teacher-wide-numeric-frozen-v1.tsv": "941a0860f901aeb664c0d272c1c422a7807f2e746d026606e7e97cf3837daf0f",
+    "tasks/ezbaseclassification/tools/hill_reconcile_assortment_descriptions.py": "79929e9b7023849ae4805b65b398ef5f08d6ac34aaf061a4fcfab0ac27f1fc0f",
+    "tasks/ezbaseclassification/tools/teacher_supplier_curriculum.py": "01750e6ada07c5a791832eb618897864a22c2088c836262fe042ad8a1a3daddc"
+  },
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-04-check-workbook-companion-coverage.json",
+  "hypothesis": "An exact ABB SKU and current GTIN match supplies independent physical descriptions for otherwise sparse workbook rows.",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_workbook_join.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-04-check-workbook-companion-coverage.json"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "cohorts": [
+    {
+      "id": "genuine_unselected_variant",
+      "limit": 16,
+      "positive": false,
+      "origin": [
+        "synthetic"
+      ],
+      "source": [
+        "unselected_variant"
+      ],
+      "files": [
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-21-build-context-groups.json"
+      ]
+    },
+    {
+      "id": "verified_original",
+      "limit": 35,
+      "positive": true,
+      "origin": [
+        "supplier"
+      ],
+      "files": [
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-18-build-remaining-groups.json"
+      ]
+    },
+    {
+      "id": "authored_supplier_wording",
+      "limit": 70,
+      "positive": true,
+      "origin": [
+        "supplier_paraphrase"
+      ],
+      "files": [
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-40-build-native-paraphrases.json"
+      ]
+    },
+    {
+      "id": "qualified_hierarchy",
+      "limit": 51,
+      "positive": true,
+      "origin": [
+        "synthetic"
+      ],
+      "files": [
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-21-build-context-groups.json"
+      ]
+    },
+    {
+      "id": "broad_catalog",
+      "limit": 110,
+      "positive": true,
+      "origin": [
+        "synthetic"
+      ],
+      "files": [
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-01.json",
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-02.json",
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-03.json",
+        ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-04.json"
+      ]
+    }
+  ],
+  "exclusions": "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json",
+  "minimum_rows": 230,
+  "id": "teacher-breadth-first-2h-20261202-46-build-order-consistency-curriculum",
+  "mode": "dataset",
+  "hypothesis": "Select independent guarded families that combine verified original fields, natural wording, variant distinctions and true ambiguity.",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [],
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-46-build-order-consistency-curriculum.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_pair_curriculum.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-46-build-order-consistency-curriculum.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_pair_curriculum.py": "e82fe00d1a58a9dae146f2d3a573dd4b8d1952b1950ac5adaac420b16ff44e6d",
+    "tasks/ezbaseclassification/datasets/checkdata/million-training-exclusions-v1.manifest.json": "f8611119ae58e664d62ccc9990148372861e70afcca6980e3c162902ca92a828",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-18-build-remaining-groups.json": "9c3322bd68b155bc5b7a497acc4c6ffa0763a67a4b870c2de40a9e7c00f48175",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-21-build-context-groups.json": "0634b4add54ed7bbdf0cb3c7c576ea7606a2347bd35be67d237fc121bda9cbb8",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-40-build-native-paraphrases.json": "45a370b50aef988e80dd33f50501d4876a4e467afb4a9a4786820443522add8d",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-01.json": "291e0f30ebac651429bac1c5395be4914bf03aee207c50b4e7e96c8dbae59ccc",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-02.json": "e5b745a033de19b746f6b22c66a2872e45174b2ea585dd56887e9792efdcbe07",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-03.json": "1f7e7072e76cb5044fa21ea1fbecbdda203d6e8e178f95def51f6706b5f9a874",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/training-04.json": "eddfaa8aa11820037cc35701b0b1956fed2f2e17e4f8db077dd1b2fc09da5012",
+    "tasks/ezbaseclassification/tools/teacher_wide_breadth_dataset.py": "6e04c04c438e6637a9bc6be030d750d813f96ace6d07267a40807d92aa53bb78",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25"
+  }
+}

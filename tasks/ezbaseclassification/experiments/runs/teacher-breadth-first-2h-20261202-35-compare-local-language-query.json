@@ -1,0 +1,87 @@
+{
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "panels": {
+    "original development": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-original-development-reference.json",
+    "source development": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-source-development-reference.json",
+    "difficult synthetic regression": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-difficult-synthetic-regression-reference.json",
+    "original supplier regression": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-original-supplier-regression-reference.json",
+    "previous independent synthetic": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-previous-independent-synthetic-reference.json"
+  },
+  "retain": [
+    155,
+    175,
+    190
+  ],
+  "id": "teacher-breadth-first-2h-20261202-35-compare-local-language-query",
+  "mode": "retrieve",
+  "hypothesis": "Replace the previous Dutch-only single-format query with a short evidence-grounded localized phrase and protected shortlist completion.",
+  "width": 200,
+  "seed": 20261202200,
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-35-compare-local-language-query.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_type_retrieval.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-35-compare-local-language-query.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_type_retrieval.py": "f65b0513a9718cf3c16b72ecbb6632e958ee0f5060e6591e6be25bc335df8a18",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-original-development-reference.json": "41b2e4175806e68c8a9b89589123ce1f2751024ff7ed30a8a79b58f3b057c6b3",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-source-development-reference.json": "2138dc57ada70109536fe896fc635f735e14e754eac8dbc0001470a06f01dac6",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-difficult-synthetic-regression-reference.json": "a722d4a0bcb89e8950041c95f1b6e07b9e88ed7ad253eec7085379ce4ac33cc6",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-original-supplier-regression-reference.json": "7fb6d421b8ba53c9817a6b7a94f4fb130b3c8024170d2984732a2c147fc71188",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-26-compare-cuda-semantic-recall-previous-independent-synthetic-reference.json": "9ead71e441a98828c794fef921bd41eb709f45f340f58f6503b45b21464639f1",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_query.py": "729787d52e9c0a5d45ba94402a5da847248b1cbb076d316506bb3a5d19cd4498"
+  },
+  "session_id": "teacher-breadth-first-2h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 430,
+  "started_at": "2026-12-02T13:37:33.414069+00:00",
+  "status": "completed",
+  "elapsed_seconds": 90.683,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T14:43:11.910201+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T13:39:04.221109+00:00",
+  "review": {
+    "assessment": "The localized query improves exact candidate presence from 70 to 71 of 91, with no losses. Only 35 of 107 inputs return usable terms.",
+    "decision": "Keep protected fusion for confirmation. Test whether numeric decision quality benefits from a second ordering of the very same 200 candidates.",
+    "bottleneck": "The additional CUDA generation pass costs 89 seconds on 107 cases for one exact recall gain, without demonstrated classification improvement.",
+    "examples": [
+      "The German heating description yields a phrase containing Wärmepumpe and recovers its exact path. It does not recover any additional Festo or lubricant product."
+    ],
+    "new_golden_groups_measured": 0,
+    "new_golden_families_measured": 0,
+    "paired_cases_per_minute": 72.1
+  },
+  "result_sha256": "8fb4b79a83c4336cd102045025ae1664ad77b74ab2d0365cf0012c01c210d373"
+}

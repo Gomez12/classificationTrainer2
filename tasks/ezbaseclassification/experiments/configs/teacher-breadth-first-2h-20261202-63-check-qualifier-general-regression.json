@@ -1,0 +1,81 @@
+{
+  "id": "teacher-breadth-first-2h-20261202-63-check-qualifier-general-regression",
+  "mode": "evaluate",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "reference": {
+    "steps": 48,
+    "examples": 192,
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-60-fit-qualifier-pairs-step-0048/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "e1acc042b731d24330d7b4c780b2b9a0c32090d5c90cef71eb2d0cf7954a6a30",
+      "optimizer.pt": "632f13d16628bf54d14261cfcf27a5782147ab027428b5231cb16613f1193436"
+    }
+  },
+  "batch_size": 4,
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-63-check-qualifier-general-regression.json",
+  "hypothesis": "Check old confirmed source, physical and natural panels before changing the selected numeric route.",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_numeric.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-63-check-qualifier-general-regression.json"
+  ],
+  "panels": {
+    "physical": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json",
+    "physical_rotated": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-physical-rotated.json",
+    "natural": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-28-freeze-natural-confirmation.json",
+    "natural_rotated": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-natural-rotated.json",
+    "original_supplier": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json",
+    "original_supplier_rotated": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-original_supplier-rotated.json"
+  },
+  "challengers": [],
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "margins": {
+    "reference": 2.0
+  },
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/experiments/configs/wide-numeric-teacher-policy-v1.json": "f8f0a0e1148f32bdd56744610daa68596b8b2b98ad66a5431d272746a7446d0a",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json": "f350ab2d977405e90be47d363533e048cac4b22b5c1bdb65a8fcf2cee7df82f7",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-physical-rotated.json": "61d303176f3b662e3512339ee6b2a046efbf9225724cb067c17254b0d00c39f8",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-28-freeze-natural-confirmation.json": "7a973e390ff6b29ec94edf9dfc8196dc76d6a54b1ae63cf083fe985b4538ea53",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-natural-rotated.json": "73cbfd02a27a4af5d83d56dc4c79d9a17df2d9d066a162dc667c58f2a286870c",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json": "a6621fddc7c379cfb2bd9f7110d57edc88e491feaf36cc75e275af92757d123b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/locked-confirmation-original_supplier-rotated.json": "852b2736a52909784e9edc642e811d54e80f20af531a3b75783c820a9101aedd"
+  },
+  "quality_gate": "Require nondecreasing exact and appropriate-review counts and nonincreasing wrong decisions on every previously locked general cohort."
+}

@@ -1,0 +1,73 @@
+{
+  "original": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "current": {
+    "steps": 56,
+    "examples": 222,
+    "path": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-22-fit-context-groups-step-0056/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "9c29c34190aa8d2d6cd47ac07753a0fdc4054f69b6d47be77bb420d65738c12b",
+      "optimizer.pt": "de677c8bd439b278af12ae77ababa280346b9df886c26918d67025cdd77fc03d"
+    }
+  },
+  "fractions": [
+    0.15,
+    0.3,
+    0.5,
+    0.7
+  ],
+  "id": "teacher-breadth-first-2h-20261202-30-blend-adapter-weights",
+  "mode": "checkpoint",
+  "hypothesis": "Preserve a controlled fraction of the 1,252-family training path by interpolating compatible original and latest LoRA weights.",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [],
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-30-blend-adapter-weights.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_adapter_blend.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-30-blend-adapter-weights.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_adapter_blend.py": "d3ee5a3aad896d6d1d85671f9e91c80721484fb1b447a289877fd87803a774b5",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference/adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference/adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-22-fit-context-groups-step-0056/reference/adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-22-fit-context-groups-step-0056/reference/adapter_model.safetensors": "9c29c34190aa8d2d6cd47ac07753a0fdc4054f69b6d47be77bb420d65738c12b"
+  },
+  "session_id": "teacher-breadth-first-2h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 100,
+  "started_at": "2026-12-02T13:31:14.485022+00:00",
+  "status": "completed",
+  "elapsed_seconds": 2.615,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T14:43:11.910201+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T13:31:17.258485+00:00",
+  "review": {
+    "assessment": "Four CUDA interpolations were written with distinct tensor hashes from 44 matching LoRA parameters. The original and breadth endpoints share the same versioned architecture.",
+    "decision": "Score the 15-percent breadth interpolation first on the fixed development cases and reuse prior results only where menu fingerprints match.",
+    "bottleneck": "The candidate quality and retained coverage cannot be derived directly from parameter interpolation.",
+    "examples": [
+      "The 0.15 and 0.30 variants have different tensor hashes and identical adapter geometry."
+    ],
+    "new_golden_groups_measured": 0,
+    "new_golden_families_measured": 0,
+    "paired_cases_per_minute": 0.0
+  },
+  "result_sha256": "d9080aa7b633fc0b71aa5a6c1fcf34fba67df0a30cc3ae93bfdf27844663d923"
+}

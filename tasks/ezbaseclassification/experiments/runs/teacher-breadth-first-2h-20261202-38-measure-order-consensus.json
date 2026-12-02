@@ -1,0 +1,79 @@
+{
+  "operation": "assess",
+  "reference_scores": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-08-score-cuda-reference.json",
+  "scores": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-37-score-reordered-development.json",
+  "primary_panel": "development",
+  "alternate_panel": "development",
+  "arms": [
+    "reference"
+  ],
+  "weights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "class_margins": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    4
+  ],
+  "review_margins": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    4
+  ],
+  "id": "teacher-breadth-first-2h-20261202-38-measure-order-consensus",
+  "mode": "analysis",
+  "hypothesis": "Measure combined score stability at no more than five wrong exact issues and at least 19 appropriate review controls.",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [],
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-38-measure-order-consensus.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_order_stability.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-38-measure-order-consensus.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-08-score-cuda-reference.json": "2ef6e5b8a2439467ae28b80b74a52a470e2424b41b783b0a20463a0f0212eb2b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-37-score-reordered-development.json": "f328f38c63bb79ba05cec383fa87613de8d3a04c25d39fbf2aaa4774a0490320",
+    "tasks/ezbaseclassification/tools/teacher_wide_calibration.py": "a531330d1671287b994590714b131734642e4586616d47daf3e54da5687a1fb8"
+  },
+  "session_id": "teacher-breadth-first-2h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 100,
+  "started_at": "2026-12-02T13:45:38.466188+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.816,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T14:43:11.910201+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T13:45:39.418322+00:00",
+  "review": {
+    "assessment": "A fifty-fifty path-aligned average gives 118/128 exact, four wrong, six abstentions, and 19/20 appropriate reviews at class margin 0.5 and review margin 1.5. The best one-pass margin gives 111 exact, five wrong, and 19/20 appropriate reviews.",
+    "decision": "Lock the two-order policy and thresholds before using frozen physical, natural and original supplier confirmation. Keep the original common-margin baseline and the broadest checkpoint for comparison.",
+    "bottleneck": "The second scoring pass adds latency and its development gain may not transfer to original supplier records.",
+    "examples": [
+      "Best catalog path increases from 118 to 122 even before applying margins."
+    ],
+    "new_golden_groups_measured": 0,
+    "new_golden_families_measured": 0,
+    "paired_cases_per_minute": 0.0
+  },
+  "result_sha256": "7dfcfb307490801bb03ddb0932f2d766c9372a8283815c92d1302967ebddd8b0"
+}

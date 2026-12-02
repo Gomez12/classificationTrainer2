@@ -1,0 +1,66 @@
+{
+  "prefixes": [
+    8,
+    16,
+    32,
+    64,
+    100,
+    128,
+    200
+  ],
+  "panels": {
+    "original_supplier": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json",
+    "natural_synthetic": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-28-freeze-natural-confirmation.json",
+    "second_supplier": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-52-freeze-fresh-order-native.json",
+    "paired_unmodified_source": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-43-freeze-wording-transfer-original_original_order.json",
+    "physical_synthetic": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json",
+    "german_pdf_diagnostic": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-54-freeze-german-pdf-diagnostic-original.json"
+  },
+  "id": "teacher-breadth-first-2h-20261202-66-audit-200-candidate-reach",
+  "mode": "analysis",
+  "hypothesis": "Measure where confirmed exact references first appear within the same frozen 200-choice candidate lists.",
+  "width": 200,
+  "seed": 20261202200,
+  "models": [],
+  "output": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-66-audit-200-candidate-reach.json",
+  "command": [
+    "{python}",
+    "{root}/tasks/ezbaseclassification/tools/teacher_wide_candidate_reach.py",
+    "{root}/tasks/ezbaseclassification/experiments/configs/teacher-breadth-first-2h-20261202-66-audit-200-candidate-reach.json"
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/tools/teacher_wide_candidate_reach.py": "e87a73297fd42b1cb2adc96ae7210a05306c47b5fdbe0f1457f7f530017c3baa",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json": "a6621fddc7c379cfb2bd9f7110d57edc88e491feaf36cc75e275af92757d123b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-28-freeze-natural-confirmation.json": "7a973e390ff6b29ec94edf9dfc8196dc76d6a54b1ae63cf083fe985b4538ea53",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-52-freeze-fresh-order-native.json": "8a88e3c87b98ca042b5e82f36c09a9bda777eee5aca6915d05563e964ffffe0d",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-43-freeze-wording-transfer-original_original_order.json": "e2ee1b27f76ceb6aaa6708cadf417588350ce1d0560ab07494f6e9a3cac4cf6b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json": "f350ab2d977405e90be47d363533e048cac4b22b5c1bdb65a8fcf2cee7df82f7",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-54-freeze-german-pdf-diagnostic-original.json": "58aef89fe836390fd085e47f0e64c5e860755f151f8e77cd4a42ef742da88ccd"
+  },
+  "session_id": "teacher-breadth-first-2h-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "1.3.0",
+  "spec_sha256": "a8b34cd8c3ecc14c4ec4b951f15bc3ecfd9ce956abeb622b2753e87061218efb",
+  "session_budget_seconds": 7200,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 110,
+  "started_at": "2026-12-02T14:29:46.630046+00:00",
+  "status": "completed",
+  "elapsed_seconds": 0.114,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T14:43:11.910201+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T14:29:46.874450+00:00",
+  "review": {
+    "assessment": "The first eight ranks contain 65/98 correct paths on the first original supplier cohort. The full 200 contain 98/98. The natural panel moves from 11/26 available at eight to 20/26 at 200.",
+    "decision": "Close the experiments at this reviewed checkpoint. Verify every recorded menu and checkpoint and produce the final archive, report and dashboard.",
+    "bottleneck": "Candidate presence is a prerequisite, and these prefix measures cannot predict final classification accuracy. No model was scored with a shortened menu.",
+    "examples": [
+      "The 3/8-inch spark plug socket is available at rank 49. A natural clip nut is available at rank 56."
+    ],
+    "new_golden_groups_measured": 0,
+    "new_golden_families_measured": 0,
+    "paired_cases_per_minute": 0.0
+  },
+  "result_sha256": "3c0d681791ca0e2cf5df6a75ec67a5577fb638b66a91c9cd3d719035c55c99f2"
+}

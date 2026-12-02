@@ -1,0 +1,58 @@
+{
+  "id": "wide-numeric-two-order-quality-v1",
+  "scope": "EZ-base experimental 200-candidate scoring",
+  "status": "confirmed_teacher_reference",
+  "catalog": "ezbase-2c326a7942e50dfe69df",
+  "candidate_count": 200,
+  "review_label": 0,
+  "checkpoint": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "retrieval": "protected_fusion",
+  "scoring": {
+    "device": "cuda",
+    "original_weight": 0.5,
+    "alternate_weight": 0.5,
+    "rotation_seed": 20261202200,
+    "rotation_rank_bands": [
+      [
+        1,
+        12
+      ],
+      [
+        13,
+        48
+      ],
+      [
+        49,
+        100
+      ],
+      [
+        101,
+        200
+      ]
+    ],
+    "alignment": "Align numeric scores by full level-four catalog path before averaging. Keep review score in slot zero.",
+    "decision": {
+      "class_margin": 0.5,
+      "review_margin": 1.5,
+      "require_positive_separation": true
+    }
+  },
+  "software": {
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814",
+    "tasks/ezbaseclassification/tools/teacher_wide_calibration.py": "a531330d1671287b994590714b131734642e4586616d47daf3e54da5687a1fb8"
+  },
+  "confirmation": {
+    "path": "tasks/ezbaseclassification/experiments/evaluations/teacher-breadth-first-2h-20261202-frozen-confirmation.json",
+    "sha256": "7d32da41d9e57cfb05c7af5fb3799c4eb02ad6dab03496d1af2388aa998bc75c"
+  }
+}

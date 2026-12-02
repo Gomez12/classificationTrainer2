@@ -263,6 +263,28 @@ def render_progress_dashboard(task, state, progress, path):
         link = report_link(source_folder, f"session-{sid}.html", "Verslag van de volgende finetuning")
         numeric_body += continuation_panel(continuation, link)
 
+    final = progress.get("final", {})
+    supplier_confirmation = final.get("confirmation_metrics", {}).get("original_supplier", {}).get("metrics", {})
+    baseline = supplier_confirmation.get("baseline")
+    selected_policy = supplier_confirmation.get("two_order")
+    if baseline and selected_policy:
+        width = state["teacher_candidate_policy"]["candidate_count"]
+        breadth = final["breadth"]
+        report = report_link(source_folder, f"session-{progress['session']}.html", "Volledig sessieverslag")
+        numeric_body = (
+            '<section class="panel numeric"><div class="section-head"><div>'
+            f'<h2>Laatste bevestiging met {number(width)} kandidaten</h2>'
+            f'<p>{number(selected_policy["eligible"])} originele leveranciersartikelen</p></div>{report}</div>'
+            '<div class="bars">'
+            + bar("Eén beoordeling", baseline["correct"], baseline["eligible"])
+            + bar("Twee beoordelingen", selected_policy["correct"], selected_policy["eligible"], accent=True)
+            + '</div>'
+            f'<p class="caption">Foute indelingen daalden van {number(baseline["wrong"])} naar '
+            f'{number(selected_policy["wrong"])}. De sessie trainde op {number(breadth["families"])} '
+            f'verschillende productfamilies in {number(breadth["branches"])} catalogustakken.</p></section>'
+            + numeric_body
+        )
+
     next_steps = (
         '<p><strong>Start bij de beste varianttraining.</strong> Train verder op verwante klassen die het model '
         'verwisselt, met voorbeelden waarin materiaal, maat of uitvoering het juiste niveau-4-pad bepaalt.</p>'
