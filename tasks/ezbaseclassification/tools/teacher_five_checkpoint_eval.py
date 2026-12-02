@@ -20,8 +20,12 @@ def cached_reference(entry, config, panels):
     common_inputs = [config["catalog"], *config["cohorts"].values()]
     common_inputs.extend(name for name in config["inputs"] if name.endswith(
         ("/teacher_wide_numeric.py", "/teacher_wide_order_stability.py")))
-    if any(prior["inputs"][name] != config["inputs"][name] for name in common_inputs):
-        raise ValueError("Cached baseline data or software differs")
+    for name in common_inputs:
+        canonical = (ROOT / name).relative_to(ROOT).as_posix()
+        before = prior["inputs"].get(canonical, prior["inputs"].get(name))
+        current = config["inputs"].get(canonical, config["inputs"].get(name))
+        if before is None or before != current:
+            raise ValueError(f"Cached baseline data or software differs: {name}")
     scored = read_json(ROOT / entry["scores"])
     if scored["adapters"]["reference"] != config["reference"]:
         raise ValueError("Cached baseline adapter differs")
