@@ -1,0 +1,67 @@
+{
+  "id": "teacher-one-hour-20261202-12-compound-corroboration-development",
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "cohorts": {
+    "structured-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/development-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json"
+    },
+    "fresh-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json"
+    },
+    "broad-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json"
+    },
+    "original-development": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-development.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json"
+    },
+    "source-development": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/source-development.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json"
+    },
+    "original-supplier-regression": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-supplier-regression.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json"
+    },
+    "verified-original-v2": {
+      "panel": "original",
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/11-original-label-specificity/original-v2.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/06-fresh-transfer-confirmation/scores.json"
+    }
+  },
+  "settings": [
+    "compound",
+    "expanded-exact"
+  ],
+  "output": "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/12-compound-corroboration-development/results.json",
+  "hypothesis": "A unique exact sold caption echoed with a fact and top-two order ranks can recover independently supported reviews.",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-development.json": "38f1ddc6a64107f24e8d4d57dd02dcb7437c88d89806020e82df5faa779a8f30",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-supplier-regression.json": "610822bb04605db65f3342589364d665b251304a0edd451a1dea11490756b5a1",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/source-development.json": "acfd6182b779a87c92252e626be1116748297fa8a573b2774839d9c3a55f8c4c",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json": "bb22126629463d7c61c4f570ccb555ae415353960000b4355b2d599609facca9",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json": "351a6f3495a9036f34b50b9ccb5706cf692170014e4e099d7477ab80122f77b4",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/development-clean.json": "d95a61aaddc02ade2f4b618b31c5f73488c0e82454625a4342a550378522b53b",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json": "243519ff8db4de0b1f4083fe93822730573a76294c9eff4e0391704232d85653",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json": "ec682ac6f2dc7fad51d88ad46b2fac57e28cf1985e4dbe886afb6b8a3cc1f821",
+    "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/06-fresh-transfer-confirmation/scores.json": "599e1eb8d22411d98242ac7a26db28f3fbe4d957ca3356b96de84abe20955c62",
+    "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/11-original-label-specificity/original-v2.json": "75f421f2d52fbebcf816a859c87a4f5140bd2966c2dbce79e59a41239a7b657f",
+    "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/11-original-label-specificity/results.json": "7c49d17fcbda8c45f447d252ab5a43264bb60c217865b7849d3600ab118fa750",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/tools/teacher_compound_corroboration.py": "59ccb67a71fb8e0cf3ae52cc063a176a5b080d311496056469005a310cca3956",
+    "tasks/ezbaseclassification/tools/teacher_explicit_review.py": "200d30031e34efd1e24eeb443ff61337d88227c90cedda437f246c7c5a1c27f9"
+  }
+}

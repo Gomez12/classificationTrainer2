@@ -1,0 +1,114 @@
+{
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "width": 200,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "batch_size": 2,
+  "margins": {
+    "reference": 2.0
+  },
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "mode": "evaluate",
+  "id": "teacher-one-hour-20261202-17-adaptive-third-order-development",
+  "directory": "tasks/ezbaseclassification/assets/sessions/teacher-one-hour-20261202/17-adaptive-third-order-development",
+  "third_seed": 20261202237,
+  "agreement": [
+    "agreement",
+    0.5,
+    0.75
+  ],
+  "settings": [
+    "uncertain-mean",
+    "review-recovery"
+  ],
+  "cohorts": {
+    "structured-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/development-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json",
+      "panel": "structured-development"
+    },
+    "fresh-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json",
+      "panel": "fresh-development"
+    },
+    "broad-development": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json",
+      "panel": "broad-development"
+    },
+    "original-development": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-development.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json",
+      "panel": "original-development"
+    },
+    "source-development": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/source-development.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json",
+      "panel": "source-development"
+    },
+    "original-supplier-regression": {
+      "source": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-supplier-regression.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json",
+      "panel": "original-supplier-regression"
+    }
+  },
+  "hypothesis": "Where two menus disagree or yield review, a third permutation may separate candidate position bias from evidence.",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-development.json": "38f1ddc6a64107f24e8d4d57dd02dcb7437c88d89806020e82df5faa779a8f30",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/original-supplier-regression.json": "610822bb04605db65f3342589364d665b251304a0edd451a1dea11490756b5a1",
+    ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/frozen/source-development.json": "acfd6182b779a87c92252e626be1116748297fa8a573b2774839d9c3a55f8c4c",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json": "bb22126629463d7c61c4f570ccb555ae415353960000b4355b2d599609facca9",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json": "351a6f3495a9036f34b50b9ccb5706cf692170014e4e099d7477ab80122f77b4",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/development-clean.json": "d95a61aaddc02ade2f4b618b31c5f73488c0e82454625a4342a550378522b53b",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json": "243519ff8db4de0b1f4083fe93822730573a76294c9eff4e0391704232d85653",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/scores.json": "ec682ac6f2dc7fad51d88ad46b2fac57e28cf1985e4dbe886afb6b8a3cc1f821",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/tools/teacher_adaptive_third_order.py": "100d81e190bf46402d00c55b8679ac5f66a8eac9fe20d8f027faf27810748001",
+    "tasks/ezbaseclassification/tools/teacher_context_prior.py": "cecdff917fbf5a0b37abccf45e98791614ddff8a4a58e4441487d2ba7ef16023",
+    "tasks/ezbaseclassification/tools/teacher_explicit_review.py": "200d30031e34efd1e24eeb443ff61337d88227c90cedda437f246c7c5a1c27f9",
+    "tasks/ezbaseclassification/tools/teacher_five_order_policy.py": "86ee393e65ec9a9db71549fbe49de43af1b77c94b915ff3c92ad34fae0bd07ec",
+    "tasks/ezbaseclassification/tools/teacher_five_scope.py": "e4731445ac59af391653c2260bf7d8d44dc25a1a7f13b349c9de228b6dfc504c",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814"
+  }
+}

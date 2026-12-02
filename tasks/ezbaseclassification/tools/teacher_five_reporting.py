@@ -61,8 +61,9 @@ def render(directory, archive=None):
     for name, row in intake["files"].items():
         filename = name.removeprefix("DirtyInputData/")
         (original if "ingestion_sample" in row else extra)[filename] = row
-    fit_dir = directory / "07-large-training"
-    fit_cfg = read_json(fit_dir / "fit-config.json")
+    model_config = journal.get("reference_config")
+    reference_path = ROOT / model_config if model_config else directory / "07-large-training" / "fit-config.json"
+    fit_cfg = read_json(reference_path)
     action = journal.get("active_run")
     current = None
     if action:
