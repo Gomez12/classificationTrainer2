@@ -1,0 +1,148 @@
+{
+  "id": "teacher-lancedb-exact-ranking-6h-20261202-23-diagnose-wd40-numeric-suggestions",
+  "config_version": "1",
+  "run_limit_seconds": 235,
+  "seed": 20261201,
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "hypothesis": "Matched 200-choice evaluation can separate true improvements in first-ranked catalog choice, issued accuracy, and appropriate abstention.",
+  "scope": "Score the same article evidence and the same 200 catalog paths for every registered checkpoint. Measure rank, wrong decisions, and review at the specified margins.",
+  "implementations": {
+    "tools/hill_numeric_selective.py": "65e0ded1f0fee81a34f731c992902d4089eb1cef95d62b28249e77df007308b2",
+    "tools/hill_numeric_model.py": "8fc71802e2db6d03a71a5f832e1d56cc8dfdaafc513556e78d0caaec8412ebde",
+    "tools/hill_numeric_suffix.py": "2dcf43a55e213cb08613e494e2df209cc1274c15707f12cacb9795bf1fb03ec5",
+    "tools/hill_numeric_margin_audit.py": "b177f8a163b5599a30cbcaff3b9be33e8c39b51861e398eb6f434091edde6394",
+    "tools/hill_numeric_data.py": "fbb50136fcb1b1a4762ede4c04871b2b0946173619433f1817b57f8c5912eee2",
+    "tools/hill_numeric_review_suggestions.py": "eee23a044ac73410a62d4df93e011f122f4deb86a5f8ad241ef8c80f0ffcc088"
+  },
+  "command": [
+    "{python}",
+    "-B",
+    "tools/hill_numeric_selective.py",
+    "--config",
+    "experiments/configs/teacher-lancedb-exact-ranking-6h-20261202-23-diagnose-wd40-numeric-suggestions.json"
+  ],
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-catalog-coverage-4-of-4-20261125-preparation/catalog/ezbase-574510655b86489b2bfb.json.gz": "d43783641d3d7838436fe5d85d0c37a3fe8943b90b8e3e7d765cef53cf17944a",
+    "tasks/ezbaseclassification/deliverables/Cliscript/classify.py": "76054fc96c4f1c3c0d4b59469d21a0f8469039ce1c69a5addc7f14b442215de8",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families.json": "7df65e46b381221dbaaf31f07510d3b7e18292f7bcc124f846d9bc9be4f35fa7",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families-training.jsonl.gz": "9720b6e767d863c29ffbcfa808de978f1a8acbcffe0f5e8ac8ab9eb7cdcb5281",
+    ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/numeric-wd40-diagnostics.jsonl.gz": "dd4a5d75d90510d1b60b24129c4f0153adc26a8c742ba1d79382ea8979923271",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912/adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/adapter_model.safetensors": "807b2ab54c95eccd41bce7a784a9bb107b7469835ddaeb0972566e3fd154d9f3",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/training.json": "82dd6e3fb53b4a5024ca8bf8fe67445daaf3f3abeb2e766b3857332fad7587b3",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/optimizer.pt": "5e58c48fc29e61a60f20f254cfd03f8ad37e91f2e8557308e6c4e50650db199e",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/adapter_model.safetensors": "4a1166e4b4b2c9de0ffc293867a9d25c0d6d90267c2fba7efea0ee516d189ef6",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/training.json": "6f2f81188fd6c6733b140058ef94d9e02f7a41b037b14c88e16a15021ffdaa1a",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/optimizer.pt": "c7bfc3508563584011a76b9f5f64d6c964d217e2b7086461b58b98226d1e4171",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031/adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a",
+    "tasks/ezbaseclassification/experiments/configs/teacher-lancedb-wide-candidates-2h-20261201-11-confirm-locked-numeric-200-on-independent-groups.json": "9a504c2222ef2bef816859682ecd6581274a367cccadadbaa79bfe3200859345",
+    ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives.json": "b60fd6e4ae7de51f397213ffda78a96f3072cff21d11f022503ff4ffb6922766"
+  },
+  "mode": "compare",
+  "catalog": "ezbase-574510655b86489b2bfb",
+  "policy": "reserved_compound_200",
+  "training": {
+    "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-02-freeze-fresh-exact-ranking-families-training.jsonl.gz",
+    "records": 252,
+    "sha256": "9720b6e767d863c29ffbcfa808de978f1a8acbcffe0f5e8ac8ab9eb7cdcb5281",
+    "payload_sha256": "f0fd4ec5a0e07656d05567a7ede0994a625c20df4dd4c94540f997b64010dcfe"
+  },
+  "panels": [
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-wide-candidates-2h-20261201/numeric-wd40-diagnostics.jsonl.gz",
+      "records": 2,
+      "sha256": "dd4a5d75d90510d1b60b24129c4f0153adc26a8c742ba1d79382ea8979923271",
+      "payload_sha256": "54daf56d78a6978a9dd8e48a06545b887f214bccad6a4109bd15394514062a74"
+    }
+  ],
+  "selection": [
+    "31709/NBA",
+    "31709/NBA-grounded-diagnostic"
+  ],
+  "shared_prefix": true,
+  "prompt_layout": "tree",
+  "adapters": {
+    "original": {
+      "path": ".artifacts/ezbaseclassification/teacher-poc-followup-4-of-4-20261125/teacher-poc-followup-4-of-4-20261125-09-continue-context-variant-fit-step-0912",
+      "steps": 912,
+      "examples": 11434,
+      "files": {
+        "adapter_model.safetensors": "744ae9372fe30f2b73b7ab408211c3af566e320ee6fab16646c793d0efc1624b",
+        "training.json": "4fb00d834d8f2d3ca7feaf4c542c841be035ed732b1663d69057f0dc278e8dbc",
+        "optimizer.pt": "018f9770c183399906bd2f10c51c97277c3a1f8ec804c67ad1a468c31305ba7b",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "a7a4432fdfb438ac76db2b465fdc663c9ac02ab0c1efc9a4c4ee26b502a19f10"
+      }
+    },
+    "previous": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-numeric-fit-4h-20261201/teacher-lancedb-numeric-fit-4h-20261201-14-fit-expanded-sibling-ranking-on-unused-families-step-0014",
+      "steps": 14,
+      "examples": 14,
+      "files": {
+        "adapter_model.safetensors": "807b2ab54c95eccd41bce7a784a9bb107b7469835ddaeb0972566e3fd154d9f3",
+        "training.json": "82dd6e3fb53b4a5024ca8bf8fe67445daaf3f3abeb2e766b3857332fad7587b3",
+        "optimizer.pt": "5e58c48fc29e61a60f20f254cfd03f8ad37e91f2e8557308e6c4e50650db199e",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+      }
+    },
+    "candidate": {
+      "path": ".artifacts/ezbaseclassification/teacher-lancedb-exact-ranking-6h-20261202/teacher-lancedb-exact-ranking-6h-20261202-17-fit-exact-and-reviewed-alternatives-step-0031",
+      "steps": 31,
+      "examples": 31,
+      "files": {
+        "adapter_model.safetensors": "4a1166e4b4b2c9de0ffc293867a9d25c0d6d90267c2fba7efea0ee516d189ef6",
+        "training.json": "6f2f81188fd6c6733b140058ef94d9e02f7a41b037b14c88e16a15021ffdaa1a",
+        "optimizer.pt": "c7bfc3508563584011a76b9f5f64d6c964d217e2b7086461b58b98226d1e4171",
+        "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
+        "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
+      }
+    }
+  },
+  "decision": {
+    "original": {
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    "previous": {
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    },
+    "candidate": {
+      "sibling_margin": 0.75,
+      "review_margin": 0.75
+    }
+  },
+  "reference_cache": null,
+  "verify_candidate_replay": false
+}
