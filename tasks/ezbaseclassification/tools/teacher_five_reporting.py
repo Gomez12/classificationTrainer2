@@ -8,6 +8,26 @@ from framework.methodology.state import ROOT, read_json, write_json
 from teacher import render_session
 
 
+def measured_scores(value, labels=()):
+    if isinstance(value, dict):
+        if "eligible" in value and ("exact" in value or "correct" in value):
+            cohort, *parts = labels
+            exact = value.get("exact", value.get("correct", 0))
+            yield cohort, " · ".join(parts) or "measured", {
+                **value, "correct": exact,
+                "issued": value.get("issued", exact + value.get("wrong", 0)),
+                "eligible_candidate": value.get("eligible_candidate", value.get("candidate_available", "—")),
+            }
+        else:
+            for key, item in value.items():
+                yield from measured_scores(item, (*labels, key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value, 1):
+            if isinstance(item, dict):
+                setting = item.get("margins") or item.get("setting") or str(index)
+                yield from measured_scores(item, (*labels, str(setting)))
+
+
 def phase(review):
     elapsed = review.get("seconds")
     if elapsed is None and (rate := review.get("paired_cases_per_minute")):
@@ -27,7 +47,10 @@ def phase(review):
     if training := review.get("training"):
         result["training"] = training
     if scores := review.get("scores"):
-        result["scores"] = scores
+        normalized = {}
+        for cohort, setting, value in measured_scores(scores, (review["run"],)):
+            normalized.setdefault(cohort, {})[setting] = value
+        result["scores"] = normalized
     return result
 
 

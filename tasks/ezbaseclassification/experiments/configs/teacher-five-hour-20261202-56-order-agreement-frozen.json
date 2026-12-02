@@ -1,0 +1,53 @@
+{
+  "id": "teacher-five-hour-20261202-56-order-agreement-frozen",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "settings": [
+    [
+      "agreement",
+      0.5,
+      0.75
+    ]
+  ],
+  "cohorts": {
+    "fresh": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/confirmation-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/48-clean-negative-frozen/incumbent-scores.json"
+    },
+    "physical": {
+      "source": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/48-clean-negative-frozen/incumbent-scores.json"
+    },
+    "supplier": {
+      "source": ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/48-clean-negative-frozen/incumbent-scores.json"
+    },
+    "structured": {
+      "source": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/confirmation-clean.json",
+      "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/48-clean-negative-frozen/incumbent-scores.json"
+    }
+  },
+  "output": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/56-order-agreement-frozen/results.json",
+  "locked_development": {
+    "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/policy-results.json",
+    "sha256": "5db610c522c018c4b600979acaa71ae87b97ab57dd4a303f8c57c79237f751dc"
+  },
+  "hypothesis": "A candidate with both orders independently supporting the same level-four path recovers a small number of safe abstentions.",
+  "inputs": {
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-27-freeze-original-supplier.json": "a6621fddc7c379cfb2bd9f7110d57edc88e491feaf36cc75e275af92757d123b",
+    ".artifacts/ezbaseclassification/teacher-breadth-first-2h-20261202/verified-breadth-panels/confirmation.json": "f350ab2d977405e90be47d363533e048cac4b22b5c1bdb65a8fcf2cee7df82f7",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/confirmation-clean.json": "b6b051811fd76a9fd4eb5383fc1c7dec719928ade1c5924c2e030b31a131eb5a",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/28-freeze-distributed-panels/confirmation-clean.json": "f7d636cef6c9fe25b1888c9271d18cba852b9b7580d4a34973e4aafdb95ef96a",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/48-clean-negative-frozen/incumbent-scores.json": "45c40b32699f589792fe0f8c9b7dce48eecab6fc416b4217d4649fc412d8f114",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/55-order-policy-development/policy-results.json": "5db610c522c018c4b600979acaa71ae87b97ab57dd4a303f8c57c79237f751dc",
+    "tasks/ezbaseclassification/tools/teacher_five_order_policy.py": "86ee393e65ec9a9db71549fbe49de43af1b77c94b915ff3c92ad34fae0bd07ec"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "wide-numeric-order-agreement-experimental-v1",
+  "status": "experimental",
+  "width": 200,
+  "scoring_orders": 2,
+  "order_weight": 0.5,
+  "reference_margins": {
+    "class": 0.5,
+    "review": 1.5
+  },
+  "agreement": {
+    "when": "The paired reference requests review and both orders independently support the same top catalog path.",
+    "minimum_individual_class_margin": 0.5,
+    "minimum_individual_review_margin": 0.75
+  },
+  "implementation": {
+    "path": "tasks/ezbaseclassification/tools/teacher_five_order_policy.py",
+    "sha256": "86ee393e65ec9a9db71549fbe49de43af1b77c94b915ff3c92ad34fae0bd07ec"
+  },
+  "first_confirmation": {
+    "config": {
+      "path": "tasks/ezbaseclassification/experiments/configs/teacher-five-hour-20261202-56-order-agreement-frozen.json",
+      "sha256": "e43e63ddde163bd1f41573a904bb21425c9723e9ae551d7c704f43922761c328"
+    },
+    "result": {
+      "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/56-order-agreement-frozen/results.json",
+      "sha256": "2e57503ec5f2ccf425366d9471572ef378b76bfeb54243938fad68f274280ec8"
+    },
+    "metrics": {
+      "baseline": {
+        "eligible": 256,
+        "exact": 201,
+        "wrong": 18,
+        "abstained": 37,
+        "controls": 25,
+        "reviewed": 24,
+        "decision_changes": 0
+      },
+      "challenger": {
+        "eligible": 256,
+        "exact": 202,
+        "wrong": 18,
+        "abstained": 36,
+        "controls": 25,
+        "reviewed": 24,
+        "decision_changes": 1
+      }
+    }
+  },
+  "replication": {
+    "config": {
+      "path": "tasks/ezbaseclassification/experiments/configs/teacher-five-hour-20261202-57-order-agreement-policy.json",
+      "sha256": "05bd6598653242902dd09ae53b9739749b3bfbb710cd785cff7487713f32de6e"
+    },
+    "result": {
+      "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/57-order-agreement-replication/locked-results.json",
+      "sha256": "9abedcd30ef894895db659ac166d8b99ad4b98d406fb516cf33f902137556959"
+    },
+    "metrics": {
+      "baseline": {
+        "eligible": 171,
+        "exact": 137,
+        "wrong": 8,
+        "abstained": 26,
+        "controls": 26,
+        "reviewed": 24,
+        "decision_changes": 0
+      },
+      "challenger": {
+        "eligible": 171,
+        "exact": 137,
+        "wrong": 8,
+        "abstained": 26,
+        "controls": 26,
+        "reviewed": 24,
+        "decision_changes": 0
+      }
+    }
+  },
+  "combined": {
+    "baseline": {
+      "eligible": 427,
+      "exact": 338,
+      "wrong": 26,
+      "abstained": 63,
+      "controls": 51,
+      "reviewed": 48,
+      "decision_changes": 0
+    },
+    "challenger": {
+      "eligible": 427,
+      "exact": 339,
+      "wrong": 26,
+      "abstained": 62,
+      "controls": 51,
+      "reviewed": 48,
+      "decision_changes": 1
+    }
+  },
+  "original_supplier": {
+    "eligible": 123,
+    "baseline_exact": 93,
+    "challenger_exact": 93
+  },
+  "promotion_status": "Experimental with one added exact synthetic classification across two independent confirmations."
+}
