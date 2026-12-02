@@ -1,0 +1,79 @@
+{
+  "id": "etim-five-20261202-64-bolt-role-webtest",
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 420,
+  "products": [
+    {
+      "product_id": "manual-tie-7.0",
+      "locale": "en",
+      "release": "7.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-8.0",
+      "locale": "en",
+      "release": "8.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-9.0",
+      "locale": "en",
+      "release": "9.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-10.0",
+      "locale": "en",
+      "release": "10.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-11.0",
+      "locale": "en",
+      "release": "11.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    }
+  ],
+  "fixture": {
+    "path": "deliverables/WebTest/example.xml",
+    "release": "10.0",
+    "product_id": "00017",
+    "class_id": "EC000046"
+  },
+  "uploads": [
+    {
+      "path": ".artifacts/etim-five-20261202-knipex-smoke.pdf",
+      "release": "10.0",
+      "product_id": "11 92 140",
+      "class_id": "EC002109"
+    },
+    {
+      "path": ".artifacts/etim-five-20261202-epbd-smoke.xlsx",
+      "release": "10.0",
+      "product_id": "00007",
+      "class_id": "EC010879",
+      "features": {
+        "EF010216": true,
+        "EF000125": 32
+      }
+    }
+  ],
+  "hypothesis": "The final scoped metric-bolt rule preserves the five release WebTest checks.",
+  "method": "Replay the isolated manual and multipart WebTest checks through the ordinary offline launcher after adding the verified metric bolt role.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/five-64-bolt-role-webtest.json"
+  ],
+  "decision_from_previous": "The new rc.8 is sealed. Its runtime, model payloads and policy match rc.7 byte for byte. The only payload changes are the verified W\u00fcrth title roles and aggregate evaluation. Repeat all isolated WebTest controls."
+}

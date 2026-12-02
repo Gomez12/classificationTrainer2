@@ -1,0 +1,43 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.8.json",
+  "device": "cuda",
+  "isolated": true,
+  "id": "etim-five-20261202-65-bolt-role-cli",
+  "entrypoint": "cli",
+  "gpu_headroom_mib": 7400,
+  "gpu_wait_seconds": 360,
+  "fixture": {
+    "path": "input/DirtyInputData/Download/master-catalogue.pdf",
+    "release": "7.0",
+    "product_id": "057.3..20",
+    "class_id": "EC002380",
+    "features": {
+      "EF002169": "EV000179",
+      "EF001438": 20
+    }
+  },
+  "hypothesis": "The final CLI preserves the original printed bolt ID, ETIM 7 class and material and length values.",
+  "method": "Pass the original full catalog PDF to the isolated CLI, limit to one record and validate the exact printed identifier, class and typed source fields.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/five-65-bolt-role-cli.json"
+  ],
+  "decision_from_previous": "All eight exact isolated rc.8 WebTest fixtures passed. Confirm the final scoped rule and typed output on the first record in the original large supplier PDF.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 425,
+  "started_at": "2026-12-02T21:53:05.355526+00:00",
+  "status": "completed",
+  "elapsed_seconds": 146.505,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T21:55:31.972170+00:00"
+}

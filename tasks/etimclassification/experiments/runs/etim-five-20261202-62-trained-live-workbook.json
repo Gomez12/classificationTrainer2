@@ -1,0 +1,40 @@
+{
+  "id": "etim-five-20261202-62-trained-live-workbook",
+  "arms": {
+    "trained_candidate": {
+      "candidate": "deliverables/candidates/v0.1.0-rc.7.json",
+      "baseline_manifest": "b7aa23d62ea1c8677409311567e22a0a74dd87b972d3907d24d732d19598b83b",
+      "panel": {
+        "path": "etim-five-20261202-49a-workbook-runtime-panel-native.jsonl",
+        "sha256": "478fd05850dd33a429b86450057fef961d4d6ee6d3081dc08a5518cac7bdaec5",
+        "cases": 43
+      }
+    }
+  },
+  "gpu_headroom_mib": 5700,
+  "gpu_wait_seconds": 480,
+  "hypothesis": "The trained retriever keeps the workbook gains in the standard search entry point.",
+  "method": "Replay the same 43 workbook positions through the installed rc.7 WebTest search with its rebuilt indexes. Compare with the already validated identical source rows under rc.6 and the generic reader.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_live_workbook",
+    "experiments/configs/five-62-trained-live-workbook.json"
+  ],
+  "decision_from_previous": "The sealed rc.7 passes the isolated WebTest and the CLI on an original input PDF. Repeat the 43 matched workbook positions through its real version-specific retrieval.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 1170,
+  "started_at": "2026-12-02T21:39:24.210539+00:00",
+  "status": "completed",
+  "elapsed_seconds": 180.037,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T21:42:24.266270+00:00"
+}

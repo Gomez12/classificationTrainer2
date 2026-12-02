@@ -168,6 +168,9 @@ def cli(settings):
         raise ValueError("The shipped CLI changed the known fixture result")
     if not result_is_valid(result, catalogs[release]):
         raise ValueError("The shipped CLI lost the typed ETIM contract")
+    filled = {feature["feature_id"]: feature["value"] for feature in result["features"]}
+    if any(filled.get(code) != value for code, value in source.get("features", {}).items()):
+        raise ValueError("The shipped CLI changed a verified fixture feature value")
     print(pointer["release_id"], "CLI", release, result["product_id"], result["class_id"],
           len(result["features"]), "typed feature values", flush=True)
 

@@ -67,14 +67,17 @@ def main():
     classes = aggregate(class_results, "incumbent", class_arm, panels)
     features = aggregate(feature_results, "incumbent", feature_arm, panels)
     breadth = {}
-    if breadth_spec := cfg.get("breadth_evaluation"):
+    additional_breadth = cfg.get("additional_breadth_evaluations", [])
+    breadth_specs = [spec for spec in (cfg.get("breadth_evaluation"), *additional_breadth) if spec]
+    for breadth_spec in breadth_specs:
         results = verified_json(task, breadth_spec)
         if not results["complete"]:
             raise ValueError("The breadth confirmation is incomplete")
-        breadth = aggregate(results, "incumbent", breadth_spec["arm"], breadth_spec["panels"])
+        scope = aggregate(results, "incumbent", breadth_spec["arm"], breadth_spec["panels"])
         if any(panel[breadth_spec["arm"]]["runtime"]["correct"] < panel["incumbent"]["runtime"]["correct"]
-               for panel in breadth.values()):
+               for panel in scope.values()):
             raise ValueError("The breadth policy reduced exact class accuracy")
+        breadth.update(scope)
     language = {}
     if language_spec := cfg.get("language_evaluation"):
         results = verified_json(task, language_spec)
@@ -153,10 +156,12 @@ def main():
             "checkpoints": {**reference_manifest.get("checkpoints", {}), **checkpoint_files},
             "baseline": previous["release_id"], "evaluation": cfg["feature_evaluation"],
             "class_evaluation": cfg["class_evaluation"], "breadth_evaluation": cfg.get("breadth_evaluation"),
+            "additional_breadth_evaluations": additional_breadth,
             "language_evaluation": cfg.get("language_evaluation"),
             "retrieval_evaluation": retrieval_spec,
         })
-        selected = retrieval_spec or cfg.get("language_evaluation") or cfg.get("breadth_evaluation")
+        selected = (additional_breadth[-1] if additional_breadth else
+                    retrieval_spec or cfg.get("language_evaluation") or cfg.get("breadth_evaluation"))
         selected = selected or cfg["feature_evaluation"]
         candidate = {
             "release_id": release, "manifest_sha256": digest(bundle / "manifest.json"),

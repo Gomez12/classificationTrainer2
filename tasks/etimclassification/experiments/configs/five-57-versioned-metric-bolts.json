@@ -1,0 +1,37 @@
+{
+  "id": "etim-five-20261202-57-versioned-metric-bolts",
+  "candidate": "deliverables/candidates/v0.1.0-rc.7.json",
+  "baseline_manifest": "b7aa23d62ea1c8677409311567e22a0a74dd87b972d3907d24d732d19598b83b",
+  "roles": {
+    "path": "datasets/syntheticdata/ordered-metric-bolt-roles.tsv",
+    "sha256": "83d61e64ed96c8be9677d524c38a4a025e3c3743d0b0ccfcfd89b8b3e8775fc8"
+  },
+  "gpu_headroom_mib": 5300,
+  "gpu_wait_seconds": 360,
+  "panels": [
+    {
+      "name": "wurth-metric-bolt-versions",
+      "path": "etim-five-20261202-56-metric-bolt-panel.jsonl",
+      "sha256": "80a8b95320f95678bc780ce47894d4576ebc6440811c166fcf0a456580728f40",
+      "features": true,
+      "by_class": true
+    }
+  ],
+  "policies": {
+    "incumbent": {},
+    "exact_source_role": {
+      "role": "exact"
+    }
+  },
+  "frozen": true,
+  "hypothesis": "The released retriever and source-aware variant can preserve the catalog\u2019s version-dependent class change for an identical printed bolt identifier.",
+  "decision_from_previous": "The locked panel contains five native printed series, 25 release-specific decisions and 30 known material or length facts. Inspect exact product class and catalog validity in the installed rc.7 and a strictly scoped source-role comparison.",
+  "method": "Use the same products and frozen official code per release in both arms. Compare the installed model with the exact named role read from the native table while keeping feature policy fixed.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_eval",
+    "experiments/configs/five-57-versioned-metric-bolts.json"
+  ]
+}
