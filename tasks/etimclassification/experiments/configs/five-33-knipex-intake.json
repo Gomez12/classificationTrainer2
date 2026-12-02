@@ -1,0 +1,20 @@
+{
+  "id": "etim-five-20261202-33-knipex-intake",
+  "sources": [
+    {
+      "name": "knipex",
+      "path": "input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf",
+      "sha256": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c"
+    }
+  ],
+  "hypothesis": "KNIPEX catalogue tables yield verified native product IDs and English product groups from the document layout.",
+  "decision_from_previous": "The 96-file sample includes 8,773 evidence-bearing records, but five PDF layouts are unreadable. The KNIPEX pages tie Part No., EAN company prefix and nearby table headings to each physically aligned SKU row.",
+  "method": "Use explicit headings, parallel columns and GTIN-13 check digits. Enumerate and de-duplicate documented part numbers while preserving page and table locators and product-group identities.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-33-knipex-intake.json"
+  ]
+}

@@ -1,15 +1,19 @@
 """Check the expanded menus and source/label separation."""
 
 from io import BytesIO
+from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 from runtime.class_names import localized_catalogs
 from runtime.decisions import (CHOICES, CLASS_LIMIT, FEATURE_LIMIT, MAX_CLASS_LIMIT, ClassSearch,
                                class_prompt, feature_options, feature_prompt, numeric_options)
 from runtime.dense import widen_rankings
+from runtime.epbd import epbd_records, feature_text
 from runtime.feature_evidence import axis_values, product_evidence
 from runtime.feature_witness import value_supported
 from runtime.infer import blend_ranked_classes
+from runtime.pdf_products import knipex_rows, wurth_metric_bolt_rows
 from runtime.sources import explicit_source_locale, product_rows, webshop_rows
 
 
@@ -101,6 +105,92 @@ class ChoiceContractTest(unittest.TestCase):
 
     def test_locale_suffix_in_table_filename(self):
         self.assertEqual(explicit_source_locale("price-list-de.csv"), "de")
+
+    def test_bilingual_epbd_evidence_keeps_source_identifier(self):
+        from openpyxl import Workbook
+
+        book = Workbook()
+        for language, sheet_name, caption in (
+            ("fr", "Classification (FR)", "Ventilation double flux"),
+            ("nl", "Classificatie (NL)", "Balansventilatie"),
+        ):
+            sheet = book.create_sheet(sheet_name)
+            sheet.append([None])
+            sheet.append([None, "Code", language])
+            sheet.append([None, "4.4.2", caption])
+        product = book.create_sheet("4-4")
+        product.append(["Marque", "Nom du produit", "ID_produit", "Classification produit",
+                        "Débit", "Rendement", "Débit en position ouverte"])
+        product.append(["Merk", "Productnaam", "Product_ID ", "Product classificatie",
+                        "Debiet", "Rendement", "Debiet in geopende stand"])
+        product.append([None, None, None, None, None, None, "L0,2Pa"])
+        product.append([None, None, None, None, "m³/h", "%", "(m)"])
+        product.append(["Supplier", "Model A", 4, "4.4.2", 125, .81, -.04])
+        product["C5"].number_format = "0000"
+        product["F5"].number_format = "0%"
+        row, = epbd_records(book, Path("fixture.xlsx"))
+        self.assertEqual(row["product_id"], "0004")
+        self.assertIn("Débit: 125 m³/h", row["evidence"]["fr"])
+        self.assertIn("Rendement: 81 %", row["evidence"]["fr"])
+        self.assertIn("L0,2Pa: -0.04 m", row["evidence"]["fr"])
+        self.assertIn("Balansventilatie", row["evidence"]["nl"])
+        self.assertNotIn("4.4.2", row["evidence"]["nl"])
+
+    def test_pdf_table_keeps_wrapped_title_and_spare_item_role(self):
+        def span(text, x, y, size=8, bold=False):
+            return {"bbox": (x, y, x + 35, y + 10), "text": text, "size": size,
+                    "font": "Test-Bold" if bold else "Test"}
+
+        title = [span("Hexagon Sockets for", 40, 20, 18, True),
+                 span("hexagonal screws", 40, 40, 18, True)]
+        table = [span("Part No.", 42, 140), span("4003773-", 85, 140), span("mm", 125, 140),
+                 span("98 47 17", 42, 155, bold=True), span("020967", 85, 155), span("55", 125, 155),
+                 span("12 29 180", 42, 174, bold=True), span("022152", 85, 174),
+                 span("Spare part for 98 47 17", 125, 174)]
+        blocks = [{"lines": [{"spans": items}]} for items in (title, table)]
+        page = SimpleNamespace(number=0, rect=SimpleNamespace(height=800),
+                               get_text=lambda *_args, **_options: {"blocks": blocks})
+        standard, spare = knipex_rows(page, Path("fixture.pdf"))
+        self.assertEqual(standard["product_id"], "98 47 17")
+        self.assertEqual(standard["gtin"], "4003773020967")
+        self.assertTrue(standard["evidence"]["en"].startswith("Hexagon Sockets for hexagonal screws"))
+        self.assertTrue(spare["evidence"]["en"].startswith("Spare part for 98 47 17"))
+
+    def test_epbd_feature_fields_require_unambiguous_source_measurements(self):
+        board = {"group_id": "epbd:example", "source": "sample.xlsx!1-1-1"}
+        evidence = "Polystyrène expansé | Gamme d'épaisseur min: 0,032 m | Gamme d'épaisseur max: 0.032 m"
+        fields = feature_text(board, "fr", evidence)
+        self.assertIn("Matériau: EPS", fields)
+        self.assertIn("Épaisseur: 32.000 mm", fields)
+        ranged = feature_text(board, "fr", evidence.replace("0.032", "0.050"))
+        self.assertNotIn("Épaisseur:", ranged)
+        self.assertNotIn("Gamme d'épaisseur", ranged)
+        self.assertEqual(feature_text({**board, "group_id": "generic"}, "fr", evidence), evidence)
+        fan = {"group_id": "epbd:example", "source": "sample.xlsx!4-4"}
+        motor = "Ventilation | Type moteur 1: DC | Type moteur 2: AC"
+        self.assertEqual(feature_text(fan, "fr", motor), motor)
+        self.assertIn("Type de moteur: CC", feature_text(fan, "fr", motor.replace("AC", "DC")))
+
+    def test_wurth_pdf_preserves_printed_ids_and_row_dimensions(self):
+        def cell(text, x, y, size=6):
+            return {"bbox": (x, y, x + 25, y + 8), "text": text, "size": size,
+                    "font": "Test-Bold" if size == 19 else "Test"}
+
+        cells = [cell("METRIC HEX BOLTS", 40, 80, 19), cell("Dia-Thread Pitch (d)", 41, 120),
+                 cell("Length (l) mm", 100, 120), cell("Steel 8.8,", 160, 116.5),
+                 cell("Clear Zinc", 160, 123.5), cell("P. Qty.", 215, 120),
+                 cell("A2 Stainless", 260, 120), cell("M3-0.5", 41, 140),
+                 cell("20", 100, 140), cell("057.3..20*", 160, 139.7),
+                 cell("25", 215, 140), cell("096.3..20", 260, 139.7),
+                 cell("097.3..20", 310, 139.7), cell("057.3..25", 160, 148.2)]
+        blocks = [{"lines": [{"spans": cells}]}]
+        page = SimpleNamespace(number=0, rect=SimpleNamespace(width=595, height=840),
+                               get_text=lambda *_args, **_options: {"blocks": blocks})
+        steel, stainless = wurth_metric_bolt_rows(page, Path("fixture.pdf"))
+        self.assertEqual(steel["product_id"], "057.3..20")
+        self.assertIn("Property class: 8.8 | Surface protection: Clear zinc", steel["evidence"]["en"])
+        self.assertEqual(stainless["product_id"], "096.3..20")
+        self.assertTrue(stainless["evidence"]["en"].endswith("A2 stainless steel | Length: 20 mm"))
 
     def test_webshop_named_property(self):
         xml = b"""<Webshop language="1043"><ArticleGroup id="g"><Name>Popnagels</Name>

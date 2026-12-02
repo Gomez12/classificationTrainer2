@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict
+from functools import partial
 from pathlib import Path
 from random import Random
 from time import monotonic
@@ -11,6 +12,7 @@ from torch.nn.functional import cross_entropy
 from torch.utils.checkpoint import checkpoint
 
 from runtime.model import ChoiceModel, verify_model_files
+from tools.gpu_capacity import wait_for_gpu
 from tools.prepare_cases import ARTIFACTS
 from tools.retrieval_session import checked_rows, checksum, read_json, save_json
 
@@ -63,6 +65,19 @@ def validate(model, dev, chunk):
     return {"overall": dict(counter), "by_source": dict(groups_by_source)}
 
 
+def training_order(train, rng, priorities):
+    identifiers = list(train)
+    if not priorities:
+        rng.shuffle(identifiers)
+        return identifiers
+
+    def weight(group):
+        source = train[group][0][2]
+        return next((value for prefix, value in priorities.items() if source.startswith(prefix)), 1.)
+
+    return sorted(identifiers, key=lambda group: rng.expovariate(weight(group)), reverse=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config")
@@ -75,7 +90,9 @@ def main():
     adapter = Path(cfg["adapter"])
     if checksum(adapter / "adapter_model.safetensors") != cfg["adapter_sha256"]:
         raise ValueError("Starting checkpoint changed")
-    model = ChoiceModel(ref["download_path"], adapter.as_posix(), training=True)
+    memory = cfg.get("gpu_headroom_mib")
+    capacity = partial(wait_for_gpu, memory, cfg["gpu_wait_seconds"]) if memory else None
+    model = ChoiceModel(ref["download_path"], adapter.as_posix(), training=True, cuda_capacity=capacity)
     train = groups(checked_rows(cfg["training"]), model)
     dev = groups(checked_rows(cfg["development"]), model)
     if train.keys() & dev.keys():
@@ -87,12 +104,16 @@ def main():
     start = monotonic()
     report = {"training_groups": len(train), "validation_groups": len(dev), "checkpoints": {}}
     visited = set()
+    priorities = cfg.get("sampling_priorities", {})
+    if any(value <= 0 for value in priorities.values()):
+        raise ValueError("Sample priorities must be positive")
     schedule = []
     losses = []
 
     def review(name):
         result = validate(model, dev, cfg["eval_batch_size"])
         result.update(seconds=round(monotonic()-start, 2), unique_training_groups=len(visited),
+                      visited_by_source=Counter(train[group][0][2] for group in visited),
                       peak_gpu_bytes=torch.cuda.max_memory_allocated())
         report["checkpoints"][name] = result
         save_json(out / "metrics.json", report)
@@ -101,8 +122,7 @@ def main():
     review("starting_adapter")
     for n in range(1, cfg["steps"]+1):
         if not schedule:
-            schedule = list(train)
-            rng.shuffle(schedule)
+            schedule = training_order(train, rng, priorities)
         group = schedule.pop()
         examples = train[group]
         visited.add(group)

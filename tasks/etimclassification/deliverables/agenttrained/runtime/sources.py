@@ -327,7 +327,12 @@ def spreadsheet_records(path):
 
     if path.suffix.lower() == ".xlsx":
         import openpyxl
+        from .epbd import epbd_records, is_epbd
+
         with closing(openpyxl.load_workbook(path, read_only=True, data_only=True, keep_links=False)) as book:
+            if is_epbd(book):
+                yield from epbd_records(book, path)
+                return
             for sheet in book:
                 locator = f"{path.name}!{sheet.title}"
                 yield from table_or_error(sheet.iter_rows(values_only=True), locator)
@@ -356,17 +361,41 @@ PRICE_ROW = re.compile(r"\s*(\S(?:.*?\S)?)\s{2,}(\d{6})\s{2,}([\d.]+,\d{2})(?=\s
 
 
 def pdf_records(path):
-    """Read the supplied PDF price-list layout with explicit article-number columns."""
+    """Read supported PDF tables with explicit article identifiers."""
     import pymupdf
 
+    from .pdf_products import knipex_rows, reyher_rows, skf_rows, wurth_metric_bolt_rows
+
     supported = False
+    seen_parts = set()
     try:
         document = pymupdf.open(path)
     except (RuntimeError, ValueError) as error:
         raise ValueError("Cannot open PDF catalog") from error
     with document:
+        front = " ".join(document[index].get_text() for index in range(min(3, len(document))))
+        skf = "SKF Group" in front or "skf.com" in front.lower()
+        reyher = "reyher" in front.lower()
+        wurth = "würth canada" in front.casefold() and "master catalogue" in front.casefold()
         for page in document:
-            text_lines = page.get_text(sort=True).splitlines()
+            text = page.get_text(sort=True)
+            if reyher and "Abmessungen" in text and "GTIN" in text:
+                reader = reyher_rows
+            elif skf and "Principal dimensions" in text and "Designations" in text:
+                reader = skf_rows
+            elif "4003773" in text and "part no." in text.casefold():
+                reader = knipex_rows
+            elif wurth and "METRIC HEX BOLTS" in text and "Dia-Thread Pitch (d)" in text:
+                reader = wurth_metric_bolt_rows
+            else:
+                reader = None
+            if reader:
+                for row in reader(page, path):
+                    supported = True
+                    if row["product_id"] not in seen_parts:
+                        seen_parts.add(row["product_id"])
+                        yield row
+            text_lines = text.splitlines()
             headers = [index for index, line in enumerate(text_lines)
                        if "Artikelbezeichnung" in line and "Art.-Nr." in line and "Preis (€)" in line]
             if not headers:

@@ -1,0 +1,34 @@
+{
+  "id": "etim-five-20261202-36-fastener-intake",
+  "sources": [
+    {
+      "name": "reyher",
+      "path": "input/DirtyInputData/Download/REYHER_Fachhandel_Katalog_DE.pdf",
+      "sha256": "cd3691f23959185c785a0255dfa20acb58998c85237137acfacfadaabfbfb305"
+    }
+  ],
+  "hypothesis": "REYHER tables associate unique validated GTINs with product roles and variant sizes, adding German fastener groups.",
+  "decision_from_previous": "The SKF parser recovered 1,283 unique variants in 62 product groups with explicit bore, outer diameter and width. The REYHER document exposes additional fastener kinds under numeric article families, with distinct packaging GTINs.",
+  "method": "Combine aligned barcode digits and validate the GTIN checksum. Bind dimensions and headings on the same page to avoid borrowing product context from an ambiguous continuation.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-36-fastener-intake.json"
+  ],
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 270,
+  "started_at": "2026-12-02T18:51:59.636932+00:00",
+  "status": "completed",
+  "elapsed_seconds": 7.272,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T18:52:06.937903+00:00"
+}

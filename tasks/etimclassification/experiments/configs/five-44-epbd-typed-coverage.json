@@ -1,0 +1,20 @@
+{
+  "id": "etim-five-20261202-44-epbd-typed-coverage",
+  "sources": [
+    {
+      "name": "epbd",
+      "path": "input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx",
+      "sha256": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906"
+    }
+  ],
+  "hypothesis": "A bilingual structured workbook can contribute independent French and Dutch product roles with original technical fields.",
+  "method": "Replay the same fingerprinted workbook with verified format-aware quantities, explicit metadata and product IDs. Compare source counts, content coverage and representative fields.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-44-epbd-typed-coverage.json"
+  ],
+  "decision_from_previous": "EPBD full intake produced 14,597 source rows with 13,932 distinct identifiers and 3,577 product groups. Inspection found displayed percentages stored as numeric fractions and inconsistent declared thickness ranges. Preserve formatted percentages and suppress reversed limits without guessing."
+}

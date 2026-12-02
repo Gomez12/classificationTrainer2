@@ -1,0 +1,39 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.6.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 420,
+  "id": "etim-five-20261202-53-isolated-cli",
+  "entrypoint": "cli",
+  "fixture": {
+    "path": "input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf",
+    "release": "10.0",
+    "product_id": "01 06 160",
+    "class_id": "EC000836"
+  },
+  "hypothesis": "The sealed CLI reads the actual supplier PDF and the released dense index from an isolated task directory.",
+  "method": "Run the public CLI with a single-result limit on the original KNIPEX PDF and validate the first article ID, canonical class and typed output.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/five-53-isolated-cli.json"
+  ],
+  "decision_from_previous": "The isolated standard WebTest passed all eight known-class checks across five releases and manual, XML, PDF and workbook inputs, including the leading-zero XLSX ID and exact thickness. Verify the shipped command against an original source PDF and local index.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 570,
+  "started_at": "2026-12-02T20:36:34.451281+00:00",
+  "status": "failed",
+  "elapsed_seconds": 97.611,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-02T20:38:12.075446+00:00"
+}

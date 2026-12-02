@@ -19,7 +19,7 @@ TASK = HERE.parents[1]
 sys.path[:0] = [str(TASK), str(TASK / "deliverables/agenttrained")]
 from tools.launch_candidate import task_path, verify_bundle
 
-MAX_UPLOAD = 10 * 1024 * 1024
+MAX_UPLOAD = 64 * 1024 * 1024
 MAX_PRODUCTS = 100
 FORMATS = {".xml", ".txt", ".csv", ".zip", ".xlsx", ".xls", ".001", ".pdf"}
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -39,11 +39,12 @@ class Engine:
         self.model = self.catalogs = self.search = None
         self.class_catalogs = {}
         self.class_roles = None
+        self.native_pdf_roles = None
         self.search_release = None
 
     def load_model(self, cuda_capacity=None):
         from runtime.class_names import localized_catalogs, read_class_names
-        from runtime.class_roles import load_class_roles
+        from runtime.class_roles import load_class_roles, load_native_roles
         from runtime.model import ChoiceModel, verify_model_files
         from runtime.sources import load_catalogs
         if self.model is None:
@@ -63,12 +64,17 @@ class Engine:
             if "class_verifier" in self.policy:
                 model.load_inference_adapter(self.bundle / "model/verifier", "verifier")
                 self.policy["class_verifier"]["batch_size"] = 6 if self.device == "cuda" else 4
+            if name := self.policy.get("epbd_verifier"):
+                model.load_inference_adapter(self.bundle / "model/epbd_verifier", name)
             names = self.bundle / "resources/german-class-names.tsv"
             if names.is_file():
                 self.class_catalogs = localized_catalogs(catalogs, read_class_names(names))
             roles = self.bundle / "resources/class-roles.tsv"
             if roles.is_file():
                 self.class_roles = load_class_roles(roles, catalogs)
+            native_roles = self.bundle / "resources/native-pdf-roles.tsv"
+            if native_roles.is_file():
+                self.native_pdf_roles = load_native_roles(native_roles, catalogs)
             self.catalogs, self.model = catalogs, model
 
     def prepare(self, release):
@@ -121,7 +127,9 @@ class Engine:
                          rerank_locale=self.policy.get("rerank_locale"), class_roles=self.class_roles,
                          class_verifier=self.policy.get("class_verifier"),
                          feature_evidence=self.policy.get("feature_evidence"),
-                         feature_witness=self.policy.get("feature_witness"))
+                         feature_witness=self.policy.get("feature_witness"), native_pdf_roles=self.native_pdf_roles,
+                         epbd_fields=self.policy.get("epbd_fields", False),
+                         epbd_verifier=self.policy.get("epbd_verifier"))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -152,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
     def read_input(self):
         size = int(self.headers.get("Content-Length", "0"))
         if not 0 < size <= MAX_UPLOAD + 8192:
-            raise ValueError("Send a product or a file of up to 10 MB.")
+            raise ValueError("Send a product or a file of up to 64 MB.")
         mime = self.headers.get("Content-Type", "")
         body = self.rfile.read(size)
         if mime.partition(";")[0].strip() == "application/json":
@@ -179,7 +187,7 @@ class Handler(BaseHTTPRequestHandler):
         name = Path((upload.get_filename() or "").replace("\\", "/")).name
         payload = upload.get_payload(decode=True)
         if Path(name).suffix.lower() not in FORMATS or not payload or len(payload) > MAX_UPLOAD:
-            raise ValueError("Choose a supported file of up to 10 MB.")
+            raise ValueError("Choose a supported file of up to 64 MB.")
         return parts["release"].get_payload(decode=True).decode().strip(), name, payload
 
     def do_POST(self):
@@ -263,6 +271,8 @@ def main():
         parser.error("CUDA is unavailable.")
     torch.set_num_threads(4)
     engine = Engine(device, args.candidate)
+    if engine.policy.get("packaged_runtime"):
+        sys.path.insert(0, str(engine.bundle))
     if args.build_search_index:
         engine.build_indexes()
         return

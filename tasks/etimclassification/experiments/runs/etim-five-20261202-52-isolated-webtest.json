@@ -1,0 +1,93 @@
+{
+  "id": "etim-five-20261202-52-isolated-webtest",
+  "candidate": "deliverables/candidates/v0.1.0-rc.6.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 420,
+  "products": [
+    {
+      "product_id": "manual-tie-7.0",
+      "locale": "en",
+      "release": "7.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-8.0",
+      "locale": "en",
+      "release": "8.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-9.0",
+      "locale": "en",
+      "release": "9.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-10.0",
+      "locale": "en",
+      "release": "10.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    },
+    {
+      "product_id": "manual-tie-11.0",
+      "locale": "en",
+      "release": "11.0",
+      "description": "Cable tie for bundling wires | Band width: 4.8 mm | Length belt/tape/tie: 200 mm | Bundle diameter: 5 to 50 mm",
+      "expected_class": "EC000046"
+    }
+  ],
+  "fixture": {
+    "path": "deliverables/WebTest/example.xml",
+    "release": "10.0",
+    "product_id": "00017",
+    "class_id": "EC000046"
+  },
+  "uploads": [
+    {
+      "path": ".artifacts/etim-five-20261202-knipex-smoke.pdf",
+      "release": "10.0",
+      "product_id": "11 92 140",
+      "class_id": "EC002109"
+    },
+    {
+      "path": ".artifacts/etim-five-20261202-epbd-smoke.xlsx",
+      "release": "10.0",
+      "product_id": "00007",
+      "class_id": "EC010879",
+      "features": {
+        "EF010216": true,
+        "EF000125": 32
+      }
+    }
+  ],
+  "hypothesis": "The task-local WebTest starts outside the repository and returns the requested catalog result for manual, XML, PDF and bilingual XLSX inputs.",
+  "method": "Start the standard launcher in an isolated task-only directory. Query all five releases and check source-specific multipart fixtures, literal IDs, exact classes and typed feature values.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/five-52-isolated-webtest.json"
+  ],
+  "decision_from_previous": "The sealed rc.6 manifest includes 41 payload files, the workbook adapter and native PDF policy, and indexes for ETIM 7–11. Test the standard launcher with only local pinned assets and no experiment source tree.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 650,
+  "started_at": "2026-12-02T20:34:02.151971+00:00",
+  "status": "completed",
+  "elapsed_seconds": 139.872,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T20:36:22.036411+00:00"
+}

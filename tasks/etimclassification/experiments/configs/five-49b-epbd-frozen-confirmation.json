@@ -1,0 +1,65 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.5.json",
+  "baseline_manifest": "e8710923439aab8891cb8ae59a3244d01192066a67d0a1097527f74f0960e828",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 450,
+  "id": "etim-five-20261202-49b-epbd-frozen-confirmation",
+  "frozen": true,
+  "panels": [
+    {
+      "name": "epbd-language-frozen",
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "features": true,
+      "language_pairs": true,
+      "by_class": true
+    },
+    {
+      "name": "epbd-production-generic",
+      "path": "etim-five-20261202-49a-workbook-runtime-panel-generic.jsonl",
+      "sha256": "134be2de3ed9cd196f01a9c289537bf1c54eab0e0e1ab1d9188aa7edec77c064",
+      "cases": 43,
+      "features": true,
+      "arms": [
+        "incumbent"
+      ],
+      "by_class": true
+    },
+    {
+      "name": "epbd-production-native",
+      "path": "etim-five-20261202-49a-workbook-runtime-panel-native.jsonl",
+      "sha256": "478fd05850dd33a429b86450057fef961d4d6ee6d3081dc08a5518cac7bdaec5",
+      "cases": 43,
+      "features": true,
+      "by_class": true
+    }
+  ],
+  "policies": {
+    "incumbent": {},
+    "bound_fields": {
+      "epbd_fields": true
+    },
+    "scoped_class_fields": {
+      "adapter": {
+        "name": "epbd_300",
+        "path": ".artifacts/etim-five-20261202-47-bilingual-training/step-0300",
+        "files": {
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_model.safetensors": "4eb0ed8497eb6d064ca6ccbea94a3405df66dbe36d9955f5e84e341987323a79"
+        }
+      },
+      "insulation_only": true,
+      "epbd_fields": true
+    }
+  },
+  "hypothesis": "The source-specific trained class verifier and field bindings improve held-out workbook products in both languages and through the real input selection.",
+  "decision_from_previous": "The fixed scalar-thickness guard preserves 22/46 audited end-to-end values with five unsupported guesses removed. Generic and bilingual readers match the same 43 IDs and positions; generic source evidence is undetermined language, with mean length 42 versus 257 for native. Freeze step 300 for insulation workbook products and compare normalized fields alone as an ablation, without changing core HRV class behavior.",
+  "method": "Compare three fixed policies on separately held manufacturer and series groups across ETIM 7\u201311. Independently compare old generic workbook evidence with the evidence locale selected in production on paired IDs.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_eval",
+    "experiments/configs/five-49b-epbd-frozen-confirmation.json"
+  ]
+}

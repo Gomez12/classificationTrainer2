@@ -1,0 +1,20 @@
+{
+  "id": "etim-five-20261202-43-epbd-intake",
+  "sources": [
+    {
+      "name": "epbd",
+      "path": "input/DirtyInputData/Download/EPBD_Data_2026-11-25.xlsx",
+      "sha256": "6b99d64a97a11022086a1114cb6599874a8475c822aa2fdee5f1c3cba8039906"
+    }
+  ],
+  "hypothesis": "A bilingual structured workbook can contribute independent French and Dutch product roles with original technical fields.",
+  "method": "Read paired French and Dutch headings and explicit units. Join the workbook\u2019s own type descriptions by exact source code. Preserve product identifiers and group variants without using EPBD identifiers as ETIM labels.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-43-epbd-intake.json"
+  ],
+  "decision_from_previous": "On 68 independent PDF groups, precise roles reached 67 correct over 41 for rc.5, with 44/82 feature matches in both. The added native checkpoint had identical confirmed decisions and adds latency, so retain the existing verifier behind the exact PDF roles. Expand transfer into French and Dutch workbook evidence."
+}

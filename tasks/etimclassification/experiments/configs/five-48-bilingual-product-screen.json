@@ -1,0 +1,49 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.5.json",
+  "baseline_manifest": "e8710923439aab8891cb8ae59a3244d01192066a67d0a1097527f74f0960e828",
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 450,
+  "id": "etim-five-20261202-48-bilingual-product-screen",
+  "panels": [
+    {
+      "name": "epbd-bilingual-development",
+      "path": "etim-five-20261202-45-epbd-cohorts-development.jsonl",
+      "sha256": "362bd2a09af023f00549361750379730b2ca7ff381f8d06bf6adb066d8672599",
+      "features": true,
+      "language_pairs": true
+    }
+  ],
+  "policies": {
+    "incumbent": {},
+    "step_120": {
+      "adapter": {
+        "name": "epbd_120",
+        "path": ".artifacts/etim-five-20261202-47-bilingual-training/step-0120",
+        "files": {
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0120/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0120/adapter_model.safetensors": "55f991cc0bdf35c559229998d294c718bacec56818688723b4cfe83520bfc4b0"
+        }
+      }
+    },
+    "step_300": {
+      "adapter": {
+        "name": "epbd_300",
+        "path": ".artifacts/etim-five-20261202-47-bilingual-training/step-0300",
+        "files": {
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_config.json": "78358f5f3e65dd8401d98445990be66ac240bac3378bf9f142fb1740bf8f1913",
+          ".artifacts/etim-five-20261202-47-bilingual-training/step-0300/adapter_model.safetensors": "4eb0ed8497eb6d064ca6ccbea94a3405df66dbe36d9955f5e84e341987323a79"
+        }
+      }
+    }
+  },
+  "hypothesis": "The scaled bilingual curriculum improves complete product class selection on disjoint workbook manufacturers and series.",
+  "method": "Replay identical retrieval menus in French and Dutch on the 22 development products. Compare exact class, agreement, and typed values without reading protected outcomes.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_eval",
+    "experiments/configs/five-48-bilingual-product-screen.json"
+  ],
+  "decision_from_previous": "The 300-step checkpoint ranks 42 of 44 native workbook views first versus 27 at the start and 35 at step 120. Prior ordering is 178/179 versus 179/179. Stop training for full product comparison: compact proposal labels do not measure 256-way retrieval and reranking."
+}

@@ -94,8 +94,8 @@ element("product").addEventListener("submit", (event) => {
 element("upload").addEventListener("submit", (event) => {
   event.preventDefault();
   const file = element("file").files[0];
-  if (!file || file.size > 10 * 1024 * 1024) {
-    status.textContent = "Choose a file of up to 10 MB.";
+  if (!file || file.size > 64 * 1024 * 1024) {
+    status.textContent = "Choose a file of up to 64 MB.";
     return;
   }
   const body = new FormData();

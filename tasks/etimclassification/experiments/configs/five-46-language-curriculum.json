@@ -1,0 +1,86 @@
+{
+  "id": "etim-five-20261202-46-language-curriculum",
+  "seed": 491834,
+  "native_split_seed": 64117,
+  "source": {
+    "path": "etim-five-20261202-44-epbd-typed-coverage.jsonl",
+    "sha256": "324af33f3ab1b6a28e899e5ba6ab59d010753d2c5246b188b3fadfe488cb58c1"
+  },
+  "source_evidence": {
+    "path": "datasets/syntheticdata/ordered-epbd-role-evidence.tsv",
+    "sha256": "fdd94e585886d9125feebdb3c0b9a8fd525b7cbb231a84652a51a1c4cbe9e406"
+  },
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "native_development": {
+    "path": "etim-five-20261202-45-epbd-cohorts-development.jsonl",
+    "sha256": "362bd2a09af023f00549361750379730b2ca7ff381f8d06bf6adb066d8672599",
+    "pairs": 22,
+    "native_groups": 22,
+    "held_families": 3,
+    "by_class": {
+      "EC010879": 14,
+      "EC011285": 8
+    },
+    "by_release": {
+      "11.0": 3,
+      "7.0": 6,
+      "9.0": 4,
+      "8.0": 7,
+      "10.0": 2
+    },
+    "features": 23
+  },
+  "native_confirmation": {
+    "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+    "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+    "pairs": 43,
+    "native_groups": 43,
+    "held_families": 7,
+    "by_class": {
+      "EC010879": 25,
+      "EC011285": 6,
+      "EC011286": 12
+    },
+    "by_release": {
+      "11.0": 9,
+      "7.0": 9,
+      "8.0": 9,
+      "10.0": 9,
+      "9.0": 7
+    },
+    "features": 56
+  },
+  "native_cap_per_family": 40,
+  "catalog_groups": 1650,
+  "negatives": 5,
+  "retention": {
+    "path": "etim-five-20261202-11-scale-class-data-train.jsonl",
+    "sha256": "332cb1aa4251dbde3346ec401208d041bdee24928610c5f50d0004e3e0c2c0f9",
+    "decisions": 20895,
+    "groups": 4179,
+    "families": 251,
+    "positive": 4179
+  },
+  "retention_development": {
+    "path": "etim-five-20261202-11-scale-class-data-development.jsonl",
+    "sha256": "90ece797700ddbf0ae281842a7e591ba3d2c5e0a435f08456271de2785c30307",
+    "decisions": 716,
+    "groups": 179,
+    "families": 86,
+    "positive": 179
+  },
+  "retention_groups": 500,
+  "hypothesis": "A larger French/Dutch language curriculum transferred from official IXF captions improves native workbook roles across the same requested versions.",
+  "decision_from_previous": "The frozen disjoint cohort includes 43 protected paired products, 22 paired development products and 54 earlier native training products. Increase training alone with additional manufacturer-separated variants and 1,650 versioned localized class groups. Preserve all protected families.",
+  "method": "Build language-local product descriptions using official catalog captions and corpus-native EPBD examples, choose nearby catalog negatives, and retain earlier verifier groups. Preserve paired locale copies in one underlying product split.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_language_curriculum",
+    "experiments/configs/five-46-language-curriculum.json"
+  ]
+}

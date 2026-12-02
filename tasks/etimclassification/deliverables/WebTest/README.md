@@ -36,8 +36,20 @@ Version `v0.1.0-rc.4` uses the same decision policy as `rc.3` with a fine-tuned 
 
 The frozen comparison found modest gains on authored and provisional examples. Both candidates correctly classified 3 of 41 independently verified supplier products and matched 0 of their 98 audited feature values. See the [embedding session report](../CurrentState/etim-embedding-20261202.html).
 
+## Optional candidate with expanded catalog readers
+
+Start `v0.1.0-rc.6` from the same task directory.
+
+```sh
+./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.6.json
+```
+
+This candidate supports ETIM 7.0 through 11.0, retrieves up to 256 classes and considers up to 128 values per feature. The task directory includes the sealed runtime, model weights, trained adapters, catalogs and search indexes.
+
+PDF readers cover the supported KNIPEX, SKF and REYHER tables and the metric hex bolt section of the Würth Canada catalog. EPBD workbook uploads preserve product identifiers and use French or Dutch category and specification fields from the workbook. See the [five-hour session report](../CurrentState/etim-five-20261202.html) for the evaluated product groups and results.
+
 ## Try the candidate
 
-Select an ETIM release and enter a product ID with descriptions and specifications, or upload a file of up to 10 MB. The WebTest streams up to 100 results per request. Each result shows the class and typed values or the reason it needs review. Expand the JSON view to inspect unresolved features and source locators.
+Select an ETIM release and enter a product ID with descriptions and specifications, or upload a file of up to 64 MB. The WebTest streams up to 100 results per request. Each result shows the class and typed values or the reason it needs review. Expand the JSON view to inspect unresolved features and source locators.
 
 Try [example.xml](example.xml) with release 10.0. It describes cable tie `00017` with three measurements. For details on supported layouts and measured performance, see the [task guide](../../README.md) and [evaluation dashboard](../CurrentState/index.html).

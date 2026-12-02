@@ -15,11 +15,13 @@ from urllib.request import Request, urlopen
 
 from runtime.sources import load_catalogs
 from tools.evaluate_runtime import result_is_valid
+from tools.gpu_capacity import wait_for_gpu
 from tools.launch_candidate import task_path, verify_bundle
 from tools.retrieval_session import read_json
 
 
-def verify_output(address, payload, content_type, product_id, release, catalogs):
+def verify_output(address, payload, content_type, product_id, release, catalogs, expected_class=None,
+                  expected_features=None):
     started = monotonic()
     request = Request(f"{address}/api/classify", payload, {"Content-Type": content_type})
     with urlopen(request, timeout=120) as stream:
@@ -33,6 +35,11 @@ def verify_output(address, payload, content_type, product_id, release, catalogs)
         raise ValueError("WebTest changed the product or release identity")
     if result["status"] == "error" or not result_is_valid(result, catalogs[release]):
         raise ValueError("WebTest returned a catalog-invalid result")
+    if expected_class is not None and result["class_id"] != expected_class:
+        raise ValueError("WebTest changed the known fixture class")
+    filled = {feature["feature_id"]: feature["value"] for feature in result["features"]}
+    if expected_features and any(filled.get(code) != value for code, value in expected_features.items()):
+        raise ValueError("WebTest changed a verified fixture feature value")
     if not any(event.get("done") == 1 for event in events):
         raise ValueError("WebTest omitted stream completion")
     print(release, product_id, result["status"], result["class_id"],
@@ -43,7 +50,10 @@ def isolated_runtime(root, pointer_path, pointer, manifest):
     relative_paths = [pointer_path, pointer["installed_path"],
                       pointer.get("index_directory", ".artifacts/webtest-index"),
                       manifest["models"][0]["download_path"], "tools/launch_candidate.py",
-                      "deliverables/WebTest", "deliverables/agenttrained/runtime"]
+                      "deliverables/WebTest", "deliverables/Cliscript"]
+    policy = read_json(task_path(pointer["installed_path"]) / "resources/inference-policy.json")
+    if not policy.get("packaged_runtime"):
+        relative_paths.append("deliverables/agenttrained/runtime")
     relative_paths.extend(f".artifacts/{name}" for name in ("etim-stack", "etim-compatible", "etim-deps"))
     for relative in dict.fromkeys(relative_paths):
         source = task_path(relative)
@@ -63,17 +73,32 @@ def link_or_copy(source, target):
     return target
 
 
+def smoke_upload(address, fixture, catalogs):
+    path = Path(fixture["path"])
+    boundary = "ETIMTeacherFixture"
+    release = fixture["release"]
+    metadata = (
+        f'--{boundary}\r\nContent-Disposition: form-data; name="release"\r\n\r\n{release}\r\n'
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="example{path.suffix}"\r\n'
+        "Content-Type: application/octet-stream\r\n\r\n"
+    ).encode("ascii")
+    payload = metadata + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode("ascii")
+    verify_output(address, payload, f"multipart/form-data; boundary={boundary}",
+                  fixture["product_id"], release, catalogs, fixture.get("class_id"),
+                  fixture.get("features"))
+
+
 def smoke(settings):
     pointer = read_json(task_path(settings["candidate"]))
     bundle = task_path(pointer["installed_path"])
     manifest = verify_bundle(bundle, pointer)
     catalogs = load_catalogs((bundle / "resources/catalogs").glob("*/*.zip"))
-    command = [sys.executable, "-u", "deliverables/WebTest/server.py", "--candidate", settings["candidate"],
+    command = ["deliverables/WebTest/start.command", "--candidate", settings["candidate"],
                "--device", settings["device"], "--port", "0"]
     with ExitStack() as stack:
         errors = stack.enter_context(TemporaryFile("w+"))
         root = task_path(".")
-        environment = os.environ.copy()
+        environment = {**os.environ, "ETIM_PYTHON": sys.executable}
         if settings.get("isolated"):
             root = Path(stack.enter_context(TemporaryDirectory(prefix="etim-release-smoke-")))
             isolated_runtime(root, settings["candidate"], pointer, manifest)
@@ -98,20 +123,13 @@ def smoke(settings):
             products = settings["products"]
             for item in products:
                 verify_output(address, json.dumps(item).encode("utf-8"), "application/json",
-                              item["product_id"], item["release"], catalogs)
+                              item["product_id"], item["release"], catalogs, item.get("expected_class"))
             rows = len(products)
+            uploads = settings.get("uploads", [])
             if fixture := settings.get("fixture"):
-                xml = Path(fixture["path"]).read_bytes()
-                boundary = "ETIMTeacherFixture"
-                release = fixture["release"]
-                metadata = (
-                    f'--{boundary}\r\nContent-Disposition: form-data; name="release"\r\n\r\n{release}\r\n'
-                    f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="example.xml"\r\n'
-                    "Content-Type: application/xml\r\n\r\n"
-                ).encode("ascii")
-                payload = metadata + xml + f"\r\n--{boundary}--\r\n".encode("ascii")
-                verify_output(address, payload, f"multipart/form-data; boundary={boundary}",
-                              fixture["product_id"], release, catalogs)
+                uploads = [fixture, *uploads]
+            for fixture in uploads:
+                smoke_upload(address, fixture, catalogs)
                 rows += 1
             print(f"{pointer['release_id']} · {settings['device']} · {rows} catalog-valid WebTest results", flush=True)
         finally:
@@ -126,13 +144,24 @@ def smoke(settings):
 def cli(settings):
     pointer = read_json(task_path(settings["candidate"]))
     bundle = task_path(pointer["installed_path"])
+    manifest = verify_bundle(bundle, pointer)
     catalogs = load_catalogs((bundle / "resources/catalogs").glob("*/*.zip"))
     source = settings["fixture"]
     release = source["release"]
     environment = {**os.environ, "ETIM_CANDIDATE": settings["candidate"], "ETIM_PYTHON": sys.executable}
-    output = subprocess.run(["deliverables/Cliscript/classify-etim", source["path"], "--etim-version", release],
-                            cwd=task_path("."), env=environment, check=True, capture_output=True, text=True,
-                            timeout=120)
+    path = task_path(".") / source["path"]
+    command = ["deliverables/Cliscript/classify-etim", str(path), "--etim-version", release, "--limit", "1"]
+    with ExitStack() as stack:
+        root = task_path(".")
+        if settings.get("isolated"):
+            root = Path(stack.enter_context(TemporaryDirectory(prefix="etim-cli-smoke-")))
+            isolated_runtime(root, settings["candidate"], pointer, manifest)
+            environment.pop("PYTHONPATH", None)
+        try:
+            output = subprocess.run(command, cwd=root, env=environment, check=True, capture_output=True,
+                                    text=True, timeout=120)
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(error.stderr.strip()) from error
     results = [json.loads(line) for line in output.stdout.splitlines()]
     result, = results
     if result["product_id"] != source["product_id"] or result["class_id"] != source["class_id"]:
@@ -147,6 +176,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     settings = read_json(parser.parse_args().config)
+    if headroom := settings.get("gpu_headroom_mib"):
+        wait_for_gpu(headroom, settings["gpu_wait_seconds"])
     if settings.get("entrypoint") == "cli":
         cli(settings)
     else:

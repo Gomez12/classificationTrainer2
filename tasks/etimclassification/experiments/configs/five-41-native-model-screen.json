@@ -1,0 +1,74 @@
+{
+  "id": "etim-five-20261202-41-native-model-screen",
+  "candidate": "deliverables/candidates/v0.1.0-rc.5.json",
+  "baseline_manifest": "e8710923439aab8891cb8ae59a3244d01192066a67d0a1097527f74f0960e828",
+  "roles": {
+    "path": "datasets/syntheticdata/ordered-native-class-rules.tsv",
+    "sha256": "87905c70df8af6e4380e65fbab280b8124a8fbf11f1ab54ed7a5afaeabaa112d"
+  },
+  "gpu_headroom_mib": 5200,
+  "gpu_wait_seconds": 450,
+  "panels": [
+    {
+      "name": "native-development",
+      "path": "etim-five-20261202-39b-expanded-fastener-curriculum-native-dev-products.jsonl",
+      "sha256": "1e3994f171aaf44880802d726680fa18f9e4db5ef5b0f81730f086b28618f943",
+      "features": false
+    }
+  ],
+  "policies": {
+    "incumbent": {},
+    "trained_120": {
+      "adapter": {
+        "name": "breadth_120",
+        "path": ".artifacts/etim-five-20261202-40-native-class-training/step-0120",
+        "files": {
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0120/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0120/adapter_model.safetensors": "e5acc255659d5b81d09e43c863bc06bdb65deaf7d083daf9567749fbe986b3a6"
+        }
+      }
+    },
+    "trained_270": {
+      "adapter": {
+        "name": "breadth_270",
+        "path": ".artifacts/etim-five-20261202-40-native-class-training/step-0270",
+        "files": {
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_model.safetensors": "ac3151b9bae32c3192bb8b2989405df34f1aab137adf1986e4f7db4ee3d0eea5"
+        }
+      }
+    },
+    "trained_role_proposal": {
+      "adapter": {
+        "name": "breadth_270",
+        "path": ".artifacts/etim-five-20261202-40-native-class-training/step-0270",
+        "files": {
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_model.safetensors": "ac3151b9bae32c3192bb8b2989405df34f1aab137adf1986e4f7db4ee3d0eea5"
+        }
+      },
+      "role": "proposal"
+    },
+    "trained_exact_role": {
+      "adapter": {
+        "name": "breadth_270",
+        "path": ".artifacts/etim-five-20261202-40-native-class-training/step-0270",
+        "files": {
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+          ".artifacts/etim-five-20261202-40-native-class-training/step-0270/adapter_model.safetensors": "ac3151b9bae32c3192bb8b2989405df34f1aab137adf1986e4f7db4ee3d0eea5"
+        }
+      },
+      "role": "exact"
+    }
+  },
+  "hypothesis": "The native continuation improves exact product choices in full candidate menus and remains compatible with explicit source roles.",
+  "decision_from_previous": "Native groupwise performance reached 31/37 at step120 and 34/37 at step270, compared with 28/37 at start. Earlier first ranks retained 179/179 at step120 and 178/179 at step270. Compare both saved checkpoints on actual product choices; the trained-policy scope is the newly supported parsed PDF layouts.",
+  "method": "Freeze retrieval and the release-specific class/feature output contract. Compare rc.5, two trained verifier checkpoints, and one exact or proposed catalog role derived only from the documented native product heading. Preserve 256 shortlist candidates and 128 feature choices.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_eval",
+    "experiments/configs/five-41-native-model-screen.json"
+  ]
+}

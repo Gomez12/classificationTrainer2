@@ -1,0 +1,20 @@
+{
+  "id": "etim-five-20261202-34-knipex-role-intake",
+  "sources": [
+    {
+      "name": "knipex",
+      "path": "input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf",
+      "sha256": "8606c293388e58cc1995c617753a83e26ad8ca7a33493a336a75af2af9fbdf7c"
+    }
+  ],
+  "hypothesis": "KNIPEX catalogue tables yield verified native product IDs and English product groups from the document layout.",
+  "decision_from_previous": "The first parser recovered 1,071 unique parts with checked EANs. Inspection showed trailing fragments such as hexagonal screws in wrapped titles and spare blade SKUs carrying host tool roles. Merge title spans by physical text block and bind row-level replacement language ahead of the host title.",
+  "method": "Use explicit headings, parallel columns and GTIN-13 check digits. Enumerate and de-duplicate documented part numbers while preserving page and table locators and product-group identities.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-34-knipex-role-intake.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "etim-five-20261202-38-breadth-audit",
+  "session": "etim-five-20261202",
+  "mode": "audit",
+  "draw": {
+    "path": "etim-five-20261202-breadth-audit-draw.jsonl",
+    "sha256": "6f3000c619ec33962d62731c2eaef9e8b82e69cd356b376df876cf1e6a10222e",
+    "groups": 90
+  },
+  "review": {
+    "path": ".artifacts/etim-five-20261202-breadth-audit.json",
+    "sha256": "bb8cc1f1eb6fa8dff6370162cba4323faa1aee5801d26f5052dfc560e0662bf9"
+  },
+  "hypothesis": "The newly readable PDF layouts provide product-role and feature evidence suitable for independently scored breadth evaluation.",
+  "decision_from_previous": "The draw reserves 90 native groups without supplier GTIN overlaps. Blind review resolved 68 with precise ETIM roles and typed evidence before any inference. Reject unspecified variants and release-ambiguous roles.",
+  "method": "Validate every independently reviewed code and typed output against its requested catalog. Keep raw source rows and reviews local, publishing aggregate counts only.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_panels",
+    "experiments/configs/five-38-breadth-audit.json"
+  ]
+}

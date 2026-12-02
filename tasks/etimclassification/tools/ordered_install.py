@@ -48,6 +48,26 @@ def main():
     class_arm, feature_arm = cfg["class_arm"], cfg["feature_arm"]
     classes = aggregate(class_results, "incumbent", class_arm, panels)
     features = aggregate(feature_results, "incumbent", feature_arm, panels)
+    breadth = {}
+    if breadth_spec := cfg.get("breadth_evaluation"):
+        results = verified_json(task, breadth_spec)
+        if not results["complete"]:
+            raise ValueError("The breadth confirmation is incomplete")
+        breadth = aggregate(results, "incumbent", breadth_spec["arm"], breadth_spec["panels"])
+        if any(panel[breadth_spec["arm"]]["runtime"]["correct"] < panel["incumbent"]["runtime"]["correct"]
+               for panel in breadth.values()):
+            raise ValueError("The breadth policy reduced exact class accuracy")
+    language = {}
+    if language_spec := cfg.get("language_evaluation"):
+        results = verified_json(task, language_spec)
+        if not results["complete"]:
+            raise ValueError("The multilingual confirmation is incomplete")
+        arm = language_spec["arm"]
+        language = aggregate(results, "incumbent", arm, language_spec["panels"])
+        for panel in language.values():
+            before, after = (panel[name]["runtime"] for name in ("incumbent", arm))
+            if after["correct"] < before["correct"] or after.get("matched_features", 0) < before.get("matched_features", 0):
+                raise ValueError("The multilingual policy regressed in class or feature decisions")
     if any(p[class_arm]["runtime"]["correct"] < p["incumbent"]["runtime"]["correct"]
            for p in classes.values()):
         raise ValueError("The confirmed class policy regressed")
@@ -62,7 +82,10 @@ def main():
     roles = cfg["class_roles"]
     if digest(task / roles["path"]) != roles["sha256"]:
         raise ValueError("The class role table changed")
-    adapters = {slot: cfg[slot] for slot in ("verifier", "feature_adapter", "feature_witness") if cfg.get(slot)}
+    adapters = {slot: cfg[slot] for slot in ("verifier", "feature_adapter", "feature_witness", "epbd_verifier")
+                if cfg.get(slot)}
+    if bool(cfg["policy"].get("epbd_verifier")) != ("epbd_verifier" in adapters):
+        raise ValueError("The workbook verifier policy and checkpoint must be packaged together")
     checkpoint_files = {}
     for entry in adapters.values():
         for path, expected in entry["files"].items():
@@ -76,24 +99,33 @@ def main():
         shutil.copytree(task / "deliverables/agenttrained/runtime", bundle / "runtime",
                         ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copyfile(task / roles["path"], bundle / "resources/class-roles.tsv")
+        if role_spec := cfg.get("native_pdf_roles"):
+            native_path = task / role_spec["path"]
+            if digest(native_path) != role_spec["sha256"]:
+                raise ValueError("The native PDF role table changed")
+            shutil.copyfile(native_path, bundle / "resources/native-pdf-roles.tsv")
         for slot, entry in adapters.items():
             replace_adapter(bundle, slot, task / entry["path"])
         settings = read_json(bundle / "resources/inference-policy.json")
         settings.update(cfg["policy"])
         write_json(bundle / "resources/inference-policy.json", settings)
-        write_json(bundle / "resources/evaluation-summary.json", {"class": classes, "feature": features})
+        write_json(bundle / "resources/evaluation-summary.json", {"class": classes, "feature": features,
+                                                                    "breadth": breadth, "language": language})
         seal(bundle, {
             "task_id": "etimclassification", "task_version": reference_manifest["task_version"],
             "release_id": release, "status": "experimental", "models": reference_manifest["models"],
             "entrypoint": reference_manifest["entrypoint"], "menu_limits": reference_manifest["menu_limits"],
             "checkpoints": {**reference_manifest.get("checkpoints", {}), **checkpoint_files},
             "baseline": previous["release_id"], "evaluation": cfg["feature_evaluation"],
-            "class_evaluation": cfg["class_evaluation"],
+            "class_evaluation": cfg["class_evaluation"], "breadth_evaluation": cfg.get("breadth_evaluation"),
+            "language_evaluation": cfg.get("language_evaluation"),
         })
         ready = install(bundle, artifacts / "releases")
+    selected_evaluation = cfg.get("language_evaluation") or cfg.get("breadth_evaluation") or cfg["feature_evaluation"]
     candidate = {
         "release_id": release, "installed_path": ready.relative_to(task).as_posix(),
-        "manifest_sha256": digest(ready / "manifest.json"), "evaluation_run": cfg["feature_evaluation"]["run"],
+        "manifest_sha256": digest(ready / "manifest.json"),
+        "evaluation_run": selected_evaluation["run"],
         "index_directory": f".artifacts/webtest-index/{release}",
     }
     copy_indexes(task, previous, candidate, ready)

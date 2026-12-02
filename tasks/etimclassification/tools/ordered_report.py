@@ -36,7 +36,8 @@ def observations(runs, review):
         folder = ARTIFACTS / stem
         for weights in sorted(folder.glob("step-*/adapter_model.safetensors")):
             checkpoints.append({"directory": weights.parent.relative_to(TASK).as_posix(), "sha256": digest(weights)})
-    for name in ("class_confirmation", "feature_class_confirmation", "feature_confirmation", "breadth_confirmation"):
+    for name in ("class_confirmation", "feature_class_confirmation", "feature_confirmation",
+                 "breadth_confirmation", "language_confirmation"):
         if source := review.get(name):
             report = read_json(ARTIFACTS / f"{source}.json")
             result = {}
@@ -65,6 +66,7 @@ def persist(review, runs, checkpoints, relative_report, evaluation):
         "id": session, "budget_seconds": review["authorized_seconds"],
         "experimental_seconds": sum(run["elapsed_seconds"] for run in runs),
         "report": relative_report, "evaluation": evaluation, "decision": review["decision"],
+        "started_at": review["start_utc"], "experimental_deadline": review["deadline_utc"],
         "completed_at": datetime.now(timezone.utc).isoformat(),
     })
     if paths := review.get("dataset_manifests"):
@@ -75,7 +77,15 @@ def persist(review, runs, checkpoints, relative_report, evaluation):
         state["known_problems"] = list(dict.fromkeys([*state["known_problems"], *problems]))
     root_index = ROOT / "PROJECT_INDEX.json"
     index = read_json(root_index)
-    index["tasks"]["etimclassification"]["latest_session"] = session
+    project = index["tasks"]["etimclassification"]
+    project["latest_session"] = session
+    for candidate_path in review.get("candidates", []):
+        pointer = read_json(TASK / candidate_path)
+        release = pointer["release_id"]
+        state.setdefault("experimental_candidates", {})[release] = {
+            "pointer": candidate_path, "evaluation": evaluation, "manifest_sha256": pointer["manifest_sha256"],
+        }
+        project["latest_experimental_candidate"] = release
     path = TASK / "TASK_STATE.json"
     pending = path.with_suffix(".tmp")
     pending.write_text(json.dumps(state, ensure_ascii=True, indent=2) + "\n")
@@ -92,13 +102,15 @@ def main():
     session = review["session"]
     runs = [read_json(path) for path in sorted((TASK / "experiments/runs").glob(f"{session}-*.json"))]
     checkpoints, measures = observations(runs, review)
-    rank_training, feature_training = {}, {}
+    rank_training, feature_training, retrieval_training = {}, {}, {}
     for run in runs:
         path = ARTIFACTS / run["id"] / "metrics.json"
         if not path.is_file():
             continue
         if "tools.ordered_margin" in run["command"]:
             rank_training[run["id"]] = read_json(path)
+        if "tools.embedding_session" in run["command"]:
+            retrieval_training[run["id"]] = read_json(path)
         if "tools.fit_etim" in run["command"] and run["id"].startswith(f"{session}-2"):
             feature_training[run["id"]] = {
                 step: entry["metrics"]["feature"]
@@ -111,6 +123,11 @@ def main():
     sections = []
     if review.get("decision"):
         sections.append(("Decision", bullets([review["decision"]])))
+    if sources := review.get("native_input_coverage"):
+        sections.append(("New native product coverage", table(
+            ("Source", "Layout", "Languages", "Product identifiers", "Groups", "Verified GTINs"),
+            [(item["source"], item["format"], ", ".join(item["languages"]), item["ids"],
+              item["groups"], item.get("with_gtin", 0)) for item in sources])))
     for title, evaluation in measures.items():
         classes, feature_values, releases = class_results(evaluation)
         sections.append((title.replace("_", " ").capitalize(), table(
@@ -146,21 +163,51 @@ def main():
             sections.append(("Feature values by ETIM release", table(
                 ("Panel", "Arm", "ETIM release", "Expected", "End-to-end matched",
                  "Known-class matched", "Known-class emitted"), release_features)))
+        source_strata = [(panel, arm, source, values["exact"], values["cases"])
+                         for panel, data in evaluation["panels"].items() for arm, item in data["arms"].items()
+                         for source, values in item.get("by_source", {}).items()]
+        if source_strata:
+            sections.append(("Exact classes by source", table(
+                ("Panel", "Arm", "Source", "Exact", "Cases"), source_strata)))
+        language_strata = []
+        pairs = []
+        for panel, data in evaluation["panels"].items():
+            for arm, item in data["arms"].items():
+                if counts := item.get("language_pairs"):
+                    pairs.append((panel, arm, counts["pairs"], counts["both_exact"],
+                                  counts["one_exact"], counts["same_decision"]))
+                    language_strata.extend((panel, arm, locale, values["exact"], values["cases"])
+                                           for locale, values in item["by_locale"].items())
+        if pairs:
+            sections.append(("Paired French and Dutch products", table(
+                ("Panel", "Arm", "Products", "Both exact", "One exact", "Same decision"), pairs)))
+            sections.append(("Exact classes by language", table(
+                ("Panel", "Arm", "Language", "Exact", "Cases"), language_strata)))
     if rank_training:
         sections.append(("Groupwise ranking development", table(
-            ("Checkpoint", "Training groups visited", "Correct first choices", "Validation groups",
-             "Native first choices", "Native validation groups", "Elapsed seconds"),
-            [(step, row["unique_training_groups"], row["overall"]["correct"], row["overall"]["groups"],
-              row["by_source"].get("Teacher-labelled DirtyInput product", {}).get("correct", "—"),
-              row["by_source"].get("Teacher-labelled DirtyInput product", {}).get("groups", "—"),
-              row["seconds"])
-             for run in rank_training.values() for step, row in run["checkpoints"].items()])))
+            ("Experiment", "Checkpoint", "Training groups visited", "Correct first choices",
+             "Validation groups", "Elapsed seconds"),
+            [(experiment, step, row["unique_training_groups"], row["overall"]["correct"],
+              row["overall"]["groups"], row["seconds"])
+             for experiment, run in rank_training.items() for step, row in run["checkpoints"].items()])))
+        sections.append(("Groupwise ranking by evidence source", table(
+            ("Experiment", "Checkpoint", "Source", "Correct first choices", "Validation groups", "Visited groups"),
+            [(experiment, step, source, metrics["correct"], metrics["groups"],
+              row.get("visited_by_source", {}).get(source, "—"))
+             for experiment, run in rank_training.items() for step, row in run["checkpoints"].items()
+             for source, metrics in row["by_source"].items()])))
     if feature_training:
         sections.append(("Feature training development", table(
             ("Experiment", "Checkpoint", "Exact decisions", "Rows", "Correct values",
              "Supported values", "Values emitted"),
             [(experiment, step, row["correct"], row["cases"], row["true_positive"], row["eligible"], row["filled"])
              for experiment, checkpoints in feature_training.items() for step, row in checkpoints.items()])))
+    if retrieval_training:
+        sections.append(("Embedding retrieval development", table(
+            ("Experiment", "Checkpoint", "Panel", "Cases", "Hybrid first 64", "Hybrid first 256"),
+            [(experiment, step, panel, counts["cases"], counts["hybrid64"], counts["hybrid256"])
+             for experiment, run in retrieval_training.items() for step, entry in run["checkpoints"].items()
+             for panel, counts in entry.items() if isinstance(counts, dict) and "hybrid256" in counts])))
     sections.extend([
         ("Teacher reviews", bullets(review["reviews"])),
         ("Limitations", bullets(review.get("limitations", []))),
@@ -173,6 +220,7 @@ def main():
         evaluation = EVALUATIONS / (session + ".json")
         write_json(evaluation, {**review, "measurements": measures, "checkpoints": checkpoints,
                                "groupwise_development": rank_training, "feature_development": feature_training,
+                               "retrieval_development": retrieval_training,
                                "runs": [{k: r[k] for k in ("id","status","elapsed_seconds","method")} for r in runs]})
         persist(review, runs, checkpoints, destination.relative_to(TASK).as_posix(),
                 evaluation.relative_to(TASK).as_posix())

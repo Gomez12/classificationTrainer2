@@ -134,7 +134,7 @@ def verified_class(model, catalog, version, evidence, locale, shortlist, finalis
     baseline_prompt = class_prompt(catalog, version, evidence, finalists, locale)
     baseline, = score_decisions(model, [(baseline_prompt, len(finalists))])
     proposals = [(verify_prompt(catalog, version, evidence, code, locale), 2) for code in menu]
-    with model.use_adapter("verifier"):
+    with model.use_adapter(settings.get("name", "verifier")):
         logits = torch.cat(list(score_decisions(model, proposals, batch_size=settings["batch_size"]))).cpu()
     confidence = dict(zip(menu, proposal_confidence(logits), strict=True))
     prior = blend_prior(finalists, confidence)
@@ -144,7 +144,8 @@ def verified_class(model, catalog, version, evidence, locale, shortlist, finalis
 def infer_row(row, version, versions, search, model, class_margin, feature_margin,
               search_mode="original", class_unknown_bias=0, class_rank_prior=0, precomputed_terms=None, use_feature_adapter=False, feature_scores=None, catalog_options=None,
               class_catalog=None, rerank_prefix=None, rerank_prior=.35, expanded_numeric=False, rerank_locale=None,
-              class_roles=None, class_verifier=None, feature_evidence=None, feature_witness=None):
+              class_roles=None, class_verifier=None, feature_evidence=None, feature_witness=None,
+              native_pdf_roles=None, epbd_fields=False, epbd_verifier=None):
     if not row.get("product_id"):
         return error_result(row, version, row.get("input_error", "missing_product_id"))
     if version not in versions:
@@ -153,16 +154,27 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
     evidence = evidence[:720]
     if not compact(evidence):
         return error_result(row, version, "missing_product_evidence", status="abstained")
+    fields = evidence
+    if epbd_fields:
+        from .epbd import feature_text
+
+        fields = feature_text(row, locale, evidence)
     catalog = versions[version]
-    if class_roles:
+    anchored = None
+    if native_pdf_roles:
+        from .class_roles import catalog_native_role, native_pdf_source
+
+        if native_rules := native_pdf_roles.get(native_pdf_source(row)):
+            anchored = catalog_native_role(evidence, catalog, native_rules)
+    if class_roles and not anchored:
         from .class_roles import title_anchor
 
         anchored = title_anchor(locale, evidence, catalog["Class"], class_roles, secondary=True)
-        if anchored:
-            return extract_features(row, version, catalog, model, anchored, locale, evidence, feature_margin,
-                                    use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
-                                    expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
-                                    feature_witness=feature_witness)
+    if anchored:
+        return extract_features(row, version, catalog, model, anchored, locale, fields, feature_margin,
+                                use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
+                                expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
+                                feature_witness=feature_witness)
     if catalog_options is not None:
         options = catalog_options
     elif search_mode in {"normalized", "dense_fusion"}:
@@ -183,6 +195,11 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
             options = options[:CLASS_LIMIT]
     prompt_locale = locale.lower().split("-")[0] if class_catalog is not None else locale
     decision_catalog = class_catalog if class_catalog is not None else catalog
+    if epbd_verifier and class_verifier:
+        from .epbd import product_sheet
+
+        if locale in {"fr", "nl"} and product_sheet(row) == "1-1-1":
+            class_verifier = {**class_verifier, "name": epbd_verifier}
     if class_verifier and len(options) > 1:
         class_id = verified_class(model, decision_catalog, version, evidence, locale.lower().split("-")[0],
                                   shortlist, options, class_margin, class_verifier)
@@ -193,7 +210,7 @@ def infer_row(row, version, versions, search, model, class_margin, feature_margi
         class_id = None if position >= len(options) or margin < class_margin else options[position]
     if class_id is None:
         return error_result(row, version, "uncertain_class", status="abstained")
-    return extract_features(row, version, catalog, model, class_id, locale, evidence, feature_margin,
+    return extract_features(row, version, catalog, model, class_id, locale, fields, feature_margin,
                             use_feature_adapter=use_feature_adapter, feature_scores=feature_scores,
                             expanded_numeric=expanded_numeric, feature_evidence=feature_evidence,
                             feature_witness=feature_witness)
@@ -302,12 +319,16 @@ def main():
     parser.add_argument("--model-reference", type=Path, required=True)
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--dense-adapter", type=Path)
+    parser.add_argument("--dense-index-directory", type=Path)
+    parser.add_argument("--candidate-manifest")
     parser.add_argument("--feature-adapter", type=Path)
     parser.add_argument("--feature-witness", type=Path)
     parser.add_argument("--feature-witness-margin", type=float, default=5)
     parser.add_argument("--german-class-names", type=Path)
     parser.add_argument("--class-roles", type=Path)
+    parser.add_argument("--native-pdf-roles", type=Path)
     parser.add_argument("--class-verifier", type=Path)
+    parser.add_argument("--epbd-verifier", type=Path)
     parser.add_argument("--verifier-width", type=int, default=80)
     parser.add_argument("--verifier-weight", type=float, default=2)
     parser.add_argument("--rerank-adapter", type=Path)
@@ -324,6 +345,7 @@ def main():
     parser.add_argument("--feature-margin", type=float, default=0)
     parser.add_argument("--expanded-numeric", action="store_true")
     parser.add_argument("--feature-evidence", choices=("candidates", "direct", "safe_candidates", "safe_direct"))
+    parser.add_argument("--epbd-fields", action="store_true")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if not 1 <= args.class_limit <= MAX_CLASS_LIMIT:
@@ -345,6 +367,11 @@ def main():
         from .class_roles import load_class_roles
 
         roles = load_class_roles(args.class_roles, versions)
+    native_roles = None
+    if args.native_pdf_roles:
+        from .class_roles import load_native_roles
+
+        native_roles = load_native_roles(args.native_pdf_roles, versions)
     localized = localized_catalogs(versions, read_class_names(args.german_class_names)) if args.german_class_names else {}
     if args.etim_version in versions:
         rows = []
@@ -361,13 +388,33 @@ def main():
             model.load_inference_adapter(args.rerank_adapter, "reranker")
         if args.class_verifier:
             model.load_inference_adapter(args.class_verifier, "verifier")
+        if args.epbd_verifier:
+            model.load_inference_adapter(args.epbd_verifier, "epbd_verifier")
         verifier = ({"width": args.verifier_width, "weight": args.verifier_weight, "batch_size": 4}
                     if args.class_verifier else None)
         active = {args.etim_version: versions[args.etim_version]}
         if args.search == "dense_fusion":
             if not args.dense_adapter:
                 parser.error("Dense fusion requires --dense-adapter")
-            search = HybridSearch(active, ChoiceModel(args.model, args.dense_adapter), class_limit=args.class_limit)
+            dense_model, dense_adapter = model, "retrieval"
+            if args.adapter:
+                model.load_inference_adapter(args.dense_adapter, dense_adapter)
+            else:
+                dense_model, dense_adapter = ChoiceModel(args.model, args.dense_adapter), None
+            vectors = None
+            if args.dense_index_directory:
+                from safetensors import safe_open
+
+                release = args.etim_version
+                index = args.dense_index_directory / f"{release}.safetensors"
+                with safe_open(index, framework="pt", device="cpu") as stored:
+                    expected = {"candidate_manifest": args.candidate_manifest, "etim_release": release,
+                                "index_format": "1"}
+                    if stored.metadata() != expected:
+                        parser.error(f"Search index does not match the installed ETIM {release} candidate.")
+                    vectors = {release: stored.get_tensor("vectors")}
+            search = HybridSearch(active, dense_model, class_limit=args.class_limit, adapter=dense_adapter,
+                                  stored_vectors=vectors)
         elif args.search == "original":
             search = ClassSearch(active, rows)
         else:
@@ -391,7 +438,9 @@ def main():
                                            rerank_prior=args.rerank_prior, expanded_numeric=args.expanded_numeric,
                                            rerank_locale=args.rerank_locale, class_roles=roles,
                                            class_verifier=verifier, feature_evidence=args.feature_evidence,
-                                           feature_witness=witness),
+                                           feature_witness=witness, native_pdf_roles=native_roles,
+                                           epbd_fields=args.epbd_fields,
+                                           epbd_verifier="epbd_verifier" if args.epbd_verifier else None),
                                  ensure_ascii=True))
             if not seen and args.limit != 0:
                 raise ValueError("No products found in source")

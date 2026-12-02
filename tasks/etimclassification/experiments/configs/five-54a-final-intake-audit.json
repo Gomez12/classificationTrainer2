@@ -1,0 +1,16 @@
+{
+  "id": "etim-five-20261202-54a-final-intake-audit",
+  "hypothesis": "The task-local readers recover more sourced product records under the same sampling protocol.",
+  "decision_from_previous": "The new bilingual retrieval bank yields 3,998 paired queries across ETIM 7\u201311, including 239 native views and 179 separate retention probes. GPU capacity is still constrained. Remeasure complete input coverage deterministically before selecting the next GPU run.",
+  "method": "Replay the same input fingerprint and 100-record cap as run 32. Compare file statuses, usable evidence and locale coverage; keep complete catalog counts separately.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.audit_ingestion",
+    "--rows",
+    "100",
+    "--output",
+    "etim-five-20261202-54a-final-intake-audit"
+  ]
+}

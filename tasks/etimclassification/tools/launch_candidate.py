@@ -59,6 +59,9 @@ def main():
     dense = bundle / "model/retrieval_adapter"
     if dense.is_dir():
         args.extend(("--dense-adapter", str(dense)))
+    if settings.get("reuse_dense_index"):
+        args.extend(("--dense-index-directory", str(task_path(pointer["index_directory"])),
+                     "--candidate-manifest", pointer["manifest_sha256"]))
     feature = bundle / "model/feature_adapter"
     if feature.is_dir():
         args.extend(("--feature-adapter", str(feature)))
@@ -71,6 +74,9 @@ def main():
     roles = bundle / "resources/class-roles.tsv"
     if roles.is_file():
         args.extend(("--class-roles", str(roles)))
+    native_roles = bundle / "resources/native-pdf-roles.tsv"
+    if native_roles.is_file():
+        args.extend(("--native-pdf-roles", str(native_roles)))
     if "class_limit" in settings:
         args.extend(("--class-limit", str(settings["class_limit"])))
     if "rerank_prefix" in settings:
@@ -82,10 +88,14 @@ def main():
     if verifier := settings.get("class_verifier"):
         args.extend(("--class-verifier", str(bundle / "model/verifier"),
                      "--verifier-width", str(verifier["width"]), "--verifier-weight", str(verifier["weight"])))
+    if settings.get("epbd_verifier"):
+        args.extend(("--epbd-verifier", str(bundle / "model/epbd_verifier")))
     if settings.get("expanded_numeric"):
         args.append("--expanded-numeric")
     if evidence := settings.get("feature_evidence"):
         args.extend(("--feature-evidence", evidence))
+    if settings.get("epbd_fields"):
+        args.append("--epbd-fields")
     env = {**os.environ, "PYTHONPATH": f"{bundle}{os.pathsep}{os.environ.get('PYTHONPATH', '')}"}
     os.execve(sys.executable, args, env)
 

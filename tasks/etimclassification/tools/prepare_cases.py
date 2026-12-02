@@ -9,7 +9,7 @@ from random import Random
 from runtime.decisions import (CHOICES, CLASS_LIMIT, RELEASE, UNKNOWN, ClassSearch, class_prompt,
                                compact, feature_options, feature_prompt, label, typed_values)
 
-ARTIFACTS = Path("../../.artifacts/etimclassification")
+ARTIFACTS = Path(".artifacts")
 SEED = 2712
 
 

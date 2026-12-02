@@ -1,0 +1,50 @@
+{
+  "id": "etim-five-20261202-37-breadth-draw",
+  "session": "etim-five-20261202",
+  "mode": "draw",
+  "seed": 99731,
+  "releases": [
+    "7.0",
+    "8.0",
+    "9.0",
+    "10.0",
+    "11.0"
+  ],
+  "supplier": {
+    "path": "supplier.jsonl",
+    "sha256": "bf5d16095422f937f4fbf239ab85bfd1bcfa8fabff0286f9c7e0ccf16a0d1412"
+  },
+  "sources": [
+    {
+      "name": "knipex",
+      "path": "etim-five-20261202-34-knipex-role-intake.jsonl",
+      "sha256": "60988e5347e9b290881a77f6d49225581edfdb9b992cc15462df8f404cbe1b07",
+      "total": 1172,
+      "audit_count": 40
+    },
+    {
+      "name": "skf",
+      "path": "etim-five-20261202-35-bearing-intake.jsonl",
+      "sha256": "2f964196317231de99751d55ce5876be2d2e5107e278656f1936fd66ddf5ab62",
+      "total": 1283,
+      "audit_count": 22
+    },
+    {
+      "name": "reyher",
+      "path": "etim-five-20261202-36-fastener-intake.jsonl",
+      "sha256": "55a7438fddf20060986523defe5c9ee58e3d5fd35fb0ca4b462169d2905445ad",
+      "total": 415,
+      "audit_count": 28
+    }
+  ],
+  "hypothesis": "Independent native groups support a disjoint classification breadth panel across the new document roles and five releases.",
+  "decision_from_previous": "The third parser recovered 415 valid unique GTINs from 37 directly headed fastener groups, including angle brackets, screws, and washers. Freeze a native product group holdout before collecting labels for expanded training.",
+  "method": "Exclude GTIN matches to the previously profiled supplier source, sample complete variant groups, and assign held-out observations to all five ETIM releases. Retain a disjoint unlabeled training pool for each document.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_panels",
+    "experiments/configs/five-37-breadth-draw.json"
+  ]
+}

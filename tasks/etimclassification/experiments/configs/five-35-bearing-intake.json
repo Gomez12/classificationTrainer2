@@ -1,0 +1,20 @@
+{
+  "id": "etim-five-20261202-35-bearing-intake",
+  "sources": [
+    {
+      "name": "skf",
+      "path": "input/DirtyInputData/Download/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf",
+      "sha256": "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+    }
+  ],
+  "hypothesis": "Explicit SKF bearing designation and dimension columns can add independent mechanical product families with typed dimensional evidence.",
+  "decision_from_previous": "The repaired KNIPEX parser recovered 1,172 unique article numbers and 423 groups. Representative multiline socket headings and row-specific spare blades now preserve the actual item role. Add a separate SKF dimension/identifier layout next.",
+  "method": "Recognize the supplied catalogue by publisher text and only read aligned designation rows with documented inner and outer diameters under bearing headers. Verify physically co-located units and variant grouping before collecting labels.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_source_intake",
+    "experiments/configs/five-35-bearing-intake.json"
+  ]
+}

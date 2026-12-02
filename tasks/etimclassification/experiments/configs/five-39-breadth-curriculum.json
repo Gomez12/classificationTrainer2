@@ -1,0 +1,78 @@
+{
+  "id": "etim-five-20261202-39-breadth-curriculum",
+  "seed": 14827,
+  "sources": [
+    {
+      "name": "knipex",
+      "path": "etim-five-20261202-knipex-available.jsonl",
+      "sha256": "c936d2816f05f1d1098168b991e61bfbe238048f11790636341aa9cfeaf001bf",
+      "available_articles": 885,
+      "available_groups": 383,
+      "draw_groups": 40,
+      "excluded_gtin_rows": 0,
+      "development_groups": 27
+    },
+    {
+      "name": "skf",
+      "path": "etim-five-20261202-skf-available.jsonl",
+      "sha256": "9db88e0bf24cbd919f84007313ca642d99c519b49a0fb4037095625f20833f75",
+      "available_articles": 693,
+      "available_groups": 40,
+      "draw_groups": 22,
+      "excluded_gtin_rows": 0,
+      "development_groups": 8
+    },
+    {
+      "name": "reyher",
+      "path": "etim-five-20261202-reyher-available.jsonl",
+      "sha256": "ea77271d874952cfdccecbccd03ec5496aeff184ae6bbd53e95c61bd382f9030",
+      "available_articles": 31,
+      "available_groups": 9,
+      "draw_groups": 28,
+      "excluded_gtin_rows": 0,
+      "development_groups": 3
+    }
+  ],
+  "protected": {
+    "path": "etim-five-20261202-breadth-audit-draw.jsonl",
+    "sha256": "6f3000c619ec33962d62731c2eaef9e8b82e69cd356b376df876cf1e6a10222e",
+    "groups": 90
+  },
+  "rules": {
+    "path": "datasets/syntheticdata/ordered-native-class-rules.tsv",
+    "sha256": "d0d1acb19cea30fdb792deb251fa712c971bd3d3775796c2d681ebb2f97bdd92"
+  },
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "retention": {
+    "path": "etim-five-20261202-11-scale-class-data-train.jsonl",
+    "sha256": "332cb1aa4251dbde3346ec401208d041bdee24928610c5f50d0004e3e0c2c0f9",
+    "decisions": 20895,
+    "groups": 4179,
+    "families": 251,
+    "positive": 4179
+  },
+  "retention_development": {
+    "path": "etim-five-20261202-11-scale-class-data-development.jsonl",
+    "sha256": "90ece797700ddbf0ae281842a7e591ba3d2c5e0a435f08456271de2785c30307",
+    "decisions": 716,
+    "groups": 179,
+    "families": 86,
+    "positive": 179
+  },
+  "retention_groups": 480,
+  "variants_per_training_group": 3,
+  "negatives": 5,
+  "hypothesis": "Product roles from actual independent PDF groups add robust mechanical classification signals that transfer across releases.",
+  "decision_from_previous": "The label audit accepted 68 protected groups, 35 classes, 13 ETIM families and 82 feature values. Leave the entire independent draw unseen and make source-balanced curriculum choices from the remaining groups.",
+  "method": "Use catalog-checked title semantics for the new sources, add literal sibling and nearest product-role negatives, and retain prior verifier groups to measure regression. Keep all variants of a native product group in the same development or training split.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_native_curriculum",
+    "experiments/configs/five-39-breadth-curriculum.json"
+  ]
+}
