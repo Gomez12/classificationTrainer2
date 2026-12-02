@@ -38,7 +38,7 @@ def comparison_rows(runs):
                            scores["critical_failures"])
 
 
-def view_sections(runs):
+def view_sections(runs, session=SESSION, reference_label="Reference"):
     training = []
     meaning = []
     for name, run in runs.items():
@@ -49,13 +49,13 @@ def view_sections(runs):
                              fit["exposures"], fit["batch_size"],
                              f"{throughput:.1f}" if throughput is not None else "—", f'{run["seconds"]:.1f}',
                              round(run["peak_gpu_bytes"] / 1024**2)))
-        review = SESSION / f"{name}-meaning-development.json"
+        review = session / f"{name}-meaning-development.json"
         if review.is_file():
             evidence = read_json(review)
             scores = evidence["adequate"]
             meaning.append((name, evidence["requests"], len(scores["expanded"]), len(scores["candidate"])))
     sections = [
-        ("Supplier-text meaning review", table(("Run", "Reviewed requests", "Reference adequate",
+        ("Supplier-text meaning review", table(("Run", "Reviewed requests", f"{reference_label} adequate",
                                                 "Candidate adequate"), meaning)),
         ("Completed CUDA training", table(("Run", "Group IDs in pool", "Groups sampled", "Updates", "Exposures",
                                           "Batch", "Exposures / fit second", "Total seconds", "Peak CUDA MiB"),

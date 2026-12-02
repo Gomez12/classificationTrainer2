@@ -48,3 +48,5 @@ deliverables/Cliscript/translate \
 Omit `--input` to read one UTF-8 JSON request from standard input. The CLI writes the result JSON to standard output and reports input or inference errors on standard error.
 
 Multiline text with bullet points is translated line by line. The CLI preserves indentation, line endings and bullet markers and checks the exact spelling and multiplicity of placeholders.
+
+The [one-hour refinement report](deliverables/CurrentState/teacher-translation-refine-1h-20261202.html) records four new CUDA curricula, blinded confirmation on original supplier text, and a separate German-source transfer check. The measured release decision retains the five-hour experimental bundle.

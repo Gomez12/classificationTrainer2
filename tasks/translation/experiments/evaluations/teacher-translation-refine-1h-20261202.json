@@ -1,0 +1,4011 @@
+{
+  "id": "teacher-translation-refine-1h-20261202",
+  "window": {
+    "start": "2026-12-02T22:20:56.146037+00:00",
+    "end": "2026-12-02T23:20:56.146037+00:00"
+  },
+  "recorded_at": "2026-12-02T23:21:13.292952+00:00",
+  "elapsed_seconds": 3600,
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1",
+  "task_spec_sha256": "62e0a0804ee18cafb1e5764b8d89cc254010b2a087ef45b2864ecdfb3a81b536",
+  "stages": {
+    "narrative-v1": {
+      "stage": "narrative-v1",
+      "parent": "supplier-base-iate-v1",
+      "training": {
+        "updates": 577,
+        "exposures": 9224,
+        "seconds_training": 312.6791039230302,
+        "exposures_per_second": 29.499892651191047,
+        "batch_size": 16,
+        "epochs_requested": 1,
+        "loss_equivalence_delta": 0.0,
+        "first_loss": 0.585983395576477,
+        "last_loss": 0.5488901734352112,
+        "groups": 2238,
+        "observed_groups": 2238,
+        "exposures_by_direction": {
+          "nl-en": 670,
+          "fr-nl": 2184,
+          "nl-fr": 2184,
+          "de-en": 334,
+          "fr-en": 756,
+          "de-fr": 334,
+          "en-fr": 756,
+          "fr-de": 334,
+          "en-nl": 670,
+          "de-nl": 334,
+          "nl-de": 334,
+          "en-de": 334
+        },
+        "learning_rate": 1.2e-05,
+        "seed": 412,
+        "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+        "rank": 16,
+        "target_modules": [
+          "gate_proj",
+          "in_proj",
+          "k_proj",
+          "o_proj",
+          "out_proj",
+          "q_proj",
+          "v_proj",
+          "w1",
+          "w2",
+          "w3"
+        ],
+        "trainable_parameters": 16468736,
+        "preference_exposures": 0,
+        "preference_weight": null,
+        "amp_adapters": false,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-narrative-v1",
+        "files": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_model.safetensors": "4a2c1f9728b13c46d103865cc4bbea800bde77548be49e71ec63eac3a8ef3d6c",
+          "adapter_config.json": "660fc3d3efd467e4020c25a4d8787522e528f7c95b5bac4bcd8da665de8b77e0"
+        }
+      },
+      "results": {
+        "source-confirm": {
+          "candidate": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6808439370871905,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6002839893019354,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7519603580893066,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6843076203551823,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6785819352510997,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6844406448652127,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6659299911613263,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7167849150671178,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6719269735159584,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6846496420316815,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7084908037288989,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6246958155837438,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6853373322681507,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6156882915767934,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7719944304482426,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6650029026675208,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6644098581515261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6709113082972371,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6569648516668385,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7312952663926577,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6839884007919395,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7024339317749627,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7077306850263833,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6546690138611349,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3352146813341394,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.2692307692307693,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17399267399267399,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.26279069767441865,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.47309941520467835,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4777777777777778,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3398219261549844,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.1858974358974359,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.43529411764705883,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 518.4376643829746,
+      "decoding_equivalence": {},
+      "context_checks": {
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 13,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 3
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 2
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {},
+      "reference_stage": "supplier-base-iate-v1",
+      "max_new_tokens": 140,
+      "fit_files": [
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/narrative-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/balanced-prose-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv"
+      ],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/narrative-replay.tsv": "83f0dee0b639d7710cf57957c9ef6430b64ba26e37aa4abb4375072da0264dff",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv": "eed0700ebb5e14647293ebe21b892f9e1c0da076e44729b4417307044b190fa1",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/balanced-prose-replay.tsv": "bd032d5dd39fc8e2dbe9c05d41dc48a9112c9e329a0636237a950115ab8cf624",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv": "e368d2df2f0ecdc2a240110ee0e966eb602da3f791f66aa5f3b942b21e1cd637",
+        "tasks/translation/assets/sessions/teacher-translation-full30-20261202/source-confirm.tsv": "e5a05cb8efb97f1824e737d886bb1a243268d94e69ebf99aec958f9d8bcef624",
+        "tasks/translation/datasets/checkdata/goldensynthetic/full30-context-transfer-v1.tsv": "671ecd40d7b1d8b998d8a77a5cd1a8315973a15c4a825701445301a181bd320e",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "afa354c373e8a14d41ecf672c7b9a4796f3b9158c00f46146574d631b3989484",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 10909765632
+    },
+    "terminology-v2": {
+      "stage": "terminology-v2",
+      "parent": "supplier-base-iate-v1",
+      "training": {
+        "updates": 758,
+        "exposures": 12116,
+        "seconds_training": 303.96232372696977,
+        "exposures_per_second": 39.86020323651375,
+        "batch_size": 16,
+        "epochs_requested": 1,
+        "loss_equivalence_delta": 0.0,
+        "first_loss": 2.443190574645996,
+        "last_loss": 1.5023249387741089,
+        "groups": 3079,
+        "observed_groups": 3079,
+        "exposures_by_direction": {
+          "de-en": 514,
+          "fr-en": 1318,
+          "en-de": 514,
+          "en-fr": 1318,
+          "de-fr": 511,
+          "en-nl": 1252,
+          "fr-nl": 1953,
+          "nl-en": 1252,
+          "fr-de": 511,
+          "nl-de": 510,
+          "de-nl": 510,
+          "nl-fr": 1953
+        },
+        "learning_rate": 1.8e-05,
+        "seed": 883,
+        "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+        "rank": 16,
+        "target_modules": [
+          "gate_proj",
+          "in_proj",
+          "k_proj",
+          "o_proj",
+          "out_proj",
+          "q_proj",
+          "v_proj",
+          "w1",
+          "w2",
+          "w3"
+        ],
+        "trainable_parameters": 16468736,
+        "preference_exposures": 0,
+        "preference_weight": null,
+        "amp_adapters": true,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-terminology-v2",
+        "files": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_model.safetensors": "bf79a7cc9f69960680abd79ec8e4a2db4356a864df86ceb9fb10cb67a8676c49",
+          "adapter_config.json": "893034efb1e4a9b3f990f0a356717c35686ac6a7d4a7ae16f033c5768db20877"
+        }
+      },
+      "results": {
+        "source-confirm": {
+          "candidate": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6744637027737387,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.5750498599055475,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7433291034974064,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6876056506831469,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6657572524834245,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6606411553667528,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6967653869158658,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7381779406096106,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6878334937996854,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.635678750837071,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6909848624134338,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6764712529124491,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6410718886055079,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6853373322681507,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6156882915767934,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7719944304482426,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6650029026675208,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6644098581515261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6709113082972371,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6569648516668385,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7312952663926577,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6839884007919395,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7024339317749627,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7077306850263833,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6546690138611349,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.34216223022439957,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5448028673835126,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.2590476190476191,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17399267399267399,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.11232063334982681,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4036036036036036,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4777777777777778,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3154996066089693,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3398219261549844,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.1858974358974359,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.43529411764705883,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 406.8632035080227,
+      "decoding_equivalence": {},
+      "context_checks": {
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 14,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 4
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 2
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {
+        "source-confirm": "8d2a2f26dd67c72332a6914d36f7422c68c0d46fda5f74581fa4938e327d8cd4.json",
+        "full30-context-transfer-v1": "945f7b4736b740f88a2432e76629af420b568d13a9b375086d121d00729f26f2.json"
+      },
+      "reference_stage": "supplier-base-iate-v1",
+      "fit_files": [
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/catalog-terms-v2.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/iate/technical-rotating-replay-small-v1.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/iate/anchored-v1.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv"
+      ],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv": "92d2d686db5b3bbb1092d85fa769597fd6f446916231f775f03ec9a6da83fd72",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/catalog-terms-v2.tsv": "abce45e5e5e09627d80e4ca71841ddd67a564fab8a6d8e36fc60090c21f708e9",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/iate/technical-rotating-replay-small-v1.tsv": "62d04bafe78815e4b1a2abdb103540496685e979e7fdaa88dad3ed2eecda2598",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/iate/anchored-v1.tsv": "1245eacab00aa6a963aa2d82fd2b1ead97509c3ab1a53ae27eeb952f9ca39ac3",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv": "eed0700ebb5e14647293ebe21b892f9e1c0da076e44729b4417307044b190fa1",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv": "e368d2df2f0ecdc2a240110ee0e966eb602da3f791f66aa5f3b942b21e1cd637",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv": "20919a74af8d6c8cf7d631596d27e36b749ea482a3c16e5ecc7038c042b1b0e2",
+        "tasks/translation/assets/sessions/teacher-translation-full30-20261202/source-confirm.tsv": "e5a05cb8efb97f1824e737d886bb1a243268d94e69ebf99aec958f9d8bcef624",
+        "tasks/translation/datasets/checkdata/goldensynthetic/full30-context-transfer-v1.tsv": "671ecd40d7b1d8b998d8a77a5cd1a8315973a15c4a825701445301a181bd320e",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "72b99f918571bde8a15a7b4485ed87189ea58e9b397506d491486ab84364ff95",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 5548237824
+    },
+    "precision-v3": {
+      "stage": "precision-v3",
+      "parent": "supplier-base-iate-v1",
+      "training": {
+        "updates": 572,
+        "exposures": 9128,
+        "seconds_training": 424.8179530490306,
+        "exposures_per_second": 21.486850860435474,
+        "batch_size": 16,
+        "epochs_requested": 2,
+        "loss_equivalence_delta": 0.0,
+        "first_loss": 0.7688696384429932,
+        "last_loss": 0.2326192706823349,
+        "groups": 1341,
+        "observed_groups": 1341,
+        "exposures_by_direction": {
+          "nl-fr": 2072,
+          "de-nl": 358,
+          "fr-nl": 2072,
+          "de-fr": 358,
+          "nl-de": 358,
+          "fr-en": 748,
+          "en-fr": 748,
+          "fr-de": 358,
+          "de-en": 358,
+          "en-de": 358,
+          "en-nl": 670,
+          "nl-en": 670
+        },
+        "learning_rate": 2.8e-05,
+        "seed": 612,
+        "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+        "rank": 16,
+        "target_modules": [
+          "gate_proj",
+          "in_proj",
+          "k_proj",
+          "o_proj",
+          "out_proj",
+          "q_proj",
+          "v_proj",
+          "w1",
+          "w2",
+          "w3"
+        ],
+        "trainable_parameters": 16468736,
+        "preference_exposures": 0,
+        "preference_weight": null,
+        "amp_adapters": true,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-precision-v3",
+        "files": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_model.safetensors": "a210a25666795a7d4a8ac8e7f4226b0a2565463e3136a9e84cecd7c65d42e8b9",
+          "adapter_config.json": "fb038e3d407642af153a6062070fcb8f58010fc9671663791def9b10334706de"
+        }
+      },
+      "results": {
+        "source-confirm": {
+          "candidate": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.712569323678499,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6961411345294604,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7892189348572345,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6771519754671231,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6813076501568626,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.680983750548968,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6755997717295085,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7482348355721972,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7231910050355246,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.695402420433288,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7262943736357057,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.757965375073668,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6910726324963412,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6853373322681507,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6156882915767934,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7719944304482426,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6650029026675208,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6644098581515261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6709113082972371,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6569648516668385,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7312952663926577,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6839884007919395,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7024339317749627,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7077306850263833,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6546690138611349,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.34958597517533885,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5347222222222222,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3075,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.46634615384615385,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17074592074592074,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3151515151515152,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4777777777777778,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3154996066089693,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3398219261549844,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.1858974358974359,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.43529411764705883,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 563.5777112430078,
+      "started_at": "2026-12-02T22:37:40.065449+00:00",
+      "decoding_equivalence": {},
+      "context_checks": {
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 13,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 3
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 2
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {
+        "source-confirm": "8d2a2f26dd67c72332a6914d36f7422c68c0d46fda5f74581fa4938e327d8cd4.json",
+        "full30-context-transfer-v1": "945f7b4736b740f88a2432e76629af420b568d13a9b375086d121d00729f26f2.json"
+      },
+      "reference_stage": "supplier-base-iate-v1",
+      "fit_files": [
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv",
+        "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv"
+      ],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv": "92d2d686db5b3bbb1092d85fa769597fd6f446916231f775f03ec9a6da83fd72",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/segment-replay.tsv": "eed0700ebb5e14647293ebe21b892f9e1c0da076e44729b4417307044b190fa1",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv": "e368d2df2f0ecdc2a240110ee0e966eb602da3f791f66aa5f3b942b21e1cd637",
+        "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv": "c296ed01e848541b49f1536090a4d5a29d253bbf45525c704d519e42388e7b28",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv": "20919a74af8d6c8cf7d631596d27e36b749ea482a3c16e5ecc7038c042b1b0e2",
+        "tasks/translation/assets/sessions/teacher-translation-full30-20261202/source-confirm.tsv": "e5a05cb8efb97f1824e737d886bb1a243268d94e69ebf99aec958f9d8bcef624",
+        "tasks/translation/datasets/checkdata/goldensynthetic/full30-context-transfer-v1.tsv": "671ecd40d7b1d8b998d8a77a5cd1a8315973a15c4a825701445301a181bd320e",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "6fdac3880341c3a519097b1700d8098b13bdf14027c305449f8329af62ff0f75",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 5738291200
+    },
+    "term-hints-v4": {
+      "stage": "term-hints-v4",
+      "parent": "precision-v3",
+      "training": null,
+      "results": {
+        "source-confirm": {
+          "candidate": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.7058131663863257,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6961411345294604,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7892189348572345,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6771519754671231,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6501771763707395,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6634999412488329,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6551349915387963,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7310255405549816,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7491779979916645,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7006497768284207,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.700454580354052,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7607088592986337,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6813929056976888,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6853373322681507,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6156882915767934,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7719944304482426,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6650029026675208,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6644098581515261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6709113082972371,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6569648516668385,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7312952663926577,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6839884007919395,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7024339317749627,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7077306850263833,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6546690138611349,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.34958597517533885,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5347222222222222,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3075,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.46634615384615385,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17074592074592074,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3151515151515152,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4777777777777778,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3154996066089693,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3398219261549844,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.1858974358974359,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.43529411764705883,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 131.41601097100647,
+      "started_at": "2026-12-02T22:47:50.259407+00:00",
+      "decoding_equivalence": {},
+      "context_checks": {
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 13,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 3
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 2
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {
+        "source-confirm": "8d2a2f26dd67c72332a6914d36f7422c68c0d46fda5f74581fa4938e327d8cd4.json",
+        "full30-context-transfer-v1": "945f7b4736b740f88a2432e76629af420b568d13a9b375086d121d00729f26f2.json"
+      },
+      "reference_stage": "supplier-base-iate-v1",
+      "hint_terms": "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv",
+      "hinted_requests": {
+        "source-confirm": 15,
+        "full30-context-transfer-v1": 0
+      },
+      "fit_files": [],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-full30-20261202/source-confirm.tsv": "e5a05cb8efb97f1824e737d886bb1a243268d94e69ebf99aec958f9d8bcef624",
+        "tasks/translation/datasets/checkdata/goldensynthetic/full30-context-transfer-v1.tsv": "671ecd40d7b1d8b998d8a77a5cd1a8315973a15c4a825701445301a181bd320e",
+        "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv": "c296ed01e848541b49f1536090a4d5a29d253bbf45525c704d519e42388e7b28",
+        "tasks/translation/deliverables/agenttrained/runtime/terminology.py": "0de7ebc58b882389fe7dca86195390c10b4457e4c1cde0ffe2b4c561d4ac7c45",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "6fdac3880341c3a519097b1700d8098b13bdf14027c305449f8329af62ff0f75",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3589360640
+    },
+    "retention-v5": {
+      "stage": "retention-v5",
+      "parent": "supplier-base-iate-v1",
+      "training": {
+        "updates": 774,
+        "exposures": 12384,
+        "seconds_training": 349.270224153006,
+        "exposures_per_second": 35.456787162523476,
+        "batch_size": 16,
+        "epochs_requested": 2,
+        "loss_equivalence_delta": 1.1920928955078125e-07,
+        "first_loss": 0.6800656914710999,
+        "last_loss": 0.7655363082885742,
+        "groups": 389,
+        "observed_groups": 389,
+        "exposures_by_direction": {
+          "en-fr": 1018,
+          "de-en": 1046,
+          "de-nl": 1046,
+          "fr-nl": 1018,
+          "fr-en": 1018,
+          "nl-de": 1046,
+          "en-de": 1046,
+          "nl-en": 1018,
+          "fr-de": 1046,
+          "en-nl": 1018,
+          "de-fr": 1046,
+          "nl-fr": 1018
+        },
+        "learning_rate": 8e-06,
+        "seed": 911,
+        "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+        "rank": 16,
+        "target_modules": [
+          "gate_proj",
+          "in_proj",
+          "k_proj",
+          "o_proj",
+          "out_proj",
+          "q_proj",
+          "v_proj",
+          "w1",
+          "w2",
+          "w3"
+        ],
+        "trainable_parameters": 16468736,
+        "preference_exposures": 0,
+        "preference_weight": null,
+        "amp_adapters": true,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-retention-v5",
+        "files": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_model.safetensors": "f5898d40fb035017c2a7e84d43d2ee17f77ab139214930a555562f754fe0c68a",
+          "adapter_config.json": "6b4bcb96aa2ff68699f7b1f496a3460089aff27bdd4a3cb572bf8ad6e4b02c9c"
+        }
+      },
+      "results": {
+        "source-confirm": {
+          "candidate": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6912052942745937,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6225640341218734,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7798739910511545,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6782145650781362,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6928822055137844,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.653460700519524,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6768933628996975,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7753320167250195,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6960493516784907,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6552905682401171,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6680345552526004,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7423207129643594,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6512018981079057,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 39,
+            "exact": 0,
+            "mean_character_similarity": 0.6853373322681507,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6156882915767934,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7719944304482426,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6650029026675208,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6644098581515261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6709113082972371,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6569648516668385,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7312952663926577,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6839884007919395,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7024339317749627,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7077306850263833,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.7000678372665381,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 3,
+                "exact": 0,
+                "mean_character_similarity": 0.6546690138611349,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3349199850028577,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17399267399267399,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4036036036036036,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.47309941520467835,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4777777777777778,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3154996066089693,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.3398219261549844,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4425806451612903,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3375,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.288981288981289,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.1858974358974359,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3125,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.12588652482269502,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4082013047530289,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.30072173215717724,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.5012836970474968,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.43529411764705883,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.37211981566820274,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 454.2255316579831,
+      "started_at": "2026-12-02T22:50:42.422915+00:00",
+      "decoding_equivalence": {},
+      "context_checks": {
+        "full30-context-transfer-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 14,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 4
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 11,
+            "both_senses_correct": 2
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {
+        "source-confirm": "8d2a2f26dd67c72332a6914d36f7422c68c0d46fda5f74581fa4938e327d8cd4.json",
+        "full30-context-transfer-v1": "945f7b4736b740f88a2432e76629af420b568d13a9b375086d121d00729f26f2.json"
+      },
+      "reference_stage": "supplier-base-iate-v1",
+      "hint_terms": null,
+      "hinted_requests": {},
+      "fit_files": [
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/balanced-prose-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv",
+        "tasks/translation/datasets/syntheticdata/refine-catalog-clauses-v1.tsv",
+        "tasks/translation/datasets/syntheticdata/refine-catalog-clauses-v1.tsv",
+        "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv"
+      ],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/balanced-prose-replay.tsv": "bd032d5dd39fc8e2dbe9c05d41dc48a9112c9e329a0636237a950115ab8cf624",
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/fidelity-replay.tsv": "92d2d686db5b3bbb1092d85fa769597fd6f446916231f775f03ec9a6da83fd72",
+        "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-reviewed-german-v2.tsv": "e368d2df2f0ecdc2a240110ee0e966eb602da3f791f66aa5f3b942b21e1cd637",
+        "tasks/translation/datasets/syntheticdata/refine-catalog-clauses-v1.tsv": "499600ebd60a12fbc82ac2cad85327e4e13b69280609f7598c168176e035e967",
+        "tasks/translation/datasets/syntheticdata/refine-technical-terms-v1.tsv": "c296ed01e848541b49f1536090a4d5a29d253bbf45525c704d519e42388e7b28",
+        "tasks/translation/datasets/syntheticdata/hour-terminology-v1.tsv": "20919a74af8d6c8cf7d631596d27e36b749ea482a3c16e5ecc7038c042b1b0e2",
+        "tasks/translation/assets/sessions/teacher-translation-full30-20261202/source-confirm.tsv": "e5a05cb8efb97f1824e737d886bb1a243268d94e69ebf99aec958f9d8bcef624",
+        "tasks/translation/datasets/checkdata/goldensynthetic/full30-context-transfer-v1.tsv": "671ecd40d7b1d8b998d8a77a5cd1a8315973a15c4a825701445301a181bd320e",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "6fdac3880341c3a519097b1700d8098b13bdf14027c305449f8329af62ff0f75",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 6230264832
+    },
+    "refine-confirmation": {
+      "stage": "refine-confirmation",
+      "parent": "terminology-v2",
+      "training": null,
+      "results": {
+        "refine-supplier-confirmation": {
+          "candidate": {
+            "count": 48,
+            "exact": 0,
+            "mean_character_similarity": 0.7297991343837676,
+            "critical_failures": 5,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7051833215479484,
+                "critical_failures": 1
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7138890994752074,
+                "critical_failures": 1
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7077404907839668,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7626368432077261,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8136118745864509,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6904422520876157,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7352546265676955,
+                "critical_failures": 1
+              },
+              "en-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.741549905843955,
+                "critical_failures": 1
+              },
+              "en-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6423102105980698,
+                "critical_failures": 1
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.783285107544183,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7146755628422238,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7470103175201688,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 48,
+            "exact": 0,
+            "mean_character_similarity": 0.730672189404651,
+            "critical_failures": 5,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6695064200399896,
+                "critical_failures": 1
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7267624279216767,
+                "critical_failures": 1
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7115136553215583,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7474759374237454,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8216488898525548,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.71393587506737,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7279603961455253,
+                "critical_failures": 1
+              },
+              "en-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7142372452304602,
+                "critical_failures": 1
+              },
+              "en-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6578848853523056,
+                "critical_failures": 1
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8009478106234157,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7426024166537057,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7335903132235047,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "refine-german-source-v1": {
+          "candidate": {
+            "count": 12,
+            "exact": 0,
+            "mean_character_similarity": 0.7569389982561091,
+            "critical_failures": 1,
+            "directions": {
+              "nl-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7343711478649628,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7584752369036818,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7779706099996828,
+                "critical_failures": 1
+              }
+            }
+          },
+          "expanded": {
+            "count": 12,
+            "exact": 0,
+            "mean_character_similarity": 0.7496248714532403,
+            "critical_failures": 1,
+            "directions": {
+              "nl-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7699666583987126,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.706400941243369,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7725070147176394,
+                "critical_failures": 1
+              }
+            }
+          }
+        },
+        "refine-context-confirmation-v1": {
+          "candidate": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.300531279181987,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.19142857142857142,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.28445747800586507,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.2872503840245776,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.32670454545454547,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.13916256157635468,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17786561264822134,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.22981366459627328,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3298611111111111,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4276094276094276,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3937381404174573,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.45158730158730154,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 24,
+            "exact": 0,
+            "mean_character_similarity": 0.30265976202925693,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.19142857142857142,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.28445747800586507,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3323768531802965,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4630681818181818,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.36689655172413793,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.07417582417582418,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.17786561264822134,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.26285714285714284,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.23333333333333334,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.4148380355276907,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.3790322580645161,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 2,
+                "exact": 0,
+                "mean_character_similarity": 0.45158730158730154,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 401.63141607603757,
+      "started_at": "2026-12-02T22:59:17.538031+00:00",
+      "decoding_equivalence": {},
+      "context_checks": {
+        "refine-context-confirmation-v1": {
+          "candidate": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 12,
+            "both_senses_correct": 4
+          },
+          "expanded": {
+            "requests": 24,
+            "accepted": 12,
+            "disjoint_pairs": 12,
+            "both_senses_correct": 5
+          }
+        }
+      },
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {},
+      "reference_stage": "supplier-base-iate-v1",
+      "hint_terms": null,
+      "hinted_requests": {},
+      "fit_files": [],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-supplier-confirmation.tsv": "129d83ded4ae550f8f3e36997b5e4c65eb77f690e3c02eb80a017f82080016fe",
+        "tasks/translation/datasets/checkdata/goldensynthetic/refine-german-source-v1.tsv": "01f6822e128689e15fd2b52a96d30abda139452bf35aa092c0593c7176889525",
+        "tasks/translation/datasets/checkdata/goldensynthetic/refine-context-confirmation-v1.tsv": "c5c005d5b21bb8369c24cdb526d378cae6ee8365b8a5a8c6b854bffff550bf9c",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "6fdac3880341c3a519097b1700d8098b13bdf14027c305449f8329af62ff0f75",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3663755264
+    },
+    "refine-german-transfer": {
+      "stage": "refine-german-transfer",
+      "parent": "terminology-v2",
+      "training": null,
+      "results": {
+        "refine-german-supplier-transfer": {
+          "candidate": {
+            "count": 18,
+            "exact": 0,
+            "mean_character_similarity": 0.7886506058309584,
+            "critical_failures": 1,
+            "directions": {
+              "nl-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.7796807622829215,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.7814298346115054,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.8048412205984482,
+                "critical_failures": 1
+              }
+            }
+          },
+          "expanded": {
+            "count": 18,
+            "exact": 0,
+            "mean_character_similarity": 0.7960457880185962,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 0,
+                "exact": 0,
+                "mean_character_similarity": null,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.7700534316520914,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.7920426096911247,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.8260413227125722,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      },
+      "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+      "seconds": 114.59961346699856,
+      "started_at": "2026-12-02T23:08:46.949353+00:00",
+      "decoding_equivalence": {},
+      "context_checks": {},
+      "baseline_decode_fingerprint": {
+        "model": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "adapter": {
+          "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+          "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd",
+          "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b"
+        },
+        "implementation": {
+          "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+          "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c"
+        },
+        "eval_batch": 1,
+        "max_new_tokens": 140
+      },
+      "baseline_cache_hits": {},
+      "reference_stage": "supplier-base-iate-v1",
+      "hint_terms": null,
+      "hinted_requests": {},
+      "fit_files": [],
+      "inputs": {
+        "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-german-supplier-transfer.tsv": "03f070665447b6c135154bd18ee34685bcee0b7ef16fa7763e101c097c91fd5d",
+        "tasks/translation/experiments/configs/lfm3-1.7b-base.json": "87058793eba565014b407ec00d5f6e4606a6e9d32fc2e0b6dc7c1d24b67312d7",
+        "tasks/translation/tools/five_translation.py": "6fdac3880341c3a519097b1700d8098b13bdf14027c305449f8329af62ff0f75",
+        "tasks/translation/tools/experiment.py": "588d1e201646683ba713a6a5d5d8417950e523c8a61ecb464290cbc997530c8d",
+        "tasks/translation/tools/five_train.py": "29e44bdeabf3aff8c3d5960cce8f279d0f905ea5a4768628383735f321249a2c",
+        "tasks/translation/tools/five_decode.py": "d64155a2d89b771a085d1b451511a8ede78a258cbba4cf47ff9b2fd242a5183c",
+        "tasks/translation/tools/five_model.py": "8d4957dd3a920b509c970cf7ec75b1a72e5f3a6415b5b5c1edaed5af6b44b237",
+        "tasks/translation/tools/five_baseline.py": "a6b2e00b38d5b686b7b38a8e19da0b2997a6cfcb3f2319e4c2b72f159cc70793",
+        "tasks/translation/tools/five_adapter.py": "fcbb10a1e0fee18fc98a7139be5e9361df5abb5c58df7e5f37badcc080f15975",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2",
+        "tasks/translation/tools/full30_context.py": "d3ac0a1570eac50fbbee24c00a047d356d1515995e1251b474ad09010e4fd1bc",
+        "tasks/translation/tools/five_preference_loss.py": "dbe972de00fc56021278f2aeb37a850df90df8281fbedc1579636d9e4925a1f1"
+      },
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3663755264
+    }
+  },
+  "decision": {
+    "confirmation": "refine-confirmation",
+    "status": "retained_previous_experimental",
+    "retained_checkpoint": "supplier-base-iate-v1",
+    "retained_bundle": "tasks/translation/deliverables/agenttrained/model/final-confirmation.json",
+    "reason": "The challenger tied supplier meaning and facts, and regressed fluency. Only French-target meaning improved. The synthetic German-source gains did not transfer to additional original German supplier texts.",
+    "reviews": {
+      "Original supplier confirmation": {
+        "panel": "refine-supplier-confirmation",
+        "requests": 48,
+        "file": "refine-supplier-confirmation-scores.json",
+        "annotations": "refine-supplier-confirmation-blind.tsv"
+      },
+      "Synthetic German-source confirmation": {
+        "panel": "refine-german-source-v1",
+        "requests": 12,
+        "file": "refine-german-source-v1-scores.json",
+        "annotations": "refine-german-source-v1-blind.tsv"
+      },
+      "Original German-source transfer": {
+        "stage": "refine-german-transfer",
+        "panel": "refine-german-supplier-transfer",
+        "requests": 18,
+        "file": "refine-german-supplier-transfer-scores.json",
+        "annotations": "refine-german-supplier-transfer-blind.tsv"
+      }
+    },
+    "next_steps": [
+      "Obtain native four-language aligned supplier paragraphs, especially German originals from additional vendors.",
+      "Review the support for typed component relations and dimensions using independently authored source text and verified labels.",
+      "Reserve a larger supplier-balanced confirmation cohort before choosing another adapter."
+    ]
+  },
+  "selection": {
+    "candidate": "terminology-v2",
+    "adapter": {
+      "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+      "adapter_model.safetensors": "bf79a7cc9f69960680abd79ec8e4a2db4356a864df86ceb9fb10cb67a8676c49",
+      "adapter_config.json": "893034efb1e4a9b3f990f0a356717c35686ac6a7d4a7ae16f033c5768db20877"
+    },
+    "model": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+    "locked_at": "2026-12-02T22:59:12.847794+00:00",
+    "ancestry": [
+      "terminology-v2",
+      "supplier-base-iate-v1",
+      "supplier-base-wide-v1"
+    ],
+    "separation": {
+      "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-supplier-confirmation.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      },
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-context-confirmation-v1.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      },
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-german-source-v1.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      }
+    },
+    "decode": "sequential-greedy",
+    "protocol_sha256": "4490739442395a03ecb183e8c0fb61fd9c1e7386e3d3e5da37966716a6ed3da8"
+  },
+  "confirmation_lock": {
+    "requests": 60,
+    "real_groups": {
+      "supplier-group-2609230": {
+        "supplier": "215",
+        "source_field": "group-alignment-full",
+        "source_language": "en"
+      },
+      "supplier-group-291545": {
+        "supplier": "94",
+        "source_field": "group-alignment-full",
+        "source_language": "en"
+      },
+      "supplier-group-1112581": {
+        "supplier": "206",
+        "source_field": "group-alignment-full",
+        "source_language": "en"
+      },
+      "supplier-group-2595458": {
+        "supplier": "1772",
+        "source_field": "group-alignment-full",
+        "source_language": "en"
+      },
+      "supplier-group-1758357": {
+        "supplier": "141",
+        "source_field": "dutch-group-alignment",
+        "source_language": "fr"
+      },
+      "supplier-group-2322326": {
+        "supplier": "608",
+        "source_field": "dutch-group-alignment",
+        "source_language": "fr"
+      },
+      "supplier-group-2729017": {
+        "supplier": "896",
+        "source_field": "dutch-group-alignment",
+        "source_language": "fr"
+      },
+      "supplier-group-433061": {
+        "supplier": "197",
+        "source_field": "dutch-group-alignment",
+        "source_language": "fr"
+      },
+      "supplier-group-2551273": {
+        "supplier": "1772",
+        "source_field": "dutch-group-alignment",
+        "source_language": "nl"
+      },
+      "supplier-group-59073": {
+        "supplier": "92",
+        "source_field": "dutch-group-alignment",
+        "source_language": "nl"
+      },
+      "supplier-group-1982706": {
+        "supplier": "1368",
+        "source_field": "dutch-group-alignment",
+        "source_language": "nl"
+      },
+      "supplier-group-2735862": {
+        "supplier": "152",
+        "source_field": "dutch-group-alignment",
+        "source_language": "nl"
+      },
+      "supplier-group-1698332": {
+        "supplier": "608",
+        "source_field": "dutch-group-alignment",
+        "source_language": "de"
+      },
+      "supplier-group-1917378": {
+        "supplier": "608",
+        "source_field": "dutch-group-alignment",
+        "source_language": "de"
+      },
+      "supplier-group-397845": {
+        "supplier": "608",
+        "source_field": "dutch-group-alignment",
+        "source_language": "de"
+      },
+      "supplier-group-485983": {
+        "supplier": "608",
+        "source_field": "dutch-group-alignment",
+        "source_language": "de"
+      }
+    },
+    "synthetic_groups": 4,
+    "panels": {
+      "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-supplier-confirmation.tsv": "129d83ded4ae550f8f3e36997b5e4c65eb77f690e3c02eb80a017f82080016fe",
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-context-confirmation-v1.tsv": "c5c005d5b21bb8369c24cdb526d378cae6ee8365b8a5a8c6b854bffff550bf9c",
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-german-source-v1.tsv": "01f6822e128689e15fd2b52a96d30abda139452bf35aa092c0593c7176889525"
+    },
+    "separation": {
+      "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-supplier-confirmation.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      },
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-context-confirmation-v1.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      },
+      "tasks/translation/datasets/checkdata/goldensynthetic/refine-german-source-v1.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      }
+    },
+    "max_word_trigram_jaccard": 0.08888888888888889,
+    "context_requests": 24,
+    "primary_requests": 48,
+    "synthetic_requests": 12
+  },
+  "reviews": {
+    "Original supplier confirmation": {
+      "panel": "refine-supplier-confirmation",
+      "predictions_sha256": "ed050020384e030b4fa9ad7df52a10508aa699e697ab19c186522fd81a9c3cd1",
+      "annotations_sha256": "7fb993fec3950c82406f051b23a1b3ad3685e895c1ceb7b30bd58ced1df7943f",
+      "results": {
+        "meaning": {
+          "requests": 48,
+          "groups": 16,
+          "correct": {
+            "expanded": 10,
+            "candidate": 10
+          },
+          "candidate_delta": 0,
+          "cluster_bootstrap_interval": [
+            -0.10416666666666667,
+            0.10416666666666667
+          ],
+          "paired_outcomes": {
+            "candidate_only": 3,
+            "expanded_only": 3,
+            "both_pass": 7,
+            "neither_passes": 35
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 1
+              }
+            },
+            "en-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            },
+            "en-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 1
+              }
+            },
+            "en-nl": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 2
+              }
+            },
+            "fr-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 1
+              }
+            },
+            "fr-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 4,
+                "expanded": 4
+              }
+            },
+            "fr-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 2
+              }
+            },
+            "nl-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            },
+            "nl-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            },
+            "nl-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            }
+          }
+        },
+        "terminology": {
+          "requests": 48,
+          "groups": 16,
+          "correct": {
+            "expanded": 9,
+            "candidate": 8
+          },
+          "candidate_delta": -0.020833333333333332,
+          "cluster_bootstrap_interval": [
+            -0.16666666666666666,
+            0.10416666666666667
+          ],
+          "paired_outcomes": {
+            "candidate_only": 3,
+            "expanded_only": 4,
+            "both_pass": 5,
+            "neither_passes": 36
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 1
+              }
+            },
+            "en-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            },
+            "en-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 1
+              }
+            },
+            "en-nl": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 1
+              }
+            },
+            "fr-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 1
+              }
+            },
+            "fr-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 3,
+                "expanded": 3
+              }
+            },
+            "fr-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 1
+              }
+            },
+            "nl-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            },
+            "nl-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 2,
+                "candidate": 1
+              }
+            },
+            "nl-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            }
+          }
+        },
+        "fluent": {
+          "requests": 48,
+          "groups": 16,
+          "correct": {
+            "expanded": 30,
+            "candidate": 22
+          },
+          "candidate_delta": -0.16666666666666666,
+          "cluster_bootstrap_interval": [
+            -0.2916666666666667,
+            -0.0625
+          ],
+          "paired_outcomes": {
+            "candidate_only": 2,
+            "expanded_only": 10,
+            "both_pass": 20,
+            "neither_passes": 16
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 4,
+                "candidate": 3
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 3,
+                "candidate": 3
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 2
+              }
+            },
+            "en-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 1
+              }
+            },
+            "en-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 2
+              }
+            },
+            "en-nl": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 1
+              }
+            },
+            "fr-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 3
+              }
+            },
+            "fr-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 4,
+                "expanded": 4
+              }
+            },
+            "fr-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 3
+              }
+            },
+            "nl-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 1
+              }
+            },
+            "nl-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 4,
+                "candidate": 4
+              }
+            },
+            "nl-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 3,
+                "candidate": 2
+              }
+            }
+          }
+        },
+        "facts": {
+          "requests": 48,
+          "groups": 16,
+          "correct": {
+            "expanded": 18,
+            "candidate": 18
+          },
+          "candidate_delta": 0,
+          "cluster_bootstrap_interval": [
+            -0.10416666666666667,
+            0.10416666666666667
+          ],
+          "paired_outcomes": {
+            "candidate_only": 4,
+            "expanded_only": 4,
+            "both_pass": 14,
+            "neither_passes": 26
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 1
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 1
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 2
+              }
+            },
+            "en-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 2
+              }
+            },
+            "en-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 2
+              }
+            },
+            "en-nl": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 3
+              }
+            },
+            "fr-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 3
+              }
+            },
+            "fr-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 4,
+                "expanded": 4
+              }
+            },
+            "fr-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 2
+              }
+            },
+            "nl-de": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 1
+              }
+            },
+            "nl-en": {
+              "requests": 4,
+              "correct": {
+                "expanded": 1,
+                "candidate": 1
+              }
+            },
+            "nl-fr": {
+              "requests": 4,
+              "correct": {
+                "expanded": 0,
+                "candidate": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "Synthetic German-source confirmation": {
+      "panel": "refine-german-source-v1",
+      "predictions_sha256": "ed050020384e030b4fa9ad7df52a10508aa699e697ab19c186522fd81a9c3cd1",
+      "annotations_sha256": "0b8014217702377a4b76ff8e596b2ad6289d6fa741296c10ef6f7d1050bfdcad",
+      "results": {
+        "meaning": {
+          "requests": 12,
+          "groups": 4,
+          "correct": {
+            "candidate": 3,
+            "expanded": 1
+          },
+          "candidate_delta": 0.16666666666666666,
+          "cluster_bootstrap_interval": [
+            0,
+            0.3333333333333333
+          ],
+          "paired_outcomes": {
+            "candidate_only": 2,
+            "expanded_only": 0,
+            "both_pass": 1,
+            "neither_passes": 9
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 1
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 0
+              }
+            }
+          }
+        },
+        "terminology": {
+          "requests": 12,
+          "groups": 4,
+          "correct": {
+            "candidate": 3,
+            "expanded": 2
+          },
+          "candidate_delta": 0.08333333333333333,
+          "cluster_bootstrap_interval": [
+            0,
+            0.25
+          ],
+          "paired_outcomes": {
+            "candidate_only": 2,
+            "expanded_only": 1,
+            "both_pass": 1,
+            "neither_passes": 8
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 1
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 1
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 0
+              }
+            }
+          }
+        },
+        "fluent": {
+          "requests": 12,
+          "groups": 4,
+          "correct": {
+            "candidate": 8,
+            "expanded": 6
+          },
+          "candidate_delta": 0.16666666666666666,
+          "cluster_bootstrap_interval": [
+            0,
+            0.3333333333333333
+          ],
+          "paired_outcomes": {
+            "candidate_only": 2,
+            "expanded_only": 0,
+            "both_pass": 6,
+            "neither_passes": 4
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 4,
+                "expanded": 4
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "candidate": 4,
+                "expanded": 2
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 0,
+                "expanded": 0
+              }
+            }
+          }
+        },
+        "facts": {
+          "requests": 12,
+          "groups": 4,
+          "correct": {
+            "candidate": 6,
+            "expanded": 2
+          },
+          "candidate_delta": 0.3333333333333333,
+          "cluster_bootstrap_interval": [
+            0.08333333333333333,
+            0.5833333333333334
+          ],
+          "paired_outcomes": {
+            "candidate_only": 4,
+            "expanded_only": 0,
+            "both_pass": 2,
+            "neither_passes": 6
+          },
+          "directions": {
+            "de-en": {
+              "requests": 4,
+              "correct": {
+                "candidate": 3,
+                "expanded": 1
+              }
+            },
+            "de-fr": {
+              "requests": 4,
+              "correct": {
+                "candidate": 1,
+                "expanded": 1
+              }
+            },
+            "de-nl": {
+              "requests": 4,
+              "correct": {
+                "candidate": 2,
+                "expanded": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "Original German-source transfer": {
+      "panel": "refine-german-supplier-transfer",
+      "predictions_sha256": "a36270221f934d2661d35e472643bd90e41fa7759ee04c7262cee09c0e1ebc84",
+      "annotations_sha256": "c89e062fa1ebd3ee07692e916e8c83f30c48dade10bfb26a69105cc4140ad92e",
+      "results": {
+        "meaning": {
+          "requests": 18,
+          "groups": 6,
+          "correct": {
+            "expanded": 3,
+            "candidate": 1
+          },
+          "candidate_delta": -0.1111111111111111,
+          "cluster_bootstrap_interval": [
+            -0.3333333333333333,
+            0
+          ],
+          "paired_outcomes": {
+            "candidate_only": 0,
+            "expanded_only": 2,
+            "both_pass": 1,
+            "neither_passes": 15
+          },
+          "directions": {
+            "de-en": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 1
+              }
+            },
+            "de-fr": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            },
+            "de-nl": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            }
+          }
+        },
+        "terminology": {
+          "requests": 18,
+          "groups": 6,
+          "correct": {
+            "expanded": 6,
+            "candidate": 4
+          },
+          "candidate_delta": -0.1111111111111111,
+          "cluster_bootstrap_interval": [
+            -0.3333333333333333,
+            0
+          ],
+          "paired_outcomes": {
+            "candidate_only": 0,
+            "expanded_only": 2,
+            "both_pass": 4,
+            "neither_passes": 12
+          },
+          "directions": {
+            "de-en": {
+              "requests": 6,
+              "correct": {
+                "expanded": 2,
+                "candidate": 2
+              }
+            },
+            "de-fr": {
+              "requests": 6,
+              "correct": {
+                "expanded": 2,
+                "candidate": 1
+              }
+            },
+            "de-nl": {
+              "requests": 6,
+              "correct": {
+                "expanded": 2,
+                "candidate": 1
+              }
+            }
+          }
+        },
+        "fluent": {
+          "requests": 18,
+          "groups": 6,
+          "correct": {
+            "expanded": 14,
+            "candidate": 15
+          },
+          "candidate_delta": 0.05555555555555555,
+          "cluster_bootstrap_interval": [
+            -0.1111111111111111,
+            0.2222222222222222
+          ],
+          "paired_outcomes": {
+            "candidate_only": 2,
+            "expanded_only": 1,
+            "both_pass": 13,
+            "neither_passes": 2
+          },
+          "directions": {
+            "de-en": {
+              "requests": 6,
+              "correct": {
+                "expanded": 5,
+                "candidate": 6
+              }
+            },
+            "de-fr": {
+              "requests": 6,
+              "correct": {
+                "expanded": 6,
+                "candidate": 5
+              }
+            },
+            "de-nl": {
+              "requests": 6,
+              "correct": {
+                "expanded": 3,
+                "candidate": 4
+              }
+            }
+          }
+        },
+        "facts": {
+          "requests": 18,
+          "groups": 6,
+          "correct": {
+            "expanded": 3,
+            "candidate": 1
+          },
+          "candidate_delta": -0.1111111111111111,
+          "cluster_bootstrap_interval": [
+            -0.3333333333333333,
+            0
+          ],
+          "paired_outcomes": {
+            "candidate_only": 0,
+            "expanded_only": 2,
+            "both_pass": 1,
+            "neither_passes": 15
+          },
+          "directions": {
+            "de-en": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 1
+              }
+            },
+            "de-fr": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            },
+            "de-nl": {
+              "requests": 6,
+              "correct": {
+                "expanded": 1,
+                "candidate": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "german_transfer_lock": {
+    "stage": "refine-german-transfer",
+    "supplier": "608",
+    "requests": 18,
+    "groups": 6,
+    "relative": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-german-supplier-transfer.tsv",
+    "sha256": "03f070665447b6c135154bd18ee34685bcee0b7ef16fa7763e101c097c91fd5d",
+    "separation": {
+      "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/refine-german-supplier-transfer.tsv": {
+        "groups": {},
+        "normalized_exact": {}
+      }
+    },
+    "candidate": "terminology-v2",
+    "locked_at": "2026-12-02T23:08:42.663932+00:00"
+  },
+  "report_sha256": "3306e8310eb3be9776c88ef74a8d5748372c83bcb674b85a4e8ced0f99f69dc1",
+  "curriculum_manifest": {
+    "seed": 412,
+    "data": {
+      "narrative-replay": {
+        "source": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-context-clean-v1.tsv",
+        "source_sha256": "ee2180a1c62f8ddb2aeed769a97a1d1e749e4b9a869c44e8de7d55bf4cb43348",
+        "output_sha256": "83f0dee0b639d7710cf57957c9ef6430b64ba26e37aa4abb4375072da0264dff",
+        "rows": 1400,
+        "groups": 1330,
+        "suppliers": 193
+      },
+      "segment-replay": {
+        "source": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/supplier-segments-v1.tsv",
+        "source_sha256": "5794e8a5e71177a850c9b1a0d864da74afaf40f8d52467bff04d547aa4721cf4",
+        "output_sha256": "eed0700ebb5e14647293ebe21b892f9e1c0da076e44729b4417307044b190fa1",
+        "rows": 1250,
+        "groups": 1213,
+        "suppliers": 191
+      },
+      "balanced-prose-replay": {
+        "source": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/dgt-prose-balance-v1.tsv",
+        "source_sha256": "3a2e588985bc47c91123aecac78bdea0211d4c89254291eac080894406e497d2",
+        "output_sha256": "bd032d5dd39fc8e2dbe9c05d41dc48a9112c9e329a0636237a950115ab8cf624",
+        "rows": 320,
+        "groups": 247,
+        "suppliers": 0
+      },
+      "fidelity-replay": {
+        "source": "tasks/translation/datasets/syntheticdata/refine-fidelity-templates-v1.tsv",
+        "source_sha256": "dd786dc7f7b6aea449d06cb92d5a7012e721daf3ecfc04ca3b22567ac61e691f",
+        "output_sha256": "92d2d686db5b3bbb1092d85fa769597fd6f446916231f775f03ec9a6da83fd72",
+        "rows": 65,
+        "groups": 16,
+        "suppliers": 0
+      }
+    }
+  },
+  "review_rubric_sha256": "cea8b7d4f1b13b20e6ee255fc8e3164f4de36257ad48c0ca709fe036f076ffb0",
+  "cli_validation": {
+    "passed": true,
+    "bundle_sha256": "31516d9a8768a2a1b5429b97ba0e317f554cfc39328ac7731e4fd30bcd7d224e",
+    "requests": [
+      {
+        "case": "direct-1",
+        "exact": true,
+        "result_sha256": "e6af02e7de09e3acc6f30586f0478acc0d8d4f4ba3a10873a2d447b392775d79"
+      },
+      {
+        "case": "direct-2",
+        "exact": true,
+        "result_sha256": "e79a7d101b482d0602473534b5c668201cf881121db5d5373e893ae1d2e879f7"
+      },
+      {
+        "case": "multiline",
+        "exact": true,
+        "result_sha256": "fadecfea1fd5f4bdbe7aad0ae5de0e1060c8818c3e0e3c27fefa404d64b7ddda"
+      }
+    ],
+    "invalid_requests_rejected": 1
+  },
+  "preparation_changes": {
+    "inputs": [],
+    "references": [],
+    "dataset_manifests": []
+  },
+  "training_exposures": 42852,
+  "cuda_run_seconds": 2590.75
+}

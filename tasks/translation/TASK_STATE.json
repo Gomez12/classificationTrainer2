@@ -202,6 +202,34 @@
     {
       "stage": "final-format-transfer",
       "receipt": "tasks/translation/experiments/evaluations/teacher-translation-5h-20261202.json"
+    },
+    {
+      "stage": "narrative-v1",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "terminology-v2",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "precision-v3",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "term-hints-v4",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "retention-v5",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "refine-confirmation",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
+    },
+    {
+      "stage": "refine-german-transfer",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
     }
   ],
   "datasets": {
@@ -768,13 +796,226 @@
         "adapter_model.safetensors": "cf4fd8ec8e4f6c1cc88d6aa0662b21c32ff91531a1a8f197aa3062348439b0ef",
         "adapter_config.json": "a62cda66d9cab800881874ffd0dc6cedc630ede35b406d0a66fb80edca545c15"
       }
+    },
+    {
+      "updates": 577,
+      "exposures": 9224,
+      "seconds_training": 312.6791039230302,
+      "exposures_per_second": 29.499892651191047,
+      "batch_size": 16,
+      "epochs_requested": 1,
+      "loss_equivalence_delta": 0.0,
+      "first_loss": 0.585983395576477,
+      "last_loss": 0.5488901734352112,
+      "groups": 2238,
+      "observed_groups": 2238,
+      "exposures_by_direction": {
+        "nl-en": 670,
+        "fr-nl": 2184,
+        "nl-fr": 2184,
+        "de-en": 334,
+        "fr-en": 756,
+        "de-fr": 334,
+        "en-fr": 756,
+        "fr-de": 334,
+        "en-nl": 670,
+        "de-nl": 334,
+        "nl-de": 334,
+        "en-de": 334
+      },
+      "learning_rate": 1.2e-05,
+      "seed": 412,
+      "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+      "rank": 16,
+      "target_modules": [
+        "gate_proj",
+        "in_proj",
+        "k_proj",
+        "o_proj",
+        "out_proj",
+        "q_proj",
+        "v_proj",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "trainable_parameters": 16468736,
+      "preference_exposures": 0,
+      "preference_weight": null,
+      "amp_adapters": false,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-narrative-v1",
+      "files": {
+        "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+        "adapter_model.safetensors": "4a2c1f9728b13c46d103865cc4bbea800bde77548be49e71ec63eac3a8ef3d6c",
+        "adapter_config.json": "660fc3d3efd467e4020c25a4d8787522e528f7c95b5bac4bcd8da665de8b77e0"
+      }
+    },
+    {
+      "updates": 758,
+      "exposures": 12116,
+      "seconds_training": 303.96232372696977,
+      "exposures_per_second": 39.86020323651375,
+      "batch_size": 16,
+      "epochs_requested": 1,
+      "loss_equivalence_delta": 0.0,
+      "first_loss": 2.443190574645996,
+      "last_loss": 1.5023249387741089,
+      "groups": 3079,
+      "observed_groups": 3079,
+      "exposures_by_direction": {
+        "de-en": 514,
+        "fr-en": 1318,
+        "en-de": 514,
+        "en-fr": 1318,
+        "de-fr": 511,
+        "en-nl": 1252,
+        "fr-nl": 1953,
+        "nl-en": 1252,
+        "fr-de": 511,
+        "nl-de": 510,
+        "de-nl": 510,
+        "nl-fr": 1953
+      },
+      "learning_rate": 1.8e-05,
+      "seed": 883,
+      "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+      "rank": 16,
+      "target_modules": [
+        "gate_proj",
+        "in_proj",
+        "k_proj",
+        "o_proj",
+        "out_proj",
+        "q_proj",
+        "v_proj",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "trainable_parameters": 16468736,
+      "preference_exposures": 0,
+      "preference_weight": null,
+      "amp_adapters": true,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-terminology-v2",
+      "files": {
+        "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+        "adapter_model.safetensors": "bf79a7cc9f69960680abd79ec8e4a2db4356a864df86ceb9fb10cb67a8676c49",
+        "adapter_config.json": "893034efb1e4a9b3f990f0a356717c35686ac6a7d4a7ae16f033c5768db20877"
+      }
+    },
+    {
+      "updates": 572,
+      "exposures": 9128,
+      "seconds_training": 424.8179530490306,
+      "exposures_per_second": 21.486850860435474,
+      "batch_size": 16,
+      "epochs_requested": 2,
+      "loss_equivalence_delta": 0.0,
+      "first_loss": 0.7688696384429932,
+      "last_loss": 0.2326192706823349,
+      "groups": 1341,
+      "observed_groups": 1341,
+      "exposures_by_direction": {
+        "nl-fr": 2072,
+        "de-nl": 358,
+        "fr-nl": 2072,
+        "de-fr": 358,
+        "nl-de": 358,
+        "fr-en": 748,
+        "en-fr": 748,
+        "fr-de": 358,
+        "de-en": 358,
+        "en-de": 358,
+        "en-nl": 670,
+        "nl-en": 670
+      },
+      "learning_rate": 2.8e-05,
+      "seed": 612,
+      "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+      "rank": 16,
+      "target_modules": [
+        "gate_proj",
+        "in_proj",
+        "k_proj",
+        "o_proj",
+        "out_proj",
+        "q_proj",
+        "v_proj",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "trainable_parameters": 16468736,
+      "preference_exposures": 0,
+      "preference_weight": null,
+      "amp_adapters": true,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-precision-v3",
+      "files": {
+        "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+        "adapter_model.safetensors": "a210a25666795a7d4a8ac8e7f4226b0a2565463e3136a9e84cecd7c65d42e8b9",
+        "adapter_config.json": "fb038e3d407642af153a6062070fcb8f58010fc9671663791def9b10334706de"
+      }
+    },
+    {
+      "updates": 774,
+      "exposures": 12384,
+      "seconds_training": 349.270224153006,
+      "exposures_per_second": 35.456787162523476,
+      "batch_size": 16,
+      "epochs_requested": 2,
+      "loss_equivalence_delta": 1.1920928955078125e-07,
+      "first_loss": 0.6800656914710999,
+      "last_loss": 0.7655363082885742,
+      "groups": 389,
+      "observed_groups": 389,
+      "exposures_by_direction": {
+        "en-fr": 1018,
+        "de-en": 1046,
+        "de-nl": 1046,
+        "fr-nl": 1018,
+        "fr-en": 1018,
+        "nl-de": 1046,
+        "en-de": 1046,
+        "nl-en": 1018,
+        "fr-de": 1046,
+        "en-nl": 1018,
+        "de-fr": 1046,
+        "nl-fr": 1018
+      },
+      "learning_rate": 8e-06,
+      "seed": 911,
+      "initial_adapter": "tasks/translation/assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+      "rank": 16,
+      "target_modules": [
+        "gate_proj",
+        "in_proj",
+        "k_proj",
+        "o_proj",
+        "out_proj",
+        "q_proj",
+        "v_proj",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "trainable_parameters": 16468736,
+      "preference_exposures": 0,
+      "preference_weight": null,
+      "amp_adapters": true,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-retention-v5",
+      "files": {
+        "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+        "adapter_model.safetensors": "f5898d40fb035017c2a7e84d43d2ee17f77ab139214930a555562f754fe0c68a",
+        "adapter_config.json": "6b4bcb96aa2ff68699f7b1f496a3460089aff27bdd4a3cb572bf8ad6e4b02c9c"
+      }
     }
   ],
   "evaluations": [
     "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json",
     "tasks/translation/experiments/evaluations/teacher-translation-1h-20261202.json",
     "tasks/translation/experiments/evaluations/teacher-translation-full30-20261202.json",
-    "tasks/translation/experiments/evaluations/teacher-translation-5h-20261202.json"
+    "tasks/translation/experiments/evaluations/teacher-translation-5h-20261202.json",
+    "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
   ],
   "known_problems": [
     "Current model makes terminology errors in held-out translation.",
@@ -785,9 +1026,9 @@
     "Build the production inference interface after model validation."
   ],
   "next_steps": [
-    "Obtain independent, native-aligned German technical descriptions with particular attention to fasteners and material modifiers.",
-    "Review a new supplier-text cohort with a second bilingual reviewer and confirm the German directions independently.",
-    "Investigate magnitude, axis and product-attribute fidelity with matched format controls."
+    "Obtain native four-language aligned supplier paragraphs, especially German originals from additional vendors.",
+    "Review the support for typed component relations and dimensions using independently authored source text and verified labels.",
+    "Reserve a larger supplier-balanced confirmation cohort before choosing another adapter."
   ],
   "sessions": [
     {
@@ -809,6 +1050,11 @@
       "id": "teacher-translation-5h-20261202",
       "status": "completed",
       "record": "tasks/translation/experiments/evaluations/teacher-translation-5h-20261202.json"
+    },
+    {
+      "id": "teacher-translation-refine-1h-20261202",
+      "status": "completed",
+      "record": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json"
     }
   ],
   "input_fingerprints": {
@@ -865,5 +1111,40 @@
     "status": "experimental",
     "evaluation": "tasks/translation/experiments/evaluations/teacher-translation-5h-20261202.json",
     "reason": "The locked model improved terminology and fluency on the frozen supplier sample. The full-meaning interval includes zero, and German-target adequacy fell from 3/21 to 0/21."
+  },
+  "one_hour_refinement": {
+    "checkpoint": "tasks/translation/assets/sessions/teacher-translation-refine-1h-20261202/lora-terminology-v2",
+    "evaluation": "tasks/translation/experiments/evaluations/teacher-translation-refine-1h-20261202.json",
+    "confirmation": "refine-confirmation",
+    "status": "retained_previous_experimental",
+    "retained_checkpoint": "supplier-base-iate-v1",
+    "retained_bundle": "tasks/translation/deliverables/agenttrained/model/final-confirmation.json",
+    "reason": "The challenger tied supplier meaning and facts, and regressed fluency. Only French-target meaning improved. The synthetic German-source gains did not transfer to additional original German supplier texts.",
+    "reviews": {
+      "Original supplier confirmation": {
+        "panel": "refine-supplier-confirmation",
+        "requests": 48,
+        "file": "refine-supplier-confirmation-scores.json",
+        "annotations": "refine-supplier-confirmation-blind.tsv"
+      },
+      "Synthetic German-source confirmation": {
+        "panel": "refine-german-source-v1",
+        "requests": 12,
+        "file": "refine-german-source-v1-scores.json",
+        "annotations": "refine-german-source-v1-blind.tsv"
+      },
+      "Original German-source transfer": {
+        "stage": "refine-german-transfer",
+        "panel": "refine-german-supplier-transfer",
+        "requests": 18,
+        "file": "refine-german-supplier-transfer-scores.json",
+        "annotations": "refine-german-supplier-transfer-blind.tsv"
+      }
+    },
+    "next_steps": [
+      "Obtain native four-language aligned supplier paragraphs, especially German originals from additional vendors.",
+      "Review the support for typed component relations and dimensions using independently authored source text and verified labels.",
+      "Reserve a larger supplier-balanced confirmation cohort before choosing another adapter."
+    ]
   }
 }

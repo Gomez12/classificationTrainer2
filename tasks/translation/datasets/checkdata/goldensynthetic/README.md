@@ -9,3 +9,9 @@ These Teacher-authored panels measure short text and terminology for an initial 
 The `context-transfer-v1.tsv` panel follows the same contrastive method with four different source words. It is frozen for the contrastive continuation comparison.
 
 The `translation-transfer-v1.tsv` panel freezes six new sentence and short passage groups to check for broader translation trade-offs after context training.
+
+The refinement confirmation adds [German-source technical passages](refine-german-source-v1.tsv)
+and [context contrasts](refine-context-confirmation-v1.tsv). The German-source passages exercise
+negation, operation order, assembly geometry, and literal values. The context panel varies the
+intended meaning without changing the source sentence. Both panels are kept separate from the
+supplier originals and have no role in the training curriculum.

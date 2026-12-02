@@ -1,4 +1,4 @@
-"""Run one bounded CUDA training or matched evaluation for the five-hour session."""
+"""Run one bounded CUDA training or matched translation evaluation."""
 
 import argparse
 import csv
@@ -7,7 +7,7 @@ from pathlib import Path
 from time import perf_counter
 
 from peft import PeftModel
-from experiment import (ROOT, TASK, digest, evaluate, read_json, read_rows, summarize, torch,
+from experiment import (ROOT, TASK, digest, evaluate, prompt, read_json, read_rows, summarize, torch,
                         train, verified_checkpoint, write_json)
 from five_baseline import cache_path, fingerprint, persist, reused
 from five_model import load
@@ -17,8 +17,10 @@ SESSION = TASK / "assets/sessions/teacher-translation-5h-20261202"
 HISTORY = TASK / "assets/sessions/teacher-translation-full30-20261202"
 
 
-def verified_stage(name):
-    receipt = read_json(SESSION / f"{name}.json")["training"]
+def verified_stage(name, session=SESSION):
+    if not name.replace("-", "").isalnum():
+        raise ValueError("Invalid adapter identifier")
+    receipt = read_json(session / f"{name}.json")["training"]
     path = ROOT / receipt["checkpoint"]
     for name, expected in receipt["files"].items():
         if digest(path / name) != expected:
@@ -68,6 +70,9 @@ def main():
     parser.add_argument("--fit", type=Path, action="append", default=[])
     parser.add_argument("--panel", type=Path, action="append", required=True)
     parser.add_argument("--parent", default="expanded")
+    parser.add_argument("--session", type=Path, default=SESSION)
+    parser.add_argument("--reference-stage")
+    parser.add_argument("--hint-terms", type=Path)
     parser.add_argument("--model", choices=("instruct", "base"), default="instruct")
     parser.add_argument("--rank", type=int, choices=(8, 16, 32), default=16)
     parser.add_argument("--seed", type=int, default=31)
@@ -79,16 +84,24 @@ def main():
     parser.add_argument("--amp-adapters", action="store_true")
     parser.add_argument("--eval-batch", type=int, choices=(1, 4, 8), default=1)
     args = parser.parse_args()
-    if not args.name.replace("-", "").isalnum() or (SESSION / f"{args.name}.json").exists():
+    session = args.session.resolve()
+    if not session.is_relative_to(TASK / "assets/sessions"):
+        raise ValueError("The session must be task-local")
+    if not args.name.replace("-", "").isalnum() or (session / f"{args.name}.json").exists():
         raise ValueError("Specify a new stage identifier")
     if args.parent == "fresh" and (not args.fit or args.batch_size <= 4):
         raise ValueError("A fresh adapter requires fitting with the compact training path")
     started = perf_counter()
-    deadline = datetime.fromisoformat(read_json(SESSION / "window.json")["end"])
+    started_at = datetime.now(timezone.utc).isoformat()
+    deadline = datetime.fromisoformat(read_json(session / "window.json")["end"])
     available = (deadline - datetime.now(timezone.utc)).total_seconds()
     if available < 120:
         raise ValueError("Insufficient time for a bounded run")
     paths = [path.resolve() for path in (*args.fit, *args.panel)]
+    if args.hint_terms:
+        paths.extend((args.hint_terms.resolve(), TASK / "deliverables/agenttrained/runtime/terminology.py"))
+        if args.eval_batch != 1 or args.fit:
+            raise ValueError("Terminology hints are an independent sequential decoding probe")
     if any(not path.is_relative_to(TASK) for path in paths):
         raise ValueError("All experiment data must be task-local")
     panels = {path.stem: panel_rows(path) for path in args.panel}
@@ -106,20 +119,33 @@ def main():
     if {row["group"] for row in data} & {row["group"] for rows in panels.values() for row in rows}:
         raise ValueError("Evaluation groups intersect training")
     torch.manual_seed(args.seed)
-    baseline_config = TASK / "experiments/configs/lfm3-1.7b.json"
-    config = baseline_config if args.model == "instruct" else baseline_config.with_name("lfm3-1.7b-base.json")
-    baseline = verified_checkpoint("expanded")
+    instruct_config = TASK / "experiments/configs/lfm3-1.7b.json"
+    config = instruct_config if args.model == "instruct" else instruct_config.with_name("lfm3-1.7b-base.json")
+    baseline_config = config if args.reference_stage else instruct_config
+    tools = ("experiment.py", "five_train.py", "five_decode.py", "five_model.py", "five_baseline.py",
+             "five_adapter.py", "context_check.py", "full30_context.py", "five_preference_loss.py")
+    inputs = {
+        path.relative_to(ROOT).as_posix(): digest(path)
+        for path in (*paths, config, baseline_config, Path(__file__), *(TASK / "tools" / name for name in tools))
+    }
+    baseline = verified_stage(args.reference_stage) if args.reference_stage else verified_checkpoint("expanded")
+    model_path = ROOT / read_json(config)["download_path"]
+    if args.reference_stage and Path(read_json(baseline / "adapter_config.json")["base_model_name_or_path"]) != model_path:
+        raise ValueError("The reference adapter was trained for a different base model")
     checkpoint = None
     if args.parent != "fresh":
-        checkpoint = baseline if args.parent == "expanded" else verified_stage(args.parent)
-        model_path = ROOT / read_json(config)["download_path"]
+        if args.parent == "expanded":
+            checkpoint = verified_checkpoint("expanded")
+        else:
+            parent_session = session if (session / f"{args.parent}.json").is_file() else SESSION
+            checkpoint = verified_stage(args.parent, parent_session)
         if Path(read_json(checkpoint / "adapter_config.json")["base_model_name_or_path"]) != model_path:
             raise ValueError("The initial adapter was trained for a different base model")
     reference, tokenizer, base = load(config)
     if data:
         available = (deadline - datetime.now(timezone.utc)).total_seconds()
         cutoff = perf_counter() + min(args.seconds, available - 110)
-        output = SESSION / f"lora-{args.name}"
+        output = session / f"lora-{args.name}"
         if args.batch_size > 4:
             from five_train import fit
 
@@ -133,10 +159,25 @@ def main():
         training = None
     predictions, results, decoding = {}, {}, {}
     fast_evaluation = args.eval_batch > 1
+    candidate_prompt = prompt
+    hinted = {}
+    if args.hint_terms:
+        import sys
+
+        sys.path.insert(0, str(TASK / "deliverables/agenttrained/runtime"))
+        from terminology import load_terms, with_terms
+
+        terms = load_terms(args.hint_terms)
+        hinted = {
+            name: sum(with_terms(row, terms) != row for row in rows)
+            for name, rows in panels.items()
+        }
+        candidate_prompt = lambda tokenizer, row: prompt(tokenizer, with_terms(row, terms))
 
     def run_panel(arm, name, rows):
         if not fast_evaluation:
-            return evaluate(model, tokenizer, rows, max_new_tokens=140)
+            return evaluate(model, tokenizer, rows, prompt_builder=candidate_prompt if arm == "candidate" else prompt,
+                            max_new_tokens=140)
         from five_decode import batch_decode, compare
 
         sample = rows[:args.eval_batch]
@@ -149,7 +190,7 @@ def main():
     for name, rows in panels.items():
         predictions[name] = {"candidate": run_panel("candidate", name, rows)}
     baseline_fingerprint = fingerprint(baseline_config, baseline, args.eval_batch, 140)
-    cache_dir = SESSION / "baseline-predictions"
+    cache_dir = session / "baseline-predictions"
     cached = {}
     pending = {}
     for name, rows in panels.items():
@@ -161,7 +202,7 @@ def main():
             cached[name] = path.name
             predictions[name]["expanded"] = outputs
     if pending:
-        if args.model == "base":
+        if config != baseline_config:
             del model, base, tokenizer
             torch.cuda.empty_cache()
             _, tokenizer, base = load(baseline_config)
@@ -180,19 +221,18 @@ def main():
             from full30_context import audit_sentence
 
             context_checks[name] = {arm: audit_sentence(data) for arm, data in predictions[name].items()}
-    write_json(SESSION / f"{args.name}-outputs.json", predictions)
-    write_json(SESSION / f"{args.name}.json", {
+    write_json(session / f"{args.name}-outputs.json", predictions)
+    write_json(session / f"{args.name}.json", {
         "stage": args.name, "parent": args.parent, "training": training, "results": results,
-        "model": reference["id"], "seconds": perf_counter() - started,
+        "model": reference["id"], "seconds": perf_counter() - started, "started_at": started_at,
         "decoding_equivalence": decoding,
         "context_checks": context_checks,
         "baseline_decode_fingerprint": baseline_fingerprint, "baseline_cache_hits": cached,
+        "reference_stage": args.reference_stage or "expanded",
+        "hint_terms": args.hint_terms.resolve().relative_to(ROOT).as_posix() if args.hint_terms else None,
+        "hinted_requests": hinted,
         "fit_files": [p.resolve().relative_to(ROOT).as_posix() for p in args.fit],
-        "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in
-                   (*paths, config, Path(__file__), TASK / "tools/experiment.py", TASK / "tools/five_train.py",
-                    TASK / "tools/five_decode.py", TASK / "tools/five_model.py", TASK / "tools/five_baseline.py",
-                    TASK / "tools/five_adapter.py", TASK / "tools/context_check.py", TASK / "tools/full30_context.py",
-                    TASK / "tools/five_preference_loss.py")},
+        "inputs": inputs,
         "gpu": torch.cuda.get_device_name(), "peak_gpu_bytes": torch.cuda.max_memory_allocated(),
     })
     for name, arms in results.items():
