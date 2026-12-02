@@ -36,15 +36,15 @@ Version `v0.1.0-rc.4` uses the same decision policy as `rc.3` with a fine-tuned 
 
 The frozen comparison found modest gains on authored and provisional examples. Both candidates correctly classified 3 of 41 independently verified supplier products and matched 0 of their 98 audited feature values. See the [embedding session report](../CurrentState/etim-embedding-20261202.html).
 
-## Optional candidate with expanded catalog readers
+## Optional candidate with trained retrieval and expanded catalog readers
 
-Start `v0.1.0-rc.6` from the same task directory.
+Start `v0.1.0-rc.7` from the same task directory.
 
 ```sh
-./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.6.json
+./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.7.json
 ```
 
-This candidate supports ETIM 7.0 through 11.0, retrieves up to 256 classes and considers up to 128 values per feature. The task directory includes the sealed runtime, model weights, trained adapters, catalogs and search indexes.
+This candidate supports ETIM 7.0 through 11.0, retrieves up to 256 classes and considers up to 128 values per feature. It includes a multilingual retrieval adapter and freshly rebuilt indexes for all five releases. The task directory includes the sealed runtime, model weights, trained adapters, catalogs and search indexes.
 
 PDF readers cover the supported KNIPEX, SKF and REYHER tables and the metric hex bolt section of the Würth Canada catalog. EPBD workbook uploads preserve product identifiers and use French or Dutch category and specification fields from the workbook. See the [five-hour session report](../CurrentState/etim-five-20261202.html) for the evaluated product groups and results.
 

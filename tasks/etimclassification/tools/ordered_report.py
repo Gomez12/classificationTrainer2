@@ -37,7 +37,8 @@ def observations(runs, review):
         for weights in sorted(folder.glob("step-*/adapter_model.safetensors")):
             checkpoints.append({"directory": weights.parent.relative_to(TASK).as_posix(), "sha256": digest(weights)})
     for name in ("class_confirmation", "feature_class_confirmation", "feature_confirmation",
-                 "breadth_confirmation", "language_confirmation"):
+                 "breadth_confirmation", "language_confirmation", "retrieval_confirmation",
+                 "metric_bolt_confirmation"):
         if source := review.get(name):
             report = read_json(ARTIFACTS / f"{source}.json")
             result = {}
@@ -128,6 +129,16 @@ def main():
             ("Source", "Layout", "Languages", "Product identifiers", "Groups", "Verified GTINs"),
             [(item["source"], item["format"], ", ".join(item["languages"]), item["ids"],
               item["groups"], item.get("with_gtin", 0)) for item in sources])))
+    if checks := review.get("input_coverage_sample"):
+        sections.append(("Matched input sample", table(
+            ("Reader", "Files", "Readable product files", "IDs", "Records with evidence"),
+            [(name, values["files"], values["sampled"], values["records_with_id"], values["records_with_evidence"])
+             for name, values in checks.items()])))
+    if live := review.get("live_workbook_validation"):
+        sections.append(("Workbook results through the installed search", table(
+            ("Candidate and input reader", "Products", "Exact classes", "Matched features", "Audited features", "Valid"),
+            [(name, arm["cases"], arm["correct"], arm.get("matched_features", 0),
+              arm["expected_features"], arm["valid"]) for name, arm in live.items()])))
     for title, evaluation in measures.items():
         classes, feature_values, releases = class_results(evaluation)
         sections.append((title.replace("_", " ").capitalize(), table(

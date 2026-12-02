@@ -1,0 +1,92 @@
+{
+  "id": "etim-five-20261202-54-retrieval-curriculum",
+  "training": {
+    "path": "etim-five-20261202-46c-bilingual-curriculum-train.jsonl",
+    "sha256": "9ab47831bdbd598a09abf06eb5ec8110effb4751b3d35c08cd3950c6774c0c51",
+    "decisions": 23488,
+    "groups": 3998,
+    "decisions_by_source": {
+      "Independent localized IXF field synthetic": 19800,
+      "IXF-derived synthetic": 1845,
+      "EPBD native EC010879": 1092,
+      "IXF realistic listing synthetic": 270,
+      "Teacher-labelled DirtyInput product": 205,
+      "EPBD native EC011285": 60,
+      "IXF paraphrase synthetic": 180,
+      "EPBD native EC011286": 36
+    }
+  },
+  "retention": {
+    "path": "etim-five-20261202-11-scale-class-data-development.jsonl",
+    "sha256": "90ece797700ddbf0ae281842a7e591ba3d2c5e0a435f08456271de2785c30307",
+    "decisions": 716,
+    "groups": 179,
+    "families": 86,
+    "positive": 179
+  },
+  "held": [
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-development.jsonl",
+      "sha256": "362bd2a09af023f00549361750379730b2ca7ff381f8d06bf6adb066d8672599",
+      "pairs": 22,
+      "native_groups": 22,
+      "held_families": 3,
+      "by_class": {
+        "EC010879": 14,
+        "EC011285": 8
+      },
+      "by_release": {
+        "11.0": 3,
+        "7.0": 6,
+        "9.0": 4,
+        "8.0": 7,
+        "10.0": 2
+      },
+      "features": 23
+    },
+    {
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "pairs": 43,
+      "native_groups": 43,
+      "held_families": 7,
+      "by_class": {
+        "EC010879": 25,
+        "EC011285": 6,
+        "EC011286": 12
+      },
+      "by_release": {
+        "11.0": 9,
+        "7.0": 9,
+        "8.0": 9,
+        "10.0": 9,
+        "9.0": 7
+      },
+      "features": 56
+    }
+  ],
+  "hypothesis": "The class curriculum can also teach versioned multilingual embeddings without expanding inference shortlist width.",
+  "method": "Recover true class propositions as source queries, retaining stable product groups and locale labels. Keep other plausible class proposals for supervised ranking only; retrieve them separately as dense hard negatives.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_retrieval_curriculum",
+    "experiments/configs/five-54-retrieval-curriculum.json"
+  ],
+  "decision_from_previous": "The isolated WebTest passed. The isolated CLI reached the sealed model load but concurrent GPU memory allocation interrupted it. Prepare the independent retrieval expansion on CPU while waiting for sufficient GPU headroom, and retry the unmodified package.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 360,
+  "started_at": "2026-12-02T20:38:30.866146+00:00",
+  "status": "completed",
+  "elapsed_seconds": 5.165,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T20:38:36.043253+00:00"
+}

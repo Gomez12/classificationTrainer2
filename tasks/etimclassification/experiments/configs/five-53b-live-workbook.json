@@ -1,0 +1,35 @@
+{
+  "id": "etim-five-20261202-53b-live-workbook",
+  "arms": {
+    "generic_core": {
+      "candidate": "deliverables/candidates/v0.1.0-rc.5.json",
+      "baseline_manifest": "e8710923439aab8891cb8ae59a3244d01192066a67d0a1097527f74f0960e828",
+      "panel": {
+        "path": "etim-five-20261202-49a-workbook-runtime-panel-generic.jsonl",
+        "sha256": "134be2de3ed9cd196f01a9c289537bf1c54eab0e0e1ab1d9188aa7edec77c064",
+        "cases": 43
+      }
+    },
+    "bilingual_candidate": {
+      "candidate": "deliverables/candidates/v0.1.0-rc.6.json",
+      "baseline_manifest": "8a42b46766510807a5cc73ed106a9296a2a81d3a99a4ef8060cfd1cf00fc0be3",
+      "panel": {
+        "path": "etim-five-20261202-49a-workbook-runtime-panel-native.jsonl",
+        "sha256": "478fd05850dd33a429b86450057fef961d4d6ee6d3081dc08a5518cac7bdaec5",
+        "cases": 43
+      }
+    }
+  },
+  "gpu_headroom_mib": 5700,
+  "gpu_wait_seconds": 480,
+  "hypothesis": "The isolated release retains the production workbook gains when the actual WebTest search entry point scores each product.",
+  "method": "Run the two sealed candidate policies with their real version indexes, one query at a time. Keep matched source positions and use the original or bilingual reader evidence without passing frozen rankings.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_live_workbook",
+    "experiments/configs/five-53b-live-workbook.json"
+  ],
+  "decision_from_previous": "The 96-file replay reaches 94 readable product files, versus 90, and 9,177 evidence-bearing rows versus 8,773 under the same cap. The PDF and workbook policies are sealed. Since the CLI encountered a concurrent allocation, use the in-process WebTest capacity callback and directly test deployed retrieval on the fixed workbook positions."
+}

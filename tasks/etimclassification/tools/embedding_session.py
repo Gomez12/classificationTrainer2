@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import partial
 from pathlib import Path
 from random import Random
 from time import monotonic
@@ -15,6 +16,7 @@ from runtime.decisions import MAX_CLASS_LIMIT, MultiViewClassSearch
 from runtime.model import ChoiceModel, verify_model_files
 from tools.compare_search import original_evidence
 from tools.prepare_cases import ARTIFACTS
+from tools.gpu_capacity import wait_for_gpu
 from tools.retrieval_session import checked_rows, checksum, model_inputs, read_json, save_json, title
 
 
@@ -98,6 +100,7 @@ def select_training(config, dev, rng):
     seen = {row["group_id"] for row in dev}
     banks = {"native": [], "synthetic": []}
     rows = checked_rows(config["training"])
+    native_prefixes = tuple(config.get("native_source_prefixes", ()))
     rng.shuffle(rows)
     for row in rows:
         group = row["group_id"]
@@ -105,7 +108,8 @@ def select_training(config, dev, rng):
         if group in seen or not evidence:
             continue
         seen.add(group)
-        bank = "native" if row["source"] == "Teacher-labelled DirtyInput product" else "synthetic"
+        native = row["source"] == "Teacher-labelled DirtyInput product" or row["source"].startswith(native_prefixes)
+        bank = "native" if native else "synthetic"
         banks[bank].append({**row, "evidence": evidence})
     banks["synthetic"] = banks["synthetic"][:config["synthetic_limit"]]
     return banks
@@ -142,7 +146,7 @@ def mined_examples(banks, dense, catalogs, keep_anchor):
     return result
 
 
-def contrastive_loss(model, batch, rng, hard_count, recompute, retention):
+def contrastive_loss(model, batch, rng, hard_count, recompute, retention, embed_microbatch=None):
     queries, positives, related, anchors = zip(*batch, strict=True)
     pool = list(positives)
     for neighbors in related:
@@ -150,7 +154,12 @@ def contrastive_loss(model, batch, rng, hard_count, recompute, retention):
             if candidate not in pool:
                 pool.append(candidate)
     texts = list(queries) + [caption for _, caption in pool]
-    vectors = checkpoint(model.embed, texts, use_reentrant=False) if recompute else model.embed(texts)
+    if recompute:
+        block = embed_microbatch or len(texts)
+        vectors = torch.cat([checkpoint(model.embed, texts[start:start + block], use_reentrant=False)
+                             for start in range(0, len(texts), block)])
+    else:
+        vectors = model.embed(texts)
     width = len(batch)
     scores = (vectors[:width] @ vectors[width:].T) / .055
     targets = torch.arange(width, device=model.device)
@@ -164,6 +173,19 @@ def contrastive_loss(model, batch, rng, hard_count, recompute, retention):
         restored = torch.nn.functional.cosine_similarity(vectors[:2 * width], reference)
         loss += retention * (1 - restored.mean())
     return loss
+
+
+def epoch_batches(rows, count, rng):
+    if count == 0:
+        while True:
+            yield []
+    if count > len(rows):
+        raise ValueError("Training batch exceeds the source bank")
+    order = list(rows)
+    while True:
+        rng.shuffle(order)
+        for start in range(0, len(order) - count + 1, count):
+            yield order[start:start + count]
 
 
 def train(config, catalogs):
@@ -182,7 +204,9 @@ def train(config, catalogs):
         weights = Path(config["dense_adapter"]) / "adapter_model.safetensors"
         if checksum(weights) != fingerprint:
             raise ValueError("Starting retrieval checkpoint changed")
-    model = ChoiceModel(ref["download_path"], config["dense_adapter"], training=True)
+    memory = config.get("gpu_headroom_mib")
+    capacity = partial(wait_for_gpu, memory, config["gpu_wait_seconds"]) if memory else None
+    model = ChoiceModel(ref["download_path"], config["dense_adapter"], training=True, cuda_capacity=capacity)
     optimizer = torch.optim.AdamW((p for p in model.model.parameters() if p.requires_grad),
                                   lr=config["learning_rate"], fused=True)
     frozen_lexical = {name: lexical_channels(model, dev_catalogs, rows)
@@ -196,14 +220,23 @@ def train(config, catalogs):
     report = {"training": {key: len(rows) for key, rows in examples.items()}, "checkpoints": {}}
     width = config["batch_size"]
     native = round(width * config["native_fraction"])
+    sizes = {"native": native, "synthetic": width - native}
+    schedules = ({name: epoch_batches(rows, sizes[name], rng) for name, rows in examples.items()}
+                 if config.get("one_pass_sampling") else {})
+    visited = {name: set() for name in examples}
     losses = []
     for step in range(config["steps"] + 1):
         if step:
             model.model.train()
             optimizer.zero_grad(set_to_none=True)
-            batch = rng.sample(examples["native"], native) + rng.sample(examples["synthetic"], width - native)
+            batch = []
+            for name, rows in examples.items():
+                subset = next(schedules[name]) if schedules else rng.sample(rows, sizes[name])
+                batch.extend(subset)
+                visited[name].update((query, positive[0]) for query, positive, _, _ in subset)
             loss = contrastive_loss(model, batch, rng, config["hard_negative_count"],
-                                    config.get("checkpoint_embeddings", False), retention)
+                                    config.get("checkpoint_embeddings", False), retention,
+                                    config.get("embedding_microbatch"))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.model.parameters(), 1.0)
             optimizer.step()
@@ -222,6 +255,7 @@ def train(config, catalogs):
                 summary[name] = coverage(evaluation)
             summary["seconds"] = round(monotonic() - started, 1)
             summary["peak_gpu_bytes"] = torch.cuda.max_memory_allocated()
+            summary["visited_query_class_pairs"] = {name: len(rows) for name, rows in visited.items()}
             if losses:
                 recent = losses[-50:]
                 summary["recent_train_loss"] = sum(recent) / len(recent)

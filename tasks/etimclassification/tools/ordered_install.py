@@ -1,6 +1,7 @@
 """Package a confirmed class and feature policy for the local ETIM deliverables."""
 
 import argparse
+from functools import partial
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -28,6 +29,23 @@ def aggregate(records, before, after, panels):
             for arm in (before, after) for values in (record["arms"][arm],)
         }
     return measurements
+
+
+def rebuild_indexes(task, staging, bundle, candidate, cfg):
+    from deliverables.WebTest.server import Engine
+    from tools.gpu_capacity import wait_for_gpu
+
+    temporary = staging / "candidate.json"
+    indexes = staging / "indexes"
+    pointer = {**candidate, "installed_path": bundle.relative_to(task).as_posix(),
+               "index_directory": indexes.relative_to(task).as_posix()}
+    write_json(temporary, pointer)
+    engine = Engine("cuda", temporary.relative_to(task).as_posix())
+    engine.load_model(cuda_capacity=partial(wait_for_gpu, cfg["gpu_headroom_mib"], cfg["gpu_wait_seconds"]))
+    engine.build_indexes()
+    if {file.stem for file in indexes.glob("*.safetensors")} != set(engine.releases):
+        raise ValueError("An ETIM release index is missing")
+    return indexes
 
 
 def main():
@@ -68,6 +86,18 @@ def main():
             before, after = (panel[name]["runtime"] for name in ("incumbent", arm))
             if after["correct"] < before["correct"] or after.get("matched_features", 0) < before.get("matched_features", 0):
                 raise ValueError("The multilingual policy regressed in class or feature decisions")
+    retrieval = {}
+    retrieval_spec = cfg.get("retrieval_evaluation")
+    if retrieval_spec:
+        results = verified_json(task, retrieval_spec)
+        if not results["complete"]:
+            raise ValueError("The retrieval confirmation is incomplete")
+        arm = retrieval_spec["arm"]
+        retrieval = aggregate(results, "incumbent", arm, retrieval_spec["panels"])
+        for panel in retrieval.values():
+            before, after = (panel[name]["runtime"] for name in ("incumbent", arm))
+            if after["correct"] < before["correct"] or after.get("matched_features", 0) < before.get("matched_features", 0):
+                raise ValueError("The trained retriever regressed in class or feature decisions")
     if any(p[class_arm]["runtime"]["correct"] < p["incumbent"]["runtime"]["correct"]
            for p in classes.values()):
         raise ValueError("The confirmed class policy regressed")
@@ -82,18 +112,22 @@ def main():
     roles = cfg["class_roles"]
     if digest(task / roles["path"]) != roles["sha256"]:
         raise ValueError("The class role table changed")
-    adapters = {slot: cfg[slot] for slot in ("verifier", "feature_adapter", "feature_witness", "epbd_verifier")
+    adapters = {slot: cfg[slot] for slot in ("verifier", "feature_adapter", "feature_witness",
+                                            "epbd_verifier", "retrieval_adapter")
                 if cfg.get(slot)}
     if bool(cfg["policy"].get("epbd_verifier")) != ("epbd_verifier" in adapters):
         raise ValueError("The workbook verifier policy and checkpoint must be packaged together")
+    if bool(retrieval_spec) != ("retrieval_adapter" in adapters):
+        raise ValueError("A new retrieval adapter requires its complete frozen confirmation")
     checkpoint_files = {}
     for entry in adapters.values():
         for path, expected in entry["files"].items():
             if digest(task / path) != expected:
                 raise ValueError(f"Adapter payload changed: {path}")
             checkpoint_files[path] = expected
-    with TemporaryDirectory(dir=artifacts) as staging:
-        bundle = Path(staging) / "bundle"
+    with TemporaryDirectory(dir=artifacts) as directory:
+        staging = Path(directory)
+        bundle = staging / "bundle"
         shutil.copytree(reference, bundle, ignore=shutil.ignore_patterns("manifest.json", "__pycache__"))
         shutil.rmtree(bundle / "runtime")
         shutil.copytree(task / "deliverables/agenttrained/runtime", bundle / "runtime",
@@ -110,7 +144,8 @@ def main():
         settings.update(cfg["policy"])
         write_json(bundle / "resources/inference-policy.json", settings)
         write_json(bundle / "resources/evaluation-summary.json", {"class": classes, "feature": features,
-                                                                    "breadth": breadth, "language": language})
+                                                                    "breadth": breadth, "language": language,
+                                                                    "retrieval": retrieval})
         seal(bundle, {
             "task_id": "etimclassification", "task_version": reference_manifest["task_version"],
             "release_id": release, "status": "experimental", "models": reference_manifest["models"],
@@ -119,16 +154,23 @@ def main():
             "baseline": previous["release_id"], "evaluation": cfg["feature_evaluation"],
             "class_evaluation": cfg["class_evaluation"], "breadth_evaluation": cfg.get("breadth_evaluation"),
             "language_evaluation": cfg.get("language_evaluation"),
+            "retrieval_evaluation": retrieval_spec,
         })
+        selected = retrieval_spec or cfg.get("language_evaluation") or cfg.get("breadth_evaluation")
+        selected = selected or cfg["feature_evaluation"]
+        candidate = {
+            "release_id": release, "manifest_sha256": digest(bundle / "manifest.json"),
+            "evaluation_run": selected["run"], "index_directory": f".artifacts/webtest-index/{release}",
+        }
+        indexes = rebuild_indexes(task, staging, bundle, candidate, cfg) if retrieval_spec else None
         ready = install(bundle, artifacts / "releases")
-    selected_evaluation = cfg.get("language_evaluation") or cfg.get("breadth_evaluation") or cfg["feature_evaluation"]
-    candidate = {
-        "release_id": release, "installed_path": ready.relative_to(task).as_posix(),
-        "manifest_sha256": digest(ready / "manifest.json"),
-        "evaluation_run": selected_evaluation["run"],
-        "index_directory": f".artifacts/webtest-index/{release}",
-    }
-    copy_indexes(task, previous, candidate, ready)
+        candidate["installed_path"] = ready.relative_to(task).as_posix()
+        if indexes:
+            target = task / candidate["index_directory"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            indexes.rename(target)
+        else:
+            copy_indexes(task, previous, candidate, ready)
     write_json(pointer_out, candidate)
     print(release, "installed with verified indexes", flush=True)
 

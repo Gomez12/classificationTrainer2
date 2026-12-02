@@ -20,7 +20,7 @@ from tools.gpu_capacity import wait_for_gpu
 
 
 def real_product(row):
-    return {"product_id": row["product_id"], "supplier_id": row["supplier_id"],
+    return {"product_id": row.get("product_id") or row["id"], "supplier_id": row.get("supplier_id"),
             "source": row["source"], "ordinal": row.get("ordinal"),
             "group_id": row["group_id"],
             "evidence": {row["locale"]: row["evidence"]}}
@@ -89,14 +89,18 @@ def main():
     rules = read_rules(cfg["roles"], engine.catalogs) if cfg.get("roles") else {}
     adapters = {}
     for policy in cfg["policies"].values():
-        if adapter := policy.get("adapter"):
+        for slot in ("adapter", "retriever"):
+            adapter = policy.get(slot)
+            if not adapter:
+                continue
             for path, expected in adapter["files"].items():
                 if checksum(path) != expected:
-                    raise ValueError("Scoped verifier weights changed")
+                    raise ValueError("Scoped adapter weights changed")
             adapters[adapter["name"]] = adapter["path"]
     for name, path in adapters.items():
         engine.model.load_inference_adapter(path, name)
     reports = {}
+    trained_indexes = {}
     start = monotonic()
     for spec in cfg["panels"]:
         clock = monotonic()
@@ -104,22 +108,31 @@ def main():
         rows = checked_rows(spec)
         for row in rows:
             row.setdefault("features_expected", {})
+            row.setdefault("source_key", name)
         catalogs = {row["version"]: engine.catalogs[row["version"]] for row in rows}
         dense = DenseSearch(engine.model, catalogs, adapter="retrieval", stored_vectors=loaded_indexes(engine, catalogs))
         lexical = lexical_channels(engine.model, catalogs, rows)
         cases = retrieve(rows, lexical, rank_candidates(dense, rows))
-        menus = [row["menus"]["wide"] for row in cases]
+        rankings = {None: cases}
         arms = {}
         policies = spec.get("arms", cfg["policies"])
         for arm in policies:
             policy = cfg["policies"][arm]
-            values = branch(engine, cases, menus, policy, rules)
-            arms[arm] = measure(catalogs, cases, values, spec.get("features"))
-            arms[arm]["by_source"] = exact_strata(cases, values, "source_key")
+            retriever = policy.get("retriever", {}).get("name")
+            if retriever not in rankings:
+                if retriever not in trained_indexes:
+                    trained_indexes[retriever] = DenseSearch(engine.model, engine.catalogs, adapter=retriever)
+                trained = trained_indexes[retriever]
+                rankings[retriever] = retrieve(rows, lexical, rank_candidates(trained, rows))
+            inputs = rankings[retriever]
+            menus = [row["menus"]["wide"] for row in inputs]
+            values = branch(engine, inputs, menus, policy, rules)
+            arms[arm] = measure(catalogs, inputs, values, spec.get("features"))
+            arms[arm]["by_source"] = exact_strata(inputs, values, "source_key")
             if spec.get("by_class"):
-                arms[arm]["by_class"] = exact_strata(cases, values, "class_id")
+                arms[arm]["by_class"] = exact_strata(inputs, values, "class_id")
             if spec.get("language_pairs"):
-                arms[arm]["language_pairs"] = language_pairs(cases, values)
+                arms[arm]["language_pairs"] = language_pairs(inputs, values)
             strata = arms[arm].get("language_pairs", arms[arm]["by_source"])
             print(name, arm, arms[arm]["runtime"], strata, flush=True)
         counts = Counter(row["source_key"] for row in rows)

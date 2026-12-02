@@ -1,0 +1,39 @@
+{
+  "candidate": "deliverables/candidates/v0.1.0-rc.6.json",
+  "device": "cuda",
+  "isolated": true,
+  "gpu_headroom_mib": 8000,
+  "gpu_wait_seconds": 600,
+  "id": "etim-five-20261202-53c-isolated-cli-capacity",
+  "entrypoint": "cli",
+  "fixture": {
+    "path": "input/DirtyInputData/Download/KNIPEX_General-Catalogue_2026_EN_S.pdf",
+    "release": "10.0",
+    "product_id": "01 06 160",
+    "class_id": "EC000836"
+  },
+  "hypothesis": "The sealed CLI reads the actual supplier PDF and the released dense index from an isolated task directory.",
+  "method": "Run the unchanged packaged command with a one-result limit and more shared GPU headroom at launch.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_smoke",
+    "experiments/configs/five-53c-isolated-cli-capacity.json"
+  ],
+  "decision_from_previous": "Direct WebTest retrieval confirms 5 to 15 exact workbook products and 0 to 22 of 56 audited values, including 12 new correct and two old correct product losses. The initial CLI failure was a shared-device load race. Retry identical sealed inference with more headroom.",
+  "session_id": "etim-five-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 18000,
+  "authorized_budget_seconds": 18000,
+  "run_limit_seconds": 850,
+  "started_at": "2026-12-02T20:52:28.356017+00:00",
+  "status": "completed",
+  "elapsed_seconds": 104.832,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T22:03:56+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T20:54:13.201178+00:00"
+}

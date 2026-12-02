@@ -1,0 +1,53 @@
+{
+  "id": "etim-five-20261202-58-frozen-retrieval-output",
+  "candidate": "deliverables/candidates/v0.1.0-rc.6.json",
+  "baseline_manifest": "8a42b46766510807a5cc73ed106a9296a2a81d3a99a4ef8060cfd1cf00fc0be3",
+  "gpu_headroom_mib": 6100,
+  "gpu_wait_seconds": 480,
+  "panels": [
+    {
+      "name": "held-epbd-language-pairs",
+      "path": "etim-five-20261202-45-epbd-cohorts-confirmation.jsonl",
+      "sha256": "510168b706d50ca698fac7ff3c63eb7402cfaab56d6149d6a6301cbcd87fde9c",
+      "features": true,
+      "language_pairs": true,
+      "by_class": true
+    },
+    {
+      "path": "etim-five-20261202-role-authored.jsonl",
+      "sha256": "5fb6d4a9c329ec49a46dfdd8eb3b32f9b7331f4d199658be72ed1629f23931ff",
+      "name": "authored",
+      "features": true
+    },
+    {
+      "path": "etim-five-20261202-role-reviewed.jsonl",
+      "sha256": "dcd9ffebbf1caad6cee28fdaa71f13007ed7b827ab26a93d919489c69281c933",
+      "name": "reviewed-supplier",
+      "features": true
+    }
+  ],
+  "policies": {
+    "incumbent": {},
+    "trained_retrieval": {
+      "retriever": {
+        "name": "localized_retrieval",
+        "path": ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170",
+        "files": {
+          ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e",
+          ".artifacts/etim-five-20261202-55b-bilingual-retrieval-microbatch/step-0170/adapter_model.safetensors": "69effe1286fa9d1a57961dbd7dc9be017128ab88d4a3dc2799d84f52bb9bf03a"
+        }
+      }
+    }
+  },
+  "frozen": true,
+  "hypothesis": "Multilingual contrastive training exposes more correct ETIM classes and improves exact runtime output on disjoint supplier product groups without weakening the verified core.",
+  "method": "Keep the released rc.6 decisions and feature policy fixed. Rerun dense rankings from the selected checkpoint and original lexical channels. Score both menus using the released small-menu judge across the 43 paired workbook products and the 93 previously held core products. Use only development recall and retention to select the checkpoint.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_breadth_eval",
+    "experiments/configs/five-58-frozen-retrieval-output.json"
+  ],
+  "decision_from_previous": "Step 170 and 260 both cover all 44 bilingual development views at 64 and 256 with hybrid retrieval and rank 35 of 44 first with dense retrieval. At step 170 the dense top 256 also preserves all 179 earlier retention cases versus 178 at step 260, so lock step 170. Both sets of official group and normalized evidence overlap checks found no shared training cases with the evaluation panels."
+}
