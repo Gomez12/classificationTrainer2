@@ -1,0 +1,61 @@
+{
+  "id": "wide-numeric-explicit-exclusion-experimental-v1",
+  "status": "experimental",
+  "scope": "Structured evidence with an explicitly named separately sold or excluded article field.",
+  "baseline": {
+    "path": "tasks/ezbaseclassification/experiments/configs/wide-numeric-two-order-quality-v1.json",
+    "sha256": "195e39e06c8e07c7774693a22301eed6066780c9c51fa325bf6c3c475d89239e"
+  },
+  "apply_at": "model_evidence_only",
+  "structured_field_labels": {
+    "nl-NL": "Afzonderlijk artikel, niet inbegrepen",
+    "de": "Separater Artikel, nicht im Lieferumfang enthalten",
+    "en": "Separate article, excluded from this sale",
+    "fr": "Article séparé, non compris dans cette livraison"
+  },
+  "data_scope": "Golden Synthetic diagnostic with teacher-injected excluded sibling paths and untouched review controls.",
+  "classifier_width": 200,
+  "scoring_orders": 2,
+  "changes_candidate_menu": false,
+  "confirmation_config": {
+    "path": "tasks/ezbaseclassification/experiments/configs/teacher-five-hour-20261202-18-exclusion-frozen-confirmation.json",
+    "sha256": "99b1d01dbe68d4d5027c677f15cdf49384debf44cf4ad44e1bd3a4b93fcfa61c"
+  },
+  "confirmation_result": {
+    "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/18-exclusion-frozen-confirmation/results.json",
+    "sha256": "c5f195883c81ab140086fd6b4a03722ea1dc24786982e78e6aafedc47c8ce0e7"
+  },
+  "eligible_families": 84,
+  "measured_metrics": {
+    "baseline": {
+      "eligible": 84,
+      "exact": 76,
+      "wrong": 5,
+      "abstained": 3,
+      "controls": 20,
+      "reviewed": 19,
+      "best_catalog_path": 77,
+      "candidate_available": 84
+    },
+    "challenger": {
+      "eligible": 84,
+      "exact": 77,
+      "wrong": 3,
+      "abstained": 4,
+      "controls": 20,
+      "reviewed": 19,
+      "best_catalog_path": 78,
+      "candidate_available": 84
+    }
+  },
+  "production_promotion": "pending representative original-source validation",
+  "confirmation_code_revision": "c30a257",
+  "runtime_projection": {
+    "path": "tasks/ezbaseclassification/deliverables/agenttrained/runtime/supplied_fields.py",
+    "sha256": "e743a96a35ba60a8378d0687302a9fe2cbe88fef2de5e3d3d876ec4f44f300a5"
+  },
+  "runtime_parity_receipt": {
+    "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/22-role-projection-runtime-parity.json",
+    "sha256": "1cd7634a6bc1a1ae48aa4694c21db43fff87dbd23882afaf1a3f5d727c3f7ec4"
+  }
+}

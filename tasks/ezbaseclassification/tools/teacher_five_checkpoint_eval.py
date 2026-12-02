@@ -12,6 +12,27 @@ from teacher_wide_numeric import Catalog, evaluate
 from teacher_wide_order_stability import pair, rotate
 
 
+def cached_reference(entry, config, panels):
+    prior = read_json(ROOT / entry["config"])
+    exact_keys = ("catalog", "models", "reference", "cohorts", "rotation_seed", "batch_size", "width")
+    if any(prior[key] != config[key] for key in exact_keys):
+        raise ValueError("Cached baseline settings differ")
+    common_inputs = [config["catalog"], *config["cohorts"].values()]
+    common_inputs.extend(name for name in config["inputs"] if name.endswith(
+        ("/teacher_wide_numeric.py", "/teacher_wide_order_stability.py")))
+    if any(prior["inputs"][name] != config["inputs"][name] for name in common_inputs):
+        raise ValueError("Cached baseline data or software differs")
+    scored = read_json(ROOT / entry["scores"])
+    if scored["adapters"]["reference"] != config["reference"]:
+        raise ValueError("Cached baseline adapter differs")
+    for name, source in panels.items():
+        fields = ("id", "expected", "paths")
+        for row, prior_row in zip(read_json(ROOT / source), scored["panels"][name]["cases"], strict=True):
+            if any(row[key] != prior_row[key] for key in fields):
+                raise ValueError("Cached baseline case or candidate order differs")
+    return scored["panels"]
+
+
 def compare(rows, baseline, challenger):
     groups = defaultdict(Counter)
     changes = []
@@ -24,7 +45,7 @@ def compare(rows, baseline, challenger):
         if before != after:
             changes.append({"id": source["id"], "expected": expected, "baseline": before, "challenger": after,
                             "language": source["language"], "format": source.get("format", source.get("source_shape"))})
-    paired = Counter()
+    paired = Counter(gains=0, losses=0)
     for change in changes:
         expected = change["expected"]
         if expected:
@@ -58,20 +79,35 @@ def main():
         write_json(rotated, rotate(rows, config["rotation_seed"]))
         panels[f"{name}-alternate"] = rotated.relative_to(ROOT).as_posix()
     scores_path = directory / "scores.json"
-    evaluate({**config, "panels": panels, "output": scores_path.relative_to(ROOT).as_posix()},
-             Catalog(ROOT / config["catalog"]))
+    catalog = Catalog(ROOT / config["catalog"])
+    evaluation = {**config, "panels": panels, "output": scores_path.relative_to(ROOT).as_posix()}
+    previous = None
+    if cache := config.get("cached_reference"):
+        previous = cached_reference(cache, config, panels)
+        first, *others = config["challengers"]
+        evaluation.update(reference=first, challengers=others)
+    evaluate(evaluation, catalog)
     scores = read_json(scores_path)
     results = {}
+    adapters = scores["adapters"]
+    if previous:
+        first_arm = f"step_{adapters['reference']['steps']}"
+        adapters = {**adapters, first_arm: adapters["reference"], "reference": config["reference"]}
     for name, source in cohorts.items():
-        original, alternate = (scores["panels"][label]["cases"] for label in (name, f"{name}-alternate"))
+        names = name, f"{name}-alternate"
+        original, alternate = (scores["panels"][label]["cases"] for label in names)
         aligned = {arm: pair(original, alternate, arm, 0.5) for arm in scores["adapters"]}
+        if previous:
+            aligned[first_arm] = aligned.pop("reference")
+            aligned["reference"] = pair(*(previous[label]["cases"] for label in names), "reference", 0.5)
         results[name] = {arm: compare(source, aligned["reference"], values)
                          for arm, values in aligned.items() if arm != "reference"}
     seconds = perf_counter() - started
     count = sum(len(rows) for rows in cohorts.values())
     write_json(directory / "results.json", {
         "paired_cases": count, "paired_cases_per_minute": 60 * count / seconds, "seconds": seconds,
-        "adapters": scores["adapters"], "scores_sha256": digest(scores_path), "panels": results,
+        "adapters": adapters, "scores_sha256": digest(scores_path), "panels": results,
+        "cached_baseline_pairs": count if previous else 0,
         "peak_gpu_bytes": scores["peak_gpu_bytes"],
     })
 

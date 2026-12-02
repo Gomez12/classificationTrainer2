@@ -6,10 +6,24 @@ import unittest
 from hill_dutch_sold_item_query import sanitized
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.assortment_fields import AssortmentFields
 from tasks.ezbaseclassification.deliverables.agenttrained.runtime.catalog_locale import CatalogChoiceLocale
-from tasks.ezbaseclassification.deliverables.agenttrained.runtime.supplied_fields import sold_item_projection
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.supplied_fields import (
+    EXCLUDED_ITEM_FIELDS,
+    sold_item_projection,
+    without_named_exclusions,
+)
 
 
 class SuppliedFieldsTest(unittest.TestCase):
+    def test_named_exclusions_remove_only_the_explicit_complete_field(self):
+        sold = "Name: Driver | Description: Supplied without battery"
+        for locale, heading in EXCLUDED_ITEM_FIELDS.items():
+            with self.subTest(locale=locale):
+                excluded = f"{heading}: Battery"
+                self.assertEqual(without_named_exclusions(f"{sold} | {excluded}", locale), sold)
+                self.assertEqual(without_named_exclusions(excluded, locale), excluded)
+                self.assertEqual(without_named_exclusions(f"{sold} | {heading}", locale), f"{sold} | {heading}")
+                self.assertEqual(without_named_exclusions(f"{sold} | {excluded}", "und"), f"{sold} | {excluded}")
+
     def test_explicit_role_projection_keeps_original_title_and_other_properties(self):
         original = ("Name: Valves | Description: For reference only, not supplied: Brass valve. Supplied item: Steel valve."
                     " | Material: Steel")

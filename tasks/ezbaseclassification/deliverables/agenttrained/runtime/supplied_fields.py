@@ -11,12 +11,33 @@ ROLE_PREFIXES = (
     ("À titre de référence seulement, non fourni", "Article livré"),
     ("Nur als Referenz, nicht mitgeliefert", "Gelieferter Artikel"),
 )
+EXCLUDED_ITEM_FIELDS = {
+    "nl-NL": "Afzonderlijk artikel, niet inbegrepen",
+    "de": "Separater Artikel, nicht im Lieferumfang enthalten",
+    "en": "Separate article, excluded from this sale",
+    "fr": "Article séparé, non compris dans cette livraison",
+}
 ORDER_FIELDS = {
     literal("Uitvoering volgens bestelregel"),
     literal("Ordered specification"),
     literal("Caractéristique de la version commandée"),
     literal("Merkmal der bestellten Ausführung"),
 }
+
+
+def without_named_exclusions(evidence, locale):
+    """Project scoring evidence when a complete field names an excluded article."""
+    label = EXCLUDED_ITEM_FIELDS.get(locale)
+    if label is None:
+        return evidence
+    label = label.casefold()
+    retained = []
+    for part in evidence.split(" | "):
+        key, separator, value = part.partition(": ")
+        if separator and value.strip() and key.strip().casefold() == label:
+            continue
+        retained.append(part)
+    return " | ".join(retained) if any(part.strip() for part in retained) else evidence
 
 
 def sold_item_projection(evidence, titles, descriptions):

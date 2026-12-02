@@ -42,7 +42,11 @@ def render(directory, archive=None):
     action = journal.get("active_run")
     current = None
     if action:
-        current = {"id": action["id"], "hypothesis": fit_cfg.get("hypothesis", ""),
+        run_directory = directory / action["id"]
+        run_config = next((path for filename in ("fit-config.json", "config.json", "score-config.json")
+                           if (path := run_directory / filename).is_file()), None)
+        hypothesis = read_json(run_config).get("hypothesis", "") if run_config else ""
+        current = {"id": action["id"], "hypothesis": hypothesis,
                    "status": action.get("status", "running")}
         if receipt := action.get("checkpoints"):
             if (path := ROOT / receipt).is_file():

@@ -6,19 +6,10 @@ from pathlib import Path
 from time import perf_counter
 
 from framework.methodology.state import ROOT, digest, read_json, write_json
+from tasks.ezbaseclassification.deliverables.agenttrained.runtime.supplied_fields import without_named_exclusions
 from teacher_wide_calibration import assess
 from teacher_wide_numeric import Catalog, evaluate
 from teacher_wide_order_stability import pair, rotate
-from teacher_wide_role_stress import SEPARATELY
-
-
-def project(evidence, locale):
-    excluded = SEPARATELY.get(locale)
-    if excluded is None:
-        return evidence
-    kept = [part for part in evidence.split(" | ")
-            if part.partition(": ")[0].strip().casefold() != excluded.casefold()]
-    return " | ".join(kept) if any(part.strip() for part in kept) else evidence
 
 
 def decision(row, class_margin=0.5, review_margin=1.5):
@@ -48,7 +39,7 @@ def main():
             if any(baseline[key] != challenger[key] for key in identifiers):
                 raise ValueError("Challenger board must keep the same case identities and labels")
     else:
-        projected = [{**row, "evidence": project(row["evidence"], row["language"])} for row in board]
+        projected = [{**row, "evidence": without_named_exclusions(row["evidence"], row["language"])} for row in board]
     for arm, rows in [("baseline", board), ("challenger", projected)]:
         for order, arranged in [("original", rows), ("alternate", rotate(rows, config["rotation_seed"]))]:
             path = directory / f"{arm}-{order}.json"

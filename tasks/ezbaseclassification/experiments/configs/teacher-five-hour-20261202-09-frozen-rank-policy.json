@@ -1,0 +1,67 @@
+{
+  "catalog_version": "ezbase-2c326a7942e50dfe69df",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "output": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/09-guarded-rank-frozen-confirmation/rank-results.json",
+  "panels": {
+    "fresh": {
+      "original": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/09-guarded-rank-frozen-confirmation/scores.json",
+        "fresh"
+      ],
+      "alternate": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/09-guarded-rank-frozen-confirmation/scores.json",
+        "fresh-alternate"
+      ]
+    },
+    "physical-regression": {
+      "original": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-39-confirm-locked-orders.json",
+        "physical"
+      ],
+      "alternate": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-39-confirm-locked-orders.json",
+        "physical_rotated"
+      ]
+    },
+    "supplier-regression": {
+      "original": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-39-confirm-locked-orders.json",
+        "original_supplier"
+      ],
+      "alternate": [
+        "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-39-confirm-locked-orders.json",
+        "original_supplier_rotated"
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "baseline",
+      "weight": 0,
+      "class_margin": 0.5,
+      "review_margin": 1.5,
+      "preserve_review": true
+    },
+    {
+      "name": "weight-4.0-margins-0.5-1.5",
+      "weight": 4.0,
+      "class_margin": 0.5,
+      "review_margin": 1.5,
+      "preserve_review": true
+    }
+  ],
+  "inputs": {
+    "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/teacher-breadth-first-2h-20261202-39-confirm-locked-orders.json": "aa5572071bd0b0e46e5201b945733bb5f9e480d8a942432b643ab07e4a63632d",
+    "tasks/ezbaseclassification/tools/teacher_five_rank_prior.py": "a818b8687f4f4a9843a61f2cfaa30dd28659f0aaac06dbf5ff548d188c97d356",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/06-rank-prior-review-guard/config.json": "85f23eae44ee77738237034c3f863fa97ab2eb102affe11c88dcba56e7e824f8"
+  }
+}

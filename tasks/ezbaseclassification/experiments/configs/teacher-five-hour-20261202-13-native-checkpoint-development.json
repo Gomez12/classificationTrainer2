@@ -1,0 +1,100 @@
+{
+  "width": 200,
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "margins": {
+    "reference": 2.0
+  },
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "rotation_seed": 20261202200,
+  "id": "teacher-five-hour-20261202-13-native-checkpoint-development",
+  "mode": "evaluate",
+  "batch_size": 2,
+  "directory": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/13-native-checkpoint-development",
+  "cohorts": {
+    "fresh-development": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json",
+    "broad-development": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json"
+  },
+  "challengers": [
+    {
+      "steps": 80,
+      "examples": 320,
+      "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/12-native-weighted-training/teacher-five-hour-20261202-12-native-weighted-training-step-0080/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "49a3bfc2d887318656ea06fbf643a274272039de951f5f39a26cd1fb6c75c32b",
+        "optimizer.pt": "16bb57ca9769b3ff947d3a544c89149fee5eb0aaa3711e30e9f0d8439fcf25ab"
+      }
+    },
+    {
+      "steps": 116,
+      "examples": 464,
+      "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/12-native-weighted-training/teacher-five-hour-20261202-12-native-weighted-training-step-0116/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "056aea42a8d900436469be8f2aa81810ea5c87ffd5ac54cf70613c3581b95d1b",
+        "optimizer.pt": "c369e4d965dcae51d2077c1c9f76351ce2bf17a1265c68f8d48fc98aab7b7a51"
+      }
+    }
+  ],
+  "hypothesis": "Lower-rate supplier-weighted adaptation improves the matched development quality after each native group has been seen.",
+  "inputs": {
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/02-freeze-fresh-groups/development-clean.json": "bb22126629463d7c61c4f570ccb555ae415353960000b4355b2d599609facca9",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/broad.json": "351a6f3495a9036f34b50b9ccb5706cf692170014e4e099d7477ab80122f77b4",
+    "tasks/ezbaseclassification/assets/sessions/teacher-breadth-first-2h-20261202/verified-breadth-panels/development.json": "bf90ad804f75e2a09470b0428a37f8c79951ba6997bbaa1b12fd4af8358c0d3c",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/07-large-training/results.json": "9b3b0b0eef0474995bdf4f91ef37085ba3eb4ca1cf16d0596059a60aa2bd99ec",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/tools/teacher_five_checkpoint_eval.py": "cccff644453c4672101033cfb3baeae769a19ddb51cc1b3f463be849693edb9b",
+    "tasks/ezbaseclassification/tools/teacher_five_scope.py": "00a1c1bb77b65f72957001fa0929ceba46ede9a016c438ead23b758f50584d3e",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814",
+    "tasks/ezbaseclassification/tools/teacher_wide_calibration.py": "a531330d1671287b994590714b131734642e4586616d47daf3e54da5687a1fb8",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/12-native-weighted-training/results.json": "2ae80b3e1a6c4dfac91fecbbebcddabef6f6c38c6c5573d8f96e4fd8e7327222",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/config.json": "b7dd254fcb947ffb711e815f72a8fbe1aa6d33542aafc8bcb0d46cd23142d60b",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/scores.json": "3b03c662ae73abb1b4fba138e4523a4b5a398524096bd3c17813561a2cdef823"
+  },
+  "cached_reference": {
+    "config": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/config.json",
+    "scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/08-checkpoint-development/scores.json"
+  }
+}
