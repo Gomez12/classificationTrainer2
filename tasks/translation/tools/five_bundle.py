@@ -1,6 +1,7 @@
 """Create an immutable local manifest for a measured translation checkpoint."""
 
 import argparse
+from importlib.metadata import distributions, version
 from pathlib import Path
 
 from framework.methodology.state import ROOT, digest, read_json, write_json
@@ -16,13 +17,24 @@ def relative(path):
     return path.relative_to(TASK).as_posix()
 
 
+def dependencies():
+    package_root = TASK / "assets/python"
+    result = {name: version(name) for name in ("torch", "jsonschema")}
+    for name in ("transformers", "accelerate", "peft"):
+        packages = distributions(path=[str(package_root / f"teacher-{name}")])
+        release = next(package for package in packages if package.metadata["Name"].lower() == name)
+        result[name] = release.version
+    return result
+
+
 def bundle_manifest(name):
     identifier = {"stage": name, "status": "experimental"}
     if name == "expanded":
         run = INITIAL / "expanded.json"
     else:
         run = SESSION / f"{name}.json"
-    receipt = read_json(run)
+    evaluation_run = run
+    receipt = read_json(evaluation_run)
     training = receipt["training"]
     if not training:
         run = SESSION / f'{receipt["parent"]}.json'
@@ -50,9 +62,11 @@ def bundle_manifest(name):
     return {
         **identifier, **entries,
         "model_id": config["id"], "evaluation_max_new_tokens": 140,
-        "evaluation_receipt": relative(run), "evaluation_sha256": digest(run),
+        "evaluation_receipt": relative(evaluation_run), "evaluation_sha256": digest(evaluation_run),
+        "training_receipt": relative(run), "training_sha256": digest(run),
         "invocation": ["deliverables/Cliscript/translate", "--bundle"],
         "implementation": {relative(path): digest(path) for path in assets},
+        "dependencies": dependencies(),
         "task_version": "0.1.0",
         "framework_version": read_json(TASK / "TASK_STATE.json")["framework_version"],
     }

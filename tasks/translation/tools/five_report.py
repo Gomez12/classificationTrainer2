@@ -38,13 +38,21 @@ def comparison_rows(runs):
 
 def view_sections(runs):
     training = []
+    meaning = []
     for name, run in runs.items():
         fit = run.get("training")
         if fit:
             throughput = fit.get("exposures_per_second")
             training.append((name, fit["groups"], fit["updates"], fit["exposures"], fit["batch_size"],
                              f"{throughput:.1f}" if throughput is not None else "—", f'{run["seconds"]:.1f}'))
+        review = SESSION / f"{name}-meaning-development.json"
+        if review.is_file():
+            evidence = read_json(review)
+            scores = evidence["adequate"]
+            meaning.append((name, evidence["requests"], len(scores["expanded"]), len(scores["candidate"])))
     sections = [
+        ("Supplier-text meaning review", table(("Run", "Reviewed requests", "Reference adequate",
+                                                "Candidate adequate"), meaning)),
         ("Completed CUDA training", table(("Run", "Group IDs in pool", "Updates", "Exposures", "Batch",
                                           "Exposures / fit second", "Total seconds"), training)),
         ("Matched comparison", table(("Run", "Panel", "Arm", "Cases", "Character similarity", "Literal-token failures"),
@@ -104,6 +112,11 @@ def finalize(runs, window, summary_path):
     chosen = decision["confirmed_run"]
     if chosen not in runs or "real-confirmation" not in runs[chosen]["results"]:
         raise ValueError("Missing the frozen original-text confirmation")
+    for name, field in (("source", "path"), ("context", "dataset")):
+        manifest = read_json(TASK / f"datasets/checkdata/teacher-translation-5h-{name}.manifest.json")
+        path = manifest[field]
+        if runs[chosen]["inputs"].get(path) != manifest["sha256"] or digest(ROOT / path) != manifest["sha256"]:
+            raise ValueError(f"Changed or missing frozen {name} panel")
     review_path = SESSION / f"{chosen}-blind-scores.json"
     review = read_json(review_path)
     if review["panel"] != "real-confirmation" or review["predictions_sha256"] != digest(

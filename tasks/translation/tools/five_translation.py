@@ -43,6 +43,14 @@ def panel_rows(path):
 def fit_rows(path):
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream, delimiter="\t")
+        if "negative_reference" in reader.fieldnames:
+            for row in reader:
+                if row["negative_reference"] == row["reference"] or not row["negative_reference"]:
+                    raise ValueError(f"Invalid translation preference: {row['group']}")
+                if row["sourcelanguage"] == row["targetlanguage"] or not row["text"] or not row["reference"]:
+                    raise ValueError(f"Invalid directed row: {row['group']}")
+                yield row
+            return
         if "sourcelanguage" in reader.fieldnames:
             for row in reader:
                 if row["sourcelanguage"] == row["targetlanguage"] or not row["text"] or not row["reference"]:
@@ -62,10 +70,13 @@ def main():
     parser.add_argument("--parent", default="expanded")
     parser.add_argument("--model", choices=("instruct", "base"), default="instruct")
     parser.add_argument("--rank", type=int, choices=(8, 16, 32), default=16)
+    parser.add_argument("--seed", type=int, default=31)
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--seconds", type=int, default=650)
     parser.add_argument("--batch-size", type=int, choices=(4, 8, 16, 24), default=4)
     parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--preference-weight", type=float, default=0.35)
+    parser.add_argument("--amp-adapters", action="store_true")
     parser.add_argument("--eval-batch", type=int, choices=(1, 4, 8), default=1)
     args = parser.parse_args()
     if not args.name.replace("-", "").isalnum() or (SESSION / f"{args.name}.json").exists():
@@ -84,9 +95,17 @@ def main():
     if not all(panels.values()):
         raise ValueError("Each evaluation panel requires entries")
     data = [row for path in args.fit for row in fit_rows(path)]
+    if any("negative_reference" in row for row in data) and (
+        args.batch_size <= 4 or not 0 < args.preference_weight <= 1
+    ):
+        raise ValueError("Preference fitting needs the compact trainer and a weight in (0, 1]")
+    if args.amp_adapters and args.batch_size <= 4:
+        raise ValueError("Mixed precision requires the compact trainer")
+    if not 0 <= args.seed <= 2**32 - 1 or (data and args.batch_size <= 4 and args.seed != 31):
+        raise ValueError("A custom seed in the unsigned 32-bit range requires the compact trainer")
     if {row["group"] for row in data} & {row["group"] for rows in panels.values() for row in rows}:
         raise ValueError("Evaluation groups intersect training")
-    torch.manual_seed(31)
+    torch.manual_seed(args.seed)
     baseline_config = TASK / "experiments/configs/lfm3-1.7b.json"
     config = baseline_config if args.model == "instruct" else baseline_config.with_name("lfm3-1.7b-base.json")
     baseline = verified_checkpoint("expanded")
@@ -105,7 +124,8 @@ def main():
             from five_train import fit
 
             model, training = fit(base, tokenizer, data, cutoff, args.epochs, output, checkpoint,
-                                  args.batch_size, args.learning_rate, args.rank)
+                                  args.batch_size, args.learning_rate, args.rank, args.preference_weight,
+                                  args.amp_adapters, args.seed)
         else:
             model, training = train(base, tokenizer, data, cutoff, args.epochs, output, initial=checkpoint)
     else:
@@ -171,7 +191,8 @@ def main():
         "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in
                    (*paths, config, Path(__file__), TASK / "tools/experiment.py", TASK / "tools/five_train.py",
                     TASK / "tools/five_decode.py", TASK / "tools/five_model.py", TASK / "tools/five_baseline.py",
-                    TASK / "tools/five_adapter.py", TASK / "tools/context_check.py", TASK / "tools/full30_context.py")},
+                    TASK / "tools/five_adapter.py", TASK / "tools/context_check.py", TASK / "tools/full30_context.py",
+                    TASK / "tools/five_preference_loss.py")},
         "gpu": torch.cuda.get_device_name(), "peak_gpu_bytes": torch.cuda.max_memory_allocated(),
     })
     for name, arms in results.items():

@@ -10,6 +10,11 @@ from five_supplier_screen import records
 
 
 LANGUAGES = ("nl", "en", "fr", "de")
+PAIRINGS = (
+    (("nl", "fr"), ("en", "de")),
+    (("nl", "en"), ("fr", "de")),
+    (("nl", "de"), ("en", "fr")),
+)
 
 
 def sample_groupwise(path, amount, family_prefix, max_chars):
@@ -45,17 +50,20 @@ def main():
     parser.add_argument("--amount", type=int, required=True)
     parser.add_argument("--family-prefix", type=int, default=0)
     parser.add_argument("--max-chars", type=int, default=650)
-    parser.add_argument("--german-directions", action="store_true")
+    directions = parser.add_mutually_exclusive_group()
+    directions.add_argument("--german-directions", action="store_true")
+    directions.add_argument("--rotating-pairs", action="store_true")
     opts = parser.parse_args()
     selection = list(sample_groupwise(opts.source, opts.amount, opts.family_prefix, opts.max_chars))
     with opts.output.open("w", encoding="utf-8", newline="") as stream:
-        if opts.german_directions:
+        if opts.german_directions or opts.rotating_pairs:
             output = csv.writer(stream, delimiter="\t", lineterminator="\n")
             output.writerow(("group", "context", "sourcelanguage", "targetlanguage", "text", "reference"))
-            for row in selection:
-                for lang in LANGUAGES:
-                    if lang != "de":
-                        output.writerow((row["group"], row["context"], lang, "de", row[lang], row["de"]))
+            german = tuple((lang, "de") for lang in LANGUAGES if lang != "de")
+            for index, row in enumerate(selection):
+                pairs = german if opts.german_directions else PAIRINGS[index % len(PAIRINGS)]
+                for first, second in pairs:
+                    output.writerow((row["group"], row["context"], first, second, row[first], row[second]))
         else:
             output = csv.DictWriter(stream, fieldnames=list(selection[0]), delimiter="\t", lineterminator="\n")
             output.writeheader()
