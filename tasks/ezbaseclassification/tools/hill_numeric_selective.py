@@ -358,6 +358,13 @@ def compare(config, progress, catalog, prompt_builder, stop, started):
             "candidate_replay_verified": bool(config.get("verify_candidate_replay") and not verify_replay)}
 
 
+def tree_article_last(catalog, evidence, language, paths):
+    messages = tree_prompt(catalog, evidence, language, paths)
+    article, serialized, heading, choices = messages[1]["content"].split("\n", 3)
+    messages[1]["content"] = "\n".join((heading, choices, article, serialized))
+    return messages
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -374,7 +381,8 @@ def main():
     if sys.platform == "darwin":
         # Concurrent lazy safetensors reads can deadlock during model loading on macOS.
         os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
-    builder = {"tree": tree_prompt, "previous": numeric_prompt}[config["prompt_layout"]]
+    builder = {"tree": tree_prompt, "article_last": tree_article_last,
+               "previous": numeric_prompt}[config["prompt_layout"]]
     method = fit if training else compare
     result = method(config, progress, catalog, builder, stop, started)
     output = FOLDER / f"{config['id']}.json"
