@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+task=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd -P)
+packages="$task/assets/python"
+export PYTHONPATH="$packages/teacher-transformers:$packages/teacher-accelerate:$packages/teacher-peft"
+export HF_HOME="$task/assets/cache/huggingface"
+export HF_MODULES_CACHE="$task/assets/cache/transformers-modules"
+export HF_HUB_OFFLINE=1
+exec python3 "$task/deliverables/agenttrained/runtime/translate.py" "$@"

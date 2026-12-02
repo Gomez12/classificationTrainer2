@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
+import re
 
 from framework.methodology.state import ROOT, digest, prepare, read_json, write_json
 from framework.reporting.html import render, table
@@ -40,14 +41,26 @@ def view_sections(runs):
     for name, run in runs.items():
         fit = run.get("training")
         if fit:
+            throughput = fit.get("exposures_per_second")
             training.append((name, fit["groups"], fit["updates"], fit["exposures"], fit["batch_size"],
-                             f'{fit.get("exposures_per_second", 0):.1f}', f'{run["seconds"]:.1f}'))
-    return [
+                             f"{throughput:.1f}" if throughput is not None else "—", f'{run["seconds"]:.1f}'))
+    sections = [
         ("Completed CUDA training", table(("Run", "Group IDs in pool", "Updates", "Exposures", "Batch",
                                           "Exposures / fit second", "Total seconds"), training)),
         ("Matched comparison", table(("Run", "Panel", "Arm", "Cases", "Character similarity", "Literal-token failures"),
                                      list(comparison_rows(runs)))),
     ]
+    context = [
+        (name, panel, arm, score["requests"], score["accepted"], score["disjoint_pairs"],
+         score.get("both_senses_correct", 0))
+        for name, run in runs.items()
+        for panel, arms in run.get("context_checks", {}).items()
+        for arm, score in arms.items()
+    ]
+    if context:
+        sections.append(("Context disambiguation", table(("Run", "Panel", "Arm", "Requests", "Accepted terms",
+                                                           "Sense pairs", "Both senses correct"), context)))
+    return sections
 
 
 def progress(runs, note, window):
@@ -56,6 +69,19 @@ def progress(runs, note, window):
         *view_sections(runs),
         ("Previous session", '<a href="teacher-translation-full30-20261202.html">Full half-hour CUDA session</a>'),
     ]
+    current = SESSION / "current-run.json"
+    if current.is_file():
+        record = read_json(current)
+        log = SESSION / f'{record["stage"]}.log'
+        if record["state"] == "running" and log.is_file():
+            measurements = re.findall(r"^Update (\d+), (\d+) exposures, loss ([\d.]+)$",
+                                      log.read_text(), flags=re.MULTILINE)
+            if measurements:
+                update, exposures, loss = measurements[-1]
+                sections.insert(1, ("Latest recorded update", table(
+                    ("CUDA run", "Updates", "Exposures", "Latest batch loss"),
+                    [(record["stage"], update, exposures, loss)],
+                )))
     render(DASHBOARD / "index.html", "Context-aware translation", note, sections)
 
 

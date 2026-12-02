@@ -33,6 +33,10 @@ def balanced_subset(rows):
 def panel_rows(path):
     with path.open(encoding="utf-8", newline="") as stream:
         columns = csv.DictReader(stream, delimiter="\t").fieldnames
+    if "source" in columns and "text" in columns:
+        from context_check import cases
+
+        return list(cases(path))
     return originals(path) if "source" in columns else balanced_subset(list(read_rows(path)))
 
 
@@ -149,19 +153,25 @@ def main():
             outputs = run_panel("expanded", name, panels[name])
             persist(path, args.name, outputs)
             predictions[name]["expanded"] = outputs
-    for name in panels:
+    context_checks = {}
+    for name, panel in panels.items():
         results[name] = {arm: summarize(data) for arm, data in predictions[name].items()}
+        if "accepted_terms" in panel[0]:
+            from full30_context import audit_sentence
+
+            context_checks[name] = {arm: audit_sentence(data) for arm, data in predictions[name].items()}
     write_json(SESSION / f"{args.name}-outputs.json", predictions)
     write_json(SESSION / f"{args.name}.json", {
         "stage": args.name, "parent": args.parent, "training": training, "results": results,
         "model": reference["id"], "seconds": perf_counter() - started,
         "decoding_equivalence": decoding,
+        "context_checks": context_checks,
         "baseline_decode_fingerprint": baseline_fingerprint, "baseline_cache_hits": cached,
         "fit_files": [p.resolve().relative_to(ROOT).as_posix() for p in args.fit],
         "inputs": {path.relative_to(ROOT).as_posix(): digest(path) for path in
                    (*paths, config, Path(__file__), TASK / "tools/experiment.py", TASK / "tools/five_train.py",
                     TASK / "tools/five_decode.py", TASK / "tools/five_model.py", TASK / "tools/five_baseline.py",
-                    TASK / "tools/five_adapter.py")},
+                    TASK / "tools/five_adapter.py", TASK / "tools/context_check.py", TASK / "tools/full30_context.py")},
         "gpu": torch.cuda.get_device_name(), "peak_gpu_bytes": torch.cuda.max_memory_allocated(),
     })
     for name, arms in results.items():

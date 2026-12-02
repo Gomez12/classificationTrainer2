@@ -1,0 +1,77 @@
+"""Create an immutable local manifest for a measured translation checkpoint."""
+
+import argparse
+from pathlib import Path
+
+from framework.methodology.state import ROOT, digest, read_json, write_json
+
+
+TASK = ROOT / "tasks/translation"
+SESSION = TASK / "assets/sessions/teacher-translation-5h-20261202"
+INITIAL = TASK / "assets/sessions/teacher-translation-30m-20261202"
+AGENT = TASK / "deliverables/agenttrained"
+
+
+def relative(path):
+    return path.relative_to(TASK).as_posix()
+
+
+def bundle_manifest(name):
+    identifier = {"stage": name, "status": "experimental"}
+    if name == "expanded":
+        run = INITIAL / "expanded.json"
+    else:
+        run = SESSION / f"{name}.json"
+    receipt = read_json(run)
+    training = receipt["training"]
+    if not training:
+        run = SESSION / f'{receipt["parent"]}.json'
+        trained = read_json(run)
+        training = trained["training"]
+        if trained["model"] != receipt["model"]:
+            raise ValueError("Confirmation and training models differ")
+    configs = TASK / "experiments/configs"
+    config = next((model for file in configs.glob("lfm3-*.json")
+                   if (model := read_json(file))["id"] == receipt["model"]), None)
+    if config is None:
+        raise ValueError("No model configuration for the measured checkpoint")
+    entries = {
+        "model": {"path": relative(ROOT / config["download_path"]), "files": config["files"]},
+        "adapter": {"path": relative(ROOT / training["checkpoint"]), "files": training["files"]},
+    }
+    for entry in entries.values():
+        for name, expected in entry["files"].items():
+            if digest(TASK / entry["path"] / name) != expected:
+                raise ValueError(f"Changed artifact: {name}")
+    assets = sorted(
+        [*AGENT.glob("runtime/*.py"), *AGENT.glob("schemas/*.json"),
+         TASK / "deliverables/Cliscript/translate"]
+    )
+    return {
+        **identifier, **entries,
+        "model_id": config["id"], "evaluation_max_new_tokens": 140,
+        "evaluation_receipt": relative(run), "evaluation_sha256": digest(run),
+        "invocation": ["deliverables/Cliscript/translate", "--bundle"],
+        "implementation": {relative(path): digest(path) for path in assets},
+        "task_version": "0.1.0",
+        "framework_version": read_json(TASK / "TASK_STATE.json")["framework_version"],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage")
+    args = parser.parse_args()
+    if not args.stage.replace("-", "").isalnum():
+        raise ValueError("Specify a measured stage name")
+    path = AGENT / "model" / f"{args.stage}.json"
+    if path.exists():
+        raise ValueError(f"Bundle already exists: {path}")
+    manifest = bundle_manifest(args.stage)
+    manifest["invocation"].append(relative(path))
+    write_json(path, manifest)
+    print(path)
+
+
+if __name__ == "__main__":
+    main()
