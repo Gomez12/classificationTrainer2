@@ -7,6 +7,18 @@ export PYTHONPATH="$repo:$packages/teacher-transformers:$packages/teacher-accele
 export HF_HOME="$task/assets/cache/huggingface"
 export HF_MODULES_CACHE="$task/assets/cache/transformers-modules"
 export HF_HUB_OFFLINE=1
+if [ "${1:-}" = hour-long ]; then
+    shift
+    exec python3 "$task/tools/hour_long.py" "$@"
+fi
+if [ "${1:-}" = hour-context ]; then
+    shift
+    exec python3 "$task/tools/hour_context.py" "$@"
+fi
+if [ "${1:-}" = hour ]; then
+    shift
+    exec python3 "$task/tools/hour.py" "$@"
+fi
 if [ "${1:-}" = context ]; then
     shift
     exec python3 "$task/tools/context_check.py" "$@"

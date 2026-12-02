@@ -30,3 +30,5 @@ See the [task specification](TASK_SPEC.md) for data preparation and evaluation.
 The first session compares the pinned base model and four LoRA curricula on CUDA. The task's [dashboard](deliverables/CurrentState/index.html) links to the session report and its results. The profiling and alignment programs run only during data preparation. Model evaluation and training consume the four translation fields and, during training, a target translation.
 
 To rerun the initial development benchmark with the verified checkpoint and dependencies in the task's local `assets/` directory, run `tools/run-experiment baseline` from this directory. The model revision and file hashes are in [the model configuration](experiments/configs/lfm3-1.7b.json).
+
+The second session compares technical prose, terminology hints, literal placeholders, compressed product titles and longer formatted passages. The previous expanded adapter remains the general experimental reference. The terminology continuation with the conditional copy prompt is a separate placeholder-focused candidate. The latest dashboard links to the evidence for each.

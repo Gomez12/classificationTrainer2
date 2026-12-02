@@ -57,11 +57,11 @@ def critical(text):
 
 
 @torch.inference_mode()
-def evaluate(model, tokenizer, rows):
+def evaluate(model, tokenizer, rows, prompt_builder=prompt, max_new_tokens=80):
     records = []
     for row in rows:
-        encoded = tokenizer(prompt(tokenizer, row), add_special_tokens=False, return_tensors="pt").to("cuda")
-        result = model.generate(**encoded, max_new_tokens=80, do_sample=False, use_cache=True,
+        encoded = tokenizer(prompt_builder(tokenizer, row), add_special_tokens=False, return_tensors="pt").to("cuda")
+        result = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=False, use_cache=True,
                                 pad_token_id=tokenizer.eos_token_id)
         output = tokenizer.decode(result[0, encoded.input_ids.shape[-1]:], skip_special_tokens=True).strip()
         actual, expected = normalize(output), normalize(row["reference"])
@@ -77,7 +77,7 @@ def summarize(records):
         group = [r for r in records if (r["sourcelanguage"], r["targetlanguage"]) == (source, target)]
         directions[f"{source}-{target}"] = {
             "count": len(group), "exact": sum(r["exact"] for r in group),
-            "mean_character_similarity": mean(r["character_similarity"] for r in group),
+            "mean_character_similarity": mean(r["character_similarity"] for r in group) if group else None,
             "critical_failures": sum(not r["critical_preserved"] for r in group),
         }
     return {"count": len(records), "exact": sum(r["exact"] for r in records),
@@ -90,7 +90,8 @@ def train(model, tokenizer, rows, stop, epochs, checkpoint, initial=None):
     from peft import LoraConfig, PeftModel, get_peft_model
 
     if initial:
-        model = PeftModel.from_pretrained(model, verified_checkpoint(initial), is_trainable=True)
+        adapter = initial if isinstance(initial, Path) else verified_checkpoint(initial)
+        model = PeftModel.from_pretrained(model, adapter, is_trainable=True)
     else:
         model = get_peft_model(model, LoraConfig(task_type="CAUSAL_LM", r=8, lora_alpha=16,
                                                target_modules=["q_proj", "v_proj"]))
@@ -134,7 +135,7 @@ def train(model, tokenizer, rows, stop, epochs, checkpoint, initial=None):
     model.save_pretrained(checkpoint)
     return model.eval(), {"updates": len(losses), "exposures": exposures,
                           "epochs_requested": epochs, "groups": len({row["group"] for row in rows}),
-                          "seed": 31, "learning_rate": learning_rate, "initial_adapter": initial, "rank": 8, "batch_size": 4,
+                          "seed": 31, "learning_rate": learning_rate, "initial_adapter": initial.relative_to(ROOT).as_posix() if isinstance(initial, Path) else initial, "rank": 8, "batch_size": 4,
                           "first_loss": losses[0], "last_loss": losses[-1],
                           "checkpoint": checkpoint.relative_to(ROOT).as_posix(),
                           "files": {p.name: digest(p) for p in checkpoint.iterdir() if p.is_file()}}
