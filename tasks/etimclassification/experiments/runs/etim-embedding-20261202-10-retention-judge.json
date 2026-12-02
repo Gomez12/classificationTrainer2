@@ -1,0 +1,55 @@
+{
+  "id": "etim-embedding-20261202-10-retention-judge",
+  "mode": "confirm",
+  "baseline_pointer": "deliverables/candidates/v0.1.0-rc.3.json",
+  "challenger_dense": ".artifacts/etim-embedding-20261202-09-retention/step-0080",
+  "hypothesis": "A short cosine-retained continuation preserves more useful representatives in the leading menu and improves final decisions across the two matched development panels.",
+  "decision_from_previous": "The 80-step checkpoint has 163/280 top-64 and 224/280 top-256 recall. Later checkpoints recover fewer products at either width.",
+  "method": "Score the same 112 WebTest cases with the same policy as the initial checkpoint screen. Reuse results from the incumbent only after verifying exact input rows and candidate menus.",
+  "panels": [
+    {
+      "path": "etim-rank-20261202-extra-development.jsonl",
+      "sha256": "9bd5cb43e7bdadea9a02a3caf6d28cc15b9c68df763b945861a5cb45c459d26e",
+      "name": "supplier-development",
+      "limit": 64,
+      "seed": 691
+    },
+    {
+      "path": "etim-half-20261202-dev.jsonl",
+      "sha256": "4c180278279bf055fccc54f1224a6496e7a928bd2c2dd9a4aa270df0fcb448e5",
+      "name": "secondary-development",
+      "limit": 48,
+      "seed": 692
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_confirmation",
+    "experiments/configs/embedding-10-retention-judge.json"
+  ],
+  "checkpoint_files": {
+    ".artifacts/etim-embedding-20261202-09-retention/step-0080/adapter_model.safetensors": "4690edf2604ae72b593b5b16639f08466e89aa9aad5d27883954473fd2133060",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0080/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e"
+  },
+  "baseline_manifest": "e07d9f4eb48cf52b35ef37d6e6e238d2599f95417b826c0c94bb38f0e5ce4387",
+  "reuse_incumbent": {
+    "path": "etim-embedding-20261202-06-development-judge.json",
+    "sha256": "7ca51c32ec0452f97a650be79f88d0706d43786a4845f0fc0dac7d90a60f6a57"
+  },
+  "session_id": "etim-embedding-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 620,
+  "started_at": "2026-12-02T16:25:16.232715+00:00",
+  "status": "completed",
+  "elapsed_seconds": 123.676,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T16:55:08+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T16:27:19.916567+00:00"
+}

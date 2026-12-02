@@ -1,0 +1,21 @@
+{
+  "id": "etim-embedding-20261202-07-audit",
+  "session": "etim-embedding-20261202",
+  "mode": "audit",
+  "audit_draw_panel": {
+    "path": "etim-embedding-20261202-audit-draw.jsonl",
+    "sha256": "25b6e34a867eb693db9eb3fb6c1433a0c259e56ea7c9ffb94c62395bcd55c449"
+  },
+  "review": ".artifacts/etim-embedding-20261202-supplier-review.json",
+  "review_sha256": "caa95811da4216f19351ed2e85bd547fcbeff5b8f5a933ef00cb52a5dc675a4c",
+  "hypothesis": "A large subset of the separate supplier draw has enough catalog evidence to independently confirm the ETIM class and at least one feature.",
+  "method": "Review class and feature evidence before observing predictions. Drop dubious rows and ambiguous, contradicted, or unsupported values. Keep supplier observations and review notes in local artifacts.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_confirmation",
+    "experiments/configs/embedding-07-audit.json"
+  ],
+  "decision_from_previous": "The two development WebTest panels show 10 to 9 and 17 to 21 correct. Fix the reviewed supplier reference before further training and before reading any of its predictions."
+}

@@ -26,6 +26,16 @@ Start the sealed experimental profile from the same task directory.
 
 Choose **Deutsch** for German manual entries. For uploads, the source parser determines the product language. The experimental German route examines up to 256 classes and ranks them into a 64-option decision menu. Other languages take the standard class route. The feature specialist and its 128-option limit are shared. The standard launcher opens the default candidate.
 
+## Optional trained retrieval candidate
+
+Version `v0.1.0-rc.4` uses the same decision policy as `rc.3` with a fine-tuned retrieval adapter and five rebuilt ETIM indexes.
+
+```sh
+./deliverables/WebTest/start.command --candidate deliverables/candidates/v0.1.0-rc.4.json
+```
+
+The frozen comparison found modest gains on authored and provisional examples. Both candidates correctly classified 3 of 41 independently verified supplier products and matched 0 of their 98 audited feature values. See the [embedding session report](../CurrentState/etim-embedding-20261202.html).
+
 ## Try the candidate
 
 Select an ETIM release and enter a product ID with descriptions and specifications, or upload a file of up to 10 MB. The WebTest streams up to 100 results per request. Each result shows the class and typed values or the reason it needs review. Expand the JSON view to inspect unresolved features and source locators.

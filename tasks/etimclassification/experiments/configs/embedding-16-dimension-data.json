@@ -1,0 +1,41 @@
+{
+  "id": "etim-embedding-20261202-16-dimension-data",
+  "seed": 6603,
+  "exclude": [
+    {
+      "name": "independent-authored",
+      "path": "etim-embedding-20261202-authored.jsonl",
+      "sha256": "844ba2b0cbb88aec9e00473127c715a8c4e2dd1f2ccdb3a164403517e946bfee",
+      "features": true
+    },
+    {
+      "name": "reviewed-supplier",
+      "path": "etim-embedding-20261202-reviewed.jsonl",
+      "sha256": "6d624624d12a4b55d88a7a57b7b64b8f4067ee10a1fc09358257453366608444",
+      "features": true
+    },
+    {
+      "name": "provisional-supplier",
+      "path": "etim-embedding-20261202-provisional.jsonl",
+      "sha256": "e4a5e05437c5eec559f7d1706147fbf544b84734f56802c24316f65aa3ff4a27",
+      "features": false
+    }
+  ],
+  "retention": {
+    "path": "etim-rank-20261202-10-feature-curriculum.jsonl",
+    "sha256": "4e7f19668bf874585dc0a3fff2c070b03d60578680a4f11e63cbdb105d62b00a"
+  },
+  "development_groups": 54,
+  "training_groups": 240,
+  "retention_cases": 510,
+  "hypothesis": "The numeric chooser can learn the association between ordered physical dimensions and feature names when packaging dimensions appear in the same description.",
+  "decision_from_previous": "The feature control recovered 13/98 audited supplier values with the right class supplied. Height and depth appeared among offered-but-missed values. Generate a class-disjoint development panel and keep the frozen result separate.",
+  "method": "Generate millimetre triples from the official typed class definitions, include packaging distractors, and use different templates and class groups for development.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_dimensions",
+    "experiments/configs/embedding-16-dimension-data.json"
+  ]
+}

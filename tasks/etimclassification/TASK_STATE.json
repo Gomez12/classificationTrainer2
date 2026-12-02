@@ -71,7 +71,27 @@
     "experiments/runs/etim-rank-20261202-18-language-transfer.json",
     "experiments/runs/etim-rank-20261202-19-package-candidate.json",
     "experiments/runs/etim-rank-20261202-20-standalone-webtest.json",
-    "experiments/runs/etim-rank-20261202-21-cli-verification.json"
+    "experiments/runs/etim-rank-20261202-21-cli-verification.json",
+    "experiments/runs/etim-embedding-20261202-01-diagnose.json",
+    "experiments/runs/etim-embedding-20261202-02-hard-negatives.json",
+    "experiments/runs/etim-embedding-20261202-03-hard-negatives.json",
+    "experiments/runs/etim-embedding-20261202-04-hard-negatives.json",
+    "experiments/runs/etim-embedding-20261202-05-freeze.json",
+    "experiments/runs/etim-embedding-20261202-06-development-judge.json",
+    "experiments/runs/etim-embedding-20261202-07-audit.json",
+    "experiments/runs/etim-embedding-20261202-08-native-breadth.json",
+    "experiments/runs/etim-embedding-20261202-09-retention.json",
+    "experiments/runs/etim-embedding-20261202-10-retention-judge.json",
+    "experiments/runs/etim-embedding-20261202-11-frozen-webtest.json",
+    "experiments/runs/etim-embedding-20261202-12-train-chooser.json",
+    "experiments/runs/etim-embedding-20261202-13-train-chooser.json",
+    "experiments/runs/etim-embedding-20261202-14-package-candidate.json",
+    "experiments/runs/etim-embedding-20261202-15-feature-oracle.json",
+    "experiments/runs/etim-embedding-20261202-16-dimension-data.json",
+    "experiments/runs/etim-embedding-20261202-17-train-dimensions.json",
+    "experiments/runs/etim-embedding-20261202-18-dimension-supplier-draw.json",
+    "experiments/runs/etim-embedding-20261202-19-dimension-audit.json",
+    "experiments/runs/etim-embedding-20261202-20-dimension-transfer.json"
   ],
   "datasets": {
     "synthetic_and_protected_panels": {
@@ -180,6 +200,9 @@
     },
     "etim-rank-20261202": {
       "manifest": "datasets/checkdata/goldensynthetic/rank-confirmation-v1.manifest.json"
+    },
+    "etim-embedding-20261202": {
+      "manifest": "datasets/checkdata/goldensynthetic/embedding-confirmation-v1.manifest.json"
     }
   },
   "checkpoints": [
@@ -211,12 +234,23 @@
     ".artifacts/etim-rank-20261202-14-final-class-lora/step-0120",
     ".artifacts/etim-rank-20261202-14-final-class-lora/step-0280",
     ".artifacts/etim-rank-20261202-14-final-class-lora/step-0460",
-    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0620"
+    ".artifacts/etim-rank-20261202-14-final-class-lora/step-0620",
+    ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0100",
+    ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0240",
+    ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0420",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0080",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0170",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0250",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0340",
+    ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0080",
+    ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0160",
+    ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0260"
   ],
   "evaluations": [
     "experiments/evaluations/etim-hour-20261202-22-frozen-runtime-confirmation.json",
     "experiments/evaluations/etim-half-20261202-11-wide-confirmation.json",
-    "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json"
+    "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
+    "experiments/evaluations/etim-embedding-20261202.json"
   ],
   "known_problems": [
     "Held-out supplier classes and features span ETIM 7.0 through 10.0.",
@@ -224,13 +258,17 @@
     "Generic, scanned, and multi-layout PDF catalogs need additional item-boundary adapters.",
     "Closed menus can omit a correct class and explicit measurement units can be absent from source evidence.",
     "Local official ETIM catalogs contain no German class captions; generated synonyms are provisional.",
-    "Real ETIM 11.0 evidence is still absent from the newly frozen supplier panels."
+    "Real ETIM 11.0 evidence is still absent from the newly frozen supplier panels.",
+    "On the current reviewed supplier panel, the final chooser misses 17 of the 20 expected classes entering its decision menu with rc.4.",
+    "Candidate enumeration excludes all 19 audited supplier logical values despite supplying the correct class.",
+    "The targeted dimension adapter improves matched values while increasing wrong selections and other emitted outputs."
   ],
   "unfinished_work": [],
   "next_steps": [
-    "Verify product classes and typed features on additional independent real product groups with ETIM 11.0 labels, including non-German examples.",
-    "Increase audited feature coverage where the class is correct. Add difficult numeric ranges, dimension order and article identifiers to the development panels.",
-    "Measure warmed latency and memory for the German ranking route on a physical Apple Silicon Mac."
+    "Train the final class chooser on native product-versus-accessory distinctions from independent supplier groups. Keep the 256-to-64 pruning and final choice measurements separate.",
+    "Validate direct localized evidence for logical and categorical features, especially German technical product fields.",
+    "Validate the dimension specialist on independent sources, with manufacturer variety, explicit packaging negatives and evidence-specific precision checks.",
+    "Add reviewed ETIM 11.0 supplier examples and measure warmed latency and memory on a physical Apple Silicon Mac."
   ],
   "sessions": [
     {
@@ -258,6 +296,15 @@
       "evaluation": "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
       "decision": "A sealed rc.3 experiment uses the trained 256-to-64 reranker for German product records. The default WebTest pointer selects rc.2.",
       "completed_at": "2026-12-02T15:51:05.568553+00:00"
+    },
+    {
+      "id": "etim-embedding-20261202",
+      "budget_seconds": 3600,
+      "experimental_seconds": 2432.7,
+      "report": "deliverables/CurrentState/etim-embedding-20261202.html",
+      "evaluation": "experiments/evaluations/etim-embedding-20261202.json",
+      "decision": "Version rc.4 is installed as an optional experimental WebTest candidate. The task default selects rc.2. The new retrieval clears the paired experimental guards with modest gains and a tie on the reviewed supplier panel.",
+      "completed_at": "2026-12-02T16:50:24.659714+00:00"
     }
   ],
   "input_fingerprints": {
@@ -368,6 +415,7 @@
     "raw/9.0/ETIM-9.0-ALL-SECTORS-IXF-NO-CHANGE-CODES-METRIC-EI-2022-12-05.zip": "7c32fb359e6b3717d60e7c5cd307a333d100803e5bc942334451a3c45b1b675a"
   },
   "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/embedding-confirmation-v1.manifest.json": "a7833f01cee31729e79f0091b68e7c0c0212bcb714e84464f78a25d98688aa62",
     "checkdata/goldensynthetic/half-confirmation-v1.manifest.json": "1459d189173ca9b3178675c2561653c42fa1740bb9dd01c6e21d2509dbe8d14a",
     "checkdata/goldensynthetic/rank-confirmation-v1.manifest.json": "2c0e1f2444a74dfe91af2763a6fbf09c4e6bef4da9362de0cb8ca10b1af0b991",
     "checkdata/goldensynthetic/session-panels-v1.manifest.json": "e5809af3747d97b8f99d4144ed0cbc28589d095d5457cfc8b2e0c0baf0fac1d2"
@@ -378,6 +426,11 @@
       "pointer": "deliverables/candidates/v0.1.0-rc.3.json",
       "evaluation": "experiments/evaluations/etim-rank-20261202-16-frozen-confirmation.json",
       "manifest_sha256": "e07d9f4eb48cf52b35ef37d6e6e238d2599f95417b826c0c94bb38f0e5ce4387"
+    },
+    "v0.1.0-rc.4": {
+      "pointer": "deliverables/candidates/v0.1.0-rc.4.json",
+      "evaluation": "experiments/evaluations/etim-embedding-20261202.json",
+      "manifest_sha256": "6087badda1bde347c800575e18375b31f63e3f2846e1f34a2674af39be3896e1"
     }
   }
 }

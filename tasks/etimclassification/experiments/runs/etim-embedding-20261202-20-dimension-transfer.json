@@ -1,0 +1,52 @@
+{
+  "baseline_pointer": "deliverables/candidates/v0.1.0-rc.3.json",
+  "baseline_manifest": "e07d9f4eb48cf52b35ef37d6e6e238d2599f95417b826c0c94bb38f0e5ce4387",
+  "id": "etim-embedding-20261202-20-dimension-transfer",
+  "panels": [
+    {
+      "name": "fresh-reviewed-dimensions",
+      "path": "etim-embedding-20261202-dimension-reviewed.jsonl",
+      "sha256": "b117c39b9967f1916ba86040878c24713b85bc77a7c699087b69fbc5d5526e02"
+    },
+    {
+      "name": "reviewed-non-dimensions-guard",
+      "path": "etim-embedding-20261202-reviewed.jsonl",
+      "sha256": "6d624624d12a4b55d88a7a57b7b64b8f4067ee10a1fc09358257453366608444",
+      "features": true,
+      "exclude_features": [
+        "EF000040",
+        "EF000008",
+        "EF000049"
+      ]
+    }
+  ],
+  "hypothesis": "The dimension-trained feature adapter transfers to fresh supplier-catalog measurements and preserves non-dimension values under the same feature policy.",
+  "method": "Supply audited classes to both specialists and capture the exact typed choice, candidate availability, catalog validity, and unreviewed output counts. Use the earlier cohort only as a regression guard.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_features",
+    "experiments/configs/embedding-20-dimension-transfer.json"
+  ],
+  "decision_from_previous": "The new blind audit confirmed 38 explicitly ordered measurements across 14 product groups. Freeze the measurement and compare the deployed feature specialist to step 260.",
+  "feature_challenger": ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0260",
+  "checkpoint_files": {
+    ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0260/adapter_model.safetensors": "77de2be4041f8d3c30e4c887358b190d3beb60871b7d9aa78c2123bfb9553794",
+    ".artifacts/etim-embedding-20261202-17-train-dimensions/step-0260/adapter_config.json": "7c51bba34f3cd7826b7b809fddc41191e848f3366a93c33b247b0481c2e0ae7e"
+  },
+  "session_id": "etim-embedding-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 310,
+  "started_at": "2026-12-02T16:44:47.584968+00:00",
+  "status": "completed",
+  "elapsed_seconds": 57.221,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T16:55:08+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T16:45:44.813406+00:00"
+}

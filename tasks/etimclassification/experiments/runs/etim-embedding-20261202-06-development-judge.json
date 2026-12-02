@@ -1,0 +1,50 @@
+{
+  "id": "etim-embedding-20261202-06-development-judge",
+  "mode": "confirm",
+  "baseline_pointer": "deliverables/candidates/v0.1.0-rc.3.json",
+  "challenger_dense": ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0240",
+  "hypothesis": "Improvements at 240 updates increase exact class predictions, in addition to retrieving more eligible classes.",
+  "decision_from_previous": "Keep the step-240 retriever after the 420-step recall regression. Fresh confirmation groups are frozen. Screen the chosen checkpoint through rc.3 WebTest on existing development rows while the new supplier draw is reviewed.",
+  "method": "Use a deterministic matched development subset, runtime class and feature heads, and unchanged rc.3 inference margins. Freeze the translated lexical rankings for both arms.",
+  "panels": [
+    {
+      "path": "etim-rank-20261202-extra-development.jsonl",
+      "sha256": "9bd5cb43e7bdadea9a02a3caf6d28cc15b9c68df763b945861a5cb45c459d26e",
+      "name": "supplier-development",
+      "limit": 64,
+      "seed": 691
+    },
+    {
+      "path": "etim-half-20261202-dev.jsonl",
+      "sha256": "4c180278279bf055fccc54f1224a6496e7a928bd2c2dd9a4aa270df0fcb448e5",
+      "name": "secondary-development",
+      "limit": 48,
+      "seed": 692
+    }
+  ],
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_confirmation",
+    "experiments/configs/embedding-06-development-judge.json"
+  ],
+  "checkpoint_files": {
+    ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0240/adapter_model.safetensors": "5c7e6f0f7a68f551925887c29dcd8a79314a148629ce1d5c50ff86a30ec3fe2e",
+    ".artifacts/etim-embedding-20261202-04-hard-negatives/step-0240/adapter_config.json": "7c51bba34f3cd7826b7b809fddc41191e848f3366a93c33b247b0481c2e0ae7e"
+  },
+  "session_id": "etim-embedding-20261202",
+  "framework_version": "2.0.1",
+  "task_version": "0.1.0",
+  "spec_sha256": "36ad2ccb13309653dd6f082f420176312e894f97da2801a4d8ae65b52931eeed",
+  "session_budget_seconds": 3600,
+  "authorized_budget_seconds": null,
+  "run_limit_seconds": 850,
+  "started_at": "2026-12-02T16:09:49.837499+00:00",
+  "status": "completed",
+  "elapsed_seconds": 414.394,
+  "reviews": [],
+  "wall_deadline": "2026-12-02T16:55:08+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T16:16:44.239242+00:00"
+}

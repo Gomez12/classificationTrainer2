@@ -1,0 +1,21 @@
+{
+  "id": "etim-embedding-20261202-19-dimension-audit",
+  "session": "etim-embedding-20261202-dimension",
+  "mode": "audit",
+  "audit_draw_panel": {
+    "path": "etim-embedding-20261202-18-dimension-supplier-draw.jsonl",
+    "sha256": "c689ff110e0ec72a37734171a52a927a5d97aed78b747de4fe79e117ff34bdc7"
+  },
+  "review": ".artifacts/etim-embedding-20261202-dimension-review.json",
+  "review_sha256": "6f18a370af459a8525cfd39f1c6ecfbd779cf8960e856654536fba84977efdc7",
+  "hypothesis": "The fresh measurement draw contains an auditable subset of in-scope dimensions.",
+  "decision_from_previous": "The draw covers one ETIM 10 export and three families. Restrict the measured cohort to distinct source groups with clear evidence for the sold part and the dimension order.",
+  "method": "Freeze accepted class and feature labels before any predictions. Keep rationale and product evidence in task-local artifacts.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_confirmation",
+    "experiments/configs/embedding-19-dimension-audit.json"
+  ]
+}

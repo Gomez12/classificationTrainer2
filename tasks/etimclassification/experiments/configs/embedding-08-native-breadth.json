@@ -1,0 +1,38 @@
+{
+  "id": "etim-embedding-20261202-08-native-breadth",
+  "version": "11.0",
+  "inputs": {
+    "mascot": {
+      "path": "input/DirtyInputData/mascot.xml",
+      "sha256": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6"
+    },
+    "english": {
+      "path": "input/DirtyInputData/Dump-English-webshopxml3.1.xml.zip",
+      "sha256": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815"
+    }
+  },
+  "per_class": 20,
+  "seed": 432,
+  "rules": {
+    "path": "datasets/syntheticdata/embedding-native-rules.tsv",
+    "sha256": "8052e182e94a433da0c2869753e969dcb886b65b2eec8356e9fae4e29cdfbece"
+  },
+  "authored": {
+    "path": "etim-embedding-20261202-authored.jsonl",
+    "sha256": "844ba2b0cbb88aec9e00473127c715a8c4e2dd1f2ccdb3a164403517e946bfee"
+  },
+  "retention": {
+    "path": "etim-rank-20261202-06-native-curriculum.jsonl",
+    "sha256": "791701c84df0add468888d4042f75a8bbb146c544d0130784f9c46361bd6eca1"
+  },
+  "hypothesis": "The first retriever run sampled native data from eight families. Additional independently grouped workwear and fastener listings will reduce dependence on the initial two suppliers.",
+  "method": "Read XML and the XML archive with runtime parsers. Require agreement between native title and body and exclude all GoldenInput article identifiers and GTINs. Cap native groups per class.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.rank_native",
+    "experiments/configs/embedding-08-native-breadth.json"
+  ],
+  "decision_from_previous": "The supplier review is fixed at 41 independent groups and 98 audited feature values, disjoint from the provisional cohort. Broaden native coverage before the retention-regularized training arm."
+}

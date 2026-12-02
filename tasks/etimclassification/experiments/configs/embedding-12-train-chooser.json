@@ -1,0 +1,51 @@
+{
+  "baseline_pointer": "deliverables/candidates/v0.1.0-rc.3.json",
+  "baseline_manifest": "e07d9f4eb48cf52b35ef37d6e6e238d2599f95417b826c0c94bb38f0e5ce4387",
+  "challenger_dense": ".artifacts/etim-embedding-20261202-09-retention/step-0080",
+  "checkpoint_files": {
+    ".artifacts/etim-embedding-20261202-09-retention/step-0080/adapter_model.safetensors": "4690edf2604ae72b593b5b16639f08466e89aa9aad5d27883954473fd2133060",
+    ".artifacts/etim-embedding-20261202-09-retention/step-0080/adapter_config.json": "15b917997c1fdaf6ce1e0b21780cd1faa8483b96b824f82ea7ef20c543b2621e"
+  },
+  "id": "etim-embedding-20261202-12-train-chooser",
+  "training": {
+    "path": "etim-embedding-20261202-08-native-breadth.jsonl",
+    "sha256": "d233f2447d91f4bba681cd078208c778c80dad643ae0e3fec003fca9875f1198"
+  },
+  "training_groups": 245,
+  "seed": 781,
+  "development_results": {
+    "path": "etim-embedding-20261202-10-retention-judge.json",
+    "sha256": "a0deb6c3e32c120a43c50a51cb91b713ae9ad4dd8eda9259302e51be57bd14bc"
+  },
+  "held_out": [
+    {
+      "name": "independent-authored",
+      "path": "etim-embedding-20261202-authored.jsonl",
+      "sha256": "844ba2b0cbb88aec9e00473127c715a8c4e2dd1f2ccdb3a164403517e946bfee",
+      "features": true
+    },
+    {
+      "name": "reviewed-supplier",
+      "path": "etim-embedding-20261202-reviewed.jsonl",
+      "sha256": "6d624624d12a4b55d88a7a57b7b64b8f4067ee10a1fc09358257453366608444",
+      "features": true
+    },
+    {
+      "name": "provisional-supplier",
+      "path": "etim-embedding-20261202-provisional.jsonl",
+      "sha256": "e4a5e05437c5eec559f7d1706147fbf544b84734f56802c24316f65aa3ff4a27",
+      "features": false
+    }
+  ],
+  "regularization": 0.05,
+  "hypothesis": "The existing compact scorer carries useful relative class evidence beyond its present pruning role. Train a bounded correction for the final chooser and keep the frozen holdouts outside model selection.",
+  "method": "Fit three regularized coefficients over existing logits. Use German DirtyInput and realistic catalog training cases. Compare matched developer panels using the unchanged shortlisted class menu.",
+  "decision_from_previous": "The frozen challenger improves synthetic exact class from 13 to 15 and provisional supplier agreement from 11 to 13, while the 41 audited supplier classes remain at 3. In the reviewed tier, 17 of 20 expected classes reaching the final chooser were missed.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.embedding_choice",
+    "experiments/configs/embedding-12-train-chooser.json"
+  ]
+}
