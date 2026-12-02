@@ -7,6 +7,10 @@ export PYTHONPATH="$repo:$packages/teacher-transformers:$packages/teacher-accele
 export HF_HOME="$task/assets/cache/huggingface"
 export HF_MODULES_CACHE="$task/assets/cache/transformers-modules"
 export HF_HUB_OFFLINE=1
+if [ "${1:-}" = five ]; then
+    shift
+    exec python3 "$task/tools/five_translation.py" "$@"
+fi
 if [ "${1:-}" = full30-context ]; then
     shift
     exec python3 "$task/tools/full30_context.py" "$@"
