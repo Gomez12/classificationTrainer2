@@ -1120,7 +1120,20 @@
     "experiments/runs/teacher-lancedb-exact-ranking-6h-20261202-32-confirm-locked-200-exact-ranking.json",
     "experiments/runs/teacher-lancedb-exact-ranking-6h-20261202-33-confirm-locked-200-exact-ranking.json",
     "experiments/runs/teacher-lancedb-exact-ranking-6h-20261202-34-compare-natural-and-focused-200-menus.json",
-    "experiments/runs/teacher-lancedb-exact-ranking-6h-20261202-35-check-focused-menu-on-verified-native-groups.json"
+    "experiments/runs/teacher-lancedb-exact-ranking-6h-20261202-35-check-focused-menu-on-verified-native-groups.json",
+    "experiments/runs/teacher-15m-20261202-01-title-weighted-shortlist.json",
+    "experiments/runs/teacher-15m-20261202-02-title-weighted-shortlist.json",
+    "experiments/runs/teacher-15m-20261202-03-shortlist-depth.json",
+    "experiments/runs/teacher-15m-20261202-04-seeded-shortlist-depth.json",
+    "experiments/runs/teacher-15m-20261202-05-base-model-on-matched-menus.json",
+    "experiments/runs/teacher-15m-20261202-06-base-model-on-matched-menus.json",
+    "experiments/runs/teacher-15m-20261202-07-base-model-on-matched-menus.json",
+    "experiments/runs/teacher-15m-20261202-08-compare-json-choice-prompt.json",
+    "experiments/runs/teacher-15m-20261202-09-oracle-candidate-diagnosis.json",
+    "experiments/runs/teacher-15m-20261202-10-finetune-choice-adapter.json",
+    "experiments/runs/teacher-15m-20261202-11-finetune-filtered-adapter.json",
+    "experiments/runs/teacher-15m-20261202-12-compare-finetuned-checkpoints.json",
+    "experiments/runs/teacher-15m-20261202-13-confirm-step-128.json"
   ],
   "datasets": {
     "catalog_curriculum": "datasets/syntheticdata/catalog-curriculum-v1.manifest.json",
@@ -1206,7 +1219,8 @@
     "protected_catalog_replay_16523": "datasets/checkdata/protected-catalog-replay-16523-v1.manifest.json",
     "numeric_200_reviewed_supplier_20261201": "datasets/checkdata/numeric-200-reviewed-supplier-20261201-v1.manifest.json",
     "numeric_exact_200_reviewed_suppliers_20261202": "datasets/checkdata/numeric-exact-200-reviewed-suppliers-20261202-v1.manifest.json",
-    "numeric_exact_200_reviewed_suppliers_extra_20261202": "datasets/checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json"
+    "numeric_exact_200_reviewed_suppliers_extra_20261202": "datasets/checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json",
+    "teacher_15m_source_breadth_v1": "datasets/checkdata/goldensynthetic/teacher-15m-source-breadth-v1.manifest.json"
   },
   "checkpoints": [
     {
@@ -2089,6 +2103,36 @@
         "README.md": "8f59b756143a0b9627922d6174d9fc92fc5911f66f743127109e39572d85fc42",
         "adapter_config.json": "73c2be5b8dfeadd8f0c253d56692eaf060e302e8011aa99a7ca285486bc21b4a"
       }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-15m-20261202/teacher-15m-20261202-11-finetune-filtered-adapter-step-048",
+      "steps": 48,
+      "files": {
+        "README.md": "ddac61ca030e73a17d470df488a1bb607400eee2ff1b0dc44edbceafa66a2d6c",
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "30e3f7ec96ace964f49612dd2ab0bbe325603feebc5d2174d00b7d56be93c576",
+        "optimizer.pt": "4053f58dfbc07ad06cdaca63e70c3b0af24216d0c3935f64e253174564d0c5d7"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-15m-20261202/teacher-15m-20261202-11-finetune-filtered-adapter-step-096",
+      "steps": 96,
+      "files": {
+        "README.md": "ddac61ca030e73a17d470df488a1bb607400eee2ff1b0dc44edbceafa66a2d6c",
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "9452d854386293246b408861611bcf6a03ad6fbf59f382d5fe5e73f47378d7b7",
+        "optimizer.pt": "59e105d8a8b3b083b6f166e93136be07bca4e69f24ac5d547d5ef5de2df8a7f6"
+      }
+    },
+    {
+      "path": ".artifacts/ezbaseclassification/teacher-15m-20261202/teacher-15m-20261202-11-finetune-filtered-adapter-step-128",
+      "steps": 128,
+      "files": {
+        "README.md": "ddac61ca030e73a17d470df488a1bb607400eee2ff1b0dc44edbceafa66a2d6c",
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "c293965cedb495610aa068c1230a9189933840b55dd617dd2f4cfe4eb4e55918",
+        "optimizer.pt": "facb900f041ec370aac4dd1382b8901a26a6874052a18fec5f15d407089473ed"
+      }
     }
   ],
   "evaluations": [
@@ -2136,7 +2180,15 @@
     "experiments/evaluations/teacher-lancedb-wide-candidates-2h-20261201.json",
     "experiments/evaluations/teacher-lancedb-numeric-fit-4h-20261201.json",
     "experiments/evaluations/teacher-lancedb-ranking-followup-4h-20261201.json",
-    "experiments/evaluations/teacher-lancedb-exact-ranking-6h-20261202.json"
+    "experiments/evaluations/teacher-lancedb-exact-ranking-6h-20261202.json",
+    "experiments/evaluations/teacher-15m-20261202.json",
+    "experiments/evaluations/teacher-15m-20261202-02-title-weighted-shortlist.json",
+    "experiments/evaluations/teacher-15m-20261202-04-seeded-shortlist-depth.json",
+    "experiments/evaluations/teacher-15m-20261202-07-base-model-on-matched-menus.json",
+    "experiments/evaluations/teacher-15m-20261202-08-compare-json-choice-prompt.json",
+    "experiments/evaluations/teacher-15m-20261202-09-oracle-candidate-diagnosis.json",
+    "experiments/evaluations/teacher-15m-20261202-12-compare-finetuned-checkpoints.json",
+    "experiments/evaluations/teacher-15m-20261202-13-confirm-step-128.json"
   ],
   "known_problems": [
     "Some exact supplier reference paths never enter the review shortlist. The development panel offered ten of 17 eligible targets, and the independent confirmation offered eight of ten. Tail filtering cannot recover absent paths.",
@@ -2167,10 +2219,12 @@
     "The direct 200-path numeric prompt can emit valid identifiers while leaving supported exact candidates undecided. Current numeric fine-tuning has insufficient evidence for promotion.",
     "Direct 200-route numeric ranking still struggles with low-evidence and closely related variants. Wider retrieval alone does not establish exact classification.",
     "On wide numeric prompts, accurate family retrieval does not ensure the expected sibling is ranked highly. Review decisions require separate supervision from suggestion order.",
-    "Wide LanceDB menus can cover the correct path while the numeric model still selects a close sibling or abstains."
+    "Wide LanceDB menus can cover the correct path while the numeric model still selects a close sibling or abstains.",
+    "The confirmed 128-step adapter reached 13/20 exact on the small synthetic confirmation panel. Some exact paths still never reach the model."
   ],
   "unfinished_work": [],
   "next_steps": [
+    "Continue from the retained 128-step adapter after assembling source-shaped, independently reviewed training groups with hard same-family negatives and ambiguous cases. Use a fresh protected set and compare against both the retained adapter and the selected preview.",
     "Evaluate the selected review ranking under the existing classification gate on additional verified native ambiguities.",
     "Target retrieval gaps and exact same-family choices with supplier evidence for product role, dimensions and materials.",
     "Use the frozen 200-route review and exact results to select independent native variant cases and prioritize the ranking or review errors observed by cohort.",
@@ -2598,6 +2652,15 @@
       "report": "deliverables/Reports/session-teacher-lancedb-exact-ranking-6h-20261202.html",
       "experimental_seconds": 19875.292999999998,
       "status": "completed"
+    },
+    {
+      "id": "teacher-15m-20261202",
+      "started_at": "2026-12-02T11:36:29.480172+00:00",
+      "finished_at": "2026-12-02T11:49:28.664554+00:00",
+      "evaluation": "experiments/evaluations/teacher-15m-20261202.json",
+      "report": "deliverables/Reports/session-teacher-15m-20261202.html",
+      "experimental_seconds": 181.578,
+      "status": "completed"
     }
   ],
   "input_fingerprints": {
@@ -2801,7 +2864,8 @@
     "checkdata/protected-catalog-replay-16523-v1.manifest.json": "f26b1d0e35c47a261c68974e1b34907600dd1bfdea4894065fc6a23fc4c09ee2",
     "checkdata/numeric-200-reviewed-supplier-20261201-v1.manifest.json": "b7463005e09aebf9e8f04d2d1a2a30a48527f49214332cf3911d55e99be65810",
     "checkdata/numeric-exact-200-reviewed-suppliers-20261202-v1.manifest.json": "90c85bcddaea1c6ec4ab5726f434cfb62a4f8d213d1c3538a031acb13d404b23",
-    "checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json": "ad6291d6c18285cc967fb56bd9c614fcb087e6d5862f087cdcd9ac763e7f8026"
+    "checkdata/numeric-exact-200-reviewed-suppliers-extra-20261202-v1.manifest.json": "ad6291d6c18285cc967fb56bd9c614fcb087e6d5862f087cdcd9ac763e7f8026",
+    "checkdata/goldensynthetic/teacher-15m-source-breadth-v1.manifest.json": "5558522e42b0e50b40e9f33d1365daaf19a588f3f053e89f84be75226fabdbb5"
   },
   "task_history": [
     {
@@ -4409,6 +4473,55 @@
         "path": ".artifacts/ezbaseclassification/teacher-review-possibilities-1h-20261201/teacher-review-possibilities-1h-20261201-07-verify-wd40-webtest-xml-upload.json",
         "sha256": "8766b41cdb1b0cb67e75dd54cb5a9884a574c29ead930d033009049879129b6b"
       }
+    },
+    "cuda_position_balanced_lora_experiment": {
+      "status": "confirmed_small_synthetic_experiment",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "checkpoint": {
+        "path": ".artifacts/ezbaseclassification/teacher-15m-20261202/teacher-15m-20261202-11-finetune-filtered-adapter-step-128",
+        "steps": 128,
+        "files": {
+          "README.md": "ddac61ca030e73a17d470df488a1bb607400eee2ff1b0dc44edbceafa66a2d6c",
+          "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+          "adapter_model.safetensors": "c293965cedb495610aa068c1230a9189933840b55dd617dd2f4cfe4eb4e55918",
+          "optimizer.pt": "facb900f041ec370aac4dd1382b8901a26a6874052a18fec5f15d407089473ed"
+        }
+      },
+      "development": {
+        "path": "tasks/ezbaseclassification/experiments/evaluations/teacher-15m-20261202-12-compare-finetuned-checkpoints.json",
+        "sha256": "12663bc49fbf0a26c7ae8599ca0169d7ee13b45fbda5a649192800cf9200111b"
+      },
+      "confirmation": {
+        "path": "tasks/ezbaseclassification/experiments/evaluations/teacher-15m-20261202-13-confirm-step-128.json",
+        "sha256": "60f981778ee4bfd59a879a36f420d03116e159e80a57aea53ff0b0cf0f301c45"
+      },
+      "confirmation_counts": {
+        "base": {
+          "eligible": 20,
+          "correct": 4,
+          "wrong": 3,
+          "abstained": 13,
+          "controls": 5,
+          "reviewed": 3,
+          "control_issues": 2,
+          "offered": 17
+        },
+        "adapter": {
+          "eligible": 20,
+          "correct": 13,
+          "wrong": 2,
+          "abstained": 5,
+          "controls": 5,
+          "reviewed": 5,
+          "control_issues": 0,
+          "offered": 17
+        }
+      },
+      "training_curriculum": {
+        "path": ".artifacts/ezbaseclassification/teacher-15m-20261202/teacher-15m-20261202-11-finetune-filtered-adapter-curriculum.json",
+        "sha256": "2f67e62c47209e4e3cc5adac4e1334b4e69232de1bc89aeb7efcdd73cad1272f"
+      },
+      "promotion": "experimental only"
     }
   },
   "teacher_followup_series": {
@@ -4433,10 +4546,14 @@
     ],
     "status": "complete"
   },
-  "active_session": {
-    "id": "teacher-variant-continuation-2h-20261202",
-    "deadline": "2026-12-02T12:14:23.098026+00:00",
-    "evaluation": "experiments/evaluations/teacher-variant-continuation-2h-20261202.json",
-    "report": "deliverables/Reports/session-teacher-variant-continuation-2h-20261202.html"
+  "paused_sessions": {
+    "teacher-variant-continuation-2h-20261202": {
+      "id": "teacher-variant-continuation-2h-20261202",
+      "deadline": "2026-12-02T12:14:23.098026+00:00",
+      "evaluation": "experiments/evaluations/teacher-variant-continuation-2h-20261202.json",
+      "report": "deliverables/Reports/session-teacher-variant-continuation-2h-20261202.html",
+      "status": "paused_at_review",
+      "reason": "The previous workspace-local model adapter and experiment payloads were unavailable. The committed review remains recoverable."
+    }
   }
 }

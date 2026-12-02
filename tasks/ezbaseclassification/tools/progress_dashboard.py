@@ -280,6 +280,8 @@ def render_progress_dashboard(task, state, progress, path):
             'bij artikelen met een referentiepad.</p>'
         )
     coverage_total = coverage[-1].total if coverage else None
+    recent_report = (report_link(source_folder, Path(last["report"]).name, "Laatste sessieverslag")
+                     if last and last.get("report") else "")
     template = Template(Path(__file__).with_name("progress_dashboard.html").read_text(encoding="utf-8"))
     html = template.substitute(
         refresh='<meta http-equiv="refresh" content="15">' if active else "",
@@ -293,6 +295,7 @@ def render_progress_dashboard(task, state, progress, path):
         next_steps=next_steps, numeric=numeric_body,
         coverage=timeline(coverage_points, source_folder, coverage_total),
         replays=timeline(replay_points, source_folder), archive_summary=archive_summary,
+        recent_report=recent_report,
         archive_link=report_link(source_folder, "index.html", "Oorspronkelijk meetarchief"),
         task_version=escape(state["task_version"]), framework_version=escape(state["framework_version"]),
     )
