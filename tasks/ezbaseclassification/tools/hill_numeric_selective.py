@@ -143,6 +143,19 @@ def expand_adapter(model, directory, layers):
     return adapted
 
 
+def put_family_rival_first(paths, answer):
+    if answer != 1:
+        return paths, answer
+    family = paths[0].rpartition("/")[0]
+    rival = next((index for index in range(1, min(len(paths), 20))
+                  if paths[index].rpartition("/")[0] == family), None)
+    if rival is None:
+        return paths, answer
+    swapped = list(paths)
+    swapped[0], swapped[rival] = swapped[rival], swapped[0]
+    return swapped, rival + 1
+
+
 def fit(config, progress, catalog, prompt_builder, stop, started):
     from peft import PeftModel
 
@@ -198,6 +211,10 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         retain_order = config.get("retain_retrieval_order", False) and keep_periodic_order
         paths, answer = training_menu(row, 200, catalog, config["seed"], position, policy,
                                       withholding_period=config["withholding_period"], shuffle=not retain_order)
+        before = answer
+        interval = config.get("family_rival_first_every", 0)
+        if interval > 0 and position % interval == 0:
+            paths, answer = put_family_rival_first(paths, answer)
         if len(set(paths)) != 200 or set(paths) - valid_paths:
             raise ValueError("Each training instruction must contain 200 valid catalog classes")
         siblings = []
@@ -229,7 +246,8 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
         events.append({"id": row["id"], "group": row["group"], "expected": row["expected"], "width": 200,
                        "answer": answer, "tokens": data["input_ids"].shape[1], "loss": float(loss.detach()),
                        "language": row["language"], "format": row["format"], "seconds": monotonic() - step_started,
-                       "retrieval_order": retain_order, "retained_reference_ranking": anchored,
+                       "retrieval_order": retain_order and before == answer,
+                       "family_rival_first": before != answer, "retained_reference_ranking": anchored,
                        "supervised_siblings": len(siblings), "supervised_review_suggestions": len(possible_ids)})
         if config.get("release_working_buffers"):
             optimizer.zero_grad(set_to_none=True)
@@ -252,6 +270,7 @@ def fit(config, progress, catalog, prompt_builder, stop, started):
     return {"checkpoint": final, "checkpoints": saved, "training": {
         "new_groups": len(events), "total_updates": len(previous) + len(events), "width": 200,
         "review_targets": sum(event["answer"] == 0 for event in events),
+        "family_rival_first_groups": sum(event["family_rival_first"] for event in events),
         "review_suggestion_targets": sum(bool(event["supervised_review_suggestions"]) for event in events),
         "rank_anchored_steps": sum(event["retained_reference_ranking"] for event in events),
         "languages": Counter(row["language"] for row in events), "formats": Counter(row["format"] for row in events),

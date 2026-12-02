@@ -2,9 +2,10 @@ import re
 import unittest
 
 from hill_numeric_followup_panels import complete_menu
+from hill_numeric_agreement_replay import outcome
 from hill_numeric_margin_audit import classify_numeric
 from hill_numeric_review_suggestions import offer_review_alternatives, review_suggestions_loss
-from hill_numeric_selective import selective_loss, top_ten_loss
+from hill_numeric_selective import put_family_rival_first, selective_loss, top_ten_loss, tree_article_last
 from hill_numeric_suffix import tree_prompt
 
 
@@ -28,6 +29,17 @@ class WideNumericSelectionTests(unittest.TestCase):
         self.assertEqual(set(choices), {(str(i), str(i)) for i in range(1, 201)})
         self.assertEqual(body.count("# Division 1"), 1)
         self.assertEqual(body.count("### Family "), 10)
+
+    def test_article_last_preserves_numbered_options_and_escaped_evidence(self):
+        catalog = CatalogFixture()
+        routes = [f"1/2/{number % 10}/{number}" for number in range(1, 201)]
+        evidence = "<sample>\nDescription"
+        original = tree_prompt(catalog, evidence, "en", routes)
+        moved = tree_article_last(catalog, evidence, "en", routes)
+        self.assertEqual(moved[0], original[0])
+        article, encoded, heading, choices = original[1]["content"].split("\n", 3)
+        self.assertEqual(moved[1]["content"], "\n".join((heading, choices, article, encoded)))
+        self.assertNotIn("<sample>", moved[1]["content"])
 
     def test_lowering_review_threshold_preserves_sibling_margin(self):
         paths = ["1/2/3/4", "1/2/3/5"]
@@ -110,3 +122,22 @@ class WideNumericSelectionTests(unittest.TestCase):
         self.assertGreater(scores.grad[40].item(), scores.grad[20].item())
         self.assertGreater(scores.grad[0].item(), 0)
         self.assertLess(scores.grad[90].item(), 0)
+
+    def test_retrieval_boost_cannot_manufacture_raw_agreement(self):
+        paths = ["1/2/3/4", "1/2/3/5", "1/2/3/6"]
+        rule = {"retrieval_weight": 1.0, "sibling_margin": 0.1,
+                "agreement_review_margin": 0.5, "other_review_margin": 2.0}
+        aligned, _ = outcome(paths, [2.0, 2.7, 2.4, 1.0], rule)
+        changed, ranking = outcome(paths, [2.0, 2.7, 2.8, 1.0], rule)
+        self.assertEqual(aligned, paths[0])
+        self.assertEqual(ranking[0], paths[0])
+        self.assertIsNone(changed)
+
+    def test_family_rival_swap_preserves_the_correct_option_and_all_paths(self):
+        paths = ["1/2/3/4", "1/2/5/6", "1/2/3/7", *[f"1/2/8/{i}" for i in range(197)]]
+        swapped, answer = put_family_rival_first(paths, 1)
+        self.assertEqual(len(swapped), 200)
+        self.assertEqual(set(swapped), set(paths))
+        self.assertEqual(swapped[0], paths[2])
+        self.assertEqual(swapped[answer - 1], paths[0])
+        self.assertEqual(put_family_rival_first(paths, 0), (paths, 0))
