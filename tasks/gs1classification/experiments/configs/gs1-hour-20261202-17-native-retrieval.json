@@ -1,0 +1,21 @@
+{
+  "id": "gs1-hour-20261202-17-native-retrieval",
+  "hypothesis": "Fine-tuning on 55 verified native products plus separate synthetic examples teaches the encoder to handle abbreviated source language and dense attributes.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 481,
+  "steps": 380,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "datasets/checkdata/golden/supplier-brick-panel-v1.tsv",
+  "confirmation": "datasets/checkdata/golden/supplier-brick-panel-v2.tsv",
+  "decision": "Treat the previously inspected supplier panel as development. Fit using native groups outside both supplier panels and reuse the official catalog vector index. Compare previous and adapted retrievers with identical evidence views.",
+  "batch_size": 6,
+  "lr": 2e-05,
+  "index_batch_size": 12,
+  "hard_negatives": 20,
+  "training_extra": "datasets/syntheticdata/brick-curriculum-v2-extra.tsv",
+  "initial_adapter": "assets/sessions/gs1-hour-20261202/broad/adapter",
+  "use_views": true,
+  "training_native": "assets/sessions/gs1-hour-20261202/supplier-brick-training-v1.tsv"
+}

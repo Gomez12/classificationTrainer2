@@ -1,0 +1,23 @@
+{
+  "id": "gs1-hour-20261202-13-reranker",
+  "hypothesis": "A semantic verifier trained on authentic catalog neighbors distinguishes complete products, parts, consumables, and mounting/use context.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 481,
+  "steps": 440,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "datasets/checkdata/goldensynthetic/brick-development-v2.tsv",
+  "confirmation": "datasets/checkdata/goldensynthetic/brick-confirmation-v2.tsv",
+  "decision": "Use the expanded development panel to compare retrieval alone, pretrained verifier, and LoRA verifier. Keep the separately protected supplier panel sealed until the development review.",
+  "batch_size": 8,
+  "lr": 2.5e-05,
+  "index_batch_size": 12,
+  "hard_negatives": 12,
+  "training_extra": "datasets/syntheticdata/brick-curriculum-v2-extra.tsv",
+  "initial_adapter": "assets/sessions/gs1-hour-20261202/retrieval/adapter",
+  "depth": 20,
+  "rerank_weight": 8.0,
+  "catalog_index": "assets/sessions/gs1-hour-20261202/broad/catalog-vectors.pt",
+  "supplier": "datasets/checkdata/golden/supplier-brick-panel-v1.tsv"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "gs1-hour-20261202-11-broad",
+  "hypothesis": "A broader catalog-verified curriculum and hard catalog negatives reduce role confusion and make scores useful for additional families.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 481,
+  "steps": 300,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "datasets/checkdata/goldensynthetic/brick-development-v2.tsv",
+  "confirmation": "datasets/checkdata/goldensynthetic/brick-confirmation-v2.tsv",
+  "decision": "Continue from the first contrastive adapter and compare against both the incumbent and frozen pretrained encoder on exactly the same broader development examples.",
+  "batch_size": 8,
+  "lr": 3e-05,
+  "index_batch_size": 12,
+  "hard_negatives": 12,
+  "training_extra": "datasets/syntheticdata/brick-curriculum-v2-extra.tsv",
+  "initial_adapter": "assets/sessions/gs1-hour-20261202/retrieval/adapter"
+}

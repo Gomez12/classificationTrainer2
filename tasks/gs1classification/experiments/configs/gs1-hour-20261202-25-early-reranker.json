@@ -1,0 +1,31 @@
+{
+  "id": "gs1-hour-20261202-25-early-reranker",
+  "hypothesis": "Native supervision and regularized pointwise scoring reduce the observed synthetic-to-supplier regression while retaining trained shortlist retrieval.",
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seed": 481,
+  "steps": 280,
+  "gpc_release": "2026-11",
+  "training": "datasets/syntheticdata/brick-curriculum-v1.tsv",
+  "development": "datasets/checkdata/golden/supplier-brick-panel-v1.tsv",
+  "confirmation": "datasets/checkdata/golden/supplier-brick-panel-v2.tsv",
+  "decision": "Evaluate the step-140 checkpoint only on the same development products and catalog vectors to determine whether early stopping avoided the regression.",
+  "batch_size": 8,
+  "lr": 8e-06,
+  "index_batch_size": 12,
+  "hard_negatives": 12,
+  "training_extra": "datasets/syntheticdata/brick-curriculum-v2-extra.tsv",
+  "initial_adapter": "assets/sessions/gs1-hour-20261202/retrieval/adapter",
+  "depth": 24,
+  "rerank_weight": 8.0,
+  "catalog_index": "assets/sessions/gs1-hour-20261202/native/catalog-vectors.pt",
+  "supplier": "datasets/checkdata/golden/supplier-brick-panel-v3.tsv",
+  "use_views": true,
+  "localized_titles": true,
+  "binary_weight": 0.15,
+  "save_steps": [
+    140
+  ],
+  "training_native": "assets/sessions/gs1-hour-20261202/supplier-brick-training-v1.tsv",
+  "abstention_curriculum": "datasets/syntheticdata/abstention-curriculum-v1.tsv"
+}

@@ -1,0 +1,38 @@
+{
+  "split": "supplier",
+  "baseline": {
+    "n": 41,
+    "correct": 16,
+    "retrieval_top1": 10,
+    "reach": 29,
+    "abstained": 0,
+    "correctly_abstained": 0,
+    "seconds": 7.034416019974742
+  },
+  "challenger": {
+    "n": 41,
+    "correct": 12,
+    "retrieval_top1": 10,
+    "reach": 29,
+    "abstained": 1,
+    "correctly_abstained": 0,
+    "seconds": 10.075971972022671
+  },
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "seconds_total": 49.58393214998068,
+  "peak_cuda_bytes": 4746709504,
+  "seed": 481,
+  "dataset_sha256": {
+    "training": "d46c66240edc540da84774fcc4d6aebeeb6ec9a2a55087067d0e3d4d05f0c6c0",
+    "training_extra": "9c8842c3b4131b87eaa72dbc34d9ed405244ae363d63c1ac644114ecebf30147",
+    "supplier": "9499fb35628b7b9abb529049bbe8e20c97d3c627f7114222d2be5cee39240793"
+  },
+  "status": "reviewed",
+  "decision": "Do not select the first trained reranker. It regressed from 16 to 12 out of 41 versus the unadapted verifier on this deliberately sampled real panel. Actual descriptions with codes, dimensions, packaging and accessories expose overfitting. The adapted retriever remains useful but missed 12 of 41 menus. Next evaluate learned quantity extraction and then add native-style evidence and harder negatives for the classifier.",
+  "run_id": "gs1-hour-20261202-14-protected-supplier",
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1",
+  "config": "experiments/configs/gs1-hour-20261202-14-protected-supplier.json",
+  "config_sha256": "6a4c90b7448298fd9ef3c0df39d4d6327e71a3a458c1657318672831c873d424"
+}

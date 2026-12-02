@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental GS1 Trade Item Result",
+  "type": "object",
+  "required": [
+    "product_id", "source_locator", "gpc_release", "status", "brick_code",
+    "brick_attributes", "trade_item_fields", "issues", "requirements_profile",
+    "trade_item_validation_status"
+  ],
+  "properties": {
+    "product_id": {"type": "string", "minLength": 1},
+    "supplier_id": {"type": ["string", "null"]},
+    "gtin": {"type": ["string", "null"]},
+    "source_locator": {
+      "type": "object",
+      "required": ["source", "ordinal"],
+      "properties": {"source": {"type": "string"}, "ordinal": {"type": ["integer", "null"]}}
+    },
+    "gpc_release": {"const": "2026-11"},
+    "status": {"enum": ["classified", "abstained", "error"]},
+    "brick_code": {"type": ["string", "null"], "pattern": "^[0-9]{8}$"},
+    "brick_attributes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["attribute_code", "value_code", "evidence_excerpt"],
+        "properties": {
+          "attribute_code": {"type": "string", "pattern": "^[0-9]{8}$"},
+          "value_code": {"type": "string", "pattern": "^[0-9]{8}$"},
+          "evidence_excerpt": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "trade_item_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bms_id", "technical_path", "value", "source_locator"],
+        "properties": {
+          "bms_id": {"type": "string"},
+          "technical_path": {"type": "string"},
+          "value": {"type": ["string", "number", "boolean"]},
+          "source_locator": {"type": "object"}
+        }
+      }
+    },
+    "issues": {"type": "array", "items": {"type": "object", "required": ["kind"]}},
+    "requirements_profile": {"type": ["string", "null"]},
+    "trade_item_validation_status": {"enum": ["passed", "incomplete", "failed", "not_evaluated"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "classified"}}},
+      "then": {"properties": {"brick_code": {"type": "string"}}},
+      "else": {"properties": {"brick_code": {"type": "null"}, "brick_attributes": {"maxItems": 0}}}
+    }
+  ]
+}

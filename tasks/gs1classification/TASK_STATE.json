@@ -1,0 +1,283 @@
+{
+  "task_id": "gs1classification",
+  "title": "GS1 Product Classification and Trade Item Enrichment",
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "a223f11d09939c56d531bc26d95c040a6790cefb8014f15aef08b6ddbb045177",
+  "stable_release": null,
+  "candidate": "v0.1.0-exp.1",
+  "experiments": [
+    "experiments/runs/gs1-hour-20261202-01-profile.json",
+    "experiments/runs/gs1-hour-20261202-02-lora.json",
+    "experiments/runs/gs1-hour-20261202-03-direct.json",
+    "experiments/runs/gs1-hour-20261202-04-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-05-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-06-retrieval-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-07-attributes.json",
+    "experiments/runs/gs1-hour-20261202-08-attribute-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-09-supplier-sample.json",
+    "experiments/runs/gs1-hour-20261202-10-supplier-sample.json",
+    "experiments/runs/gs1-hour-20261202-11-broad.json",
+    "experiments/runs/gs1-hour-20261202-12-broad-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-13-reranker.json",
+    "experiments/runs/gs1-hour-20261202-14-protected-supplier.json",
+    "experiments/runs/gs1-hour-20261202-15-quantities.json",
+    "experiments/runs/gs1-hour-20261202-16-quantities-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-17-native-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-18-native-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-19-native-retrieval-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-20-diy-profile.json",
+    "experiments/runs/gs1-hour-20261202-21-multilingual-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-22-full-input.json",
+    "experiments/runs/gs1-hour-20261202-23-dutch-tsv-recovery.json",
+    "experiments/runs/gs1-hour-20261202-24-native-reranker.json",
+    "experiments/runs/gs1-hour-20261202-25-early-reranker.json",
+    "experiments/runs/gs1-hour-20261202-26-pipeline.json",
+    "experiments/runs/gs1-hour-20261202-27-frozen-runtime.json",
+    "experiments/runs/gs1-hour-20261202-28-cli-smoke.json"
+  ],
+  "datasets": {
+    "brick_synthetic_development_v1": {
+      "groups": 29,
+      "bricks": 27,
+      "families": 5,
+      "scope": "Authored synthetic panel with 2 abstention groups",
+      "sha256": "6fc3df64a8be08b8883a45c3257acafede22ba4db05fbf14c6409c6998a8bbce"
+    },
+    "brick_synthetic_confirmation_v1": {
+      "groups": 29,
+      "bricks": 27,
+      "families": 5,
+      "scope": "Authored synthetic panel with 2 abstention groups",
+      "sha256": "ce0104e0fd1b675bf9786362dfc899fd6ab86d81e0e4619578c8d2227f99bb49"
+    },
+    "brick_synthetic_development_v2": {
+      "groups": 27,
+      "bricks": 27,
+      "families": 8,
+      "scope": "Authored synthetic panel with 0 abstention groups",
+      "sha256": "746e3496d7e33f9d4a7a313a2bd162553ab4b1e809d5317de811c750aa245130"
+    },
+    "brick_synthetic_confirmation_v2": {
+      "groups": 27,
+      "bricks": 27,
+      "families": 8,
+      "scope": "Authored synthetic panel with 0 abstention groups",
+      "sha256": "99fb401d8aa362428fdda35e2dcff66adc4067e172e245d23ec0622bb772015e"
+    },
+    "attribute_development_v1": {
+      "groups": 24,
+      "scope": "Synthetic decisions conditional on the requested field or brick",
+      "sha256": "49fd0b1fa8cfa7228c4fc1eff7f2b301103393ef2f5f3bb6efabbe24d1d6266c"
+    },
+    "attribute_confirmation_v1": {
+      "groups": 24,
+      "scope": "Synthetic decisions conditional on the requested field or brick",
+      "sha256": "0271ed87480daa4d28ef48160832abc9e170369820586c251ab4d242e3c95569"
+    },
+    "measurement_development_v1": {
+      "groups": 16,
+      "scope": "Synthetic decisions conditional on the requested field or brick",
+      "sha256": "ddce0f32c0c0e55f8a30888c28a1b5e07202a81c914a1d5b30d2c4285149fae9"
+    },
+    "measurement_confirmation_v1": {
+      "groups": 16,
+      "scope": "Synthetic decisions conditional on the requested field or brick",
+      "sha256": "00b976128477f6a5a83592aa1220c04c50657fbab74eab28c5da49bf07383ab2"
+    },
+    "supplier_v1": {
+      "id": "supplier-brick-panel-v1",
+      "sha256": "9499fb35628b7b9abb529049bbe8e20c97d3c627f7114222d2be5cee39240793",
+      "groups": 41,
+      "bricks": 21,
+      "families": 7,
+      "languages": {
+        "nl/en": 3,
+        "nl": 29,
+        "en": 2,
+        "fr": 7
+      },
+      "sources": 9,
+      "provenance": "Reviewed independently against the pinned Oxford English GPC definitions. One article per exact source group; observed GTIN duplicates excluded. Purposefully sampled clear evidence from the native panel. Unresolved and ambiguous labels omitted. Cross-source variants lacking a common GTIN may remain.",
+      "scope": "Teacher-reviewed real cases, later used as a development panel"
+    },
+    "supplier_v2": {
+      "sha256": "2fd07e65872f3189dd98ce33bb488ff7c379efe0a8c21d5049fb1c0274cbc952",
+      "groups": 29,
+      "bricks": 18,
+      "families": 5,
+      "languages": {
+        "en": 2,
+        "nl": 20,
+        "fr": 7
+      },
+      "abstentions": 1,
+      "sources": 7,
+      "scope": "Teacher-reviewed real groups reserved for the native retriever"
+    },
+    "supplier_v3": {
+      "sha256": "ea00014e92b051f61b920ab208c40f6ce666672a9f28eba9375bdf03bb73069a",
+      "groups": 21,
+      "bricks": 15,
+      "families": 8,
+      "languages": {
+        "en": 3,
+        "fr": 16,
+        "nl": 2
+      },
+      "abstentions": 2,
+      "sources": 3,
+      "provenance": "Teacher-verified deliberate selection, including supplier articles beyond the original French archive cap. Excludes matching source groups, normalized GTINs and article IDs in earlier panels and native training.",
+      "scope": "Separate real groups, chiefly from beyond the French archive cap"
+    },
+    "native_training_v1": {
+      "sha256": "7d8c7642a5a4c0d48471d93a1981c0f3a638fd71c871310835aee356a28e8d3b",
+      "groups": 57,
+      "bricks": 31,
+      "families": 6,
+      "languages": {
+        "en": 13,
+        "nl": 37,
+        "fr": 7
+      },
+      "abstentions": 2,
+      "sources": 7,
+      "scope": "Teacher-reviewed supplier training groups"
+    },
+    "pipeline_synthetic_v1": {
+      "groups": 20,
+      "bricks": 18,
+      "families": 6,
+      "scope": "Independently authored multilingual Webshop ZIP fixture",
+      "sha256": "f99e6b4e987abebbb3361f4fd4aeaa8691a6b349245e30d2eea477fc0b6856b4"
+    }
+  },
+  "checkpoints": [
+    "assets/sessions/gs1-hour-20261202/native/adapter",
+    "assets/sessions/gs1-hour-20261202/attributes/adapter",
+    "assets/sessions/gs1-hour-20261202/measurements/adapter"
+  ],
+  "evaluations": [
+    "experiments/runs/gs1-hour-20261202-02-lora.json",
+    "experiments/runs/gs1-hour-20261202-03-direct.json",
+    "experiments/runs/gs1-hour-20261202-05-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-06-retrieval-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-07-attributes.json",
+    "experiments/runs/gs1-hour-20261202-08-attribute-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-11-broad.json",
+    "experiments/runs/gs1-hour-20261202-12-broad-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-13-reranker.json",
+    "experiments/runs/gs1-hour-20261202-14-protected-supplier.json",
+    "experiments/runs/gs1-hour-20261202-15-quantities.json",
+    "experiments/runs/gs1-hour-20261202-16-quantities-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-18-native-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-19-native-retrieval-confirmation.json",
+    "experiments/runs/gs1-hour-20261202-21-multilingual-retrieval.json",
+    "experiments/runs/gs1-hour-20261202-24-native-reranker.json",
+    "experiments/runs/gs1-hour-20261202-25-early-reranker.json",
+    "experiments/runs/gs1-hour-20261202-26-pipeline.json"
+  ],
+  "known_problems": [
+    "Short supplier names and lengthy specifications still confuse complete machines with parts, consumables and neighboring tools.",
+    "The two attempted learned rerankers regressed on supplier cases and are not selected for inference.",
+    "The model classified an underspecified spare part as protective wear in the end-to-end test.",
+    "Gross weight and declared net quantity are still confused when multiple amounts are close together.",
+    "The published Benelux DIY preview covers an evidence-gap subset. Recipient-specific validations, packaging relationships and data pool GPC deployment remain to be verified.",
+    "The Festo PDF has 662 linked series across 296 pages and requires article-level evidence before classification."
+  ],
+  "unfinished_work": [
+    "Expand independent verified supplier coverage across more GPC families, languages and difficult role distinctions.",
+    "Train and validate broader Dutch, French and English brick-attribute and commercial field coverage.",
+    "Confirm recipient sector and market and implement remaining GDSN and local conditional rules, package scope and repeat values.",
+    "Festo's PDF links identify product series. Add a trade-item adapter after obtaining article-level evidence."
+  ],
+  "next_steps": [
+    "Increase verified native groups for machines versus consumables, related fasteners, apparel and out-of-domain products.",
+    "Compare semantic rerankers on fresh protected supplier groups and calibrate abstention without changing the confirmation cases.",
+    "Collect packaging-level evidence and measure native end-to-end enrichment before enabling draft values by default."
+  ],
+  "sessions": [
+    {
+      "id": "gs1-hour-20261202",
+      "budget_seconds": 3600,
+      "started_at_approx": "2026-12-02T15:08:00+00:00",
+      "completed_at": "2026-12-02T16:07:42.450220+00:00",
+      "elapsed_wall_seconds_approx": 3582,
+      "report": "deliverables/CurrentState/gs1-hour-20261202.html",
+      "profile": "assets/sessions/gs1-hour-20261202/profile-final.json",
+      "decision": "Retain the fine-tuned native semantic retriever with the unadapted verifier. Keep learned enrichment opt-in and the GS1 release experimental.",
+      "stable_release": null,
+      "native_frozen": {
+        "incumbent": {
+          "1": 6,
+          "5": 9,
+          "20": 16,
+          "40": 20
+        },
+        "challenger": {
+          "1": 8,
+          "5": 15,
+          "20": 23,
+          "40": 24
+        }
+      }
+    }
+  ],
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/B\udce4r.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Festo Product Catalog.pdf": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "reference_fingerprints": {
+    "README.md": "141515a876d79eb33be5e80d484d651b9f1a8c7696a981212feef50238928a31",
+    "raw/adb/2.13.0/definitions.xlsx": "649f7ad8972dbf59cd915524cccbb71e86a62e0253df4386e414b20ddb7316f0",
+    "raw/benelux-diy/2026-11-14/model.zip": "a83f74a6ac944a3037d5c122621bde1ac90e6598e46560df92e6549f3d972286",
+    "raw/benelux-fmcg/3.1.37.3/model-nl.xlsx": "c32ca5104ad243504f167286092dc2e8fd474f34d245805e1f98e3006ff9a6b9",
+    "raw/gdm/2.18.0/model.xlsx": "0a4814d19eb27bd59a29b2b718e4ea8b550650a63cc1a5a6ede157bc02568d0b",
+    "raw/gdsn/3.1.37/validation-rules-global-i6.xlsx": "8990f7f08ad420718a9a15a73e99e9da7e02c5c32f5b19bda100dc3d7383ac44",
+    "raw/gpc/2026-11/schema.zip": "0206a8b84bdba07b6d2a23d7ebb280b671c91190e2c33191fd7c6e1475c35803",
+    "sources.json": "ebd43a1e69ad5718183fde137d807cdf04ba96cc9a90abca15e48ab5f6e4853e"
+  },
+  "dataset_manifest_fingerprints": {
+    "attribute-confirmation-v1.tsv": "0271ed87480daa4d28ef48160832abc9e170369820586c251ab4d242e3c95569",
+    "attribute-development-v1.tsv": "49fd0b1fa8cfa7228c4fc1eff7f2b301103393ef2f5f3bb6efabbe24d1d6266c",
+    "brick-confirmation-v1.tsv": "ce0104e0fd1b675bf9786362dfc899fd6ab86d81e0e4619578c8d2227f99bb49",
+    "brick-confirmation-v2.tsv": "99fb401d8aa362428fdda35e2dcff66adc4067e172e245d23ec0622bb772015e",
+    "brick-development-v1.tsv": "6fc3df64a8be08b8883a45c3257acafede22ba4db05fbf14c6409c6998a8bbce",
+    "brick-development-v2.tsv": "746e3496d7e33f9d4a7a313a2bd162553ab4b1e809d5317de811c750aa245130",
+    "end-to-end-v1.json": "f99e6b4e987abebbb3361f4fd4aeaa8691a6b349245e30d2eea477fc0b6856b4",
+    "measurement-confirmation-v1.tsv": "00b976128477f6a5a83592aa1220c04c50657fbab74eab28c5da49bf07383ab2",
+    "measurement-development-v1.tsv": "ddce0f32c0c0e55f8a30888c28a1b5e07202a81c914a1d5b30d2c4285149fae9",
+    "supplier-brick-panel-v1.manifest.json": "3bb5322e8ab9bf31fe555dd483a1b43efa56c0fc08b4a5f5947191889ef94172",
+    "supplier-native-v2.manifest.json": "d9b206710adb40dfc4f94dcfbcbe8fc81353f05b000c93b338320a50c675dcfb"
+  },
+  "task_history": [],
+  "pipeline_summary": [
+    "Packaged inference consumed all 20 records in a multilingual Webshop ZIP, with 13/19 eligible exact bricks.",
+    "All 12 GPC attribute values emitted in the end-to-end panel were correct, out of 15 expected. A conditional panel found additional false fills, so this is an opt-in draft.",
+    "Five of seven emitted quantity fields matched. Two records used net amounts for gross weight. The ambiguous product was classified and should have abstained.",
+    "Selected verifier: 8/21 total decisions, including 0 correct abstentions, on a fresh, deliberately sampled supplier panel. The shortlist included 14 expected bricks."
+  ],
+  "pipeline_evaluation": {
+    "n": 20,
+    "brick_correct": 13,
+    "eligible_bricks": 19,
+    "abstained": 0,
+    "attributes_expected": 15,
+    "attributes_emitted": 12,
+    "attributes_correct": 12,
+    "quantities_expected": 7,
+    "quantities_emitted": 7,
+    "quantities_correct": 5,
+    "correctly_abstained": 0,
+    "seconds": 10.934050681011286,
+    "dataset_sha256": "f99e6b4e987abebbb3361f4fd4aeaa8691a6b349245e30d2eea477fc0b6856b4"
+  }
+}
