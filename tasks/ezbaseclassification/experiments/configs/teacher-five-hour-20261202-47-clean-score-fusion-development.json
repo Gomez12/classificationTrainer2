@@ -1,0 +1,60 @@
+{
+  "id": "teacher-five-hour-20261202-47-clean-score-fusion-development",
+  "baseline_scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json",
+  "challenger_scores": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/46-clean-negative-development/scores.json",
+  "challenger_arm": "reference",
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "challenger": {
+    "steps": 64,
+    "examples": 256,
+    "path": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/45-clean-negative-fit/teacher-five-hour-20261202-45-clean-negative-fit-step-0064/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "b39ee5d4724c969a70b19b54f05c15863df9594e53c3e6f7b56f388ed2a24cae",
+      "optimizer.pt": "a239ed40afa76f23555cfac4909f3c59d34da62ad323f653382df0d84ad280a8"
+    }
+  },
+  "cohorts": [
+    "structured-development",
+    "fresh-development",
+    "broad-development"
+  ],
+  "weights": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "class_margins": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "review_margins": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5
+  ],
+  "hypothesis": "A fixed combination can preserve incumbent exact decisions and eliminate some wrong choices introduced by overconfidence.",
+  "output": "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/47-clean-score-fusion-development/results.json",
+  "inputs": {
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/31-distributed-checkpoint-development/scores.json": "243519ff8db4de0b1f4083fe93822730573a76294c9eff4e0391704232d85653",
+    "tasks/ezbaseclassification/assets/sessions/teacher-five-hour-20261202/46-clean-negative-development/scores.json": "494e4d4a4c62f739c3a70f462a5bf6461c1e743b594bbc03aa3ff1c4f92efd9c",
+    "tasks/ezbaseclassification/tools/teacher_five_score_fusion.py": "953bfbc4d6a08b4255addf2262e2c3a67fcb9f3ebab069c963cd020b374f27a5",
+    "tasks/ezbaseclassification/tools/teacher_five_scope.py": "e4731445ac59af391653c2260bf7d8d44dc25a1a7f13b349c9de228b6dfc504c",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814"
+  }
+}
