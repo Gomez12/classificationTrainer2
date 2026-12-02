@@ -14,7 +14,7 @@ from framework.methodology.state import ROOT, digest, read_json, write_json
 from framework.reporting.html import chart, render, table
 from hill_evaluate import verify_checkpoint
 from hill_model import assert_inputs
-from teacher import FOLDER, RELEASE, TASK, update_current
+from teacher import FOLDER, RELEASE, REPORTS, update_current
 
 
 def source_rows(descriptor):
@@ -190,7 +190,7 @@ def main():
         report["diagnostic_model_proof"] = diagnostic_proof
     write_json(result_path, report)
     overall = counts["all"]
-    page = TASK / "deliverables" / "CurrentState" / page_name
+    page = REPORTS / page_name
     bundle_path = os.path.relpath(ROOT / coverage["path"], page.parent)
     render(page, "EZ-base catalog coverage", f"Evidence for snapshot {catalog.version}. All figures count distinct level-four paths.",
            [("Coverage by evidence", table(("Evidence", "Level-four categories"), [

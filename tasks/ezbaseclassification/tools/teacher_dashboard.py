@@ -97,6 +97,11 @@ def artifact(root, descriptor):
     path = root / descriptor["path"]
     if path.is_file() and digest(path) == descriptor["sha256"]:
         return path
+    legacy = root / "tasks/ezbaseclassification/deliverables/CurrentState"
+    if path.parent == legacy and path.suffix == ".html":
+        archived = legacy.with_name("Reports") / path.name
+        if archived.is_file() and digest(archived) == descriptor["sha256"]:
+            return archived
     return None
 
 
@@ -248,6 +253,7 @@ def coverage_history(task, archives):
     """Count distinct observed exact leaves, using the final receipt for a session."""
     checkpoints = {}
     totals = {}
+    root = task.parents[1]
     for path in sorted((task / "references").glob("catalog-coverage-*.manifest.json")):
         manifest = read_json(path)
         overall = manifest["overall"]
@@ -256,8 +262,14 @@ def coverage_history(task, archives):
         exact = overall.get("distinct model exact leaves", overall.get("independent model exact leaves"))
         if exact is not None:
             session = manifest["session"]
-            checkpoints[session] = Coverage(session, catalog, exact, total, Path(manifest["page"]["path"]).name)
-    root = task.parents[1]
+            descriptor = manifest["page"]
+            page = Path(descriptor["path"])
+            if page.name == "catalog-coverage.html":
+                date = session.rsplit("-", 1)[-1]
+                archived_page = page.with_name(f"catalog-coverage-{date}.html")
+                if artifact(root, {**descriptor, "path": archived_page.as_posix()}):
+                    page = archived_page
+            checkpoints[session] = Coverage(session, catalog, exact, total, page.name)
     for session, archive in archives.items():
         descriptor = archive.get("catalog_exact_final_published") or archive.get("final_catalog_coverage_reconciliation")
         if path := artifact(root, descriptor):
@@ -506,6 +518,7 @@ def catalog_panel(checkpoints, sessions, folder):
         for version, rows in by_version.items()
     )
     return panel("Catalogusdekking per sessie", (
+        "<p><a href='catalog-coverage.html'>Actuele catalogusdekking</a></p>"
         "<p>Unieke paden waarvoor ooit een exact antwoord is vastgelegd in catalogusproeven. "
         f"Lokale metingen op {number(checkpoints[-1].total)} paden in de laatste catalogusversie. "
         "Nieuwste meting bovenaan. De toename staat naast elk percentage.</p>" + content

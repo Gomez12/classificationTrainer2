@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EZ-base · Classificatieproef</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-content">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>EZ-base</span>
+      <span class="agent"><span class="agent-dot" aria-hidden="true"></span><span id="agent-name">Lokale CLI-agent</span></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Classificatieproef</h1>
+      <p>Probeer een artikel of een klein leveranciersbestand met de bestaande EZ-base-agent.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Invoer</h2>
+        <fieldset class="modes">
+          <legend class="visually-hidden">Soort invoer</legend>
+          <label><input name="mode" type="radio" value="single" checked><span>Eén artikel</span></label>
+          <label><input name="mode" type="radio" value="batch"><span>Bestand</span></label>
+        </fieldset>
+
+        <form id="single">
+          <label class="field" for="product-id">Product-ID</label>
+          <input id="product-id" name="productId" autocomplete="off" placeholder="Bijv. ART-001" maxlength="240" required>
+          <label class="field" for="product-text">Producttekst</label>
+          <textarea id="product-text" name="text" placeholder="Plak hier de omschrijving en eventuele specificaties." required></textarea>
+          <div class="form-actions">
+            <button type="submit" class="primary">Classificeer artikel</button>
+            <button type="button" id="sample" class="link-button">Vul voorbeeld in</button>
+          </div>
+        </form>
+
+        <form id="batch" hidden>
+          <label class="field" for="file">Leveranciersbestand</label>
+          <div class="file-box">
+            <input type="file" id="file" name="file" accept=".json,.jsonl,.ndjson,.csv,.tsv,.xlsx,.xml,.txt,.zip" required>
+            <p>XML, ZIP, XLSX, CSV, TSV, TXT of JSON(L) · maximaal 10 MB</p>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary">Verwerk bestand</button>
+            <a class="link-button" href="/example.xml" download>Voorbeeldbestand</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="output-header">
+          <h2 id="output-heading">Uitkomst</h2>
+          <button type="button" id="stop" class="secondary" hidden>Stop verwerking</button>
+        </div>
+        <p id="feedback" role="status" class="feedback" hidden></p>
+        <div id="empty" class="empty">
+          <div class="empty-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p>De classificatie en JSON verschijnen hier.</p>
+        </div>
+        <div id="results" hidden>
+          <div id="batch-picker" class="batch-picker" hidden>
+            <label for="record">Artikel in bestand</label>
+            <select id="record"></select>
+          </div>
+          <div id="readable" class="readable"></div>
+          <div class="json-header">
+            <h3>JSON</h3>
+            <div class="json-actions">
+              <button type="button" class="secondary" id="copy">Kopieer</button>
+              <button type="button" class="secondary" id="download">Download JSON</button>
+            </div>
+          </div>
+          <pre id="json" tabindex="0" aria-label="JSON-uitvoer"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

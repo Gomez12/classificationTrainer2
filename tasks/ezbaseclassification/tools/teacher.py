@@ -15,9 +15,11 @@ from framework.experiments.runner import now, run
 from framework.methodology.state import ROOT, digest, git, identifier, inventory as file_inventory, prepare, read_json, write_json
 from framework.release_management.releases import verify
 from framework.reporting.html import bullets, chart, render, table
-from teacher_dashboard import TERMINAL, render_comparisons, render_dashboard
+from progress_dashboard import render_progress_dashboard
+from teacher_dashboard import TERMINAL
 
 TASK = ROOT / "tasks/ezbaseclassification"
+REPORTS = TASK / "deliverables/Reports"
 STATE = TASK / "TASK_STATE.json"
 INDEX = ROOT / "PROJECT_INDEX.json"
 SESSION = identifier(os.environ.get("EZBASE_TEACHER_SESSION", "teacher-30m-20261123"))
@@ -36,16 +38,11 @@ CATALOG_INDEX = FOLDER.parent / "lancedb-catalogs"
 def render_session(progress, *, dashboard_only=False):
     state = read_json(STATE)
     session = identifier(progress["session"])
-    report = TASK / f"deliverables/CurrentState/session-{session}.html"
+    report = REPORTS / f"session-{session}.html"
     if not dashboard_only:
         render_session_report(progress, state, report)
-    if progress["status"] in TERMINAL:
-        try:
-            render_comparisons(TASK, state, progress, report.parent / "model-comparisons.html")
-        except (KeyError, OSError, ValueError) as error:
-            print(f"Historical dashboard comparisons could not be rendered: {error}", file=sys.stderr)
     try:
-        render_dashboard(TASK, state, progress, report.parent / "index.html")
+        render_progress_dashboard(TASK, state, progress, TASK / "deliverables/CurrentState/index.html")
     except (KeyError, OSError, ValueError) as error:
         if dashboard_only:
             raise
@@ -334,7 +331,7 @@ def start(budget=1800, refresh=None, *, authorized_budget_seconds=None, retain_p
     write_json(TASK / f"experiments/sessions/{SESSION}-start.json", progress)
     state["active_session"] = {"id": SESSION, "deadline": progress["deadline"],
                                "evaluation": ARCHIVE.relative_to(TASK).as_posix(),
-                               "report": f"deliverables/CurrentState/session-{SESSION}.html"}
+                               "report": (REPORTS / f"session-{SESSION}.html").relative_to(TASK).as_posix()}
     write_json(STATE, state)
     save(progress, archive=True)
     print("Deadline (UTC)", progress["deadline"], "articles", total, "target", progress["synthetic_target"])
@@ -410,7 +407,7 @@ def finish(path):
     state["sessions"].append({
         "id": SESSION, "started_at": progress["started_at"], "finished_at": progress["finished_at"],
         "evaluation": ARCHIVE.relative_to(TASK).as_posix(),
-        "report": f"deliverables/CurrentState/session-{SESSION}.html",
+        "report": (REPORTS / f"session-{SESSION}.html").relative_to(TASK).as_posix(),
         "experimental_seconds": sum(item["elapsed_seconds"] for item in progress["runs"]), "status": "completed"
     })
     write_json(STATE, state)

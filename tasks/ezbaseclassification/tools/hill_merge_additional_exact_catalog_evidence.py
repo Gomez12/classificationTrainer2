@@ -13,7 +13,7 @@ from framework.methodology.state import ROOT, digest, read_json, write_json
 from framework.reporting.html import render, table
 from hill_catalog_coverage_inventory import source_rows
 from hill_model import assert_inputs
-from teacher import FOLDER, TASK, update_current
+from teacher import FOLDER, REPORTS, update_current
 
 
 def outcomes(traces, official):
@@ -87,7 +87,7 @@ def main():
     name = config["page_name"]
     if Path(name).name != name or Path(name).suffix != ".html":
         raise ValueError("The current coverage artifact requires an HTML filename")
-    page = TASK / "deliverables/CurrentState" / name
+    page = REPORTS / name
     def relative(target):
         return escape(os.path.relpath(ROOT / target, page.parent), quote=True)
 

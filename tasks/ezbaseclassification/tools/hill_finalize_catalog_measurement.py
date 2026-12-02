@@ -13,7 +13,7 @@ from framework.methodology.state import ROOT, digest, read_json, write_json
 from framework.reporting.html import render, table
 from hill_catalog_coverage_inventory import source_rows
 from hill_model import assert_inputs
-from teacher import FOLDER, TASK, update_current
+from teacher import FOLDER, REPORTS, update_current
 
 
 def verified_supplement(manifest, leaves):
@@ -94,7 +94,7 @@ def main():
     rows, counts, departments = reconcile(original, supplement)
     result = FOLDER / f"{config['id']}.json"
     evidence = persist(result.with_suffix(".jsonl.gz"), rows)
-    page = TASK / "deliverables/CurrentState/catalog-coverage-verified-all-20261128.html"
+    page = REPORTS / "catalog-coverage-verified-all-20261128.html"
     original_link = escape(os.path.relpath(ROOT / original["page"]["path"], page.parent), quote=True)
     full_link = escape(os.path.relpath(ROOT / evidence["path"], page.parent), quote=True)
     render(page, "EZ-base catalog test coverage", f"Direct and supplemental model evidence for {original['catalog']}.", [

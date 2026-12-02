@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+$refresh
+<title>EZ-base · Voortgang</title>
+<style>
+:root {
+    color-scheme: light;
+    --ink: #1b2c29;
+    --muted: #50635c;
+    --accent: #136852;
+    --accent-strong: #0c5844;
+    --bar: #91a99f;
+    --paper: #f3f5ef;
+    --line: #d6e0d7;
+    --night: #172e28;
+    --max-width: 76rem;
+    font: 16px/1.53 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink) }
+a { color: var(--accent-strong); text-underline-offset: .22em }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #176a59; outline-offset: 4px }
+h1, h2, h3, p { margin: 0 }
+h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.01; letter-spacing: -.067em; font-weight: 720 }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height: 1.15; letter-spacing: -.038em }
+h3 { font-size: .99rem; font-weight: 680; line-height: 1.35 }
+.wrap { width: min(calc(100% - 3.5rem), var(--max-width)); margin-inline: auto }
+.masthead { color: #f5fbf4; background: var(--night) }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem;
+    padding-block: 1.1rem; border-bottom: 1px solid #4c6158 }
+.brand { font-weight: 730; letter-spacing: .035em }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; font-size: .88rem }
+nav a { color: #dbeae0; text-decoration: none }
+nav a:hover { text-decoration: underline }
+.masthead a:focus-visible { outline-color: #b7ddd0 }
+.hero { padding-block: clamp(2.1rem, 5vw, 4.4rem) clamp(2.6rem, 6vw, 5rem) }
+.hero p { color: #d2e3d8; margin-top: .9rem; font-size: 1rem }
+.hero .state { display: inline-block; color: #e7f4eb; margin-bottom: 1rem; font-size: .83rem }
+.state::before { content: ""; display: inline-block; background: #94c8ab; width: .48rem; height: .48rem;
+    border-radius: 50%; margin-right: .55rem; vertical-align: .12em }
+main { display: grid; gap: 1.25rem; padding-bottom: 2.5rem }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .88rem; margin-top: -1.4rem }
+.metric { background: white; border: 1px solid var(--line); border-radius: .82rem; padding: 1.05rem 1.25rem;
+    display: flex; align-items: flex-start; flex-direction: column; min-width: 0 }
+.metric span { font-size: .84rem; font-weight: 660; color: var(--muted) }
+.metric strong { font-size: clamp(1.42rem, 2.9vw, 2.3rem); color: var(--accent-strong); line-height: 1.13;
+    letter-spacing: -.05em; margin: .25rem 0 .4rem; overflow-wrap: anywhere }
+.metric small { font-size: .83rem; color: var(--muted) }
+.panel { background: white; border: 1px solid var(--line); padding: clamp(1.15rem, 3vw, 2rem); border-radius: .82rem;
+    min-width: 0; scroll-margin-top: 1rem }
+.two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem 1rem; flex-wrap: wrap; margin-bottom: 1rem }
+.section-head p, .note { font-size: .89rem; color: var(--muted); margin-top: .35rem }
+.section-head > a, footer a { font-size: .84rem }
+.bars { display: grid; gap: .67rem; margin-block: 1rem }
+.bar-row { display: grid; grid-template-columns: minmax(7.7rem, 1fr) minmax(2rem, 1.35fr) auto; gap: .58rem;
+    align-items: center; font-size: .84rem }
+.bar-row strong { text-align: right; white-space: nowrap; font-size: .82rem; font-variant-numeric: tabular-nums }
+.bar-track { background: #edf2eb; height: .57rem; border-radius: 999px }
+.bar-track i { display: block; min-width: 0; height: 100%; background: var(--bar); border-radius: 999px }
+.bar-row.accent .bar-track i { background: var(--accent) }
+.bar-row.accent strong { color: var(--accent-strong) }
+.caption { color: var(--muted); font-size: .87rem; margin-top: .9rem }
+.caption strong { color: var(--ink) }
+.lesson { padding: .8rem 0; border-top: 1px solid var(--line) }
+.lesson:last-child { padding-bottom: 0 }
+.lesson p { font-size: .88rem; color: var(--muted); margin-top: .24rem }
+.training { background: #e7f0e7; border-color: #cbd9cc }
+.training p { margin-top: .8rem; max-width: 74ch; font-size: .93rem }
+.training strong { color: var(--accent-strong) }
+.numeric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .82rem }
+.numeric-chart { padding: .95rem .95rem .8rem; border: 1px solid var(--line); border-radius: .58rem; min-width: 0 }
+.numeric-chart .bar-row { grid-template-columns: minmax(6.6rem, 1.1fr) minmax(1.5rem, 1fr) auto; margin-top: .58rem }
+.numeric-chart h3 { margin-bottom: .79rem }
+.timeline { margin-top: 1rem }
+.timeline canvas { display: block; width: 100%; height: 10.4rem; touch-action: pan-y }
+.timeline output { color: var(--accent-strong); display: block; font-size: .87rem; font-variant-numeric: tabular-nums;
+    min-height: 1.36rem; font-weight: 650; margin: .1rem 0 .15rem }
+.timeline input { display: block; width: 100%; margin: 0 0 .35rem; accent-color: var(--accent) }
+.chart-details { border-top: 1px solid var(--line); margin-top: .85rem; padding-top: .65rem; font-size: .83rem }
+.chart-details summary { color: var(--accent-strong); cursor: pointer }
+.chart-details table { width: 100%; border-collapse: collapse; margin-top: .55rem }
+.chart-details td, .chart-details th { text-align: left; padding: .25rem .25rem; border-bottom: 1px solid var(--line) }
+.chart-details td:nth-child(2) { font-variant-numeric: tabular-nums }
+.live { align-items: center; display: flex; flex-wrap: wrap; gap: .3rem .85rem; font-size: .88rem;
+    background: #e7f0e7; padding: .8rem 1rem; border-radius: .55rem }
+footer { color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-bottom: 2.2rem;
+    font-size: .81rem; overflow-wrap: anywhere }
+@media (max-width: 69rem) {
+    .numeric-grid { grid-template-columns: 1fr }
+    .numeric-chart .bar-row { grid-template-columns: minmax(7.8rem, 1fr) minmax(2rem, 2.35fr) auto }
+}
+@media (max-width: 49rem) {
+    .two-column { grid-template-columns: 1fr }
+    .wrap { width: calc(100% - 1.8rem) }
+}
+@media (max-width: 36rem) {
+    .topbar { gap: .35rem }
+    nav { gap: .3rem .9rem }
+    .metrics { grid-template-columns: 1fr 1fr; gap: .58rem }
+    .metric { padding: .78rem .75rem }
+    .metric:first-child { grid-column: 1 / -1 }
+    .metric span, .metric small { font-size: .79rem }
+    .bar-row { grid-template-columns: minmax(6.8rem, 1fr) minmax(1.1rem, 1fr) auto }
+    .numeric-chart .bar-row { grid-template-columns: minmax(6.6rem, 1fr) minmax(1.1rem, 1fr) auto }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+    <div class="wrap topbar">
+        <span class="brand">EZ-base classificatie</span>
+        <nav aria-label="Onderdelen">
+            <a href="#modelkwaliteit">Modelkwaliteit</a>
+            <a href="#training">Training</a>
+            <a href="#dekking">Dekking</a>
+        </nav>
+    </div>
+    <div class="wrap hero">
+        <span class="state">$status · $updated</span>
+        <h1>Voortgang van EZ‑base</h1>
+        <p>Modelkwaliteit, trainingsresultaten en catalogusdekking sinds de projectstart.</p>
+    </div>
+</header>
+<main class="wrap">
+    <section class="metrics" aria-label="Stand van zaken">$cards</section>
+$live
+    <div class="two-column">
+        <section class="panel" id="modelkwaliteit">
+            <div class="section-head"><div><h2>Modelkwaliteit per versie</h2><p>Onafhankelijke Golden Synthetic-bevestiging</p></div></div>
+$quality
+        </section>
+        <section class="panel">
+            <div class="section-head"><h2>Wat heeft gewerkt</h2></div>
+$lessons
+        </section>
+    </div>
+$numeric
+    <section class="panel training" id="training">
+        <h2>Waar verder trainen</h2>
+$next_steps
+    </section>
+    <div class="two-column" id="dekking">
+        <section class="panel">
+            <div class="section-head"><div><h2>Catalogusdekking over tijd</h2>
+            <p>Aantal niveau-4-paden dat minstens eenmaal exact is gekozen. Het startpunt telt nul gedocumenteerde paden.</p></div></div>
+$coverage
+        </section>
+        <section class="panel">
+            <div class="section-head"><div><h2>Breedte van de Teacher-meting</h2>
+            <p>Cumulatief opnieuw beoordeelde artikelen uit het Teacher-archief.</p></div></div>
+$replays
+$archive_summary
+        </section>
+    </div>
+</main>
+<footer class="wrap">
+    <span>$model_id · Taak $task_version · Framework $framework_version</span>
+$archive_link
+</footer>
+<script>
+for (const chart of document.querySelectorAll("[data-history]")) {
+    const { points, max } = JSON.parse(chart.dataset.history);
+    const canvas = chart.querySelector("canvas");
+    const slider = chart.querySelector("input");
+    const output = chart.querySelector("output");
+    const format = new Intl.NumberFormat("nl-NL");
+    const short = new Intl.NumberFormat("nl-NL", { notation: "compact", maximumFractionDigits: 1 });
+    const dates = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", timeZone: "Europe/Amsterdam" });
+    const start = points[0].time;
+    const span = points.at(-1).time - start;
+    const context = canvas.getContext("2d");
+    let positions = [];
+
+    function draw() {
+        const { width, height } = canvas.getBoundingClientRect();
+        const scale = window.devicePixelRatio || 1;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        context.scale(scale, scale);
+        const left = 40, right = width - 18, top = 14, bottom = height - 31;
+        const x = time => left + (time - start) / (span || 1) * (right - left);
+        const y = value => bottom - value / (max || 1) * (bottom - top);
+        const index = Number(slider.value);
+        const active = points[index];
+        positions = points.map(point => x(point.time));
+
+        context.font = "11px system-ui";
+        context.fillStyle = "#50635c";
+        context.strokeStyle = "#dce5d9";
+        context.textAlign = "right";
+        for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
+            const value = max * fraction;
+            context.fillText(short.format(Math.round(value)), left - 7, y(value) + 4);
+            context.beginPath();
+            context.moveTo(left, y(value));
+            context.lineTo(right, y(value));
+            context.stroke();
+        }
+        const ticks = width > 440 ? 4 : 2;
+        for (let tick = 0; tick <= ticks; tick++) {
+            const time = start + span * tick / ticks;
+            context.textAlign = tick === 0 ? "left" : tick === ticks ? "right" : "center";
+            context.fillText(dates.format(time * 1000), x(time), height - 8);
+        }
+
+        function line() {
+            context.moveTo(positions[0], y(points[0].value));
+            points.slice(1).forEach((point, i) => {
+                context.lineTo(positions[i + 1], y(points[i].value));
+                context.lineTo(positions[i + 1], y(point.value));
+            });
+        }
+        context.beginPath();
+        line();
+        context.lineTo(positions.at(-1), bottom);
+        context.lineTo(left, bottom);
+        context.closePath();
+        context.fillStyle = "#e3f0e6";
+        context.fill();
+        context.beginPath();
+        line();
+        context.strokeStyle = "#176a54";
+        context.lineWidth = 2;
+        context.stroke();
+        for (const [i, point] of points.entries()) {
+            context.beginPath();
+            context.arc(positions[i], y(point.value), i === index ? 4.8 : 2.6, 0, 2 * Math.PI);
+            context.fillStyle = i === index ? "#124539" : "#26846c";
+            context.fill();
+        }
+        const label = active.label + " · " + format.format(active.value);
+        output.textContent = label;
+        slider.setAttribute("aria-valuetext", label);
+    }
+
+    canvas.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const x = event.clientX - canvas.getBoundingClientRect().left;
+        const nearest = positions.reduce((best, value, index) =>
+            Math.abs(value - x) < Math.abs(positions[best] - x) ? index : best, 0);
+        if (Number(slider.value) !== nearest) {
+            slider.value = nearest;
+            draw();
+        }
+    });
+    slider.addEventListener("input", draw);
+    new ResizeObserver(draw).observe(canvas);
+    draw();
+}
+</script>
+</body>
+</html>
