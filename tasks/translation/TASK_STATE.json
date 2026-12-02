@@ -1,0 +1,166 @@
+{
+  "task_id": "translation",
+  "title": "Context-aware Translation",
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1",
+  "spec_sha256": "62e0a0804ee18cafb1e5764b8d89cc254010b2a087ef45b2864ecdfb3a81b536",
+  "stable_release": null,
+  "candidate": null,
+  "experiments": [
+    {
+      "stage": "baseline",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "adaptation",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "expanded",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "catalog",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "contrast",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "confirmation",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "context",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "context-transfer",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    },
+    {
+      "stage": "translation-transfer",
+      "receipt": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    }
+  ],
+  "datasets": {
+    "synthetic": "technical-20261202-v1",
+    "golden_synthetic": "technical-20261202-v1"
+  },
+  "checkpoints": [
+    {
+      "updates": 42,
+      "exposures": 168,
+      "seed": 31,
+      "learning_rate": 6e-05,
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 1.3192253112792969,
+      "last_loss": 2.5558359622955322,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "4fdd639f2d510cc77696e1e1bd2a655f847d130907bb57cdaab939c632a693f1",
+        "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+      }
+    },
+    {
+      "updates": 288,
+      "exposures": 1152,
+      "epochs_requested": 2,
+      "groups": 48,
+      "seed": 31,
+      "learning_rate": 6e-05,
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 3.2274858951568604,
+      "last_loss": 1.1808052062988281,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-expanded",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "7ae785d4bb51e01035f75d9903ec0ffbfeae6df0a2770a7db3cf9810afa8cf74",
+        "adapter_config.json": "61d90153f6cbc8cb2e70c7cc8a0baba8913e668a765a348c6c0b141991211042"
+      }
+    },
+    {
+      "updates": 438,
+      "exposures": 1752,
+      "epochs_requested": 2,
+      "groups": 73,
+      "seed": 31,
+      "learning_rate": 6e-05,
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 2.7203381061553955,
+      "last_loss": 1.047487735748291,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-catalog",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "ffe3387df675e8c6d7696e87283f120d11a671ed1342e552bfe3a4af5acfb1da",
+        "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+      }
+    },
+    {
+      "updates": 192,
+      "exposures": 768,
+      "epochs_requested": 1,
+      "groups": 64,
+      "seed": 31,
+      "learning_rate": 3e-05,
+      "initial_adapter": "expanded",
+      "rank": 8,
+      "batch_size": 4,
+      "first_loss": 0.9087154865264893,
+      "last_loss": 0.9085519313812256,
+      "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-contrast",
+      "files": {
+        "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+        "adapter_model.safetensors": "d4b22d5f66a0de8a4526f475f7f3678778d73621ebaa147f339f6e51f1b07e5d",
+        "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+      }
+    }
+  ],
+  "evaluations": [
+    "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+  ],
+  "known_problems": [
+    "Current model makes terminology errors in held-out translation.",
+    "Synthetic evaluation cannot measure performance on real supplier passages."
+  ],
+  "unfinished_work": [
+    "Evaluate longer real passages with independently reviewed references.",
+    "Build the production inference interface after model validation."
+  ],
+  "next_steps": [
+    "Expand aligned training texts and German source coverage.",
+    "Evaluate explicit placeholder preservation on fresh passages.",
+    "Improve contextual terminology and validate on fresh groups."
+  ],
+  "sessions": [
+    {
+      "id": "teacher-translation-30m-20261202",
+      "status": "completed",
+      "record": "tasks/translation/experiments/evaluations/teacher-translation-30m-20261202.json"
+    }
+  ],
+  "input_fingerprints": {
+    "DirtyInputData/247jeans.xlsx": "09ead56cd9fe085120b3aa929a442d9d00a9358019ea04857b30a3e06d636ba9",
+    "DirtyInputData/B\udce4r.txt": "8703cdad58b5f7ff36aae63d3ccc57153324d46ad9a4c0c8c6dacc62e1e33715",
+    "DirtyInputData/Dump-English-webshopxml3.1.xml.zip": "0fb56fd6dfcf46be9494580312333e3295469abbdb148a87d1a20e988c52a815",
+    "DirtyInputData/Dump-dutch-webshop.txt.zip": "a69c848da776d77212c4748871d86332b4d68fdaf21d0782764a9ef1a3055f2e",
+    "DirtyInputData/Festo Product Catalog.pdf": "c3c8a94aac8267d9bf938184eb072011c35e518a27eae1c6f141de224a978278",
+    "DirtyInputData/Makita.xml": "93057aa0d671ab0d3eece7ab90d737241bf9824f5d8032e722d6a4963a33578d",
+    "DirtyInputData/asf-fischer.xml": "3f1a8e7caa9cee7c1a548d4f0952a5c832018760cfa2b7e556f04a23a8013282",
+    "DirtyInputData/dump-french-webshopxml.xml.zip": "8c79deca72de9b0663928f7df77a1d39ce24947f468f80a314a8749b3d3c5c66",
+    "DirtyInputData/mascot.xml": "bbb9c2328efa4bee0ce40c5f833351fc323ec719fb986444a99d0055f2889ad6",
+    "DirtyInputData/wd40.xml": "4f06ebfb8e8585fa0bcd3c20313cb670e3ed673d03bbbf176345ad642e513cbe"
+  },
+  "reference_fingerprints": {},
+  "dataset_manifest_fingerprints": {
+    "checkdata/goldensynthetic/teacher-translation-30m.manifest.json": "0f9484553b79290d2724887c93a43863bf04e25c72bbaa25c01a85ce5f307d36",
+    "syntheticdata/teacher-translation-30m.manifest.json": "161ed60ea4f38b3f1929c39dc869f0c0d550a9bddbc2f410149a4b2538332bcf"
+  },
+  "task_history": [],
+  "best_experimental_checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-expanded"
+}

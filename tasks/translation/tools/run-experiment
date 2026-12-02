@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+task=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+repo=$(CDPATH='' cd -- "$task/../.." && pwd -P)
+packages="$task/assets/python"
+export PYTHONPATH="$repo:$packages/teacher-transformers:$packages/teacher-accelerate:$packages/teacher-peft"
+export HF_HOME="$task/assets/cache/huggingface"
+export HF_MODULES_CACHE="$task/assets/cache/transformers-modules"
+export HF_HUB_OFFLINE=1
+if [ "${1:-}" = context ]; then
+    shift
+    exec python3 "$task/tools/context_check.py" "$@"
+fi
+exec python3 "$task/tools/experiment.py" "$@"

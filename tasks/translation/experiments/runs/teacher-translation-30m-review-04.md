@@ -1,0 +1,5 @@
+# Source-derived catalog curriculum review
+
+The third adapter trained on 73 groups, including 25 reviewed source-derived catalog terms. It completed 438 updates over 1,752 exposures. On 48 development requests it tied the expanded synthetic adapter in exact matches (2) and critical-token failures (0); mean character similarity was 0.7231 versus 0.7234. This difference is negligible. Errors differ across arms. For example, both mistranslate the cable gland, with the catalog adapter changing “tighten” to “turn off” in Dutch to English. The catalog adapter also changes an instruction about lowering a saw guard into one about cleaning it.
+
+Decision: select the smaller expanded curriculum for frozen evaluation. The source-derived labels demonstrated a usable curriculum extraction path and showed no measurable gain on the matched development set. Compare the selected model and unchanged base on six previously unseen technical instructions and four previously unseen two-sentence passages. Separately test contextual disambiguation using previously frozen contrastive terms.

@@ -1,0 +1,1336 @@
+{
+  "id": "teacher-translation-30m-20261202",
+  "started_at": "2026-12-02T15:38:32+00:00",
+  "finished_at": "2026-12-02T16:01:57.925090+00:00",
+  "wall_seconds": 1406,
+  "authorized_experiment_seconds": 1800,
+  "source_profile": {
+    "files": 10,
+    "sampled": 10,
+    "bytes": 1935185695,
+    "formats": {
+      ".xlsx": 1,
+      ".txt": 1,
+      ".zip": 3,
+      ".pdf": 1,
+      ".xml": 4
+    },
+    "verified_catalog_languages": [
+      "nl",
+      "fr",
+      "en"
+    ],
+    "reviewed_catalog_groups": 25,
+    "aligned_catalog_candidates": 1826,
+    "aligned_parent_groups": 617
+  },
+  "selection": "expanded",
+  "stable_release": null,
+  "stages": {
+    "baseline": {
+      "stage": "baseline",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": null,
+      "results": {
+        "baseline": {
+          "count": 48,
+          "exact": 0,
+          "mean_character_similarity": 0.39049981270514283,
+          "critical_failures": 23,
+          "directions": {
+            "nl-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.42883680395235013,
+              "critical_failures": 1
+            },
+            "nl-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7486862244897959,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.27235362856676854,
+              "critical_failures": 3
+            },
+            "fr-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.33394601239995975,
+              "critical_failures": 3
+            },
+            "fr-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.3981740173561453,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.18538875839656238,
+              "critical_failures": 3
+            },
+            "en-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.24816920556086355,
+              "critical_failures": 3
+            },
+            "en-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.42739042997431015,
+              "critical_failures": 3
+            },
+            "en-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.17172714259881733,
+              "critical_failures": 3
+            },
+            "de-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.3320363317896525,
+              "critical_failures": 2
+            },
+            "de-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.32740424996522555,
+              "critical_failures": 2
+            },
+            "de-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8118849474112633,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/tools/experiment.py": "2555a823356124b14721603c18dcbc8def520fbd46b55e64d6ab9f952aca4c4d"
+      },
+      "seconds": 83.69216933299322,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3476032512
+    },
+    "adaptation": {
+      "stage": "adaptation",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": {
+        "updates": 42,
+        "exposures": 168,
+        "seed": 31,
+        "learning_rate": 6e-05,
+        "rank": 8,
+        "batch_size": 4,
+        "first_loss": 1.3192253112792969,
+        "last_loss": 2.5558359622955322,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora",
+        "files": {
+          "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+          "adapter_model.safetensors": "4fdd639f2d510cc77696e1e1bd2a655f847d130907bb57cdaab939c632a693f1",
+          "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+        }
+      },
+      "results": {
+        "adaptation": {
+          "count": 48,
+          "exact": 2,
+          "mean_character_similarity": 0.6903397687557619,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7047098131282017,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7875670702781975,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6973139293861277,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.46806452988719,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.8297093296286151,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6210373613094271,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.5794025157232704,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7216435823473323,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6933212614365691,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.5718089319170718,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7469089079594101,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.8625899920677289,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/tools/experiment.py": "2555a823356124b14721603c18dcbc8def520fbd46b55e64d6ab9f952aca4c4d"
+      },
+      "seconds": 71.48936510703061,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 4440875008
+    },
+    "expanded": {
+      "stage": "expanded",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": {
+        "updates": 288,
+        "exposures": 1152,
+        "epochs_requested": 2,
+        "groups": 48,
+        "seed": 31,
+        "learning_rate": 6e-05,
+        "rank": 8,
+        "batch_size": 4,
+        "first_loss": 3.2274858951568604,
+        "last_loss": 1.1808052062988281,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-expanded",
+        "files": {
+          "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+          "adapter_model.safetensors": "7ae785d4bb51e01035f75d9903ec0ffbfeae6df0a2770a7db3cf9810afa8cf74",
+          "adapter_config.json": "61d90153f6cbc8cb2e70c7cc8a0baba8913e668a765a348c6c0b141991211042"
+        }
+      },
+      "results": {
+        "expanded": {
+          "count": 48,
+          "exact": 2,
+          "mean_character_similarity": 0.7234321504731458,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6839076780824354,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8563113236836237,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6510080919352645,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.5997632776710317,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.8792674863631162,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.5299131159352206,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7534298658594342,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7441527298329682,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6379621504621504,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6599905436795681,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7875186142120083,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.897960927960928,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/syntheticdata/technical-expansion-v1.tsv": "664626a899f01fd49bfd4e6c56103dba0c7d9ba8ef2565a9499109f1ee2751f3",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/tools/experiment.py": "87351408b7636eb9cfe7cfa648d04a5431e3194d9ebeb6cf401e9d99433af851"
+      },
+      "seconds": 90.29896241502138,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 4519518720
+    },
+    "catalog": {
+      "stage": "catalog",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": {
+        "updates": 438,
+        "exposures": 1752,
+        "epochs_requested": 2,
+        "groups": 73,
+        "seed": 31,
+        "learning_rate": 6e-05,
+        "rank": 8,
+        "batch_size": 4,
+        "first_loss": 2.7203381061553955,
+        "last_loss": 1.047487735748291,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-catalog",
+        "files": {
+          "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+          "adapter_model.safetensors": "ffe3387df675e8c6d7696e87283f120d11a671ed1342e552bfe3a4af5acfb1da",
+          "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+        }
+      },
+      "results": {
+        "catalog": {
+          "count": 48,
+          "exact": 2,
+          "mean_character_similarity": 0.7231455607476611,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6714405190089406,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8246198589988872,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.6806385488125821,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6023100083881053,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 4,
+              "exact": 1,
+              "mean_character_similarity": 0.882768361581921,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.577811641264496,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7654745977919202,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7080694262855498,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.640948199500831,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6652738095238095,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8067141800734827,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8516775777414075,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/syntheticdata/technical-expansion-v1.tsv": "664626a899f01fd49bfd4e6c56103dba0c7d9ba8ef2565a9499109f1ee2751f3",
+        "tasks/translation/assets/sessions/teacher-translation-30m-20261202/catalog-reviewed.tsv": "3be0db5740915b19fced8eb41fdf45509892e4858b2800bbd4b3ad1441bc0613",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/tools/experiment.py": "0f4644399172acfc69cb3f8650907f0d5348b086acea983bb2e7a2871eed24f5"
+      },
+      "seconds": 125.1932594460086,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 4518240768
+    },
+    "contrast": {
+      "stage": "contrast",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": {
+        "updates": 192,
+        "exposures": 768,
+        "epochs_requested": 1,
+        "groups": 64,
+        "seed": 31,
+        "learning_rate": 3e-05,
+        "initial_adapter": "expanded",
+        "rank": 8,
+        "batch_size": 4,
+        "first_loss": 0.9087154865264893,
+        "last_loss": 0.9085519313812256,
+        "checkpoint": "tasks/translation/assets/sessions/teacher-translation-30m-20261202/lora-contrast",
+        "files": {
+          "README.md": "2f46be30cb85f3413f5b15793ba26e530ef1ffd2fad337ca764b5f62264dfd7c",
+          "adapter_model.safetensors": "d4b22d5f66a0de8a4526f475f7f3678778d73621ebaa147f339f6e51f1b07e5d",
+          "adapter_config.json": "b737adaedeedb91cd0dc31f7c8e973428fb13ef63c248815f67528900f1e7fe1"
+        }
+      },
+      "results": {
+        "contrast": {
+          "count": 48,
+          "exact": 0,
+          "mean_character_similarity": 0.7332279265382822,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.661569365770861,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8406650651802223,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7104144876627263,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6408503655467214,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.8232927489501892,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.5893591527329158,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7296760480123021,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7635426553419663,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.6391278981918305,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7174120295633201,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.7801804137639996,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 4,
+              "exact": 0,
+              "mean_character_similarity": 0.902644887742331,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/syntheticdata/technical-expansion-v1.tsv": "664626a899f01fd49bfd4e6c56103dba0c7d9ba8ef2565a9499109f1ee2751f3",
+        "tasks/translation/datasets/syntheticdata/contrast-v1.tsv": "b57a4fec1ce632e94231ea75c87e6f3d8c3e96b979f8cc1f3fd44a1a5248a51c",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/tools/experiment.py": "6a8d77553817db8a3ec284b68c7c1f219722a45c8ea5f29bf7c782001d804e4a"
+      },
+      "seconds": 72.67682217201218,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 4519551488
+    },
+    "confirmation": {
+      "stage": "confirmation",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": null,
+      "results": {
+        "baseline": {
+          "count": 120,
+          "exact": 0,
+          "mean_character_similarity": 0.3636916197187419,
+          "critical_failures": 75,
+          "directions": {
+            "nl-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.4399405191505239,
+              "critical_failures": 5
+            },
+            "nl-en": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.6260482953794249,
+              "critical_failures": 1
+            },
+            "nl-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.3431087565813307,
+              "critical_failures": 7
+            },
+            "fr-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.29657098771149104,
+              "critical_failures": 8
+            },
+            "fr-en": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.4947940995834986,
+              "critical_failures": 1
+            },
+            "fr-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.2410786563825449,
+              "critical_failures": 9
+            },
+            "en-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.20100629823336846,
+              "critical_failures": 10
+            },
+            "en-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.261349977847057,
+              "critical_failures": 10
+            },
+            "en-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.2431494324944096,
+              "critical_failures": 10
+            },
+            "de-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.27160561083785223,
+              "critical_failures": 7
+            },
+            "de-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.33010922654916336,
+              "critical_failures": 6
+            },
+            "de-en": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.6155375758742385,
+              "critical_failures": 1
+            }
+          }
+        },
+        "expanded": {
+          "count": 120,
+          "exact": 2,
+          "mean_character_similarity": 0.7137405783742031,
+          "critical_failures": 5,
+          "directions": {
+            "nl-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.7021246455772964,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 10,
+              "exact": 1,
+              "mean_character_similarity": 0.7867371369813249,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.6949553105893813,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.5787289744391774,
+              "critical_failures": 1
+            },
+            "fr-en": {
+              "count": 10,
+              "exact": 1,
+              "mean_character_similarity": 0.8269923406979819,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.7154825005817795,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.6533207832477257,
+              "critical_failures": 1
+            },
+            "en-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.761745113624148,
+              "critical_failures": 1
+            },
+            "en-de": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.7394067551849082,
+              "critical_failures": 1
+            },
+            "de-nl": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.62156878377098,
+              "critical_failures": 1
+            },
+            "de-fr": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.686784656666328,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 10,
+              "exact": 0,
+              "mean_character_similarity": 0.797039939129407,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/syntheticdata/technical-expansion-v1.tsv": "664626a899f01fd49bfd4e6c56103dba0c7d9ba8ef2565a9499109f1ee2751f3",
+        "tasks/translation/datasets/checkdata/goldensynthetic/technical-v1.tsv": "627e151cf4cecab735c4b8e84a5d7ec85051739541a572bbf605b154497195bc",
+        "tasks/translation/datasets/checkdata/goldensynthetic/prose-v1.tsv": "02e531eb5cda427ef4305d2251a85ebc64bf0bfda8a734eee06fcfdad5774935",
+        "tasks/translation/tools/experiment.py": "4d076315a8f018c5afa987924feb9a9d3ec25e2ac1a16791ece2f42a6e701c87"
+      },
+      "seconds": 303.70468783099204,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3480143360,
+      "panels": {
+        "Technical sentences": {
+          "baseline": {
+            "count": 72,
+            "exact": 0,
+            "mean_character_similarity": 0.3159995582329206,
+            "critical_failures": 47,
+            "directions": {
+              "nl-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.401565588229981,
+                "critical_failures": 3
+              },
+              "nl-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.5459122384717702,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.2524477389703257,
+                "critical_failures": 5
+              },
+              "fr-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.23601442325699415,
+                "critical_failures": 5
+              },
+              "fr-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.349425691061319,
+                "critical_failures": 1
+              },
+              "fr-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.22980225104296065,
+                "critical_failures": 6
+              },
+              "en-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.20298846680701388,
+                "critical_failures": 6
+              },
+              "en-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.29413027948485343,
+                "critical_failures": 6
+              },
+              "en-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.24879358085839956,
+                "critical_failures": 6
+              },
+              "de-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.2715989021389713,
+                "critical_failures": 4
+              },
+              "de-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.28003348872181993,
+                "critical_failures": 4
+              },
+              "de-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.4792820497506382,
+                "critical_failures": 1
+              }
+            }
+          },
+          "expanded": {
+            "count": 72,
+            "exact": 2,
+            "mean_character_similarity": 0.6809301153613597,
+            "critical_failures": 5,
+            "directions": {
+              "nl-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6453309772560277,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 6,
+                "exact": 1,
+                "mean_character_similarity": 0.8069882418905325,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6862534244576498,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.538759684328949,
+                "critical_failures": 1
+              },
+              "fr-en": {
+                "count": 6,
+                "exact": 1,
+                "mean_character_similarity": 0.8110950941641479,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6791691541356246,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6231615057790205,
+                "critical_failures": 1
+              },
+              "en-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6776306050783776,
+                "critical_failures": 1
+              },
+              "en-de": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.6906842426579268,
+                "critical_failures": 1
+              },
+              "de-nl": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.5743922852674356,
+                "critical_failures": 1
+              },
+              "de-fr": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.5997498784094918,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 6,
+                "exact": 0,
+                "mean_character_similarity": 0.8379462909111333,
+                "critical_failures": 0
+              }
+            }
+          }
+        },
+        "Two-sentence passages": {
+          "baseline": {
+            "count": 48,
+            "exact": 0,
+            "mean_character_similarity": 0.43522971194747395,
+            "critical_failures": 28,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.4975029155313382,
+                "critical_failures": 2
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7462523807409069,
+                "critical_failures": 1
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.47910028299783836,
+                "critical_failures": 2
+              },
+              "fr-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.38740583439323634,
+                "critical_failures": 3
+              },
+              "fr-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7128467123667681,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.2579932643919212,
+                "critical_failures": 3
+              },
+              "en-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.19803304537290034,
+                "critical_failures": 4
+              },
+              "en-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.21217952539036233,
+                "critical_failures": 4
+              },
+              "en-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.23468320994842468,
+                "critical_failures": 4
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.2716156738861736,
+                "critical_failures": 3
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.40522283329017855,
+                "critical_failures": 2
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8199208650596389,
+                "critical_failures": 0
+              }
+            }
+          },
+          "expanded": {
+            "count": 48,
+            "exact": 0,
+            "mean_character_similarity": 0.7629562728934683,
+            "critical_failures": 0,
+            "directions": {
+              "nl-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7873151480591994,
+                "critical_failures": 0
+              },
+              "nl-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7563604796175133,
+                "critical_failures": 0
+              },
+              "nl-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7080081397869787,
+                "critical_failures": 0
+              },
+              "fr-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6386829096045198,
+                "critical_failures": 0
+              },
+              "fr-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8508382104987329,
+                "critical_failures": 0
+              },
+              "fr-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7699525202510118,
+                "critical_failures": 0
+              },
+              "en-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6985596994507833,
+                "critical_failures": 0
+              },
+              "en-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8879168764428037,
+                "critical_failures": 0
+              },
+              "en-de": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8124905239753801,
+                "critical_failures": 0
+              },
+              "de-nl": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.6923335315262966,
+                "critical_failures": 0
+              },
+              "de-fr": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.8173368240515824,
+                "critical_failures": 0
+              },
+              "de-en": {
+                "count": 4,
+                "exact": 0,
+                "mean_character_similarity": 0.7356804114568174,
+                "critical_failures": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "candidate": "expanded",
+      "results": {
+        "baseline": {
+          "requests": 24,
+          "accepted": 0,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 0
+        },
+        "expanded": {
+          "requests": 24,
+          "accepted": 11,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 2
+        },
+        "expanded-empty-context": {
+          "requests": 24,
+          "accepted": 7,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 0
+        }
+      },
+      "seconds": 58.05050410103286,
+      "peak_gpu_bytes": 3477527552,
+      "inputs": {
+        "tasks/translation/experiments/configs/lfm3-1.7b.json": "6756e675e8a573deff1ec4e28a0123a02eb1f087deffa5555d8ec42cdcda8fd5",
+        "tasks/translation/datasets/checkdata/goldensynthetic/context-v1.tsv": "24dfefabc3b3f6322f735d29a6d745e11c387f10ed44ecb4951c33aaa3ffd1e5",
+        "tasks/translation/tools/context_check.py": "73bad6b5a7a666e9131156613dc65cdcb3552bfd3b98b51d1033e01588dea1f4"
+      }
+    },
+    "context-transfer": {
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "candidate": "contrast",
+      "results": {
+        "expanded": {
+          "requests": 24,
+          "accepted": 12,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 3
+        },
+        "contrast": {
+          "requests": 24,
+          "accepted": 14,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 5
+        },
+        "contrast-empty-context": {
+          "requests": 24,
+          "accepted": 6,
+          "disjoint_pairs": 11,
+          "both_senses_correct": 0
+        }
+      },
+      "seconds": 17.714619211968966,
+      "peak_gpu_bytes": 3479939584,
+      "inputs": {
+        "tasks/translation/experiments/configs/lfm3-1.7b.json": "6756e675e8a573deff1ec4e28a0123a02eb1f087deffa5555d8ec42cdcda8fd5",
+        "tasks/translation/datasets/checkdata/goldensynthetic/context-transfer-v1.tsv": "f333ebd0746fe1a3508bd5b8be924ba29c0bb7b8dc34032a370b9f6ad7d74d3e",
+        "tasks/translation/tools/context_check.py": "c387d1aba46985fe183cef7618c07d657906652f0e29a6532b6e72416e4170f2"
+      }
+    },
+    "translation-transfer": {
+      "stage": "translation-transfer",
+      "model": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "training": null,
+      "results": {
+        "expanded": {
+          "count": 72,
+          "exact": 0,
+          "mean_character_similarity": 0.7149159426013426,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6463070256750144,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6913576126658465,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7289245912773852,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6087478541268627,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.8462053935065055,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6596790939011454,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7106352423452037,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7564396660334872,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7504566649825285,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7300475681346233,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6866904052473893,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7635001933201196,
+              "critical_failures": 0
+            }
+          }
+        },
+        "contrast": {
+          "count": 72,
+          "exact": 0,
+          "mean_character_similarity": 0.7219083140735323,
+          "critical_failures": 0,
+          "directions": {
+            "nl-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6732429224251737,
+              "critical_failures": 0
+            },
+            "nl-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6888722325488874,
+              "critical_failures": 0
+            },
+            "nl-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7495950980281875,
+              "critical_failures": 0
+            },
+            "fr-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6248518092466506,
+              "critical_failures": 0
+            },
+            "fr-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.8489717652388094,
+              "critical_failures": 0
+            },
+            "fr-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6487327592011478,
+              "critical_failures": 0
+            },
+            "en-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7081652328297239,
+              "critical_failures": 0
+            },
+            "en-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7564396660334872,
+              "critical_failures": 0
+            },
+            "en-de": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7697430413824752,
+              "critical_failures": 0
+            },
+            "de-nl": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7250055988069831,
+              "critical_failures": 0
+            },
+            "de-fr": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.6945613615572045,
+              "critical_failures": 0
+            },
+            "de-en": {
+              "count": 6,
+              "exact": 0,
+              "mean_character_similarity": 0.7747182815836572,
+              "critical_failures": 0
+            }
+          }
+        }
+      },
+      "framework_version": "2.0.1",
+      "task_version": "0.1.0",
+      "inputs": {
+        "tasks/translation/datasets/syntheticdata/technical-v1.tsv": "f6dbf6106b83d5e1f7988001eac4ef61d9fdc25edee295bff18026be45bcefdb",
+        "tasks/translation/datasets/syntheticdata/technical-expansion-v1.tsv": "664626a899f01fd49bfd4e6c56103dba0c7d9ba8ef2565a9499109f1ee2751f3",
+        "tasks/translation/datasets/syntheticdata/contrast-v1.tsv": "b57a4fec1ce632e94231ea75c87e6f3d8c3e96b979f8cc1f3fd44a1a5248a51c",
+        "tasks/translation/datasets/checkdata/goldensynthetic/translation-transfer-v1.tsv": "2ebb9e9e0c201ef19c99070b0a75e5ae41eac65184d312f439caae4727655125",
+        "tasks/translation/tools/experiment.py": "17aa8e5a6b7b6c81198f360620665a393f4c7c4b03809865692725090f87ee1b"
+      },
+      "seconds": 144.38838165497873,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "peak_gpu_bytes": 3481777152
+    }
+  },
+  "compute_seconds": 967.2,
+  "review": "tasks/translation/experiments/runs/teacher-translation-30m-final-review.md"
+}

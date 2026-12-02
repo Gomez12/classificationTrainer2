@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Translation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sourcelanguage",
+    "targetlanguage",
+    "context",
+    "text"
+  ],
+  "properties": {
+    "sourcelanguage": {
+      "enum": [
+        "nl",
+        "fr",
+        "en",
+        "de"
+      ]
+    },
+    "targetlanguage": {
+      "enum": [
+        "nl",
+        "fr",
+        "en",
+        "de"
+      ]
+    },
+    "context": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "not": {
+        "properties": {
+          "sourcelanguage": {
+            "const": "nl"
+          },
+          "targetlanguage": {
+            "const": "nl"
+          }
+        }
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "sourcelanguage": {
+            "const": "fr"
+          },
+          "targetlanguage": {
+            "const": "fr"
+          }
+        }
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "sourcelanguage": {
+            "const": "en"
+          },
+          "targetlanguage": {
+            "const": "en"
+          }
+        }
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "sourcelanguage": {
+            "const": "de"
+          },
+          "targetlanguage": {
+            "const": "de"
+          }
+        }
+      }
+    }
+  ]
+}
