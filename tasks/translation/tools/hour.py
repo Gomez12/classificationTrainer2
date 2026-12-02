@@ -4,21 +4,20 @@ import argparse
 from collections import Counter
 import csv
 from difflib import SequenceMatcher
-import json
 import re
 from time import perf_counter
 
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from experiment import (INSTRUCTION, LANGUAGES, ROOT, TASK, critical, digest, evaluate, normalize, prompt,
+from experiment import (ROOT, TASK, critical, digest, evaluate, normalize,
                         read_json, read_rows, summarize,
                         torch, train, verified_checkpoint, verify_models, write_json)
+from tasks.translation.deliverables.agenttrained.runtime.translation_prompt import PLACEHOLDER, copy_prompt
 
 SESSION = TASK / "assets/sessions/teacher-translation-1h-20261202"
 PANEL = TASK / "datasets/checkdata/goldensynthetic/hour-v1.tsv"
 BREVITY = PANEL.with_name("hour-brevity-v1.tsv")
-PLACEHOLDER = re.compile(r"\{[a-zA-Z_][a-zA-Z_0-9]*\}")
 MARKER = re.compile(r"⟦[0-9]+⟧")
 
 
@@ -60,32 +59,6 @@ def masked_output(model, tokenizer, rows):
                         "character_similarity": SequenceMatcher(None, expected, actual, autojunk=False).ratio(),
                         "critical_preserved": usable and critical(result) == critical(row["text"])})
     return outputs
-
-
-DEMONSTRATION = {
-    "nl": "Open de instellingen voor {device_key} en wijzig {display_key}.",
-    "fr": "Ouvrez les paramètres de {device_key} et modifiez {display_key}.",
-    "en": "Open the settings for {device_key} and change {display_key}.",
-    "de": "Öffnen Sie die Einstellungen für {device_key} und ändern Sie {display_key}.",
-}
-
-
-def copy_prompt(tokenizer, row):
-    if not PLACEHOLDER.search(row["text"]):
-        return prompt(tokenizer, row)
-    source, target = row["sourcelanguage"], row["targetlanguage"]
-    payload = {"sourcelanguage": LANGUAGES[source], "targetlanguage": LANGUAGES[target],
-               "context": row["context"], "text": row["text"]}
-    example = {"text": DEMONSTRATION[source], "translation": DEMONSTRATION[target]}
-    instruction = (
-        f"{INSTRUCTION} Preserve each placeholder byte for byte, including braces and letter case. "
-        f"Example for this direction: {json.dumps(example, ensure_ascii=False)}"
-    )
-    return tokenizer.apply_chat_template(
-        [{"role": "system", "content": instruction},
-         {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-        tokenize=False, add_generation_prompt=True, enable_thinking=False,
-    )
 
 
 def via_english(model, tokenizer, rows, reference):

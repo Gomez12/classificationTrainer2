@@ -1,0 +1,56 @@
+{
+  "stage": "final-confirmation",
+  "status": "experimental",
+  "model": {
+    "path": "assets/models/lfm3-1.7b-base/7bca5038823c0d0f14efe06439109354a10e014c",
+    "files": {
+      "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+      "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+      "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+      "generation_config.json": "422ed8749f8849f763ffe836a709a2c58e1adcf3d32dfa4da48b3959e87ecce9",
+      "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+      "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+      "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+      "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+      "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457",
+      "model.safetensors": "61a3f541d65b03a2180d08964bf0d55e349463a2706032814d455ae046bc8b59"
+    }
+  },
+  "adapter": {
+    "path": "assets/sessions/teacher-translation-5h-20261202/lora-supplier-base-iate-v1",
+    "files": {
+      "README.md": "a70736c0f64b1d05ab9d97104dc63deadeb064528292408a2085106b5555bdac",
+      "adapter_model.safetensors": "61595f09470e5f117ed4192b75c3a7609604106383830b528e7c97b0db7c332b",
+      "adapter_config.json": "5c2d93f62d9ba35d8484caa96c438247cf2015e246f650a3a9730d122c0d98dd"
+    }
+  },
+  "model_id": "hf:LiquidAI/LFM3-1.7B-Base@7bca5038823c0d0f14efe06439109354a10e014c",
+  "evaluation_max_new_tokens": 140,
+  "list_min_new_tokens": 80,
+  "evaluation_receipt": "assets/sessions/teacher-translation-5h-20261202/final-confirmation.json",
+  "evaluation_sha256": "33bdaeba88c38fa56176d5f5a1670fc22266fd6a4df8b39576489661192270d7",
+  "training_receipt": "assets/sessions/teacher-translation-5h-20261202/supplier-base-iate-v1.json",
+  "training_sha256": "7b288dff2d781deb2705eca091d2ede0eaf47044f4e0738adf0dc9d1be16d657",
+  "invocation": [
+    "deliverables/Cliscript/translate",
+    "--bundle",
+    "deliverables/agenttrained/model/final-confirmation.json"
+  ],
+  "implementation": {
+    "deliverables/Cliscript/translate": "74ac1c385413b3abdfc45999c71acbfee6a7ede13b0e42dc4c672abda36bf75f",
+    "deliverables/agenttrained/runtime/translate.py": "7298e715f03105634bcb5cb86076a2555ace79072a663eec7591fd6d50c5bd50",
+    "deliverables/agenttrained/runtime/translation_prompt.py": "d252f1fbd072ad49ed352fa83e81e90667b838a0acbc396cfac02a0c65c1a016",
+    "deliverables/agenttrained/schemas/request.schema.json": "230feb1c1f5ee32685e698690dc6c7d593eadf0cf4c9f686e5c5fe0b1b4db322",
+    "deliverables/agenttrained/schemas/result.schema.json": "e8ff121befe15204ba584633c8a83daf463d6c433fb7be931a63f31ee7bbb8dd"
+  },
+  "dependencies": {
+    "torch": "2.8.0+cu129",
+    "jsonschema": "4.26.0",
+    "transformers": "5.23.0",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0"
+  },
+  "task_version": "0.1.0",
+  "framework_version": "2.0.1"
+}

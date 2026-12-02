@@ -59,9 +59,10 @@ def bundle_manifest(name):
         [*AGENT.glob("runtime/*.py"), *AGENT.glob("schemas/*.json"),
          TASK / "deliverables/Cliscript/translate"]
     )
-    return {
+    manifest = {
         **identifier, **entries,
         "model_id": config["id"], "evaluation_max_new_tokens": 140,
+        "list_min_new_tokens": 80,
         "evaluation_receipt": relative(evaluation_run), "evaluation_sha256": digest(evaluation_run),
         "training_receipt": relative(run), "training_sha256": digest(run),
         "invocation": ["deliverables/Cliscript/translate", "--bundle"],
@@ -70,6 +71,14 @@ def bundle_manifest(name):
         "task_version": "0.1.0",
         "framework_version": read_json(TASK / "TASK_STATE.json")["framework_version"],
     }
+    format_receipt = SESSION / "final-format-transfer.json"
+    if name == "final-confirmation" and format_receipt.is_file():
+        formatting = read_json(format_receipt)
+        if formatting["parent"] != receipt["parent"] or formatting["model"] != receipt["model"]:
+            raise ValueError("The multiline diagnostic uses a different model or checkpoint")
+        manifest["list_evaluation_receipt"] = relative(format_receipt)
+        manifest["list_evaluation_sha256"] = digest(format_receipt)
+    return manifest
 
 
 def main():

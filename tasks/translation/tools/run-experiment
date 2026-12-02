@@ -15,6 +15,10 @@ if [ "${1:-}" = five-decode ]; then
     shift
     exec python3 "$task/tools/five_probe_decode.py" "$@"
 fi
+if [ "${1:-}" = five-format ]; then
+    shift
+    exec python3 "$task/tools/five_format_regression.py" "$@"
+fi
 if [ "${1:-}" = full30-context ]; then
     shift
     exec python3 "$task/tools/full30_context.py" "$@"

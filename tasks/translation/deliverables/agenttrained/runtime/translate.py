@@ -1,18 +1,22 @@
 """Translate one UTF-8 JSON request using an explicit task-local bundle."""
 
 import argparse
+from collections import Counter
 from hashlib import file_digest
 import json
 from pathlib import Path
+import re
 import sys
 
 from jsonschema import Draft202012Validator
 
-from translation_prompt import prompt
+from translation_prompt import PLACEHOLDER, copy_prompt, prompt
 
 
 TASK = Path(__file__).resolve().parents[3]
 SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
+LIST_ITEM = re.compile(r"^[ \t]*[-*•][ \t]+(?=\S)")
+INDENT = re.compile(r"^[ \t]*")
 
 
 def read(path):
@@ -50,6 +54,42 @@ def validate(request, schema):
         raise ValueError(f"Invalid {schema} JSON: {failures[0].message}")
 
 
+def generate(model, tokenizer, request, minimum_tokens, prompt_builder):
+    request_tokens = tokenizer(prompt_builder(tokenizer, request), add_special_tokens=False,
+                               return_tensors="pt").to("cuda")
+    source_tokens = len(tokenizer(request["text"], add_special_tokens=False).input_ids)
+    prefix_length = request_tokens.input_ids.shape[-1]
+    capacity = model.config.max_position_embeddings - prefix_length
+    if capacity <= 0:
+        raise ValueError("The request exceeds the model context limit")
+    response_limit = min(capacity, max(minimum_tokens, 2 * source_tokens + 24))
+    result = model.generate(**request_tokens, max_new_tokens=response_limit, do_sample=False, use_cache=True,
+                            pad_token_id=tokenizer.eos_token_id)
+    generated = result[0, prefix_length:]
+    stop_ids = model.generation_config.eos_token_id or tokenizer.eos_token_id
+    if isinstance(stop_ids, int):
+        stop_ids = [stop_ids]
+    if len(generated) >= response_limit and generated[-1].item() not in stop_ids:
+        raise ValueError("The model exceeded the response limit")
+    return tokenizer.decode(generated, skip_special_tokens=True).strip()
+
+
+def translate_list(model, tokenizer, request, lines, minimum_tokens):
+    result = []
+    for raw in lines:
+        line = raw.rstrip("\r\n")
+        if not line.strip():
+            result.append(raw)
+            continue
+        prefix = (LIST_ITEM.match(line) or INDENT.match(line)).group()
+        item = {**request, "text": line[len(prefix):]}
+        output = generate(model, tokenizer, item, minimum_tokens, copy_prompt)
+        if not output:
+            raise ValueError("The model returned an empty list line")
+        result.append(prefix + " ".join(output.splitlines()) + raw[len(line):])
+    return "".join(result)
+
+
 def translate(request, bundle):
     import torch
     from peft import PeftModel
@@ -66,22 +106,14 @@ def translate(request, bundle):
     model = PeftModel.from_pretrained(native, adapter_path, local_files_only=True).eval()
     tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
     with torch.inference_mode():
-        request_tokens = tokenizer(prompt(tokenizer, request), add_special_tokens=False, return_tensors="pt").to("cuda")
-        source_tokens = len(tokenizer(request["text"], add_special_tokens=False).input_ids)
-        prefix_length = request_tokens.input_ids.shape[-1]
-        capacity = model.config.max_position_embeddings - prefix_length
-        if capacity <= 0:
-            raise ValueError("The request exceeds the model context limit")
-        response_limit = min(capacity, max(bundle["evaluation_max_new_tokens"], 2 * source_tokens + 24))
-        result = model.generate(**request_tokens, max_new_tokens=response_limit, do_sample=False, use_cache=True,
-                                pad_token_id=tokenizer.eos_token_id)
-        generated = result[0, prefix_length:]
-        stop_ids = model.generation_config.eos_token_id or tokenizer.eos_token_id
-        if isinstance(stop_ids, int):
-            stop_ids = [stop_ids]
-        if len(generated) >= response_limit and generated[-1].item() not in stop_ids:
-            raise ValueError("The model exceeded the response limit")
-        return {"translation": tokenizer.decode(generated, skip_special_tokens=True).strip()}
+        lines = request["text"].splitlines(keepends=True)
+        if len(lines) > 1 and any(LIST_ITEM.match(line) for line in lines):
+            translation = translate_list(model, tokenizer, request, lines, bundle["list_min_new_tokens"])
+        else:
+            translation = generate(model, tokenizer, request, bundle["evaluation_max_new_tokens"], prompt)
+        if Counter(PLACEHOLDER.findall(translation)) != Counter(PLACEHOLDER.findall(request["text"])):
+            raise ValueError("The translation changed the literal placeholders")
+        return {"translation": translation}
 
 
 def main():

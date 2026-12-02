@@ -18,7 +18,7 @@ def structure(text):
     return tuple((not line.strip(), line.lstrip().startswith("- ")) for line in text.splitlines())
 
 
-def by_line(model, tokenizer, rows):
+def by_line(model, tokenizer, rows, include_previous=True):
     requests = []
     documents = []
     for row in rows:
@@ -30,7 +30,7 @@ def by_line(model, tokenizer, rows):
                 continue
             marker = "- " if line.startswith("- ") else ""
             context = row["context"]
-            if previous:
+            if include_previous and previous:
                 context += f"\nPrevious line in the source language: {previous}"
             slots.append((marker, len(requests)))
             requests.append({**row, "text": line.removeprefix(marker), "context": context})

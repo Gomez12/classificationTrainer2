@@ -1,12 +1,15 @@
 """Prepare paired blind review and summarize keyed Teacher annotations."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
 from pathlib import Path
 from random import Random
+import re
 from statistics import mean
+import sys
+from tempfile import NamedTemporaryFile
 
 from framework.methodology.state import digest, read_json, write_json
 
@@ -59,6 +62,7 @@ def score(review_file, key_file):
         scores = defaultdict(list)
         differences = defaultdict(list)
         directions = defaultdict(lambda: defaultdict(list))
+        paired = Counter()
         for entry in key["cases"]:
             case = by_case[entry["case"]]
             left, right = case[f"left_{metric}"], case[f"right_{metric}"]
@@ -69,11 +73,16 @@ def score(review_file, key_file):
                 scores[name].append(value)
                 directions[case["direction"]][name].append(value)
             differences[entry["group"]].append(values["candidate"] - values["expanded"])
+            paired[values["candidate"], values["expanded"]] += 1
         results[metric] = {
             "requests": len(expected), "groups": len(differences),
             "correct": {name: sum(values) for name, values in scores.items()},
             "candidate_delta": mean(v for group in differences.values() for v in group),
             "cluster_bootstrap_interval": clustered_delta(differences),
+            "paired_outcomes": {
+                "candidate_only": paired[1, 0], "expanded_only": paired[0, 1],
+                "both_pass": paired[1, 1], "neither_passes": paired[0, 0],
+            },
             "directions": {
                 direction: {"requests": len(values["expanded"]),
                             "correct": {arm: sum(outcomes) for arm, outcomes in values.items()}}
@@ -82,6 +91,35 @@ def score(review_file, key_file):
         }
     return {"panel": key["panel"], "predictions_sha256": key["predictions_sha256"],
             "annotations_sha256": digest(review_file), "results": results}
+
+
+def annotate(review_file, start, lines):
+    with review_file.open(encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        fields, cases = reader.fieldnames, list(reader)
+    entries = [line.strip().split(maxsplit=2) for line in lines if line.strip()]
+    if not 0 <= start < len(cases) or start + len(entries) > len(cases) or not entries:
+        raise ValueError("Annotation range is outside the review panel")
+    for entry, case in zip(entries, cases[start:start + len(entries)], strict=True):
+        if len(entry) < 2 or any(not re.fullmatch(r"[01]{4}", flag) for flag in entry[:2]):
+            raise ValueError("Enter four binary marks for each side, followed by an optional note")
+        if any(case[f"{side}_{metric}"] for side in ("left", "right") for metric in METRICS):
+            raise ValueError(f"Case {case['case']} is already annotated")
+        for side, flags in zip(("left", "right"), entry[:2], strict=True):
+            for metric, flag in zip(METRICS, flags, strict=True):
+                case[f"{side}_{metric}"] = flag
+        case["notes"] = entry[2] if len(entry) == 3 else ""
+    with NamedTemporaryFile(dir=review_file.parent, prefix=".blind-review-", delete=False, mode="w",
+                            encoding="utf-8", newline="") as stream:
+        temporary = Path(stream.name)
+        try:
+            output = csv.DictWriter(stream, fieldnames=fields, delimiter="\t", lineterminator="\n")
+            output.writeheader()
+            output.writerows(cases)
+            stream.flush()
+            temporary.replace(review_file)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def main():
@@ -96,11 +134,16 @@ def main():
     aggregate.add_argument("review", type=Path)
     aggregate.add_argument("key", type=Path)
     aggregate.add_argument("output", type=Path)
+    mark = commands.add_parser("annotate")
+    mark.add_argument("review", type=Path)
+    mark.add_argument("--start", type=int, required=True)
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.predictions, args.panel, args.review, args.key)
-    else:
+    elif args.command == "score":
         write_json(args.output, score(args.review, args.key))
+    else:
+        annotate(args.review, args.start, sys.stdin)
 
 
 if __name__ == "__main__":
