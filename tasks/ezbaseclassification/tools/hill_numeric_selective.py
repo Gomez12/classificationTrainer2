@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 from statistics import fmean
+import sys
 from time import monotonic
 
 from development_scale import persist
@@ -364,6 +365,9 @@ def main():
     if catalog.version != config["catalog"]:
         raise ValueError("The registered catalog differs from the loaded reference")
     os.environ.setdefault("HF_MODULES_CACHE", str(ROOT / ".artifacts/ezbaseclassification/web-test/transformers-modules"))
+    if sys.platform == "darwin":
+        # Concurrent lazy safetensors reads can deadlock during model loading on macOS.
+        os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
     builder = {"tree": tree_prompt, "previous": numeric_prompt}[config["prompt_layout"]]
     method = fit if training else compare
     result = method(config, progress, catalog, builder, stop, started)
