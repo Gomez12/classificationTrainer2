@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from framework.methodology.state import ROOT, read_json, write_json
-from teacher import STATE, render_session
+from teacher import render_session
 
 
 def phase(review):
@@ -56,14 +56,21 @@ def render(directory, archive=None):
                 current["training"] = {key: fit[key] for key in (
                     "updates", "examples", "independent_groups", "languages", "seconds", "peak_gpu_bytes")}
     model = fit_cfg["models"][0]
-    state = read_json(STATE)
     started = datetime.fromisoformat(journal["started_at"])
     observed = (datetime.fromisoformat(journal["finished_at"]) if "finished_at" in journal
                 else datetime.now(timezone.utc))
+    runs = [phase(review) for review in journal["reviews"]]
+    heading = journal["phase"]
+    if current:
+        heading = current["hypothesis"]
+    elif journal["status"] != "completed" and runs:
+        heading = runs[-1]["review"]["decision"]
     progress = {**journal, "session": journal["id"], "model": model,
                 "wall_seconds": (observed - started).total_seconds(),
+                "experimental_seconds": round(sum(run["elapsed_seconds"] for run in runs
+                                                  if isinstance(run["elapsed_seconds"], (int, float))), 3),
                 "source_profile": original, "additional_input_profiles": extra,
-                "runs": [phase(review) for review in journal["reviews"]], "current": current,
+                "runs": runs, "current": current, "phase": heading,
                 "environment": {"accelerator": journal.get("accelerator", "NVIDIA GeForce RTX 5090")}}
     # The dashboard launcher can read the same progress file on subsequent refreshes.
     write_json(directory / "progress.json", progress)
