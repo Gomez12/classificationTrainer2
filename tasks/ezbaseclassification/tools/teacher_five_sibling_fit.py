@@ -1,4 +1,4 @@
-"""Fine-tune the numeric route with explicit sibling-leaf separation."""
+"""Fine-tune the numeric route with explicit wrong-path separation."""
 
 import argparse
 from collections import Counter
@@ -16,10 +16,13 @@ def validate_rows(rows):
         paths = row["paths"]
         target = row["target"]
         sibling = row.get("contrast", 0)
+        hard_negative = row.get("hard_negative", 0)
         if len(paths) != WIDTH or len(set(paths)) != WIDTH or not 0 <= target <= WIDTH:
             raise ValueError("Training row has an invalid numeric catalog menu")
         if target and paths[target - 1] != row["source_leaf"]:
             raise ValueError("Training target does not identify the recorded leaf")
+        if hard_negative and (sibling or not target or not 1 <= hard_negative <= WIDTH or hard_negative == target):
+            raise ValueError("A mined contrast needs one distinct valid catalog selection")
         if sibling:
             if not target or not 1 <= sibling <= WIDTH or sibling == target:
                 raise ValueError("A sibling contrast needs two distinct valid catalog selections")
@@ -66,6 +69,8 @@ def main():
                             "updates": updates, "examples": len(seen), "unique_cases": len(examples),
                             "independent_groups": len({row["family"] for row in examples.values()}),
                             "contrast_groups": len({row["family"] for row in examples.values() if row.get("contrast")}),
+                            "hard_negative_groups": len({row["family"] for row in examples.values()
+                                                         if row.get("hard_negative")}),
                             "origins": Counter(row["origin"] for row in examples.values()),
                             "languages": Counter(row["language"] for row in examples.values()),
                             "review_rows": sum(not row["target"] for row in seen), "seconds": perf_counter() - started,
@@ -79,13 +84,14 @@ def main():
             break
         batch = rows[index:index + size]
         targets = torch.tensor([row["target"] for row in batch], device=model.device)
-        siblings = torch.tensor([row.get("contrast", 0) for row in batch], device=model.device)
+        negatives = torch.tensor([row.get("contrast", 0) or row.get("hard_negative", 0)
+                                  for row in batch], device=model.device)
         selected = torch.arange(len(batch), device=model.device)
         optim.zero_grad(set_to_none=True)
         scores, _ = logits(model, batch, catalog)
         numeric = scores[:, ids]
-        mask = siblings > 0
-        gap = numeric[selected, targets] - numeric[selected, siblings]
+        mask = negatives > 0
+        gap = numeric[selected, targets] - numeric[selected, negatives]
         margin_loss = loss_function.softplus(config["sibling_margin"] - gap[mask]).mean() if mask.any() else gap.new_zeros(())
         loss = (loss_function.cross_entropy(numeric, targets)
                 + 0.18 * loss_function.cross_entropy(scores, ids[targets])

@@ -1,6 +1,7 @@
 """Render the five-hour Teacher journal with the existing task dashboard."""
 
 import argparse
+from datetime import datetime, timezone
 from pathlib import Path
 
 from framework.methodology.state import ROOT, read_json, write_json
@@ -56,7 +57,11 @@ def render(directory, archive=None):
                     "updates", "examples", "independent_groups", "languages", "seconds", "peak_gpu_bytes")}
     model = fit_cfg["models"][0]
     state = read_json(STATE)
+    started = datetime.fromisoformat(journal["started_at"])
+    observed = (datetime.fromisoformat(journal["finished_at"]) if "finished_at" in journal
+                else datetime.now(timezone.utc))
     progress = {**journal, "session": journal["id"], "model": model,
+                "wall_seconds": (observed - started).total_seconds(),
                 "source_profile": original, "additional_input_profiles": extra,
                 "runs": [phase(review) for review in journal["reviews"]], "current": current,
                 "environment": {"accelerator": journal.get("accelerator", "NVIDIA GeForce RTX 5090")}}

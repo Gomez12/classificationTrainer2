@@ -136,7 +136,7 @@ def make_menu(search, catalog, row, allowed, reserves, ordinal, seed):
         pool = [path for path in reserves if path != leaf and folding(catalog.nodes[path][language]) != expected_caption]
         candidates = add_reserves(candidates, pool, rng)
     paths = candidates[:WIDTH]
-    if ordinal % 8 == 7:
+    if row.get("target") == 0 or ordinal % 8 == 7:
         target = 0
     else:
         paths.pop()
