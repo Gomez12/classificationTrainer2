@@ -1,0 +1,79 @@
+{
+  "mode": "evaluate",
+  "catalog": "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz",
+  "models": [
+    {
+      "id": "hf:LiquidAI/LFM3-1.7B@1da06bec6a819da10b54c67e5c90972b46d81871",
+      "version": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "source": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/1da06bec6a819da10b54c67e5c90972b46d81871/LICENSE",
+      "adaptation": "none",
+      "download_path": ".artifacts/models/lfm3-1.7b/1da06bec6a819da10b54c67e5c90972b46d81871",
+      "files": {
+        "LICENSE": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "chat_template.jinja": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "config.json": "8c6ae8b8f6d88c87cfb98cf4b5e34e943d0ee07e24215c4121b3159a46e1399d",
+        "configuration_lfm3.py": "176cced35657aedfea7d7002221360582d1c05fcaca882c21508bc3a73b282e5",
+        "generation_config.json": "0095ba7158e938b1e2d3082d412f00d8be85e42cbbd7608b63866f7a081cf270",
+        "lfm3_conv.py": "80d4a985382a22774212759248a6b4c737bfbf9c2a47b3dd7f797dda748e4bb4",
+        "model.safetensors": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+        "modeling_lfm3.py": "e8cd5254ea99ce6bd731b57b10908c2e8b5010ce8315341f895a38484885eeab",
+        "special_tokens_map.json": "7946f864cbfb62a1b041bda937244210a1a87f4a6cab3a48b791131b2cd57f88",
+        "tokenizer.json": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+        "tokenizer_config.json": "bf028f813efc6137bc07ed045cafe71820df9a5e26a38e39954706ed1e30a457"
+      }
+    }
+  ],
+  "reference": {
+    "steps": 40,
+    "examples": 80,
+    "path": ".artifacts/ezbaseclassification/teacher-wide-numeric-30m-20261202/teacher-wide-numeric-30m-20261202-02-pilot-numeric-200-step-0040/reference",
+    "files": {
+      "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+      "adapter_model.safetensors": "859c82ae18b75f343a1343deae23f312be00c7fec7846904340e5fa524533d3c",
+      "optimizer.pt": "58f8e86f7e93609bf17d95b5c3142cc9c36d3df3ce9d52b71f27184066034665"
+    }
+  },
+  "width": 200,
+  "batch_size": 2,
+  "rotation_seed": 20261202200,
+  "margin_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "margins": {
+    "reference": 2.0
+  },
+  "id": "teacher-breadth-scale-hour-20261202-09-frozen-breadth-confirmation-physical",
+  "directory": "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/09-frozen-breadth-confirmation/physical",
+  "challengers": [
+    {
+      "steps": 48,
+      "examples": 384,
+      "path": "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/07-breadth-lora-fit/teacher-breadth-scale-hour-20261202-07-breadth-lora-fit-step-0048/reference",
+      "files": {
+        "adapter_config.json": "50a5ef68ecefb8c2e300a840fa1e33e64de5a386987cad977c2ab6934840b8d2",
+        "adapter_model.safetensors": "dd4cc77581cb9abb4f3e8a8d15d7fa82c585f1d5b54d04c9ccda6d44e03092c3",
+        "optimizer.pt": "718adb7bd0a0d3efab19421ce80999257c4b2fc927c78f5ac3ab5cd7cf0ccfae"
+      }
+    }
+  ],
+  "cohorts": {
+    "new-physical": "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/04-freeze-breadth-panels/scale-golden-confirmation.json"
+  },
+  "hypothesis": "Run the selected checkpoint and unchanged reference on the sealed 280-case physical board.",
+  "inputs": {
+    "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/04-freeze-breadth-panels/scale-golden-confirmation-manifest.json": "a1b72828ca765260507be341ec05963d1597e6f89ebb3faf3b220d82b16e7b04",
+    "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/04-freeze-breadth-panels/scale-golden-confirmation.json": "f4ac769159e6edbfdaa7cd85b6bdf347efabab06d7aaad6327127901955e06fb",
+    "tasks/ezbaseclassification/assets/sessions/teacher-breadth-scale-hour-20261202/09-frozen-breadth-confirmation/selection.json": "1188bcd87e8c48caf5054d708e058c9347f40ccc6e9afc1aca695bbcf1aa8b91",
+    "tasks/ezbaseclassification/references/catalogs/ezbase-2c326a7942e50dfe69df.json.gz": "6d688d79cdc5f9ec943c702bf86f06428663952432f0b1096d9098e2f2b5279e",
+    "tasks/ezbaseclassification/tools/teacher_five_checkpoint_eval.py": "5769a5a2b0c40d340d5d6847862d7ff3b9e039677aa595710d6b1805b1dcade1",
+    "tasks/ezbaseclassification/tools/teacher_wide_numeric.py": "82c2f50d9ad21b4ff956960fdd18e6fe22f93f3af3829c173fba5c33ec85af25",
+    "tasks/ezbaseclassification/tools/teacher_wide_order_stability.py": "c3d80284148cf5b958adeb5e90990216e057557e634030c243df55c6e63fc814"
+  }
+}

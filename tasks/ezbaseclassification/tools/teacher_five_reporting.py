@@ -44,6 +44,9 @@ def phase(review):
             ("paired_cases", "paired cases"), ("paired_cases_per_minute", "paired cases per minute"),
             ("cached_pairs_per_minute", "cached pairs per minute")) if key in review},
     }
+    for key in ("dataset", "breadth_profile", "breadth_datasets", "ingestion_metrics"):
+        if key in review:
+            result[key] = review[key]
     if training := review.get("training"):
         result["training"] = training
     if scores := review.get("scores"):
