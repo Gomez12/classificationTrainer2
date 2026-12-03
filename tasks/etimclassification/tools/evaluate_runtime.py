@@ -91,13 +91,13 @@ def main():
     config = json.loads(parser.parse_args().config.read_text())
     catalogs = json.loads((ARTIFACTS / "catalogs.json").read_text())
     ref = config["models"][0]
-    model_path = Path("../..") / ref["download_path"]
+    model_path = ref["download_path"]
     verify_model_files(model_path, ref["files"])
-    model = ChoiceModel(model_path, Path("../..") / config["adapter"])
+    model = ChoiceModel(model_path, config["adapter"])
     if config.get("feature_adapter"):
-        model.load_feature_adapter(Path("../..") / config["feature_adapter"])
+        model.load_feature_adapter(config["feature_adapter"])
     if config["search"] == "dense_fusion":
-        index = HybridSearch(catalogs, ChoiceModel(model_path, Path("../..") / config["dense_adapter"]))
+        index = HybridSearch(catalogs, ChoiceModel(model_path, config["dense_adapter"]))
     elif config["search"] == "original":
         index = ClassSearch(catalogs, [])
     else:

@@ -34,7 +34,7 @@ def main():
     cli.add_argument("--ingestion-audit", type=Path, required=True)
     args = cli.parse_args()
     task = task_path("etimclassification")
-    artifacts = ROOT / ".artifacts/etimclassification"
+    artifacts = task / ".artifacts"
     config = read_json(args.evaluation_config)
     evaluation = read_json(artifacts / f'{config["id"]}.json')
     trained = read_json(artifacts / args.development_run / "metrics.json")

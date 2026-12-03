@@ -5,16 +5,32 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from framework.datasets.registry import validate_split_groups
 from framework.evaluation.metrics import pareto, rate
 from framework.experiments.runner import run
+from framework.methodology import state
 from framework.methodology.state import digest
 from framework.release_management.releases import install, seal, select, verify
 from framework.training.governance import allowed_models, verify_models
 
 
 class FrameworkTests(unittest.TestCase):
+    def test_archived_artifact_paths_resolve_only_to_configured_task_stores(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            workspace = Path(scratch)
+            root = state.WorkspacePath(workspace)
+            assets = workspace / "tasks/example/assets"
+            (assets / "sessions").mkdir(parents=True)
+            with patch.object(state, "WORKSPACE", workspace), patch.dict("os.environ", {}, clear=True):
+                self.assertEqual(root / ".artifacts" / "example" / "run.json", assets / "sessions/run.json")
+                self.assertEqual(root / ".artifacts/other/run.json", workspace / ".artifacts/other/run.json")
+                self.assertEqual(root / ".artifacts/models/base", workspace / ".artifacts/models/base")
+                with patch.dict("os.environ", {"CLASSIFICATION_TASK_ASSETS": "example"}):
+                    self.assertEqual(root / ".artifacts/models/base", assets / "models/base")
+                    self.assertEqual(root / ".artifacts/other/run.json", workspace / ".artifacts/other/run.json")
+
     def test_allowlist_and_split_integrity(self):
         self.assertEqual(len(allowed_models()), 5)
         with self.assertRaises(ValueError):

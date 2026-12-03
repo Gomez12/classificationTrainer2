@@ -17,13 +17,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     cfg = json.loads(parser.parse_args().config.read_text())
-    path = Path("../..") / cfg["models"][0]["download_path"]
+    path = cfg["models"][0]["download_path"]
     verify_model_files(path, cfg["models"][0]["files"])
-    model = ChoiceModel(path, Path("../..") / cfg["adapter"])
+    model = ChoiceModel(path, cfg["adapter"])
     if cfg.get("feature_adapter"):
-        model.load_feature_adapter(Path("../..") / cfg["feature_adapter"])
+        model.load_feature_adapter(cfg["feature_adapter"])
     catalogs = json.loads((ARTIFACTS / "catalogs.json").read_text())
-    index = HybridSearch(catalogs, ChoiceModel(path, Path("../..") / cfg["dense_adapter"]))
+    index = HybridSearch(catalogs, ChoiceModel(path, cfg["dense_adapter"]))
     cases = checked_panel(cfg["panels"][0])
     translated = []
     time_start = monotonic()

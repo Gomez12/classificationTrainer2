@@ -90,7 +90,7 @@ def main():
     eligible = balanced((row for row in training if row["kind"] == "class"), config["limit"], 1,
                         config["seed"])
     reference = config["models"][0]
-    model_path = Path("../..") / reference["download_path"]
+    model_path = reference["download_path"]
     verify_model_files(model_path, reference["files"])
     model = ChoiceModel(model_path)
     search = ClassSearch(catalogs, [])

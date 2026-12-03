@@ -27,13 +27,13 @@ def main():
     config = json.loads(parser.parse_args().config.read_text())
     catalogs = json.loads((ARTIFACTS / "catalogs.json").read_text())
     model_ref = config["models"][0]
-    model_path = Path("../..") / model_ref["download_path"]
+    model_path = model_ref["download_path"]
     verify_model_files(model_path, model_ref["files"])
     loaded = monotonic()
-    model = ChoiceModel(model_path, Path("../..") / config["adapter"] if config.get("adapter") else None)
+    model = ChoiceModel(model_path, config["adapter"] if config.get("adapter") else None)
     judge_adapters = {"": "default"}
     if config.get("incumbent_adapter"):
-        model.model.load_adapter(Path("../..") / config["incumbent_adapter"], adapter_name="incumbent")
+        model.model.load_adapter(config["incumbent_adapter"], adapter_name="incumbent")
         judge_adapters = {":candidate": "default", ":incumbent": "incumbent"}
     rows = []
     for spec in config["panels"]:

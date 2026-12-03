@@ -20,9 +20,9 @@ from tools.prepare_cases import ARTIFACTS, read_rows
 
 def load_dense_search(config, catalogs):
     ref = config["models"][0]
-    model_path = Path("../..") / ref["download_path"]
+    model_path = ref["download_path"]
     verify_model_files(model_path, ref["files"])
-    return DenseSearch(ChoiceModel(model_path, Path("../..") / config["dense_adapter"]), catalogs)
+    return DenseSearch(ChoiceModel(model_path, config["dense_adapter"]), catalogs)
 
 
 def measure(model, catalogs, panels):
@@ -51,7 +51,7 @@ def main():
     # Repeatedly rebuilding all five indexes is unnecessary for this pilot.
     validation_catalogs = {"10.0": catalogs["10.0"]}
     model_ref = config["models"][0]
-    model_path = Path("../..") / model_ref["download_path"]
+    model_path = model_ref["download_path"]
     verify_model_files(model_path, model_ref["files"])
     rng = Random(config["seed"])
     torch.manual_seed(config["seed"])

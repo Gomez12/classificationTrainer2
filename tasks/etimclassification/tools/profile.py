@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from runtime.sources import archive_members, delimited_records, load_catalogs, xml_rows
 
 ROOT = Path("input")
-OUTPUT = Path("../../.artifacts/etimclassification")
+OUTPUT = Path(".artifacts")
 LIMIT = 12000
 
 

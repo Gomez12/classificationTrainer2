@@ -4,6 +4,19 @@ Place sample product files in [DirtyInputData](input/DirtyInputData/). Local inp
 
 The [task specification](TASK_SPEC.md) is a copy of the current product-classification specification with this task's identity and paths. [Task State](TASK_STATE.json) records the independent baseline setup and future sessions.
 
+## Task-local artifacts
+
+EZ-base keeps its pinned model in `assets/models/`, its checkpoints, catalogs and experiment outputs in `assets/sessions/`, and its task-specific Python packages in `assets/python/`. Supplied data and tracked references remain in `input/` and `references/`. The task uses the repository's shared framework and runtime code along with the host's Python, PyTorch and CUDA installation. Copy `assets/` separately when moving the task to another checkout because the large files are excluded from Git.
+
+Use the task launcher to resolve archived paths and load the task-local model and Python packages.
+
+```sh
+./tools/ezbase dashboard
+./tools/ezbase tool teacher_wide_numeric.py /absolute/path/to/experiment.json
+```
+
+Historical receipts retain their original paths and checksums. The framework maps available legacy EZ-base artifacts to the task's asset directory. Some older reports refer to releases and datasets that were already missing before migration.
+
 ## Teacher session
 
 Use **200 level-4 candidates** for EZ-base fine-tuning, development evaluation, and frozen confirmation. The numeric route scores candidates 1 through 200 with a separate review option 0. Keep the candidate paths and order identical across comparison arms. The versioned [Teacher candidate policy](experiments/configs/wide-numeric-teacher-policy-v1.json) records this default.
@@ -16,7 +29,7 @@ The [source-shaped curriculum](datasets/syntheticdata/source-shaped-curriculum-v
 
 The [provisional supplier reference manifest](datasets/checkdata/teacher-provisional-dirty-v1.manifest.json) identifies the local evidence and candidate menus from all nine DirtyInput exports. Replaying a run requires the recorded input hashes, immutable model revision, and the implementation that matches its configuration. Historical implementations for this session are retained in the [source snapshots](experiments/snapshots/teacher-hill-20261123/).
 
-The dashboard's Model progress section reads reviewed counts from the session archives. Register future comparisons in [quality-history.json](experiments/quality-history.json). Use the same chart for runs with identical evaluated products and settings, and add a chart when the cohort changes. To refresh the dashboard from the repository root, run `PYTHONPATH=. python tasks/ezbaseclassification/tools/teacher.py dashboard`.
+The dashboard's Model progress section reads reviewed counts from the session archives. Register future comparisons in [quality-history.json](experiments/quality-history.json). Use the same chart for runs with identical evaluated products and settings, and add a chart when the cohort changes.
 
 The [DirtyInput-grounded Golden Synthetic panel](datasets/checkdata/goldensynthetic/dirtyinput-grounded-golden-55k-v1.manifest.json) freezes 50,000 exact references and 5,000 review controls. Its category and format scope comes from the nine fingerprinted supplier exports. The manifest lists verified normalized inputs, frozen candidate menus and 250-product batches for `hill_evaluate.py`. Use the same batch and retrieval policy for each checkpoint comparison and retain the scored product IDs before moving to a new batch. Keep the reserved catalog families out of future training draws.
 

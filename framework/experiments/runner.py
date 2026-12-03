@@ -31,8 +31,12 @@ def run(task, config, session_id, budget_seconds=10800, review_seconds=900, *,
         raise ValueError("Version and assess the task specification change before running experiments")
     journal = task / "experiments/runs"
     path = journal / f"{experiment}.json"
-    command = [arg.replace("{python}", sys.executable).replace("{root}", str(ROOT))
-               for arg in config["command"]]
+    def command_argument(arg):
+        if arg.startswith("{root}/"):
+            return str(ROOT / arg.removeprefix("{root}/"))
+        return arg.replace("{python}", sys.executable).replace("{root}", str(ROOT))
+
+    command = [command_argument(arg) for arg in config["command"]]
     record = {
         **config, "session_id": session_id, "framework_version": VERSION,
         "task_version": state["task_version"], "spec_sha256": state["spec_sha256"],

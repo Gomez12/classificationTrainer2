@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+task=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+repo=$(CDPATH='' cd -- "$task/../.." && pwd -P)
+runtime="$repo/tasks/product-classification/deliverables/agenttrained"
+packages="$task/assets/python"
+export PYTHONPATH="$repo:$task/tools:$packages/teacher-peft:$packages/teacher-transformers:$packages/teacher-accelerate:$packages/source-readers:$runtime:$repo/tasks/product-classification/tools"
+export CLASSIFICATION_TASK_ASSETS=ezbaseclassification
+export HF_HUB_OFFLINE=1
+export HF_HOME="$task/assets/cache/huggingface"
+export HF_MODULES_CACHE="$task/assets/cache/transformers-modules"
+export PYTHONHASHSEED=0
+case "${1:-}" in
+    dashboard) shift; exec python3 "$task/tools/teacher.py" dashboard "$@" ;;
+    tool)
+        shift
+        case "${1:-}" in */*|""|.*) echo "Supply a filename from tools/." >&2; exit 2 ;; esac
+        tool=$1
+        shift
+        exec python3 "$task/tools/$tool" "$@" ;;
+    *) echo "Usage: tools/ezbase {dashboard|tool}" >&2; exit 2 ;;
+esac

@@ -9,7 +9,29 @@ import subprocess
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE = Path(__file__).resolve().parents[2]
+
+
+class WorkspacePath(type(Path())):
+    """Keep historical artifact receipts readable after a task moves its storage."""
+
+    def __truediv__(self, other):
+        if not isinstance(other, (str, os.PathLike)):
+            return NotImplemented
+        target = Path(self) / other
+        if target.is_relative_to(WORKSPACE):
+            parts = target.relative_to(WORKSPACE).parts
+            if len(parts) >= 2 and parts[0] == ".artifacts":
+                task = os.environ.get("CLASSIFICATION_TASK_ASSETS") if parts[1] == "models" else parts[1]
+                if task and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", task):
+                    assets = WORKSPACE / "tasks" / task / "assets"
+                    if (assets / "sessions").is_dir():
+                        store = "models" if parts[1] == "models" else "sessions"
+                        target = assets.joinpath(store, *parts[2:])
+        return WorkspacePath(target)
+
+
+ROOT = WorkspacePath(WORKSPACE)
 VERSION = (ROOT / "framework/VERSION").read_text().strip()
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*\Z")
 

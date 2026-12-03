@@ -1,0 +1,42 @@
+{
+  "id": "etim-ordered-20261202-02-compact-curriculum",
+  "seed": 772,
+  "training": {
+    "path": "etim-embedding-20261202-08-native-breadth.jsonl",
+    "sha256": "d233f2447d91f4bba681cd078208c778c80dad643ae0e3fec003fca9875f1198"
+  },
+  "excluded": [
+    {
+      "name": "independent-authored",
+      "path": "etim-embedding-20261202-authored.jsonl",
+      "sha256": "844ba2b0cbb88aec9e00473127c715a8c4e2dd1f2ccdb3a164403517e946bfee",
+      "features": true
+    },
+    {
+      "name": "reviewed-supplier",
+      "path": "etim-embedding-20261202-reviewed.jsonl",
+      "sha256": "6d624624d12a4b55d88a7a57b7b64b8f4067ee10a1fc09358257453366608444",
+      "features": true
+    },
+    {
+      "name": "provisional-supplier",
+      "path": "etim-embedding-20261202-provisional.jsonl",
+      "sha256": "e4a5e05437c5eec559f7d1706147fbf544b84734f56802c24316f65aa3ff4a27",
+      "features": false
+    }
+  ],
+  "lexicon": {
+    "path": "datasets/syntheticdata/rank-german-class-names.tsv",
+    "sha256": "bb43477553c6bfe20c7533a1feb8fad37e1dc3a1edabd00b6348e0733f37c980"
+  },
+  "hypothesis": "Practicing exact product versus related-item decisions on short, confusable menus can improve direct class choice.",
+  "method": "Reuse the known DirtyInput and catalog synthesis groups, sample hard and same-family negatives, and preserve a small no-fit component.",
+  "command": [
+    "{python}",
+    "-B",
+    "-m",
+    "tools.ordered_curriculum",
+    "experiments/configs/ordered-02-compact-curriculum.json"
+  ],
+  "decision_from_previous": "Shuffling gives 5 versus 3 reviewed cases, but 12 versus 15 synthetic and 11 versus 13 provisional. Neither unchanged existing scorer gives balanced improvement. Prepare hard short menus for targeted training."
+}
